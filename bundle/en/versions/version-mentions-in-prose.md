@@ -44,3 +44,5 @@ For the broader upgrade process, see [Four breaking changes in two upgrades](fou
 ## How we know
 
 This is `experienced`. It happened once, on one bundle, during a v0.2 to v0.3 upgrade.
+
+One part is measured: what the search finds. We ran the search above once over the prose of every bundle we keep, about 3,950 pages, leaving out frontmatter and code blocks. It found 30 mentions on 22 pages. 26 named the version the bundle declares. Of the 4 that named another version, 3 were statements about the past that are still true, such as which version an earlier decision considered, and 1 was another tool's version number. None needed an edit. So a match that differs from `okf_version` is a sentence to read, not a sentence to change automatically.

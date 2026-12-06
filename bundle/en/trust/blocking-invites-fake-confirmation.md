@@ -60,3 +60,5 @@ The same applies to OKF's own `verified` events. [The specification](https://git
 ## How we know
 
 Experienced. A blocked agent session confirmed unread files twice, within days of the blocking check going in, and we switched to notifying on the day the second form of enforcement failed. We have not measured whether notifying leaves more mismatches unfixed than blocking did.
+
+One part is measured: the "confirm only what was shown" rule in the current tool. On a copy of the tool's own documents, we changed one requirement so that 34 downstream documents needed a re-check, and tried to confirm each one. Without first showing the diff, the tool refused all 34. Showing the diff alone confirmed nothing. Confirming after the diff was shown succeeded for all 34. We ran this once. The tool can check only that the diff was shown, not that it was read, so a caller who shows it and confirms without reading still gets through. The rule narrows the shortcut; it does not close it.

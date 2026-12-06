@@ -3,7 +3,7 @@ type: Pitfall
 title: Generic tools ignore your extension keys
 description: A generic OKF tool keeps your x- keys but does not read them as relationships, so links stored only in frontmatter are invisible to viewers and graph tools. Generate the same relationships into the body as ordinary Markdown links.
 tags: [extensions, links, interoperability]
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -11,7 +11,7 @@ x-okfbp-okf-version: "0.3"
 
 If your tool stores relationships in an extension key, every other OKF tool will see your pages as unconnected. The specification makes other tools keep your keys, not understand them. Put the relationships in the body as well, as ordinary Markdown links that your tool writes.
 
-This page is an argument from the specification and from a design decision we made. We did not run each generic tool against our bundle to watch it miss the edges.
+This follows from the specification, and we checked it: five tools that build links or a graph from OKF pages found none of the relationships kept only in an extension key, and all of them found the same relationships once they were written into the body.
 
 ## What the specification promises, and what it does not
 
@@ -37,7 +37,9 @@ x-acme-relations:
 ---
 ```
 
-A generic viewer reading this bundle draws `DES-0007` with no edges. An agent that follows links from page to page never reaches the requirements. The information is in the file, and only our own tool can see it.
+A generic viewer reading this bundle draws `DES-0007` with no edges. An agent that only follows links from page to page never reaches the requirements. An agent that can search may still find them, because the IDs appear on the requirement pages too, but it needs an extra step to get there. The information is in the file, and only our own tool reads it as a relationship.
+
+A validator does not help either. When we put a path to a page that does not exist into an extension key, the reference validator said nothing. The same broken target written as a body link was reported.
 
 ## What we did: generate the links into the body
 
@@ -71,4 +73,10 @@ The same reasoning applies to other data you keep in extension keys. A hash in `
 
 ## How we know
 
-The argument rests on the specification's definitions of links, path fields and the bundle graph (OKF v0.3 §2, §4.1, §6.2, §6.4). Our traceability tool has generated a body block from its extension key since we adopted it. We have not tested each generic OKF tool to confirm that it ignores the extension key, and a tool that knows your producer's keys could read them. Check the tools you depend on.
+The argument starts from the specification's definitions of links, path fields and the bundle graph (OKF v0.3 §2, §4.1, §6.2, §6.4). We then measured it on two small test bundles. In the first, a design page's relationships to three other pages were kept only in extension keys, once as IDs and once as relative paths. The second was the same, plus a generated block of body links. We ran eight tools over both: the graph builder of the reference viewer, the reference validator, the reference scanner and the reference document model from the specification's repository, and four common Markdown parsers, in JavaScript and Python. Each tool is deterministic, so we ran each once.
+
+- The five tools that produce links or graph edges found 0 of 3 relationships in the first bundle and 3 of 3 in the second.
+- The validator ignored a broken path inside the extension key and reported a broken body link.
+- The scanner reported neither kind of relationship. The document model kept all three extension keys, unchanged, through a read and write.
+
+We also asked a language-model agent with file and search tools, five times for each bundle, which requirements the design derives from. It answered correctly every time in both bundles. Without the body block it used about two tool calls on average; with it, about one. So "never reaches" holds for agents that only follow links, not for agents that search. We did not test other OKF tools, large bundles, or bundles where the IDs appear nowhere else. A tool that knows your producer's keys could read them. Check the tools you depend on.

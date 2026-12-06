@@ -13,7 +13,7 @@ When a tool that reads and writes your documentation releases often, test each n
 
 ## What happened
 
-Our traceability tool reads and writes the frontmatter of our documentation and checks it. It sometimes releases several versions in one day; on one day there were three. Copying each release in by hand left us behind. Taking every release automatically had its own risk: the tool's main branch had at least one commit that was pushed with a failing test.
+Our traceability tool reads and writes the frontmatter of our documentation and checks it. When we first set up the gate, it sometimes released several versions in one day; on one day there were three. The pace then rose. When we counted its change log later, it had published about 260 versions in 16 days, with a release on every one of those days: a median of 13 a day and at most 50. Copying each release in by hand left us behind. Taking every release automatically had its own risk: the tool's main branch had at least one commit that was pushed with a failing test.
 
 ## What we did
 
@@ -61,3 +61,5 @@ If the tool releases rarely, read each release note and upgrade by hand. If the 
 ## How we know
 
 The gate is `reasoned`: we designed it from the release pace and the failing commit we saw upstream, and we have not counted how many releases it held back. The bundle left behind by the updater is `experienced`: it happened once, and the single list of bundles is our fix.
+
+Two parts are measured, once each, from records. The release pace above is a count of the tool's change-log headings. How the job took releases comes from the commits it made: about 170 installs, all but 4 on the day the version was released and those 4 on the next day. Most installs moved one version forward. About 40 moved two to eight versions at once, and about 90 of those versions were never installed on their own. The job does not keep a record of each run, so we cannot tell how many of those skips came from the gate and how many came from several releases landing within one 15-minute interval.

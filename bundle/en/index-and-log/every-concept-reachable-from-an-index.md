@@ -3,7 +3,7 @@ type: Practice
 title: Check that every concept is reachable from an index, and print the missing line
 description: The specification does not require an index, but a page no index links to is a page readers do not find. Make reachability from the root index a check, and have the check print the exact line to add and the index file to add it to.
 tags: [index, checks, agents]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -18,6 +18,8 @@ The [specification](https://github.com/open-knowledge-format/open-knowledge-form
 ## What happened
 
 Many of our pages are written or edited by coding agents. The mistakes that kept appearing were small and mechanical: a new page with no line in any index, a `type` outside our vocabulary, a relative path written from the wrong directory. We had written the rule down ("add the page to the index"). Written rules are not always read at the moment they matter, and a missing index line breaks nothing visible, so nobody noticed until someone looked for the page.
+
+Before the check, our how-to pages had no index file. The entry point was a reference table in the always-loaded instructions. Of about 150 how-to pages, about 60 were named in that table, and 5 (3%) were named in no other file at all. A reader could find those 5 only by searching for them.
 
 ## What we did
 
@@ -50,6 +52,14 @@ The same check fails on the other index problems we saw:
 - a root `index.md` without `okf_version`, which the specification says producers SHOULD include (OKF v0.3 §8.1)
 - an `index.md` below the root that has frontmatter, which the specification reserves for the root (OKF v0.3 §8)
 
+Since the check began, about 100 pages have been added to the checked bundles by hand, in about 85 commits. A further batch of about 130 generated pages arrived in one commit; we count it apart.
+
+- 95 of the hand-added pages (98%) were linked from an index in the same commit that added them, all from the nearest index, as the check asks.
+- The other 2 were linked by the next commit, less than a minute later.
+- 66 of the index lines (68%) were exactly the line the check prints. In the other 29, the writer had shortened or reworded the description (18), the title (1), or both (10). Those lines still pass, since the check asks for a link, not for the printed wording.
+
+Today the check reports no unreachable page in any checked bundle.
+
 The rule that writers follow when the check stops them is a table with the same messages and fixes, so the check and the text never disagree. See [let the checker write the line](../agents/let-the-checker-write-the-line.md) and [enforce with checks, not prose](../checks/enforce-with-checks-not-prose.md).
 
 ## What it costs, and when not to do it
@@ -60,4 +70,9 @@ If you generate your indexes from frontmatter, which the specification allows (O
 
 ## How we know
 
-This is experienced. The mistakes above happened repeatedly when agents wrote pages, and after the check began printing the exact line, the fix became copying that line. We did not count how often each mistake occurred before or after the change.
+We measured this in the version history of one repository kept by a small team.
+
+- Before: the how-to pages at the version immediately before the check, about 150, and whether each one's file name appeared in the entry table or in any other Markdown file. One count.
+- After: every page added to a checked bundle since the check began, about 230, and whether the same commit added an index line that links it. We treated "some index file in the bundle links the page" as reachable and did not follow the chain of indexes from the root. We compared each index line with the line the check would print for that commit. One pass over the history.
+
+We could not count how often the check stopped a writer before a commit. The check runs before a change is committed, and those runs leave no record. So the numbers show the result with the check in place, not how many mistakes it caught. The "before" numbers come from a different arrangement, a table instead of index files, so they are not a controlled comparison. We have not measured whether readers find pages more often. The other mistakes listed above, such as a type outside the vocabulary, are not counted on this page.

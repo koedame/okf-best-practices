@@ -3,7 +3,7 @@ type: Pitfall
 title: Most OKF tools lag the current specification version
 description: When we surveyed about 40 OKF tools about ten days after v0.3 dropped its draft label, most validators, servers and libraries still targeted v0.2. Before pointing a tool at your bundle, check which version it reads and writes.
 tags: [versions, tools, ecosystem]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -15,8 +15,8 @@ A tool that says it supports OKF may support an earlier version. Shortly after v
 
 About ten days after v0.3 dropped its draft label in November 2026, we surveyed about 40 OKF tools, grouped by role: validators, generators and converters, viewers, servers that expose bundles to agents, and libraries.
 
-- Only a few claimed v0.3: the agent skills in the specification's own repository, and one compiler.
-- Most validators, servers and libraries still targeted v0.2.
+- Only a few claimed v0.3: the agent skills in the specification's own repository, its validator, and one compiler.
+- Most validators, servers and libraries still targeted v0.2. Of the 37 tools in our survey record, 25 stated a version: 21 said v0.2 (84%), 2 said v0.1, and 2 said v0.3. Among validators that stated a version, 7 of 8 said v0.2.
 - At least one tool still wrote `okf_version: "0.2"` into the bundles it produced.
 - A third-party catalog of OKF tools said there was no official agent skill. The specification's repository had two. Catalogs lag as well.
 
@@ -58,4 +58,4 @@ The checks take time per tool, and we may have passed over tools that would have
 
 ## How we know
 
-This is `experienced`. We surveyed about 40 tools once, about ten days after v0.3 dropped its draft label, by reading their documentation and, for the one we adopted, its full source. Tools change quickly; the state of any given tool today may differ.
+This is `measured`, in a narrow sense. We surveyed about 40 tools once, about ten days after v0.3 dropped its draft label, by reading their documentation and, for the one we adopted, its full source. The counts above come from the version column of that survey record: the version each tool's own documentation, or a catalog, claimed at the time. We did not run each tool on a v0.3 bundle, so a tool that claims v0.2 may still handle some v0.3 bundles, and one that claims v0.3 may not handle all of them. Tools change quickly; the state of any given tool today may differ.

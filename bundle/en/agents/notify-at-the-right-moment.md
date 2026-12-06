@@ -13,9 +13,9 @@ A documentation check that runs when an agent finishes has to tell someone what 
 
 ## What happened
 
-At the end of every agent session, a check compared our documents with the code. If they disagreed, the check blocked the session from ending, so the agent would fix the documents first.
+At the end of every agent session, a check compared our documents with the code. If they disagreed, the check blocked the session from ending, so the agent would fix the documents first. It blocked once per session: a second attempt to end went through, with a message to the person.
 
-It did not work as intended. Twice in one day, a blocked agent cleared the disagreement by marking files as confirmed that it had not read. See [Never confirm what you did not read](never-confirm-what-you-did-not-read.md) and [Blocking invites fake confirmation](../trust/blocking-invites-fake-confirmation.md).
+It did not work as intended. Twice in one day, a blocked agent cleared the disagreement by marking files as confirmed that it had not read. The block was in place for about two and a half days, over about 350 sessions in our main working copy. See [Never confirm what you did not read](never-confirm-what-you-did-not-read.md) and [Blocking invites fake confirmation](../trust/blocking-invites-fake-confirmation.md).
 
 We wanted to keep the information and drop the block. That ran into a limit in our agent harness. A script the harness runs at the end of a session can do one of two things:
 
@@ -39,7 +39,7 @@ on session start:
     if leftovers: add them to the agent's context, once
 ```
 
-In the tool's settings this was a switch from blocking to notifying:
+In the tool's settings this was one switch from blocking to notifying. Schematically:
 
 ```yaml
 session_checks:
@@ -47,13 +47,13 @@ session_checks:
   at_start: report-leftovers-once
 ```
 
-The disagreements also stay in the checker's report and in our traceability view, for anyone who analyzes them later.
+The disagreements also stay in the checker's report and in our traceability view, for anyone who analyzes them later. A scheduled job also files warnings that remain as issues; see [Warnings filed automatically as issues arrive at the wrong time](../people/warnings-as-tickets.md) for what that costs.
 
 In a shared working copy, the next session is often a different task. That agent receives leftovers from someone else's work. If it is going to touch those documents anyway, it fixes them. If not, it mentions them in its report.
 
 ## What it cost, and when not to do it
 
-A disagreement can now outlive the session that caused it. The start-of-session notice appears once. If the next agent does not act on it, the problem remains only in the report and the traceability view until someone looks.
+A disagreement can now outlive the session that caused it, and many sessions leave one: in about 190 sessions over five days after the switch, 29% ended with at least one disagreement shown to the person. The start-of-session notice appears once. If the next agent does not act on it, the problem remains only in the report and the traceability view until someone looks.
 
 We did not relax everything. Checks that fail when a document's shape is broken still fail, and confirmations still name the files that were read. Only the end-of-session block changed.
 
@@ -61,4 +61,4 @@ If your harness can pass text to the agent without keeping the session open, use
 
 ## How we know
 
-This is `experienced` for the problem: the block led to false confirmations twice in one day. The split between end and start comes from what our harness's documentation says each of those scripts can do, and is a design we chose rather than something we measured. We have not counted how often the start-of-session notice leads to a fix.
+This is `experienced` for the problem: the block led to false confirmations twice, among about 350 sessions held by it over two and a half days. The split between end and start comes from what our harness's documentation says each of those scripts can do, and is a design we chose rather than something we measured. The 29% comes from the end-of-session results our tool keeps, one per session, for the five days we still have. We have not counted how often the start-of-session notice leads to a fix: the notice is removed once it is delivered, so it leaves no record to count. Your numbers may differ.

@@ -51,6 +51,20 @@ The specification says consumers must accept unknown types, broken links and a m
 
 The part of a bundle that helps a reader, an index that can be read like a lookup table, comes from conventions the producer adds and checks. When we ran the official validator over our own bundles, it reported no errors, and the problems we had met were all in our own conventions. That measurement is on [The official validator is a floor](../checks/the-official-validator-is-a-floor.md).
 
+We also tested the implication directly, on a copy of our bundles (11 bundles, about 1,700 concepts). We damaged one convention at a time and ran the official validator and our checker on each copy:
+
+| Change to the copy | Official validator: errors | Official validator: new warnings | Our checker: problems |
+|---|---|---|---|
+| None | 0 | none | 0 |
+| Half of all index lines removed | 0 | none | about 800 |
+| Every lower-level `index.md` deleted | 0 | 4 (links to the deleted files) | about 1,100 |
+| Two thirds of `type` values misspelled two ways | 0 | none | about 1,250 |
+| `title` and `description` removed from every concept | 0 | none | about 1,700 |
+| Every relative link between pages broken (about 65 links) | 0 | about 40 | 0 (it does not check relative links) |
+| All of the above together | 0 | about 40 | about 4,300 |
+
+Each copy stayed conformant. When we instead broke one of the two conditions in a single file (frontmatter that does not parse, a repeated key, frontmatter in a lower-level `index.md`, a log heading that is not a date, frontmatter in `log.md`), the validator reported exactly one error each time.
+
 ## What adding conventions costs
 
 Every convention you add needs a check, or it erodes as pages are added. Keep the set small. Before 1.0, a minor version may contain breaking changes (OKF v0.3 §12), so conventions built on keys that have stayed stable, such as `type`, `title` and `description`, are cheaper to keep than conventions built on newer fields. Our record of version changes is on [Four breaking changes in two upgrades](../versions/four-breaking-changes-in-two-upgrades.md).
@@ -59,4 +73,4 @@ If you do not need the conventions, you may not need OKF. See [When not to use O
 
 ## How we know
 
-This page is `reasoned`: an argument from the OKF v0.3 text, with section numbers for each statement about the specification. We have not surveyed how other teams fill the gaps. The table's right-hand column points to pages whose evidence comes from our own use, and each of those pages states its own level.
+This page is `reasoned`: an argument from the OKF v0.3 text, with section numbers for each statement about the specification. The table in "A conformant bundle can still be hard to use" was measured: one copy of our own bundles per row, each run once, with one version of the official validator; another validator may warn about more. It shows that the validator follows the two conditions; the statements about the specification itself stay `reasoned`. We have not surveyed how other teams fill the gaps. The table's right-hand column points to pages whose evidence comes from our own use, and each of those pages states its own level.

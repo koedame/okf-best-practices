@@ -1,9 +1,9 @@
 ---
 type: Practice
 title: Run a check only where it is usually right
-description: A staleness check across all pages was right about one warning in ten when we sampled it. We kept the same mechanism but pointed it at 11 configuration files and the 17 design pages that describe them, where a change to the file nearly always means the page needs reading.
+description: A staleness check across all pages was right about one warning in ten when we sampled it. We kept the same mechanism but pointed it at 11 configuration files and the 17 design pages that describe them. There, about one stamp in three came with an edit to the page, about five times the rate across all pages.
 tags: [checks, staleness, scope]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -61,9 +61,12 @@ The rest of the documentation is still checked for staleness, but by a separate,
 - **Someone has to choose the scope and keep it current.** A new configuration file is outside the check until it is added to the list.
 - **Pages outside the scope can go stale without any block.** That is the trade: fewer false alarms, and nothing forces those pages to be read.
 - **The scoped check is still strict.** Any change to a listed file blocks until the page is stamped, even when the change is irrelevant. We accept that because the stamp is cheap when nothing needs fixing: read, confirm, record.
+- **A file that many pages name is noisy even inside the scope.** Our container definition file is in the sources of five design pages. When it alone changed, the page text was edited in only 14 to 19% of the stamps. Files named by one to three pages were followed by an edit in about half of them. If one file feeds many pages, consider splitting what each page claims about it.
 
 Do not narrow a check that is already usually right. If your sample says most warnings are real, the whole bundle is the right scope.
 
 ## How we know
 
-The one-in-ten figure is measured: a five-month replay over about 220 pages, one random sample of 40 warnings. Your documents will differ; sample your own warnings before deciding. The narrowing itself is experienced: we moved to the 11-file scope and have run it since, but we did not repeat the sample on the narrowed scope, so we have no precision figure for it. For where `sources` and other trust fields are worth writing at all, see [Trust fields where they pay](../trust/trust-fields-where-they-pay.md).
+The one-in-ten figure is measured: a five-month replay over about 220 pages, one random sample of 40 warnings. Your documents will differ; sample your own warnings before deciding. We measured the narrowed scope later, from the commit history of about two and a half weeks, about 370 commits that touched the design pages. We counted every stamp, meaning every time a page's recorded hash for one of its configuration files changed, about 890 in all. A stamp is the moment the scoped check made someone read the page. In 34% of them the same commit also changed the page's text, and in 41% the text had changed at some point since the previous stamp. Across all pages, the comparable figure was the 7% lower bound above, so the narrowed check is followed by an edit about five times as often.
+
+That is better, but it is not "usually" in the sense of "usually leads to an edit": most stamps still end with the page unchanged. What we could not measure is whether the reading was needed, which is what the scoped check actually asks for; nobody judged a sample of stamps by hand. The edit counts include edits made for other reasons, and the scope changed a little during the period. For where `sources` and other trust fields are worth writing at all, see [Trust fields where they pay](../trust/trust-fields-where-they-pay.md).

@@ -3,7 +3,7 @@ type: Pitfall
 title: Parallel writers give two files the same sequence number
 description: When several writers each list the directory and take the next free number, two records end up with the same number under different file names, and no OKF validator notices. Make your own checker fail on duplicate numbers and name every file involved.
 tags: [links, naming, agents, checks]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -16,6 +16,17 @@ Numbered file names such as `0031-cache-policy.md` are a convention of yours, no
 Our decision records are named `NNNN-short-title.md` and are cited by number in other pages, in commit messages and in conversation. Several writers add records at once: people, and coding agents working on separate tasks in parallel. Each writer listed the directory in its own working copy, took the highest number, and added one.
 
 Two writers working at the same time saw the same highest number. Because their titles differed, their files had different names, so neither branch conflicted with the other when it was merged. We found two records with the same number sitting side by side.
+
+When we later walked the whole history of the main branch, the same thing had happened four times, covering nine numbers:
+
+| Where | Numbers | How long it stayed |
+|---|---|---|
+| Decision records, early on | 1 | about 10 hours |
+| Decision records, two changes landing together | 1 | renumbered by the second writer within seconds |
+| Decision records | 1 | about six and a half months, until the check below found it |
+| Traceability documents, one bulk move | 6 at once | renumbered about a minute later |
+
+The long-lived one is the case that matters: nothing reported it for months, until a check looked for it.
 
 [The specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) has no reason to object. A concept's ID is its path in the bundle without `.md` (OKF v0.3 §2), and two different file names are two different, valid concepts. The collision exists only in our convention, which is the one people use when they write "see decision 31".
 
@@ -50,4 +61,4 @@ If nobody cites your files by number, you do not need sequential numbers at all,
 
 ## How we know
 
-Experienced. We found one duplicated number in the decision records, traced it to writers numbering from their own working copies, and added the check. The traceability tool's documentation describes the same collision between parallel branches. We have not counted how often the check has fired since.
+Measured, on one repository. We walked every commit on the main branch and, for each numbered directory (about 85 of them, about 1,200 numbered files today), recorded every stretch of history where two files shared a number. That gave the four events in the table. Since the check was added, no duplicate decision-record number has reached the main branch. We could not count how often the check stopped a branch before it merged, because a failed check on a branch leaves nothing in the history, and our test logs cover only the last few days. On a copy of the bundle, we also added a second record with an existing number: the official validator reported nothing, and our checker failed and named both files. Your rate depends on how many writers add numbered files at the same time.

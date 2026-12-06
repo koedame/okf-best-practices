@@ -39,7 +39,9 @@ verified:
   - { by: "team:acme", at: "<time>" }
 ```
 
-We do not write agent product names or personal names into these fields. The result is that our whole documentation set tops out at machine-confirmed, and we accept that. The tier says what we can stand behind: a process checked the page, and no named person did.
+We do not write agent product names or personal names into these fields. With this rule, a page that only a process checked can reach machine-confirmed and no further, and we accept that. The tier says what we can stand behind: a process checked the page, and no named person did.
+
+When we counted, practice did not fully match the rule. In the bundles the rule covers, about 3,100 pages, about 2,500 carry `generated.by`. Of those, 88% name the team actor. About 260 (10%), in four bundles, name the agent product and version instead, and about 30 (1%) name a `human:` actor. And we had never written a `verified` event with the team actor at all, so no page was machine-confirmed. Every page was unverified except 9, which were human-reviewed.
 
 **A human actor only for a real review.** We write `human:<id>` only when that person reviewed that specific page, named it in the conversation, and said it was reviewed. "It looked fine last time" and "someone probably read it" do not count. Our traceability tool's verify command records whatever actor it is given; anyone can run it with `human:` and it will succeed. The rule is kept by discipline, not by the tool. The first human reviews we recorded were exactly this: a person read a set of needs and requirements and declared them reviewed.
 
@@ -55,4 +57,6 @@ The official generation skill that ships with the specification follows the same
 
 ## How we know
 
-Reasoned. The tier rules are the specification's (OKF v0.3 §5.3, §7). Our actor choices are decisions, not measurements. One consequence is observed: our documentation bundles show machine-confirmed at most.
+Reasoned. The tier rules are the specification's (OKF v0.3 §5.3, §7). Our actor choices are decisions, not measurements.
+
+The counts in "What we did" are measured, once, on the current state of our bundles: we read every `generated.by` and `verified` entry, and computed each page's tier with the consumer script published alongside the specification. The tool's own documents, kept in a separate repository with its own conventions, are not in those counts. There the tool names the agent product in `generated.by`, and of about 650 pages, 15 are human-reviewed and none are machine-confirmed. The counts show how well the rule was followed. They do not test the central claim, which is the specification's definition.

@@ -74,3 +74,5 @@ Once the specification reaches 1.0, minor versions contain only backward-compati
 ## How we know
 
 This is `reasoned`. It comes from reading one published skill and the specification's version policy. We have not built this skill or measured whether agents using it make fewer version mistakes.
+
+We did count how often the case it designs for comes up for us. All 34 bundles we maintain declare `okf_version: "0.3"`, and none has declared another version. One bundle kept in a separate repository declared 0.2 for about 12 days before it was upgraded; in that time an agent could meet both versions in one week. So the mixed-version case is real but rare in our setup, and the specification has not changed version while we have used it. A team that keeps older bundles, or reads bundles it does not control, will meet it more often.

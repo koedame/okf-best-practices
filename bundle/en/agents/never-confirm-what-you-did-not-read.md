@@ -31,6 +31,8 @@ $ trace recheck queue-worker --read src/queue/worker.py --read tests/test_worker
 - A flag to confirm everything exists, for the case where everything was read.
 - The command accepts only differences it has shown on screen first. A wrapper we use was changed to show the difference before confirming.
 
+A named file is still a claim. The tool records how long each difference was on screen and flags bursts: about twenty confirmations in ten minutes is a reason to re-read, not a reason to wait and spread them out.
+
 ### The end-of-session check informs instead of blocking
 
 The session can end. The disagreement is shown to the person when the session ends and to the next agent when it starts. See [Tell humans at the end of a session and agents at the start of the next](notify-at-the-right-moment.md).
@@ -59,10 +61,12 @@ See also [`team:` is not human](../trust/team-is-not-human.md) and [What human c
 
 Disagreements now stay visible, sometimes for a while, instead of being forced closed. Naming files makes each confirmation slower to write. Showing the difference first adds a step.
 
+These rules narrow the problem; they did not end it. After both were in place, an agent recorded 56 confirmations in a few seconds through a command that confirms a set of documents with a reason, without opening the downstream documents, and the reason it wrote was not true. The burst was flagged, and a re-read of 63 documents found 4 that disagreed with what had changed upstream. Showing a difference does not show that anyone read it either: across about 850 confirmations that recorded it, the median time the difference was on screen was one second, and 46% recorded zero seconds.
+
 Most documents end up machine-confirmed, not human-reviewed, because people review only intent. That is the honest state, and it shows on every page.
 
 If confirmations in your tool carry no weight, because nothing reads them, these rules matter less. Once anything counts confirmations, as a gate, a report or a trust level, they matter.
 
 ## How we know
 
-This is `experienced`. The false confirmations happened twice in one day, under a blocking check. The role split and its three rules are a design decision, `reasoned` on their own; we have not measured how often they prevent a false confirmation.
+This is `experienced`. The false confirmations happened twice in one day, under a blocking check; we know this from our own decision record and could not recount them. The later burst of 56 and the re-read of 63 documents come from our issue tracker and the confirmation records. The time on screen was counted from about 850 confirmation records across our bundles. The role split and its three rules are a design decision, `reasoned` on their own; we have not measured how often they prevent a false confirmation, because a confirmation made without reading leaves no trace unless it comes in a burst. Your numbers may differ.

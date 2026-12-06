@@ -19,7 +19,9 @@ So a team that invents `status: proposed` or `status: in-review` has not added a
 
 ## What we did
 
-**Three values only.** Our traceability documents never carry a fourth value. A proposal that has not been decided gets an extension key instead:
+**Three values only.** Our traceability documents are not supposed to carry a fourth value. When we counted, one page did, out of about 2,500 pages with a `status`: `status: superseded`, on a note whose job was done. The consumer script published alongside the specification left it out when narrowing to current knowledge. The specification's validator warned about it. Our own tool's checker reported nothing, so the page dropped out quietly.
+
+A proposal that has not been decided gets an extension key instead:
 
 ```yaml
 ---
@@ -34,6 +36,8 @@ x-acme-awaiting-review: true
 The page stays visible to every OKF consumer as a draft, and our own tools can find proposals by the extension key.
 
 **Lenient with draft, strict with stable.** Our traceability tool checks each document against the project's rules (required sections, links to upstream documents, test coverage). For a `draft` document, a rule violation is a warning, even when the rule is an error-level rule. It shows in the lists but does not stop the build. When a person reviews the document and records the review, the tool sets it to `stable`, and from then on the same violations are errors.
+
+In our bundles, the leniency has not yet mattered. In a copy, we switched all of about 2,100 draft pages in 21 bundles to `stable` and ran the checker again. Errors stayed at 2 and warnings rose from about 80 to about 150: every error-level rule was already met, so no error had been held back as a warning. The mechanism itself works as described. When we raised every rule to error level in five bundles, the pages as they were (mostly draft) gave no errors, and the same pages set to `stable` gave about 190.
 
 | Status | Rule violations | Who moves it |
 |---|---|---|
@@ -57,4 +61,6 @@ If you do not run rules against your pages, the draft-versus-stable strictness d
 
 ## How we know
 
-Reasoned. These are design rules built on the specification's definition of `status` (OKF v0.3 §5.4). We did not measure what a custom status value did to a consumer; we avoided it because the specification says what happens.
+Reasoned. These are design rules built on the specification's definition of `status` (OKF v0.3 §5.4).
+
+Two parts are measured. We counted `status` values across about 3,750 pages in our bundles and in the version history of their status lines (about 380 additions); two values outside the three ever appeared, and one is still there. We ran the specification's consumer script and validator, and our own checker, on the bundle that has it, once each. That is one example, not a measure of how often custom values cause harm. We also ran the draft-to-stable switch above once on copies of our bundles. The result depends on a project's rules: ours put most rules at warning level, so a project with more error-level rules will see the leniency matter more. The central claim, that a custom value hides a page from consumers, remains the specification's rule, confirmed by that one example.

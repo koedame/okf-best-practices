@@ -54,7 +54,7 @@ That split is not in the specification. It exists so a reviewer can tell from a 
 
 ## A contrast from the same repository
 
-Not all of our pages follow this. A library of about 1,000 reference cards uses plain keys such as `id` and `name`, written before we adopted OKF and read by a script of their own. The official validator reports each of those keys as an informational finding (about 1,100 of them). We left them, because rewriting the cards' frontmatter was not worth the risk to the script that reads them ([Add keys without breaking existing ones](../frontmatter/add-keys-without-breaking-existing-ones.md)). They are valid OKF. They are also exactly the keys a future version could collide with.
+Not all of our pages follow this. A library of about 1,000 reference cards uses plain keys such as `id` and `name`, written before we adopted OKF and read by a script of their own. The official validator reports one informational finding per card, about 1,000 in all, covering about 7,300 uses of plain keys. We left them, because rewriting the cards' frontmatter was not worth the risk to the script that reads them ([Add keys without breaking existing ones](../frontmatter/add-keys-without-breaking-existing-ones.md)). They are valid OKF. They are also exactly the keys a future version could collide with.
 
 ## What it costs, and when not to do it
 
@@ -68,4 +68,6 @@ If you have existing frontmatter with plain keys that other scripts read, you do
 
 ## How we know
 
-This is an argument from the specification, not a measurement. We designed our tool this way from the start, so we have no "before" to compare with. The collision risk is something the specification rules out for `x-` keys; we have not seen a collision with a plain key happen. The key count and the reference-card count come from our own interface list and a validator run.
+This is an argument from the specification, not a measurement. We designed our tool this way from the start, so we have no "before" to compare with. The collision risk is something the specification rules out for `x-` keys; we have not seen a collision with a plain key happen. The key count comes from our own interface list.
+
+The reference-card figures are measured: we ran the official validator once over every bundle we keep. The bundles our tool writes, about 3,400 pages, produced no findings for plain keys. The cards produced one finding each, about 1,000, for about 7,300 uses of 8 plain key names. None of those names is a top-level key the specification defines today, although one, `id`, is already used inside `sources` entries (OKF v0.3 §5.1). That shows the state of our bundles, not the central claim, which is about what a future version may do.

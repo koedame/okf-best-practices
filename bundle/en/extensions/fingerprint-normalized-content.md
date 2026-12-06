@@ -3,7 +3,7 @@ type: Practice
 title: Fingerprint the normalized content, not the raw file
 description: Build a page's fingerprint from type, title, description and a normalized body, so whitespace, line endings, link edits and generated sections do not count as change. A raw-file hash flags edits that changed no meaning and makes every downstream page look stale.
 tags: [extensions, fingerprints, staleness]
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -24,6 +24,8 @@ With a hash of A's raw bytes, all of these would flag B:
 - someone confirming A without changing a word of it.
 
 None of them changes what B relied on.
+
+We counted how often this happens in practice. We took every commit that modified a traceability document in two repositories, about 8,700 modifications in one and about 7,200 in the other, and computed the document's fingerprint before and after each one. A raw-file hash changes on every modification by definition. The normalized fingerprint stayed the same in 69% and 70% of them. Weighted by how many documents link to each changed document, 52% and 66% of the re-checks a raw hash would have raised were avoided. Almost all of these modifications touched only frontmatter outside the four parts (links, trust records, tool bookkeeping); the rest were whitespace and blank lines in the body, or the generated section. Line endings alone never changed in either history.
 
 The specification draws the same line for `generated.at`: it marks the last meaningful change to the content, and changes to whitespace, formatting or link repair do not update it ([OKF v0.3 §5.2](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). A fingerprint should follow the same rule.
 
@@ -73,4 +75,6 @@ Have only one fingerprint mechanism per job. We once had two that did the same t
 
 ## How we know
 
-This is a design decision, reasoned from what we wanted the fingerprint to detect and from the specification's definition of a meaningful change. We did not run a comparison against raw-file hashes. The CRLF part has some experience behind it: a round-trip test on real bundles found that our writer turned CRLF files into LF on every write ([Keep every byte you did not touch](preserve-what-you-did-not-touch.md)).
+Measured. The design started as reasoning from what we wanted the fingerprint to detect and from the specification's definition of a meaningful change. The comparison against raw-file hashes above was run once on each of two repositories' full histories. It applies today's normalization rule to every past version, and it weights by today's links, not the links at the time of each commit. "No change of meaning" here means only that the change fell outside the four parts; if a key outside them carries meaning for your readers, some of those modifications were real changes. The share depends on how much bookkeeping your tools write into frontmatter: a bundle whose frontmatter rarely changes will see a smaller gap.
+
+The CRLF part rests on experience rather than this count: a round-trip test on real bundles found that our writer turned CRLF files into LF on every write ([Keep every byte you did not touch](preserve-what-you-did-not-touch.md)).

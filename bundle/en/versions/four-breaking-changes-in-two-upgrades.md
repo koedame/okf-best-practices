@@ -51,7 +51,7 @@ None of this breaks the rules. Before 1.0, a minor version may contain breaking 
 Some of our bundles were written to v0.2, and we moved them to v0.3.
 
 - **We pinned the version.** Each bundle's root `index.md` declares `okf_version: "0.3"`, and our checker fails if the value is different. Raising it is a deliberate change.
-- **We kept frontmatter to three keys.** Our pages carry `type`, `title` and `description`. None of the four breaking changes touched them, so most pages needed no edit when the version changed.
+- **We kept hand-written frontmatter to three keys.** Pages that people and agents write by hand carry `type`, `title` and `description`. None of the four breaking changes touched them, so those pages needed no edit when the version changed. Pages that our traceability tool writes also carry `generated` and `sources`, so the changes could reach them.
 - **We reread the vocabulary at each upgrade.** When the version goes up, we review our type list and required keys against the new text.
 - **We record the commit, not only the version number.** On the day v0.3 dropped its draft label, the sentence defining keywords such as MUST and SHOULD was also removed from the text. The specification says that after a version is released, a change to its normative text requires a new version (OKF v0.3 §12). Whether that edit counts was not explained. Recording the commit you read makes the question answerable later.
 
@@ -73,3 +73,5 @@ If your pages use only `type`, `title` and `description`, the four changes would
 ## How we know
 
 This is `experienced`. We moved our own bundles from v0.2 to v0.3. The list of four changes is taken from the specification's change sections (OKF v0.3 Appendix B.1 and §13.1), not from our own count. The v0.3 dates come from the specification repository's public commit history.
+
+One part is measured: how many of our pages the v0.2 to v0.3 changes can reach. Across about 4,200 pages, we counted once which ones use a path field without a leading `/` or carry a `verified` event. About 830 (20%) do, almost all in two bundles that our traceability tool writes. About 500 (12%) use no specification key beyond `type`, `title`, `description` and `tags`. None of our relative paths resolves today only from the bundle root, so none is left in the v0.2 reading. These are counts of pages the changes could reach, taken after the upgrade. We did not reconstruct how many pages needed an edit at the time; the one upgrade commit we checked changed six files, one of them a page.

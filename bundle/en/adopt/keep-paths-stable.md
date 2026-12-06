@@ -3,7 +3,7 @@ type: Practice
 title: Keep file names and locations when you migrate
 description: A concept's ID is its path, and other files already point at your pages by path. Migrate by adding frontmatter and an index line, not by moving or renaming files.
 tags: [adoption, migration, paths]
-x-okfbp-evidence: anticipated
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -13,9 +13,9 @@ Migrate a page by adding frontmatter and one line in an index. Do not move it or
 
 ## What happened
 
-Before we migrated about 360 pages, we looked at what pointed at them. Our agent instruction files, rule files and scripts referred to documentation pages by path. Decision records were named with a number, and that number was the target of about 190 references.
+Before we migrated about 360 pages, we looked at what pointed at them. Our agent instruction files, rule files and scripts referred to documentation pages by path. Decision records were named with a number. There were about 190 of them, and about 140 were cited from outside their own folder: about 1,200 mentions in about 390 files, many of them by number alone.
 
-A migration is a tempting moment to tidy up: group pages into a cleaner hierarchy, drop number prefixes, make names consistent. We expected that every move would break some of those references, and that a missed one would only show up when someone followed it.
+A migration is a tempting moment to tidy up: group pages into a cleaner hierarchy, drop number prefixes, make names consistent. We expected that every move would break some of those references, and that a missed one would only show up when someone followed it. We did not move anything. Later we measured what a move would have cost; the numbers are below.
 
 ## What we did
 
@@ -49,4 +49,11 @@ Restructure during migration only if you have few incoming references and can fi
 
 ## How we know
 
-Anticipated. We did not move files and count the breakage; we avoided it. The count of about 190 references to numbered decision records comes from a search. The rule that a concept's ID is its path is in the specification (OKF v0.3 §2), as is the deprecated-stub rule for moved concepts (OKF v0.3 §5.4).
+We avoided the breakage during the migration, so we never paid it. Later we measured it on today's files, in a copy, without moving anything in the real repository.
+
+- **What points at the pages.** We took the about 450 pages in the first four directories we migrated and searched the whole repository for references to each: a path, a file name, or a link. Every page had at least one incoming reference. There were about 2,500 references, a median of 2 per page, 11 at the 90th percentile and about 130 for the most cited page. About 2,000 were paths written in other files (Markdown, scripts, configuration), about 440 were index links and 50 were relative links in page bodies.
+- **What a checker would notice.** Our checker verifies index links and links written from the bundle root. 82.3% of the references were of other kinds, and 60% of the pages had at least one such reference. A move would break those without any check failing.
+- **A simulated tidy-up.** Dropping the number prefix from the about 220 decision records that exist today would break about 390 references, and about 170 of them would not be reported by our checker.
+- **What the migration actually changed.** In the migration commits, 0 files were renamed and 0 body lines were deleted.
+
+The counts are for one repository and depend on how much of your tooling refers to pages by path. They count references by text, so a few may be mentions of a name rather than links. The rule that a concept's ID is its path is in the specification (OKF v0.3 §2), as is the deprecated-stub rule for moved concepts (OKF v0.3 §5.4).

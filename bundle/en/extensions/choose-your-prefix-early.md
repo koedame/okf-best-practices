@@ -3,7 +3,7 @@ type: Pitfall
 title: Renaming an extension prefix means rewriting every page and every tool
 description: We named our first extension key after a repository and renamed it to the organization two days later, which touched 17 pages, the checker and its tests. Pick the producer name in x-<producer>-<name> once, before the first page carries it.
 tags: [extensions, frontmatter, naming]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -45,7 +45,9 @@ The rules we follow:
 
 - **The producer part names who produces the bundle.** An organization, a team, or a tool with a stable name. Not a repository, a folder, or a project codename that may be renamed or merged.
 - **One producer name per producer.** If the `team:` actor says `acme`, the keys say `x-acme-…`. A reader can then see that the key and the actor come from the same place.
-- **Decide before the first page carries the key.** The cost of a rename is one edit per page that carries the key, plus every tool and test that names it. Our count was 17 pages; a key on every page of a 1,000-page bundle would be 1,000 edits.
+- **Decide before the first page carries the key.** The cost of a rename is one edit per page that carries the key, plus every tool and test that names it. Our count was 17 pages. The prefix of our traceability tool, which arrived about two weeks before we counted, is already on about 2,700 files in one repository (about 16,000 lines) and about 650 in another.
+
+A half-done rename is worse than none, and it fails quietly. On a copy of the tool's own documents, we renamed the prefix in the pages only and left the tool unchanged. Before the rename, the tool's lint reported 0 errors and named about 180 documents in its findings. After it, the lint still reported 0 errors, but named 1 document: the tool no longer recognized any of the pages as its own. The only sign was about 530 warnings from the test side, saying that tests pointed at document IDs the tool did not know.
 
 The specification only recommends the form: "Producers SHOULD name their own keys `x-<producer>-<name>`", and it promises that future versions "will not define keys that start with `x-`" (OKF v0.3 §4.1). What counts as the producer is left to you.
 
@@ -59,6 +61,6 @@ A rename also has a quieter cost that we did not pay: tools outside your control
 
 ## How we know
 
-This happened to us once, at small size. We counted the pages and files in the rename commit. We did not measure anything about larger bundles; the "one edit per page" cost is arithmetic, not an observation.
+Measured. The rename happened to us once, at small size, and we counted the pages and files in that commit: 22 files changed. The size of a rename today is a count of the files and lines that carry our traceability tool's prefix, taken once from version control. The half-done rename was run once, on a copy, with the tool's lint before and after. We did not carry out a full rename at today's size, so we have no figure for the time it would take.
 
 A related problem bit us later, when the same hash key and another tool's fingerprint ended up doing the same job: see [One fingerprint mechanism, not two](../staleness/one-fingerprint-mechanism.md). For why a `team:` actor never counts as human review, see [team: is not human](../trust/team-is-not-human.md).

@@ -43,7 +43,19 @@ how-to/old-notes.md: frontmatter is not a YAML mapping (line 3: mapping values a
 how-to/purge-cache.md: frontmatter is missing description
 ```
 
-A page with no frontmatter needs the whole block. A page with frontmatter but no `type` needs one line. A page whose YAML does not parse needs a syntax fix before anything else, and the specification requires frontmatter to parse as a YAML 1.2 mapping (OKF v0.3 §4). One generic "invalid frontmatter" message would send the writer looking in the wrong place. The checker's tests are named after these cases, so the tests double as the rule's specification; see [test names as specification](../checks/test-names-as-specification.md).
+A page with no frontmatter needs the whole block. A page with frontmatter but no `type` needs one line. A page whose YAML does not parse needs a syntax fix before anything else, and the specification requires frontmatter to parse as a YAML 1.2 mapping (OKF v0.3 §4). One generic "invalid frontmatter" message would send the writer looking in the wrong place.
+
+We broke one page five ways, each on its own copy of a bundle, and ran both our checker and the official validator:
+
+| What we broke | Official validator | Our checker |
+|---|---|---|
+| Removed the frontmatter | warning: not a concept | no frontmatter; add type, title and description |
+| Removed `type` | warning: not a concept (the same) | frontmatter has no type |
+| Broke the YAML | error: frontmatter does not parse | not a YAML mapping, with line and column |
+| Removed `description` | nothing | frontmatter is missing description |
+| Removed `title` | nothing | frontmatter is missing title |
+
+The validator is right by the specification: the last two pages are conformant. It also gives the first two cases the same message, though one needs a whole block and the other needs one line. The checker's tests are named after these cases, so the tests double as the rule's specification; see [test names as specification](../checks/test-names-as-specification.md).
 
 Some Markdown files are not concepts and should stay that way: a `README.md`, an instructions file for an agent. The specification lets them sit in a bundle without a `type` (OKF v0.3 §3.2). We list them in an exclusion table with a reason for each, so the checker skips them on purpose rather than by accident; see [exclusions need reasons](../adopt/exclusions-need-reasons.md).
 
@@ -58,3 +70,5 @@ Skip the rule if nobody reads your index, or if a generator writes your pages an
 ## How we know
 
 This is reasoned. We derived the rule from the specification's index format (OKF v0.3 §8) and enforced it with a check. We did not measure whether requiring descriptions changed how quickly people or agents found pages. In a related test, putting pages into the OKF shape did not change how many questions an LLM agent answered correctly; see [structure did not raise accuracy](../agents/structure-did-not-raise-accuracy.md). What the rule gave us is an index that every page appears in with a sentence that describes it.
+
+That part we counted. In our checked bundles, all of about 1,700 concept pages have a title and a description, and all of about 1,700 index lines to them carry a description. 96% of those lines repeat the page's description word for word; the other 4% were shortened or reworded when the line was written, so even with the key required, an index line can drift from its page. We found no large bundle without the rule to compare with: the traceability tool we use also requires both keys, so its pages have them too. The five failure messages above come from one run on copies.

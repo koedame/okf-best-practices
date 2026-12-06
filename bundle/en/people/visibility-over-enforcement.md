@@ -45,6 +45,8 @@ When to notify matters as much as whether to block. Tell a person when the sessi
 
 Showing instead of blocking means some problems stay open longer. A disagreement that used to stop a session can now sit in a list until someone reads it. You need a habit, or a scheduled job, that reads the list.
 
+We measured this cost for unlinked tests. Of the test files that existed when we stopped blocking, 92% were linked to a design. Of the roughly 220 test files added in the twelve days after, 20% were. About 170 new test files now sit with no link and no recorded reason. With the old check, the main branch would be red until every one of them was fixed. We have not yet set up the habit that reads the list, and the count shows it.
+
 Block anyway when:
 
 - the check is cheap, deterministic and almost never wrong, such as "this file is not valid YAML";
@@ -55,4 +57,4 @@ We wrote down how to return to blocking: change the one setting back and record 
 
 ## How we know
 
-Experienced: the fake confirmations happened twice, and the red main branch once, on the same day. We did not count how often a shown warning was later acted on.
+Experienced: the fake confirmations happened twice, and the red main branch once, on the same day. We then counted one effect of not blocking, from our version history: the share of test files linked to a design, before and after we stopped blocking unlinked tests. The before figure includes files linked in the effort around introducing the check, so the drop is not all caused by the switch. We did not count how often a shown warning was later acted on. Your numbers may differ.

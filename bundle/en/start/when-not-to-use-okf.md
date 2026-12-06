@@ -17,7 +17,7 @@ This page is `reasoned`. It argues from what OKF returned and cost in our own us
 
 In our test, an LLM agent answered 24 questions about as well with plain documentation as with OKF-shaped documentation: 23 of 24 in every condition, and the OKF shape used slightly more tokens. Those questions each asked for one fact that a distinctive word could find with grep. See [Structure did not raise accuracy](../agents/structure-did-not-raise-accuracy.md) and [OKF and search](../compare/okf-and-search.md).
 
-The implication: if your readers mostly ask questions that grep, a site search, or retrieval over embeddings already answers, adding types and indexes will not make those answers more correct. Retrieval and OKF work at different layers, and you can use both. We have not measured them against each other. See [OKF and RAG](../compare/okf-and-rag.md).
+The implication: if your readers mostly ask questions that grep, a site search, or retrieval over embeddings already answers, adding types and indexes will not make those answers more correct. Retrieval and OKF work at different layers, and you can use both. We have measured only one narrow part of the comparison, an index against keyword retrieval, and not retrieval over embeddings. See [OKF and RAG](../compare/okf-and-rag.md).
 
 ## You have few pages
 
@@ -44,4 +44,4 @@ Inside a bundle you adopt, not every field belongs on every page. When we put so
 
 ## How we know
 
-This page is `reasoned`. Each case follows from what OKF returned and cost in our use, or from the specification text, cited by section. We did not test OKF against a small documentation set or against a team that never reads its index. The measurements behind the first section, one run of 24 questions, are on the pages it links to.
+This page is `reasoned`. Each case follows from what OKF returned and cost in our use, or from the specification text, cited by section. We did not test OKF against a small documentation set or against a team that never reads its index. One cost we did count: in our migration, a page with no frontmatter gained typically 5 lines and a page that already had frontmatter gained 3, plus one line in an index, and about 340 Markdown files that a tool reads or writes in a fixed form had to be excluded through a table of 7 entries. Those per-page costs are the same for a set of a dozen pages; we did not separate the size of the checker from the other checks it runs. The cases above stay `reasoned`. The measurements behind the first section, one run of 24 questions, are on the pages it links to.

@@ -3,7 +3,7 @@ type: Practice
 title: Migrated and unmigrated pages can share a bundle
 description: A Markdown file without a type is not a concept and consumers skip it, so a half-migrated bundle stays conformant. Use that to migrate gradually, but keep the list of exceptions in your checker and delete it when the migration ends.
 tags: [adoption, migration, conformance]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -37,7 +37,7 @@ Two details mattered.
 reference-cards/cards/*.md
 ```
 
-Any card matching it passed without a `type`. When every card had one, we deleted the line and the cards became subject to the full check on the same day.
+Any card matching it passed without a `type`. When every card had one, we deleted the line and the cards became subject to the full check on the same day. It was the only pattern line the backlog ever held.
 
 **Removing the escape route.** When the backlog reached zero, we deleted the backlog file, the code that read it, and the helper command that moved a page out of it. A backlog that outlives the migration becomes the place new pages go to avoid the rules. With the code gone, a new page without frontmatter fails the check.
 
@@ -49,4 +49,15 @@ Any card matching it passed without a `type`. When every card had one, we delete
 
 ## How we know
 
-Experienced. We ran mixed bundles for six days across several directories and about 1,400 pages, counting the reference cards, with our checker running on every change. The behavior of typeless files is stated in the specification (OKF v0.3 §3.2, §11); our experience matched it. The migration itself is on [Migrate one directory at a time](migrate-one-directory-at-a-time.md).
+Measured, on a copy of our documentation: 11 bundles with about 1,700 concepts. We removed the frontmatter from a random 0, 10, 25, 50, 90 and 100% of the concepts, three different random selections at each level, and ran three programs on each copy: the official validator, the concept-listing script published next to it, and our checker.
+
+| Pages without frontmatter | Official validator: errors | Official validator: warnings about a missing `type` | Concepts listed by the scan script published with the specification | Our checker without a backlog | Our checker with the stripped pages in the backlog |
+|---|---|---|---|---|---|
+| 0% | 0 | about 340 (files excluded on purpose) | about 1,700 | 0 | 0 |
+| 10% | 0 | about 340 + 1 per stripped page | about 1,500 | 1 per stripped page | 0 |
+| 50% | 0 | about 340 + 1 per stripped page | about 840 | 1 per stripped page | 0 |
+| 100% | 0 | about 340 + 1 per stripped page | 0 | 1 per stripped page | 0 |
+
+The 25% and 90% levels followed the same pattern, and the three random selections gave identical counts at every level. The bundles stayed conformant at every level, as OKF v0.3 §3.2 and §11 say they should; the listing script listed fewer concepts; and the backlog was what kept our own rules from failing on every unmigrated page.
+
+The rest comes from the history of our backlog file: about 360 entries on the day we decided, zero six days later, about 1,400 pages including the reference cards, and one pattern line. These numbers are for our bundles and one version of the official tools; another validator may word or count its warnings differently. The migration itself is on [Migrate one directory at a time](migrate-one-directory-at-a-time.md).

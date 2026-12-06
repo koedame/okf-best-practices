@@ -11,7 +11,7 @@ x-okfbp-okf-version: "0.3"
 
 OKF does not replace Markdown. A concept is a Markdown file with YAML frontmatter that declares a `type` (OKF v0.3 §3.2, §4.1). What you gain over plain Markdown is a type on every page, an index of every directory, and the ability to check both by machine. What you pay is a line in an index for every page and a checker to run.
 
-We moved about 360 existing plain Markdown pages to OKF, one directory at a time, and have written new pages in OKF since.
+We moved about 360 existing plain Markdown pages to OKF, directory by directory, and have written new pages in OKF since.
 
 ## Where plain Markdown is better
 
@@ -59,13 +59,13 @@ This is the difference that mattered most to us. Before, "new pages need a summa
 
 ## Moving between the two is gradual
 
-A `.md` file with no frontmatter, or with no `type`, is not a concept. Consumers skip it, and it does not affect conformance (OKF v0.3 §3.2). So migrated and unmigrated pages can sit in the same bundle, and you can convert a directory at a time. See [mixed bundles are valid](../adopt/mixed-bundles-are-valid.md). We converted about 360 pages within a week, reading each page to write its description.
+A `.md` file with no frontmatter, or with no `type`, is not a concept. Consumers skip it, and it does not affect conformance (OKF v0.3 §3.2). So migrated and unmigrated pages can sit in the same bundle, and you can convert a directory at a time. See [mixed bundles are valid](../adopt/mixed-bundles-are-valid.md). We converted about 360 pages in one afternoon, six days after we decided to: 99% of them within about two and a half hours, with several work sessions running in parallel, each on its own directories. Until the last directory was done, converted and unconverted pages sat side by side without breaking anything.
 
 ## What it costs
 
-- **One index line per page, forever.** Every page you add or delete changes an index. Two of our indexes grew to about 220 and 230 lines, and one that lists about 1,000 reference cards is about 1,000 lines long. See [indexes grow](../index-and-log/indexes-grow.md).
-- **A checker to run and keep fast.** At about 1,700 pages our first checker took over four seconds a run, and it was called hundreds of times. See [make the checker fast](../checks/make-the-checker-fast.md).
-- **Breakage at the edges.** A size check that counted lines failed once frontmatter was added, and pages sent to a wiki showed their frontmatter as text. Both needed fixes in the tools around the bundle.
+- **One index line per page, forever.** Every page you add or delete changes an index. Two of our documentation indexes went from about 180 and 220 lines when the move finished to about 225 and 230 lines ten days later, and one that lists about 1,000 reference cards is about 1,000 lines long. See [indexes grow](../index-and-log/indexes-grow.md).
+- **A checker to run and keep fast.** At about 1,700 pages our first checker took 4.0 to 4.9 seconds a run. See [make the checker fast](../checks/make-the-checker-fast.md).
+- **Breakage at the edges.** A size check on one entry page failed once frontmatter was added, because it counted the frontmatter. Pages we send to a wiki would have shown their frontmatter as text, so we changed the sending tools first. Both were fixes in the tools around the bundle, not in the bundle (see [OKF and a wiki](okf-and-a-wiki.md)).
 - **No gain in answer accuracy** for questions that search already reaches.
 
 ## When to stay with plain Markdown
@@ -74,4 +74,4 @@ Stay with plain Markdown if nobody will read the indexes, nobody will run the ch
 
 ## How we know
 
-Experienced: we moved about 360 pages and have run the checker on every change since. The index line counts are measured. We did not measure reader time or find-rate before and after.
+Experienced, with some counts. The page count, the time the move took and the index line counts are measured from our history. The same day, we also added frontmatter to about 1,100 pages in other directories, most of them reference cards, which the "about 360" does not include. That the checker fails on the cases listed above is covered by its tests. How often it stopped a real change we cannot say: in the two days of test logs we keep, every failure of the bundle checks was a recheck fingerprint that needed updating, and none was a missing frontmatter, an unknown type, an unreachable page or a broken link. We did not measure reader time or find-rate before and after.

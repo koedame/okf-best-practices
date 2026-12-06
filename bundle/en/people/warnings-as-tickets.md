@@ -1,15 +1,17 @@
 ---
 type: Pitfall
 title: Warnings filed automatically as issues arrive at the wrong time
-description: Turning lint warnings into issues in an issue tracker filed them while a bundle was half-built, while a decision was still being discussed, and several times for the same kind. Hold filing while work is in progress, and file at most one issue per project at a time.
+description: Turning lint warnings into issues in an issue tracker filed them while a bundle was half-built, while a decision was still being discussed, and many at once for one project. Of 50 such issues, 21 had nothing left to fix when they were opened. Hold filing while work is in progress, and file at most one issue per project at a time.
 tags: [people, warnings, issue-tracker, automation]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
 # Warnings filed automatically as issues arrive at the wrong time
 
 A job that turns every lint warning into an issue in an issue tracker sounds like a way to make sure warnings get fixed. Ours filed issues about documents that were still being written, about decisions still being discussed, and about the same kind of warning several times. Each of those issues cost someone time to read and close.
+
+We measured this from the issue tracker: of 50 warning issues filed over about five days, 21 had nothing left to fix by the time they were opened, because other work had already cleared the warning.
 
 ## What happened
 
@@ -19,9 +21,23 @@ It filed in three situations where nobody wanted an issue:
 
 1. **While the bundle was being built.** Someone was creating documents and linking them in several steps. Halfway through, the bundle is full of warnings that the next steps will clear.
 2. **While a decision was being made.** A person and an agent were changing requirements together in a conversation. The documents were deliberately out of step with the code until the decision settled.
-3. **For the same kind of warning, many times.** Several issues were open for one kind of warning, describing one underlying state.
+3. **Many at once for one project, and the same kind again and again.** The job filed one issue per kind of warning, so a single run could file up to five issues for one project, and one project had up to nine open at once. One kind of warning on one project was filed nine times in about five days: each fix was followed by a new issue when the next change drifted.
 
-In all three, the warning was correct. The issue was not useful. A warning describes the state of the files; an issue asks a person to act. Those are not the same thing at every moment.
+In all three, the warning was correct (two issues came from a bug in the tool itself). The issue was not useful. A warning describes the state of the files; an issue asks a person to act. Those are not the same thing at every moment.
+
+## What we counted
+
+We took every warning issue the job filed across five projects in about five days, 50 in all, and read the comment each was closed with. 27 were fixed by the work done on that issue. 21 were closed with no change, because other work had cleared the warning before anyone opened the issue. 2 went away when the tool's bug was fixed.
+
+We also checked whether the project's bundle had a commit in the 30 minutes before each issue was filed. That is the same window as the activity rule below; we did not choose it after seeing the counts.
+
+| When the issue was filed | Issues | Nothing left to fix when opened |
+|---|---|---|
+| Within 30 minutes after a commit to that bundle | 14 | 11 |
+| At other times | 36 | 10 |
+| All | 50 | 21 (42%) |
+
+Issues filed while the bundle was being changed were mostly already moot by the time someone opened them. We never saw two issues open for the same kind of warning on the same project; the duplication was across kinds and over time. Applied to the same 50 issues, the one-issue-per-project, seven-day rule below would have filed 5, before counting any activity holds.
 
 ## What we did
 
@@ -47,10 +63,10 @@ skip_this_run(project) if any of:
 
 - **Warnings wait longer.** A real problem can sit for up to a week, or longer while a project stays active. For warnings that predict breakage, a week is too slow; make those a failing check instead (see [enforce with checks, not prose](../checks/enforce-with-checks-not-prose.md)).
 - **The flag can be forgotten.** A project left with the flag set files nothing. Whoever sets it should own removing it.
-- **Activity rules are guesses.** Thirty minutes and seven days were our choices, not measured optima.
+- **Activity rules are rough.** Thirty minutes and seven days were our choices. The count above supports a hold after recent commits, but we did not try other windows, and we have not yet measured the rules in operation: only one warning issue has been filed since they were added.
 
 Consider not filing issues for warnings at all. If the warnings are shown where people already look, in lint output, on a traceability page, at the end of a session, an issue adds a second copy that must be closed by hand. File issues only when a warning needs an owner and a due date. See [use the tooling to show problems before you use it to block work](visibility-over-enforcement.md).
 
 ## How we know
 
-Experienced: each of the three kinds of unwanted issue happened to us, and the rules above were added in response. We did not count how many unwanted issues were filed or how much time they cost.
+Measured: we counted 50 warning issues from one issue tracker, across five projects over about five days, and classified each by the comment it was closed with. We read every comment and corrected two that our first pattern had put in the wrong group. Issues filed during a discussion of a decision, the second situation above, cannot be told apart in the records, so that part is experienced. We did not measure how much time the unwanted issues cost, or how the rules perform now. Your numbers may differ.

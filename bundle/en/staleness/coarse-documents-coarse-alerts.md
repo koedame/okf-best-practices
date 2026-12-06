@@ -1,9 +1,9 @@
 ---
 type: Practice
 title: Coarse documents get informational drift notices, not warnings
-description: When we covered about 720 undocumented files with coarse module overviews, about 540 of them had changed about 2,100 times in the previous 30 days. Reporting every change as drift would have added a recheck to almost every task, so drift on coarse documents is informational and only detailed design pages block.
+description: When we covered about 720 undocumented files with coarse module overviews, about 540 of them had changed about 2,100 times in the previous 30 days. A replay of the next two weeks showed that drift warnings would have asked about 7 in 10 tasks for a recheck, and only about 2% of those rechecks came with an edit to the overview, so drift on coarse documents is informational and only detailed design pages block.
 tags: [staleness, drift, granularity]
-x-okfbp-evidence: anticipated
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -15,7 +15,9 @@ The alert a document raises when its code changes should match how detailed the 
 
 We wanted documentation to cover all of our code, not only the parts already described. Our traceability tool records, for each document, a fingerprint of the code it describes, and reports drift when that code changes. Most of the code had no document. Covering it in detail at once was out of reach, so we wrote coarse module overviews: one per feature area, stating its responsibility, entry points, boundaries and dependencies.
 
-Before turning on drift for those overviews, we counted how often their code changed. Of about 720 files that had no document, about 540 had changed in the last 30 days, about 2,100 changes in total. With drift as a warning, nearly every task that touched the code would have been asked to reread an overview and confirm it, spending people's time and agents' tokens on a page that almost never needed an edit.
+Before turning on drift for those overviews, we counted how often their code changed. Of about 720 files that had no document, about 540 had changed in the last 30 days, about 2,100 changes in total. With drift as a warning, most tasks that touched the code would have been asked to reread an overview and confirm it, spending people's time and agents' tokens on a page that almost never needed an edit.
+
+After two weeks with the overviews in place, we replayed the main branch to see what warnings would have cost. About 1,500 commits changed code. About 850 of them, 56%, touched a file owned by an overview, and they came from about 580 of the about 810 tasks behind those commits, 71%. Counting one recheck per overview per commit, that is about 2,600 rechecks in two weeks. In only about 50 of them, 1.9%, did the same commit change the overview's text. Over the whole two weeks the overviews' text changed about 100 times, about 4% of the rechecks a warning would have asked for.
 
 ## What we did
 
@@ -56,4 +58,6 @@ Fingerprints in frontmatter also become shared state when several agents work in
 
 ## How we know
 
-This is `anticipated`. The change counts were measured: about 720 undocumented files, about 540 of them changed, about 2,100 changes in 30 days, in one repository. The cost of rechecking on every change was a forecast from those counts. We set coarse drift to informational before running it as a warning, so we never paid that cost and cannot show its size.
+We measured it by replaying history, not by running the warning. The first counts were taken before we chose the alert level: about 720 undocumented files, about 540 of them changed, about 2,100 changes in 30 days, in one repository. Two weeks after the overviews went in, we replayed every commit on the main branch in that period, about 3,200 commits, and at each commit took the files every overview owned at that point. We counted the commits and tasks that touched an owned file, the rechecks a warning would have raised, and how many of those commits also edited the overview's text.
+
+Two limits. An edit in the same commit is a stand-in for "the recheck found something": nobody actually did the rechecks, so we cannot say how many would have ended in "no change needed". And we did not measure the time or tokens a recheck takes. The shares depend on how fast your code changes and how large your overview areas are.

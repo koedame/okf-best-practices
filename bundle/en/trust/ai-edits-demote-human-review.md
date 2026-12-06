@@ -3,7 +3,7 @@ type: Practice
 title: When an agent rewrites a page, the human review becomes history
 description: Under OKF v0.3, a review older than the last meaningful change no longer counts, so every agent rewrite drops a page back to unverified. We kept that rule, made every agent list the reviews it dropped, and narrowed human review to requirements after 9 of about 300 documents were left with a current review.
 tags: [trust, review, agents]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -38,6 +38,8 @@ Our traceability documents (needs, requirements, designs, test designs) are most
 
 Every agent edit therefore cleared the human review of the page it touched. In one bundle of about 300 documents, 9 had a current human review. The status screen reported about 290 documents as unreviewed. That number was true and useless: it did not tell anyone where to start, and it would never go down while agents kept editing.
 
+Later we replayed the version history of the tool's own documents to count this. Over about two weeks, 36 documents had a current human review at some point. Reviews fell to history 40 times, on 27 of those documents. A person reviewed again 20 times, all in one review session. A single rewording pass, which replaced terms with their glossary names, dropped 19 reviews in one commit. The 21 drops after that review session have not been reviewed again. Today about 650 documents carry 15 current human reviews.
+
 There was also a quieter risk. The tool's human verify command records whatever actor it is given, and anyone can run it. Nothing in the tool stops an agent from writing `human:docs-lead` itself to make a page look reviewed again.
 
 ## What we did
@@ -68,4 +70,8 @@ Reviews dropped by this change (please review again):
 
 ## How we know
 
-Experienced. The rule is the specification's (OKF v0.3 §5.3, §13.1). The 9 of about 300 figure is one observation of one bundle, and it is what made us narrow the range. The report and the "nobody records a review for someone else" rule are decisions we have followed since; we have not measured how often reviews are dropped.
+Measured. The rule is the specification's (OKF v0.3 §5.3, §13.1). The 9 of about 300 figure is one observation of one bundle, made before we measured, and it is what made us narrow the range.
+
+The counts in "What happened" come from one replay of the full version history of the tool's own documents, about two weeks long. For every saved version of each document that ever carried a `human:` event, we checked whether the review was current (its `at` not earlier than `generated.at`) or history. A drop is a version where it went from current to history, and a restore is the reverse. The replay gives the same result each time it runs on the same history. Version control does not record whether a person or an agent wrote each commit, so we cannot split the drops between them, although agents do most of the editing in that repository. We also did not judge how many of the drops were real changes of meaning. The figures depend on how fast a project edits and how often its people review, and will be different elsewhere.
+
+The report and the "nobody records a review for someone else" rule are decisions we have followed since. We have not measured their effect.

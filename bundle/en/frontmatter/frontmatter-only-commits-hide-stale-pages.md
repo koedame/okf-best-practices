@@ -1,21 +1,33 @@
 ---
 type: Pitfall
 title: Frontmatter-only commits hide stale pages
-description: A staleness detector that dates a page by its last commit treats the commit that added frontmatter as an edit, so pages with outdated body text drop out of its candidates. Date each page by the last commit that changed its body.
+description: A staleness detector that dates a page by its last commit treats the commit that added frontmatter as an edit, so pages with outdated body text drop out of its candidates. Replaying our history, the old dating would have dropped 36% of the candidates on the day we migrated. Date each page by the last commit that changed its body.
 tags: [frontmatter, staleness, migration]
-x-okfbp-evidence: anticipated
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
 # Frontmatter-only commits hide stale pages
 
-Moving pages into OKF means a commit that adds frontmatter to every page. If you detect stale pages from git history, that commit looks like a fresh edit and hides the pages you most need to see. We expected this before our migration and changed the detector first.
+Moving pages into OKF means a commit that adds frontmatter to every page. If you detect stale pages from git history, that commit looks like a fresh edit and hides the pages you most need to see. We expected this before our migration and changed the detector first. Afterwards we replayed the migration with the old dating to see what it would have done.
 
-## What would have happened
+## What would have happened, replayed
 
 We use a staleness detector that reads git history. It looks at the files a page talks about, and if one of them changed after the page was last edited, the page becomes a candidate for review. "Last edited" meant the newest commit that touched the page.
 
 A migration commit touches every page and changes only its frontmatter. To the detector, every migrated page would have become newer than the code it describes. Pages whose body text was months out of date would have left the candidate list on the day they were migrated, and the list would have shrunk fastest exactly when we were changing the most files.
+
+After the migration we checked this. We ran the detector's own code over our history twice, once with each dating rule, at the end of each day of the migration and at a few points after it. Only the dating differed; we left out the record of pages already checked.
+
+| When | Candidates, dated by body change | Candidates, dated by last commit | Dropped by the old rule |
+|---|---|---|---|
+| Migration start | about 150 | about 150 | 0 |
+| Each day while other sections migrated | about 150 to 160 | the same | 0 |
+| End of the day the how-to pages migrated | about 160 | about 110 | 59 (36%) |
+| Two days later | about 160 | about 155 | 7 |
+| Ten days later | about 190 | about 190 | 2 |
+
+The old rule never produced a candidate the new rule missed. Most dropped pages came back within days: when a file the page describes changed again, it was newer than the migration commit. But a page that came back was dated from the migration commit, so the detector showed only the changes made after it. On the migration day, 48 more candidates had that later date, and for 35 of them fewer changed files would have been listed. Ten days later, 33 candidates still had the later date.
 
 ![Dating by the last body change keeps the stale page on the list after migration.](frontmatter-only-commits-hide-stale-pages.svg)
 
@@ -54,6 +66,6 @@ The same trap returns any time you run a bulk metadata change: adding tags, rena
 
 ## How we know
 
-This is anticipated. We made the change before the migration started, so we never saw how many pages the full migration would have hidden, and we cannot state that cost.
+We measured this after the fact. We made the change before the migration started, so the old rule never ran on the migrated pages. Instead we replayed the history: the detector's code, unchanged except for the dating rule, evaluated at the end of each migration day and at points after it, on about 240 to 290 how-to and rule pages of one repository kept by a small team. The calculation is deterministic, so we ran it once per point. We did not judge whether the dropped pages actually needed fixing; most candidates from this kind of detector do not.
 
-We did measure one thing. When we compared the old and new dating on the main branch at that time, 4 of about 150 pages the detector tracked moved their baseline back to an older commit. In each case the newer commit had added a single metadata key to a set of rule files and nothing else. So metadata-only commits were already shifting the dates before any OKF migration began, on a small scale. We did not check whether those four would have changed the candidate list. Your numbers will depend on how often you touch metadata and how many pages you migrate at once.
+Before the migration, we had measured one thing. When we compared the old and new dating on the main branch at that time, 4 of about 150 pages the detector tracked moved their baseline back to an older commit. In each case the newer commit had added a single metadata key to a set of rule files and nothing else. So metadata-only commits were already shifting the dates before any OKF migration began, on a small scale. In the replay, they did not change the candidate list at that point. Your numbers will depend on how often you touch metadata and how many pages you migrate at once.

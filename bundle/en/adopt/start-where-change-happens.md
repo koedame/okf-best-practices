@@ -3,7 +3,7 @@ type: Practice
 title: Document where change happens first, then cover the rest coarsely
 description: Do not try to write detailed documents for a whole codebase at once. Add detailed documents where code is changing, cover the rest with coarse overviews whose drift is listed rather than flagged, and leave records that do not follow code out of the code-tracking bundle.
 tags: [adoption, scope, traceability]
-x-okfbp-evidence: anticipated
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -15,7 +15,7 @@ When you start tying documents to code, write detailed documents only where the 
 
 We added a traceability tool that keeps OKF documents linked to the source files they describe and reports when a linked file changes. The codebase had about 730 files and no such documents. In the previous 30 days, about 540 of those files had changed, about 2,100 times in total.
 
-We expected two problems if we documented everything in detail at once. Reviewing that many new documents would not keep up. And with that much change, every commit would raise "code changed, check the document" findings, on almost every task, for documents nobody had asked for.
+We expected two problems if we documented everything in detail at once. Reviewing that many new documents would not keep up. And with that much change, commits would keep raising "code changed, check the document" findings for documents nobody had asked for. We later replayed the history: about half of all tasks would have raised one, against 8% under the design we chose (see How we know).
 
 ## What we did
 
@@ -46,7 +46,7 @@ We also considered and rejected:
 
 | Option | Why not |
 |---|---|
-| Cover everything coarsely and review on every change | Documents stay fresh, but nearly every task pays for a review |
+| Cover everything coarsely and review on every change | Documents stay fresh, but about half of all tasks pay for a review |
 | Document only the about 170 core files | The owners of the remaining about 550 files stay unknown |
 
 ## What it cost, and when not to do this
@@ -59,4 +59,10 @@ If your codebase is small or rarely changes, document it in detail once and skip
 
 ## How we know
 
-Anticipated. We chose this before documenting the codebase and never ran the all-detailed alternative, so we cannot show what its review load would have been. The file counts and change counts come from the repository history over 30 days.
+We chose this before documenting the codebase and never ran the all-detailed alternative. Afterwards we replayed the repository history to count how often each design would have asked for a review.
+
+- **What we counted.** For every commit in the 30 days before the decision, the code files it changed. We grouped commits into tasks by the task number in the commit message, about 810 tasks. Under "every file has a detailed document", any task that changed code would have raised a finding. Under the chosen design, only a task that changed one of the 11 files with strict design documents would.
+- **Result before the decision.** 52.7% of tasks (28.7% of commits) changed code and would have raised a finding under the all-detailed design. 8.0% of tasks (4.6% of commits) touched a strictly tracked file.
+- **Result in use.** In the about two weeks after the decision, about 1,150 tasks: 55.4% changed code, and 10.8% touched a strictly tracked file.
+
+So the all-detailed design would have asked for a review on about half of all tasks, not on almost every task as we first expected, and 6.6 times as often as the design we chose. This counts tasks that would raise a finding, not the time a review takes. The code scope and the strict file list are the ones in force on the day of the decision, the numbers come from one repository with a small team and many parallel agent tasks, and a slower-moving codebase will show lower rates. The file counts in "What happened" come from the same history.

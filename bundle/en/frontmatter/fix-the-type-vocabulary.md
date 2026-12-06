@@ -48,11 +48,11 @@ practices/retry-budgets.md: type `Best Practice` is not in the vocabulary (Overv
 
 Adding a type is one change that touches three places: the table, the line in the writing rules, and any check that depends on the type. Splitting them lets the rules describe a type the checker rejects, or the checker accept a type nobody has explained.
 
-Types also fall out of use. When a group of design pages moved to a different tool, their types stayed in the table so the remaining pages still pass, and the writing rules mark them as not for new pages.
+Types also fall out of use. When a group of design pages moved to a different tool, their types stayed in the table so the remaining pages still pass, and the writing rules mark them as not for new pages. Today our table has 12 types. About 1,700 pages in the checked bundles use 7 of them, and 5 have no pages at all. The table has not changed since we created it.
 
 ## One vocabulary per bundle
 
-Later we brought in a traceability tool that has its own fixed type names, such as `Requirement` and `Detailed Design`, and checks them against document identifiers. We expected its vocabulary and ours to collide in a shared bundle, so we kept its documents in a separate bundle with its own checker. Each bundle has one vocabulary and one tool that enforces it. A page never has to satisfy two lists.
+Later we brought in a traceability tool that has its own fixed type names, such as `Requirement` and `Detailed Design`, and checks them against document identifiers. We expected its vocabulary and ours to collide in a shared bundle, so we kept its documents in a separate bundle with its own checker. The two lists do overlap in meaning: about 220 of our pages are `Decision` and about 260 of the tool's are `Decision Record`, and our `Playbook` sits next to its `Operations Guide`. In one bundle, a reader filtering by type would have had to know both names. Each bundle has one vocabulary and one tool that enforces it. A page never has to satisfy two lists.
 
 ## What it costs, and when not to do it
 
@@ -64,4 +64,6 @@ A small bundle with one writer may not need the check. The value grows with the 
 
 ## How we know
 
-This is reasoned. We set the table before most pages existed and have enforced it since. We did not run a bundle without it to compare how far types drift, and we have no count of rejected pages. The decision to keep the traceability tool in its own bundle was anticipated: we avoided the collision rather than paying for it.
+This is reasoned. We set the table before most pages existed and have enforced it since. We did not run a bundle without it to compare how far types drift, and we have no count of rejected pages: the check runs before a commit and keeps no record. The decision to keep the traceability tool in its own bundle was anticipated: we avoided the collision rather than paying for it.
+
+Some parts we did measure, in one repository kept by a small team. A script read the type of every Markdown file with frontmatter: about 1,700 pages in the checked bundles use 7 of the 12 types; about 2,500 pages under the traceability tool use its 29 types, with the overlaps named above; about 130 pages under neither check use 18 types, and only one of those is outside both lists (a lowercase `tech`). The version history shows the table unchanged since it was created. On a copy, we changed one page's type from `Playbook` to `Runbook`: the official validator reported nothing, and our checker rejected it with the full list in the message. We found no large bundle without a vocabulary check to compare with, so the central claim, that types drift without one, is still unmeasured.

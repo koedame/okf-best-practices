@@ -1,15 +1,15 @@
 ---
 type: Pitfall
 title: A fifth of our log said nothing changed
-description: About one in five lines in our structural log recorded only that a page's fingerprint was refreshed with no change in content, and the same few pages appeared again and again. Separately, 17 lines sat above the first date heading, where the format check did not look.
+description: About a quarter of the entries in our structural log recorded a fingerprint refresh with no change in content, and in about one in seven no page text changed at all. The same few pages appeared again and again. Separately, 20 lines sat above the first date heading, where neither our format check nor the official validator looked.
 tags: [log, fingerprints, checks]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
 # A fifth of our log said nothing changed
 
-A log is useful when each line says something changed. In ours, about one in five lines said a page was re-confirmed with no change in what it says. The real changes were still there, but a reader had to skip the noise to find them.
+A log is useful when each line says something changed. In ours, about one in five entries said a page was re-confirmed with no change in what it says when we first counted, and about a quarter when we counted again more carefully. The real changes were still there, but a reader had to skip the noise to find them.
 
 ## What happened
 
@@ -17,9 +17,22 @@ Our design pages carry a fingerprint of the configuration files they describe. W
 
 The fingerprint covered the raw file, so any change failed the tests, including a change to a comment or one added line that did not affect what the page says. When we made that decision, we expected this and judged that rereading a page was a small cost. The decision did not weigh the log: each refresh was a structural change under our rules, so each one got a log line.
 
-When we counted, about 55 of the log's roughly 270 lines (21%) said only that a fingerprint was refreshed or a source hash was matched, with no change in content. The same handful of pages appeared in those lines again and again.
+Our first count searched the log for one phrase and found about 55 of roughly 270 lines (21%). For this page we counted again. We searched every entry for all the phrases we had used for a refresh without a content change, and read each match:
 
-![About one in five log lines recorded no change in content.](log-noise.svg)
+| Entries in the log | Count | Share |
+|---|---|---|
+| All entries | about 280 | |
+| Record a fingerprint refresh with no content change | 70 | 25% |
+| ...and changed no page text at all | 42 | 15% |
+| ...and also edited other pages | 28 | 10% |
+
+The "no page text at all" entries record a change to a configuration file or code, and then that the pages describing it were reread and needed nothing. The mixed entries edit one page and list several others that only got a refresh.
+
+We ran the same count at each of the roughly 290 versions of the log. The share was under 8% in the first few days, rose to a peak of 36% about a week in, and fell back to about 25% as later entries carried more real changes. Of the entries added in the last nine days, 18% still recorded a refresh with no content change.
+
+The same pages appeared again and again. The 70 entries name 24 pages by identifier. One page appears in 16 of them, and 30 of the 70 (43%) name at least one of the same five pages. Some entries name pages by description instead of identifier, so the real repetition is higher than these numbers show.
+
+![Our first count: about one in five log lines recorded no change in content.](log-noise.svg)
 
 The noisy lines looked like this:
 
@@ -30,9 +43,17 @@ The noisy lines looked like this:
 
 ## A second problem in the same file
 
-When we read the log closely, we found 17 lines above the first date heading. Some described changes from later dates than the first heading below them. The [specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) requires date headings (OKF v0.3 §9), and an entry outside any heading has no date a reader can trust.
+When we read the log closely, we found 17 lines above the first date heading. When we counted again for this page, there were 20. Each one was written on a day later than the first heading below it: writers kept adding new entries at the top of the file without opening a new date heading. The first stray line appeared one day after that heading, and their number grew on 7 different days. The [specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) requires date headings (OKF v0.3 §9), and an entry outside any heading has no date a reader can trust.
 
-Our format check passed the file. It verifies that headings are dates and that they run newest first. It does not look at lines before the first heading.
+Our format check passed the file. It verifies that headings are dates and that they run newest first. It does not look at lines before the first heading. The official validator behaves the same way. We ran both on a copy of the log three ways:
+
+| Change to the copy | Lines above the first heading | Official validator | Our checker |
+|---|---|---|---|
+| None | 20 | nothing reported | nothing reported |
+| One more line above the first heading | 21 | nothing reported | nothing reported |
+| First two date headings swapped (control) | 20 | warning on heading order | error on heading order |
+
+Both checks catch headings out of order. Neither reports entries that sit outside every heading.
 
 ## What we did, and what is still open
 
@@ -55,7 +76,7 @@ if stray:
 ```
 
 ```text
-design/log.md: 17 lines above the first date heading. Move each under a '## YYYY-MM-DD' heading for the day it happened (OKF v0.3 §9)
+design/log.md: 20 lines above the first date heading. Move each under a '## YYYY-MM-DD' heading for the day it happened (OKF v0.3 §9)
 ```
 
 ## When to watch for this
@@ -64,4 +85,11 @@ Any rule that forces a log line for a mechanical event will fill the log with th
 
 ## How we know
 
-This is experienced. We counted the lines once, by searching the log for the wording used for content-free refreshes, and read the top of the file by eye to find the lines above the first heading. One log, one team, one count. The count depends on how we worded those entries, so a few may have been missed or miscounted.
+We measured this on one log kept by a small team, about 300 lines at the time of the count.
+
+- Content-free entries: we searched every entry for each phrase we had used for a refresh without a content change, then read all 70 matches and split them into entries that changed no page text and entries that also edited pages. The search alone misfiled 8 of the 70; the numbers above are after reading. Entries worded in a way we did not search for are missed, so the true share may be higher. The first count (about 55, 21%) used a single phrase.
+- Trend: the same search, run at every version of the log in its history.
+- Lines above the first heading: counted by a script at every version, and dated from the version history of each line.
+- Checks: one run each of our checker and the official validator on copies with the three changes in the table.
+
+The shares depend on how a team words its log entries and on how often its configuration files change. We have not measured how much time the noise costs a reader.

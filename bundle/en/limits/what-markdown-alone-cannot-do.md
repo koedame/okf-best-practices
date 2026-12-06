@@ -35,7 +35,7 @@ The evidence is mixed: some items are measured, some happened to us, and some ar
 
 **What was missing.** The specification defines a link as an untyped, directed relationship (OKF v0.3 §2). `[REQ-0012](../requirements/REQ-0012.md)` cannot say whether the page derives from REQ-0012, verifies it, or mentions it in passing.
 
-**What we added.** Our traceability tool keeps the typed relation in an extension key and generates plain Markdown links in a marked block at the end of the body, so generic tools still see the edges. Neither half works alone: the body cannot hold the type, and generic tools do not read the extension key. Evidence: a design decision. See [generic tools ignore your extensions](generic-tools-ignore-your-extensions.md).
+**What we added.** Our traceability tool keeps the typed relation in an extension key and generates plain Markdown links in a marked block at the end of the body, so generic tools still see the edges. Neither half works alone: the body cannot hold the type, and generic tools do not read the extension key. Evidence: a design decision; the second half was measured (five tools, none read the relationships from the extension key). See [generic tools ignore your extensions](generic-tools-ignore-your-extensions.md).
 
 ## A table that must have every cell filled
 
@@ -58,7 +58,7 @@ acme-lint warning: design/order-states.md, table at line 12 has 3 unfilled cells
   draft/approve, draft/reject, review/submit
 ```
 
-Evidence: a design decision.
+Evidence: a design decision. The gap in Markdown was measured: we gave a table with an empty cell, a `-` and a `?` to three Markdown renderers. Two rendered all three as ordinary cells, with no warning, and kept the marker as an invisible HTML comment. The third, a CommonMark renderer with default settings, did not render the table as a table at all.
 
 ## Dependencies guessed from paths in the body
 

@@ -48,13 +48,13 @@ x-acme-relations:
 
 **What was missing.** Generic OKF tools build the bundle graph from links in the body and from the path fields the specification names (OKF v0.3 §6.2, §6.4). An extension key is neither. A viewer or graph tool shows these pages as unconnected.
 
-**What we added.** The tool writes the same relationships into the body as ordinary Markdown links, between two markers, and never asks a person to edit that block. Details are on [generic tools ignore your extensions](generic-tools-ignore-your-extensions.md). Evidence: a design decision.
+**What we added.** The tool writes the same relationships into the body as ordinary Markdown links, between two markers, and never asks a person to edit that block. Details are on [generic tools ignore your extensions](generic-tools-ignore-your-extensions.md). Evidence: a design decision; that generic tools do not read the extension key was measured on that page (five tools, none found the relationships).
 
 ## Values that YAML reads as another type
 
 **What we tried.** We added a faster, second implementation of a slow command and wanted it to produce the same bytes as the first.
 
-**What was missing.** The same frontmatter can mean different things to different parsers. A title such as `Off` is a string under YAML 1.2 and a boolean under YAML 1.1, and many parsers still default to 1.1. An unquoted `1.10` is a number under both, so the trailing zero is lost. The specification requires YAML 1.2 with the core schema and recommends quoting values that look like numbers or booleans (OKF v0.3 §4), but hand-written pages do not always follow it. Duplicate keys and broken YAML add more cases where two parsers disagree. Producers must not write duplicate keys; consumers may reject them (OKF v0.3 §4).
+**What was missing.** The same frontmatter can mean different things to different parsers. A title such as `Off` is a string under YAML 1.2 and a boolean under YAML 1.1, and some widely used parsers still default to 1.1. An unquoted `1.10` is a number under both, so the trailing zero is lost. The specification requires YAML 1.2 with the core schema and recommends quoting values that look like numbers or booleans (OKF v0.3 §4), but hand-written pages do not always follow it. Duplicate keys and broken YAML add more cases where two parsers disagree. Producers must not write duplicate keys; consumers may reject them (OKF v0.3 §4).
 
 ```yaml
 title: Off          # a string to a YAML 1.2 parser, a boolean to a YAML 1.1 parser
@@ -63,6 +63,8 @@ title: Off switch   # duplicate key: which one wins depends on the parser
 ```
 
 **What we added.** The fast implementation refuses any input it cannot promise to read the same way, prints nothing, and hands the page back to the original implementation. Our checker reports a page whose frontmatter is not a YAML mapping as a finding instead of crashing. Evidence: this happened to us.
+
+We later measured how far parsers disagree. We gave 15 small frontmatter blocks to five YAML libraries in four languages (one of them with two backends), plus a reader for a YAML subset. Among the full YAML readers, 10 of the 15 blocks came back differently from at least one reader. `Off`, `yes`, `NO` and `on` became booleans in 2 of the 5 libraries, the most widely used ones for Python and Ruby, and strings in the other 3. `1.10` and an unquoted `0.3` became numbers in all of them. `0012` came back as 10, 12 or the string `"0012"`, and `12:30` as 750, 45000 or a string. Three readers kept the last of two duplicate keys without a word; three rejected the block. Only the block with quoted values read the same everywhere. Then we read the frontmatter of our own pages, about 3,100 of them, with a 1.1 parser and a 1.2 parser: no page came back differently. Quoting and our checker had kept these cases out, but nothing in YAML itself does.
 
 ## Parsing was most of the cost
 

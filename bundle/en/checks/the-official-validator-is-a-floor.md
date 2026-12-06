@@ -32,7 +32,7 @@ We ran the official validator on all 14 of our bundles.
 | Finding | About | Where | Why we kept it |
 |---|---|---|---|
 | `sources` entry without `resource` | 1,500 | a library of reference cards | the cards' `sources` has its own shape, read by their own script |
-| key without the `x-` prefix (informational) | 1,100 | the same cards | rewriting their frontmatter was not worth the risk |
+| key without the `x-` prefix (informational) | 1,100 | about 1,000 on the same cards, the rest in one other bundle | rewriting their frontmatter was not worth the risk |
 | `.md` file that is not a concept | 340 | templates, generated output | listed in an exclusion table with reasons; the specification asks validators to warn (§3.2) |
 | footnote without a matching `sources` entry | 17 | how-to pages | ordinary Markdown footnotes; we use `sources` only on design pages |
 

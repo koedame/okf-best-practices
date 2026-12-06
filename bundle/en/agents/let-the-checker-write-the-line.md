@@ -19,7 +19,7 @@ Agents write many of our pages. The mistakes they made with the OKF shape were s
 - **A type name outside our vocabulary.** The specification accepts any `type` value (OKF v0.3 §4.1). We keep a short fixed list, and agents wrote values outside it.
 - **A relative path from the wrong base.** A path field written from the bundle root instead of from the page's own directory.
 
-The third one is easy to get wrong. A path that does not start with `/` resolves from the directory of the file that contains it, and a path that starts with `/` resolves from the bundle root (OKF v0.3 §6). Under v0.2 a bare path in a path field was read from the bundle root, so older examples teach the wrong habit (OKF v0.3 §13.1).
+The third one is easy to get wrong. A path that does not start with `/` resolves from the directory of the file that contains it, and a path that starts with `/` resolves from the bundle root (OKF v0.3 §6). Under v0.2 a bare path in a path field was read from the bundle root, so older examples teach the wrong habit (OKF v0.3 §13.1). Before our checker printed the corrected path, 10 of the 11 `superseded_by` values in our decision records were written from the wrong base, by four separate pieces of work. After it did, none of the 16 values were.
 
 Written rules alone did not prevent these: an agent does not read every rule in every situation.
 
@@ -45,7 +45,7 @@ superseded_by: decisions/0042-queue.md points to "decisions/0057-queue.md",
 
 For a type outside the vocabulary, it fails and lists the allowed values, along with where to add a new one if the new type is intended.
 
-The short reference page that tells writers how to satisfy these checks is a table with the same content as the checker's messages, so the two cannot teach different things.
+The short reference page that tells writers how to satisfy these checks is a table with the same content as the checker's messages. We keep the two in step by hand: a note next to the type list says to change the table in the same commit. Nothing checks that they match, so they can drift apart.
 
 ## What it cost, and when it does not help
 
@@ -57,4 +57,4 @@ The same idea covers the index check as a whole; see [Every concept reachable fr
 
 ## How we know
 
-This is `experienced`. The mistakes happened while agents wrote pages, and we built the printed fixes in response. We did not count the mistakes before and after, so we cannot say by how much the printed lines reduced them.
+This is `experienced`. The mistakes happened while agents wrote pages, and we built the printed fixes in response. One mistake could be counted before and after: `superseded_by` written from the wrong base went from 10 of 11 values to none of 16. The 10 came from four pieces of work during one migration, and only one value was written by hand afterwards, so this shows the mistake stopped, not by how much the printed line reduced it. The index check printed its line from the first day, so there is no earlier period to compare. Since then, 4 pages have reached the main branch without an index line in a bundle that had an index, and 3 of them were fixed within a minute. Type names outside the vocabulary never reached the main branch, so we cannot count them. In the two days of test logs we keep, 29 of the 30 failures the checker reported were fingerprint drift, and each message included the command to run. Your numbers may differ.

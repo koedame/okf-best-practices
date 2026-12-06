@@ -3,7 +3,7 @@ type: Practice
 title: Give each document the version of its shape
 description: If your tool's frontmatter shape can change, record on each document which shape it follows, in an x- key. Upgrades can then migrate only the documents that need it, and an old document merged from another branch after the upgrade is still found.
 tags: [extensions, versions, tools, migration]
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -36,7 +36,7 @@ x-acme-relations:
 The rules around it:
 
 - **The tool writes the key; people do not.** Nobody edits the version by hand.
-- **A check lists what needs migrating.** `upgrade --check` prints the IDs of documents whose version is older than the tool's.
+- **A check lists what needs migrating.** `upgrade --check` prints the IDs of documents whose version is older than a migration and whose content is not yet in the new shape. The version narrows the search; the content decides. A document whose version is old but whose content already has the new shape is not listed.
 - **Migration touches only those documents.** `upgrade` migrates the listed documents and advances their version. Documents already on the current shape are not rewritten, so the diff shows only real migrations.
 - **A missing version means "before versions existed".** Documents without the key are treated as written by the last tool release before the key was added. An automatic migration writes the key the first time.
 - **A document newer than the tool is not touched.** If a document says a version the tool does not know, the tool refuses to rewrite or migrate it, and its lint reports an error. An old copy of the tool on someone's machine cannot downgrade newer documents.
@@ -61,4 +61,8 @@ The same problem exists one level up. The specification itself is before 1.0, an
 
 ## How we know
 
-This is a design decision, reasoned from how branches merge, not a lesson from an incident. We have no recorded incident behind it, and no count of how often the check has caught an old document since.
+Measured, on copies. The design came from reasoning about how branches merge, not from an incident, and we have no count of how often the check has caught an old document in real use. We tested the mechanism instead.
+
+On a copy of the tool's own documents, we kept the old versions of 10 documents that needed the newest migration, ran `upgrade`, and then put the 10 old versions back, as a merge from an old branch would. Before we put them back, `upgrade --check` listed none of them. Afterwards it listed all 10. In a second copy, of a bundle that was fully upgraded, we changed only the version key on 10 documents, removing it from 5 and setting an old value on 5, and left their content in the new shape. None were listed, which is what the content check is for. Each test ran once. In the first copy, the project still had two upgrade decisions waiting; we did not repeat the test with every decision made.
+
+Mixed versions are the normal state for us. In 23 of our 24 traceability bundles, documents carry between 2 and 94 different version values. The value records the tool version that last wrote the document, so a different value does not always mean a different shape. In the tool's own documents, `upgrade --check` listed about 160 of about 650 documents for the newest migration.

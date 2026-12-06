@@ -1,9 +1,9 @@
 ---
 type: Pitfall
 title: A trivial stamp on a real change hides it from everything downstream
-description: OKF lets a meaningless edit leave generated.at alone, and our tool goes further, keeping downstream links confirmed after a trivial stamp. Used on an edit that changes meaning, that stamp keeps the old human review and tells no downstream page to re-read. Use it only when nothing a reader relies on has changed, and audit what was stamped this way.
+description: OKF lets a meaningless edit leave generated.at alone, and our tool goes further, keeping downstream links confirmed after a trivial stamp. Used on an edit that changes meaning, that stamp keeps the old human review and raises no re-check downstream; only the diff report for that change still shows it. Use it only when nothing a reader relies on has changed, and audit what was stamped this way.
 tags: [trust, review, traceability]
-x-okfbp-evidence: anticipated
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -27,7 +27,18 @@ So we changed the trivial stamp: it now also moves forward the downstream links 
 
 The effect was what we wanted. In one pass over the tool's own documents, 13 were reworded and stamped as trivial, and 27 downstream links that had been confirmed stayed confirmed. In a larger pass over the same set, the titles, descriptions and opening paragraphs of about 100 documents were rewritten under a new writing rule and stamped as trivial, and their human reviews were kept.
 
-The cost is the pitfall on this page. Detection got narrower on purpose. An edit that changes meaning but is stamped as trivial now reaches nobody: the human review stays current, and the downstream documents that depend on it are never asked to re-read.
+The cost is the pitfall on this page. Detection got narrower on purpose. An edit that changes meaning but is stamped as trivial no longer reaches the places people look later: the human review stays current, and the tool's standing check never asks the downstream documents to re-read. Only the diff report for that one change still shows it.
+
+We tested this on a copy of the tool's own documents. We took all 15 documents that had a current human review and gave each one an edit that reversed its meaning: one added sentence saying the requirement does not apply. We recorded each edit once with a normal stamp and once with a trivial stamp, resetting the copy in between.
+
+| After the edit | Normal stamp | Trivial stamp |
+|---|---|---|
+| Trust tier | unverified in 15 of 15 | human-reviewed in 15 of 15 |
+| Downstream links the standing check asked to re-check | about 100 | 0 |
+| Listed under "content changed, review kept" in the diff report | 0 of 15 | 15 of 15 |
+| Downstream documents listed for review in the diff report | listed in 15 of 15 | listed in 15 of 15 |
+
+So the trivial stamp hid every one of these meaning changes from the trust tier and from the standing check. The diff report still showed it, but only to someone reading the report for that change.
 
 ## What we did
 
@@ -53,4 +64,8 @@ A reviewer can read these diffs and check each "only wording" claim without any 
 
 ## How we know
 
-Anticipated. The re-check chore after each rewording happened to us and is what led to the change. The counts above (13 documents and 27 links, about 100 documents) are from the tool's own records of those passes. The misuse described here is the risk we accepted in exchange, and we built the audit for it. We have no count of meaning changes that slipped through a trivial stamp.
+Measured. The re-check chore after each rewording happened to us and is what led to the change. The counts from those passes (13 documents and 27 links, about 100 documents) are from the tool's own records.
+
+The misuse itself we tested on a copy, as described above: 15 documents, two conditions each, one run per condition, with the trust tier computed by the consumer script published alongside the specification and the links counted by our tool's lint and diff report. The edit was an artificial one, the same sentence each time, and every document had at least two downstream documents. On a document with no downstream links, only the review half applies.
+
+We have no count of real meaning changes that slipped through a trivial stamp. Finding them would need a person to read each trivially stamped diff.

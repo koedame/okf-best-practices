@@ -64,10 +64,12 @@ If an old record is edited for another reason, the author may add the section, a
 ## What it costs, and when not to do it
 
 - **The bundle is uneven.** Old and new records have different shapes, and a reader or tool has to handle both. Readers can tell from the presence of the section which kind they are looking at.
-- **"Scoped by presence" can be dodged.** A new record written without the template, and without the section, is not checked. If that matters, add a second rule that requires the section on records newer than the rule, using a date or a version key.
+- **"Scoped by presence" can be dodged.** A new record written without the template, and without the section, is not checked. This happened to us: of the 8 decision records written in the first week after the rule, 3 had no section and were never checked. If that matters, add a second rule that requires the section on records newer than the rule, using a date or a version key.
 
 Apply a rule retroactively when the old pages are actually harmful without it: a missing `type` that makes pages invisible to consumers ([OKF v0.3 §3.2](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)), a broken link, a secret. Those are defects, not style.
 
 ## How we know
 
-This is a design decision, reasoned from what a retroactive rule would have required. We did not try the retroactive version and measure the result. The section itself, and why it is worth having, is covered in [Write down what you did not verify](../people/write-down-what-you-did-not-verify.md). The same approach to old content during adoption is in [Mixed bundles are valid](../adopt/mixed-bundles-are-valid.md).
+This is a design decision, reasoned from what a retroactive rule would have required. We did not try the retroactive version and measure the result.
+
+This part was measured from the commit history. When the rule went in there were about 210 decision records and none had the section, so a retroactive rule would have failed every one of them on its first run. A week later there were about 220 records; 6 had the section, all of them passed the check, and 3 of the 8 records written after the rule had no section and so were never checked. The central claim, that a rule failing every old page becomes a cleanup project or gets switched off, remains reasoned. The section itself, and why it is worth having, is covered in [Write down what you did not verify](../people/write-down-what-you-did-not-verify.md). The same approach to old content during adoption is in [Mixed bundles are valid](../adopt/mixed-bundles-are-valid.md).

@@ -52,7 +52,7 @@ The first lines of the body say the same thing in words, so the level survives w
 
 **Round sizes, keep ratios.** Counts that would identify a real system are rounded ("about 1,000 reference cards"). Percentages, ratios and timings are given as measured (54.2%, about 14 times, 4.0 to 4.9 seconds).
 
-**State what was not measured.** If a comparison was never run, the page says so instead of implying a result. For example, the page comparing OKF with retrieval-augmented generation is `reasoned` because we have not measured the two against each other. See [OKF and RAG](../compare/okf-and-rag.md).
+**State what was not measured.** If a comparison was never run, the page says so instead of implying a result. For example, the page comparing OKF with retrieval-augmented generation stays `reasoned`: we measured one narrow part, an index against keyword retrieval, and have not measured retrieval over embeddings, so the page reports the part and names the gap. See [OKF and RAG](../compare/okf-and-rag.md).
 
 **Change the evidence, not the label.** A level goes up only when there is new evidence to report, and the page is rewritten to report it.
 

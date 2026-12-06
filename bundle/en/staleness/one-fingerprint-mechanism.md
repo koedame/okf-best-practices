@@ -57,7 +57,7 @@ We rejected one alternative. The tool has a document type for architecture, but 
 
 ## What it cost, and when two are fine
 
-The move took 16 pages, a change to the check's internals, and a change of fingerprint format. It also tied the design pages to the tool's version: a release that changes how fingerprints are computed must wait until the pages are migrated (see [Take a new tool version only if it passes on your own bundle](../versions/gate-upgrades-on-your-own-bundle.md)).
+The move took 16 pages, a change to the check's internals, and a change of fingerprint format. It was also not complete: one more page, a checklist, carried the old hash too and was left on it. Two weeks later it still has the old hash, and the check still reads both formats. A second mechanism you plan to retire tends to stay for its last few users. It also tied the design pages to the tool's version: a release that changes how fingerprints are computed must wait until the pages are migrated (see [Take a new tool version only if it passes on your own bundle](../versions/gate-upgrades-on-your-own-bundle.md)).
 
 Two mechanisms are fine when they answer different questions. A history-based staleness detector that warns weekly (see [Staleness can come from history instead of hashes in frontmatter](staleness-from-history.md)) and a fingerprint that blocks merges for a few design pages do different jobs at different strengths, and we kept both. The problem was two mechanisms for the same pages, with the same strength, for the same question.
 
@@ -65,4 +65,6 @@ Before you add a hash or fingerprint to frontmatter, list what already answers "
 
 ## How we know
 
-This is `experienced`. It happened once, with one set of about 16 pages, and was noticed within days. We did not measure what keeping both would have cost.
+This is `experienced`. It happened once, with one set of about 16 pages. We did not measure what keeping both would have cost.
+
+This part was measured from the commit history: the hash scheme ran for 2.7 days before the traceability tool came into the repository, and the pages moved 36 minutes after the tool did, so the two mechanisms sat side by side on the main branch for well under an hour. Seventeen pages carried the old hash just before the move; 16 moved and one stayed. During the 2.7 days, about 1 in 5 commits on the main branch, about 90 of about 430, touched the design pages. The central claim, that two mechanisms for one job means maintaining both, remains an experience, not a measurement.

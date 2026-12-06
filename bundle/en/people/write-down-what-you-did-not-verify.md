@@ -3,7 +3,7 @@ type: Practice
 title: Give every decision record a section for what you did not verify
 description: A decision rests on assumptions, and a reader cannot see which were checked. List each one with either how it was checked and the result, or why you went ahead without checking and what would make you look again, and let a checker reject items that have neither.
 tags: [decisions, review, people, checks]
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -11,7 +11,7 @@ x-okfbp-okf-version: "0.3"
 
 Every decision record rests on assumptions: that a service's terms allow the use, that a cost stays under a limit, that a library does what its documentation says. A reader cannot tell which of those the author checked and which the author hoped. We added a section to our decision-record template that lists each assumption with one of two answers, and a checker that rejects an item with neither.
 
-This is a practice we decided on and enforce with a check. We have not measured whether it changes decisions.
+This is a practice we decided on and enforce with a check. It is new: in its first week it was used in six records, and in one of them a checked assumption turned out false and the design changed. We have not measured whether it makes decisions better.
 
 ## The problem it addresses
 
@@ -64,6 +64,7 @@ Decision records written before the section existed are exempt, and so is the te
 
 - **Writing time.** Each item is two or three lines, and thinking of the items is the real work.
 - **Pressure to pad.** A required section can fill with trivial concerns. The checker sees shape, not importance; a reviewer still has to read it.
+- **The checker does not require the section.** It checks the section when one is there. Of the 8 decision records we wrote in the first week after adding it, 3 have no section at all.
 - **It does not make a record true.** "How we checked" is the author's account. It makes claims visible and easier to challenge; it does not prove them.
 
 Skip it for records that decide nothing risky, such as naming conventions. Use it wherever a decision depends on an outside fact: a price, a limit, a license, a service's behavior.
@@ -74,4 +75,4 @@ When a later decision replaces this one, keep this record and mark it, so the as
 
 ## How we know
 
-Reasoned. The template section and the checker are in use on new decision records. We have not counted how often an item in this section later turned out to matter.
+Experienced, from one week of use. In that week, six decision records carried the section, with 20 items: 9 written as checked, 11 as not checked. In one record, an assumption that a branch could be pushed to a shared repository was checked about two hours after the proposal, came back false, and the design changed before it was built. None of the 11 "not checked" triggers has come due yet, so we cannot say whether they catch anything. We ran the checker on copies of a record with each incomplete shape listed above; it rejected every one and accepted both complete shapes. It checks shape only: an item whose result reads "not yet" passes. Your numbers may differ.

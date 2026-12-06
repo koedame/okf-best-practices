@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: Name each checker test "when X, Y" and the names become the specification
-description: We name every test of our bundle checker as a condition and an expected behavior. The 72 test names read as the checker's rulebook, and a reviewer can see which behavior a change affects without reading test bodies.
+description: We name every test of our bundle checker as a condition and an expected behavior. Its test names, about 75 of them, read as the checker's rulebook, and a reviewer can see which behavior a change affects without reading test bodies.
 tags: [checks, testing, documentation]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
@@ -15,7 +15,7 @@ Name every test of your checker in the form "when *condition*, *expected behavio
 
 A checker for your own bundle rules grows one rule at a time: a missing `type`, an unreachable page, a stale stamp, a broken dependency. Each rule has edge cases, and the edge cases are where the decisions are. Does a page excluded on purpose still need frontmatter? Should a broken helper tool count as "caught up"? A separate rules document that lists these tends to fall behind the code, because nothing fails when it does.
 
-Our checker has 72 tests in two files, and every test name follows one pattern. We follow this naming rule for all tests in the repository, not only the checker's.
+Our checker has about 75 tests in two files. Every name states a condition and a behavior; all but 3 use the literal "when ..., ..." form, and those 3 say "even when" or "after" instead. We follow this naming rule for all tests in the repository, not only the checker's: of about 11,000 test functions, 93% use the literal form.
 
 ## What we did
 
@@ -69,11 +69,13 @@ What this gives us in practice:
 ## What it costs, and when not to do it
 
 - **Long names.** A condition plus a behavior is a long identifier. Test runners and editors handle this, but a line of test output can get wide.
-- **Names must be kept honest.** When a behavior changes, the name must change with it. A test whose name says one thing and whose body checks another is worse than an unnamed test.
+- **Names must be kept honest.** When a behavior changes, the name must change with it. A test whose name says one thing and whose body checks another is worse than an unnamed test. We found one of ours: "when an argument is not understood, print usage and exit 2" checks four argument lists, but an unknown flag where a page name goes is still read as a page name and exits 1. The name promises more than the body checks.
 - **It covers behavior, not intent.** The names say what the checker does, not why the rule exists. Keep the "why" somewhere else, such as the decision record that introduced the rule.
 
 If your checker has three rules and no edge cases, ordinary test names are fine. The pattern pays off once the edge cases start to carry decisions.
 
 ## How we know
 
-This is our practice, used for all of the checker's 72 tests. We have not measured whether it reduces review time or defects. When writing this guide, we looked up how the checker behaves when a helper tool breaks ([Checkers must fail closed](checkers-must-fail-closed.md)) by reading test names, not test bodies.
+This is our practice, used for all of the checker's tests, about 75 of them. We have not measured whether it reduces review time or defects. When writing this guide, we looked up how the checker behaves when a helper tool breaks ([Checkers must fail closed](checkers-must-fail-closed.md)) by reading test names, not test bodies.
+
+This part was measured: we counted the names with a script (the numbers above), and ran a small reading test. A language model with no tools answered 11 questions about the checker's behavior, three times with only the list of test names and three times with no list. With the names it got 10 of 11 every time; without them, 9 of 11. Most questions turned out to be guessable from common sense, so the test shows little about the names' value. One result is clear: asked what an unknown flag does, all six runs answered "exit 2", from the name above, and all six were wrong. A reader who trusts the names inherits their mistakes. The central claim, that the names work as the specification in review, remains our experience.

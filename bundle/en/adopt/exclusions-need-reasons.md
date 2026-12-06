@@ -3,7 +3,7 @@ type: Practice
 title: Keep Markdown that cannot take frontmatter in an exclusion table with reasons
 description: Some Markdown files break if you add OKF frontmatter. List each one, or a pattern, with a one-line reason, and have your checker report entries whose files no longer exist so the table does not rot.
 tags: [adoption, checks, exclusions]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -22,7 +22,7 @@ While migrating about 360 pages, we found four kinds of Markdown file where addi
 | Fixed benchmark inputs | Task texts and scoring sheets are pinned by a hash of their bytes. Adding frontmatter changes the input and silently creates a new version of the benchmark. |
 | Verbatim copies of files from elsewhere | The copy already carries the original's frontmatter. Adding `type` means it is no longer an exact copy. |
 
-The specification allows these files to stay as they are: a `.md` file without a non-empty `type` is not a concept, and consumers skip it ([OKF v0.3 §3.2](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). But a validator SHOULD warn about such files (OKF v0.3 §3.2). When we ran the official validator, it reported about 340 of these warnings, and every one came from the script-generated reports. Hundreds of expected warnings bury the one that matters: a new page someone forgot to migrate.
+The specification allows these files to stay as they are: a `.md` file without a non-empty `type` is not a concept, and consumers skip it ([OKF v0.3 §3.2](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). But a validator SHOULD warn about such files (OKF v0.3 §3.2). When we ran the official validator, it reported about 340 of these warnings. Most came from the script-generated reports (about 300), and the rest from benchmark inputs and results (about 40), templates (3) and verbatim copies (2). Hundreds of expected warnings bury the one that matters: a new page someone forgot to migrate.
 
 ## What we did
 
@@ -45,7 +45,13 @@ The checker also reports exact-path entries whose file no longer exists:
 exclusion table: team/templates/handoff-prompt.md no longer exists. Remove this line.
 ```
 
-Without that, the table grows a tail of entries for files deleted long ago, and nobody can tell which exclusions are still needed. Our checker does this only for exact paths; a pattern that matches nothing is not reported, which is one more reason to keep patterns few.
+It reports a pattern that no longer matches any file in the same way:
+
+```
+exclusion table: reports/old/generated/*.md matches no page. Remove this line.
+```
+
+Without these reports, the table grows a tail of entries for files deleted long ago, and nobody can tell which exclusions are still needed.
 
 ## What it cost, and when not to do this
 
@@ -57,4 +63,10 @@ If your bundle has no files of these kinds, you do not need the table. If you ar
 
 ## How we know
 
-Experienced. All four kinds came up while we migrated, in a repository of about 3,000 Markdown files across several bundles. The count of about 340 validator warnings is from one run of the official validator. We did not count how often the stale-entry report has fired.
+Measured, on a copy of our documentation: about 3,000 Markdown files across several bundles, about 1,700 of them concepts, with an exclusion table of 7 entries (3 exact paths, 4 patterns).
+
+- **The table separates the forgotten page from the expected ones.** With the table as it is, our checker reported 0 problems and the official validator about 340 warnings. We then stripped the frontmatter from one randomly chosen concept and ran both again, 20 times with a different page each time. Every time, the validator listed the forgotten page as 1 of about 340 warnings of the same kind, and our checker reported exactly 1 problem that named the page. With the table emptied, our checker reported about 340 problems as well, and the forgotten page was again 1 of them.
+- **Stale entries are reported.** We added an exact path for a file that does not exist and a pattern that matches nothing. The checker reported both, each with the line to remove.
+- **Every entry has a reason.** In the history of the table, all 7 entries carried a reason from the day they were added: 3 on the first day of the migration and 4 patterns later. No entry has been removed yet, so the stale-entry report has never fired on the real table; we know it works only from the test above.
+
+The numbers depend on how many generated and fixed files sit inside your bundles. All four kinds came up while we migrated.

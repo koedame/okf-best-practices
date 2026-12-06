@@ -9,7 +9,7 @@ x-okfbp-okf-version: "0.3"
 
 # OKF and a wiki trade easy editing for review and plain files
 
-A wiki puts knowledge behind a browser editor. An OKF bundle puts it in files, usually in a git repository. The wiki is easier for most people to change. The bundle is easier to review, to check by machine, and for an agent to read. We keep some pages in both, and the crossing between them broke in two ways.
+A wiki puts knowledge behind a browser editor. An OKF bundle puts it in files, usually in a git repository. The wiki is easier for most people to change. The bundle is easier to review, to check by machine, and for an agent to read. We keep some pages in both, and moving pages between the two systems needed two fixes and caught one link mistake.
 
 ## Where a wiki is better
 
@@ -27,13 +27,13 @@ If your knowledge is written by many people who will never open a repository, a 
 - **Agents read files, not an API.** An agent that can read a repository can read the bundle with the same tools it uses for code. It needs no wiki credentials and no client for a wiki's API, and it can start at the root `index.md` and follow links (OKF v0.3 §8).
 - **The bundle travels.** A git repository, an archive, or a subdirectory of a larger repository are all valid ways to ship a bundle (OKF v0.3 §3).
 
-## What broke when we sent bundle pages to a wiki
+## What happened at the crossing
 
-We keep a set of reference pages in a bundle and also publish them to a wiki, sending each page's file as the wiki's text. After we added OKF frontmatter, two things went wrong.
+We keep about 35 reference pages in a bundle and also publish them to a wiki, sending each page's file as the wiki's text. Adding OKF frontmatter to those pages needed a change to how they are sent, and one check failed.
 
-### The frontmatter showed up on the wiki page
+### Frontmatter would have shown on the wiki page
 
-The wiki rendered the opening `---` as a horizontal rule and the YAML lines as ordinary text at the top of every page. A step that read the page back to confirm the send compared the wiki's copy with the text we had sent, frontmatter included. Separately, a size check that limited an entry page to a number of lines started failing, because it counted the frontmatter lines.
+Sent as it is, a page with frontmatter shows on most wikis with the opening `---` as a horizontal rule and the YAML lines as ordinary text at the top. Our sending step also reads the page back to confirm the send, and it would have compared the wiki's copy with the text we sent, frontmatter included. We changed the sending tools before the pages got their frontmatter, so this did not reach the wiki. In about 1,300 revisions of the 36 wiki pages we could read, three of them pages we send, none began with frontmatter. What did fail was a size check that limited an entry page to a number of lines, because it counted the frontmatter lines.
 
 What we did: strip the frontmatter before sending, in the sending tool, not by hand.
 
@@ -49,7 +49,7 @@ The size check now ignores frontmatter. See [frontmatter breaks exports](../adop
 
 ### A link that only worked inside another system
 
-One page carried a link copied from our issue tracker, `[#42](/issues/42)`. Rendered inside the tracker, `/issues/42` opens the issue. In a bundle, a path that starts with `/` resolves from the bundle root (OKF v0.3 §6), so the link pointed to a file `issues/42` that does not exist. The specification's reference validator reported it as a link whose target is not in the bundle.
+This one was not caused by the wiki, but it is the same kind of crossing. One bundle page carried a link copied from our issue tracker, `[#42](/issues/42)`. Rendered inside the tracker, `/issues/42` opens the issue. In a bundle, a path that starts with `/` resolves from the bundle root (OKF v0.3 §6), so the link pointed to a file `issues/42` that does not exist. The specification's reference validator reported it as a link whose target is not in the bundle.
 
 What we did: write the reference as plain text (`#42`), or as a full URL if readers outside the tracker need to open it. Consumers must accept broken links (OKF v0.3 §6.1), so nothing fails at read time; the link is wrong for every reader outside the tracker. See [links that only work elsewhere](../links/links-that-only-work-elsewhere.md).
 
@@ -65,4 +65,4 @@ If you need a wiki for readers and a bundle for review and agents, pick one as t
 
 ## How we know
 
-Experienced: both breakages happened to us after we added frontmatter to pages that were also sent to a wiki. The broken link was found by running the specification's reference validator over our bundles; it was the only warning of its kind. We did not measure editing speed or the number of contributors under either system.
+Experienced, and partly anticipated. The failing size check and the broken link happened to us; the link was found by running the specification's reference validator over our bundles, and it was the only warning of its kind. The frontmatter showing on the wiki did not happen: our history shows both sending tools were changed before the pages they send got frontmatter, and we found no frontmatter in about 1,300 revisions of the 36 wiki pages we could read. Most of the pages we send are on a wiki our access could not read, so for those we have the order of the changes and not the wiki's own history. We did not measure editing speed or the number of contributors under either system.

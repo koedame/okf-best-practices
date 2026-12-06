@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: Write the log line in the same change that alters the structure
-description: Keep log.md as one prose line per structural change, under date headings with the newest first, and write the line in the change itself. We put it at the end of the change checklist, and a check rejects frontmatter and out-of-order headings.
+description: Keep log.md as one prose line per structural change, under date headings with the newest first, and write the line in the change itself. We put it at the end of the change checklist, and a check rejects frontmatter and out-of-order headings. Writing the line in the same change did not put it under the right date, and only 29% of our entries landed under the heading for the day they were written.
 tags: [log, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
@@ -9,7 +9,7 @@ x-okfbp-okf-version: "0.3"
 
 # Write the log line in the same change that alters the structure
 
-A `log.md` tells a reader what changed in a bundle and when, without reading version-control history. We write one line per structural change, in the same change that makes it. This is a rule we set and follow, not one whose effect we measured.
+A `log.md` tells a reader what changed in a bundle and when, without reading version-control history. We write one line per structural change, in the same change that makes it. We measured how well we followed the rule. We did, but it did not keep the dates right on its own.
 
 ## What the specification says
 
@@ -17,7 +17,7 @@ A `log.md` tells a reader what changed in a bundle and when, without reading ver
 
 ## What we did
 
-We keep a log for the bundle of design pages, the pages that describe how our system is put together. Each entry is one line that starts with `**Update**`, `**Fix**` or `**Remove**` and says what changed and which pages it affected. The log reached about 270 entries.
+We keep a log for the bundle of design pages, the pages that describe how our system is put together. Each entry is one line that starts with `**Update**`, `**Fix**` or `**Remove**` and says what changed and which pages it affected. The log reached about 280 entries.
 
 ```markdown
 ## YYYY-MM-DD
@@ -34,6 +34,15 @@ The last entry follows another rule of the [specification](https://github.com/op
 
 The log line is the last item of our checklist for structural changes: update the pages, refresh their fingerprints, add one line to the log. The line itself is not checked. It travels with the fingerprint refresh, which a failing test forces whenever a page falls out of step with the files it describes, so the step that is enforced reminds the writer of the step that is not.
 
+We checked how often the line did travel with the change, over every commit that touched a design page since the log began:
+
+| Commits that touched a design page | Commits | Log entry in the same commit | In another commit of the same task | None found |
+|---|---|---|---|---|
+| Changed the text of a page | about 230 | 84% | 15% | 4 |
+| Only refreshed fingerprints | about 100 | 57% | 42% | 1 |
+
+"The same task" means another commit that names the same task reference in its message, or, without one, a commit within an hour that added an entry. The second part is loose, so the middle column is an upper bound. Many of the commits with the line elsewhere were follow-ups, such as a fingerprint refresh redone after another change landed first.
+
 A checker we wrote enforces the format:
 
 ```text
@@ -41,18 +50,40 @@ design/log.md: log.md cannot have frontmatter (OKF v0.3 §9)
 design/log.md: headings must be YYYY-MM-DD dates, newest first (OKF v0.3 §9)
 ```
 
-That check looks only at headings. It does not notice entries written above the first heading, which have no date at all. We found 17 such lines; see [log noise](log-noise.md).
+That check looks only at headings. It does not notice entries written above the first heading, which have no date at all. We found 20 such lines; see [log noise](log-noise.md). The official validator does not notice them either.
 
 ## Why in the same change
 
-The reasoning is simple. The writer of the change is the one person who knows, at that moment, what changed and why. A line written later is written from memory or from a diff, and a diff says what changed, not why. Writing it in the same change also puts it under the date the change landed, which keeps the headings honest.
+The reasoning is simple. The writer of the change is the one person who knows, at that moment, what changed and why. A line written later is written from memory or from a diff, and a diff says what changed, not why.
+
+We expected that writing the line in the same change would also put it under the date the change landed. It did not. We traced each of the roughly 280 entries back to the version of the log where it first appeared, and looked at the date heading above it:
+
+| Where a new entry landed | Entries | Share |
+|---|---|---|
+| Under the heading for the day it was written | 83 | 29% |
+| Appended at the end of the file, under the oldest heading | 170 | 60% |
+| Elsewhere, under an older heading | 11 | 4% |
+| Above the first heading, with no date | 20 | 7% |
+
+In the first few days most entries went under the right heading. After the ninth day nobody opened a new date heading. From then on every entry went to the end of the file or above the first heading, and the newest heading stayed nine days old. The checks passed the whole time. The headings stayed in order, and neither our checker nor the official validator compares an entry with the day it was written.
+
+Writing in the same change gives the writer the date. It does not make them open a heading for it. If the dates matter, check them: for example, reject a change that adds an entry anywhere other than under the heading for the day of that change. We have not built that check yet.
 
 ## What it costs, and when not to do it
 
-One line per structural change. The cost rises when many changes are mechanical. In our log, about one in five lines recorded a fingerprint refresh with no change in content; see [log noise](log-noise.md).
+One line per structural change. The cost rises when many changes are mechanical. In our log, about a quarter of the entries recorded a fingerprint refresh with no change in content; see [log noise](log-noise.md).
 
 You may not need a log if every reader of the bundle also has its version-control history and reads it. The specification lets a bundle travel as a tar or zip archive or as a subdirectory of a larger repository (OKF v0.3 §3). In those forms the history may not travel with it, and the log is what a reader has.
 
 ## How we know
 
-This is reasoned. We set the rule, built the format check, and wrote about 270 entries under it. We did not measure how often readers use the log, or whether entries written in the same change are more accurate than entries written later.
+The main argument is reasoned: the writer of a change is the best person to say why it was made. We did not measure how often readers use the log, or whether entries written in the same change are more accurate than entries written later. That is why this page stays at that level.
+
+Two parts we did measure, on one log kept by a small team (about 280 entries over about 18 days):
+
+- Whether the line traveled with the change: every commit that touched a design page, grouped by whether it changed page text or only refreshed fingerprints, and whether it added a log entry. One pass over the history.
+- Where each entry landed: each entry traced to the version of the log where it first appeared, and the date heading above it compared with the date of that commit. Lines that were later edited in place were not counted as new entries. One pass over the history.
+
+We also ran both checks once on copies of the log: frontmatter added at the top (both reject it), and an entry appended at the end of the file under the oldest heading (neither reports it).
+
+The shares depend on how a team adds entries. A team whose tooling inserts the heading for them may not see this at all.

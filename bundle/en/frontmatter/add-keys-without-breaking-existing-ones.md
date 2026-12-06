@@ -3,13 +3,13 @@ type: Practice
 title: Add the OKF keys on top of the frontmatter you already have
 description: When a tool already reads your pages' frontmatter, add type, title and description at the top and leave every existing key as it is. Accept the validator notices this produces, and rename a key only when it collides with a key the specification defines.
 tags: [frontmatter, migration, extensions]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
 # Add the OKF keys on top of the frontmatter you already have
 
-Pages that already have frontmatter can join a bundle without losing it. We added three keys to the top of about 1,000 existing pages and changed nothing else, so the script that reads those pages kept working without a change.
+Pages that already have frontmatter can join a bundle without losing it. We added three keys to the top of about 1,000 existing pages and changed nothing else, so the script that reads those pages kept working without a change. We measured both halves: every card gained exactly three lines and lost none, and the script returned identical output before and after.
 
 ## What happened
 
@@ -48,14 +48,14 @@ sources:
 ---
 ```
 
-Insert lines; do not load the YAML and write it back out. A YAML library that re-serializes the block will reorder keys, change quoting and drop comments. The [specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) says a producer that changes an existing file SHOULD NOT reformat values it did not change, and MUST keep keys it does not know (OKF v0.3 §4, §4.1). See [preserve what you did not touch](../extensions/preserve-what-you-did-not-touch.md).
+Insert lines; do not load the YAML and write it back out. A YAML library that re-serializes the block can reorder keys, change quoting and drop comments. We tried it afterwards on the cards as they were before the migration: loading each frontmatter block with a common Python YAML library and dumping it again with default settings changed the bytes of every card, mostly by re-wrapping long lines. With line wrapping turned off, it still changed 36% of them, and the few cards with comments lost them. The [specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) says a producer that changes an existing file SHOULD NOT reformat values it did not change, and MUST keep keys it does not know (OKF v0.3 §4, §4.1). See [preserve what you did not touch](../extensions/preserve-what-you-did-not-touch.md).
 
 ## What the validator said, and why we accepted it
 
 The official validator reported two kinds of findings on the cards, none of them errors:
 
-- About 1,100 notices for keys without an `x-` prefix. The specification says producers SHOULD name their own keys `x-<producer>-<name>` (OKF v0.3 §4.1). Our `id`, `name` and the rest predate the bundle.
-- About 1,500 warnings for `sources`. The cards used `sources` for their own list of references, in their own shape. The specification also defines `sources`, and requires a `resource` in each item (OKF v0.3 §5.1). Our items had a URL under a different key, so the validator flagged them.
+- About 1,000 notices for keys without an `x-` prefix, one per card. The specification says producers SHOULD name their own keys `x-<producer>-<name>` (OKF v0.3 §4.1). Our `id`, `name` and the rest predate the bundle.
+- About 1,500 warnings for `sources`, spread over every card. The cards used `sources` for their own list of references, in their own shape. The specification also defines `sources`, and requires a `resource` in each item (OKF v0.3 §5.1). Our items had a URL under a different key, so the validator flagged them.
 
 We accepted both. Consumers MUST NOT reject unknown keys (OKF v0.3 §4.1, §11), so the cards stay readable by any OKF tool, which skips what it does not understand. Renaming would have cost a coordinated change to the script and every card for no reader we had.
 
@@ -63,7 +63,7 @@ The second finding is the one to check before you start. Compare your existing k
 
 ## What it costs, and when not to do it
 
-The cost is a noisy validator. About 2,600 non-error findings from one directory make a real problem hard to spot, so filter the known ones out of the report or read it by category.
+The cost is a noisy validator. About 2,500 non-error findings from one directory make a real problem hard to spot, so filter the known ones out of the report or read it by category.
 
 Rename instead of layering when:
 
@@ -72,4 +72,4 @@ Rename instead of layering when:
 
 ## How we know
 
-This is experienced. We did it for about 1,000 cards, ran the official validator once afterwards and counted the findings by kind. The reading script kept working on the same keys. We did not test other OKF tools against the cards beyond the official validator.
+This is measured, on one library of about 1,000 cards. We read the diff of every card in the migration: each one gained the same three lines at the top of its frontmatter, and no existing line was removed or changed. We ran the reading script on the cards from before and after the migration with five different queries, and all five outputs were identical. We reran the official v0.3 validator and counted its findings on the cards by kind: about 1,000 notices and about 1,500 warnings, no errors. The YAML round trip was a separate experiment on a copy, with one library and its default settings; a library that preserves comments and layout may change less. Each check is deterministic and was run once. We did not test other OKF tools against the cards beyond the official validator.

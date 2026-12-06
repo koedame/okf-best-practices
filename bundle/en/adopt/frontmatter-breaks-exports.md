@@ -3,7 +3,7 @@ type: Pitfall
 title: Frontmatter breaks tools that read your pages as plain text
 description: After we added OKF frontmatter, a wiki export showed the frontmatter as visible text, a read-back check compared the wrong content, and a line-count limit failed. Before migrating, list every tool that sends, counts or hashes your Markdown, and strip or skip the frontmatter there.
 tags: [adoption, frontmatter, exports]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -15,9 +15,9 @@ Adding OKF frontmatter changes the first lines of every file. Any tool that send
 
 Three problems came up in the week we migrated, each in a tool that had nothing to do with OKF.
 
-**A wiki export showed the frontmatter.** Some pages were also published to a wiki by a script that sent the Markdown file as it was. After we added `type`, `title` and `description`, the wiki page began with a horizontal rule followed by the frontmatter lines as visible text. The opening `---` rendered as a rule. The script also read the page back after sending it to confirm the upload, and that check now compared the wiki against the file with frontmatter, so it was checking the wrong thing.
+**A wiki export showed the frontmatter.** Some pages were also published to a wiki by a script that sent the Markdown file as it was. After we added `type`, `title` and `description`, the wiki page began with a horizontal rule followed by the frontmatter lines as visible text. The opening `---` rendered as a rule. When we later rendered every page with three widely used Markdown libraries, all of them did the same, and on about 40% of pages they also turned the frontmatter keys into a heading (see How we know). The script also read the page back after sending it to confirm the upload, and that check now compared the wiki against the file with frontmatter, so it was checking the wrong thing.
 
-**A size limit counted frontmatter.** A check kept one entry page under a maximum number of lines. The new frontmatter pushed the page over the limit, although the body had not changed.
+**A size limit counted frontmatter.** A check kept one entry page under a maximum number of lines. The new frontmatter pushed the page over the limit, although the body had not changed. The migration added 5 lines to a typical page that had no frontmatter before, and 3 lines to a page that already had some, without changing a single body line.
 
 **Hashed inputs changed.** A set of benchmark task texts was pinned by a hash of the file bytes, so a given version of the benchmark always used exactly the same input. Adding frontmatter would have produced new hashes and a different input without anyone deciding to change the benchmark. This came up during the migration, and those files stayed without frontmatter; see [Exclusions need reasons](exclusions-need-reasons.md).
 
@@ -61,4 +61,10 @@ If your pages never leave the repository and nothing counts or hashes them, you 
 
 ## How we know
 
-Experienced. Each of these happened, or was caught before it did harm, during one migration of a few hundred pages. We did not search for affected tools in advance; we found them when they failed or when someone noticed the risk.
+The rendering effect and the added lines were measured; the three incidents above were recorded as they happened.
+
+- **Rendering.** We sent all of our about 1,700 concept pages, unchanged, through three general-purpose Markdown libraries that do not handle frontmatter. In all three, every page (100%) began with a horizontal rule and showed the frontmatter keys as visible text. On about 670 pages (40%), the closing `---` made the line above it a second-level heading, so the reader saw the keys as a title. After stripping the frontmatter with the function above, the frontmatter text was gone from every page except one, whose body is itself about frontmatter and quotes an example.
+- **Size.** On those pages today, the frontmatter is a median of 20 lines, 42% of the file's lines, because many pages carry other tools' keys as well. In the migration commits, about 1,400 pages gained 3 lines (pages that already had frontmatter) or typically 5 lines (pages that had none), 0 body lines were deleted and 0 files were renamed. Any limit counted in lines or bytes moves by that much with no change a reader would see.
+- **Hashes.** Any change to the bytes changes a hash of the bytes, so we did not test this; the benchmark inputs stayed out of the migration.
+
+We did not search for affected tools in advance; we found them when they failed or when someone noticed the risk. A renderer or wiki that understands frontmatter will not show it, so test the tools you actually send pages to.

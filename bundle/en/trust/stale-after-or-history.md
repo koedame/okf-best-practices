@@ -29,7 +29,9 @@ stale_after: "<the date the support window is reviewed>"
 
 When we moved our documentation to OKF, we looked at where `stale_after` would go. A search of all our bundles found no page that uses it, apart from analysis notes about other people's tools and a template in our traceability tool.
 
-The pages that go stale for us are pages that describe something else: how-to pages describe scripts and configuration, design pages describe the system's structure, design documents describe code. They go stale when that thing changes, which can happen the day after the page was written or not for a year. A date picked when the page is written cannot know which.
+The pages that go stale for us are pages that describe something else: how-to pages describe scripts and configuration, design pages describe the system's structure, design documents describe code. They go stale when that thing changes, which can happen the day after the page was written or not for months. A date picked when the page is written cannot know which.
+
+We checked this against the version history of about 100 how-to pages, split into about 1,700 versions (from one edit of a page to its next edit). In 75% of the versions, a file the page names changed before the page was edited again. The time from the page edit to that first change had a median of about 1.4 hours; 92% came within a day, and the longest wait was 187 days. A `stale_after` set 7 days after each edit would have fallen after the change in 98% of those versions, and in about 40 versions it would have asked for a review before anything the page names had changed.
 
 An analysis we did of an external OKF writing skill reached the same place from the other side: its rules for the writer say not to fill in a field it does not know. A writer, human or agent, rarely knows when a page will go stale.
 
@@ -53,4 +55,6 @@ If your content expires on a schedule (prices, rotations, versions with announce
 
 ## How we know
 
-Reasoned. That no page uses `stale_after` comes from a search of all our bundles. The reasons are our own judgement and the specification's text. We have not compared `stale_after` against history-based detection on the same pages.
+Reasoned. That no page uses `stale_after` comes from a search of all our bundles, which found none in the frontmatter of about 4,000 pages. The reasons are our own judgement and the specification's text.
+
+The timing figures in "What happened" are measured, once, from version history, and they use a stand-in. "A file the page names changed" is what our history-based detector looks for, and most of those changes do not make the page wrong: in a sample check, about one warning in ten pointed at a page that needed a fix (see [A staleness warning that is right one time in ten must not block](../staleness/low-precision-means-no-blocking.md)). So the figures show how unpredictable the triggers are, not when pages really became wrong. The dependencies were taken from each page's current text, and the pages describe a repository that changes many times a day. Pages about slower systems will show longer gaps.

@@ -60,11 +60,13 @@ The end-of-session check no longer blocks either. It shows the same message to t
 
 ## What it costs, and when not to do it
 
-- **Gaps can stay open.** A list nobody reads does not close anything. We look at the list when we analyze coverage; a blocking test would have forced the issue every time.
+- **Gaps can stay open.** A list nobody reads does not close anything. We look at the list when we analyze coverage; a blocking test would have forced the issue every time. In our case the gap grew fast: when we stopped blocking, no test file was unlinked; twelve days later about 170 were, a quarter of all test files.
 - **Two kinds of rule to explain.** Contributors have to learn which findings stop them and which do not.
 
 Block on coverage when coverage is the contract: a regulated system where every requirement must trace to a test, or a team that has agreed that untraced code does not ship. Even then, prefer stopping the change that created the gap (check only the files it touched) over turning the shared branch red for everyone. Our landing step works that way for stale design pages; see [Unstamped changes break main](unstamped-changes-break-main.md).
 
 ## How we know
 
-This happened to us, once for the unlinked test and twice for the false confirmations, on the same day. We did not measure how long the red branch held up other tasks. The decision is about the stage our tooling is at; we wrote down that moving back to blocking means changing one setting and replacing the decision record. For the wider stance, see [Visibility over enforcement](../people/visibility-over-enforcement.md).
+This happened to us, once for the unlinked test and twice for the false confirmations, on the same day. We did not measure how long the red branch held up other tasks.
+
+This part was measured: how often the old rule would have fired. We re-ran the removed rule on two snapshots of the repository, taken from history into a throwaway directory. Just before we removed it, it found nothing to fail on. Twelve days later it would have failed on about 170 unlinked test files, added by about 150 commits, about 12 a day. Had the rule stayed, each of those commits could have turned the shared branch red for everyone else. That count is an upper bound, because people might have linked more tests while the rule was in force. The central claim, that such a check stops unrelated work, still rests on the one incident. The decision is about the stage our tooling is at; we wrote down that moving back to blocking means changing one setting and replacing the decision record. For the wider stance, see [Visibility over enforcement](../people/visibility-over-enforcement.md).
