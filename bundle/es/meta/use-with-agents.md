@@ -23,7 +23,7 @@ La guía no es oficial. La [especificación de OKF](https://github.com/open-know
 
 ## Conectarse al endpoint MCP
 
-El endpoint es `https://okf-best-practices.koeda.me/mcp`. Usa el transporte Streamable HTTP, no requiere iniciar sesión, no mantiene ninguna sesión y solo lee.
+El endpoint es `https://okf-best-practices.koeda.me/mcp`. Usa el transporte Streamable HTTP, no requiere iniciar sesión, no mantiene estado de sesión y es de solo lectura.
 
 En Claude Code:
 
@@ -46,7 +46,7 @@ La mayoría de los demás clientes admiten una entrada como esta en su archivo d
 
 Lo que ofrece el servidor:
 
-| Nombre | Clase | Qué hace |
+| Nombre | Tipo | Qué hace |
 |---|---|---|
 | `search` | herramienta | Busca páginas por palabras, con filtros opcionales `lang`, `type` y `tag`. Devuelve títulos, direcciones y un extracto breve. |
 | `get_page` | herramienta | Devuelve una página en Markdown, a partir de su ruta (`links/links-are-not-dependencies`) o de su dirección. |
@@ -83,7 +83,7 @@ claude plugin marketplace add koedame/okf-best-practices
 claude plugin install okf-best-practices@okf-best-practices
 ```
 
-A mano, copiar el directorio de la skill al lugar donde el agente busca las skills. En Claude Code es `.claude/skills/` dentro de un proyecto, o `~/.claude/skills/` para todos los proyectos:
+Para instalarla a mano, se copia el directorio de la skill al lugar donde el agente busca las skills. En Claude Code es `.claude/skills/` dentro de un proyecto, o `~/.claude/skills/` para todos los proyectos:
 
 ```sh
 git clone --depth 1 https://github.com/koedame/okf-best-practices.git
@@ -93,7 +93,7 @@ cp -R okf-best-practices/skills/okf-best-practices ~/.claude/skills/
 
 Los mismos archivos están en este sitio, en `https://okf-best-practices.koeda.me/skills/okf-best-practices/`, empezando por `SKILL.md`.
 
-Por MCP, un cliente que admita la extensión skills enumera la skill con `skills/list` y lee sus archivos como recursos, empezando por `skill://okf-best-practices/SKILL.md`. Verificar cada archivo con el resumen que figura en la lista antes de cargarlo.
+Por MCP, un cliente que admita la extensión skills enumera la skill con `skills/list` y lee sus archivos como recursos, empezando por `skill://okf-best-practices/SKILL.md`. Conviene comprobar cada archivo con el resumen que figura en la lista antes de cargarlo.
 
 ## Leer el Markdown directamente
 

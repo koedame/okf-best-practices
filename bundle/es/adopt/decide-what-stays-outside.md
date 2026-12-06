@@ -21,13 +21,13 @@ Nuestro repositorio contenía tres tipos de Markdown además de la documentació
 - **Un archivo de instrucciones de nivel superior** que el agente leía al comienzo de cada sesión.
 - **Archivos de skills** del agente, con sus propias claves de frontmatter obligatorias.
 
-En un experimento anterior habíamos puesto un `index.md` en el directorio de reglas y habíamos añadido frontmatter de OKF a las reglas. El texto que el agente carga en cada llamada pasó de unos 65 KB a unos 90 KB, contando los archivos enteros. Sin el frontmatter seguía siendo de unos 75 KB; el índice por sí solo añadió unos 8,7 KB. Una prueba existente que limitaba ese contexto a 65 000 bytes falló, incluso cuando solo se añadía una lista de hashes a cada página.
+En un experimento anterior habíamos puesto un `index.md` en el directorio de reglas y habíamos añadido frontmatter de OKF a las reglas. El texto que el agente carga en cada llamada pasó de unos 65 KB a unos 90 KB, medido sobre los archivos completos. Aun sin el frontmatter eran unos 75 KB; el índice por sí solo añadió unos 8,7 KB. Una prueba existente que limitaba ese contexto a 65 000 bytes falló, incluso cuando solo se añadía una lista de hashes a cada página.
 
 ## Qué hicimos
 
-Dejamos los tres tipos fuera de OKF. Su frontmatter se mantuvo en la forma que espera el agente, y no se puso ningún `index.md` en el directorio de reglas.
+Dejamos los tres tipos fuera de OKF. Su frontmatter conservó la forma que espera el agente, y no pusimos ningún `index.md` en el directorio de reglas.
 
-La especificación ya excluye el directorio que empieza por punto: los archivos y directorios cuyo nombre empieza por `.` no forman parte de un bundle ([OKF v0.3 §3.2](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). El archivo de instrucciones de nivel superior estaba fuera de los directorios de documentación que se convirtieron en bundles. Así que el límite quedó donde lo ponían la especificación y nuestra disposición de archivos, y lo dejamos por escrito para que nadie lo «arreglara» más tarde.
+La especificación ya excluye el directorio que empieza por punto: los archivos y directorios cuyo nombre empieza por `.` no forman parte de un bundle ([OKF v0.3 §3.2](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). El archivo de instrucciones de nivel superior quedaba fuera de los directorios de documentación que convertimos en bundles. El límite quedó, por tanto, donde lo marcaban la especificación y la organización de nuestros archivos, y lo dejamos por escrito para que nadie lo «arreglara» más tarde.
 
 ```
 .agent/rules/          outside: dot directory (OKF v0.3 §3.2), own frontmatter keys
@@ -45,15 +45,15 @@ Para decidir sobre un archivo, se pregunta quién lo lee y en qué forma:
 | ¿Se carga en el contexto de un agente en cada llamada? | Mantener cualquier `index.md` alejado de él. |
 | ¿Se copia o se envía a otro sitio como texto plano? | Véase [El frontmatter rompe las exportaciones](frontmatter-breaks-exports.md). |
 
-Un archivo que debe permanecer dentro del directorio de un bundle pero no puede llevar frontmatter de OKF puede quedarse ahí sin ser un concepto: los consumidores omiten un archivo `.md` sin `type` (OKF v0.3 §3.2). Conviene anotar el motivo en una tabla, para que la siguiente persona sepa que fue deliberado; véase [Las exclusiones necesitan motivos](exclusions-need-reasons.md).
+Un archivo que debe permanecer dentro del directorio de un bundle pero no puede llevar frontmatter de OKF puede quedarse ahí sin ser un concepto: los consumidores omiten un archivo `.md` sin `type` (OKF v0.3 §3.2). Conviene anotar el motivo en una tabla, para que quien venga después sepa que se hizo a propósito; véase [Las exclusiones necesitan motivos](exclusions-need-reasons.md).
 
-## Qué costó, y cuándo no hacerlo
+## Qué costó y cuándo no conviene hacerlo
 
-- **Las reglas del agente son invisibles para las herramientas de OKF.** Un consumidor que lea nuestros bundles no ve cómo se indica al agente que se comporte. Lo aceptamos; el agente lee sus reglas directamente.
-- **Dos convenciones conviven en un repositorio.** Quienes contribuyen necesitan saber qué archivos Markdown son de OKF y cuáles no. La regla del directorio con punto hace visible la mayor parte de eso desde la ruta.
+- **Las reglas del agente son invisibles para las herramientas de OKF.** Un consumidor que lea nuestros bundles no ve qué instrucciones de comportamiento recibe el agente. Lo aceptamos: el agente lee sus reglas directamente.
+- **Dos convenciones conviven en un repositorio.** Quienes contribuyen necesitan saber qué archivos Markdown son de OKF y cuáles no. Gracias a la regla del directorio con punto, en la mayoría de los casos basta con mirar la ruta.
 
-Si ninguna herramienta lee el Markdown en una forma fija, no hay nada que dejar fuera. Si se quiere que un consumidor de OKF vea las reglas del agente, conviene publicar una copia aparte dentro de un bundle en lugar de cambiar los archivos que carga el agente. Por qué un índice en el contexto siempre cargado es un problema en sí mismo se explica en [Los índices en el contexto siempre cargado](../index-and-log/indexes-in-always-loaded-context.md).
+Si ninguna herramienta lee el Markdown en una forma fija, no hay nada que dejar fuera. Si se quiere que un consumidor de OKF vea las reglas del agente, conviene publicar una copia aparte dentro de un bundle en lugar de cambiar los archivos que carga el agente. En [Los índices en el contexto siempre cargado](../index-and-log/indexes-in-always-loaded-context.md) se explica por qué un índice en ese contexto es un problema en sí mismo.
 
 ## Cómo lo sabemos
 
-`anticipated`. Lo decidimos antes de migrar y nunca ejecutamos el agente con un índice en su directorio de reglas en el uso diario. Las cifras de bytes proceden de un experimento medido: unos 65 KB antes, unos 73 KB con una lista de hashes añadida a cada página, unos 90 KB con el frontmatter completo de OKF, enlaces y dos archivos de índice. Las reglas de carga y los límites de otro agente serán distintos.
+Nivel de evidencia: `anticipated`. Lo decidimos antes de migrar, y en el uso diario nunca ejecutamos el agente con un índice en su directorio de reglas. Las cifras de bytes proceden de un experimento con mediciones: unos 65 KB antes, unos 73 KB con una lista de hashes añadida a cada página, unos 90 KB con el frontmatter completo de OKF, enlaces y dos archivos de índice. Las reglas de carga y los límites de otro agente serán distintos.

@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { parseFrontmatter } from './frontmatter.js';
 import { extractLinks, resolveLink } from './links.js';
-import { validateTerms, checkTermsInFile, maskNonProse } from './terms.js';
+import { validateTerms, checkTermsInFile, checkTermsInString, maskNonProse } from './terms.js';
 
 export const SOURCE_LANGUAGE = 'en';
 export const TYPES = ['Overview', 'Concept', 'Practice', 'Pitfall', 'Comparison', 'Playbook', 'Reference', 'Policy'];
@@ -16,9 +16,10 @@ export const sha256 = (buffer) => createHash('sha256').update(buffer).digest('he
 /**
  * Checks every language directory under `root` (the `bundle/` directory).
  * `terms` is a glossary from loadTerms() ({ label, data } or { label, error }); without it, words are not checked.
+ * `ui` is the site's interface strings from loadUiStrings(); with it (and a glossary) they get the same word checks.
  * Returns { findings: [{ severity, code, path, message }], summary: { errors, warnings } }.
  */
-export function checkBundle(root, { strictTranslations = false, terms } = {}) {
+export function checkBundle(root, { strictTranslations = false, terms, ui } = {}) {
   const findings = [];
   const add = (severity, code, path, message) => findings.push({ severity, code, path, message });
   const translationSeverity = strictTranslations ? 'error' : 'warning';
@@ -42,7 +43,7 @@ export function checkBundle(root, { strictTranslations = false, terms } = {}) {
     }
     if (lang !== SOURCE_LANGUAGE) checkTranslations(lang, bundle, source, add, translationSeverity);
   }
-  if (terms) checkTerms(bundles, terms, add);
+  if (terms) checkTerms(bundles, terms, add, ui);
   return finish(findings);
 }
 
@@ -207,7 +208,7 @@ function checkLinks(lang, bundle, conceptPaths, add, source) {
   }
 }
 
-function checkTerms(bundles, glossary, add) {
+function checkTerms(bundles, glossary, add, ui) {
   if (glossary.error) {
     add('error', 'bad-terms', glossary.label, `The glossary is not valid YAML (${glossary.error}).`);
     return;
@@ -224,6 +225,20 @@ function checkTerms(bundles, glossary, add) {
     }
     for (const [rel, { buffer, frontmatter }] of bundle.files) {
       for (const r of checkTermsInFile(buffer.toString('utf8'), frontmatter, lang, glossary)) add(r.severity, r.code, `${lang}/${rel}`, r.message);
+    }
+  }
+  if (ui) checkUiStrings(ui, glossary, add);
+}
+
+function checkUiStrings(ui, glossary, add) {
+  if (ui.error) {
+    add('error', 'bad-ui-strings', ui.label, `The interface strings cannot be read (${ui.error}).`);
+    return;
+  }
+  for (const [lang, entries] of ui.strings) {
+    if (lang === SOURCE_LANGUAGE || !(lang in glossary.data.languages)) continue;
+    for (const { key, text } of entries) {
+      for (const r of checkTermsInString(text, `Language ${lang}, "${key}"`, lang, glossary)) add(r.severity, r.code, ui.label, r.message);
     }
   }
 }

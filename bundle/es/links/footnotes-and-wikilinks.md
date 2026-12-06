@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "6e5f85d458c38ee9fd9de0f793eddb27cfed4e57b704d7e89dafeaef
 
 # Las notas al pie y los wikilinks significan otra cosa en OKF
 
-Dos hábitos de Markdown se trasladan mal. Una nota al pie está permitida, pero OKF espera que su etiqueta nombre una entrada de `sources`. Un `[[wikilink]]` no es un enlace en OKF en absoluto. Conviene decidir qué hacer con cada uno antes de pasar las páginas.
+Dos hábitos de Markdown se trasladan mal. Una nota al pie está permitida, pero OKF espera que su etiqueta nombre una entrada de `sources`. Un `[[wikilink]]` no es un enlace en OKF en absoluto. Conviene decidir qué hacer con cada uno antes de migrar las páginas.
 
 ## Qué ocurrió
 
@@ -57,10 +57,10 @@ Las páginas escritas en herramientas de notas suelen enlazar con `[[Page name]]
 
 ## Qué cuesta y cuándo no conviene hacerlo
 
-- Las 17 advertencias permanecen en cada ejecución del validador. Quien lea la salida tiene que saber que se esperan. Si el equipo trata cada advertencia como una tarea, conviene convertir las notas al pie en frases simples o en paréntesis.
+- Las 17 advertencias siguen apareciendo en cada ejecución del validador. Quien lea la salida tiene que saber que se esperan. Si el equipo trata cada advertencia como una tarea, conviene convertir las notas al pie en frases simples o en paréntesis.
 - Convertir los wikilinks en enlaces Markdown obliga a resolver cada nombre de página a una ruta.
 - Si se usa `sources` en todas partes, las notas al pie como acotaciones se vuelven ambiguas: un lector no distingue una cita de un comentario. En ese caso conviene reservar las notas al pie para las citas.
 
 ## Cómo lo sabemos
 
-`experienced`. El recuento de notas al pie sale de una ejecución del validador oficial sobre nuestros bundles: 17 advertencias, todas de notas al pie corrientes en un mismo conjunto de guías prácticas. La regla de los wikilinks y el nivel de los enlaces rotos son reglas de diseño que fijamos a partir del texto de la especificación. No migramos una colección con muchos wikilinks, así que no tenemos cifras sobre eso.
+Nivel de evidencia: `experienced`. El recuento de notas al pie sale de una ejecución del validador oficial sobre nuestros bundles: 17 advertencias, todas de notas al pie corrientes en un mismo conjunto de guías prácticas. La regla de los wikilinks y el nivel con que se notifican los enlaces rotos son reglas de diseño que fijamos a partir del texto de la especificación. No migramos una colección con muchos wikilinks, así que no tenemos cifras sobre eso.

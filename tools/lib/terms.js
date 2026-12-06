@@ -179,14 +179,25 @@ const lineOf = (text, index) => text.slice(0, index).split('\n').length;
  * Returns [{ severity, code, message }].
  */
 export function checkTermsInFile(text, frontmatter, lang, glossary) {
-  const mode = glossary.data.languages[lang].matching;
-  const label = glossary.label;
   const places = [{ text: maskNonProse(text), where: (index, t) => `Line ${lineOf(t, index)}` }];
   for (const key of ['title', 'description']) {
     const value = frontmatter?.data?.[key];
     if (typeof value === 'string') places.push({ text: value, where: () => `Frontmatter "${key}"` });
   }
+  return checkTermsInPlaces(places, lang, glossary);
+}
 
+/**
+ * Same checks for one interface string (a value in site/src/i18n.js). `where` names it in the message.
+ * Returns [{ severity, code, message }].
+ */
+export function checkTermsInString(text, where, lang, glossary) {
+  return checkTermsInPlaces([{ text, where: () => where }], lang, glossary);
+}
+
+function checkTermsInPlaces(places, lang, glossary) {
+  const mode = glossary.data.languages[lang].matching;
+  const label = glossary.label;
   const results = [];
   for (const term of glossary.data.terms) {
     const entry = term[lang];

@@ -11,21 +11,21 @@ x-okfbp-source-sha256: "a8fb83679b6c9866a8cdc60da492e8dd7c35254e0244488f569c2848
 
 # Exigir title y description, no solo type
 
-La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) exige una clave de frontmatter, `type`. Nosotros exigimos tres, `type`, `title` y `description`, porque el índice que queríamos leer está hecho de títulos y descripciones. Es una regla que elegimos y hacemos cumplir, no una que midiéramos.
+La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) exige una clave de frontmatter, `type`. Exigimos tres, `type`, `title` y `description`, porque el índice que queríamos leer se compone de títulos y descripciones. Es una regla que elegimos y hacemos cumplir, no el resultado de una medición.
 
-## Lo que pide la especificación
+## Qué pide la especificación
 
-La especificación es explícita en que `type` basta: «`type` is the only key that is always required. A concept that has only `type` is fully conformant» (`type` es la única clave siempre obligatoria; un concepto que solo tiene `type` es plenamente conforme) (OKF v0.3 §4.1). `title`, `description`, `resource` y `tags` son opcionales (OKF v0.3 §4.1).
+La especificación dice explícitamente que `type` basta: «`type` is the only key that is always required. A concept that has only `type` is fully conformant» (`type` es la única clave siempre obligatoria; un concepto que solo tiene `type` es plenamente conforme) (OKF v0.3 §4.1). `title`, `description`, `resource` y `tags` son opcionales (OKF v0.3 §4.1).
 
-La misma especificación describe un índice como una lista de líneas con la forma `* [Title](url) - description`, y dice que cada elemento DEBERÍA incluir la `description` del concepto (OKF v0.3 §8). Así que el índice que recomienda necesita dos claves que no exige. Si una página no tiene `description`, quien escribe su línea de índice tiene que inventarla, y una línea inventada es el tipo de línea que engaña a los lectores.
+La misma especificación describe un índice como una lista de líneas con la forma `* [Title](url) - description`, y dice que cada elemento DEBERÍA incluir la `description` del concepto (OKF v0.3 §8). Así que el índice que recomienda necesita dos claves que no exige. Si una página no tiene `description`, quien escribe su línea de índice tiene que inventarla, y una línea inventada es justo la que engaña a los lectores.
 
-Elegimos también estas tres porque los cambios importantes de la v0.1 a la v0.3 no las afectaron. Esos cambios fueron en marcas de tiempo, citas, resolución de rutas y niveles de confianza (OKF v0.3 §13.1, Appendix B.1).
+También elegimos estas tres porque los cambios importantes de la v0.1 a la v0.3 no las afectaron. Esos cambios tocaron las marcas de tiempo, las citas, la resolución de rutas y los niveles de confianza (OKF v0.3 §13.1, Appendix B.1).
 
 ## Qué hicimos
 
 Cada concepto de nuestros bundles lleva este frontmatter como mínimo. `tags` sigue siendo opcional.
 
-![La especificación exige solo type; title y description son con lo que se construye cada línea de índice.](require-three-keys.svg)
+![La especificación exige solo type; cada línea de índice se construye con title y description.](require-three-keys.svg)
 
 ```markdown
 ---
@@ -36,7 +36,7 @@ tags: [security, keys]
 ---
 ```
 
-Un checker que escribimos rechaza toda página que incumple la regla. Distingue las maneras en que una página puede fallar, porque cada una tiene una solución distinta:
+Un checker que escribimos rechaza toda página que incumpla la regla. Distingue las maneras en que una página puede fallar, porque cada una tiene una solución distinta:
 
 ```text
 how-to/rotate-keys.md: no frontmatter. Add type, title and description between --- lines at the top. type is one of: Overview, Concept, Playbook, Reference, Policy
@@ -45,18 +45,18 @@ how-to/old-notes.md: frontmatter is not a YAML mapping (line 3: mapping values a
 how-to/purge-cache.md: frontmatter is missing description
 ```
 
-Una página sin frontmatter necesita el bloque entero. Una página con frontmatter pero sin `type` necesita una línea. Una página cuyo YAML no se interpreta necesita primero una corrección de sintaxis, y la especificación exige que el frontmatter se interprete como un mapeo de YAML 1.2 (OKF v0.3 §4). Un único mensaje genérico de «frontmatter no válido» mandaría a quien escribe a buscar en el lugar equivocado. Las pruebas del checker se nombran según estos casos, así que sirven también de especificación de la regla; véase [nombres de prueba como especificación](../checks/test-names-as-specification.md).
+Una página sin frontmatter necesita el bloque entero. Una página con frontmatter pero sin `type` necesita una línea. Una página cuyo YAML no se puede interpretar necesita primero una corrección de sintaxis, y la especificación exige que el frontmatter se interprete como un mapeo de YAML 1.2 (OKF v0.3 §4). Un único mensaje genérico de «frontmatter no válido» mandaría a quien escribe a buscar en el lugar equivocado. Las pruebas del checker llevan el nombre de estos casos, así que sirven también de especificación de la regla; véase [nombres de prueba como especificación](../checks/test-names-as-specification.md).
 
 Algunos archivos Markdown no son conceptos y conviene que sigan sin serlo: un `README.md`, un archivo de instrucciones para un agente. La especificación permite que estén en un bundle sin `type` (OKF v0.3 §3.2). Los listamos en una tabla de exclusiones con un motivo para cada uno, de modo que el checker los omite a propósito y no por accidente; véase [las exclusiones necesitan motivos](../adopt/exclusions-need-reasons.md).
 
-## Qué cuesta, y cuándo no hacerlo
+## Qué cuesta y cuándo no conviene hacerlo
 
-El costo principal son las descripciones. Cada página necesita una frase que alguien haya escrito después de leerla, y cuando movimos unas 360 páginas existentes, escribimos esas frases una página cada vez. Véase [escribir las descripciones después de leer](write-descriptions-by-reading.md).
+El costo principal son las descripciones. Cada página necesita una frase que alguien haya escrito después de leerla, y cuando migramos unas 360 páginas existentes, escribimos esas frases una página cada vez. Véase [escribir las descripciones después de leer](write-descriptions-by-reading.md).
 
-Esta es una regla del productor. Se aplica a los bundles que se escriben. No se aplica a los bundles que se leen: un consumidor NO DEBE rechazar un concepto porque falte una clave opcional (OKF v0.3 §11). Si una herramienta lee el bundle de otra persona, usa el nombre del archivo cuando falta `title` y una descripción vacía cuando falta `description`.
+Es una regla para el productor: se aplica a los bundles que se escriben, no a los que se leen: un consumidor NO DEBE rechazar un concepto porque le falte una clave opcional (OKF v0.3 §11). Si una herramienta lee el bundle de otra persona, conviene que recurra al nombre del archivo cuando falta `title` y a una descripción vacía cuando falta `description`.
 
-Conviene prescindir de la regla si nadie lee el índice, o si un generador escribe las páginas y sus metadatos a la vez a partir de una fuente que ya contiene un título y un resumen. En ambos casos, las claves adicionales suponen trabajo sin añadir ningún lector.
+Conviene prescindir de la regla si nadie lee el índice, o si un generador escribe las páginas y sus metadatos a la vez a partir de una fuente que ya contiene un título y un resumen. En ambos casos, las claves adicionales suponen un trabajo que no aprovecha ningún lector.
 
 ## Cómo lo sabemos
 
-Esto es `reasoned`. Dedujimos la regla del formato de índice de la especificación (OKF v0.3 §8) y la hicimos cumplir con una comprobación. No medimos si exigir descripciones cambió la rapidez con que las personas o los agentes encontraban páginas. En una prueba relacionada, poner las páginas en la forma de OKF no cambió cuántas preguntas respondió correctamente un agente LLM; véase [la estructura no mejoró la exactitud](../agents/structure-did-not-raise-accuracy.md). Lo que nos dio la regla es un índice en el que aparece cada página con una frase que la describe.
+Nivel de evidencia: `reasoned`. Dedujimos la regla del formato de índice de la especificación (OKF v0.3 §8) y la hicimos cumplir con una comprobación. No medimos si exigir descripciones cambió la rapidez con que las personas o los agentes encontraban páginas. En una prueba relacionada, dar a las páginas la forma de OKF no cambió el número de preguntas que un agente LLM respondía correctamente; véase [la estructura no mejoró la exactitud](../agents/structure-did-not-raise-accuracy.md). Lo que nos dio la regla es un índice en el que aparece cada página con una frase que la describe.

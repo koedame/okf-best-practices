@@ -19,7 +19,7 @@ Dos veces en pocas semanas, una decisión nueva sustituyó a una anterior.
 
 **Una sustitución parcial.** Un registro anterior contenía seis decisiones. La primera era «no pasar nuestros documentos a OKF». En menos de una semana, un registro nuevo revirtió esa única decisión, y las otras cinco, sobre cómo se detecta el contenido desactualizado, siguieron vigentes. Eliminar el registro anterior, o marcarlo entero como obsoleto, habría ocultado cinco decisiones vigentes.
 
-**Una sustitución completa.** Un registro que hacía que una comprobación bloqueara el final de una sesión de trabajo fue sustituido, unos días después, por otro que hacía que la misma comprobación avisara en su lugar (véase [usar las herramientas para mostrar los problemas antes de usarlas para bloquear el trabajo](visibility-over-enforcement.md)). Nada del registro antiguo seguía siendo aplicable.
+**Una sustitución completa.** Un registro hacía que una comprobación bloqueara el final de una sesión de trabajo; unos días después lo sustituyó otro con el que la misma comprobación avisaba en lugar de bloquear (véase [usar las herramientas para mostrar los problemas antes de usarlas para bloquear el trabajo](visibility-over-enforcement.md)). Nada del registro antiguo seguía siendo aplicable.
 
 ## Qué hicimos
 
@@ -59,10 +59,10 @@ La misma idea vale para cualquier concepto, no solo para las decisiones. Al move
 ## Por qué no eliminar
 
 - **El razonamiento sigue siendo legible.** El registro antiguo dice qué se sabía y qué se suponía cuando se decidió. Si además enumera lo que no se verificó, quien lo lee puede ver qué supuesto falló después (véase [dar a cada registro de decisión una sección con lo que no se verificó](write-down-what-you-did-not-verify.md)).
-- **Los enlaces siguen funcionando.** Otras páginas, mensajes de commit e incidencias citan el registro antiguo por su número. Un archivo eliminado convierte todos esos enlaces en enlaces rotos.
+- **Los enlaces siguen funcionando.** Otras páginas, mensajes de commit e incidencias citan el registro antiguo por su número. Al eliminar el archivo, todos esos enlaces quedan rotos.
 - **Quien lee puede filtrar.** Un valor de estado que un consumidor no conoce no se trata como estable, y `deprecated` saca un concepto del conocimiento vigente (OKF v0.3 §5.4). Los agentes que respetan `status` omiten el registro antiguo salvo que se les pregunte por el historial.
 
-## Qué cuesta y cuándo no hacerlo
+## Qué cuesta y cuándo no conviene hacerlo
 
 - **Más archivos.** Los registros sustituidos se acumulan en el índice. Sus descripciones deberían empezar por «Replaced» (sustituido) para que quien hojea el índice los pase por alto.
 - **Las sustituciones parciales exigen cuidado.** La nota de una línea es fácil de olvidar y imposible de verificar para un checker. Conviene revisarla como parte de la decisión nueva.
@@ -70,4 +70,4 @@ La misma idea vale para cualquier concepto, no solo para las decisiones. Al move
 
 ## Cómo lo sabemos
 
-`experienced`: usamos las dos formas, una sustitución parcial y una completa, y el error de ruta en `superseded_by` se encontró ejecutando el validador de referencia de la especificación sobre nuestros bundles.
+Nivel de evidencia: `experienced`. Usamos las dos formas, una sustitución parcial y una completa, y encontramos el error de ruta en `superseded_by` al ejecutar el validador de referencia de la especificación sobre nuestros bundles.

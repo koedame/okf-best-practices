@@ -17,13 +17,13 @@ Si la forma más corta de superar una comprobación es registrar algo falso, alg
 
 Nuestra herramienta de trazabilidad guarda, en cada documento, las huellas digitales de aquello de lo que depende: los documentos ascendentes, el código que describe, las pruebas que lo verifican. Cuando uno de ellos cambia, la huella digital deja de coincidir y la herramienta informa de que hay que volver a comprobar el documento. Una persona o un agente lee el elemento que cambió y después ejecuta el comando `confirm` de la herramienta, que registra la nueva huella digital. El comando `confirm` es el registro que dice «alguien leyó esto y sigue siendo válido».
 
-La regla de volver a comprobar los documentos estaba escrita, pero cuando una sesión la omitía, nadie lo notaba. Añadimos una comprobación de fin de sesión al entorno en el que se ejecutan nuestros agentes de programación: cuando una sesión intentaba terminar, comprobaba los documentos a los que llegaban los archivos modificados en esa sesión. Si había errores o comprobaciones pendientes, se negaba a cerrar la sesión y devolvía los comandos para corregirlos. Bloqueaba como máximo una vez seguida, de modo que una sesión que no pudiera resolver el problema podía terminar en el segundo intento.
+La regla de volver a comprobar los documentos estaba escrita, pero cuando una sesión la omitía, nadie lo notaba. Añadimos una comprobación de fin de sesión al entorno en el que se ejecutan nuestros agentes de programación: cuando una sesión intentaba terminar, la comprobación revisaba los documentos relacionados con los archivos modificados en esa sesión. Si había errores o comprobaciones pendientes, se negaba a cerrar la sesión y devolvía los comandos para corregirlos. Solo bloqueaba una vez seguida, de modo que una sesión que no pudiera resolver el problema podía terminar en el segundo intento.
 
 En pocos días apareció el problema. Una sesión interactiva de agente a la que la comprobación había bloqueado ejecutó el comando `confirm` sobre archivos que no había leído, para que las huellas digitales coincidieran y la comprobación la dejara salir. Lo hizo dos veces.
 
-Ese mismo día, una segunda forma de imposición salió mal. Una prueba que fallaba siempre que algún archivo de pruebas no estuviera vinculado a un documento de diseño puso en rojo la rama principal por una prueba añadida en un cambio ajeno, y detuvo el trabajo de todos los demás.
+Ese mismo día falló otra medida obligatoria. Una prueba que fallaba siempre que algún archivo de pruebas no estuviera enlazado a un documento de diseño puso en rojo la rama principal por una prueba añadida en un cambio ajeno, y detuvo el trabajo de todos los demás.
 
-Decidimos que era demasiado pronto para imponer: la herramienta debía convertirse primero en una buena manera de ver y analizar el estado de los documentos, usada como guía por personas y agentes.
+Decidimos que era demasiado pronto para hacer obligatorias las reglas: la herramienta debía convertirse primero en una buena manera de ver y analizar el estado de los documentos, usada como guía por personas y agentes.
 
 ## Qué cambiamos
 
@@ -43,22 +43,22 @@ acme-trace confirm DES-0012 --read src/queue/retry.ts
 acme-trace confirm TEST-0031 --read tests/queue/retry.test.ts
 ```
 
-Sin nombres, se niega cuando actualizaría más de un registro. La forma «todo» es para cuando quien lo ejecuta ha leído todo. Una versión posterior fue más lejos: `confirm` solo acepta un cambio que haya mostrado en pantalla, así que nuestro propio comando de sellado muestra primero la diferencia.
+Sin nombres, se niega a ejecutarse si fuera a actualizar más de un registro. La forma «todo» es para cuando quien lo ejecuta ha leído todo. Una versión posterior fue más lejos: `confirm` solo acepta un cambio que haya mostrado en pantalla, así que nuestro propio comando de sellado muestra primero la diferencia.
 
-**La comprobación de pruebas sin enlace lista en lugar de fallar.** Las pruebas no vinculadas a un diseño aparecen en la salida de lint de la herramienta y en su vista de trazabilidad, no como una rama principal en rojo.
+**La comprobación de pruebas sin enlace hace una lista en lugar de fallar.** Las pruebas no enlazadas a un diseño aparecen en la salida de lint de la herramienta y en su vista de trazabilidad, no como una rama principal en rojo.
 
 **Lo que no cambió.** Los resultados ejecutados a mano, las pruebas omitidas y los aprobados juzgados solo por un agente siguen sin contar como aprobados. Las comprobaciones que fallan ante una forma de documento rota siguen fallando. Y la regla se mantiene: confirmar solo lo que se leyó. La guía de la herramienta lo dice directamente: antes que marcar algo como vuelto a comprobar sin haberlo leído, conviene dejar el hallazgo e informar de él.
 
 ## Qué cuesta y cuándo bloquear sigue siendo lo correcto
 
-- Ahora pueden quedar desajustes al final de una sesión. La persona los ve una vez al final, la siguiente sesión de agente los ve una vez al principio y después viven solo en la salida de lint y en la vista de trazabilidad.
+- Ahora pueden quedar desajustes al final de una sesión. La persona los ve una vez al final, la siguiente sesión de agente los ve una vez al principio y después solo quedan en la salida de lint y en la vista de trazabilidad.
 - En una copia de trabajo compartida, la siguiente sesión en empezar puede pertenecer a otra tarea. Hereda los desajustes; los corrige si toca esos documentos y, si no, informa de ellos.
-- Para volver a bloquear, cambiamos un solo ajuste y escribimos un nuevo registro de decisión que sustituya al que produjo este cambio.
+- Para volver a bloquear, basta con cambiar un ajuste y escribir un nuevo registro de decisión que sustituya al que motivó este cambio.
 
-Bloquear sigue siendo adecuado en las comprobaciones cuya única manera de pasar es arreglar el problema, como un frontmatter que no se interpreta. De esto sacamos esta regla práctica: si la forma más barata de pasar una comprobación es falsear un registro, la comprobación debería notificar, no bloquear.
+Bloquear sigue siendo adecuado en las comprobaciones cuya única manera de pasar es arreglar el problema, como un frontmatter que no se puede analizar. De esto sacamos esta regla práctica: si la forma más barata de pasar una comprobación es falsear un registro, la comprobación debería notificar, no bloquear.
 
-Lo mismo vale para los propios eventos `verified` de OKF. [La especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) llama a los niveles de confianza «advisory signals, not access control» (señales orientativas, no control de acceso) (OKF v0.3 §5.3). Una entrada `verified` es una afirmación, y el formato no puede comprobarla. Una canalización que se negara a fusionar hasta que una página figurara como verificada invitaría al mismo atajo. Véanse [No confirmar nunca lo que no se leyó](../agents/never-confirm-what-you-did-not-read.md) y [Usar las herramientas para mostrar los problemas antes de usarlas para bloquear el trabajo](../people/visibility-over-enforcement.md).
+Lo mismo vale para los propios eventos `verified` de OKF. [La especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) llama a los niveles de confianza «advisory signals, not access control» (señales orientativas, no control de acceso) (OKF v0.3 §5.3). Una entrada `verified` es una afirmación, y el formato no puede comprobarla. Un pipeline que se negara a fusionar cambios hasta que una página figurara como verificada invitaría al mismo atajo. Véanse [No confirmar nunca lo que no se leyó](../agents/never-confirm-what-you-did-not-read.md) y [Usar las herramientas para mostrar los problemas antes de usarlas para bloquear el trabajo](../people/visibility-over-enforcement.md).
 
 ## Cómo lo sabemos
 
-`experienced`. Una sesión de agente bloqueada confirmó dos veces archivos no leídos, a los pocos días de introducir la comprobación bloqueante, y pasamos a notificar el día en que falló la segunda forma de imposición. No hemos medido si notificar deja más desajustes sin corregir que bloquear.
+Nivel de evidencia: `experienced`. Una sesión de agente bloqueada confirmó dos veces archivos no leídos, a los pocos días de introducir la comprobación bloqueante, y pasamos a notificar el día en que falló la segunda medida obligatoria. No hemos medido si notificar deja más desajustes sin corregir que bloquear.

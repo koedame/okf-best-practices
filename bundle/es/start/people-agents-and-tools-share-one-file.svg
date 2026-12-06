@@ -39,7 +39,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text x="32" y="182">Resolver cada enlace</text>
 <text x="32" y="204">Cotejar hashes de fuente</text>
 <text x="32" y="226">Imprimir la línea a añadir</text>
-<text class="b m" x="32" y="260">No recibe</text>
+<text class="b m" x="32" y="260">No se les encarga</text>
 <text class="m" x="32" y="282">qué significa una página</text>
 <path class="ar" d="M208 152H246" marker-end="url(#ah)"/>
 
@@ -52,7 +52,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text x="528" y="160">sus descripciones</text>
 <text x="528" y="182">Redactar y actualizar</text>
 <text x="528" y="204">Juzgar páginas señaladas</text>
-<text class="b m" x="528" y="238">No recibe</text>
+<text class="b m" x="528" y="238">No se les encarga</text>
 <text class="m" x="528" y="260">registrar revisiones,</text>
 <text class="m" x="528" y="282">decidir qué bloquea</text>
 <path class="ar" d="M512 172H468" marker-end="url(#ah)"/>
@@ -65,7 +65,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text x="152" y="426">Fijar intención y convenciones</text>
 <text x="152" y="448">Revisar documentos de intención</text>
 <text x="152" y="470">Decidir sobre los problemas visibles</text>
-<text class="b m" x="392" y="426">No recibe</text>
+<text class="b m" x="392" y="426">No se les encarga</text>
 <text class="m" x="392" y="448">releer cada página</text>
 <text class="m" x="392" y="470">tras cada cambio</text>
 <path class="ar" d="M360 344V294" marker-end="url(#ah)"/>

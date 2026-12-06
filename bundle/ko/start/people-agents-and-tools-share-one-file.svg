@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 504" role="img" aria-labelledby="t d">
 <title id="t">독자 셋, 파일 하나</title>
-<desc id="d">OKF 파일 하나에 독자가 셋입니다. 도구는 frontmatter를 파싱하고 키, 타입, 링크, 해시를 검사하지만, 페이지가 무엇을 뜻하는지는 판단하지 않습니다. LLM 에이전트는 인덱스 줄의 설명을 보고 페이지를 고르고, 페이지의 초안을 쓰고 갱신하며, 표시된 페이지를 판정하지만, 검토를 기록하거나 무엇이 작업을 막을지 정하지는 않습니다. 사람은 본문을 읽고, 의도와 관례를 정하고, 의도를 밝힌 문서를 검토하고, 보여 준 문제를 결정하지만, 변경할 때마다 모든 페이지를 다시 읽지는 않습니다.</desc>
+<desc id="d">OKF 파일 하나에 독자가 셋입니다. 도구는 frontmatter를 파싱하고 키, 타입, 링크, 해시를 검사하지만, 페이지가 무엇을 뜻하는지는 판단하지 않습니다. LLM 에이전트는 인덱스 줄의 설명을 보고 페이지를 고르고, 페이지의 초안을 쓰고 갱신하며, 표시된 페이지를 판정하지만, 검토를 기록하거나 무엇이 작업을 막을지 정하지는 않습니다. 사람은 본문을 읽고, 의도와 관례를 정하고, 의도를 밝힌 문서를 검토하고, 드러난 문제의 처리를 결정하지만, 변경할 때마다 모든 페이지를 다시 읽지는 않습니다.</desc>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
@@ -64,7 +64,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <line x1="152" y1="406" x2="568" y2="406" stroke="#cbd5e1" stroke-width="1"/>
 <text x="152" y="426">의도와 관례 설정</text>
 <text x="152" y="448">의도를 밝힌 문서 검토</text>
-<text x="152" y="470">보여 준 문제 결정</text>
+<text x="152" y="470">드러난 문제의 처리 결정</text>
 <text class="b m" x="392" y="426">맡기지 않는 일</text>
 <text class="m" x="392" y="448">변경할 때마다</text>
 <text class="m" x="392" y="470">모든 페이지 다시 읽기</text>

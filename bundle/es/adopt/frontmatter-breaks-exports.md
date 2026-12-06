@@ -1,7 +1,7 @@
 ---
 type: Pitfall
 title: El frontmatter rompe las herramientas que leen las páginas como texto plano
-description: Tras añadir el frontmatter de OKF, una exportación a una wiki mostró el frontmatter como texto visible, una comprobación de lectura posterior comparó contenido equivocado y falló un límite de líneas. Antes de migrar, conviene listar todas las herramientas que envían, cuentan o calculan hashes del Markdown, y eliminar o saltar el frontmatter en ellas.
+description: Tras añadir el frontmatter de OKF, una exportación a una wiki mostró el frontmatter como texto visible, la comprobación que relee lo subido comparó contenido equivocado y falló un límite de líneas. Antes de migrar, conviene listar todas las herramientas que envían, cuentan o calculan hashes del Markdown, y hacer que quiten u omitan el frontmatter.
 tags: [adoption, frontmatter, exports]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
@@ -25,7 +25,7 @@ Durante la semana de la migración surgieron tres problemas, cada uno en una her
 
 ## Qué hicimos
 
-**Eliminar antes de enviar.** Todo script que envía Markdown a otro sitio quita primero el frontmatter. La especificación define exactamente dónde está: la primera línea del archivo es exactamente `---`, y el frontmatter termina en la siguiente línea que es exactamente `---` ([OKF v0.3 §4](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). Eso convierte la eliminación en una función pequeña y exacta, en lugar de una conjetura:
+**Eliminar antes de enviar.** Todo script que envía Markdown a otro sitio quita primero el frontmatter. La especificación define exactamente dónde está: la primera línea del archivo es exactamente `---`, y el frontmatter termina en la siguiente línea que es exactamente `---` ([OKF v0.3 §4](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). Gracias a eso, quitarlo es una función pequeña y exacta, sin conjeturas:
 
 ```
 def without_frontmatter(text):
@@ -41,26 +41,26 @@ def without_frontmatter(text):
     return text                         # unclosed block: leave the file alone
 ```
 
-La comprobación de lectura posterior compara la wiki con el texto sin frontmatter, el mismo texto que se envió.
+La comprobación que relee lo subido compara la wiki con el texto sin frontmatter, que es justo lo que se envió.
 
 **Contar el cuerpo.** Los límites de tamaño de las páginas cuentan las líneas posteriores al frontmatter. Un límite existe para mantener corta la parte legible; el frontmatter no forma parte de lo que lee una persona.
 
 **Mantener fuera las entradas con hash.** Los archivos cuyos bytes están fijados se quedan sin frontmatter, anotados en la tabla de exclusiones con su motivo.
 
-## Qué cuesta, y cómo evitarlo
+## Qué cuesta y cómo evitarlo
 
 Antes de añadir frontmatter a las páginas existentes, conviene buscar todas las herramientas que las leen como texto. En nuestro caso se repartían en tres grupos:
 
 | La herramienta... | Riesgo | Solución |
 |---|---|---|
-| envía el archivo a otro sitio (wiki, chat, generador de sitios sin soporte de frontmatter) | El frontmatter se muestra como texto | Eliminarlo antes de enviar |
+| envía el archivo a otro sitio (wiki, chat, generador de sitios que no admite frontmatter) | El frontmatter se muestra como texto | Eliminarlo antes de enviar |
 | cuenta líneas, bytes o palabras | Los límites fallan sin que cambie el cuerpo | Contar el cuerpo |
 | calcula el hash de los bytes para fijar una versión | Aparece una versión nueva sin que nadie la pida | Excluir el archivo, o calcular el hash del cuerpo |
 
-Cada emisor necesita un paso más, y cada emisor nuevo que alguien escriba más adelante también. Poner la función que elimina el frontmatter en un único lugar compartido, y hacer que todos los emisores la llamen, evita que se olvide la solución.
+Cada script de envío necesita un paso más, y también los que alguien escriba más adelante. Si la función que quita el frontmatter está en un único lugar compartido y todos esos scripts la llaman, la solución no se olvida.
 
-Si las páginas nunca salen del repositorio y nada las cuenta ni calcula su hash, este problema no aparecerá. Publicar en una wiki tiene otras trampas, como enlaces que solo se resuelven dentro de la wiki; véase [OKF y una wiki](../compare/okf-and-a-wiki.md).
+Si las páginas nunca salen del repositorio y nada las cuenta ni calcula su hash, este problema no aparecerá. Publicar en una wiki tiene otras trampas, como enlaces que solo se resuelven dentro de la wiki; véase [OKF frente a una wiki](../compare/okf-and-a-wiki.md).
 
 ## Cómo lo sabemos
 
-`experienced`. Cada uno de estos problemas ocurrió, o se detectó antes de causar daño, durante una sola migración de unos cientos de páginas. No buscamos de antemano las herramientas afectadas; las encontramos cuando fallaron o cuando alguien advirtió el riesgo.
+Nivel de evidencia: `experienced`. Cada uno de estos problemas ocurrió, o se detectó antes de causar daño, durante una sola migración de unos cientos de páginas. No buscamos de antemano las herramientas afectadas; las encontramos cuando fallaron o cuando alguien advirtió el riesgo.

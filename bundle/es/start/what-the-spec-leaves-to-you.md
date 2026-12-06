@@ -1,6 +1,6 @@
 ---
 type: Concept
-title: La conformidad son dos condiciones; las convenciones las añade cada productor
+title: La conformidad exige solo dos condiciones; las convenciones las pone cada productor
 description: Un bundle es conforme con OKF v0.3 cuando su frontmatter se interpreta correctamente y sus archivos index.md y log.md están bien formados. Los nombres de tipo, las claves obligatorias, la cobertura del índice, el contenido desactualizado y los tipos de relación quedan a criterio de cada productor, y esas decisiones determinan si un bundle resulta útil.
 tags: [specification, conformance, conventions]
 x-okfbp-evidence: reasoned
@@ -9,11 +9,11 @@ x-okfbp-translation-of: /start/what-the-spec-leaves-to-you.md
 x-okfbp-source-sha256: "d22ea1a0f582cf133eaa0e9a729f4c81e49fedf77df5060d888f6e0855c60373"
 ---
 
-# La conformidad son dos condiciones; las convenciones las añade cada productor
+# La conformidad exige solo dos condiciones; las convenciones las pone cada productor
 
 Un [bundle](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) es conforme con OKF v0.3 cuando se cumplen dos condiciones. Todo lo que hace que un bundle sea fácil de leer, como qué tipos existen, qué claves lleva cada página y si cada página aparece en un índice, queda en manos del productor.
 
-Esta página es `reasoned`: se deduce del texto de la especificación. Recoge lo que dice la especificación y lo que se desprende de ello. El resto de las páginas de esta guía trata de la parte que la especificación deja abierta.
+Nivel de evidencia: `reasoned`. La página se deduce del texto de la especificación: recoge lo que dice y lo que se desprende de ello. El resto de la guía trata de lo que la especificación deja abierto.
 
 ## Lo que decide la especificación
 
@@ -23,7 +23,7 @@ La especificación fija la forma de los archivos y lo que un consumidor debe tol
 - **Qué es un concepto.** Un archivo `.md` que no tiene un nombre reservado y cuyo frontmatter tiene un `type` no vacío (OKF v0.3 §3.2).
 - **Nombres reservados.** `index.md` y `log.md` nunca son conceptos (OKF v0.3 §3.1).
 - **Sintaxis del frontmatter.** Un mapeo de YAML 1.2 entre líneas `---` exactas; los productores deben conservar las claves desconocidas cuando editan un archivo (OKF v0.3 §4, §4.1).
-- **Una clave obligatoria.** `type` es la única clave siempre obligatoria (OKF v0.3 §4.1).
+- **Una sola clave obligatoria.** `type` es la única clave siempre obligatoria (OKF v0.3 §4.1).
 - **Resolución de rutas.** Las rutas con `/` se resuelven desde la raíz del bundle y las demás, desde el directorio del archivo (OKF v0.3 §6).
 - **Valores de estado.** `draft`, `stable` o `deprecated`; un valor desconocido no se trata como estable (OKF v0.3 §5.4).
 - **Niveles de confianza.** Se calculan solo a partir de eventos `verified` vigentes: sin verificar, confirmado por una máquina o revisado por una persona (OKF v0.3 §5.3). Un actor `team:` nunca llega al nivel de revisado por una persona (OKF v0.3 §7).
@@ -49,16 +49,16 @@ La especificación fija la forma de los archivos y lo que un consumidor debe tol
 
 ## Un bundle conforme puede seguir siendo difícil de usar
 
-La especificación dice que los consumidores deben aceptar tipos desconocidos, enlaces rotos y la falta de un `index.md` (OKF v0.3 §11). De ahí se desprende que un bundle puede ser conforme aunque la mitad de sus conceptos no aparezca en ningún índice, el mismo tipo se escriba de tres maneras y nada indique qué páginas están vigentes. La conformidad protege a un consumidor de rechazar un bundle. No garantiza que un lector encuentre algo en él.
+La especificación dice que los consumidores deben aceptar tipos desconocidos, enlaces rotos y la falta de un `index.md` (OKF v0.3 §11). De ahí se desprende que un bundle puede ser conforme aunque la mitad de sus conceptos no aparezca en ningún índice, el mismo tipo se escriba de tres maneras y nada indique qué páginas están vigentes. La conformidad evita que un consumidor rechace el bundle, pero no garantiza que un lector encuentre en él lo que busca.
 
-La parte de un bundle que ayuda al lector, un índice que puede leerse como una tabla de consulta, procede de convenciones que el productor añade y comprueba. Cuando pasamos el validador oficial por nuestros propios bundles, no informó de ningún error, y los problemas que habíamos encontrado estaban todos en nuestras propias convenciones. Esa medición está en [El validador oficial es un mínimo](../checks/the-official-validator-is-a-floor.md).
+Lo que ayuda al lector, como un índice que se puede consultar como una tabla, sale de convenciones que el productor añade y comprueba. El validador oficial no informó de ningún error en nuestros bundles; todos los problemas que habíamos encontrado estaban en nuestras propias convenciones. Esa medición está en [El validador oficial es un mínimo](../checks/the-official-validator-is-a-floor.md).
 
 ## Lo que cuesta añadir convenciones
 
-Cada convención añadida necesita una comprobación, o se erosiona a medida que se añaden páginas. Conviene mantener el conjunto pequeño. Antes de la 1.0, una versión menor puede contener cambios importantes (OKF v0.3 §12), así que las convenciones basadas en claves que se han mantenido estables, como `type`, `title` y `description`, resultan más baratas de mantener que las basadas en campos más recientes. Nuestro registro de cambios de versión está en [Cuatro cambios importantes en dos actualizaciones](../versions/four-breaking-changes-in-two-upgrades.md).
+Cada convención necesita una comprobación; sin ella, se va incumpliendo a medida que se añaden páginas. Por eso conviene tener pocas. Antes de la 1.0, una versión menor puede contener cambios importantes (OKF v0.3 §12), así que las convenciones basadas en claves que se han mantenido estables, como `type`, `title` y `description`, resultan más baratas de mantener que las basadas en campos más recientes. Los cambios de versión que nos afectaron están en [Cuatro cambios importantes en dos actualizaciones](../versions/four-breaking-changes-in-two-upgrades.md).
 
 Si las convenciones no hacen falta, puede que OKF tampoco. Véase [Cuándo no usar OKF](when-not-to-use-okf.md).
 
 ## Cómo lo sabemos
 
-Esta página es `reasoned`: un argumento a partir del texto de OKF v0.3, con el número de sección de cada afirmación sobre la especificación. No hemos estudiado cómo rellenan otros equipos estos huecos. La columna derecha de la tabla remite a páginas cuya evidencia procede de nuestro propio uso, y cada una indica su propio nivel.
+Nivel de evidencia: `reasoned`. Es un razonamiento a partir del texto de OKF v0.3, y cada afirmación sobre la especificación lleva su número de sección. No hemos estudiado cómo resuelven otros equipos estos huecos. La columna derecha de la tabla remite a páginas basadas en nuestro propio uso, y cada una indica su nivel de evidencia.

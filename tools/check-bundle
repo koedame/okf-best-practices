@@ -4,17 +4,21 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkBundle } from './lib/check.js';
 import { loadTerms } from './lib/terms.js';
+import { loadUiStrings } from './lib/ui-strings.js';
 
-const USAGE = `Usage: check-bundle [--json] [--strict-translations] [--terms <glossary>] [<bundle dir>]
+const USAGE = `Usage: check-bundle [--json] [--strict-translations] [--terms <glossary>] [--ui <i18n.js>] [<bundle dir>]
 
 Checks every language directory under the bundle directory (default: ../bundle).
 Translations are also checked against the glossary (default: ../i18n/terms.yaml):
 a word it lists under "avoid" is an error, a spelling it lists under "variants" is a warning.
+The site's interface strings are checked the same way: with --ui <file>, or, when no bundle directory is given,
+the site's own ../site/src/i18n.js.
 Prints one line per finding: <severity> <code> <path>: <message>
 Exit status: 0 = no errors, 1 = errors found, 2 = bad usage.
 Stale or missing translations are warnings unless --strict-translations is given.`;
 
 const DEFAULT_TERMS = fileURLToPath(new URL('../i18n/terms.yaml', import.meta.url));
+const DEFAULT_UI = fileURLToPath(new URL('../site/src/i18n.js', import.meta.url));
 const usage = (message) => {
   console.error(message ? `${message}\n${USAGE}` : USAGE);
   process.exit(message ? 2 : 0);
@@ -23,12 +27,16 @@ const usage = (message) => {
 const flags = new Set();
 const positional = [];
 let termsFile = null;
+let uiFile = null;
 const args = process.argv.slice(2);
 for (let i = 0; i < args.length; i += 1) {
   const arg = args[i];
   if (arg === '--terms') {
     termsFile = args[++i];
     if (!termsFile) usage('--terms needs a file.');
+  } else if (arg === '--ui') {
+    uiFile = args[++i];
+    if (!uiFile) usage('--ui needs a file.');
   } else if (['--json', '--strict-translations'].includes(arg)) flags.add(arg);
   else if (arg === '--help') usage();
   else if (arg.startsWith('--')) usage(`Unknown option: ${arg}`);
@@ -48,7 +56,18 @@ if (!existsSync(termsPath)) {
 }
 const terms = loadTerms(termsPath, termsFile ?? 'i18n/terms.yaml');
 
-const result = checkBundle(root, { strictTranslations: flags.has('--strict-translations'), terms });
+let ui;
+const uiPath = resolve(uiFile ?? DEFAULT_UI);
+if (uiFile || positional.length === 0) {
+  if (!existsSync(uiPath)) {
+    console.error(`Interface strings not found: ${uiPath}`);
+    process.exit(2);
+  }
+  const languages = terms.data?.languages ? Object.keys(terms.data.languages) : [];
+  ui = await loadUiStrings(uiPath, languages, uiFile ?? 'site/src/i18n.js');
+}
+
+const result = checkBundle(root, { strictTranslations: flags.has('--strict-translations'), terms, ui });
 const { errors, warnings } = result.summary;
 
 if (flags.has('--json')) {

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" role="img" aria-labelledby="t d">
 <title id="t">Cuánto tiempo estuvo en rojo la rama principal</title>
-<desc id="d">Dos commits sin sellar mantuvieron en rojo todas las ejecuciones completas de los tests durante unas 2,5 horas. El rojo terminó por casualidad, cuando un cambio sin relación selló las páginas, y la corrección movió la comprobación al paso que hace push.</desc>
+<desc id="d">Dos commits sin sellar mantuvieron en rojo todas las ejecuciones completas de las pruebas durante unas 2,5 horas. El rojo terminó por casualidad, cuando un cambio sin relación selló las páginas, y la corrección movió la comprobación al paso que hace push.</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
 .h{font-size:16px;font-weight:600}
@@ -31,7 +31,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 
 <!-- end event -->
 <text x="500" y="248" text-anchor="middle">Un cambio sin relación sella las páginas</text>
-<text x="500" y="268" text-anchor="middle">y el test vuelve a pasar por casualidad</text>
+<text x="500" y="268" text-anchor="middle">y la prueba vuelve a pasar por casualidad</text>
 
 <!-- fix -->
 <rect x="24" y="292" width="672" height="56" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>

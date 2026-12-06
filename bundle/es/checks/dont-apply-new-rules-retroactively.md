@@ -15,7 +15,7 @@ Al añadir una regla al checker, conviene acotarla para que valga de ahora en ad
 
 ## La situación
 
-Añadimos una sección a la plantilla de los registros de decisión: «Lo que no verificamos». Cada preocupación en la que se apoya la decisión recibe un elemento, y cada elemento debe contener una de estas dos parejas:
+Añadimos una sección a la plantilla de los registros de decisión: «Lo que no verificamos». Cada cuestión en la que se apoya la decisión tiene su propio elemento, y cada elemento debe contener una de estas dos parejas:
 
 - *cómo lo comprobamos* y *qué encontramos*, o
 - *por qué seguimos adelante sin comprobarlo* y *qué nos haría volver a mirarlo*.
@@ -63,12 +63,12 @@ decisions/adopt-queue.md: "What we did not verify", item 1:
 
 Si un registro antiguo se edita por otro motivo, su autor puede añadir la sección, y a partir de entonces se comprueba.
 
-## Qué cuesta y cuándo no conviene
+## Qué cuesta y cuándo no conviene hacerlo
 
 - **El bundle queda desigual.** Los registros antiguos y los nuevos tienen formas distintas, y quien lee, sea una persona o una herramienta, tiene que manejar ambas. Por la presencia de la sección se puede saber con qué tipo de registro se está tratando.
-- **«Acotada por presencia» se puede esquivar.** Un registro nuevo escrito sin la plantilla y sin la sección no se comprueba. Si eso importa, conviene añadir una segunda regla que exija la sección en los registros posteriores a la regla, usando una fecha o una clave de versión.
+- **La acotación por presencia se puede esquivar.** Un registro nuevo escrito sin la plantilla y sin la sección no se comprueba. Si eso importa, conviene añadir una segunda regla que exija la sección en los registros posteriores a la regla, usando una fecha o una clave de versión.
 
-La regla se aplica con efecto retroactivo cuando las páginas antiguas son realmente dañinas sin ella: un `type` ausente que hace invisibles las páginas para los consumidores ([OKF v0.3 §3.2](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)), un enlace roto, un secreto. Son defectos, no cuestiones de estilo.
+Conviene aplicar una regla con efecto retroactivo cuando las páginas antiguas son realmente dañinas sin ella: un `type` ausente que hace invisibles las páginas para los consumidores ([OKF v0.3 §3.2](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)), un enlace roto, un secreto. Son defectos, no cuestiones de estilo.
 
 ## Cómo lo sabemos
 

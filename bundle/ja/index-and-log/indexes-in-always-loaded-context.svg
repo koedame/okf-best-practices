@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 336" role="img" aria-labelledby="t d">
-<title id="t">試験での常時読み込みテキスト（ファイル全体）</title>
+<title id="t">テストでの常時読み込みテキスト（ファイル全体）</title>
 <desc id="d">常時読み込まれるファイルにインデックスと frontmatter を入れると、合計が約 65 KB から約 90 KB になり、上限の 65 KB を約 38% 超えました。</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
@@ -9,7 +9,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 .w{fill:#dc2626;font-weight:600}
 </style>
 <rect width="720" height="336" rx="12" fill="#f8fafc"/>
-<text class="h" x="24" y="36">試験での常時読み込みテキスト（ファイル全体）</text>
+<text class="h" x="24" y="36">テストでの常時読み込みテキスト（ファイル全体）</text>
 
 <!-- scale: 5 px per KB from x=24; limit 65 KB at x=349 -->
 <line x1="24" y1="80" x2="24" y2="268" stroke="#475569" stroke-width="1"/>
@@ -32,5 +32,5 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <line x1="349" y1="72" x2="349" y2="268" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>
 <text class="w" x="349" y="64" text-anchor="middle">上限: 65 KB</text>
 
-<text class="s" x="24" y="310">試験用のブランチで 1 回測定。赤は上限を超えた部分です。</text>
+<text class="s" x="24" y="310">テスト用のブランチで 1 回測定。赤は上限を超えた部分です。</text>
 </svg>

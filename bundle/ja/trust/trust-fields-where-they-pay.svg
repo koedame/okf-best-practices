@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" role="img" aria-labelledby="t d">
 <title id="t">信頼フィールドを書く場所</title>
-<desc id="d">すべてのページに信頼フィールドを置いても、バージョン履歴が見つけないものは何も見つからなかったので、置いたのは、一覧にある設定ファイルとの不一致が作業を止めなければならない 1 つの設計バンドルだけです。</desc>
+<desc id="d">すべてのページに信頼フィールドを置いても、バージョン履歴で分かること以外は何も見つからなかったので、置いたのは 1 つの設計バンドルだけです。そこでは、一覧の設定ファイルとの不一致で作業を止める必要がありました。</desc>
 <defs>
 <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
 <path d="M0 0L10 5L0 10z" fill="#475569"/>

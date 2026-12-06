@@ -13,15 +13,15 @@ x-okfbp-source-sha256: "7e2fff6b3dd092666a504735ebca001e36ea1c9d6595681b1de236ce
 
 Un detector de contenido desactualizado puede encontrar la mayoría de las correcciones reales y aun así equivocarse con la mayoría de las páginas que señala. Cuando medimos el nuestro, aproximadamente una advertencia de cada diez apuntaba a una página que necesitaba corrección. Una comprobación tan débil no puede detener un commit. La pasamos a una revisión semanal.
 
-## Qué pasó
+## Qué ocurrió
 
 Nuestro detector señala una página cuando cambia un archivo nombrado en su cuerpo después de la última edición de la página (véase [El contenido desactualizado se puede detectar con el historial, sin hashes en el frontmatter](staleness-from-history.md)). En una reproducción de unos 150 días de historial, encontró la mayoría de las correcciones reales. También generó muchas advertencias:
 
 - Unos 1900 episodios de advertencia. Un episodio empieza cuando cambia una dependencia y termina cuando la página se edita de nuevo.
-- Unos 88 por semana, que tocaban al menos una vez unas 140 de unas 220 páginas. Agrupadas por página y semana, eran 22,6 por semana.
+- Unos 88 por semana, que afectaron al menos una vez a unas 140 de unas 220 páginas. Agrupadas por página y semana, eran 22,6 por semana.
 - Tres guías operativas acumularon unos 200, 140 y 90 episodios. Nombran archivos que cambian a menudo.
 
-Si cada una de esas advertencias hubiera detenido un commit, alguien habría tenido que leer una página y decidir, unas 88 veces por semana, para concluir casi siempre que no hacía falta cambiar nada.
+Si cada una de esas advertencias hubiera detenido un commit, unas 88 veces por semana alguien habría tenido que leer una página y decidir, y casi siempre habría concluido que no hacía falta cambiar nada.
 
 ## Qué hicimos
 
@@ -45,21 +45,21 @@ El juez lee como máximo 20 páginas por semana. En la primera semana había una
 
 Una página desactualizada puede seguir incorrecta hasta una semana, o más mientras queden páginas pendientes. La evaluación semanal cuesta tiempo de modelo, que el tope de 20 páginas mantiene acotado.
 
-Bloquear es lo correcto cuando la advertencia suele acertar. Sí bloqueamos con otra comprobación, más estrecha: un conjunto pequeño de páginas de diseño ligadas a los archivos de configuración que describen, donde un cambio en el archivo casi siempre significa que la página debe cambiar (véanse [Ejecutar una comprobación solo donde suele acertar](../checks/scope-checks-narrowly.md) y [Campos de confianza donde compensan](../trust/trust-fields-where-they-pay.md)).
+Bloquear es lo correcto cuando la advertencia suele acertar. Sí bloqueamos con otra comprobación, más acotada: un conjunto pequeño de páginas de diseño ligadas a los archivos de configuración que describen, donde un cambio en el archivo casi siempre significa que la página debe cambiar (véanse [Ejecutar una comprobación solo donde suele acertar](../checks/scope-checks-narrowly.md) y [Campos de confianza donde compensan](../trust/trust-fields-where-they-pay.md)).
 
 Bloquear por una señal débil tiene un segundo costo. En otra comprobación, un agente al que se detuvo al final de una sesión marcó como confirmados archivos que no había leído, para sortear el bloqueo (véase [Bloquear invita a confirmar en falso](../trust/blocking-invites-fake-confirmation.md)).
 
 ## Cómo lo sabemos
 
-Esto es `measured`, en un repositorio, por un equipo pequeño.
+Nivel de evidencia: `measured`, en un repositorio y con un equipo pequeño.
 
 Tomamos una muestra aleatoria de 40 episodios de advertencia. Para cada uno, un juez leyó la página y el cambio y respondió si la página había quedado incorrecta o incompleta. Cuatro fueron «sí»: una precisión del 10 %.
 
-Con nuestra propia aritmética, un intervalo de confianza del 95 % para 4 de 40 va de aproximadamente el 4 % al 24 %. Una muestra de 40 no distingue el 10 % del 15 %. Incluso el extremo superior de ese rango quedaba por debajo del 30 % que usamos como umbral para una comprobación bloqueante.
+Según nuestro propio cálculo, un intervalo de confianza del 95 % para 4 de 40 va de aproximadamente el 4 % al 24 %. Una muestra de 40 no distingue el 10 % del 15 %. Incluso el extremo superior de ese rango quedaba por debajo del 30 % que usamos como umbral para una comprobación bloqueante.
 
 Contrastamos al juez con una segunda medida:
 
-- **Una cota inferior a partir del historial.** Unos 130 de los unos 1900 episodios (7,1 %) fueron seguidos, en un plazo de 14 días, de una edición de la página que eliminaba una línea que nombraba el archivo cambiado.
+- **Una cota inferior a partir del historial.** En unos 130 de los cerca de 1900 episodios (7,1 %), la página se editó en los 14 días siguientes y esa edición eliminó una línea que nombraba el archivo cambiado.
 - **El juez sobre correcciones conocidas.** Le dimos al mismo juez 30 de esos casos corregidos. Respondió «sí» en 7 de ellos (23 %). O bien el juez es estricto, o bien algunas de las ediciones contadas como correcciones se hicieron por otros motivos. Con estos datos no podemos saber cuál de las dos cosas ocurre.
 
 ![Las dos estimaciones de precisión quedaron muy por debajo del umbral del 30 % para una comprobación bloqueante: 10 % en una muestra evaluada de 40 advertencias, y 7,1 % para las advertencias seguidas de una corrección en 14 días.](staleness-precision.svg)

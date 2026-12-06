@@ -31,9 +31,9 @@ for page in bundle.markdown_files():
     require(page is linked from an index.md)
 ```
 
-Dos detalles importaron.
+Hubo dos detalles importantes.
 
-**Una línea con comodín para el trabajo en curso.** Una colección de unas 1000 fichas de referencia estaba siendo ampliada por otras tareas que se ejecutaban en paralelo mientras la migrábamos. Listar cada ficha habría entrado en competencia con esas tareas. En su lugar permitimos una línea con un patrón:
+**Una línea con comodín para el trabajo en curso.** Mientras migrábamos una colección de unas 1000 fichas de referencia, otras tareas que se ejecutaban en paralelo la iban ampliando. Listar cada ficha habría chocado con esas tareas. En su lugar permitimos una línea con un patrón:
 
 ```
 reference-cards/cards/*.md
@@ -43,12 +43,12 @@ Cualquier ficha que coincidiera con ella pasaba sin `type`. Cuando todas tenían
 
 **Eliminar la vía de escape.** Cuando la lista de pendientes llegó a cero, borramos el archivo, el código que lo leía y el comando auxiliar que sacaba una página de él. Una lista de pendientes que sobrevive a la migración se convierte en el lugar al que van las páginas nuevas para evitar las reglas. Sin ese código, una página nueva sin frontmatter falla la comprobación.
 
-## Qué costó, y cuándo no hacerlo
+## Qué costó y cuándo no conviene hacerlo
 
 - **Las páginas sin migrar son invisibles para los consumidores de OKF.** Un agente o una herramienta que lea el bundle como OKF no las ve como conceptos y no las encontrará a través del índice hasta que se muevan. Durante nuestra migración de seis días, los índices estuvieron incompletos. Si un consumidor necesita ya el conjunto completo, conviene migrar antes de apuntarlo al bundle.
 - **El validador avisará.** Un validador DEBERÍA emitir una advertencia sobre los archivos `.md` sin `type` (OKF v0.3 §3.2), así que cabe esperar una advertencia por cada página sin migrar hasta terminar. Los archivos que nunca tendrán frontmatter van en una tabla aparte con motivos; véase [Las exclusiones necesitan motivos](exclusions-need-reasons.md).
-- **Los comodines esconden rezagados.** Una línea con un patrón exime archivos que no se pretendía eximir. Solo conviene usarla para una carpeta que está cambiando activamente, y quitarla en cuanto la carpeta esté terminada.
+- **Los comodines esconden rezagados.** Una línea con un patrón exime archivos que no se pretendía eximir. Solo conviene usarla para un directorio que está cambiando activamente, y quitarla en cuanto ese directorio esté terminado.
 
 ## Cómo lo sabemos
 
-`experienced`. Mantuvimos bundles mixtos durante seis días en varios directorios y unas 1400 páginas, contando las fichas de referencia, con el checker ejecutándose en cada cambio. El comportamiento de los archivos sin tipo está recogido en la especificación (OKF v0.3 §3.2, §11); nuestra experiencia coincidió con ella. La migración en sí está en [Migrar un directorio cada vez](migrate-one-directory-at-a-time.md).
+Nivel de evidencia: `experienced`. Mantuvimos bundles mixtos durante seis días en varios directorios y unas 1400 páginas, incluidas las fichas de referencia, con el checker ejecutándose en cada cambio. El comportamiento de los archivos sin tipo está recogido en la especificación (OKF v0.3 §3.2, §11); nuestra experiencia coincidió con ella. La migración en sí se describe en [Migrar un directorio cada vez](migrate-one-directory-at-a-time.md).

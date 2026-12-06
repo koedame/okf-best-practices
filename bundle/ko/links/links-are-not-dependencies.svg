@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 408" role="img" aria-labelledby="t d">
-<title id="t">5개월 치 이력을 다시 돌린 staleness 경고</title>
+<title id="t">5개월 치 이력에 적용해 본 오래된 페이지 경고</title>
 <desc id="d">링크를 따라가자 약 1,900건이던 기준선에 약 26,000건의 경고가 더해져 기준선의 약 14배가 되었고, 재현율은 54.2%에서 56.8%로 올랐을 뿐입니다.</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
@@ -9,7 +9,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 .in{fill:#f8fafc;font-weight:600}
 </style>
 <rect width="720" height="408" rx="12" fill="#f8fafc"/>
-<text class="h" x="24" y="36">5개월 치 이력을 다시 돌린 staleness 경고</text>
+<text class="h" x="24" y="36">5개월 치 이력에 적용해 본 오래된 페이지 경고</text>
 
 <!-- Panel A: warnings, 0.02 px per warning (28,000 = 560 px) -->
 <text class="v" x="24" y="72">발생한 경고</text>
@@ -40,5 +40,5 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text class="v" x="352" y="350">56.8% (+2.6%p)</text>
 <text class="s" x="594" y="350">100%</text>
 
-<text class="s" x="24" y="388">한 번 다시 돌린 결과: 커밋 약 2,200개, 페이지 약 220개, 정답 약 1,400쌍.</text>
+<text class="s" x="24" y="388">한 번 적용해 본 결과: 커밋 약 2,200개, 페이지 약 220개, 정답 약 1,400쌍.</text>
 </svg>

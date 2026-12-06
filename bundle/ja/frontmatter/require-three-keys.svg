@@ -21,7 +21,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text x="32" y="250">---</text>
 <text class="b" x="440" y="114">OKF v0.3 §4.1 が求める</text>
 <path d="M424 134 H434 V196 H424" fill="none" stroke="#475569" stroke-width="1.5"/>
-<text class="b" x="446" y="165">私たちのルールが求める</text>
+<text class="b" x="446" y="165">独自のルールが求める</text>
 <text class="m" x="440" y="216">任意</text>
 <path d="M636 165 H680 V292" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#ah)"/>
 <rect x="16" y="296" width="688" height="80" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>

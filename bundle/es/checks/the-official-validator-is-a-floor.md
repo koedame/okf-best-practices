@@ -11,11 +11,11 @@ x-okfbp-source-sha256: "9da001108a52b51503f4d71d48bdf2a48ed349429efb75b0f6fedfa5
 
 # Pasar el validador oficial es el punto de partida
 
-Conviene ejecutar el validador oficial, corregir lo que encuentre y mantenerlo en verde. Después, hay que esperar que los problemas reales vengan de donde él no mira: las reglas que el equipo añadió sobre la especificación. En nuestros bundles, el validador hizo su trabajo y encontró errores reales. Todos los incidentes que nos costaron tiempo estaban en nuestras propias reglas.
+Conviene ejecutar el validador oficial, corregir lo que encuentre y mantenerlo en verde. Después, cabe esperar que los problemas reales vengan de donde el validador no mira: las reglas que el equipo añadió a las de la especificación. En nuestros bundles, el validador hizo su trabajo y encontró errores reales. Todos los incidentes que nos costaron tiempo estaban en nuestras propias reglas.
 
 ## Qué comprueba el validador oficial
 
-El validador que se distribuye con el repositorio de la especificación comprueba la conformidad tal como la define la especificación, e informa de otros hallazgos como advertencias y notas informativas. La conformidad es deliberadamente pequeña. Un bundle es conforme cuando el frontmatter de cada archivo `.md` se analiza como un mapa de YAML y los archivos reservados `index.md` y `log.md` siguen sus secciones ([OKF v0.3 §11](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). En un concepto, solo `type` es obligatorio (§4.1).
+El validador que se distribuye con el repositorio de la especificación comprueba la conformidad tal como la define la especificación, e informa de otros hallazgos como advertencias y notas informativas. La definición de conformidad es deliberadamente mínima. Un bundle es conforme cuando el frontmatter de cada archivo `.md` se analiza como un mapa de YAML y los archivos reservados `index.md` y `log.md` siguen sus secciones ([OKF v0.3 §11](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). En un concepto, solo `type` es obligatorio (§4.1).
 
 Es así por diseño. La especificación deja la mayoría de las decisiones a cada equipo: qué tipos existen, qué claves además de `type` son obligatorias, qué debe decir una descripción, cuándo se considera que una página está desactualizada.
 
@@ -34,15 +34,15 @@ Ejecutamos el validador oficial sobre los 14 bundles.
 | Hallazgo | Aprox. | Dónde | Por qué lo mantuvimos |
 |---|---|---|---|
 | entrada de `sources` sin `resource` | 1500 | una biblioteca de fichas de referencia | el `sources` de las fichas tiene su propia forma, que lee su propio script |
-| clave sin el prefijo `x-` (informativo) | 1100 | las mismas fichas | reescribir su frontmatter no valía el riesgo |
+| clave sin el prefijo `x-` (informativo) | 1100 | las mismas fichas | reescribir su frontmatter no compensaba el riesgo |
 | archivo `.md` que no es un concepto | 340 | plantillas, salida generada | listado en una tabla de exclusiones con sus razones; la especificación pide a los validadores que avisen (§3.2) |
 | nota al pie sin la entrada correspondiente en `sources` | 17 | páginas de guía | notas al pie de Markdown corrientes; usamos `sources` solo en las páginas de diseño |
 
-Más adelante ejecutamos un segundo validador, mantenido por la comunidad, sobre seis de los bundles. Los seis eran conformes; sus únicas advertencias eran los mismos archivos generados que ya habíamos excluido a propósito. Comprueba algunas cosas que nuestro propio checker no comprueba (un `stale_after` vencido, marcas de tiempo sin desfase horario, `tags` separados por comas); no encontró nada de eso en los bundles donde lo ejecutamos.
+Más adelante ejecutamos un segundo validador, mantenido por la comunidad, sobre seis de los bundles. Los seis eran conformes; sus únicas advertencias se referían a los mismos archivos generados que ya habíamos excluido a propósito. Comprueba algunas cosas que nuestro checker no mira (un `stale_after` vencido, marcas de tiempo sin desfase horario, `tags` separados por comas); no encontró nada de eso en los bundles donde lo ejecutamos.
 
-No añadimos el validador oficial como segunda barrera en nuestra canalización. Con cero errores y su única clase de hallazgos reales ya cubierta por nuestro checker, habría añadido una dependencia de una biblioteca de YAML y un segundo checker que mantener, sin que quedara nada que siguiera detectando. Si vuelve a encontrar problemas reales, lo añadiremos.
+No añadimos el validador oficial como segunda barrera en nuestra canalización. Con cero errores y su única clase de hallazgos reales ya cubierta por nuestro checker, habría añadido una dependencia de una biblioteca de YAML y un segundo checker que mantener, sin que le quedara nada por detectar. Si vuelve a encontrar problemas reales, lo añadiremos.
 
-Si se ejecutan ambos, conviene mantenerlos como pasos separados, para que un fallo diga si se rompió la especificación o las reglas propias:
+Si se ejecutan ambos, conviene mantenerlos como pasos separados, para que un fallo diga si se incumplió la especificación o las reglas propias:
 
 ```yaml
 # .ci/docs.yml (illustrative)
@@ -59,7 +59,7 @@ docs-house-rules:          # the rules your team added
 Los incidentes que nos costaron tiempo estaban todos en reglas que la especificación no tiene:
 
 - Las páginas que describían archivos de configuración quedaron sin sellar y la rama principal estuvo en rojo unas 2,5 horas ([Los cambios sin sello actualizado dejaron la rama principal en rojo durante 2,5 horas](unstamped-changes-break-main.md)).
-- Una regla que exigía que cada prueba estuviera enlazada a un diseño detuvo trabajo sin relación ([Una prueba sin enlazar no debe frenar el trabajo de todos](dont-block-unrelated-work.md)).
+- Una regla que exigía que cada prueba estuviera enlazada a un diseño detuvo trabajo que no tenía nada que ver ([Una prueba sin enlazar no debe frenar el trabajo de todos](dont-block-unrelated-work.md)).
 - Nuestra herramienta que reescribe el frontmatter rompió cuatro formas de YAML escritas a mano. Solo una prueba de ida y vuelta sobre bundles reales lo dejó al descubierto; la conformidad de la entrada no dice nada sobre lo que una herramienta hará con ella ([Conservar lo que no se tocó](../extensions/preserve-what-you-did-not-touch.md)).
 - Un `type` copiado de una plantilla se quedó como `Template` ([El tipo de la plantilla que se queda atrás](../frontmatter/template-type-left-behind.md)).
 
@@ -67,7 +67,7 @@ Ninguno de estos casos es un fallo de conformidad. Un validador de la especifica
 
 ## Qué cuesta y cuándo no se aplica
 
-Ejecutar el validador oficial exige un entorno de Python con una biblioteca de YAML. La primera ejecución pide decisiones: para cada clase de advertencia, corregirla o mantenerla, y escribir el motivo donde lo encuentre la persona siguiente.
+Ejecutar el validador oficial exige un entorno de Python con una biblioteca de YAML. La primera ejecución obliga a tomar decisiones: para cada clase de advertencia, corregirla o mantenerla, y escribir el motivo donde lo encuentre la persona siguiente.
 
 Si el equipo no añade reglas más allá de la especificación, el validador es toda la comprobación, y con eso basta.
 

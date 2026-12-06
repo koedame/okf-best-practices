@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" role="img" aria-labelledby="t d">
 <title id="t">第一个 bundle 的步骤</title>
-<desc id="d">第一个 bundle 是一个带根 index 的目录，每个页面三个键、在 index 中一行，由官方验证器和你自己的检查工具检查。步骤 3 到 6 对后续每个页面重复。</desc>
+<desc id="d">第一个 bundle 是一个带根 index 的目录：每个页面有三个键，在 index 中占一行，由官方验证器和你自己的检查工具检查。之后每处理一个页面，都重复步骤 3 到 6。</desc>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
@@ -13,7 +13,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <rect x="24" y="60" width="480" height="44" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
 <circle cx="48" cy="82" r="12" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
 <text class="b" x="48" y="82" text-anchor="middle">1</text>
-<text x="72" y="82">选一个目录，保持其中的路径不变</text>
+<text x="72" y="82">选一个目录，路径保持不变</text>
 <line x1="264" y1="106" x2="264" y2="122" stroke="#475569" stroke-width="1.5" marker-end="url(#ah)"/>
 <rect x="24" y="124" width="480" height="44" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
 <circle cx="48" cy="146" r="12" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
@@ -28,7 +28,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <rect x="24" y="252" width="480" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
 <circle cx="48" cy="274" r="12" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
 <text class="b" x="48" y="274" text-anchor="middle">4</text>
-<text x="72" y="274">每个页面添加一行 index</text>
+<text x="72" y="274">给每个页面写一行 index</text>
 <line x1="264" y1="298" x2="264" y2="314" stroke="#475569" stroke-width="1.5" marker-end="url(#ah)"/>
 <rect x="24" y="316" width="480" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
 <circle cx="48" cy="338" r="12" fill="#f8fafc" stroke="#475569" stroke-width="1"/>

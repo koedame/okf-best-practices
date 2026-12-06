@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 406" role="img" aria-labelledby="t d">
 <title id="t">信任层级的计算方式</title>
-<desc id="d">只有当前有效的 verified 事件才算数。team: 执行者可以把页面提升到 machine-confirmed，但永远提升不到 human-reviewed；那需要至少一个 human: 执行者。</desc>
+<desc id="d">只有当前有效的 verified 事件才算数。team: 执行者能把页面提升到 machine-confirmed，但永远到不了 human-reviewed；要到 human-reviewed，至少需要一个 human: 执行者。</desc>
 <defs>
 <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
 <path d="M0 0L10 5L0 10z" fill="#475569"/>
@@ -19,8 +19,8 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <!-- step 1 -->
 <rect x="24" y="56" width="672" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 <text class="v" x="360" y="80" text-anchor="middle">第 1 步：只保留当前有效的 verified 事件</text>
-<text class="s" x="360" y="102" text-anchor="middle">即 at 不早于 generated.at 的事件，</text>
-<text class="s" x="360" y="124" text-anchor="middle">如果没有 generated，则保留全部</text>
+<text class="s" x="360" y="102" text-anchor="middle">即 at 不早于 generated.at 的事件；</text>
+<text class="s" x="360" y="124" text-anchor="middle">页面没有 generated 时，全部保留</text>
 
 <!-- branch -->
 <path class="ln" d="M360 140V158"/>
@@ -56,5 +56,5 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text class="v" x="604" y="321" text-anchor="middle">Human-reviewed</text>
 
 <text class="s" x="360" y="372" text-anchor="middle">team: 执行者最多到 machine-confirmed。只有 human: 执行者</text>
-<text class="s" x="360" y="392" text-anchor="middle">才能让页面成为 human-reviewed。</text>
+<text class="s" x="360" y="392" text-anchor="middle">才能让页面达到 human-reviewed。</text>
 </svg>

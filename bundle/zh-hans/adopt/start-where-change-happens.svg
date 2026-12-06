@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 408" role="img" aria-labelledby="t d">
 <title id="t">覆盖代码库的三种方式</title>
-<desc id="d">严格的跟踪只用于代码正在变化的地方：那里的详细文档会触发警告或阻断。其他代码约 720 个文件，每个功能一份粗粒度概述，它们的漂移只被列出；不跟随代码的记录则完全不与代码关联跟踪。</desc>
+<desc id="d">严格跟踪只用于代码正在变化的地方：那里的详细文档会触发警告或阻断。其余约 720 个文件，每个功能一份粗粒度概述，漂移只列出；不跟随代码的记录则完全不与代码关联跟踪。</desc>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}

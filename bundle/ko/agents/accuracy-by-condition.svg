@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 256" role="img" aria-labelledby="t d">
 <title id="t">조건별 정답 수, 토큰, 도구 호출</title>
-<desc id="d">모든 조건이 24문항 중 23문항을 맞혔습니다. OKF 형태가 토큰을 가장 많이 썼습니다. 122.2K로, 그대로 둔 조건은 117.1K, 해시 조건은 110.7K였습니다.</desc>
+<desc id="d">모든 조건이 24문항 중 23문항을 맞혔습니다. 토큰은 OKF 형태가 122.2K로 가장 많이 썼고, 그대로 둔 조건은 117.1K, 해시 조건은 110.7K였습니다.</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
 .h{font-size:16px;font-weight:600}

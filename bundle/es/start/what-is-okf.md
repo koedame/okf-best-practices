@@ -37,7 +37,7 @@ acme-handbook/
 Las reglas que clasifican estos archivos (OKF v0.3 §3.1, §3.2):
 
 - Un archivo es un concepto cuando su nombre termina en `.md`, no es un nombre reservado y su frontmatter tiene un `type` no vacío.
-- Un archivo sin frontmatter, o sin `type`, no es un concepto. Los consumidores lo omiten, no afecta a la conformidad y un validador debería emitir una advertencia. Por eso un `README.md` puede vivir dentro de un bundle.
+- Un archivo sin frontmatter, o sin `type`, no es un concepto. Los consumidores lo omiten, no afecta a la conformidad y un validador debería emitir una advertencia. Por eso un `README.md` puede estar dentro de un bundle.
 - Un archivo que no termina en `.md` es un asset. Puede ser el destino de un enlace o el valor de un campo de ruta.
 - Los archivos y directorios cuyo nombre empieza por `.` no forman parte del bundle. Los enlaces simbólicos que salen de la raíz del bundle no se siguen.
 - `index.md` y `log.md` están reservados. Los productores no deben usarlos para conceptos y los consumidores no deben tratarlos como conceptos, sea cual sea el frontmatter que contengan.
@@ -46,7 +46,7 @@ Un concepto se identifica por su ruta dentro del bundle sin el `.md` (OKF v0.3 �
 
 ## Un concepto necesita una sola clave
 
-El frontmatter empieza en la primera línea con exactamente `---`, termina en el siguiente `---` exacto y debe interpretarse como un mapeo de YAML 1.2 con el esquema core (OKF v0.3 §4). La especificación es directa sobre el mínimo: «`type` is the only key that is always required. A concept that has only `type` is fully conformant.» (`type` es la única clave siempre obligatoria; un concepto que solo tiene `type` es plenamente conforme) (OKF v0.3 §4.1).
+El frontmatter empieza en la primera línea con exactamente `---`, termina en el siguiente `---` exacto y debe interpretarse como un mapeo de YAML 1.2 con el esquema core (OKF v0.3 §4). Sobre el mínimo, la especificación es clara: «`type` is the only key that is always required. A concept that has only `type` is fully conformant.» (`type` es la única clave siempre obligatoria; un concepto que solo tiene `type` es plenamente conforme) (OKF v0.3 §4.1).
 
 ```markdown
 ---
@@ -63,26 +63,26 @@ No hay una lista central de valores de `type`, y los consumidores deben aceptar 
 
 ## Los índices y los registros de cambios son archivos opcionales con forma fija
 
-Un `index.md` puede estar en cualquier nivel. Su cuerpo son encabezados seguidos de líneas `* [Title](url) - description`, y cada entrada debería llevar la `description` del concepto (OKF v0.3 §8). Solo el índice de la raíz del bundle tiene frontmatter: `okf_version`, `title`, `description` y `license`, todos opcionales, aunque la especificación dice que los productores deberían poner en cada bundle un índice raíz con `okf_version` (OKF v0.3 §8.1).
+Un `index.md` puede estar en cualquier nivel. Su cuerpo se compone de encabezados seguidos de líneas `* [Title](url) - description`, y cada entrada debería llevar la `description` del concepto (OKF v0.3 §8). Solo el índice de la raíz del bundle tiene frontmatter: `okf_version`, `title`, `description` y `license`, todos opcionales, aunque la especificación dice que los productores deberían poner en cada bundle un índice raíz con `okf_version` (OKF v0.3 §8.1).
 
 Un `log.md` registra los cambios bajo encabezados `## YYYY-MM-DD`, con la fecha más reciente primero, con entradas en prosa y sin frontmatter (OKF v0.3 §9).
 
 ## Los enlaces no tienen tipo, y los campos de confianza son opcionales
 
-Los enlaces son enlaces Markdown corrientes. «A link asserts an untyped, directed relationship.» (un enlace afirma una relación dirigida y sin tipo) (OKF v0.3 §2). Un `[[wikilink]]` no es un enlace (OKF v0.3 §6.1). Una ruta que empieza por `/` se resuelve desde la raíz del bundle y cualquier otra, desde el directorio del propio archivo; los consumidores deben resolver ambas (OKF v0.3 §6).
+Los enlaces son enlaces Markdown corrientes. «A link asserts an untyped, directed relationship.» (un enlace afirma una relación dirigida y sin tipo) (OKF v0.3 §2). Un `[[wikilink]]` no es un enlace (OKF v0.3 §6.1). Una ruta que empieza por `/` se resuelve desde la raíz del bundle, y cualquier otra, desde el directorio del propio archivo; los consumidores deben resolver ambas (OKF v0.3 §6).
 
 Las claves de procedencia y de ciclo de vida (`sources`, `generated`, `verified`, `status`, `stale_after`) son todas opcionales (OKF v0.3 §5). Los niveles de confianza que se calculan a partir de ellas «are advisory signals, not access control.» (son señales orientativas, no control de acceso) (OKF v0.3 §5.3).
 
 ## La conformidad exige dos cosas
 
-Un bundle es conforme cuando el frontmatter de cada archivo `.md` se interpreta como un mapeo de YAML y los archivos reservados cumplen sus secciones (OKF v0.3 §11). Los consumidores no deben rechazar un bundle por campos opcionales ausentes, tipos desconocidos, claves de extensión desconocidas, enlaces rotos o la falta de un `index.md` (OKF v0.3 §11). Lo que un bundle conforme sigue dejando a criterio de cada productor está en [Lo que la especificación deja abierto](what-the-spec-leaves-to-you.md).
+Un bundle es conforme cuando el frontmatter de cada archivo `.md` se interpreta como un mapeo de YAML y los archivos reservados cumplen sus secciones (OKF v0.3 §11). Los consumidores no deben rechazar un bundle por campos opcionales ausentes, tipos desconocidos, claves de extensión desconocidas, enlaces rotos o la falta de un `index.md` (OKF v0.3 §11). Lo que la conformidad deja a criterio de cada productor se explica en [Lo que la especificación deja abierto](what-the-spec-leaves-to-you.md).
 
 ## Dónde leer la especificación
 
-El texto normativo es `SPEC.md` en el [repositorio de la especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md), con licencia Apache-2.0. Los cambios propuestos a la especificación empiezan como issues en ese repositorio.
+El texto normativo es `SPEC.md` en el [repositorio de la especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md), con licencia Apache-2.0. Los cambios propuestos a la especificación empiezan como incidencias en ese repositorio.
 
 OKF no ha llegado a la versión 1.0. Antes de la 1.0, una versión menor puede contener cambios importantes, y cada uno debe figurar en la sección Changes de la especificación (OKF v0.3 §12). La especificación no dice cuándo llegará la 1.0.
 
-Otros sitios resumen OKF, y un resumen puede describir una versión anterior. Conviene comprobar a qué versión se refiere un resumen. Cuando un resumen, incluida esta guía, no coincide con la especificación, la especificación tiene razón.
+Otros sitios resumen OKF, y un resumen puede describir una versión anterior. Conviene comprobar a qué versión se refiere un resumen. Cuando un resumen, incluida esta guía, no coincide con la especificación, prevalece la especificación.
 
-Para decidir si OKF encaja con la documentación propia, véase [Beneficios y costos](benefits-and-costs.md). Para probarlo en un directorio, seguir [Un primer bundle](your-first-bundle.md). Los términos están definidos en el [glosario](../meta/glossary.md).
+Para decidir si OKF encaja con la documentación propia, véase [Beneficios y costos](benefits-and-costs.md). Para probarlo en un directorio, véase [Un primer bundle](your-first-bundle.md). Los términos están definidos en el [glosario](../meta/glossary.md).

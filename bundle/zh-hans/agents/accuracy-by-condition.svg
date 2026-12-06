@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 256" role="img" aria-labelledby="t d">
 <title id="t">各条件下的答对数、词元和工具调用</title>
-<desc id="d">每种条件都答对了 24 题中的 23 题。OKF 形态用掉的词元最多：122.2K，原样为 117.1K，带哈希为 110.7K。</desc>
+<desc id="d">每种条件都答对了 24 题中的 23 题。OKF 形态用掉的词元最多，为 122.2K；原样为 117.1K，带哈希为 110.7K。</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
 .h{font-size:16px;font-weight:600}

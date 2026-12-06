@@ -11,13 +11,13 @@ x-okfbp-source-sha256: "36e9cb4bf3da6bc68883d4ac43aec614b5ae16076aa1f2279d84170d
 
 # Un sello trivial sobre un cambio real lo oculta a todo lo que depende de él
 
-Una edición «trivial» es la que no cambia el significado: una errata, el formato, un enlace reparado. Registrar una edición como trivial conserva la revisión de la página y sus enlaces descendentes tal como estaban. Eso es exactamente lo correcto para una errata y exactamente lo incorrecto para un cambio de significado. Ante la duda, no conviene marcarla como trivial.
+Una edición «trivial» es la que no cambia el significado: una errata, el formato, un enlace reparado. Registrar una edición como trivial conserva la revisión de la página y sus enlaces descendentes tal como estaban. Es justo lo que conviene para una errata y justo lo que no conviene para un cambio de significado. Ante la duda, no conviene marcarla como trivial.
 
 ## Qué dice la especificación
 
 [La especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) define `generated.at` como el último cambio significativo del contenido, y dice que los espacios en blanco, el formato y las reparaciones de enlaces no lo actualizan (OKF v0.3 §5.2). Como un evento `verified` solo cuenta cuando no es más antiguo que `generated.at` (OKF v0.3 §5.3), una edición que deja `generated.at` como está deja también en vigor la revisión humana.
 
-La especificación decide con ejemplos qué es significativo. No comprueba la afirmación. Lo decide quien registra la edición.
+La especificación indica con ejemplos qué es significativo, pero no comprueba la afirmación: lo decide quien registra la edición.
 
 ## Qué ocurrió
 
@@ -29,7 +29,7 @@ Por eso cambiamos el sello trivial: ahora también adelanta los enlaces descende
 
 El efecto fue el que queríamos. En una pasada por los documentos de la propia herramienta, 13 se reformularon y se sellaron como triviales, y 27 enlaces descendentes que estaban confirmados siguieron confirmados. En una pasada mayor sobre el mismo conjunto, los títulos, las descripciones y los párrafos iniciales de unos 100 documentos se reescribieron según una nueva regla de redacción y se sellaron como triviales, y se conservaron sus revisiones humanas.
 
-El costo es la trampa que trata esta página. La detección se hizo más estrecha a propósito. Una edición que cambia el significado pero se sella como trivial ahora no llega a nadie: la revisión humana sigue vigente, y los documentos descendentes que dependen de ella nunca reciben la petición de volver a leerla.
+El costo es la trampa que trata esta página. La detección se redujo a propósito. Una edición que cambia el significado pero se sella como trivial ahora no llega a nadie: la revisión humana sigue vigente, y los documentos descendentes que dependen de ella nunca reciben la petición de volver a leerla.
 
 ## Qué hicimos
 
@@ -55,4 +55,4 @@ Un revisor puede leer estas diferencias y comprobar cada afirmación de «solo c
 
 ## Cómo lo sabemos
 
-`anticipated`. Las comprobaciones repetidas tras cada reformulación las sufrimos nosotros, y son lo que condujo al cambio. Las cifras anteriores (13 documentos y 27 enlaces, unos 100 documentos) salen de los registros de la propia herramienta de esas pasadas. El abuso que se describe aquí es el riesgo que aceptamos a cambio, y construimos la auditoría para él. No tenemos un recuento de cambios de significado que se colaran por un sello trivial.
+Nivel de evidencia: `anticipated`. Las comprobaciones repetidas tras cada reformulación las sufrimos de primera mano, y fueron lo que motivó el cambio. Las cifras anteriores (13 documentos y 27 enlaces, unos 100 documentos) salen de los registros de la propia herramienta de esas pasadas. El abuso que se describe aquí es el riesgo que aceptamos a cambio, y construimos la auditoría para contenerlo. No tenemos un recuento de cambios de significado que se colaran por un sello trivial.

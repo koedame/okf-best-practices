@@ -617,7 +617,7 @@ terms:
     ko:
       use: "trust tier"
       sources: []
-      note: "Not confirmed. Microsoft renders tier as 계층 ('가격 책정 계층') and the fetched segmentation page says 신뢰 경계 for trust boundary, but no fixed 'trust tier' compound exists. Candidates: 신뢰 계층, 신뢰 수준. Decide with a reviewer."
+      note: "Not confirmed. Microsoft renders tier as 계층 ('가격 책정 계층') and the fetched segmentation page says 신뢰 경계 for trust boundary, but no fixed 'trust tier' compound exists. Candidates: 신뢰 계층, 신뢰 수준 (신뢰 수준 is close to 근거 수준, the evidence level, so it would blur two ideas). Decide with a reviewer. The three values (unverified, machine-confirmed, human-reviewed) stay in English, as in zh."
   - en: "conformance"
     meaning: "Meeting the specification's requirements; a bundle conforms when its frontmatter parses and index.md and log.md follow their rules."
     ja:
@@ -836,7 +836,7 @@ terms:
     ko:
       use: "staleness"
       sources: []
-      note: "No standalone noun was confirmed on a fetched page. Microsoft's Cache-Aside page uses 부실 as a noun ('쓰기 후 부실'), but it is poor in everyday Korean. Candidates: 오래됨, 오래된 정도. Rephrase with 오래된 (stale) or keep English; decide with a reviewer."
+      note: "No standalone noun was confirmed on a fetched page. Microsoft's Cache-Aside page uses 부실 as a noun ('쓰기 후 부실'), but it is poor in everyday Korean. Candidates: 오래됨, 오래된 정도. Decided in the Korean review: do not write the English noun in running text; rephrase with 오래된 (staleness warning → 오래된 페이지 경고, staleness detection → 오래된 페이지 탐지). The English word stays only in code and key names."
   - en: "dependency"
     meaning: "A file or page whose change can make another page stale."
     ja:
@@ -865,15 +865,16 @@ terms:
     meaning: "How strong the footing of a practice or pitfall is: measured, experienced, anticipated or reasoned."
     ja:
       use: "エビデンスレベル"
+      variants: ["根拠の確かさ", "根拠の段階"]
       sources:
         - https://ja.wikipedia.org/wiki/エビデンスレベル
-      note: "Established term from evidence-based medicine, which Wikipedia ja uses for how strong the footing of a claim is. Only Wikipedia was found."
+      note: "Established term from evidence-based medicine, which Wikipedia ja uses for how strong the footing of a claim is. Only Wikipedia was found. Use the same word in the UI and in body text; after the first mention on a page, レベル alone is fine. The four levels are shown in the UI as 計測, 経験, 予測 and 推論; body text keeps the values in backticks and says in words what the level means."
     zh-hans:
       use: "证据等级"
       variants: ["evidence level"]
       sources:
         - https://zh.wikipedia.org/zh-cn/循证医学
-      note: "Established term from evidence-based medicine; the Chinese Wikipedia article says 证据等级 for how strong the footing of a finding is (only Wikipedia was fetched). The level names (measured, experienced, ...) stay in English: 证据等级是 `measured`."
+      note: "Established term from evidence-based medicine; the Chinese Wikipedia article says 证据等级 for how strong the footing of a finding is (only Wikipedia was fetched). Use the same word in the UI, the body and the figures; never 依据等级, 级别 or 可靠程度 for this idea (信任层级 is the trust tier, a different idea). The four levels are named 实测, 亲历, 预判 and 推论 (see the four level entries). Each '证据' section opens with 证据等级：实测 (`measured`)。; a page with two levels opens with 证据等级：混合。"
     es:
       use: "nivel de evidencia"
       variants: ["evidence level", "evidence levels"]
@@ -881,9 +882,12 @@ terms:
         - https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/CHL-RH-54-01-GUIDELINE-2015-esp-GUIA-PARA-EL-ESTUDIO-Y-TRATAMIENTO-DE-LA-INFERTILIDAD-2015.pdf
       note: "Spanish-language guidelines grade findings by 'niveles de evidencia' (the cited Chilean ministry guideline first sets the levels of evidence, then the grade of a recommendation). Only the level names (measured, experienced...) are frontmatter values and stay in English, in backticks: nivel de evidencia `measured`."
     ko:
-      use: "evidence level"
-      sources: []
-      note: "Could not be verified (the Wikipedia page for evidence-based medicine was not found). Candidate: 근거 수준."
+      use: "근거 수준"
+      variants: ["근거수준", "증거 수준"]
+      sources:
+        - https://synapse.koreamed.org/upload/synapsedata/pdfdata/0119jkma/jkma-54-758.pdf
+        - https://www.icdc.incheon.kr/upload/20200511144503585.pdf
+      note: "Korean clinical guidelines write 근거수준 (level of evidence) next to 권고등급; this guide spaces it as 근거 수준 and uses the same words in the interface, the body and the figures. Short form 수준 when the context is clear; never 단계 or 레벨 for this idea. In running text the four levels are named 측정 / 경험 / 예측 / 추론 (see the four level entries)."
   - en: "measured"
     meaning: "Evidence level: we ran it and counted."
     ja:
@@ -893,15 +897,15 @@ terms:
     zh-hans:
       use: "measured"
       sources: []
-      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language. In running text, the interface and the figures, name it 实测 (one-line meaning: 实际试过，并取得了测量数据。); write 实测 (`measured`) at the first mention on a page."
     es:
       use: "measured"
       sources: []
-      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text. The site's label for this level is 'Medido' (an ordinary Spanish participle, not a term of art); where a table or the glossary names the level, write Medido (`measured`)."
     ko:
       use: "measured"
       sources: []
-      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language. In running text, the interface and the figures, name it 측정 (one-line meaning: 직접 실행해 보고 수치를 측정했습니다.); write `measured`(측정) when both are needed."
   - en: "experienced"
     meaning: "Evidence level: it happened to us, uncounted."
     ja:
@@ -911,15 +915,15 @@ terms:
     zh-hans:
       use: "experienced"
       sources: []
-      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language. In running text, the interface and the figures, name it 亲历 (one-line meaning: 实际发生过，但没有测量数据。); write 亲历 (`experienced`) at the first mention on a page."
     es:
       use: "experienced"
       sources: []
-      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text. The site's label for this level is 'Vivido' (an ordinary Spanish participle, not a term of art); where a table or the glossary names the level, write Vivido (`experienced`)."
     ko:
       use: "experienced"
       sources: []
-      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language. In running text, the interface and the figures, name it 경험 (one-line meaning: 실제로 겪은 일입니다. 수치는 측정하지 않았습니다.); write `experienced`(경험) when both are needed."
   - en: "anticipated"
     meaning: "Evidence level: we saw it coming and avoided it."
     ja:
@@ -929,15 +933,16 @@ terms:
     zh-hans:
       use: "anticipated"
       sources: []
-      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language. In running text, the interface and the figures, name it 预判 (one-line meaning: 预见到问题并提前避开了。问题没有真正发生，所以无法证明放任不管会造成多大损失。); write 预判 (`anticipated`) at the first mention on a page. Do not translate 'did not pay the cost' as 没有付出代价; say 没有真正遭受损失."
     es:
       use: "anticipated"
       sources: []
-      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text. The site's label for this level is 'Previsto' (an ordinary Spanish participle, not a term of art); where a table or the glossary names the level, write Previsto (`anticipated`)."
     ko:
       use: "anticipated"
+      avoid: ["예견"]
       sources: []
-      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language. In running text, the interface and the figures, name it 예측 (one-line meaning: 문제가 생길 것으로 예측하고 미리 피했습니다.); write `anticipated`(예측) when both are needed."
   - en: "reasoned"
     meaning: "Evidence level: an argument from the specification or from first principles."
     ja:
@@ -947,15 +952,15 @@ terms:
     zh-hans:
       use: "reasoned"
       sources: []
-      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language. In running text, the interface and the figures, name it 推论 (one-line meaning: 根据规范或基本原理推导得出。); write 推论 (`reasoned`) at the first mention on a page. Not 推理, which reads as model inference in AI writing; first principles is 基本原理, not 第一性原理."
     es:
       use: "reasoned"
       sources: []
-      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text. The site's label for this level is 'Razonado' (an ordinary Spanish participle, not a term of art); where a table or the glossary names the level, write Razonado (`reasoned`)."
     ko:
       use: "reasoned"
       sources: []
-      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language. In running text, the interface and the figures, name it 추론 (one-line meaning: 명세나 기본 원칙에서 이끌어 낸 판단입니다.); write `reasoned`(추론) when both are needed."
   - en: "practice"
     meaning: "A page that recommends a way of working (type value Practice stays in English)."
     ja:
@@ -974,9 +979,12 @@ terms:
         - https://platform.claude.com/docs/es/agents-and-tools/agent-skills/overview
       note: "Cited page uses 'mejores prácticas'. The type value Practice stays English."
     ko:
-      use: "practice"
-      sources: []
-      note: "Not settled. Microsoft's Korean page renders 'Patterns & Practices' as 'Azure 패턴 및 관행' on the AI agent patterns page but as 'Azure 패턴 및 실행' in the same page's author list, so it is inconsistent. 모범 사례 is verified only for best practice. Candidates: 관행, 프랙티스, 실천 방법."
+      use: "실천 방법"
+      variants: ["실천방법", "프랙티스"]
+      sources:
+        - https://m.yes24.com/Goods/Detail/39497990
+        - https://business.adobe.com/kr/blog/basics/agile
+      note: "The Korean edition of Agile Software Development, Principles, Patterns, and Practices renders Practices as 실천 방법, and Korean agile writing lists XP's practices as 실천 방법. Used for the Practice page type in the interface and in running text. Not 사례 (reads as case or example, and 모범 사례 is kept for best practice). Microsoft's 관행 / 실행 were inconsistent on one page."
   - en: "pitfall"
     meaning: "A page that describes a trap and how to avoid it (type value Pitfall stays in English)."
     ja:
@@ -990,9 +998,10 @@ terms:
         - https://learn.microsoft.com/zh-cn/viva/goals/viva-goals-healthy-okr-program/goal-setting-pitfalls
       note: "Microsoft Learn zh-cn uses 陷阱 for a common mistake to avoid. The type value Pitfall stays in English."
     es:
-      use: "pitfall"
-      sources: []
-      note: "Second pass searched MDN es, Microsoft Learn es-es and Wikipedia es without finding a verified term. Candidates (unverified): 'error común', 'trampa'. The type value Pitfall stays English."
+      use: "trampa"
+      sources:
+        - https://docs.python.org/es/3/library/asyncio-dev.html
+      note: "The Spanish Python docs render 'common mistakes and pitfalls' as 'errores y trampas comunes'. The site labels the Pitfall type as Trampa, so running text uses the same word; the type value Pitfall stays English."
     ko:
       use: "함정"
       sources:
@@ -2150,13 +2159,16 @@ terms:
   - en: "cost"
     meaning: "What adopting or keeping a practice takes: time, lines, code or attention."
     ja:
-      use: "cost"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "コスト"
+      variants: ["費用", "代償"]
+      sources:
+        - https://learn.microsoft.com/ja-jp/azure/well-architected/cost-optimization/
+      note: "Microsoft Learn writes コスト for what a design choice takes, including personnel time (コスト最適化, コンポーネントのコストを最適化する), which matches this guide's sense of time, lines, code or attention. 費用 reads as money paid and 代償 as a penalty; write コスト in the UI and in body text alike. Headings use コストと、向かない場合."
     zh-hans:
       use: "代价"
       sources:
         - https://docs.python.org/zh-cn/3/library/functools.html
-      note: "The Python zh-cn docs say 以……为代价 for what a choice gives up. Headings use 代价，以及何时不要这样做. 成本 is also natural for an amount (成本很低) and is not flagged."
+      note: "The Python zh-cn docs say 以……为代价 for what a choice gives up. Headings use 代价与不适用的场景 (other cost headings follow the same 代价与……的场景 pattern). 成本 is also natural for an amount (成本很低) and is not flagged."
     es:
       use: "costo"
       variants: ["coste", "costes"]
@@ -2164,8 +2176,11 @@ terms:
         - https://learn.microsoft.com/es-mx/azure/cost-management-billing/costs/quick-acm-cost-analysis
       note: "Microsoft Learn es (Análisis de costos) writes costo/costos; it is the form used across Latin America and is also accepted in Spain, while coste is mostly peninsular. Keeps the region-neutral voice."
     ko:
-      use: "cost"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "비용"
+      variants: ["코스트"]
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/well-architected/cost-optimization/
+      note: "Microsoft Learn says 비용 최적화 and 비용 모델. Write the effort and price of a practice as 비용 in the interface and the body. Do not translate pay the cost word for word (비용을 치르다); say what was spent or what harm did not happen."
   - en: "test"
     meaning: "An automated check in code that runs a piece of software and fails when it does not behave as expected; a test suite is a set of them."
     ja:
@@ -2323,8 +2338,11 @@ terms:
   - en: "main branch"
     meaning: "The branch that changes are merged into and released from."
     ja:
-      use: "main branch"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "main ブランチ"
+      variants: ["メインブランチ"]
+      sources:
+        - https://docs.github.com/ja/get-started/start-your-journey/hello-world
+      note: "GitHub Docs (Japanese) writes main ブランチ, keeping the branch name in English. The guide uses that one form and not メインブランチ."
     zh-hans:
       use: "主分支"
       sources:
@@ -2385,8 +2403,10 @@ terms:
       use: "issue"
       note: "Not yet verified for this language; the English term is kept."
     es:
-      use: "issue"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "incidencia"
+      sources:
+        - https://www.atlassian.com/es/software/jira/templates/issue-tracker
+      note: "Atlassian's Spanish Jira pages call an issue 'incidencia' (Plantilla de seguimiento de incidencias); 'incidente' is kept for an IT incident. GitHub Docs es alternates between problema and incidencia, so the Jira usage is the steadier source."
     ko:
       use: "issue"
       note: "Not yet verified for this language; the English term is kept."
@@ -2402,8 +2422,10 @@ terms:
       use: "issue tracker"
       note: "Not yet verified for this language; the English term is kept."
     es:
-      use: "issue tracker"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "gestor de incidencias"
+      sources:
+        - https://www.atlassian.com/es/software/jira/templates/project-management-templates
+      note: "Atlassian's Spanish pages name the Issue Manager template 'Gestor de incidencias' and speak of 'software de seguimiento de incidencias'."
     ko:
       use: "issue tracker"
       note: "Not yet verified for this language; the English term is kept."

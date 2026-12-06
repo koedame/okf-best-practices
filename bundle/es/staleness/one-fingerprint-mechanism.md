@@ -13,7 +13,7 @@ x-okfbp-source-sha256: "2271e0a4cd7d90c3ef4e9bdb3a936f2a3b4ae85ba3d6c295b0de7323
 
 Si en un repositorio dos mecanismos responden a «¿está este documento atrasado respecto a lo que describe?», se acabarán manteniendo los dos, sellando los dos y explicando los dos. Conviene elegir uno antes de que se extienda el segundo.
 
-## Qué pasó
+## Qué ocurrió
 
 Teníamos un bundle pequeño de páginas de diseño, unas 16, que describen cómo están configurados nuestros servicios. Cada página llevaba, en una clave de extensión, un hash de los archivos de configuración a partir de los cuales se había escrito. Cuando un archivo de configuración cambiaba y el hash ya no coincidía, el conjunto de pruebas fallaba y las integraciones se detenían hasta que alguien releía la página y registraba el hash nuevo.
 
@@ -25,7 +25,7 @@ Unos días después adoptamos una herramienta de trazabilidad para la documentac
 
 ## Qué hicimos
 
-Pasamos las 16 páginas de diseño a la herramienta de trazabilidad como sus nodos de documento, sin cambiar el texto del cuerpo. El frontmatter pasó de nuestro hash propio a la huella digital de la herramienta:
+Pasamos las 16 páginas de diseño a la herramienta de trazabilidad como nodos de documento, sin cambiar el texto del cuerpo. El frontmatter pasó de nuestro hash propio a la huella digital de la herramienta:
 
 ```yaml
 # before: our own hash in an extension key
@@ -55,16 +55,16 @@ Mantuvimos el punto de entrada que las personas y los agentes ya usaban. El coma
 
 Si la herramienta no puede ejecutarse, no puede leer su resultado o tiene la detección desactivada, la comprobación no trata las páginas como vigentes. Detiene la integración (véase [Los checker deben fallar de forma segura](../checks/checkers-must-fail-closed.md)).
 
-Descartamos una alternativa. La herramienta tiene un tipo de documento para arquitectura, pero ese tipo espera enlaces a requisitos ascendentes y a pruebas de integración. Nuestras páginas de diseño no tenían ninguno de los dos, así que cada página habría mostrado varias advertencias permanentes, y la única manera de silenciarlas habría sido escribir documentos ascendentes solo por la comprobación.
+Descartamos una alternativa. La herramienta tiene un tipo de documento para arquitectura, pero ese tipo espera enlaces a requisitos ascendentes y a pruebas de integración. Nuestras páginas de diseño no tenían ninguno de los dos, así que cada página habría mostrado varias advertencias permanentes, y la única manera de silenciarlas habría sido escribir documentos ascendentes solo para satisfacer la comprobación.
 
 ## Qué costó y cuándo tiene sentido tener dos
 
-El cambio exigió 16 páginas, un cambio en el interior de la comprobación y un cambio de formato de la huella digital. También ató las páginas de diseño a la versión de la herramienta: una versión que cambie cómo se calculan las huellas digitales debe esperar hasta que las páginas estén migradas (véase [Adoptar una versión nueva de una herramienta solo si funciona con el propio bundle](../versions/gate-upgrades-on-your-own-bundle.md)).
+El cambio supuso tocar 16 páginas, modificar el interior de la comprobación y cambiar el formato de la huella digital. También ató las páginas de diseño a la versión de la herramienta: una versión que cambie cómo se calculan las huellas digitales debe esperar hasta que las páginas estén migradas (véase [Adoptar una versión nueva de una herramienta solo si funciona con el propio bundle](../versions/gate-upgrades-on-your-own-bundle.md)).
 
-Dos mecanismos están bien cuando responden a preguntas distintas. Un detector de contenido desactualizado basado en el historial que avisa cada semana (véase [El contenido desactualizado se puede detectar con el historial, sin hashes en el frontmatter](staleness-from-history.md)) y una huella digital que bloquea integraciones para unas pocas páginas de diseño hacen trabajos distintos con fuerza distinta, y mantuvimos ambos. El problema eran dos mecanismos para las mismas páginas, con la misma fuerza, para la misma pregunta.
+Dos mecanismos están bien cuando responden a preguntas distintas. Mantuvimos a la vez un detector de contenido desactualizado basado en el historial, que avisa cada semana (véase [El contenido desactualizado se puede detectar con el historial, sin hashes en el frontmatter](staleness-from-history.md)), y una huella digital que bloquea integraciones en unas pocas páginas de diseño: hacen trabajos distintos con distinta fuerza. El problema eran dos mecanismos para las mismas páginas, con la misma fuerza, para la misma pregunta.
 
 Antes de añadir un hash o una huella digital al frontmatter, conviene enumerar qué responde ya a «¿está atrasada esta página?» para esas páginas. Cómo construir la propia huella digital se trata en [Calcular la huella digital sobre el contenido normalizado](../extensions/fingerprint-normalized-content.md).
 
 ## Cómo lo sabemos
 
-Esto es `experienced`. Ocurrió una vez, con un conjunto de unas 16 páginas, y se notó en pocos días. No medimos cuánto habría costado mantener ambos.
+Nivel de evidencia: `experienced`. Ocurrió una vez, con un conjunto de unas 16 páginas, y se notó en pocos días. No medimos cuánto habría costado mantener ambos.

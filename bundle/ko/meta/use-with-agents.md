@@ -1,7 +1,7 @@
 ---
 type: Playbook
 title: 에이전트에서 이 가이드 사용하기
-description: 읽기 전용 MCP 엔드포인트로 에이전트를 이 가이드에 연결하거나, okf-best-practices 스킬을 플러그인으로 또는 직접 설치하거나, 가이드를 llms.txt, 페이지별 Markdown, 언어별 아카이브로 읽는 방법을 복사해 쓸 수 있는 설정과 함께 설명합니다.
+description: 읽기 전용 MCP 엔드포인트로 에이전트를 이 가이드에 연결하는 방법, okf-best-practices 스킬을 플러그인으로 또는 직접 설치하는 방법, llms.txt와 페이지별 Markdown과 언어별 아카이브로 가이드를 읽는 방법을 복사해 쓸 수 있는 설정과 함께 설명합니다.
 tags: [meta, agents, mcp, skills]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/use-with-agents.md
@@ -10,20 +10,20 @@ x-okfbp-source-sha256: "bd8f955d75fb904e0e44aa62e01b17e6a8c2dadc8e25a833bb4a2271
 
 # 에이전트에서 이 가이드 사용하기
 
-에이전트는 이 가이드를 네 가지 방법으로 읽을 수 있습니다. MCP 서버, 설치한 스킬, 일반 Markdown 파일, 언어별 아카이브입니다. 모두 웹 페이지와 같은 텍스트를 제공합니다. 위에서부터 보고, 에이전트가 지원하는 첫 번째 방법을 고르세요.
+에이전트는 이 가이드를 네 가지 방법으로 읽을 수 있습니다. MCP 서버, 설치한 스킬, 일반 Markdown 파일, 언어별 아카이브입니다. 어느 방법이든 웹 페이지와 같은 텍스트를 제공합니다. 아래 표를 위에서부터 보고, 에이전트가 지원하는 첫 번째 방법을 고르세요.
 
 | 원하는 것 | 사용할 것 |
 |---|---|
 | 에이전트가 작업하면서 내용을 찾아보게 하기 | MCP 엔드포인트 |
 | 에이전트가 번들을 만들거나 고칠 때 단계를 따르게 하기 | 스킬 |
 | 설정 없이 파일 하나, 페이지 하나씩 읽기 | `llms.txt`와 `.md` 주소 |
-| 가이드 전체를 오프라인에서, 또는 자신의 검색 인덱스에서 쓰기 | 해당 언어의 아카이브 |
+| 가이드 전체를 오프라인이나 직접 운영하는 검색 인덱스에서 쓰기 | 해당 언어의 아카이브 |
 
-이 가이드는 비공식입니다. 규범이 되는 출처는 [OKF 명세](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)이며, 둘이 어긋나면 명세가 우선합니다.
+이 가이드는 비공식입니다. 기준은 [OKF 명세](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)이며, 둘이 다르면 명세를 따릅니다.
 
 ## MCP 엔드포인트에 연결하기
 
-엔드포인트는 `https://okf-best-practices.koeda.me/mcp`입니다. Streamable HTTP 전송을 사용하고, 로그인이 필요 없으며, 세션을 유지하지 않고, 읽기만 합니다.
+엔드포인트는 `https://okf-best-practices.koeda.me/mcp`입니다. Streamable HTTP 전송을 사용하며, 로그인이 필요 없고, 세션을 유지하지 않으며, 읽기 전용입니다.
 
 Claude Code에서는 다음과 같이 합니다.
 
@@ -54,7 +54,7 @@ claude mcp add --transport http okf-best-practices https://okf-best-practices.ko
 | 모든 페이지 | 리소스 | 각 페이지는 `.md` 주소를 URI로 갖는 리소스입니다. |
 | `okf-best-practices` | 스킬 | 아래에서 설명하는 스킬입니다. MCP의 skills 확장을 통해 파일마다 SHA-256 다이제스트와 함께 제공됩니다. |
 
-서버는 프로토콜의 2026-07-28 개정판과 2025년 개정판을 모두 지원하므로, 오래된 클라이언트도 연결됩니다. 한 주소에서 오는 요청에는 속도 제한이 있습니다. 너무 많이 보낸 클라이언트는 HTTP 429를 받으며, 기다린 뒤 다시 시도해야 합니다.
+서버는 프로토콜의 2026-07-28 개정판과 2025년 개정판을 모두 지원하므로 오래된 클라이언트도 연결할 수 있습니다. 같은 주소에서 오는 요청에는 속도 제한이 있습니다. 요청이 너무 많으면 HTTP 429가 돌아오므로, 잠시 기다린 뒤 다시 시도해야 합니다.
 
 클라이언트 없이 엔드포인트를 확인하려면 다음과 같이 합니다.
 
@@ -67,7 +67,7 @@ curl -s https://okf-best-practices.koeda.me/mcp \
 
 ## 스킬 설치하기
 
-`okf-best-practices` 스킬은 에이전트에게 OKF 번들을 만들고, 변환하고, 고치고, 검사하는 방법을 알려 줍니다. 어떤 버전의 규칙이 적용되는지, 어떤 키를 필수로 할지, 인덱스와 로그를 어떻게 쓸지, 무엇을 검사할지, 무엇을 절대 하지 말아야 하는지를 다룹니다. [Agent Skills](https://agentskills.io/) 형식을 사용하므로, 이 형식을 읽는 에이전트라면 어떤 에이전트든 쓸 수 있습니다. OKF v0.3을 다룹니다. 스킬의 텍스트는 Apache-2.0 라이선스를 따릅니다.
+`okf-best-practices` 스킬은 에이전트에게 OKF 번들을 만들고, 변환하고, 고치고, 검사하는 방법을 알려 줍니다. 어떤 버전의 규칙이 적용되는지, 어떤 키를 필수로 할지, 인덱스와 로그를 어떻게 쓸지, 무엇을 검사할지, 무엇을 절대 하지 말아야 하는지를 다룹니다. [Agent Skills](https://agentskills.io/) 형식이므로, 이 형식을 읽을 수 있는 에이전트라면 어디서든 쓸 수 있습니다. 대상 버전은 OKF v0.3입니다. 스킬의 텍스트는 Apache-2.0 라이선스를 따릅니다.
 
 Claude Code 플러그인으로 설치하려면 세션 안에서 다음을 입력합니다.
 
@@ -91,15 +91,15 @@ mkdir -p ~/.claude/skills
 cp -R okf-best-practices/skills/okf-best-practices ~/.claude/skills/
 ```
 
-같은 파일이 이 사이트의 `https://okf-best-practices.koeda.me/skills/okf-best-practices/` 아래에도 있으며, `SKILL.md`부터 시작합니다.
+같은 파일을 이 사이트의 `https://okf-best-practices.koeda.me/skills/okf-best-practices/` 아래에서도 받을 수 있으며, 진입점은 `SKILL.md`입니다.
 
-MCP에서는 skills 확장을 지원하는 클라이언트가 `skills/list`로 스킬 목록을 가져오고, `skill://okf-best-practices/SKILL.md`부터 스킬의 파일을 리소스로 읽습니다. 각 파일을 불러오기 전에 목록에 있는 다이제스트와 대조해 확인하세요.
+MCP에서는 skills 확장을 지원하는 클라이언트가 `skills/list`로 스킬 목록을 가져오고, `skill://okf-best-practices/SKILL.md`부터 스킬의 파일을 리소스로 읽습니다. 파일을 불러오기 전에 목록에 있는 다이제스트와 대조하세요.
 
 ## Markdown 직접 읽기
 
 - [`/llms.txt`](https://okf-best-practices.koeda.me/llms.txt)는 모든 영어 페이지를 한 줄 설명과 함께 나열하고, 각 페이지의 Markdown과 각 언어의 아카이브로 연결합니다.
-- 모든 페이지는 끝의 슬래시 대신 `.md`를 붙인 같은 주소에서 Markdown으로도 제공됩니다. 이 페이지는 `https://okf-best-practices.koeda.me/meta/use-with-agents.md`입니다.
-- 각 페이지의 frontmatter는 이 번들의 OKF frontmatter 그대로이므로, 에이전트는 검사 도구가 보는 것과 같은 `type`, `description`, `tags`를 봅니다.
+- 모든 페이지는 주소 끝의 슬래시를 `.md`로 바꾸면 Markdown으로 받을 수 있습니다. 이 페이지라면 `https://okf-best-practices.koeda.me/meta/use-with-agents.md`입니다.
+- 각 페이지의 frontmatter는 이 번들의 OKF frontmatter 그대로이므로, 에이전트도 검사 도구와 같은 `type`, `description`, `tags`를 읽습니다.
 
 ```sh
 curl -s https://okf-best-practices.koeda.me/links/links-are-not-dependencies.md
@@ -107,7 +107,7 @@ curl -s https://okf-best-practices.koeda.me/links/links-are-not-dependencies.md
 
 ## 가이드 전체 내려받기
 
-각 언어는 번들을 묶은 `.tar.gz` 아카이브 하나이며, 그 언어의 `index.md`, `log.md`, 페이지, 그림이 들어 있습니다.
+언어마다 번들 전체를 담은 `.tar.gz` 아카이브가 하나씩 있으며, 그 언어의 `index.md`, `log.md`, 페이지, 그림이 들어 있습니다.
 
 | 언어 | 아카이브 |
 |---|---|
@@ -121,4 +121,4 @@ curl -s https://okf-best-practices.koeda.me/links/links-are-not-dependencies.md
 curl -sL https://okf-best-practices.koeda.me/bundle/okf-best-practices-en.tar.gz | tar xz
 ```
 
-아카이브를 풀면 `okf-best-practices-en/`이 생깁니다. 이는 OKF v0.3 번들이므로 어떤 OKF 도구로도 읽을 수 있습니다. 텍스트는 CC BY 4.0을 따릅니다. 자신의 인덱스에 복사할 때는 저작자 표시를 유지하세요.
+아카이브를 풀면 `okf-best-practices-en/` 디렉터리가 생깁니다. OKF v0.3 번들이므로 어떤 OKF 도구로도 읽을 수 있습니다. 텍스트는 CC BY 4.0을 따르므로, 자체 인덱스에 복사할 때는 저작자 표시를 유지하세요.

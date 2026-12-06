@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" role="img" aria-labelledby="t d">
 <title id="t">index 长度：预期与实际</title>
-<desc id="d">估计过的两个 index 在几周内都超过了 190 行的估计上限，分别达到约 220 行和 230 行，参考卡片的 index 超过了 1,000 行。</desc>
+<desc id="d">做过估计的两个 index 几周内就超过了估计上限 190 行，分别达到约 220 行和约 230 行；参考卡片的 index 超过了 1,000 行。</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
 .h{font-size:16px;font-weight:600}
@@ -31,6 +31,6 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <rect x="200" y="236" width="400" height="24" rx="3" fill="#2563eb"/>
 <text class="v" x="610" y="253">≈1,000</text>
 
-<text class="s" x="24" y="318">在估计之后约两周半时统计。</text>
-<text class="s" x="24" y="338">统计包含标题和空行。</text>
+<text class="s" x="24" y="318">做出估计约两周半后统计。</text>
+<text class="s" x="24" y="338">行数包含标题和空行。</text>
 </svg>

@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: Fijar el vocabulario de tipos en una tabla pequeña
-description: La especificación no registra los valores de type, así que un bundle acaba derivando hacia casi sinónimos a menos que se fije la lista. Los tipos permitidos se guardan en una tabla, se rechaza cualquier otro con la tabla en el mensaje y se cambian la tabla, las reglas de escritura y la comprobación en el mismo cambio.
+description: La especificación no registra los valores de type, así que un bundle acaba lleno de casi sinónimos si no se fija la lista. Los tipos permitidos se guardan en una tabla, se rechaza cualquier otro con la tabla en el mensaje y se cambian la tabla, las reglas de escritura y la comprobación en el mismo cambio.
 tags: [frontmatter, type, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
@@ -11,15 +11,15 @@ x-okfbp-source-sha256: "b2f93a68ac83adc6ade0ceb7044ea80caabafa475ce20d2e4a2000b8
 
 # Fijar el vocabulario de tipos en una tabla pequeña
 
-Cualquier cadena es un `type` válido, así que nada fuera del bundle impedirá que `Playbook`, `Runbook` y `How-to` signifiquen lo mismo en tres directorios. Guardamos los tipos permitidos en una tabla de una docena de entradas, y una comprobación rechaza cualquier otro. Es una regla que fijamos y hacemos cumplir, no una que midiéramos.
+Cualquier cadena es un `type` válido, así que nada fuera del bundle impedirá que `Playbook`, `Runbook` y `How-to` signifiquen lo mismo en tres directorios. Guardamos los tipos permitidos en una tabla de una docena de entradas, y una comprobación rechaza cualquier otro. Es una regla que fijamos y hacemos cumplir, no el resultado de una medición.
 
-## Lo que deja abierto la especificación
+## Qué deja abierto la especificación
 
-En la [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md), `type` es una cadena corta como `Metric`, `Playbook` o `Reference`. «OKF does not register type values centrally. Consumers MUST accept unknown types» (OKF no registra los valores de type de forma central; los consumidores DEBEN aceptar los tipos desconocidos) (OKF v0.3 §4.1). Eso es lo adecuado para un formato pensado para cruzar organizaciones: un lector no debe rechazar un bundle porque sus tipos sean nuevos. También significa que el único lugar donde se puede fijar un vocabulario es el lado del productor, en el propio bundle.
+En la [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md), `type` es una cadena corta como `Metric`, `Playbook` o `Reference`. «OKF does not register type values centrally. Consumers MUST accept unknown types» (OKF no registra los valores de type de forma central; los consumidores DEBEN aceptar los tipos desconocidos) (OKF v0.3 §4.1). Es lo adecuado en un formato pensado para circular entre organizaciones: un lector no debe rechazar un bundle porque sus tipos sean nuevos. También significa que un vocabulario solo se puede fijar del lado del productor, en el propio bundle.
 
 ## Qué hicimos
 
-Los tipos permitidos viven en una tabla de configuración. Las reglas de escritura del bundle llevan la misma lista con una línea sobre cuándo usar cada tipo. Un checker que escribimos lee la tabla y rechaza toda página cuyo `type` no esté en ella.
+Los tipos permitidos están en una tabla de configuración. Las reglas de escritura del bundle llevan la misma lista con una línea sobre cuándo usar cada tipo. Un checker que escribimos lee la tabla y rechaza toda página cuyo `type` no esté en ella.
 
 Este es el vocabulario que usa esta guía, como una tabla que se puede copiar y adaptar:
 
@@ -27,8 +27,8 @@ Este es el vocabulario que usa esta guía, como una tabla que se puede copiar y 
 |---|---|
 | Overview | Un punto de entrada que explica qué es una sección o un bundle |
 | Concept | Una idea o una parte del formato, explicada |
-| Practice | Algo que hacer, con cómo sabemos que funciona |
-| Pitfall | Algo que salió mal, y qué hicimos al respecto |
+| Practice | Algo que conviene hacer y cómo sabemos que funciona |
+| Pitfall | Algo que salió mal y qué hicimos al respecto |
 | Comparison | OKF junto a otro enfoque |
 | Playbook | Pasos que seguir en orden |
 | Reference | Datos que consultar: términos, claves, ajustes |
@@ -48,22 +48,22 @@ Cuando una página usa un tipo que no está en la lista, el mensaje lleva el voc
 practices/retry-budgets.md: type `Best Practice` is not in the vocabulary (Overview, Concept, Practice, Pitfall, Comparison, Playbook, Reference, Policy). To add a type, add it to "types" in okf-types.json
 ```
 
-Añadir un tipo es un único cambio que toca tres lugares: la tabla, la línea de las reglas de escritura y cualquier comprobación que dependa del tipo. Separarlos permite que las reglas describan un tipo que el checker rechaza, o que el checker acepte un tipo que nadie ha explicado.
+Añadir un tipo es un único cambio que toca tres lugares: la tabla, la línea de las reglas de escritura y cualquier comprobación que dependa del tipo. Si se separan, las reglas pueden describir un tipo que el checker rechaza, o el checker puede aceptar un tipo que nadie ha explicado.
 
-Los tipos también caen en desuso. Cuando un grupo de páginas de diseño pasó a otra herramienta, sus tipos se quedaron en la tabla para que las páginas restantes siguieran pasando, y las reglas de escritura los marcan como no aptos para páginas nuevas.
+Los tipos también caen en desuso. Cuando un grupo de páginas de diseño pasó a otra herramienta, sus tipos se quedaron en la tabla para que las páginas restantes siguieran pasando la comprobación, y las reglas de escritura los marcan como no aptos para páginas nuevas.
 
 ## Un vocabulario por bundle
 
-Más adelante incorporamos una herramienta de trazabilidad que tiene sus propios nombres de tipo fijos, como `Requirement` y `Detailed Design`, y los comprueba contra identificadores de documentos. Esperábamos que su vocabulario y el nuestro chocaran en un bundle compartido, así que mantuvimos sus documentos en un bundle aparte con su propio checker. Cada bundle tiene un vocabulario y una herramienta que lo hace cumplir. Una página nunca tiene que satisfacer dos listas.
+Más adelante incorporamos una herramienta de trazabilidad que tiene sus propios nombres de tipo fijos, como `Requirement` y `Detailed Design`, y los coteja con identificadores de documentos. Esperábamos que su vocabulario y el nuestro chocaran en un bundle compartido, así que mantuvimos sus documentos en un bundle aparte con su propio checker. Cada bundle tiene un vocabulario y una herramienta que lo hace cumplir. Una página nunca tiene que satisfacer dos listas.
 
-## Qué cuesta, y cuándo no hacerlo
+## Qué cuesta y cuándo no conviene hacerlo
 
-El costo es la fricción en el borde. Un tipo nuevo de página exige una decisión breve y un cambio en tres lugares antes de que la página pueda fusionarse. Esa fricción es el objetivo: obliga a plantear la pregunta «¿es un tipo nuevo, o un Playbook con otro nombre?»
+El costo es la fricción en el borde. Un tipo nuevo de página exige una decisión breve y un cambio en tres lugares antes de que la página pueda integrarse. Esa fricción es precisamente lo que se busca: obliga a preguntarse «¿es un tipo nuevo o un Playbook con otro nombre?».
 
-La restricción se mantiene solo del lado del productor. Una herramienta que lee bundles ajenos debe aceptar tipos que nunca ha visto (OKF v0.3 §4.1, §11).
+La restricción se aplica solo del lado del productor. Una herramienta que lee bundles ajenos debe aceptar tipos que nunca ha visto (OKF v0.3 §4.1, §11).
 
-Un bundle pequeño con una sola persona escribiendo puede no necesitar la comprobación. El valor crece con el número de autores y con los lectores, como los agentes que filtran por `type`.
+Un bundle pequeño con una sola persona escribiendo puede no necesitar la comprobación. Su valor crece con el número de autores y de lectores, como los agentes que filtran por `type`.
 
 ## Cómo lo sabemos
 
-Esto es `reasoned`. Fijamos la tabla antes de que existieran la mayoría de las páginas y la hacemos cumplir desde entonces. No ejecutamos un bundle sin ella para comparar cuánto derivan los tipos, y no tenemos un recuento de páginas rechazadas. La decisión de mantener la herramienta de trazabilidad en su propio bundle fue `anticipated`: evitamos la colisión en lugar de pagar por ella.
+Nivel de evidencia: `reasoned`. Fijamos la tabla antes de que existieran la mayoría de las páginas y la hacemos cumplir desde entonces. No probamos un bundle sin ella para comparar cuánto se dispersan los tipos, y no tenemos un recuento de páginas rechazadas. La decisión de mantener la herramienta de trazabilidad en su propio bundle fue de nivel `anticipated`: evitamos la colisión en lugar de sufrirla.

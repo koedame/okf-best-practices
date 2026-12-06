@@ -11,9 +11,9 @@ x-okfbp-source-sha256: "f4318d6066a05aab2ef032d6ed6957eaa42b11551ee6dde271a3bc94
 
 # Nombrar cada prueba del checker «cuando X, Y» convierte los nombres en la especificación
 
-Conviene nombrar cada prueba del checker con la forma «cuando *condición*, *comportamiento esperado*». Entonces la lista de nombres de prueba es la especificación del checker: qué informa, qué ignora y qué hace cuando algo sale mal. Nadie tiene que mantener un documento de reglas aparte sincronizado con el código.
+Conviene nombrar cada prueba del checker con la forma «cuando *condición*, *comportamiento esperado*». Así, la lista de nombres de prueba pasa a ser la especificación del checker: qué informa, qué ignora y qué hace cuando algo sale mal. Nadie tiene que mantener un documento de reglas aparte sincronizado con el código.
 
-## Qué pasó
+## Qué ocurrió
 
 Un checker para las reglas del propio bundle crece de regla en regla: un `type` ausente, una página inalcanzable, un sello desactualizado, una dependencia rota. Cada regla tiene casos límite, y en los casos límite es donde están las decisiones. ¿Una página excluida a propósito sigue necesitando frontmatter? ¿Una herramienta auxiliar rota debe contar como «al día»? Un documento de reglas aparte que las enumere tiende a quedarse atrás respecto al código, porque nada falla cuando eso ocurre.
 
@@ -53,7 +53,7 @@ def test_when_superseded_by_is_written_from_the_repository_root_report_the_relat
     ...
 ```
 
-Ejecutar el conjunto de pruebas con salida detallada imprime la especificación:
+Al ejecutar el conjunto de pruebas con salida detallada, se imprime la especificación:
 
 ```text
 $ pytest tests/test_check_bundle.py -v
@@ -68,14 +68,14 @@ Lo que esto nos da en la práctica:
 - **Decisiones registradas donde se hacen cumplir.** «Una herramienta auxiliar rota no cuenta como un resultado correcto» es un nombre de prueba. No puede desviarse del código, porque es el código el que falla si cambia.
 - **Un punto de partida.** Una persona nueva, o un agente al que se le pide cambiar una regla, puede leer los nombres en un minuto y encontrar la prueba más cercana al comportamiento que va a cambiar.
 
-## Qué cuesta y cuándo no conviene
+## Qué cuesta y cuándo no conviene hacerlo
 
 - **Nombres largos.** Una condición más un comportamiento forman un identificador largo. Los ejecutores de pruebas y los editores lo manejan, pero una línea de la salida de las pruebas puede volverse ancha.
 - **Los nombres deben mantenerse veraces.** Cuando un comportamiento cambia, el nombre debe cambiar con él. Una prueba cuyo nombre dice una cosa y cuyo cuerpo comprueba otra es peor que una prueba sin nombre descriptivo.
 - **Cubre el comportamiento, no la intención.** Los nombres dicen qué hace el checker, no por qué existe la regla. El «porqué» conviene guardarlo en otro sitio, como el registro de decisión que introdujo la regla.
 
-Si el checker tiene tres reglas y ningún caso límite, bastan nombres de prueba corrientes. El patrón compensa cuando los casos límite empiezan a llevar decisiones.
+Si el checker tiene tres reglas y ningún caso límite, bastan nombres de prueba corrientes. El patrón compensa cuando los casos límite empiezan a encerrar decisiones.
 
 ## Cómo lo sabemos
 
-Es nuestra práctica, usada en las 72 pruebas del checker. No hemos medido si reduce el tiempo de revisión o los defectos. Al escribir esta guía, consultamos cómo se comporta el checker cuando se rompe una herramienta auxiliar ([Los checker deben fallar de forma segura](checkers-must-fail-closed.md)) leyendo nombres de prueba, no cuerpos de prueba.
+Es nuestra práctica, usada en las 72 pruebas del checker. No hemos medido si reduce el tiempo de revisión o los defectos. Al escribir esta guía, consultamos cómo se comporta el checker cuando se rompe una herramienta auxiliar ([Los checkers deben fallar de forma segura](checkers-must-fail-closed.md)) leyendo nombres de prueba, no cuerpos de prueba.

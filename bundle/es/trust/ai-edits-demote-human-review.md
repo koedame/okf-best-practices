@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "82dcee616148ff32e5f6322807165c12726ab5b930e3ec723b301af6
 
 # Cuando un agente reescribe una página, la revisión humana pasa a ser historial
 
-Una revisión humana cubre el texto que la persona leyó. Cuando un agente cambia el significado de ese texto, la revisión deja de aplicarse, y OKF v0.3 lo dice así: la página vuelve a quedar sin verificar. No conviene buscar un modo de sortearlo. Conviene construir el proceso sobre esa regla.
+Una revisión humana cubre el texto que la persona leyó. Cuando un agente cambia el significado de ese texto, la revisión deja de aplicarse, y así lo establece OKF v0.3: la página vuelve a quedar sin verificar. No conviene buscar un modo de sortearlo. Conviene construir el proceso sobre esa regla.
 
 ## Qué dice la especificación
 
@@ -32,13 +32,13 @@ verified:
 # tier: unverified
 ```
 
-La entrada `verified` sigue ahí. Es historial. Nada la borra y nada la cuenta.
+La entrada `verified` sigue ahí. Es historial. Nada la borra y nada la tiene en cuenta.
 
 ## Qué ocurrió
 
 Nuestros documentos de trazabilidad (necesidades, requisitos, diseños, diseños de pruebas) los redactan y actualizan en su mayoría agentes de programación. Nuestra herramienta registra cada edición significativa con un comando de sellado que adelanta `generated.at` y la huella digital de la página. Calcula el nivel de confianza a partir de las reglas anteriores y no lo almacena.
 
-Por tanto, cada edición de un agente borraba la revisión humana de la página que tocaba. En un bundle de unos 300 documentos, 9 tenían una revisión humana vigente. La pantalla de estado informaba de unos 290 documentos sin revisar. Esa cifra era cierta e inútil: no decía a nadie por dónde empezar, y nunca bajaría mientras los agentes siguieran editando.
+Por tanto, cada edición de un agente dejaba sin efecto la revisión humana de la página que tocaba. En un bundle de unos 300 documentos, 9 tenían una revisión humana vigente. La pantalla de estado informaba de unos 290 documentos sin revisar. Esa cifra era cierta e inútil: no decía a nadie por dónde empezar, y nunca bajaría mientras los agentes siguieran editando.
 
 Había además un riesgo más discreto. El comando de verificación humana de la herramienta registra el actor que se le dé, y cualquiera puede ejecutarlo. Nada en la herramienta impide que un agente escriba por sí mismo `human:docs-lead` para que una página vuelva a parecer revisada.
 
@@ -56,7 +56,7 @@ Reviews dropped by this change (please review again):
 - REQ-0021 Alert when the queue is older than one hour
 ```
 
-**Nadie registra una revisión por otra persona.** `human:<id>` se escribe solo cuando esa persona revisó esa página, la nombró y dijo que la había revisado. Los agentes nunca lo escriben. Quien implementó algo tampoco lo juzga: un agente que comprueba el trabajo de otro lo hace en una sesión aparte y conserva las pruebas.
+**Nadie registra una revisión por otra persona.** `human:<id>` se escribe solo cuando esa persona revisó esa página, la nombró y dijo que la había revisado. Los agentes nunca lo escriben. Quien implementó algo tampoco lo juzga: un agente que comprueba el trabajo de otro lo hace en una sesión aparte y conserva la evidencia.
 
 **La revisión humana cubre solo la capa de intención.** Dejamos de pedir a una persona que revise todos los documentos. La configuración de nuestro proyecto nombra los tipos de documento que necesitan revisión humana, y los bundles nuevos con los perfiles de arranque más ligeros nombran solo necesidades y requisitos. Los diseños, los diseños de pruebas y el resto se etiquetan como juzgados solo por agentes. Los protegen las huellas digitales, la nueva comprobación de los enlaces y las pruebas. La pantalla de estado cuenta las revisiones solo dentro de ese ámbito y muestra los demás documentos como «fuera de la revisión humana», no como «sin revisar». No añadimos un nivel de confianza: fuera del ámbito, una página sin revisión humana sigue sin verificar según las reglas de la especificación.
 
@@ -70,4 +70,4 @@ Reviews dropped by this change (please review again):
 
 ## Cómo lo sabemos
 
-`experienced`. La regla es la de la especificación (OKF v0.3 §5.3, §13.1). La cifra de 9 de unos 300 es una observación de un bundle, y es lo que nos hizo acotar el ámbito. El informe y la regla de que «nadie registra una revisión por otra persona» son decisiones que seguimos desde entonces; no hemos medido con qué frecuencia se descartan revisiones.
+Nivel de evidencia: `experienced`. La regla es la de la especificación (OKF v0.3 §5.3, §13.1). La cifra de 9 de unos 300 es una observación en un solo bundle, y es lo que nos hizo acotar el ámbito. El informe y la regla de que «nadie registra una revisión por otra persona» son decisiones que seguimos desde entonces; no hemos medido con qué frecuencia se descartan revisiones.

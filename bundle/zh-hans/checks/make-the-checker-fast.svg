@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 408" role="img" aria-labelledby="t d">
 <title id="t">对所有 bundle 做一次检查的耗时</title>
-<desc id="d">修复 YAML 解析让一次检查从 4.0–4.9 秒降到 1.4–1.9 秒，减少约三分之二；用 Rust 重写后降到 0.11 秒，约十分之一秒。</desc>
+<desc id="d">修好 YAML 解析后，一次检查从 4.0–4.9 秒降到 1.4–1.9 秒，减少约三分之二；用 Rust 重写后降到 0.11 秒，约十分之一秒。</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
 .h{font-size:16px;font-weight:600}

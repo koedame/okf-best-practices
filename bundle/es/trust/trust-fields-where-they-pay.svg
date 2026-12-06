@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" role="img" aria-labelledby="t d">
 <title id="t">Dónde escribimos los campos de confianza</title>
-<desc id="d">Los campos de confianza en todas las páginas no encontraron nada que el historial de versiones no encontrara, así que fueron solo a un bundle de diseño, donde un desajuste con un archivo de configuración listado debe detener el trabajo.</desc>
+<desc id="d">Poner campos de confianza en todas las páginas no aportó nada que el historial de versiones no detectara, así que se pusieron solo en un bundle de diseño, donde un desajuste con un archivo de configuración listado debe detener el trabajo.</desc>
 <defs>
 <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
 <path d="M0 0L10 5L0 10z" fill="#475569"/>
@@ -25,7 +25,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <path class="ln" d="M186 150V176" marker-end="url(#a)"/>
 <rect class="bx" x="24" y="180" width="324" height="62" rx="8"/>
 <text class="v" x="186" y="204" text-anchor="middle">≈1900 advertencias</text>
-<text class="s" x="186" y="226" text-anchor="middle">El 10 % de una muestra necesitaba arreglo</text>
+<text class="s" x="186" y="226" text-anchor="middle">El 10 % de una muestra necesitaba corrección</text>
 <path class="ln" d="M186 242V268" marker-end="url(#a)"/>
 <rect x="24" y="272" width="324" height="62" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
 <text class="v" x="186" y="296" text-anchor="middle">No adoptado</text>

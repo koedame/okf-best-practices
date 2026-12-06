@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" role="img" aria-labelledby="t d">
-<title id="t">人によるレビューに起こること</title>
-<desc id="d">意味を変えるエージェントの編集は、ページを unverified に落とし、古いレビューを履歴として残します。human-reviewed に戻せるのは、新しい人によるレビューだけです。軽微スタンプで記録した、意味を保つ編集は、レビューを消しません。</desc>
+<title id="t">人によるレビューがどうなるか</title>
+<desc id="d">エージェントが意味を変える編集をすると、ページは unverified に戻り、古いレビューは履歴として残ります。human-reviewed に戻せるのは、新しい人によるレビューだけです。意味を変えない編集を軽微スタンプで記録した場合、レビューは消えません。</desc>
 <defs>
 <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
 <path d="M0 0L10 5L0 10z" fill="#475569"/>
@@ -14,7 +14,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 .ln{stroke:#475569;stroke-width:1.5;fill:none}
 </style>
 <rect width="720" height="470" rx="12" fill="#f8fafc"/>
-<text class="h" x="24" y="36">人によるレビューに起こること</text>
+<text class="h" x="24" y="36">人によるレビューがどうなるか</text>
 
 <!-- start state -->
 <rect x="240" y="56" width="240" height="48" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>

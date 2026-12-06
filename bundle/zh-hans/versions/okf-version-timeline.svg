@@ -32,7 +32,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <rect x="64" y="222" width="632" height="84" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
 <text class="v" x="80" y="245">2 处不兼容变更</text>
 <text x="80" y="269">路径字段从所在文件的目录开始解析</text>
-<text x="80" y="293">信任层级只来自当前有效的验证</text>
+<text x="80" y="293">信任层级只看当前有效的验证</text>
 
 <!-- v0.3 -->
 <circle cx="44" cy="330" r="7" fill="#2563eb"/>

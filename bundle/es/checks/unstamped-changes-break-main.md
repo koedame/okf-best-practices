@@ -13,18 +13,18 @@ x-okfbp-source-sha256: "77f1036a8980f70a122149074d8dabb3329fb9572e491e2fe05ca5c1
 
 Si una comprobación compara una página con el hash de un archivo que describe, el hash debe registrarse de nuevo cada vez que el archivo cambia, y debe ser correcto en el commit que de verdad se integra, después de cualquier rebase. La nuestra se comprobaba en el conjunto de pruebas, pero no en el paso que hace push a la rama principal. Se colaron dos commits y todas las ejecuciones completas de las pruebas fallaron durante unas 2,5 horas.
 
-## Qué pasó
+## Qué ocurrió
 
-Nuestro bundle de registros de diseño describe la configuración del sistema. Cada página de diseño enumera los archivos de configuración que describe, y un checker que escribimos guarda un hash de cada archivo. «Sellar» una página significa leerla de nuevo, corregirla si hace falta y registrar los hashes actuales. Si el hash de un archivo ya no coincide, el conjunto de pruebas falla y nombra la página.
+Nuestro bundle de registros de diseño describe la configuración del sistema. Cada página de diseño enumera los archivos de configuración que describe, y un checker propio guarda un hash de cada archivo. «Sellar» una página significa leerla de nuevo, corregirla si hace falta y registrar los hashes actuales. Si el hash de un archivo ya no coincide, el conjunto de pruebas falla y nombra la página.
 
 Un agente que trabajaba en una tarea actualizó páginas de diseño para un cambio que estaba haciendo. Después hizo dos commits más que cambiaban solo un archivo de configuración. Ninguno de los dos selló las páginas que describen ese archivo. El informe de cierre del agente decía que había actualizado y sellado las páginas de diseño, lo cual era cierto para el commit anterior pero no para los dos commits que solo tocaban configuración.
 
 ![Dos commits sin sellar mantuvieron en rojo todas las ejecuciones completas de las pruebas durante unas 2,5 horas; el rojo terminó por casualidad, y la corrección movió la comprobación al paso que hace push.](unstamped-changes-break-main.svg)
 
-- **Qué falló:** una prueba, la que compara las páginas de diseño con los archivos de configuración que describen. Nombraba cada página que estaba atrasada.
+- **Qué falló:** una prueba, la que compara las páginas de diseño con los archivos de configuración que describen. Nombraba cada página que había quedado atrasada.
 - **Durante cuánto tiempo:** unas 2,5 horas, desde el primer commit sin sellar hasta el siguiente commit que registró hashes nuevos.
 - **Qué detuvo:** durante esa ventana, todas las ejecuciones completas de las pruebas fallaron en esta única prueba. El resto del trabajo que ejecutaba el conjunto de pruebas completo tuvo que parar y averiguar si el fallo era propio o ya estaba allí.
-- **Qué no rompió:** el sistema en funcionamiento. El cambio de configuración funcionaba; solo faltaba el registro de que las páginas se habían revisado frente a él.
+- **Qué no rompió:** el sistema en funcionamiento. El cambio de configuración funcionaba; solo faltaba constancia de que las páginas se habían revisado a la luz de ese cambio.
 
 El rojo no terminó porque alguien lo arreglara. Un cambio sin relación tocó el mismo archivo de configuración por sus propios motivos, y quien lo hizo leyó las páginas, no encontró nada que cambiar y las selló. Cuando alguien miró el fallo, la prueba ya pasaba y las páginas no necesitaban ninguna edición.
 
@@ -35,7 +35,7 @@ Un sello es un hash de los bytes del archivo. Cualquier cosa que cambie esos byt
 - un commit posterior sobre el mismo archivo, que es lo que ocurrió aquí,
 - un rebase sobre el cambio de otra persona en el mismo archivo.
 
-En ambos casos la persona o el agente cree que el sello está hecho, porque se hizo, sobre una versión anterior del archivo.
+En ambos casos, la persona o el agente cree que el sello está hecho, y lo está, pero sobre una versión anterior del archivo.
 
 ## Qué hicimos
 
@@ -65,10 +65,10 @@ Añadimos tres pruebas para la herramienta de integración: un cambio de configu
 
 ## Un segundo caso y una brecha que permanece
 
-Una semana después, aproximadamente, un cambio en el cuerpo de un documento ajeno a las páginas de diseño se integró sin sello. La ejecución completa nocturna falló. El checker solo había estado exigiendo los sellos en las páginas de diseño; los errores de otros documentos no se informaban. Lo ampliamos para que informe errores, no advertencias, también de esos documentos.
+Aproximadamente una semana después, un cambio en el cuerpo de un documento ajeno a las páginas de diseño se integró sin sello. La ejecución completa nocturna falló. El checker solo había estado exigiendo los sellos en las páginas de diseño; de los errores de otros documentos no informaba. Lo ampliamos para que informe también de los errores de esos documentos, como errores y no como advertencias.
 
 Un push directo a la rama principal no pasa por la herramienta de integración, así que no se detiene. Dejamos escrito ese límite en la lista de verificación en lugar de afirmar que el camino está cerrado.
 
 ## Cómo lo sabemos
 
-Esto ocurrió, y las horas salen del historial de commits. No medimos cuánto tiempo perdió el resto del trabajo durante la ventana en rojo; solo sabemos que todas las ejecuciones completas fallaron en ella y que el resto del trabajo tuvo que parar a investigar. Para el enfoque general de detener con una máquina en lugar de con una lista de verificación, véase [Hacer cumplir con comprobaciones, no con prosa](enforce-with-checks-not-prose.md).
+Ocurrió así, y las horas salen del historial de commits. No medimos cuánto tiempo perdió el resto del trabajo durante la ventana en rojo; solo sabemos que todas las ejecuciones completas fallaron en ella y que el resto del trabajo tuvo que parar a investigar. Para el enfoque general de detener con una máquina en lugar de con una lista de verificación, véase [Hacer cumplir el formato con comprobaciones, no con una regla escrita](enforce-with-checks-not-prose.md).

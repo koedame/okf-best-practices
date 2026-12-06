@@ -13,7 +13,7 @@ x-okfbp-source-sha256: "ecf6475b3303e69fbf4eda7230d2ce51b30e8103571674b86c0cf8c8
 
 Antes de decidir que el checker es lo bastante rápido, conviene contar con qué frecuencia se ejecuta de verdad. El nuestro se ejecuta en el conjunto de pruebas, antes de cada integración y al final de cada turno de agente que cambia un archivo. Unos segundos por ejecución se fueron sumando. Fue el perfilado, y no las suposiciones, lo que mostró dónde se iba el tiempo: en analizar YAML y en hacer dos veces el mismo trabajo.
 
-## Qué pasó
+## Qué ocurrió
 
 Contamos las llamadas a herramientas en los registros de trabajo de nuestros agentes: unas 1100 sesiones de trabajo y unos 54 000 comandos de shell. El checker de bundles se llamó directamente unas 660 veces, la cuarta herramienta más llamada. Además, nuestra herramienta de trazabilidad ejecuta el checker al final de cada turno de agente que cambió un archivo, y el conjunto de pruebas lo ejecuta otra vez.
 
@@ -23,9 +23,9 @@ Al principio, una comprobación de todos nuestros bundles, unas 1700 páginas, t
 
 ### Ronda 1: analizar YAML con la biblioteca en C y leer cada página una sola vez
 
-Bajo un perfilador, una comprobación tardaba unos 8,5 segundos, y unos 7 de ellos se iban en analizar YAML con el cargador en Python puro. Además, algunas páginas eran leídas más de una vez por reglas distintas.
+Con un perfilador, una comprobación tardaba unos 8,5 segundos, y unos 7 de ellos se iban en analizar YAML con el cargador en Python puro. Además, distintas reglas leían algunas páginas más de una vez.
 
-Cambiamos al cargador basado en C de la biblioteca de YAML e hicimos que el checker lea cada página una sola vez y comparta el resultado entre las reglas. Una comprobación pasó a tardar entre 1,4 y 1,9 segundos. Sobre todas las páginas, ambas versiones produjeron los mismos resultados.
+Pasamos al cargador en C de la biblioteca de YAML e hicimos que el checker lea cada página una sola vez y comparta el resultado entre las reglas. Una comprobación pasó a tardar entre 1,4 y 1,9 segundos. Con todas las páginas, ambas versiones dieron los mismos resultados.
 
 ```python
 # before
@@ -40,9 +40,9 @@ Una comprobación al final de un turno de agente tardaba ahora entre 1,5 y 1,7 s
 
 Guardamos en caché el resultado del análisis de cada página, con la huella digital del archivo como clave, e hicimos que una comprobación recorra el árbol de directorios una sola vez. El tiempo de CPU del propio checker bajó de unos 1,0 a unos 0,3 segundos, con la misma salida y los mismos códigos de salida.
 
-El lint como subproceso seguía tardando unos 1,4 segundos. Añadimos una forma de que el programa que llama al checker, si ya había ejecutado el mismo lint, le pase el resultado. Con eso, una comprobación pasó a tardar unos 0,3 segundos de CPU en lugar de unos 2,0. Pero el programa para el que lo construimos acabó ejecutando el lint junto al checker en lugar de pasarle el resultado, así que el atajo no se usó. Hoy el lint es la parte más lenta de la comprobación.
+El lint como subproceso seguía tardando unos 1,4 segundos. Añadimos una vía para que el programa que llama al checker le pase el resultado del lint si ya lo había ejecutado. Con eso, una comprobación pasó a tardar unos 0,3 segundos de CPU en lugar de unos 2,0. Pero el programa para el que lo construimos acabó ejecutando el lint junto al checker en lugar de pasarle el resultado, así que el atajo no se usó. Hoy el lint es la parte más lenta de la comprobación.
 
-La herramienta de trazabilidad hizo un cambio parecido por su lado: guarda en caché los resultados del análisis de YAML, con un hash del propio texto como clave. Con unos 250 documentos sin cambios, su comprobación de fin de turno pasó de 195 a 128 milisegundos de CPU. Como la clave es el texto, un documento editado nunca puede recuperar un resultado antiguo; una caché borrada o corrupta solo significa volver a leer.
+La herramienta de trazabilidad recibió un cambio parecido: guarda en caché los resultados del análisis de YAML, con un hash del propio texto como clave. Con unos 250 documentos sin cambios, su comprobación de fin de turno pasó de 195 a 128 milisegundos de CPU. Como la clave es el texto, un documento editado nunca puede recuperar un resultado antiguo; una caché borrada o corrupta solo significa volver a leer.
 
 ### Ronda 3: reescribir en Rust
 
@@ -50,14 +50,14 @@ Después reescribimos el checker en Rust y eliminamos la caché. En la comparaci
 
 ![Arreglar el análisis de YAML redujo una comprobación en unos dos tercios, y una reescritura la llevó a una décima de segundo aproximadamente.](make-the-checker-fast.svg)
 
-## Qué cuesta y cuándo no conviene
+## Qué cuesta y cuándo no conviene hacerlo
 
 - **La ronda 1 fue casi gratis**: un cargador distinto y un refactor para leer las páginas una sola vez. Conviene empezar por ahí.
 - **Las cachés tienen que ser correctas.** Deben tener como clave el contenido o una huella digital del archivo, nunca la ruta y la hora. Al actualizar la biblioteca de YAML, hay que vaciar la caché. Los valores que el formato de la caché no puede guardar con exactitud no deben guardarse en ella.
-- **Una reescritura es una segunda implementación que hay que verificar.** Ejecutamos la versión antigua y la nueva en paralelo sobre entradas rotas antes de cambiar.
+- **Una reescritura es una segunda implementación que hay que verificar.** Ejecutamos la versión antigua y la nueva en paralelo sobre entradas rotas antes de hacer el cambio.
 
-Si el checker se ejecuta solo en CI sobre unos cientos de páginas, unos segundos son aceptables. Conviene medir primero el número de llamadas. Si se ejecuta en un hook de editor, en un hook de commit o al final de cada turno de agente, está en el camino crítico de alguien, y los segundos cuentan. Véase también [Recalcular, no leer](../scale/recomputation-not-reading.md).
+Si el checker se ejecuta solo en CI sobre unos cientos de páginas, unos segundos son aceptables. Conviene contar primero las llamadas. Si se ejecuta en un hook de editor, en un hook de commit o al final de cada turno de agente, está en el camino crítico de alguien, y los segundos cuentan. Véase también [Recalcular, no leer](../scale/recomputation-not-reading.md).
 
 ## Cómo lo sabemos
 
-Todas las cifras son medidas, sobre bundles de un equipo con unas 1700 páginas, en nuestras propias máquinas. Los tiempos se tomaron varias veces por cambio y se muestran como rangos. La máquina estaba sometida a cargas variables, así que las diferencias pequeñas deben tomarse con cautela. Los recuentos de llamadas proceden de un solo recuento sobre los registros de trabajo de nuestros agentes. El tamaño del bundle, la forma de las páginas y el hardware propios darán cifras distintas; conviene perfilar antes de optimizar.
+Todas las cifras proceden de mediciones, sobre bundles de un equipo con unas 1700 páginas, en nuestras propias máquinas. Los tiempos se tomaron varias veces por cambio y se muestran como rangos. La máquina estaba sometida a cargas variables, así que las diferencias pequeñas deben tomarse con cautela. Los recuentos de llamadas proceden de un solo recuento sobre los registros de trabajo de nuestros agentes. Con otro tamaño de bundle, otra forma de página u otro hardware, las cifras serán distintas; conviene perfilar antes de optimizar.

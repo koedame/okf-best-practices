@@ -15,18 +15,18 @@ Una comprobación que no puede hacer su trabajo debe fallar, no pasar. Si llama 
 
 ## La especificación toma la misma decisión
 
-La especificación aplica esta regla a los contenidos desactualizados: un consumidor NO DEBE tratar como vigente un valor de `stale_after` que no pueda interpretar ([OKF v0.3 §5.5, §11](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). «No pude saberlo» no puede significar «está bien». Un checker escrito para las reglas propias debería seguir el mismo principio.
+La especificación aplica esta regla al contenido desactualizado: un consumidor NO DEBE tratar como vigente un valor de `stale_after` que no pueda interpretar ([OKF v0.3 §5.5, §11](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). «No pude saberlo» no puede significar «está bien». Un checker que se escriba para reglas propias debería seguir el mismo principio.
 
 ## Qué hicimos
 
-Nuestro checker de páginas de diseño delega parte de su trabajo. Le pregunta a nuestra herramienta de trazabilidad si el código y la configuración que describe una página han cambiado desde la última vez que se confirmó la página. Esa delegación puede fallar de varias maneras, y enumeramos cada una:
+Nuestro checker de páginas de diseño delega parte de su trabajo. Le pregunta a nuestra herramienta de trazabilidad si el código y la configuración que describe una página han cambiado desde la última confirmación de esa página. Esa delegación puede fallar de varias maneras, y las enumeramos todas:
 
 - la herramienta de trazabilidad no se ejecuta (no está instalada, se cierra inesperadamente, termina con un código inesperado),
 - su salida no tiene la forma que espera el checker (una versión nueva cambió el formato),
 - la configuración del proyecto desactivó la regla de desfase de la que depende el checker,
 - el propio archivo de configuración de la herramienta de trazabilidad no se puede analizar.
 
-En todos los casos, el checker no concluye que «las páginas están al día». Imprime una línea que dice que la comprobación delegada está rota, y el paso de integración se niega a hacer push. Esa única línea detiene la integración tanto si este cambio tocó algún archivo descrito como si no, porque no se puede confiar en nada más mientras esté ahí.
+En ninguno de estos casos concluye el checker que «las páginas están al día». Imprime una línea que dice que la comprobación delegada está rota, y el paso de integración se niega a hacer push. Esa única línea detiene la integración tanto si este cambio tocó algún archivo descrito como si no, porque no se puede confiar en nada más mientras esté ahí.
 
 ```text
 check_design_pages():
@@ -56,12 +56,12 @@ El comando `stamp` del checker recibe rutas de páginas como argumentos. Alguien
 
 La corrección: `-h` y `--help` imprimen el modo de uso y terminan con 0. Cualquier otro argumento que el comando no reconozca se imprime en la salida de error estándar y el comando termina con 2. Una entrada desconocida se informa, no se adivina.
 
-## Qué cuesta y cuándo no conviene
+## Qué cuesta y cuándo no conviene hacerlo
 
-- **Cada dependencia se convierte en una forma de bloquear el trabajo.** Si la herramienta de trazabilidad se rompe, nadie puede integrar cambios hasta que se arregle. Lo aceptamos para las páginas de diseño, porque pasar en silencio ahí significa que la configuración se aleja de su documentación sin que nadie lo vea.
+- **Cada dependencia se convierte en una forma de bloquear el trabajo.** Si la herramienta de trazabilidad se rompe, nadie puede integrar cambios hasta que se arregle. Lo aceptamos para las páginas de diseño, porque, si ahí la comprobación pasara en silencio, la configuración se alejaría de su documentación sin que nadie lo viera.
 - **Hay que nombrar cada modo de fallo.** «Capturar todo y fallar» es demasiado genérico: el mensaje debe decir qué parte se rompió para que alguien pueda arreglarlo rápido.
 
-Conviene fallar de forma segura donde un «correcto» falso es caro y el checker está en un camino en el que la gente confía. Para un informe consultivo en el que nadie se apoya para bloquear, fallar de forma abierta con una advertencia visible suele ser la mejor opción, porque un flujo bloqueado por una comprobación consultiva enseña a la gente a esquivar las comprobaciones. Véase [Una prueba sin enlazar no debe frenar el trabajo de todos](dont-block-unrelated-work.md) para el otro lado.
+Conviene fallar de forma segura donde un «correcto» falso es caro y el checker está en un camino en el que la gente confía. Para un informe orientativo que nadie usa como barrera, fallar de forma abierta con una advertencia visible suele compensar más, porque un flujo bloqueado por una comprobación orientativa enseña a la gente a esquivar las comprobaciones. Para la otra cara, véase [Una prueba sin enlazar no debe frenar el trabajo de todos](dont-block-unrelated-work.md).
 
 ## Cómo lo sabemos
 

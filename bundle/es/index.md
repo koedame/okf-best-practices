@@ -13,11 +13,11 @@ Prácticas del Open Knowledge Format (OKF) probadas en el trabajo real: qué fun
 Esta guía no es oficial y la mantiene la comunidad. La especificación de OKF es la fuente normativa; cuando esta guía
 y la especificación no coinciden, prevalece la especificación.
 
-Las prácticas dan a las herramientas las comprobaciones que tienen una sola respuesta correcta, dan a los agentes LLM la lectura y los borradores, y dejan las decisiones y las revisiones a las personas, todo sobre los mismos archivos. Véase [Personas, agentes LLM y herramientas reciben cada uno el trabajo que hacen con fiabilidad, y los tres leen el mismo archivo](/start/people-agents-and-tools-share-one-file.md).
+Las prácticas dan a las herramientas las comprobaciones que tienen una sola respuesta correcta, dan a los agentes LLM la lectura y los borradores, y dejan las decisiones y las revisiones a las personas, todo sobre los mismos archivos. Véase [Personas, agentes LLM y herramientas se reparten el trabajo según lo que cada uno hace con fiabilidad, y los tres leen el mismo archivo](/start/people-agents-and-tools-share-one-file.md).
 
 ## Empezar aquí
 
-- [Empezar aquí](/start/index.md): Qué es OKF, qué deja abierto la especificación, qué ganó y qué costó a un equipo, cuándo prescindir de él y cómo construir un primer bundle. Conviene leer estas páginas antes que las de prácticas.
+- [Empezar aquí](/start/index.md): Qué es OKF, qué deja abierto la especificación, qué ganó un equipo con él y cuánto le costó, cuándo prescindir de él y cómo construir un primer bundle. Conviene leer estas páginas antes que las de prácticas.
 
 ## Adoptar
 
@@ -26,16 +26,16 @@ Las prácticas dan a las herramientas las comprobaciones que tienen una sola res
 ## Escribir un bundle
 
 - [Frontmatter](/frontmatter/index.md): La especificación exige una clave de frontmatter; qué otras claves debe llevar una página queda a criterio de cada equipo. Estas páginas tratan de qué claves hicimos obligatorias, cómo las añadimos a páginas que ya tenían frontmatter y qué salió mal con los tipos, las descripciones y los commits de migración.
-- [Índice y registro de cambios](/index-and-log/index.md): En OKF, `index.md` lista lo que contiene un directorio y `log.md` registra qué cambió; la especificación hace opcionales a ambos. Estas páginas tratan de cómo se mantuvo cada página accesible desde un índice, qué costaron los índices y el registro de cambios al crecer, y dónde fallaron.
-- [Enlaces y dependencias](/links/index.md): Los enlaces de OKF no tienen tipo y apuntan en un solo sentido, y toda ruta se resuelve dentro del bundle: desde el directorio de la propia página, o desde la raíz del bundle cuando empieza por una barra, nunca desde la raíz del repositorio ni desde la aplicación que muestra la página. Estas páginas tratan de lo que salió mal al tratar los enlaces como algo más, o como algo menos, que eso.
-- [Confianza y ciclo de vida](/trust/index.md): OKF permite que una página diga de dónde viene, quién la comprobó, si está al día y cuándo volver a mirarla, y todo ello es opcional. Estas páginas tratan de dónde se escribieron esos campos, dónde se omitieron y qué ocurrió cuando los agentes editan y comprueban páginas.
+- [Índice y registro de cambios](/index-and-log/index.md): En OKF, `index.md` lista lo que contiene un directorio y `log.md` registra qué cambió; la especificación deja ambos como opcionales. Estas páginas tratan de cómo se mantuvo cada página accesible desde un índice, qué costaron los índices y el registro de cambios al crecer, y dónde fallaron.
+- [Enlaces y dependencias](/links/index.md): Los enlaces de OKF no tienen tipo y apuntan en un solo sentido, y toda ruta se resuelve dentro del bundle: desde el directorio de la propia página, o desde la raíz del bundle cuando empieza por una barra, nunca desde la raíz del repositorio ni desde la aplicación que muestra la página. Estas páginas recogen lo que salió mal cuando tratamos los enlaces como algo más, o algo menos, que eso.
+- [Confianza y ciclo de vida](/trust/index.md): OKF permite que una página diga de dónde viene, quién la comprobó, si está al día y cuándo volver a mirarla, y todo ello es opcional. Estas páginas tratan de dónde se escribieron esos campos, dónde se omitieron y qué ocurre cuando los agentes editan y comprueban páginas.
 - [Extensiones](/extensions/index.md): Cómo añadir claves de frontmatter propias sin romper a otros consumidores, a otras herramientas ni a las propias páginas más adelante. Conviene leerlas antes de que una herramienta escriba su primera clave `x-`.
 
 ## Mantener el contenido veraz
 
-- [Comprobaciones](/checks/index.md): Cómo escribir las comprobaciones que mantienen ciertas las reglas del propio bundle, para quienes construyen el checker por su cuenta. Cada página incluye un esbozo de la comprobación, su salida o su paso de CI.
+- [Comprobaciones](/checks/index.md): Cómo escribir las comprobaciones que hacen cumplir las reglas propias de un bundle, para quienes construyen su propio checker. Cada página incluye un esbozo de la comprobación, su salida o su paso de CI.
 - [Contenido desactualizado](/staleness/index.md): Cómo detectamos las páginas que se han quedado atrás respecto a lo que describen, qué precisión tuvo esa detección y con qué fuerza debe advertir cada tipo de documento.
-- [Agentes](/agents/index.md): Qué pasó cuando agentes LLM leyeron y escribieron nuestros bundles de OKF: qué no cambió la estructura, y qué comprobaciones, roles y avisos mantuvieron veraces los registros.
+- [Agentes](/agents/index.md): Qué ocurrió cuando agentes LLM leyeron y escribieron nuestros bundles de OKF: qué no cambió la estructura, y qué comprobaciones, roles y avisos mantuvieron veraces los registros.
 - [Versiones](/versions/index.md): OKF no ha llegado a la 1.0 y ha roto la compatibilidad entre versiones menores. Estas páginas tratan de qué cambió, cómo se mantienen al día las herramientas y cómo actualizar con seguridad.
 
 ## Conocer los límites
@@ -47,4 +47,4 @@ Las prácticas dan a las herramientas las comprobaciones que tienen una sola res
 
 ## Acerca de esta guía
 
-- [Acerca de esta guía](/meta/index.md): Cómo se mantiene esta guía, cómo habla, con cuánta firmeza sabe cada página lo que afirma y qué significan sus términos. Conviene leerlas para juzgar una página antes de actuar según ella.
+- [Acerca de esta guía](/meta/index.md): Cómo se mantiene esta guía, cómo habla, qué respaldo tiene lo que afirma cada página y qué significan sus términos. Conviene leer estas páginas para valorar una página antes de seguirla.

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" role="img" aria-labelledby="t d">
 <title id="t">사람의 검토는 어떻게 되는가</title>
-<desc id="d">의미를 바꾸는 에이전트의 편집은 페이지를 unverified로 내리고 이전 검토를 이력으로 남깁니다. human-reviewed는 새로운 사람의 검토로만 돌아옵니다. 사소한 변경 스탬프로 기록한 의미를 보존하는 편집은 검토를 없애지 않습니다.</desc>
+<desc id="d">의미를 바꾸는 에이전트의 편집은 페이지를 unverified로 내리고 이전 검토를 이력으로 남깁니다. human-reviewed는 새로운 사람의 검토로만 돌아옵니다. 의미를 바꾸지 않는 편집을 사소한 변경 스탬프로 기록하면 검토는 없어지지 않습니다.</desc>
 <defs>
 <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
 <path d="M0 0L10 5L0 10z" fill="#475569"/>
@@ -34,7 +34,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <rect x="372" y="142" width="324" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 <text class="v" x="534" y="166" text-anchor="middle">에이전트가 의미를 바꾸고</text>
 <text class="s" x="534" y="188" text-anchor="middle">페이지에 스탬프를 찍음</text>
-<text class="s" x="534" y="210" text-anchor="middle">generated.at이 앞으로 이동</text>
+<text class="s" x="534" y="210" text-anchor="middle">generated.at이 새 시각으로 바뀜</text>
 
 <path class="ln" d="M186 226V256" marker-end="url(#a)"/>
 <path class="ln" d="M534 226V256" marker-end="url(#a)"/>

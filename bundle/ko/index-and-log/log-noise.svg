@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 256" role="img" aria-labelledby="t d">
-<title id="t">로그의 줄이 기록한 것</title>
-<desc id="d">로그의 약 다섯 줄 중 한 줄, 약 270줄 가운데 약 55줄은 핑거프린트를 갱신했다는 사실만 기록했고 내용 변화는 없었습니다.</desc>
+<title id="t">로그 줄이 기록한 내용</title>
+<desc id="d">로그 약 270줄 가운데 약 55줄, 곧 다섯 줄 중 한 줄은 내용 변화 없이 핑거프린트를 갱신했다는 기록뿐이었습니다.</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
 .h{font-size:16px;font-weight:600}
@@ -8,7 +8,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 .v{font-weight:600}
 </style>
 <rect width="720" height="256" rx="12" fill="#f8fafc"/>
-<text class="h" x="24" y="36">로그의 줄이 기록한 것</text>
+<text class="h" x="24" y="36">로그 줄이 기록한 내용</text>
 
 <!-- 100% bar, 672 px wide: 21% = 141 px -->
 <rect x="24" y="64" width="141" height="40" rx="3" fill="#dc2626"/>
@@ -23,5 +23,5 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text class="v" x="696" y="144" text-anchor="end">79%</text>
 <text x="696" y="166" text-anchor="end">그 밖의 변경</text>
 
-<text class="s" x="24" y="232">약 270개 로그 줄의 비율. 한 번 센 값입니다.</text>
+<text class="s" x="24" y="232">로그 약 270줄 기준 비율. 한 번 집계한 값입니다.</text>
 </svg>

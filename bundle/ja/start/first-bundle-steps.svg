@@ -13,7 +13,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <rect x="24" y="60" width="480" height="44" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
 <circle cx="48" cy="82" r="12" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
 <text class="b" x="48" y="82" text-anchor="middle">1</text>
-<text x="72" y="82">ディレクトリを 1 つ選び、パスを保つ</text>
+<text x="72" y="82">ディレクトリを 1 つ選び、パスは変えない</text>
 <line x1="264" y1="106" x2="264" y2="122" stroke="#475569" stroke-width="1.5" marker-end="url(#ah)"/>
 <rect x="24" y="124" width="480" height="44" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
 <circle cx="48" cy="146" r="12" fill="#f8fafc" stroke="#475569" stroke-width="1"/>

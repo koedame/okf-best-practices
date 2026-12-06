@@ -22,7 +22,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text x="24" y="160">把链接当作依赖</text>
 <rect x="24" y="168" width="38" height="26" rx="3" fill="#2563eb"/>
 <rect x="64" y="168" width="520" height="26" rx="3" fill="#dc2626"/>
-<text class="in" x="76" y="186">链接增加了 ≈26,000：≈基线的 14 倍</text>
+<text class="in" x="76" y="186">沿链接多出 ≈26,000 条，约为基线的 14 倍</text>
 <text class="v" x="594" y="186">≈28,000</text>
 
 <!-- Panel B: recall, 5.6 px per percentage point (100% = 560 px) -->

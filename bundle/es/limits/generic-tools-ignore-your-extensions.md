@@ -13,13 +13,13 @@ x-okfbp-source-sha256: "77f489cfe620f80fb681676f12807dff0b4e9f30f7b6c24471cc7ebd
 
 Si una herramienta guarda las relaciones en una clave de extensión, el resto de las herramientas de OKF verán esas páginas como desconectadas. La especificación obliga a las demás herramientas a conservar las claves propias, no a entenderlas. Conviene poner además las relaciones en el cuerpo, como enlaces Markdown ordinarios que escriba la propia herramienta.
 
-Esta página es un argumento basado en la especificación y en una decisión de diseño que tomamos. No ejecutamos cada herramienta genérica sobre nuestro bundle para comprobar que no veía las conexiones.
+Lo que dice esta página está razonado a partir de la especificación y de una decisión de diseño que tomamos. No ejecutamos cada herramienta genérica sobre nuestro bundle para comprobar que no veía las conexiones.
 
 ## Qué promete la especificación y qué no
 
-La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) reserva el prefijo `x-` para los productores: las versiones futuras no definirán claves que empiecen por `x-`, y los productores deben nombrar sus claves `x-<productor>-<nombre>` (OKF v0.3 §4.1). Los consumidores no deben rechazar claves desconocidas, y un productor que modifica un archivo existente debe conservarlas (OKF v0.3 §4.1, §11).
+La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) reserva el prefijo `x-` para los productores: las versiones futuras no definirán claves que empiecen por `x-`, y los productores deben nombrar sus claves `x-<producer>-<name>` (OKF v0.3 §4.1). Los consumidores no deben rechazar claves desconocidas, y un productor que modifica un archivo existente debe conservarlas (OKF v0.3 §4.1, §11).
 
-Eso es una promesa de transportar los datos sin riesgo. No es una promesa de interpretarlos. El grafo del bundle se define como los enlaces a conceptos dentro del bundle más las conexiones que dan los campos de ruta con nombre, como `resource`, `sources[].resource` y `superseded_by` (OKF v0.3 §6.2, §6.4). Una clave de extensión no es ninguno de ellos. Un enlace no tiene tipo (OKF v0.3 §2), y las relaciones con tipo figuran como consideradas y aplazadas (OKF v0.3 §12.2).
+Se trata de una promesa de transportar los datos sin riesgo. No es una promesa de interpretarlos. El grafo del bundle se define como los enlaces a conceptos dentro del bundle más las conexiones que dan los campos de ruta con nombre, como `resource`, `sources[].resource` y `superseded_by` (OKF v0.3 §6.2, §6.4). Una clave de extensión no es ninguno de ellos. Un enlace no tiene tipo (OKF v0.3 §2), y las relaciones con tipo figuran como consideradas y aplazadas (OKF v0.3 §12.2).
 
 ## Qué significó esto para nosotros
 
@@ -55,7 +55,7 @@ La herramienta escribe las mismas relaciones al final del cuerpo, entre dos marc
 <!-- acme-generated-links: end -->
 ```
 
-Tres reglas mantienen esto seguro:
+Tres reglas hacen que sea seguro:
 
 1. **El frontmatter es la fuente; el bloque es la salida.** Ni las personas ni los agentes editan entre las marcas. La herramienta reescribe el bloque a partir de la clave de extensión en cada compilación.
 2. **El bloque queda fuera de la huella digital de la página.** Regenerarlo no debe hacer que la página parezca modificada ni enviar a revisión las páginas que dependen de ella. Véase [calcular la huella digital sobre el contenido normalizado](../extensions/fingerprint-normalized-content.md).
@@ -63,7 +63,7 @@ Tres reglas mantienen esto seguro:
 
 El tipo de relación se conserva como palabras en la línea del enlace. Una herramienta genérica ve una conexión sin tipo, que es lo único que define la especificación; una persona que lee la página ve el tipo.
 
-## Qué cuesta y cuándo no hacerlo
+## Qué cuesta y cuándo no conviene hacerlo
 
 - **Duplicación.** El mismo dato vive en dos lugares. Generar uno a partir del otro elimina el riesgo de que se desajusten, pero solo si nadie edita el bloque a mano. Si la herramienta no puede regenerarlo en cada compilación, las dos copias acabarán desajustadas.
 - **Páginas más largas y diffs con más ruido.** Cada cambio en una relación aparece dos veces en la revisión: una en el frontmatter y otra en el cuerpo.

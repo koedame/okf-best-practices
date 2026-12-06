@@ -17,7 +17,7 @@ Una página se migra añadiendo frontmatter y una línea en un índice. No hay q
 
 Antes de migrar unas 360 páginas, miramos qué apuntaba a ellas. Nuestros archivos de instrucciones para agentes, los archivos de reglas y los scripts se referían a las páginas de documentación por su ruta. Los registros de decisión se nombraban con un número, y ese número era el destino de unas 190 referencias.
 
-Una migración es un momento tentador para ordenar: agrupar las páginas en una jerarquía más limpia, quitar los prefijos numéricos, dar coherencia a los nombres. Esperábamos que cada movimiento rompiera alguna de esas referencias, y que una omitida solo se descubriera cuando alguien la siguiera.
+Una migración es un momento tentador para ordenar: agrupar las páginas en una jerarquía más limpia, quitar los prefijos numéricos, dar coherencia a los nombres. Esperábamos que cada movimiento rompiera alguna de esas referencias, y que una referencia que se nos escapara solo saliera a la luz cuando alguien la siguiera.
 
 ## Qué hicimos
 
@@ -42,13 +42,13 @@ Dejamos cada archivo donde estaba, con su nombre antiguo. Migrar una página sol
 
 El cuerpo no cambió. Todos los enlaces existentes, las rutas de los scripts y los números citados siguieron funcionando.
 
-## Qué costó, y cuándo no hacerlo
+## Qué costó y cuándo no conviene hacerlo
 
 - **Los nombres antiguos se quedan.** Los nombres anteriores a OKF conservan sus prefijos y sus incoherencias. La jerarquía de directorios sigue siendo la que ya existía, no la que se diseñaría hoy.
 - **Mover después cuesta más por página.** Si más adelante se mueve un concepto, la especificación pide dejar un concepto obsoleto breve en la ruta antigua con `status: deprecated` y `superseded_by` apuntando al nuevo (OKF v0.3 §5.4). Eso supone un concepto obsoleto breve por cada página movida, que se mantiene de forma indefinida.
 
-Solo conviene reestructurar durante la migración si hay pocas referencias entrantes y se pueden encontrar todas, o si de todos modos se va a reestructurar por otro motivo. En ese caso se hace en un cambio aparte del frontmatter, para que quien revise vea qué commits mueven archivos y cuáles añaden metadatos, y se dejan conceptos obsoletos breves en las rutas antiguas. Cómo escribir `superseded_by` para que las herramientas puedan seguirlo se explica en [superseded_by necesita rutas del bundle](../links/superseded-by-needs-bundle-paths.md).
+Solo conviene reestructurar durante la migración si hay pocas referencias entrantes y se pueden encontrar todas, o si de todos modos se va a reestructurar por otro motivo. En ese caso se hace en un cambio aparte del frontmatter, para que quien revise vea qué commits mueven archivos y cuáles añaden metadatos, y se dejan conceptos obsoletos breves en las rutas antiguas. En [superseded_by necesita rutas del bundle](../links/superseded-by-needs-bundle-paths.md) se explica cómo escribir `superseded_by` para que las herramientas puedan seguirlo.
 
 ## Cómo lo sabemos
 
-`anticipated`. No movimos archivos para contar los fallos; los evitamos. La cifra de unas 190 referencias a registros de decisión numerados sale de una búsqueda. La regla de que el ID de un concepto es su ruta está en la especificación (OKF v0.3 §2), igual que la del concepto obsoleto breve para los conceptos movidos (OKF v0.3 §5.4).
+Nivel de evidencia: `anticipated`. No movimos archivos para contar cuántas referencias se rompían; evitamos que se rompieran. La cifra de unas 190 referencias a registros de decisión numerados sale de una búsqueda. La regla de que el ID de un concepto es su ruta está en la especificación (OKF v0.3 §2), igual que la del concepto obsoleto breve para los conceptos movidos (OKF v0.3 §5.4).

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" role="img" aria-labelledby="t d">
 <title id="t">バンドルの構造</title>
-<desc id="d">空でない type を持つ Markdown ファイルだけがコンセプトです。index.md と log.md は予約名で、type のない .md ファイルは読み飛ばされ、それ以外のファイルはアセットで、名前がドットで始まるディレクトリはバンドルに含まれません。</desc>
+<desc id="d">空でない type を持つ Markdown ファイルだけがコンセプトです。index.md と log.md は予約名です。type のない .md ファイルは読み飛ばされ、.md 以外のファイルはアセットになります。名前がドットで始まるディレクトリは、バンドルに含まれません。</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
 .ti{font-size:16px;font-weight:600}
@@ -11,7 +11,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text class="ti" x="24" y="30">バンドルの構造</text>
 
 <rect x="16" y="56" width="688" height="344" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
-<text x="32" y="78"><tspan class="b">acme-handbook/</tspan><tspan class="m">  バンドルルート</tspan></text>
+<text x="32" y="78"><tspan class="b">acme-handbook/</tspan><tspan class="m">  バンドルのルート</tspan></text>
 
 <rect x="32" y="96" width="320" height="176" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
 <text class="b" x="48" y="120">コンセプト</text>

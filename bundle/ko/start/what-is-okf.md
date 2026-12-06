@@ -18,7 +18,7 @@ Open Knowledge Format(OKF)은 지식을 Markdown 파일의 디렉터리로 저�
 
 명세는 [번들](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)을 "a self-contained, hierarchical collection of knowledge documents. The unit of distribution."(자기완결적이고 계층적인 지식 문서의 모음. 배포의 단위.)로 정의합니다(OKF v0.3 §2). 번들은 git 리포지토리(명세가 권장하는 방식), tar나 zip 아카이브, 또는 더 큰 리포지토리의 하위 디렉터리로 배포할 수 있습니다(OKF v0.3 §3). 하위 디렉터리인 경우에는 frontmatter가 있는 번들 루트의 `index.md`가 번들이 시작되는 위치를 나타냅니다(OKF v0.3 §2).
 
-![type이 비어 있지 않은 Markdown 파일만 개념입니다. index.md와 log.md는 예약되어 있고, 나머지 파일은 자산이거나 건너뜁니다.](bundle-anatomy.svg)
+![type이 비어 있지 않은 Markdown 파일만 개념입니다. index.md와 log.md는 예약되어 있고, 나머지 파일은 자산으로 다루거나 건너뜁니다.](bundle-anatomy.svg)
 
 ```text
 acme-handbook/
@@ -59,13 +59,13 @@ tags: [onboarding, support]
 # First week for new support staff
 ```
 
-`type` 값의 중앙 목록은 없고, 소비자는 모르는 타입도 받아들여야 합니다(OKF v0.3 §4.1). `title`, `description`(한 문장), `resource`, `tags`는 선택 사항입니다. 직접 정한 키는 `x-` 접두사 아래에 두며, 이 접두사는 앞으로의 OKF 버전에서도 쓰지 않습니다(OKF v0.3 §4.1). 본문은 CommonMark이고, GitHub Flavored Markdown의 표와 각주를 쓸 수 있습니다(OKF v0.3 §4.2).
+`type` 값의 중앙 목록은 없고, 소비자는 모르는 타입도 받아들여야 합니다(OKF v0.3 §4.1). `title`, `description`(한 문장), `resource`, `tags`는 선택 사항입니다. 직접 정한 키에는 `x-` 접두사를 붙이며, 이 접두사는 앞으로 나올 OKF 버전에서도 쓰지 않습니다(OKF v0.3 §4.1). 본문은 CommonMark이고, GitHub Flavored Markdown의 표와 각주를 쓸 수 있습니다(OKF v0.3 §4.2).
 
-## 인덱스와 로그는 정해진 형태를 가진 선택 파일입니다
+## 인덱스와 로그는 형태가 정해진 선택 파일입니다
 
 `index.md`는 어느 수준에든 둘 수 있습니다. 본문은 제목과 그 아래의 `* [Title](url) - description` 줄들로 이루어지고, 각 항목에는 개념의 `description`을 넣는 것이 좋습니다(OKF v0.3 §8). frontmatter가 있는 것은 번들 루트의 인덱스뿐이며, `okf_version`, `title`, `description`, `license`가 들어갈 수 있고 모두 선택 사항입니다. 다만 명세는 각 번들에 `okf_version`이 있는 루트 인덱스를 두는 것이 좋다고 말합니다(OKF v0.3 §8.1).
 
-`log.md`는 `## YYYY-MM-DD` 제목 아래에 날짜가 최신인 것부터 변경을 기록합니다. 항목은 산문이고 frontmatter는 없습니다(OKF v0.3 §9).
+`log.md`는 `## YYYY-MM-DD` 제목 아래에 최신 날짜부터 변경을 기록합니다. 항목은 산문이고 frontmatter는 없습니다(OKF v0.3 §9).
 
 ## 링크에는 타입이 없고, 신뢰 필드는 선택 사항입니다
 
@@ -75,7 +75,7 @@ tags: [onboarding, support]
 
 ## 적합성에 필요한 것은 두 가지입니다
 
-모든 `.md` 파일의 frontmatter가 YAML 매핑으로 파싱되고 예약된 파일이 해당 절을 따르면 번들은 적합합니다(OKF v0.3 §11). 소비자는 선택 필드 누락, 알 수 없는 타입, 알 수 없는 확장 키, 끊어진 링크, `index.md` 누락을 이유로 번들을 거부해서는 안 됩니다(OKF v0.3 §11). 적합한 번들에서도 여러분이 정해야 하는 것은 [명세가 여러분에게 맡기는 것](what-the-spec-leaves-to-you.md)에 있습니다.
+모든 `.md` 파일의 frontmatter가 YAML 매핑으로 파싱되고 예약된 파일이 해당 절을 따르면 번들은 적합합니다(OKF v0.3 §11). 소비자는 선택 필드 누락, 알 수 없는 타입, 알 수 없는 확장 키, 끊어진 링크, `index.md` 누락을 이유로 번들을 거부해서는 안 됩니다(OKF v0.3 §11). 적합한 번들이라도 직접 정해야 하는 것이 있으며, [명세가 정하지 않고 남겨 두는 것](what-the-spec-leaves-to-you.md)에 정리했습니다.
 
 ## 명세를 읽는 곳
 
@@ -85,4 +85,4 @@ OKF는 아직 1.0에 이르지 않았습니다. 1.0 이전에는 마이너 버�
 
 다른 사이트도 OKF를 요약하는데, 요약은 이전 버전을 설명하고 있을 수 있습니다. 요약이 가리키는 버전을 확인하세요. 이 가이드를 포함해 요약이 명세와 다르면 명세가 옳습니다.
 
-OKF가 여러분의 문서에 맞는지 판단하려면 [이점과 비용](benefits-and-costs.md)을 읽으세요. 디렉터리 하나에 시험해 보려면 [첫 번째 번들](your-first-bundle.md)을 따라 하세요. 용어는 [용어집](../meta/glossary.md)에 정의되어 있습니다.
+OKF가 지금의 문서에 맞는지 판단하려면 [이점과 비용](benefits-and-costs.md)을 읽으세요. 디렉터리 하나에 시험해 보려면 [첫 번째 번들](your-first-bundle.md)을 따라 하세요. 용어는 [용어집](../meta/glossary.md)에 정의되어 있습니다.

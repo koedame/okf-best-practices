@@ -11,13 +11,13 @@ x-okfbp-source-sha256: "b85dcbc75152872477ddb116282f4d30d3ed2739a804b85d3e87ee8c
 
 # Hacer cumplir el formato con comprobaciones, no con una regla escrita
 
-«Las páginas nuevas deben tener frontmatter» funciona como frase de una guía de contribución solo mientras todo el mundo se acuerde de leerla. Es mejor que falle un checker, en el conjunto de pruebas y otra vez en el paso que incorpora los cambios a la rama principal, y que imprima la línea exacta que resuelve el problema. Así la regla escrita tiene un trabajo más acotado: es lo que se lee después de que la comprobación detuvo un cambio.
+«Las páginas nuevas deben tener frontmatter» funciona como frase de una guía de contribución solo mientras todo el mundo se acuerde de leerla. Es mejor que falle un checker, en el conjunto de pruebas y otra vez en el paso que incorpora los cambios a la rama principal, y que imprima la línea exacta que resuelve el problema. Así la regla escrita cumple una función más acotada: es lo que se lee después de que la comprobación haya detenido un cambio.
 
-## Qué pasó
+## Qué ocurrió
 
-Mientras se movían servicios de una máquina a otra, se colaron tres errores de configuración seguidos. En cada uno, cierto estado vivía en una máquina y el proceso que lo leía ahora corría en otra, y nadie podía ver ambos lados en un solo lugar: se leyó un registro desactualizado, un marcador no se podía leer desde la máquina nueva, una lista de permitidos no se actualizó.
+Mientras se movían servicios de una máquina a otra, se colaron tres errores de configuración seguidos. En cada caso, cierto estado se guardaba en una máquina y el proceso que lo leía se ejecutaba ya en otra, y nadie podía ver ambos lados en un solo lugar: se leyó un registro desactualizado, un marcador no se podía leer desde la máquina nueva, una lista de permitidos no se actualizó.
 
-Respondimos con un bundle de registros de diseño que dice dónde vive cada pieza de estado y quién la lee, más una lista de verificación para los cambios de configuración. Cada elemento de la lista lleva un ejemplo, y cada ejemplo es uno de los fallos reales.
+Respondimos con un bundle de registros de diseño que indica dónde se guarda cada parte del estado y quién la lee, más una lista de verificación para los cambios de configuración. Cada elemento de la lista lleva un ejemplo, y cada ejemplo es uno de los fallos reales.
 
 No nos quedamos en la lista. Una regla escrita no se lee en el momento en que importa: quien cambia un archivo de configuración, o el agente que termina una tarea, está pensando en el cambio y no en la lista. Por eso cada página de diseño también registra el hash de los archivos de configuración que describe, y el conjunto de pruebas falla cuando un archivo cambia y su página no.
 
@@ -32,9 +32,9 @@ Ahora elegimos el medio para cualquier regla nueva en este orden, y solo bajamos
 
 Elegir el texto exige una nota de una línea que diga por qué no encajaban las opciones anteriores.
 
-Para el formato OKF en sí, un checker que escribimos se ejecuta en dos lugares:
+Para el formato OKF en sí, un checker propio se ejecuta en dos lugares:
 
-- **En el conjunto de pruebas.** Falla ante una página nueva sin frontmatter, un `type` fuera de nuestro vocabulario, un `title` o `description` ausente, y una página a la que no llega ningún `index.md`.
+- **En el conjunto de pruebas.** Falla ante una página nueva sin frontmatter, un `type` fuera de nuestro vocabulario, la falta de `title` o de `description`, y una página a la que no se llega desde ningún `index.md`.
 - **En la herramienta que integra los cambios en la rama principal.** Después de hacer rebase sobre la última versión de la rama principal, la herramienta ejecuta el checker. Si alguna línea del informe nombra un archivo que este cambio tocó, se niega a hacer push y termina con un código distinto de cero.
 
 La salida del checker es la corrección, no una descripción del problema:
@@ -64,11 +64,11 @@ docs-format:
 
 El texto no desapareció. Pasó a una página corta cuyo propósito es consultarla cuando el checker detiene un cambio: qué significa cada mensaje y cómo escribir la corrección.
 
-## Qué cuesta y cuándo no conviene
+## Qué cuesta y cuándo no conviene hacerlo
 
 - **Hay que mantener un checker.** El nuestro tiene su propio conjunto de pruebas. Una regla que solo conoce el checker sigue siendo una regla que hay que explicar en algún sitio.
 - **Todo camino hacia la rama principal tiene que ejecutarlo.** El nuestro se ejecuta en la herramienta de integración y en el conjunto de pruebas. Un push directo se salta la herramienta de integración, y dejamos escrito ese límite en lugar de fingir que el camino está cerrado.
-- **Una comprobación que bloquea sobre una regla ruidosa es peor que el texto.** Si la regla salta en muchas páginas donde no hay nada mal, la gente aprende a esquivarla en lugar de leerla. Conviene bloquear solo con reglas que se puedan enunciar con exactitud; véanse [Ejecutar una comprobación solo donde suele acertar](scope-checks-narrowly.md) y [Una prueba sin enlazar no debe frenar el trabajo de todos](dont-block-unrelated-work.md).
+- **Una comprobación bloqueante basada en una regla ruidosa es peor que el texto.** Si la regla salta en muchas páginas donde no hay nada mal, la gente aprende a esquivarla en lugar de leerla. Conviene bloquear solo con reglas que se puedan enunciar con exactitud; véanse [Ejecutar una comprobación solo donde suele acertar](scope-checks-narrowly.md) y [Una prueba sin enlazar no debe frenar el trabajo de todos](dont-block-unrelated-work.md).
 
 Si el bundle tiene una docena de páginas y un solo autor, una regla escrita y una mirada periódica salen más baratas que un checker.
 
@@ -76,4 +76,4 @@ Conviene anotar qué exige y qué no exige la especificación. Un archivo `.md` 
 
 ## Cómo lo sabemos
 
-Esto nos pasó: los tres fallos son reales, y también lo es el paso a las comprobaciones automáticas. Desde entonces las comprobaciones han detenido cambios reales; un caso está descrito en [Los cambios sin sello actualizado dejaron la rama principal en rojo durante 2,5 horas](unstamped-changes-break-main.md). No contamos los fallos antes y después, y nunca ejecutamos la lista de verificación sola para verla fallar, así que no podemos dar una tasa ni afirmar que el texto habría fallado. Para ver cómo el checker imprime la línea exacta que debe añadir un agente, véase [Que el checker imprima la línea exacta que hay que añadir](../agents/let-the-checker-write-the-line.md).
+Nos ocurrió: los tres fallos son reales, y también lo es el paso a las comprobaciones automáticas. Desde entonces las comprobaciones han detenido cambios reales; un caso está descrito en [Los cambios sin sello actualizado dejaron la rama principal en rojo durante 2,5 horas](unstamped-changes-break-main.md). No contamos los fallos antes y después, y nunca ejecutamos la lista de verificación sola para verla fallar, así que no podemos dar una tasa ni afirmar que el texto habría fallado. Para ver cómo el checker imprime la línea exacta que debe añadir un agente, véase [Que el checker imprima la línea exacta que hay que añadir](../agents/let-the-checker-write-the-line.md).

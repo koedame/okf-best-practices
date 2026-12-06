@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 256" role="img" aria-labelledby="t d">
 <title id="t">Respuestas correctas, tokens y llamadas a herramientas por condición</title>
-<desc id="d">Todas las condiciones respondieron correctamente 23 de 24 preguntas. La forma OKF usó la mayor cantidad de tokens: 122,2 K frente a 117,1 K tal como estaba y 110,7 K con hashes.</desc>
+<desc id="d">Todas las condiciones respondieron correctamente 23 de 24 preguntas. La forma OKF fue la que más tokens usó: 122,2 K frente a 117,1 K tal como estaba y 110,7 K con hashes.</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
 .h{font-size:16px;font-weight:600}

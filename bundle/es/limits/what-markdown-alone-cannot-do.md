@@ -17,7 +17,7 @@ La evidencia es mixta: algunos casos están medidos, otros nos ocurrieron y otro
 
 ## Saber qué existe
 
-**Qué probamos.** Carpetas de páginas en Markdown sin más, cada una con un buen primer párrafo.
+**Qué probamos.** Directorios de páginas en Markdown sin más, cada una con un buen primer párrafo.
 
 **Qué faltaba.** Para responder a «¿hay una página sobre esto?», una persona o un agente tenía que abrir las páginas una a una o buscar palabras que debía adivinar. Nada enumeraba las páginas con una línea sobre cada una.
 
@@ -66,7 +66,7 @@ Evidencia: una decisión de diseño.
 
 **Qué probamos.** Un detector de contenido desactualizado que no necesita frontmatter. Trata como dependencia cualquier ruta existente del repositorio escrita en el cuerpo de una página, y marca la página cuando uno de esos archivos cambia después de la última edición de la página.
 
-**Qué faltaba.** Reprodujimos unos cinco meses de historial, unos 2200 commits, frente a unos 1400 casos conocidos en los que se corrigió una página después de que cambiara un archivo que mencionaba. El detector detectó el 54,2 % de ellos en el momento del cambio, y el 89,1 % cuando excluimos las páginas que se habían editado en el mismo commit que el archivo. Dos lagunas venían del propio cuerpo. Se pasaba por alto una página que nombra un archivo solo por su nombre base, sin la ruta: unos 120 casos de este tipo en la muestra. Y una página que menciona un archivo que cambia a diario se marca a diario, incluso después de que alguien la compruebe y decida que está bien.
+**Qué faltaba.** Reprodujimos unos cinco meses de historial, unos 2200 commits, frente a unos 1400 casos conocidos en los que se corrigió una página después de que cambiara un archivo que mencionaba. El detector señaló el 54,2 % de ellos en el momento del cambio, y el 89,1 % cuando excluimos las páginas que se habían editado en el mismo commit que el archivo. Dos lagunas venían del propio cuerpo. Se pasaba por alto una página que nombra un archivo solo por su nombre base, sin la ruta: unos 120 casos de este tipo en la muestra. Y una página que menciona un archivo que cambia a diario se marca a diario, incluso después de que alguien la compruebe y decida que está bien.
 
 **Qué añadimos.** Ningún hash en el frontmatter: enumerar fuentes y hashes en cada página producía los mismos candidatos que leer el cuerpo, así que no tocamos unas 220 páginas para añadirlos. En su lugar aceptamos las lagunas, enviamos las advertencias a una revisión semanal en lugar de bloquear, e hicimos de «quitar la ruta del cuerpo» una de las correcciones permitidas para una página que se marca con demasiada frecuencia. Evidencia: `measured`, una sola vez, sobre nuestro propio historial. Véase [el contenido desactualizado según el historial](../staleness/staleness-from-history.md).
 
@@ -76,7 +76,7 @@ Evidencia: una decisión de diseño.
 
 **Qué faltaba.** Los tres pasos omitidos descritos en «Una lista de verificación no puede detener un cambio» tenían una sola raíz: ninguna página decía qué máquina guarda un determinado estado ni quién lo lee. Cada página acertaba sobre su propio servicio. El hecho que cruzaba las páginas no estaba escrito en ningún sitio.
 
-**Qué añadimos.** Una página que enumera todos los lugares donde se guarda estado y quién lo lee, y un primer punto de la lista de verificación que pide enumerar los archivos que un cambio va a leer o escribir antes de empezar. La página queda tras la misma comprobación de hash de configuración, así que no puede quedar desactualizada sin que nadie lo note. Evidencia: nos ocurrió.
+**Qué añadimos.** Una página que enumera todos los lugares donde se guarda estado y quién lo lee, y un primer punto de la lista de verificación que pide enumerar los archivos que un cambio va a leer o escribir antes de empezar. La página está sujeta a la misma comprobación del hash de configuración, así que no puede quedar desactualizada sin que nadie lo note. Evidencia: nos ocurrió.
 
 ## Qué tienen en común
 

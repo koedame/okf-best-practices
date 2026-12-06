@@ -1,7 +1,7 @@
 ---
 type: Pitfall
 title: Los enlaces no son dependencias
-description: Cuando tratamos cada enlace entre páginas como una dependencia de contenido desactualizado, los enlaces añadieron unas 14 veces más advertencias que la referencia y subieron la recuperación (recall) 2,6 puntos. Conviene reservar los enlaces para la lectura y declarar las dependencias aparte.
+description: Cuando tratamos cada enlace entre páginas como una dependencia para detectar contenido desactualizado, los enlaces añadieron unas 14 veces más advertencias que la referencia y subieron la recuperación (recall) 2,6 puntos. Conviene reservar los enlaces para la lectura y declarar las dependencias aparte.
 tags: [links, staleness, measurement]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
@@ -11,16 +11,16 @@ x-okfbp-source-sha256: "61ef47f38be006bc258f36f6f6b5b7db556b94c34d668a650363e5f5
 
 # Los enlaces no son dependencias
 
-Un enlace le dice a quien lee adónde ir a continuación. No le dice a una herramienta que la página que enlaza queda desactualizada cuando cambia el destino. Cuando dejamos que los enlaces transmitieran el contenido desactualizado, añadieron unas 14 veces más advertencias que las que teníamos sin ellos, y apenas detectaron nada nuevo.
+Un enlace le dice a quien lee adónde ir a continuación. No le dice a una herramienta que la página que enlaza queda desactualizada cuando cambia el destino. Cuando dejamos que el aviso de contenido desactualizado se propagara por los enlaces, estos añadieron unas 14 veces más advertencias que las que teníamos sin ellos, y apenas detectaron nada nuevo.
 
 ## Qué ocurrió
 
-Queríamos un detector de contenido desactualizado: cuando cambia un archivo que describe una página, se señala la página hasta que alguien la edita. Lo probamos reproduciendo unos cinco meses de historial (unos 2200 commits, unas 220 páginas) en dos condiciones.
+Queríamos un detector de contenido desactualizado: cuando cambia un archivo que una página describe, se señala la página hasta que alguien la edita. Lo probamos reproduciendo unos cinco meses de historial (unos 2200 commits, unas 220 páginas) en dos condiciones.
 
-- **Enlaces ignorados.** Una página dependía solo de los archivos del repositorio cuyas rutas reales aparecían en su cuerpo: scripts, configuración y similares. Las demás páginas no contaban.
+- **Enlaces ignorados.** Una página dependía solo de los archivos del repositorio cuyas rutas reales aparecían en su cuerpo: scripts, configuración y similares. Las demás páginas no se tenían en cuenta.
 - **Enlaces como dependencias.** Lo mismo, y además cada mención de otra página se convertía en un enlace, y las dependencias se seguían a través de los enlaces de forma transitiva. Si la página A enlaza a la página B y cambia un archivo de B, también se señala A.
 
-Una advertencia era un episodio: desde el commit en que cambiaba una dependencia hasta que la página volvía a editarse. La verdad fundamental eran unos 1400 pares en los que cambiaba una dependencia y, en un plazo de 14 días, la página se corregía en un commit aparte cuyas líneas eliminadas nombraban esa dependencia.
+Cada advertencia era un episodio: desde el commit en que cambiaba una dependencia hasta que la página volvía a editarse. La verdad fundamental eran unos 1400 pares en los que cambiaba una dependencia y, en un plazo de 14 días, la página se corregía en un commit aparte cuyas líneas eliminadas nombraban esa dependencia.
 
 ![Seguir los enlaces añadió unas 14 veces las advertencias de la referencia y subió la recuperación solo del 54,2 % al 56,8 %.](links-are-not-dependencies.svg)
 
@@ -31,13 +31,13 @@ Una advertencia era un episodio: desde el commit en que cambiaba una dependencia
 
 Las advertencias adicionales llegaron a través de páginas centrales. Unas pocas páginas a las que enlazan muchas otras (páginas de visión general y guías prácticas de uso extendido) cambiaban con frecuencia, y cada página que las enlazaba heredaba cada cambio.
 
-La referencia tampoco era silenciosa. Al leer una muestra aleatoria de 40 advertencias de la referencia, 4 (10 %) apuntaban a un texto que se había quedado incorrecto o incompleto. Multiplicar eso por 14 habría enterrado las advertencias útiles.
+La referencia también tenía ruido. Leímos una muestra aleatoria de 40 advertencias de la referencia y 4 (10 %) apuntaban a un texto que se había quedado incorrecto o incompleto. Multiplicar eso por 14 habría enterrado las advertencias útiles.
 
 ## Qué hicimos
 
 Reservamos los enlaces para los lectores y declaramos las dependencias en otro lugar.
 
-La especificación nos da margen para ello. Un enlace «asserts an untyped, directed relationship» (afirma una relación dirigida y sin tipo) ([OKF v0.3 §2](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). Dice que una página apunta a otra, no por qué. El grafo del bundle son los enlaces más los campos de ruta (OKF v0.3 §6.4); `sources` es uno de esos campos de ruta (OKF v0.3 §5.1, §6.2). Usamos `sources` cuando una página reproduce un archivo:
+La especificación nos da margen para ello. Un enlace «asserts an untyped, directed relationship» (afirma una relación dirigida y sin tipo) ([OKF v0.3 §2](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). Dice que una página apunta a otra, no por qué. El grafo del bundle lo forman los enlaces y los campos de ruta (OKF v0.3 §6.4); `sources` es uno de esos campos de ruta (OKF v0.3 §5.1, §6.2). Usamos `sources` cuando una página reproduce un archivo:
 
 ```yaml
 ---
@@ -76,6 +76,6 @@ Cuando un documento depende realmente de otro, nuestra herramienta de trazabilid
 
 ## Cómo lo sabemos
 
-`measured`, una sola vez, sobre nuestro propio historial: una reproducción de unos 2200 commits a lo largo de unos cinco meses, unas 220 páginas, frente a unos 1400 pares de verdad fundamental. Las páginas seguían OKF v0.2 en aquel momento. El 10 % de precisión sale de leer una muestra de 40 advertencias.
+Nivel de evidencia: `measured`, en una sola medición sobre nuestro propio historial: una reproducción de unos 2200 commits a lo largo de unos cinco meses, unas 220 páginas, frente a unos 1400 pares de verdad fundamental. Las páginas seguían OKF v0.2 en aquel momento. El 10 % de precisión sale de leer una muestra de 40 advertencias.
 
-El multiplicador de cada equipo depende de cuántas páginas centrales tenga y de la frecuencia con que cambien. Un bundle sin páginas centrales puede ver un aumento mucho menor. La dirección debería mantenerse: la propagación transitiva a través de enlaces sin tipo añade advertencias más deprisa que verdaderos positivos.
+El multiplicador de cada equipo depende de cuántas páginas centrales tenga y de la frecuencia con que cambien. En un bundle sin páginas centrales el aumento puede ser mucho menor. La tendencia debería mantenerse: la propagación transitiva a través de enlaces sin tipo añade advertencias más deprisa que verdaderos positivos.

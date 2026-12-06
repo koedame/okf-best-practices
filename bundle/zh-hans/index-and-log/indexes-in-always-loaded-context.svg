@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 336" role="img" aria-labelledby="t d">
 <title id="t">试验中始终加载的文本 (完整文件)</title>
-<desc id="d">始终加载的文件中加入 index 和 frontmatter 后，总量从约 65 KB 增加到约 90 KB，超出 65 KB 上限约 38%。</desc>
+<desc id="d">在始终加载的文件里加入 index 和 frontmatter 后，总量从约 65 KB 增加到约 90 KB，超出 65 KB 的上限约 38%。</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
 .h{font-size:16px;font-weight:600}
@@ -32,5 +32,5 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <line x1="349" y1="72" x2="349" y2="268" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>
 <text class="w" x="349" y="64" text-anchor="middle">上限：65 KB</text>
 
-<text class="s" x="24" y="310">在试验分支上测了一次。红色：超出上限的部分。</text>
+<text class="s" x="24" y="310">在试验分支上测量一次。红色为超出上限的部分。</text>
 </svg>

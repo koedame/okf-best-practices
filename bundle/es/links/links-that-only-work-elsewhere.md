@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "0a1256400a1f7a2fc76935b8b0eab73849c6cfa7226d04c66ba3bacf
 
 # Los enlaces que solo funcionan dentro de otro sistema apuntan fuera del bundle
 
-Un enlace que funciona porque lo resuelve una aplicación web, como `/issues/42` dentro de un gestor de incidencias, significa otra cosa en un bundle. En OKF, una `/` inicial indica la raíz del bundle. El enlace apunta a un archivo que no está.
+Un enlace que funciona porque lo resuelve una aplicación web, como `/issues/42` dentro de un gestor de incidencias, significa otra cosa en un bundle. En OKF, una `/` inicial indica la raíz del bundle. El enlace apunta a un archivo que no existe.
 
 ## Qué ocurrió
 
@@ -23,7 +23,7 @@ The retry limit was raised in [#42](/issues/42).
 
 Dentro del gestor, `/issues/42` abre la incidencia. En un bundle, [la especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) resuelve desde la raíz del bundle un valor que empieza por `/` (OKF v0.3 §6). No hay ningún `issues/42` en el bundle, así que el validador oficial advirtió de que el destino del enlace no estaba en el bundle.
 
-Fue una advertencia en una página. Era fácil pasarla por alto por dos razones:
+Fue una única advertencia, en una sola página. Era fácil pasarla por alto por dos razones:
 
 - El enlace parecía correcto a quien lo escribió, porque la última vez que lo había visto funcionaba en el gestor.
 - Un enlace roto no es un error. Los consumidores deben aceptar los enlaces rotos (OKF v0.3 §6.1, §11), así que nada falla. Un agente que sigue el enlace no encuentra nada y continúa.
@@ -48,9 +48,9 @@ Al pasar páginas de una wiki o de un gestor a un bundle, conviene buscar los en
 
 ## Qué cuesta y cuándo no conviene hacerlo
 
-El texto simple pierde el clic. Los lectores que pueden abrir el gestor tienen ahora que buscar la incidencia por su número.
+Con el texto simple se pierde el clic. Los lectores que pueden abrir el gestor tienen ahora que buscar la incidencia por su número.
 
-La URL completa conserva el clic, pero pone un nombre de host en el bundle. Eso es un problema cuando el bundle se publica y el host es privado.
+Con la URL completa se conserva el clic, pero el bundle pasa a contener un nombre de host. Eso es un problema cuando el bundle se publica y el host es privado.
 
 Si el bundle nunca se lee fuera del sistema que lo muestra, estos enlaces funcionan donde se leen, y la advertencia es ruido. Pero un bundle se define como la unidad de distribución (OKF v0.3 §2), así que conviene prever que se lea en otro lugar.
 
@@ -58,4 +58,4 @@ También existe la trampa inversa. Las páginas con frontmatter que se devuelven
 
 ## Cómo lo sabemos
 
-`experienced`. Un enlace en una página, hallado por el validador oficial en una sola ejecución sobre nuestros bundles. No hemos medido con qué frecuencia ocurre en un bundle migrado desde una wiki grande.
+Nivel de evidencia: `experienced`. Se trata de un enlace en una página, que el validador oficial encontró en una sola ejecución sobre nuestros bundles. No hemos medido con qué frecuencia ocurre en un bundle migrado desde una wiki grande.

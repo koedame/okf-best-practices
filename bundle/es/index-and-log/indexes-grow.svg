@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" role="img" aria-labelledby="t d">
-<title id="t">Longitud del índice: prevista y contada</title>
+<title id="t">Longitud del índice: prevista y medida</title>
 <desc id="d">Los dos índices estimados superaron en pocas semanas el límite superior de 190 líneas, con unas 220 y 230 líneas, y el índice de fichas de referencia superó las 1000 líneas.</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
@@ -8,7 +8,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 .v{font-weight:600}
 </style>
 <rect width="720" height="352" rx="12" fill="#f8fafc"/>
-<text class="h" x="24" y="36">Longitud del índice: prevista y contada (líneas)</text>
+<text class="h" x="24" y="36">Longitud del índice: prevista y medida (líneas)</text>
 
 <!-- expected range band: 150 to 190 lines; scale 0.4 px per line from x=200 -->
 <rect x="260" y="84" width="16" height="204" fill="#dbeafe"/>
@@ -31,6 +31,6 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <rect x="200" y="236" width="400" height="24" rx="3" fill="#2563eb"/>
 <text class="v" x="610" y="253">≈1000</text>
 
-<text class="s" x="24" y="318">Contado unas dos semanas y media después de la estimación.</text>
+<text class="s" x="24" y="318">Medido unas dos semanas y media después de la estimación.</text>
 <text class="s" x="24" y="338">Las cifras incluyen encabezados y líneas en blanco.</text>
 </svg>

@@ -13,9 +13,9 @@ x-okfbp-source-sha256: "9bb43a7ee58fe98f99615ddf2bc495ec860aef4fef43837f3fb38f52
 
 Una página queda desactualizada cuando cambia algo de lo que describe. Se puede detectar a partir del historial del control de versiones y de las rutas escritas en el cuerpo de la página, sin añadir al frontmatter un hash de cada fuente. En nuestra reproducción, el historial encontró los mismos candidatos que habría encontrado un hash.
 
-## Qué pasó
+## Qué ocurrió
 
-Queríamos una práctica que habíamos visto en equipos que mantienen wikis con LLM: darle a cada página un hash de los archivos en los que se basa, y marcar la página como desactualizada, sin consultar a un modelo, cuando un hash deja de coincidir. Para nuestra documentación eso significaba añadir una lista `sources` con un hash a unas 220 guías y reglas operativas, la mayoría de las cuales describen scripts y archivos de configuración.
+Queríamos adoptar una práctica que habíamos visto en equipos que mantienen wikis con LLM: darle a cada página un hash de los archivos en los que se basa, y marcar la página como desactualizada, sin consultar a un modelo, cuando un hash deja de coincidir. Para nuestra documentación eso significaba añadir una lista `sources` con un hash a unas 220 guías y reglas operativas, la mayoría de las cuales describen scripts y archivos de configuración.
 
 Antes de tocar todas las páginas, nos hicimos una pregunta más acotada. El hash registraría el contenido de cada fuente en el momento en que se escribió la página por última vez. El control de versiones ya guarda ese momento. ¿Se puede calcular lo mismo a partir del historial?
 
@@ -33,7 +33,7 @@ for each page P:
             warn(P, D)     # the warning stays open until P is edited again
 ```
 
-Una advertencia se lee así:
+Una advertencia tiene este aspecto:
 
 ```text
 stale  guides/deploy-release.md
@@ -49,7 +49,7 @@ sources:
     x-acme-sha256: "9f2c71d0b4e85a13"
 ```
 
-## Qué costó y cuándo no conviene
+## Qué costó y cuándo no conviene hacerlo
 
 El detector no tocó ninguna página. No había nada que añadir, ni nada que quitar si cambiábamos de opinión.
 
@@ -64,7 +64,7 @@ No conviene usar este enfoque si las páginas no están en el control de version
 
 ## Cómo lo sabemos
 
-Esto es `measured`, en un repositorio, por un equipo pequeño.
+Nivel de evidencia: `measured`, en un repositorio y con un equipo pequeño.
 
 Reprodujimos unos 150 días de historial, unos 2200 commits. Las respuestas correctas eran pares de una página D y una dependencia S en los que se cumplía todo lo siguiente:
 
@@ -74,7 +74,7 @@ Reprodujimos unos 150 días de historial, unos 2200 commits. Las respuestas corr
 
 Había unos 1400 pares de ese tipo. La recuperación es la proporción de pares para los que el detector tenía una advertencia abierta sobre D en el momento en que cambió S. Fue del 54,2 %.
 
-Muchos de los fallos eran páginas editadas en el mismo commit que el cambio de S. Esa edición mueve la referencia al contenido nuevo de S, así que el historial por sí solo no puede predecir la corrección posterior. Esos pares son lo que significa «excluir los reinicios de la referencia». Dejarlos fuera conservó unos 850 pares, y la recuperación sobre ellos fue del 89,1 %.
+Muchos de los fallos eran páginas editadas en el mismo commit que el cambio de S. Esa edición mueve la referencia al contenido nuevo de S, así que el historial por sí solo no puede predecir la corrección posterior. A eso nos referimos con «excluir los reinicios de la referencia». Dejarlos fuera conservó unos 850 pares, y la recuperación sobre ellos fue del 89,1 %.
 
 ![El historial por sí solo señaló el 54,2 % de las correcciones reales, y el 89,1 % una vez apartadas las ediciones de página en el mismo commit; seguir los enlaces entre páginas añadió solo 2,6 puntos.](staleness-recall.svg)
 
@@ -82,6 +82,6 @@ Una variante que también seguía los enlaces entre páginas llegó al 56,8 %, u
 
 Lo que los números no dicen:
 
-- Las respuestas correctas son un sustituto. Una corrección que cambió una página sin eliminar una línea que nombrara la dependencia no se cuenta, y una edición hecha por otro motivo puede contarse como corrección.
-- Las páginas eran guías operativas que nombran archivos por su ruta. Las páginas que describen código en prosa, sin rutas, no le dan nada con lo que trabajar al detector.
+- Las respuestas correctas son una aproximación. Una corrección que cambió una página sin eliminar una línea que nombrara la dependencia no se cuenta, y una edición hecha por otro motivo puede contarse como corrección.
+- Las páginas eran guías operativas que nombran archivos por su ruta. Las páginas que describen código en prosa, sin rutas, no dan al detector nada con lo que trabajar.
 - Fue una sola ejecución sobre un solo conjunto de documentos. La recuperación de cada caso dependerá de cómo se refieran las páginas a lo que describen.

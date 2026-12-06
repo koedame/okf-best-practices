@@ -13,7 +13,7 @@ x-okfbp-source-sha256: "02da2f2869c292327ad30325c355bc682a5d41e851ffd08ecbfff8ad
 
 La generación aumentada por recuperación (RAG) es una manera de encontrar texto. OKF es una manera de guardar texto con una forma conocida. Cualquiera de las dos se puede usar sola, y un bundle de OKF se puede dar como entrada a un flujo de RAG.
 
-**No hemos medido OKF frente a RAG.** Todo lo que dice esta página se razona a partir de la especificación y de lo que se sabe en general sobre cómo funciona RAG. La única medición relacionada que tenemos es más acotada, y se describe más abajo con sus límites.
+**No hemos medido OKF frente a RAG.** Todo lo que dice esta página está razonado a partir de la especificación y de lo que se sabe en general sobre cómo funciona RAG. La única medición relacionada que tenemos es más acotada, y se describe más abajo con sus límites.
 
 ## En qué es buena RAG
 
@@ -51,7 +51,7 @@ Nada de esto exige que la especificación conozca RAG, y RAG no exige que el bun
 
 ## Qué medimos y qué no demuestra
 
-Medimos algo más acotado: 24 preguntas sobre nuestra propia configuración y nuestros scripts, respondidas por el mismo LLM sobre nuestros documentos en tres formas, una de ellas con forma OKF. Las respuestas fueron las mismas: 23 de 24 en todas las condiciones. La estructura no ayudó, y la forma OKF consumió algo más de tokens. Las preguntas eran de un solo dato y se resuelven con una búsqueda por palabras clave, así que la estructura tenía poco que hacer. Los detalles están en [OKF y la búsqueda](okf-and-search.md).
+Medimos algo más acotado: 24 preguntas sobre nuestra propia configuración y nuestros scripts, respondidas por el mismo LLM sobre nuestros documentos en tres formas, una de ellas con forma OKF. Las respuestas fueron las mismas: 23 de 24 en todas las condiciones. La estructura no ayudó, y la forma OKF consumió algo más de tokens. Las preguntas eran de un solo dato y se resuelven con una búsqueda por palabras clave, así que la estructura tenía poco que aportar. Los detalles están en [OKF y la búsqueda](okf-and-search.md).
 
 Ese resultado dice que la estructura de OKF no mejora las respuestas a preguntas que la búsqueda por palabras clave ya resuelve. No dice nada sobre la búsqueda por embeddings, ni sobre las preguntas que necesitan una lista o un inventario.
 

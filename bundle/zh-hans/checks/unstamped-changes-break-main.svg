@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" role="img" aria-labelledby="t d">
 <title id="t">主分支报红持续了多久</title>
-<desc id="d">两次没有 stamp 的提交让每次完整测试运行都报红约 2.5 小时。报红是碰巧结束的：一次不相关的变更给页面做了 stamp；修复办法是把检查挪到推送的那一步。</desc>
+<desc id="d">两次没有 stamp 的提交让每次完整测试运行都报红约 2.5 小时。报红碰巧才结束：一次不相关的变更给页面做了 stamp。修复办法是把检查移到推送那一步。</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
 .h{font-size:16px;font-weight:600}

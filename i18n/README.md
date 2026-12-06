@@ -45,6 +45,10 @@ Whoever translates, a person or a tool, follows the same steps.
    Code blocks, inline code, link targets and URLs are not checked, nor are frontmatter keys. The `title` and
    `description` values are.
 
+   The interface strings of the site (`site/src/i18n.js`: labels, evidence levels and their meanings) go through
+   the same two checks for their language, and a finding names the language and the key, such as
+   `Language ja, "ui.homeTagline"`. A word added to the glossary applies to them as well.
+
 6. Ask for a reading by a native speaker (see the last section) before the page is published.
 
 ## How `terms.yaml` is laid out

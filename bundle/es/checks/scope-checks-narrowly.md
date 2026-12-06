@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: "Ejecutar una comprobación solo donde suele acertar"
-description: "Una comprobación de contenido desactualizado sobre todas las páginas acertaba en una advertencia de cada diez al tomar una muestra. Mantuvimos el mismo mecanismo, pero lo dirigimos a 11 archivos de configuración y a las 17 páginas de diseño que los describen, donde un cambio en el archivo casi siempre significa que hay que leer la página."
+description: "Aplicada a todas las páginas, una comprobación de contenido desactualizado acertaba, según una muestra, en una de cada diez advertencias. Mantuvimos el mismo mecanismo, pero lo limitamos a 11 archivos de configuración y a las 17 páginas de diseño que los describen, donde un cambio en el archivo casi siempre significa que hay que leer la página."
 tags: [checks, staleness, scope]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
@@ -11,19 +11,19 @@ x-okfbp-source-sha256: "19e10f64a43ed1c2d7063b4b6a8d506bcdc661740b1895cdc1e9d34e
 
 # Ejecutar una comprobación solo donde suele acertar
 
-Antes de que una comprobación pase a bloquear, conviene averiguar con qué frecuencia acierta cuando advierte. Si en todo el bundle la mayoría de las advertencias son erróneas, no se debe ajustar el umbral; hay que reducir el objetivo. Teníamos una comprobación de contenido desactualizado que acertaba en una advertencia de cada diez sobre todas las páginas. Mantuvimos el mecanismo y lo ejecutamos solo sobre un conjunto pequeño de páginas cuya relación con sus archivos de origen es directa.
+Antes de que una comprobación pase a bloquear, conviene averiguar con qué frecuencia acierta cuando advierte. Si en todo el bundle la mayoría de las advertencias son erróneas, no hay que ajustar el umbral, sino acotar dónde se aplica. Teníamos una comprobación de contenido desactualizado que, aplicada a todas las páginas, acertaba en una de cada diez advertencias. Mantuvimos el mecanismo y lo ejecutamos solo sobre un conjunto pequeño de páginas cuya relación con sus archivos de origen es directa.
 
-## Qué pasó
+## Qué ocurrió
 
 Queríamos saber si registrar hashes de las fuentes en el frontmatter nos avisaría cuando las páginas quedaran desactualizadas. Una página enumera los archivos en los que se basa; cuando un archivo cambia y la página no, la página se marca.
 
 Reprodujimos unos cinco meses de historial, unos 2200 commits, sobre un conjunto de documentación de unas 220 páginas, como si cada página hubiera llevado esos hashes. La reproducción generó unas 1900 advertencias, unas 88 por semana, repartidas en unas 140 de las páginas.
 
-Después leímos una muestra aleatoria de 40 advertencias y nos preguntamos de cada una: ¿la página quedó realmente incorrecta o incompleta? Cuatro lo estaban.
+Después leímos una muestra aleatoria de 40 advertencias y nos preguntamos en cada caso: ¿la página quedó realmente incorrecta o incompleta? Cuatro lo estaban.
 
 ![Sobre todas las páginas, unas 9 de cada 10 advertencias de la muestra eran falsas alarmas.](scope-checks-narrowly.svg)
 
-Una segunda cifra coincidía. Solo alrededor del 7 % de las advertencias fue seguido, en un plazo de 14 días, de una edición de la página cuyas líneas eliminadas nombraban el archivo cambiado. Es una cota inferior, pero es del mismo orden.
+Una segunda cifra apuntaba en la misma dirección. Solo en alrededor del 7 % de las advertencias hubo, en los 14 días siguientes, una edición de la página cuyas líneas eliminadas nombraban el archivo cambiado. Es una cota inferior, pero es del mismo orden.
 
 Con esa tasa, una comprobación bloqueante habría detenido el trabajo nueve veces por cada problema real. La mayoría de las páginas mencionan archivos de pasada: una página de guía nombra un script, una página de referencia nombra un archivo de configuración que no describe línea por línea. Un cambio en esos archivos normalmente no cambia lo que dice la página.
 
@@ -58,7 +58,7 @@ config/firewall-allow.yaml: not in the sources of any design page.
 
 El resto de la documentación sigue comprobándose por si queda desactualizada, pero mediante un proceso aparte, que no bloquea y que revisa candidatas cada semana; véase [Una advertencia de contenido desactualizado que acierta una de cada diez veces no debe bloquear](../staleness/low-precision-means-no-blocking.md).
 
-## Qué cuesta y cuándo no conviene
+## Qué cuesta y cuándo no conviene hacerlo
 
 - **Alguien tiene que elegir el alcance y mantenerlo al día.** Un archivo de configuración nuevo queda fuera de la comprobación hasta que se añade a la lista.
 - **Las páginas fuera del alcance pueden quedar desactualizadas sin ningún bloqueo.** Esa es la contrapartida: menos falsas alarmas, y nada obliga a leer esas páginas.
@@ -68,4 +68,4 @@ No conviene acotar una comprobación que ya suele acertar. Si la muestra indica 
 
 ## Cómo lo sabemos
 
-La cifra de una de cada diez está medida: una reproducción de cinco meses sobre unas 220 páginas, una muestra aleatoria de 40 advertencias. Los documentos propios serán distintos; conviene tomar una muestra de las propias advertencias antes de decidir. Acotar el alcance, en cambio, se basa en la experiencia: pasamos al alcance de 11 archivos y lo hemos ejecutado desde entonces, pero no repetimos la muestra sobre el alcance acotado, así que no tenemos una cifra de precisión para él. Para saber dónde merece la pena escribir `sources` y otros campos de confianza, véase [Campos de confianza donde compensan](../trust/trust-fields-where-they-pay.md).
+La cifra de una de cada diez procede de una medición: una reproducción de cinco meses sobre unas 220 páginas, una muestra aleatoria de 40 advertencias. Los documentos propios serán distintos; conviene tomar una muestra de las propias advertencias antes de decidir. Acotar el alcance, en cambio, se basa en la experiencia: pasamos al alcance de 11 archivos y lo hemos ejecutado desde entonces, pero no repetimos la muestra sobre el alcance acotado, así que no tenemos una cifra de precisión para él. Para saber dónde merece la pena escribir `sources` y otros campos de confianza, véase [Campos de confianza donde compensan](../trust/trust-fields-where-they-pay.md).

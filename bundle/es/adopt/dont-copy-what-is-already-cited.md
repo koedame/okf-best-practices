@@ -15,20 +15,20 @@ Si unos registros existentes ya se citan por número, no hay que copiarlos en un
 
 ## Qué ocurrió
 
-Teníamos unos 220 registros de decisión, cada uno con un nombre formado por un prefijo y un número, como `DEC-17`. Esos números eran el destino de unas 190 referencias. Un registro de decisión no se edita después de tomar la decisión; cuando una decisión cambia, un registro nuevo la sustituye. Todo lo demás usa su número y su ubicación.
+Teníamos unos 220 registros de decisión, cada uno con un nombre formado por un prefijo y un número, como `DEC-17`. Esos números eran el destino de unas 190 referencias. Un registro de decisión no se edita después de tomar la decisión; cuando una decisión cambia, un registro nuevo la sustituye. El resto del repositorio lo cita por su número y su ubicación.
 
-Después añadimos una herramienta de trazabilidad con su propio bundle. La herramienta identifica cada documento mediante un prefijo de tipo y un número, y ofrece un tipo de registro de decisión que usa el mismo prefijo. La herramienta lee esos ID del texto de los documentos y de los nombres de las pruebas para averiguar qué prueba cubre qué documento.
+Después añadimos una herramienta de trazabilidad con su propio bundle. La herramienta identifica cada documento mediante un prefijo de tipo y un número, y ofrece un tipo de registro de decisión que usa el mismo prefijo. Lee esos ID en el texto de los documentos y en los nombres de las pruebas para averiguar qué prueba cubre cada documento.
 
 Esperábamos dos problemas si movíamos o copiábamos los registros existentes al bundle nuevo:
 
-- **Dos cosas con un mismo ID.** `DEC-17` en la carpeta antigua y `DEC-17` en el bundle nuevo serían archivos distintos, o dos copias de un mismo archivo que se van separando. Quien citara `DEC-17` podría referirse a cualquiera de los dos.
-- **ID mal interpretados.** Incluso sin copiar, activar el tipo de decisión propio de la herramienta supondría que la herramienta trata cada mención existente de `DEC-` en el texto y en los nombres de las pruebas como uno de sus propios documentos.
+- **Dos cosas con un mismo ID.** `DEC-17` en el directorio antiguo y `DEC-17` en el bundle nuevo serían archivos distintos, o dos copias de un mismo archivo que con el tiempo divergen. Quien citara `DEC-17` podría referirse a cualquiera de los dos.
+- **ID mal interpretados.** Incluso sin copiar nada, si se activaba el tipo de decisión propio de la herramienta, esta trataría cada mención existente de `DEC-` en el texto y en los nombres de las pruebas como uno de sus documentos.
 
 ## Qué hicimos
 
-Los registros originales se quedaron donde estaban, como su propio bundle de OKF con `type: Decision`. En el bundle de trazabilidad no activamos ningún tipo de registro de decisión, y una prueba automática falla si alguien añade uno.
+Los registros originales se quedaron donde estaban, en un bundle de OKF propio con `type: Decision`. En el bundle de trazabilidad no activamos ningún tipo de registro de decisión, y una prueba automática falla si alguien añade uno.
 
-Cuando un documento del bundle de trazabilidad depende de una decisión, se refiere al original mediante un pequeño documento de referencia externa: sin resumen propio, solo lo bastante para notar cuándo cambia el original.
+Cuando un documento del bundle de trazabilidad depende de una decisión, remite al original con un pequeño documento de referencia externa. No lleva resumen propio: contiene solo lo necesario para detectar cuándo cambia el original.
 
 ```yaml
 ---
@@ -43,14 +43,14 @@ x-acme-fingerprint: "sha256:3f9a1c0e7b2d4a65"
 
 `resource` es la clave opcional para el asset que describe un concepto (OKF v0.3 §4.1). Hay un detalle que importa cuando el original está en otro bundle del mismo repositorio. Una ruta relativa que se resuelve fuera de la raíz del bundle se trata como externa, y los consumidores no deben leerla como un archivo local ([OKF v0.3 §6](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). Se usa una URL, como arriba, o se deja que la herramienta propia resuelva la ruta. No cabe esperar que un consumidor genérico siga `../../decisions/…` fuera del bundle.
 
-## Qué costó, y cuándo no hacerlo
+## Qué costó y cuándo no conviene hacerlo
 
 - **Un documento pequeño por cada registro referenciado.** Solo se escribe una referencia externa para los registros de los que depende algo del bundle nuevo, no para todos.
 - **Solo detección de cambios.** La referencia externa avisa de que el original cambió. No dice qué cambió ni si importa; alguien tiene que leer el original.
-- **Una protección que mantener.** La prueba que prohíbe el tipo duplicado hay que conservarla cuando cambia la configuración de la herramienta.
+- **Una protección que mantener.** Hay que conservar la prueba que prohíbe el tipo duplicado cada vez que cambia la configuración de la herramienta.
 
 Si los registros existentes no se citan en ninguna parte, o sus números no coinciden con ningún prefijo que use la herramienta nueva, moverlos sale más barato que mantener referencias externas a ellos. Si se mueven, las rutas antiguas deben seguir funcionando; véase [Mantener estables las rutas](keep-paths-stable.md).
 
 ## Cómo lo sabemos
 
-`anticipated`. Nunca copiamos los registros, así que no vimos que se produjeran las colisiones. La cifra de unas 190 referencias sale de una búsqueda en el repositorio. El riesgo de ID mal interpretados se describe en las propias indicaciones de la herramienta de trazabilidad para un código base existente. La regla sobre las rutas que salen de la raíz del bundle está en la especificación (OKF v0.3 §6).
+Nivel de evidencia: `anticipated`. Nunca copiamos los registros, así que no llegamos a ver las colisiones. La cifra de unas 190 referencias sale de una búsqueda en el repositorio. El riesgo de ID mal interpretados lo describen las propias indicaciones de la herramienta de trazabilidad para códigos base existentes. La regla sobre las rutas que salen de la raíz del bundle está en la especificación (OKF v0.3 §6).

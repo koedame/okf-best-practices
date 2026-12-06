@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 256" role="img" aria-labelledby="t d">
 <title id="t">条件ごとの正解数、トークン、ツール呼び出し</title>
-<desc id="d">どの条件も 24 問中 23 問に正解しました。OKF の形がもっともトークンを使い、そのままの 117.1K、ハッシュありの 110.7K に対して 122.2K でした。</desc>
+<desc id="d">どの条件も 24 問中 23 問に正解しました。トークンをいちばん使ったのは OKF の形で、そのままの 117.1K、ハッシュありの 110.7K に対して 122.2K でした。</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
 .h{font-size:16px;font-weight:600}

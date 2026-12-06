@@ -1,7 +1,7 @@
 ---
 type: Playbook
 title: エージェントからこのガイドを使う
-description: 読み取り専用の MCP エンドポイントでエージェントをこのガイドにつなぐ、okf-best-practices スキルをプラグインか手作業でインストールする、ガイドを llms.txt、ページごとの Markdown、言語ごとのアーカイブとして読む、の各方法を、コピーして使える設定とともに説明します。
+description: 読み取り専用の MCP エンドポイントへの接続、okf-best-practices スキルのインストール（プラグインまたは手作業）、llms.txt・ページごとの Markdown・言語ごとのアーカイブでの読み込みについて、コピーして使える設定とあわせて説明します。
 tags: [meta, agents, mcp, skills]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/use-with-agents.md
@@ -16,7 +16,7 @@ x-okfbp-source-sha256: "bd8f955d75fb904e0e44aa62e01b17e6a8c2dadc8e25a833bb4a2271
 |---|---|
 | 作業の途中でエージェントに調べさせる | MCP エンドポイント |
 | バンドルを作る・直すときに、エージェントに手順を守らせる | スキル |
-| 準備なしで、1 ファイルずつ、1 ページずつ読む | `llms.txt` と `.md` のアドレス |
+| 準備なしで、ページを 1 ファイルずつ読む | `llms.txt` と `.md` のアドレス |
 | ガイド全体をオフラインで、または自分の検索インデックスで使う | 自分の言語のアーカイブ |
 
 このガイドは非公式です。規範となるのは [OKF の仕様](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)で、両者が食い違うときは仕様が優先されます。
@@ -31,7 +31,7 @@ Claude Code では次のとおりです。
 claude mcp add --transport http okf-best-practices https://okf-best-practices.koeda.me/mcp
 ```
 
-ほかの多くのクライアントでは、MCP の設定ファイルにこのようなエントリーを書きます。ファイル名と最上位のキーはクライアントによって違うので、そのクライアントのドキュメントを確認してください。
+ほかの多くのクライアントでは、MCP の設定ファイルに次のようなエントリを書きます。ファイル名と最上位のキーはクライアントによって違うので、そのクライアントのドキュメントを確認してください。
 
 ```json
 {
@@ -48,10 +48,10 @@ claude mcp add --transport http okf-best-practices https://okf-best-practices.ko
 
 | 名前 | 種類 | 何をするか |
 |---|---|---|
-| `search` | ツール | 語でページを探します。`lang`、`type`、`tag` で絞り込むこともできます。タイトル、アドレス、短い抜粋を返します。 |
+| `search` | ツール | 語句でページを検索します。`lang`、`type`、`tag` で絞り込むこともできます。タイトル、アドレス、短い抜粋を返します。 |
 | `get_page` | ツール | パス（`links/links-are-not-dependencies`）かアドレスで指定した 1 ページを、Markdown で返します。 |
 | `list_pages` | ツール | `lang`、`type`、`tag`、節で絞り込んで、ページを一覧にします。 |
-| すべてのページ | リソース | 各ページが、`.md` のアドレスを URI とするリソースです。 |
+| すべてのページ | リソース | 各ページを、`.md` のアドレスを URI とするリソースとして提供します。 |
 | `okf-best-practices` | スキル | 下で説明するスキルです。MCP の skills 拡張を通じて、ファイルごとの SHA-256 ダイジェストつきで提供します。 |
 
 サーバーはプロトコルの 2026-07-28 リビジョンと 2025 年のリビジョンの両方に対応しているので、古いクライアントもつながります。1 つのアドレスからのリクエストにはレート制限があり、送りすぎたクライアントには HTTP 429 が返ります。その場合は、待ってから再試行してください。
@@ -67,7 +67,7 @@ curl -s https://okf-best-practices.koeda.me/mcp \
 
 ## スキルをインストールする
 
-`okf-best-practices` スキルは、OKF のバンドルを作成・変換・修正・チェックする方法をエージェントに伝えます。どのバージョンのルールが当てはまるか、どのキーを必須にするか、インデックスとログをどう書くか、何をチェックするか、何を決してしてはいけないか、です。[Agent Skills](https://agentskills.io/) の形式を使っているので、この形式を読めるエージェントならどれでも使えます。対象は OKF v0.3 です。スキルのテキストは Apache-2.0 ライセンスです。
+`okf-best-practices` スキルは、OKF のバンドルを作成・変換・修正・チェックする方法をエージェントに伝えます。伝える内容は、どのバージョンのルールが当てはまるか、どのキーを必須にするか、インデックスとログをどう書くか、何をチェックするか、何をしてはいけないかです。[Agent Skills](https://agentskills.io/) の形式を使っているので、この形式を読めるエージェントならどれでも使えます。対象は OKF v0.3 です。スキルのテキストは Apache-2.0 で公開しています。
 
 Claude Code のプラグインとして入れるなら、セッションの中で次のように入力します。
 
@@ -91,7 +91,7 @@ mkdir -p ~/.claude/skills
 cp -R okf-best-practices/skills/okf-best-practices ~/.claude/skills/
 ```
 
-同じファイルはこのサイトの `https://okf-best-practices.koeda.me/skills/okf-best-practices/` にもあり、`SKILL.md` から始まります。
+同じファイルはこのサイトの `https://okf-best-practices.koeda.me/skills/okf-best-practices/` にも置いてあり、入口は `SKILL.md` です。
 
 MCP では、skills 拡張に対応したクライアントが `skills/list` でスキルを一覧にし、`skill://okf-best-practices/SKILL.md` から順に、スキルのファイルをリソースとして読みます。読み込む前に、各ファイルを一覧にあるダイジェストと照合してください。
 
@@ -107,7 +107,7 @@ curl -s https://okf-best-practices.koeda.me/links/links-are-not-dependencies.md
 
 ## ガイド全体をダウンロードする
 
-各言語は、バンドルを 1 つにまとめた `.tar.gz` のアーカイブで、その言語の `index.md`、`log.md`、ページ、図が入っています。
+言語ごとに、バンドルを 1 つにまとめた `.tar.gz` のアーカイブがあります。中身はその言語の `index.md`、`log.md`、ページ、図です。
 
 | 言語 | アーカイブ |
 |---|---|

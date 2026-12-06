@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: Usar solo draft, stable y deprecated, y ser estricto solo con stable
-description: OKF trata cualquier valor de status distinto de sus tres como no vigente, así que un valor propio saca a una página, sin avisar, del conocimiento vigente. Conservamos los tres valores, marcamos las propuestas sin decidir con una clave de extensión, dejamos que las páginas draft incumplan reglas con advertencias, y convertimos esas advertencias en errores cuando una persona revisa la página y pasa a ser stable.
+description: OKF trata cualquier valor de status distinto de los tres que define como no vigente, así que un valor propio saca la página del conocimiento vigente sin avisar. Conservamos los tres valores, marcamos las propuestas sin decidir con una clave de extensión, dejamos que las páginas draft incumplan reglas con advertencias, y convertimos esas advertencias en errores cuando una persona revisa la página y pasa a ser stable.
 tags: [trust, lifecycle, status]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
@@ -15,7 +15,7 @@ x-okfbp-source-sha256: "f6d1c7832a4e29b6865bee1236cf1f9731b1f75b7f36b38e76a2caf8
 
 ## Qué dice la especificación
 
-[La especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) define `status` como uno de `draft`, `stable` o `deprecated`, y un `status` ausente significa `stable`. Un valor desconocido no es stable: los consumidores dejan la página fuera cuando se limitan al conocimiento vigente. `superseded_by` es una sola ruta y solo tiene significado cuando el estado es `deprecated`. Cuando se mueve o se elimina un concepto, debería quedar un concepto obsoleto breve en la ruta antigua (OKF v0.3 §5.4). La especificación incluye «unknown `status` is not stable» entre las aclaraciones de v0.3 (OKF v0.3 §13.2).
+[La especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) define que `status` toma uno de los valores `draft`, `stable` o `deprecated`, y un `status` ausente significa `stable`. Un valor desconocido no es stable: los consumidores dejan la página fuera cuando se limitan al conocimiento vigente. `superseded_by` es una sola ruta y solo tiene significado cuando el estado es `deprecated`. Cuando se mueve o se elimina un concepto, debería quedar un concepto obsoleto breve en la ruta antigua (OKF v0.3 §5.4). La especificación incluye «unknown `status` is not stable» entre las aclaraciones de v0.3 (OKF v0.3 §13.2).
 
 Por tanto, un equipo que inventa `status: proposed` o `status: in-review` no ha añadido un estado. Ha ocultado esas páginas a cualquier consumidor que filtre por conocimiento vigente.
 
@@ -59,4 +59,4 @@ Si no se ejecutan reglas sobre las páginas, la diferencia de rigor entre draft 
 
 ## Cómo lo sabemos
 
-`reasoned`. Son reglas de diseño construidas sobre la definición de `status` de la especificación (OKF v0.3 §5.4). No medimos qué hacía un valor de status propio a un consumidor; lo evitamos porque la especificación dice qué ocurre.
+Nivel de evidencia: `reasoned`. Son reglas de diseño construidas sobre la definición de `status` de la especificación (OKF v0.3 §5.4). No medimos qué efecto tenía un valor de status propio en un consumidor; lo evitamos porque la especificación dice qué ocurre.

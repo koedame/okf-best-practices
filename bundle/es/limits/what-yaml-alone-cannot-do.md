@@ -32,7 +32,7 @@ x-acme-sha256:
 ---
 ```
 
-**Qué faltaba.** YAML puede contener un hash. No puede compararlo. Nada en el frontmatter nota que el archivo cambió. Las demás herramientas de OKF tratan la entrada de `sources` como una referencia a material externo e ignoran la clave de extensión, como permite la especificación (OKF v0.3 §4.1).
+**Qué faltaba.** YAML puede contener un hash. No puede compararlo. Nada en el frontmatter detecta que el archivo cambió. Las demás herramientas de OKF tratan la entrada de `sources` como una referencia a material externo e ignoran la clave de extensión, como permite la especificación (OKF v0.3 §4.1).
 
 **Qué añadimos.** Un checker que escribimos lee la clave de extensión, calcula el hash de los archivos y hace fallar la ejecución de las pruebas cuando no coinciden. Más tarde encontramos una segunda herramienta que hacía el mismo trabajo con sus propias huellas digitales y fusionamos las dos (véase [un único mecanismo de huella digital](../staleness/one-fingerprint-mechanism.md)). La clave siguió siendo una clave de extensión. Evidencia: una decisión de diseño, no un resultado medido.
 
@@ -64,7 +64,7 @@ version: 1.10       # a number to both: 1.1, not "1.10"
 title: Off switch   # duplicate key: which one wins depends on the parser
 ```
 
-**Qué añadimos.** La implementación rápida rechaza toda entrada que no pueda prometer leer de la misma manera, no imprime nada y devuelve la página a la implementación original. El checker informa de una página cuyo frontmatter no es un mapa YAML como un hallazgo, en lugar de fallar. Evidencia: nos ocurrió.
+**Qué añadimos.** La implementación rápida rechaza toda entrada que no pueda garantizar que lee igual, no imprime nada y devuelve la página a la implementación original. Cuando el frontmatter de una página no es un mapa YAML, el checker lo informa como un hallazgo en lugar de fallar. Evidencia: nos ocurrió.
 
 ## El análisis sintáctico era la mayor parte del costo
 
@@ -72,7 +72,7 @@ title: Off switch   # duplicate key: which one wins depends on the parser
 
 **Qué faltaba.** Una comprobación tardaba de 4,0 a 4,9 segundos, y un perfilador situaba unos 7 de 8,5 segundos en el análisis del YAML. Escribir frontmatter sale barato, pero leerlo a ese tamaño no es gratis.
 
-**Qué añadimos.** Un analizador respaldado por C redujo la comprobación a entre 1,4 y 1,9 segundos, con los mismos resultados en unas 1650 páginas. La herramienta de trazabilidad también guardó en caché los resultados del análisis, con una clave que es el hash del propio texto del frontmatter; en unos 250 documentos, una comprobación sin cambios pasó de 195 ms a 128 ms de tiempo de CPU. Como la clave es el texto, una página editada nunca puede devolver un valor antiguo. Los valores que el formato de la caché no puede contener con exactitud no se guardan en caché. Evidencia: `measured`, una sola vez, en nuestras propias máquinas. Véase [acelerar el checker](../checks/make-the-checker-fast.md).
+**Qué añadimos.** Un analizador implementado en C redujo la comprobación a entre 1,4 y 1,9 segundos, con los mismos resultados en unas 1650 páginas. La herramienta de trazabilidad también guardó en caché los resultados del análisis, con una clave que es el hash del propio texto del frontmatter; en unos 250 documentos, una comprobación sin cambios pasó de 195 ms a 128 ms de tiempo de CPU. Como la clave es el texto, una página editada nunca puede devolver un valor antiguo. Los valores que el formato de la caché no puede contener con exactitud no se guardan en caché. Evidencia: `measured`, una sola vez, en nuestras propias máquinas. Véase [acelerar el checker](../checks/make-the-checker-fast.md).
 
 ## El estilo escrito a mano rompió la reescritura línea a línea
 

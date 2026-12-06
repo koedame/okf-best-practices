@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 504" role="img" aria-labelledby="t d">
 <title id="t">三类读者，同一个文件</title>
-<desc id="d">一个 OKF 文件有三类读者。工具解析 frontmatter，检查键、type、链接和哈希，但不评判页面的含义。LLM 智能体根据 index 条目中的描述选择页面，起草和更新页面，并评判被标记的页面，但不记录评审，也不决定什么会阻断工作。人阅读正文，设定意图和约定，评审表述意图的文档，并对展示出的问题作出决定，但不会在每次更改后重读每个页面。</desc>
+<desc id="d">同一个 OKF 文件有三类读者。工具解析 frontmatter，检查键、type、链接和哈希，但不评判页面的含义。LLM 智能体根据 index 条目中的描述选择页面，起草和更新页面，评判被标记的页面，但不记录评审，也不决定什么情况下阻断工作。人读正文，设定意图和约定，评审表述意图的文档，对展示出来的问题作出决定，但不必在每次修改后重读所有页面。</desc>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
@@ -54,7 +54,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text x="528" y="204">评判被标记的页面</text>
 <text class="b m" x="528" y="238">不交给它的</text>
 <text class="m" x="528" y="260">记录评审，</text>
-<text class="m" x="528" y="282">决定什么会阻断</text>
+<text class="m" x="528" y="282">决定何时阻断</text>
 <path class="ar" d="M512 172H468" marker-end="url(#ah)"/>
 
 <!-- people -->
@@ -66,7 +66,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text x="152" y="448">评审表述意图的文档</text>
 <text x="152" y="470">对展示出的问题作决定</text>
 <text class="b m" x="392" y="426">不交给它的</text>
-<text class="m" x="392" y="448">每次更改后</text>
-<text class="m" x="392" y="470">重读每个页面</text>
+<text class="m" x="392" y="448">每次修改后</text>
+<text class="m" x="392" y="470">重读所有页面</text>
 <path class="ar" d="M360 344V294" marker-end="url(#ah)"/>
 </svg>

@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: Dar a cada registro de decisión una sección con lo que no se verificó
-description: Una decisión descansa en supuestos, y quien lee no puede ver cuáles se comprobaron. Enumerar cada uno con cómo se comprobó y el resultado, o con el motivo de seguir adelante sin comprobarlo y qué haría volver a mirarlo, y dejar que un checker rechace los elementos que no tengan ninguna de las dos cosas.
+description: Una decisión descansa en supuestos, y quien lee no puede ver cuáles se comprobaron. Enumerar cada uno con cómo se comprobó y el resultado, o con el motivo para seguir adelante sin comprobarlo y qué obligaría a revisarlo, y dejar que un checker rechace los elementos que no tengan ninguna de las dos cosas.
 tags: [decisions, review, people, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
@@ -39,7 +39,7 @@ La plantilla tiene una sección titulada «What we did not verify» (lo que no v
   - What would make us check: the export's run time passes one hour, or the report starts failing on missing data.
 ```
 
-### Antes de escribir, comprobar lo que es barato de comprobar
+### Antes de escribir, comprobar lo que cuesta poco comprobar
 
 Si un supuesto se puede comprobar en pocos minutos, quien escribe lo comprueba antes de redactar el registro: lee las condiciones, hace las cuentas, ejecuta una prueba breve. La forma «no comprobado» es para los supuestos que cuesta comprobar, no para los que nadie intentó.
 
@@ -62,11 +62,11 @@ decisions/0042-nightly-export.md: "What we did not verify", item 2:
 
 Los registros de decisión escritos antes de que existiera la sección quedan exentos, y también la propia plantilla. No volvimos atrás para añadir la sección a los registros antiguos. Escribirla a posteriori registraría lo que creemos ahora, no lo que sabíamos cuando se decidió. Véase [no aplicar reglas nuevas con carácter retroactivo](../checks/dont-apply-new-rules-retroactively.md).
 
-## Qué cuesta y cuándo no hacerlo
+## Qué cuesta y cuándo no conviene hacerlo
 
 - **Tiempo de redacción.** Cada elemento ocupa dos o tres líneas, y pensar en los elementos es el verdadero trabajo.
 - **Presión por rellenar.** Una sección obligatoria puede llenarse de preocupaciones triviales. El checker ve la forma, no la importancia; sigue haciendo falta que un revisor la lea.
-- **No hace verdadero un registro.** «How we checked» es el relato de quien escribe. Hace visibles las afirmaciones y más fáciles de cuestionar; no las demuestra.
+- **No hace que el registro sea cierto.** «How we checked» es el relato de quien escribe. Hace visibles las afirmaciones y más fáciles de cuestionar; no las demuestra.
 
 Conviene omitirla en los registros que no deciden nada arriesgado, como las convenciones de nombres. Conviene usarla siempre que una decisión dependa de un hecho externo: un precio, un límite, una licencia, el comportamiento de un servicio.
 
@@ -76,4 +76,4 @@ Cuando una decisión posterior sustituye a esta, conviene conservar este registr
 
 ## Cómo lo sabemos
 
-`reasoned`. La sección de la plantilla y el checker están en uso en los registros de decisión nuevos. No hemos contado con qué frecuencia un elemento de esta sección resultó importante más tarde.
+Nivel de evidencia: `reasoned`. La sección de la plantilla y el checker están en uso en los registros de decisión nuevos. No hemos medido con qué frecuencia un elemento de esta sección resultó importante más tarde.

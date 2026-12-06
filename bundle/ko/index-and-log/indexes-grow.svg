@@ -31,6 +31,6 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <rect x="200" y="236" width="400" height="24" rx="3" fill="#2563eb"/>
 <text class="v" x="610" y="253">≈1,000</text>
 
-<text class="s" x="24" y="318">예상한 지 약 2주 반 뒤에 센 값입니다.</text>
+<text class="s" x="24" y="318">예상한 지 약 2주 반 뒤에 집계한 값입니다.</text>
 <text class="s" x="24" y="338">제목과 빈 줄을 포함한 수치입니다.</text>
 </svg>

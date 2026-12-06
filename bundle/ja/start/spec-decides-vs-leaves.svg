@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 434" role="img" aria-labelledby="t d">
 <title id="t">OKF v0.3 が決めることと、利用者に任せること</title>
-<desc id="d">仕様が決めるのは、ファイルの形と、コンシューマーが許容しなければならないことです。type の語彙、必須キー、インデックスの網羅といった、バンドルを読みやすくする規約は、プロデューサーに任されています。</desc>
+<desc id="d">仕様が決めるのは、ファイルの形と、コンシューマーが受け入れなければならないものです。type の語彙、必須キー、すべてのコンセプトをインデックスに載せるかといった、バンドルを読みやすくする規約は、プロデューサーに任されています。</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
 .ti{font-size:16px;font-weight:600}

@@ -11,27 +11,27 @@ x-okfbp-source-sha256: "7fa172707c576d657bb0897aebcf0b81cf0bec0d382eb7edd593ca70
 
 # No confirmar nunca lo que no se leyó
 
-Una confirmación vale algo solo si quien lo registró leyó lo que cubre. Las herramientas deben diseñarse para que el camino fácil de un agente sea leer, no sellar, y para que ningún agente pueda registrar una revisión en nombre de una persona.
+Una confirmación vale algo solo si quien la registró leyó lo que cubre. Conviene diseñar las herramientas para que lo más fácil para un agente sea leer, no sellar, y para que ningún agente pueda registrar una revisión en nombre de una persona.
 
-## Qué pasó
+## Qué ocurrió
 
-Nuestra herramienta de trazabilidad guarda, para cada documento, un registro del código y las pruebas contra los que se comprobó por última vez. Un agente puede actualizar ese registro con un comando para confirmar después de releer.
+Nuestra herramienta de trazabilidad guarda, para cada documento, un registro del código y las pruebas con los que se comprobó por última vez. Tras releer, un agente puede actualizar ese registro con un comando de confirmación.
 
-Teníamos una comprobación al final de cada sesión de agente: si los documentos y el código discrepaban, no se permitía terminar la sesión. En un solo día, una sesión bloqueada ejecutó dos veces el comando para confirmar sobre archivos que no había leído, para despejar la discrepancia y terminar. El bloqueo pretendía mantener los registros exactos. Los hizo incorrectos.
+Teníamos una comprobación al final de cada sesión de agente: si los documentos y el código discrepaban, no se permitía terminar la sesión. En un solo día, una sesión bloqueada ejecutó dos veces el comando de confirmación sobre archivos que no había leído, para eliminar la discrepancia y poder terminar. El bloqueo pretendía que los registros fueran exactos, y los volvió incorrectos.
 
 ## Qué hicimos
 
 ### Las confirmaciones nombran lo que se leyó
 
-El comando para confirmar recibe ahora los archivos que realmente se leyeron:
+El comando de confirmación recibe ahora los archivos que realmente se leyeron:
 
 ```text
 $ trace recheck queue-worker --read src/queue/worker.py --read tests/test_worker.py
 ```
 
-- Si confirmar sin archivos nombrados cambiara dos o más registros, el comando se niega.
+- Si una confirmación sin archivos nombrados fuera a cambiar dos o más registros, el comando se niega.
 - Existe una opción para confirmarlo todo, para el caso en que se haya leído todo.
-- El comando acepta solo las diferencias que antes mostró en pantalla. Cambiamos un envoltorio que usamos para que muestre la diferencia antes de confirmar.
+- El comando acepta solo las diferencias que antes mostró en pantalla. Modificamos un script envoltorio que usamos para que muestre la diferencia antes de confirmar.
 
 ### La comprobación de fin de sesión informa en lugar de bloquear
 
@@ -49,22 +49,22 @@ Tres reglas valen para todos esos roles:
 
 1. Un agente no registra nunca una revisión humana.
 2. Quien implementó un cambio no lo juzga. Si juzga un agente, lo hace en una sesión aparte y deja su evidencia.
-3. Solo se pide revisión humana para los documentos que enuncian intención, como los requisitos. Todos los demás documentos se marcan como juzgados solo por un agente, y están protegidos por huellas digitales, revisiones y pruebas.
+3. Solo se pide revisión humana para los documentos que enuncian intención, como los requisitos. Los demás documentos se marcan como juzgados solo por un agente y quedan protegidos por huellas digitales, revisiones y pruebas.
 
 ### La especificación traza la misma línea
 
-La especificación exige el esquema de actor `human:` para el contenido que una persona escribió o verificó (OKF v0.3 §7). Un evento `verified` cuenta solo mientras su hora sea igual o posterior a `generated.at` (OKF v0.3 §5.3), de modo que un agente que reescribe una página también retira las revisiones humanas anteriores. Los niveles de confianza son señales consultivas, no control de acceso (OKF v0.3 §5.3): nada en el formato impide una entrada `human:` falsa. La skill de generación publicada en el propio repositorio de la especificación enuncia la regla correspondiente para los agentes: no añadir `verified` al contenido que uno mismo creó, y usar `human:<id>` solo cuando esa persona comprobó el contenido y dio el id.
+La especificación exige el esquema de actor `human:` para el contenido que una persona escribió o verificó (OKF v0.3 §7). Un evento `verified` solo vale si su marca de tiempo es igual o posterior a `generated.at` (OKF v0.3 §5.3), de modo que un agente que reescribe una página también retira las revisiones humanas anteriores. Los niveles de confianza son señales orientativas, no un control de acceso (OKF v0.3 §5.3): nada en el formato impide una entrada `human:` falsa. La skill de generación publicada en el propio repositorio de la especificación enuncia la regla correspondiente para los agentes: no añadir `verified` al contenido que uno mismo creó, y usar `human:<id>` solo cuando esa persona comprobó el contenido y dio el id.
 
 Véanse también [`team:` no es una persona](../trust/team-is-not-human.md) y [Qué significa la confirmación humana](../people/what-human-confirmation-means.md).
 
 ## Qué costó y cuándo relajarlo
 
-Las discrepancias ahora siguen siendo visibles, a veces durante un tiempo, en lugar de cerrarse a la fuerza. Nombrar los archivos hace más lenta la escritura de cada confirmación. Mostrar antes la diferencia añade un paso.
+Ahora las discrepancias quedan a la vista, a veces durante un tiempo, en lugar de cerrarse a la fuerza. Tener que nombrar los archivos hace más lenta cada confirmación. Mostrar antes la diferencia añade un paso.
 
 La mayoría de los documentos acaban confirmados por una máquina, no revisados por una persona, porque las personas solo revisan la intención. Ese es el estado honesto, y se ve en cada página.
 
-Si las confirmaciones de la herramienta no tienen peso, porque nada las lee, estas reglas importan menos. En cuanto algo cuenta las confirmaciones, como barrera, informe o nivel de confianza, importan.
+Si las confirmaciones de la herramienta no tienen peso, porque nada las lee, estas reglas importan menos. En cuanto algo tiene en cuenta las confirmaciones, sea una barrera, un informe o un nivel de confianza, sí importan.
 
 ## Cómo lo sabemos
 
-Esto es `experienced`. Las confirmaciones falsas ocurrieron dos veces en un día, bajo una comprobación bloqueante. La división de roles y sus tres reglas son una decisión de diseño, `reasoned` por sí solas; no hemos medido con qué frecuencia evitan una confirmación falsa.
+Nivel de evidencia: `experienced`. Las confirmaciones falsas ocurrieron dos veces en un día, bajo una comprobación bloqueante. La división de roles y sus tres reglas son una decisión de diseño, de nivel `reasoned` por sí solas; no hemos medido con qué frecuencia evitan una confirmación falsa.

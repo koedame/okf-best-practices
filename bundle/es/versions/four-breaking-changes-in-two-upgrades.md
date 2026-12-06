@@ -11,9 +11,9 @@ x-okfbp-source-sha256: "0f476f4e85b88b4e626a5ed1cf8312125ddcf5bb9860caeefa0562cc
 
 # Cuatro cambios importantes en dos actualizaciones
 
-OKF no ha llegado a la 1.0. Pasó de la v0.1 a la v0.3, y cada actualización rompió dos cosas. Quien lo adopte ahora debería prever la próxima ruptura: limitar el frontmatter a las claves que no han cambiado, y registrar qué versión se sigue, y qué texto de ella.
+OKF no ha llegado a la 1.0. Pasó de la v0.1 a la v0.3, y cada actualización rompió dos cosas. Quien lo adopte ahora debería prever la próxima ruptura: limitar el frontmatter a las claves que no han cambiado, y registrar qué versión se sigue y qué texto concreto de ella.
 
-## Qué pasó
+## Qué ocurrió
 
 ![OKF hizo cuatro cambios importantes en dos actualizaciones antes de la 1.0, dos en cada una.](okf-version-timeline.svg)
 
@@ -32,7 +32,7 @@ Las propias listas de cambios de la especificación nombran los cambios importan
 
 De la v0.2 a la v0.3 (OKF v0.3 §13.1):
 
-3. **Un campo de ruta sin `/` inicial se resuelve desde el directorio del archivo que lo contiene.** Una ruta sin más escrita desde la raíz del bundle, como hacían los ejemplos de la v0.2, ya no se resuelve. Para los bundles que declaran 0.2 o anterior, o ninguna versión, un consumidor puede probar la raíz del bundle como alternativa (OKF v0.3 §6.2).
+3. **Un campo de ruta sin `/` inicial se resuelve desde el directorio del archivo que lo contiene.** Una ruta escrita sin más desde la raíz del bundle, como hacían los ejemplos de la v0.2, ya no se resuelve. Para los bundles que declaran 0.2 o anterior, o ninguna versión, un consumidor puede probar la raíz del bundle como alternativa (OKF v0.3 §6.2).
 
    ```yaml
    # in the file guides/deploy.md
@@ -46,7 +46,7 @@ De la v0.2 a la v0.3 (OKF v0.3 §13.1):
 
 La v0.3 también añadió `superseded_by`, `title`, `description` y `license` en el índice de la raíz del bundle, y reglas para las claves de extensión `x-` (OKF v0.3 §13.3). Aclaró varias reglas sin romperlas, entre ellas el formato de la marca de tiempo y cómo se resuelven los enlaces y las rutas (OKF v0.3 §13.2).
 
-Nada de esto rompe las reglas. Antes de la 1.0, una versión menor puede contener cambios importantes, siempre que la sección de cambios enumere cada uno (OKF v0.3 §12). La especificación no dice cuándo llegará la 1.0 ni qué exigirá.
+Nada de esto incumple las reglas. Antes de la 1.0, una versión menor puede contener cambios importantes, siempre que la sección de cambios enumere cada uno (OKF v0.3 §12). La especificación no dice cuándo llegará la 1.0 ni qué exigirá.
 
 ## Qué hicimos
 
@@ -55,7 +55,7 @@ Algunos de nuestros bundles estaban escritos para la v0.2, y los pasamos a la v0
 - **Fijamos la versión.** El `index.md` de la raíz de cada bundle declara `okf_version: "0.3"`, y nuestro checker falla si el valor es otro. Subirla es un cambio deliberado.
 - **Limitamos el frontmatter a tres claves.** Nuestras páginas llevan `type`, `title` y `description`. Ninguno de los cuatro cambios importantes las tocó, así que la mayoría de las páginas no necesitaron ninguna edición al cambiar la versión.
 - **Releímos el vocabulario en cada actualización.** Cuando sube la versión, revisamos nuestra lista de tipos y las claves obligatorias frente al texto nuevo.
-- **Registramos el commit, no solo el número de versión.** El día en que la v0.3 perdió su etiqueta de borrador, también se eliminó del texto la frase que define palabras clave como MUST y SHOULD. La especificación dice que, una vez publicada una versión, un cambio en su texto normativo exige una versión nueva (OKF v0.3 §12). No se explicó si esa edición cuenta. Registrar el commit que se leyó permite responder esa pregunta más adelante.
+- **Registramos el commit, no solo el número de versión.** El día en que la v0.3 perdió su etiqueta de borrador, también se eliminó del texto la frase que define palabras clave como MUST y SHOULD. La especificación dice que, una vez publicada una versión, un cambio en su texto normativo exige una versión nueva (OKF v0.3 §12). No se aclaró si esa edición cuenta como tal. Registrar el commit que se leyó permite responder esa pregunta más adelante.
 
 ```yaml
 # bundle-root index.md
@@ -68,10 +68,10 @@ description: How our services are deployed, monitored and recovered.
 
 ## Qué cuesta y cuándo importa menos
 
-La inestabilidad fue una de las razones por las que al principio decidimos no adoptar: el costo de seguir el formato llegó antes que cualquier beneficio medido (véase [Medir antes de adoptar](../adopt/measure-before-you-adopt.md)). Cada actualización cuesta una revisión del vocabulario, del checker y de cualquier página que use campos de ruta o verificaciones.
+La inestabilidad fue una de las razones por las que al principio decidimos no adoptar OKF: el costo de seguir el formato llegó antes que cualquier beneficio medido (véase [Medir antes de adoptar](../adopt/measure-before-you-adopt.md)). Cada actualización cuesta una revisión del vocabulario, del checker y de cualquier página que use campos de ruta o verificaciones.
 
-Si las páginas usan solo `type`, `title` y `description`, los cuatro cambios no las habrían tocado. Las rupturas afectaron a `sources`, a los campos de ruta y a los niveles de confianza. Cuantos más de esos se usen, más cuesta cada actualización.
+Si las páginas usaran solo `type`, `title` y `description`, los cuatro cambios no las habrían tocado. Las rupturas afectaron a `sources`, a los campos de ruta y a los niveles de confianza. Cuantos más de esos campos se usen, más cuesta cada actualización.
 
 ## Cómo lo sabemos
 
-Esto es `experienced`. Pasamos nuestros propios bundles de la v0.2 a la v0.3. La lista de cuatro cambios está tomada de las secciones de cambios de la especificación (OKF v0.3 Appendix B.1 y §13.1), no de un recuento propio. Las fechas de la v0.3 proceden del historial público de commits del repositorio de la especificación.
+Nivel de evidencia: `experienced`. Pasamos nuestros propios bundles de la v0.2 a la v0.3. La lista de cuatro cambios está tomada de las secciones de cambios de la especificación (OKF v0.3 Appendix B.1 y §13.1), no de un recuento propio. Las fechas de la v0.3 proceden del historial público de commits del repositorio de la especificación.

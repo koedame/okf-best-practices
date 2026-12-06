@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 482" role="img" aria-labelledby="t d">
 <title id="t">五天内从“不采用”到“采用”</title>
-<desc id="d">把理由分开之后，我们因过时检测和回答准确率没有达到阈值而拒绝了 OKF，五天之后又因统一的形态和可读的 index 而采用它，并为每项测量到的代价各找了一个补救办法。</desc>
+<desc id="d">把理由分开来看：过时检测和回答准确率没有达到阈值，我们因此拒绝了 OKF；五天后，又因统一的格式和可读的 index 采用了它，并为测量到的每项代价各找了一个补救办法。</desc>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
@@ -19,23 +19,23 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text class="b" x="40" y="171">未达到</text>
 <rect x="24" y="202" width="340" height="110" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
 <text class="b" x="40" y="221">更好的智能体回答</text>
-<text class="" x="40" y="245">每个条件都答对 23/24</text>
+<text class="" x="40" y="245">三个条件都答对 23/24</text>
 <text class="" x="40" y="269">需要多答对 3 题</text>
 <text class="b" x="40" y="293">未达到</text>
 <rect x="440" y="163" width="256" height="66" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
 <text class="b" x="568.0" y="184" text-anchor="middle">不采用 OKF</text>
-<text class="" x="568.0" y="208" text-anchor="middle">记录了 3 项代价</text>
+<text class="" x="568.0" y="208" text-anchor="middle">记下 3 项代价</text>
 <path class="ar" d="M366 135 H400 V184 H436" marker-end="url(#ah)"/>
 <path class="ar" d="M366 257 H400 V208 H436" marker-end="url(#ah)"/>
 <line x1="24" y1="338" x2="696" y2="338" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text class="b m" x="24" y="356">五天之后：新的期望</text>
+<text class="b m" x="24" y="356">五天后：新的期望</text>
 <rect x="24" y="376" width="340" height="86" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-<text class="b" x="40" y="395">统一的形态，可读的 index</text>
-<text class="" x="40" y="419">没有测量：根据</text>
-<text class="" x="40" y="443">一个已转换的 bundle 判断</text>
+<text class="b" x="40" y="395">统一的格式，可读的 index</text>
+<text class="" x="40" y="419">未测量：依据一个转换好的</text>
+<text class="" x="40" y="443">bundle 作出的判断</text>
 <rect x="440" y="386" width="256" height="66" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
 <text class="b" x="568.0" y="407" text-anchor="middle">采用 OKF</text>
-<text class="" x="568.0" y="431" text-anchor="middle">每项代价一个补救办法</text>
+<text class="" x="568.0" y="431" text-anchor="middle">每项代价各有补救办法</text>
 <line class="ar" x1="366" y1="419" x2="436" y2="419" marker-end="url(#ah)"/>
 <line class="ar" x1="568" y1="231" x2="568" y2="382" marker-end="url(#ah)"/>
 <text class="m" x="580" y="286">这 3 项代价</text>

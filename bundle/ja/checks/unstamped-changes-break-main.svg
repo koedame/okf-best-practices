@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" role="img" aria-labelledby="t d">
 <title id="t">main ブランチが赤かった時間</title>
-<desc id="d">スタンプのない 2 つのコミットで、全体のテストの実行はすべて約 2.5 時間赤いままでした。赤は偶然に解消しました。無関係な変更がページをスタンプしたためです。対策として、チェックを push するステップに移しました。</desc>
+<desc id="d">スタンプのない 2 つのコミットで、全体のテストの実行はすべて約 2.5 時間赤いままでした。赤は偶然解消しました。無関係な変更がページにスタンプを押したためです。対策として、チェックを push するステップに移しました。</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
 .h{font-size:16px;font-weight:600}
@@ -30,7 +30,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text class="v" x="500" y="220" text-anchor="middle">≈2.5 h</text>
 
 <!-- end event -->
-<text x="500" y="248" text-anchor="middle">無関係な変更がページをスタンプし、</text>
+<text x="500" y="248" text-anchor="middle">無関係な変更がページにスタンプを押し、</text>
 <text x="500" y="268" text-anchor="middle">テストが偶然また通る</text>
 
 <!-- fix -->

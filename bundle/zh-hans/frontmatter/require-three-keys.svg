@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 396" role="img" aria-labelledby="t d">
 <title id="t">我们要求的三个键</title>
-<desc id="d">规范只要求 type。我们还要求 title 和 description，因为 index 的每一行都由它们构成；tags 仍是可选的。</desc>
+<desc id="d">规范只要求 type。我们还要求 title 和 description，因为 index 的每一行都由它们组成；tags 仍是可选的。</desc>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
@@ -25,6 +25,6 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text class="m" x="440" y="216">可选</text>
 <path d="M636 165 H680 V292" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#ah)"/>
 <rect x="16" y="296" width="688" height="80" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
-<text class="m" x="32" y="322">index 的每一行由 title 和 description 构成</text>
+<text class="m" x="32" y="322">index 的每一行由 title 和 description 组成</text>
 <text x="32" y="350">* [Rotate the signing key](rotate-keys.md) - Replace the signing key every 90 days…</text>
 </svg>

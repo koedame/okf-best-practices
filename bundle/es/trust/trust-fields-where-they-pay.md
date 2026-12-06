@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: Poner los campos de confianza solo en las páginas que deben mantenerse al día con una fuente
-description: Añadir sources y un hash del contenido a todas las páginas (unas 215) no encontró nada que el historial de versiones no encontrara ya, y de una muestra aleatoria de 40 advertencias, 36 no necesitaban ninguna corrección. Conservamos sources, generated y verified en un solo bundle de 17 páginas de diseño que siguen 11 archivos de configuración, y una prueba falla cuando uno de esos archivos cambia y su página no.
+description: Al añadir sources y un hash del contenido a todas las páginas (unas 215) no encontramos nada que el historial de versiones no detectara ya, y de una muestra aleatoria de 40 advertencias, 36 no necesitaban ninguna corrección. Conservamos sources, generated y verified en un solo bundle de 17 páginas de diseño que siguen 11 archivos de configuración, y una prueba falla cuando uno de esos archivos cambia y su página no.
 tags: [trust, sources, staleness, measurement]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
@@ -33,12 +33,12 @@ Queríamos saber cuándo una guía práctica se queda atrás respecto de los scr
 
 Lo probamos con unos cinco meses de historial (unos 2200 commits). Añadir `sources` con un hash a todas las páginas supuso tocar unas 215 páginas y añadir unas 3800 líneas de frontmatter. El resultado:
 
-- Un detector que tomaba la última edición de cada página del historial de versiones y sus dependencias de las rutas de archivo del cuerpo produjo los mismos candidatos. Los hashes del frontmatter no aportaron nada que no encontrara ya.
+- Un detector que tomaba del historial de versiones la última edición de cada página, y del cuerpo las rutas de archivo como dependencias, produjo los mismos candidatos. Los hashes del frontmatter no aportaron nada que el detector no encontrara ya.
 - De unas 1900 advertencias, leímos una muestra aleatoria de 40. Cuatro (10 %) apuntaban a un texto que se había quedado incorrecto o incompleto. El otro 90 % no necesitaba ninguna corrección.
 
 Por eso no añadimos campos de confianza a esas páginas.
 
-Pocos días después tuvimos el problema contrario en otro lugar. Mientras se movían servicios entre máquinas, en cada uno de tres cambios se pasó por alto un ajuste o un registro que otro componente leía, porque nada mostraba en un solo sitio qué estado vivía dónde y quién lo leía. Aquí sí valía la pena pagar un enlace estrecho y exigido entre la página y el archivo.
+Pocos días después tuvimos el problema contrario en otro lugar. Mientras se movían servicios entre máquinas, en cada uno de tres cambios se pasó por alto un ajuste o un registro que otro componente leía, porque nada mostraba en un solo sitio qué estado vivía dónde y quién lo leía. Aquí sí compensaba asumir el costo de un enlace estricto y obligatorio entre la página y el archivo.
 
 ## Qué hicimos
 
@@ -64,16 +64,16 @@ Dos reglas lo hacen funcionar:
 - **Todo archivo de configuración de una lista fija de 11 debe aparecer en los `sources` de alguna página.** Un archivo estructural nuevo sin página hace fallar la prueba.
 - **Cuando cambia un archivo de la lista y el hash de su página no coincide, falla la batería completa de pruebas.** La corrección consiste en volver a leer la página, corregirla, registrarla con nuestro comando de sellado y añadir una línea a `log.md`.
 
-![Los campos de confianza fueron solo adonde un desajuste debe detener el trabajo.](trust-fields-where-they-pay.svg)
+![Los campos de confianza se pusieron solo donde un desajuste debe detener el trabajo.](trust-fields-where-they-pay.svg)
 
 Todos los demás bundles llevan `type`, `title` y `description`, y ningún campo de confianza. Su contenido desactualizado se detecta a partir del historial de versiones; véase [Dejar stale_after vacío salvo que la fecha de revisión sea real](stale-after-or-history.md).
 
 ## Qué cuesta y cuándo no conviene hacerlo
 
 - Un cambio solo en un comentario de un archivo de la lista también hace fallar la prueba. Entonces hay que volver a leer la página y sellarla. Lo aceptamos: volver a leer 1 de 17 páginas es barato, y queríamos «siempre» en lugar de «casi siempre».
-- Las páginas sin hashes no pueden comprobarse por sí solas. Si se entrega una sola página a otra organización o herramienta sin acceso al historial, no lleva ninguna prueba de que esté al día. Si surge esa necesidad, conviene añadir `sources` con un hash a esas páginas.
+- Las páginas sin hashes no pueden comprobarse por sí solas. Si se entrega una sola página a otra organización o herramienta sin acceso al historial, nada en ella demuestra que esté al día. Si surge esa necesidad, conviene añadir `sources` con un hash a esas páginas.
 - Si las páginas no están en control de versiones, el historial no puede sustituir a los campos, y la comparación anterior no se aplica.
 
 ## Cómo lo sabemos
 
-`measured`, una sola vez: una reproducción de unos 2200 commits a lo largo de unos cinco meses, unas 215 páginas y una muestra aleatoria de 40 advertencias. Las páginas seguían OKF v0.2 en aquel momento. Las reglas del bundle de diseño son `experienced`: están en vigor desde entonces, y la prueba falla cuando cambia un archivo de la lista. Los resultados de cada equipo dependerán de cuántas de sus páginas repiten el contenido de archivos que cambian a menudo.
+Nivel de evidencia: `measured`, en una sola ocasión: una reproducción de unos 2200 commits a lo largo de unos cinco meses, unas 215 páginas y una muestra aleatoria de 40 advertencias. Las páginas seguían OKF v0.2 en aquel momento. Las reglas del bundle de diseño tienen nivel `experienced`: están en vigor desde entonces, y la prueba falla cuando cambia un archivo de la lista. Los resultados de cada equipo dependerán de cuántas de sus páginas repiten el contenido de archivos que cambian a menudo.

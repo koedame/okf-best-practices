@@ -31,13 +31,13 @@ Contamos todos los archivos `.md` de todos los bundles, incluidos `index.md` y `
 | Cuatro bundles pequeños | unos 80 en total |
 | Todo lo demás | unos 750 |
 
-Cuando decidimos pasar a OKF nuestras carpetas principales de documentación, unas 360 de sus páginas no tenían frontmatter. Otros almacenes, entre ellos el de las fichas de referencia, se convirtieron más tarde de la misma manera.
+Cuando decidimos pasar a OKF nuestros directorios principales de documentación, unas 360 de sus páginas no tenían frontmatter. Otros almacenes, entre ellos el de las fichas de referencia, se convirtieron más tarde de la misma manera.
 
 ## Qué creció con el tamaño
 
 ### El tiempo de ejecución del checker
 
-Un checker que escribimos lee el frontmatter de todas las páginas y comprueba su forma y su accesibilidad. Con unas 1700 páginas tardaba de 4,0 a 4,9 segundos por ejecución. Eso sería tolerable una vez al día. No lo era porque se llamaba con frecuencia: en un recuento de los comandos de shell que ejecutaron nuestros agentes, unos 660 de unos 54 000 eran este checker. La mayor parte del tiempo se iba en analizar YAML. Lo redujimos a entre 1,4 y 1,9 segundos con un analizador más rápido y leyendo cada página una sola vez; después guardamos en caché los resultados del análisis y, más tarde, reescribimos el checker en un lenguaje compilado. Véase [acelerar el checker](../checks/make-the-checker-fast.md).
+Un checker propio lee el frontmatter de todas las páginas y comprueba su forma y que todas sean alcanzables. Con unas 1700 páginas tardaba de 4,0 a 4,9 segundos por ejecución. Eso sería tolerable una vez al día. No lo era porque se llamaba con frecuencia: en un recuento de los comandos de shell que ejecutaron nuestros agentes, unos 660 de unos 54 000 eran este checker. La mayor parte del tiempo se iba en analizar YAML. Lo redujimos a entre 1,4 y 1,9 segundos con un analizador más rápido y leyendo cada página una sola vez; después guardamos en caché los resultados del análisis y, más tarde, reescribimos el checker en un lenguaje compilado. Véase [acelerar el checker](../checks/make-the-checker-fast.md).
 
 En otro bundle, de unos 1300 documentos, la causa de la lentitud fue distinta: no leer archivos, sino recalcular resultados en cada llamada. Véase [recalcular, no leer](recomputation-not-reading.md).
 
@@ -51,7 +51,7 @@ Cuantos más archivos llevan frontmatter, más herramientas lo encuentran. Tres 
 
 - Una comprobación de tamaño que limitaba el número de líneas de una página de entrada contaba el frontmatter como contenido.
 - Las páginas enviadas a una wiki mostraban el frontmatter como texto. Véase [el frontmatter rompe las exportaciones](../adopt/frontmatter-breaks-exports.md).
-- Un benchmark cuyos textos de tareas estaban fijados por un hash de su contenido habría cambiado si añadíamos frontmatter, así que esos archivos quedan fuera: figuran, con su motivo, en una tabla de exclusiones. Véase [las exclusiones necesitan motivos](../adopt/exclusions-need-reasons.md).
+- Un benchmark cuyos textos de tareas estaban fijados por un hash de su contenido habría cambiado si les hubiéramos añadido frontmatter, así que esos archivos quedan fuera: figuran, con su motivo, en una tabla de exclusiones. Véase [las exclusiones necesitan motivos](../adopt/exclusions-need-reasons.md).
 
 ## Qué lo mantuvo manejable
 
@@ -59,7 +59,7 @@ Cuantos más archivos llevan frontmatter, más herramientas lo encuentran. Tres 
 
 **Un único recorrido por todos los bundles.** El checker recorre el árbol una sola vez y comprueba todos los bundles en esa pasada, en lugar de una vez por bundle. Los resultados del análisis se guardan en caché según el contenido del archivo, de modo que una página sin cambios no se vuelve a analizar.
 
-**Comprobaciones acotadas a donde rinden.** Las comprobaciones que necesitan frontmatter adicional, como los hashes de contenido, se ejecutan solo en las pocas páginas que lo llevan, no en las 3000. Véase [acotar las comprobaciones](../checks/scope-checks-narrowly.md).
+**Comprobaciones limitadas a donde aportan algo.** Las comprobaciones que necesitan frontmatter adicional, como los hashes de contenido, se ejecutan solo en las pocas páginas que lo llevan, no en las 3000. Véase [acotar las comprobaciones](../checks/scope-checks-narrowly.md).
 
 ## Qué no cambió
 
@@ -67,4 +67,4 @@ El validador de referencia no informó de ningún error al ejecutarlo sobre nues
 
 ## Cómo lo sabemos
 
-`measured`: un recuento de archivos `.md` en todos los bundles; tiempos de ejecución del checker medidos antes y después de cada cambio, con unas 1700 páginas; recuentos de llamadas tomados de un recuento de comandos de shell de los agentes. Las demás observaciones nos ocurrieron y no se contaron.
+Nivel de evidencia: `measured`. Se basa en un recuento de archivos `.md` en todos los bundles, en tiempos de ejecución del checker medidos antes y después de cada cambio, con unas 1700 páginas, y en recuentos de llamadas tomados de un recuento de los comandos de shell de los agentes. Las demás observaciones las vivimos, pero no las medimos.

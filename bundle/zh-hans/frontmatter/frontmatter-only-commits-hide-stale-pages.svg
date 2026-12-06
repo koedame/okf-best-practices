@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" role="img" aria-labelledby="t d">
 <title id="t">为什么只改 frontmatter 的提交会隐藏过时页面</title>
-<desc id="d">按最后一次提交确定日期时，迁移后的页面看起来比它所描述的代码更新，于是从候选列表中消失。按最后一次正文修改确定日期时，页面仍然比代码旧，迁移之后仍是候选。</desc>
+<desc id="d">按最后一次提交确定日期时，迁移后的页面看起来比它所描述的代码更新，于是从候选列表中消失。按最后一次修改正文的提交确定日期时，页面仍然比代码旧，迁移之后仍是候选。</desc>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}

@@ -13,11 +13,11 @@ x-okfbp-source-sha256: "a411500e5fba9ac5214b08f38e98dd2e1ae2e9e7d25be75faa9cdf5f
 
 Subir `okf_version` actualiza una sola clave. Las frases de otros lugares que nombran la versión no se actualizan con ella. Hay que encontrarlas en el mismo cambio.
 
-## Qué pasó
+## Qué ocurrió
 
 Pasamos uno de nuestros bundles de OKF v0.2 a v0.3. La herramienta que lo mantiene también avanzó muchas versiones menores en el mismo paso. El frontmatter y el `okf_version` de la raíz del bundle los actualizó la migración.
 
-Una página del bundle, una revisión de las licencias y condiciones de las que depende el proyecto, decía en texto corriente: «Documents use OKF (Open Knowledge Format v0.2).» Nada de la migración la tocó. Necesitaba su propia edición, y quien la leyera habría recibido de otro modo la versión equivocada.
+Una página del bundle, una revisión de las licencias y condiciones de las que depende el proyecto, decía en texto corriente: «Documents use OKF (Open Knowledge Format v0.2).» La migración no la tocó en absoluto. Había que editarla aparte; si no, quien la leyera se habría quedado con la versión equivocada.
 
 ## Qué hicimos
 
@@ -39,10 +39,10 @@ Siempre que se pueda, conviene declarar la versión en un solo lugar y remitir a
 
 La búsqueda lleva segundos. El patrón anterior detecta «OKF v0.2», «OKF 0.2» y «OKF (Open Knowledge Format v0.2)», sin distinguir mayúsculas de minúsculas. No detecta «Open Knowledge Format v0.2» escrito sin la abreviatura; conviene añadir un segundo patrón si las páginas usan solo el nombre completo. Tampoco detectará una versión declarada sin el nombre cerca, como «las reglas 0.2».
 
-Si las páginas nunca declaran la versión en el texto, no hay nada que encontrar. El mismo error se aplica a cualquier número de versión en un texto, como el de una herramienta o el de una API, siempre que otra cosa contenga el valor de referencia.
+Si las páginas nunca declaran la versión en el texto, no hay nada que encontrar. El mismo error puede darse con cualquier número de versión escrito en un texto, como el de una herramienta o el de una API, siempre que el valor de referencia esté en otro sitio.
 
 Para el proceso de actualización en general, véanse [Cuatro cambios importantes en dos actualizaciones](four-breaking-changes-in-two-upgrades.md) y [Adoptar una versión nueva de una herramienta solo si funciona con el propio bundle](gate-upgrades-on-your-own-bundle.md).
 
 ## Cómo lo sabemos
 
-Esto es `experienced`. Ocurrió una vez, en un bundle, durante una actualización de la v0.2 a la v0.3.
+Nivel de evidencia: `experienced`. Ocurrió una vez, en un bundle, durante una actualización de la v0.2 a la v0.3.

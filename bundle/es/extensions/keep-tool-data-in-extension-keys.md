@@ -1,6 +1,6 @@
 ---
 type: Practice
-title: Poner todo lo que posee una herramienta bajo claves x-
+title: Poner bajo claves x- todo lo que es propio de una herramienta
 description: Guardar los datos de una herramienta en claves x-<producer>- y usar las claves estándar solo para lo que significan en la especificación. Así cualquier consumidor de OKF puede leer las páginas, y ninguna versión futura de la especificación puede chocar con las claves propias.
 tags: [extensions, frontmatter, tools]
 x-okfbp-evidence: reasoned
@@ -9,9 +9,9 @@ x-okfbp-translation-of: /extensions/keep-tool-data-in-extension-keys.md
 x-okfbp-source-sha256: "5b68b1085bf58866d261dd0b6d1c99ad3dd4bf804f3b3597864c784fbb4743fd"
 ---
 
-# Poner todo lo que posee una herramienta bajo claves x-
+# Poner bajo claves x- todo lo que es propio de una herramienta
 
-Si una herramienta escribe sus propios datos en el frontmatter, conviene ponerlos todos bajo claves `x-<producer>-`. Las claves estándar se usan solo para lo que la especificación define que significan. Un consumidor que nunca haya oído hablar de la herramienta puede entonces leer todas las páginas, y las claves propias no pueden chocar con una versión futura de la especificación.
+Si una herramienta escribe sus propios datos en el frontmatter, conviene ponerlos todos bajo claves `x-<producer>-`. Las claves estándar se usan solo con el significado que les da la especificación. Un consumidor que nunca haya oído hablar de la herramienta puede entonces leer todas las páginas, y las claves propias no pueden chocar con una versión futura de la especificación.
 
 ## Qué garantiza la especificación
 
@@ -52,7 +52,7 @@ Dividimos las claves de la herramienta en dos grupos y dejamos la división por 
 - **Claves que escribe una persona**: el tipo de relación, el destino, la ruta de código. Una persona las edita a mano.
 - **Claves que escribe la herramienta**: las huellas digitales, la huella digital comprobada de cada destino, `generated`, `verified`. Nadie las edita a mano; la herramienta las reescribe cuando se confirma algo.
 
-Esa división no está en la especificación. Existe para que un revisor pueda saber, a partir de una diferencia, si una persona cambió el significado o si una herramienta registró una comprobación.
+Esa división no está en la especificación. Existe para que un revisor pueda saber, a partir de un diff, si una persona cambió el significado o si una herramienta registró una comprobación.
 
 ## Un contraste en el mismo repositorio
 

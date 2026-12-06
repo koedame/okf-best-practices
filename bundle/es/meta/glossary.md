@@ -60,6 +60,6 @@ Cada término de OKF de la tabla siguiente indica la sección de la [especificac
 | productor / consumidor | Quien escribe un bundle / quien lo lee, sea una persona o una herramienta | autor / usuario |
 | la especificación | El texto de la especificación de OKF, en una versión indicada | «el estándar», «OKF dice» |
 | nosotros | Quienes mantienen esta guía | el proyecto OKF |
-| nivel de evidencia | Uno de `measured`, `experienced`, `anticipated`, `reasoned`, indicado en cada práctica y cada pitfall. Véase [niveles de evidencia](evidence-levels.md). | - |
+| nivel de evidencia | Medido (`measured`), vivido (`experienced`), previsto (`anticipated`) o razonado (`reasoned`), indicado en cada práctica y cada trampa. Véase [niveles de evidencia](evidence-levels.md). | - |
 
 Quién mantiene esta guía y cómo se relaciona con la especificación está en [cómo se mantiene esta guía](how-this-guide-is-maintained.md).

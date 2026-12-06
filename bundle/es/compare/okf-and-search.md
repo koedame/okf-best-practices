@@ -11,9 +11,9 @@ x-okfbp-source-sha256: "2d9d074614ed3a89a3e85e8df679a596e45b98e3a69ec1a05cc8efff
 
 # Para las preguntas que la búsqueda ya resuelve, la estructura de OKF no ayudó
 
-Dimos a un agente basado en un modelo de lenguaje grande (LLM) las mismas 24 preguntas sobre los mismos documentos en tres formas. Las tres acertaron 23 de 24. Los documentos con forma OKF tampoco redujeron las llamadas a herramientas ni los tokens. Cuando un agente puede encontrar una respuesta buscando una palabra distintiva, a la estructura le queda poco por hacer.
+Dimos a un agente basado en un modelo de lenguaje grande (LLM) las mismas 24 preguntas sobre los mismos documentos en tres formas. Las tres acertaron 23 de 24. Los documentos con forma OKF tampoco redujeron las llamadas a herramientas ni los tokens. Cuando un agente puede encontrar una respuesta buscando una palabra distintiva, la estructura tiene poco que aportar.
 
-Esto es una sola ejecución de un equipo pequeño, sobre un solo conjunto de documentos. Los números pueden ser distintos en otros casos, y los límites que se indican más abajo importan tanto como el resultado.
+Se trata de una sola ejecución de un equipo pequeño, sobre un solo conjunto de documentos. Los números pueden ser distintos en otros casos, y los límites que se indican más abajo importan tanto como el resultado.
 
 ## En qué es mejor la búsqueda
 
@@ -49,7 +49,7 @@ La misma pregunta falló en las tres condiciones. Su respuesta, el nombre de un 
 
 La forma OKF fue la que más tokens consumió y las llamadas a herramientas fueron tantas como en la condición 1. No hizo que el agente fuera más rápido ni más barato.
 
-## Por qué la estructura no tenía nada que hacer
+## Por qué la estructura no tenía nada que aportar
 
 Cada pregunta nombraba algo distintivo: un script, un ajuste, un archivo. Un agente que busca esa palabra en los archivos llega a la página correcta en uno o dos pasos, sea cual sea la forma de la página. Un índice, un tipo o un enlace ayudan a un agente que no sabe qué palabra buscar, o que necesita una lista. Estas preguntas no necesitaban ninguna de las dos cosas.
 
@@ -57,9 +57,9 @@ Así que este resultado se refiere a un solo tipo de pregunta. No demuestra que 
 
 ## Dónde encaja OKF
 
-OKF compensa su costo con otras preguntas: «¿qué tenemos sobre esto?», «¿cuáles de estas páginas están vigentes?», «¿quién comprobó esto por última vez y cuándo?». Estas necesitan un índice (OKF v0.3 §8), un `status` (OKF v0.3 §5.4) y registros `verified` (OKF v0.3 §5.2). Nuestra prueba no hizo ninguna de ellas.
+OKF justifica su costo en otro tipo de preguntas: «¿qué tenemos sobre esto?», «¿cuáles de estas páginas están vigentes?», «¿quién comprobó esto por última vez y cuándo?». Estas necesitan un índice (OKF v0.3 §8), un `status` (OKF v0.3 §5.4) y registros `verified` (OKF v0.3 §5.2). Nuestra prueba no hizo ninguna de ellas.
 
-Tras esta prueba decidimos no adoptar OKF, y lo adoptamos en menos de una semana por otras razones: la misma forma en todas las páginas, un índice que muestra lo que existe y la posibilidad de que lo lean herramientas externas de OKF. No lo adoptamos por la exactitud de las respuestas, y dejamos la detección de contenido desactualizado fuera del formato. Esa historia está en [medir antes de adoptar](../adopt/measure-before-you-adopt.md).
+Tras esta prueba descartamos OKF, pero en menos de una semana lo adoptamos por otras razones: la misma forma en todas las páginas, un índice que muestra lo que existe y la posibilidad de que lo lean herramientas externas de OKF. No lo adoptamos por la exactitud de las respuestas, y dejamos la detección de contenido desactualizado fuera del formato. Esa historia está en [medir antes de adoptar](../adopt/measure-before-you-adopt.md).
 
 ## Límites de esta medición
 
@@ -71,4 +71,4 @@ Tras esta prueba decidimos no adoptar OKF, y lo adoptamos en menos de una semana
 
 ## Cómo lo sabemos
 
-`measured`: 24 preguntas, tres condiciones, una ejecución, unas 220 páginas, el mismo LLM en todo momento y las respuestas fijadas a partir del código fuente antes de la ejecución.
+Nivel de evidencia: `measured`. Fueron 24 preguntas, tres condiciones, una ejecución, unas 220 páginas, el mismo LLM en todo momento y las respuestas fijadas a partir del código fuente antes de la ejecución.

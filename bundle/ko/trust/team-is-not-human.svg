@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 406" role="img" aria-labelledby="t d">
 <title id="t">trust tier를 계산하는 방법</title>
-<desc id="d">유효한 verified 이벤트만 셉니다. team: 행위자는 페이지를 machine-confirmed까지 올릴 수 있지만 human-reviewed로는 올릴 수 없으며, 그러려면 human: 행위자가 하나 이상 필요합니다.</desc>
+<desc id="d">유효한 verified 이벤트만 계산에 넣습니다. team: 행위자는 페이지를 machine-confirmed까지 올릴 수 있지만 human-reviewed로는 올릴 수 없으며, 그러려면 human: 행위자가 하나 이상 필요합니다.</desc>
 <defs>
 <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
 <path d="M0 0L10 5L0 10z" fill="#475569"/>
@@ -55,6 +55,6 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <rect x="512" y="292" width="184" height="48" rx="8" fill="#d1fae5"/>
 <text class="v" x="604" y="321" text-anchor="middle">human-reviewed</text>
 
-<text class="s" x="360" y="372" text-anchor="middle">team: 행위자는 machine-confirmed에서 멈춥니다. human: 행위자만</text>
-<text class="s" x="360" y="392" text-anchor="middle">페이지를 human-reviewed로 만듭니다.</text>
+<text class="s" x="360" y="372" text-anchor="middle">team: 행위자는 machine-confirmed까지만 올라갑니다. human: 행위자만</text>
+<text class="s" x="360" y="392" text-anchor="middle">페이지를 human-reviewed로 올립니다.</text>
 </svg>

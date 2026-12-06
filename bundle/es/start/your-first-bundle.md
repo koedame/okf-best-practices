@@ -11,15 +11,15 @@ x-okfbp-source-sha256: "4ac560c619731453d1b6f51451b6391593231d638be297ac1018fe34
 
 # Un primer bundle es un directorio, un índice en la raíz y cinco reglas desde el primer día
 
-Un directorio que ya se mantiene se convierte en [bundle](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md): un `index.md` en la raíz, tres claves de frontmatter en cada página y una línea de índice por página. Se adoptan a la vez cinco reglas. Nosotros empezamos con la mayoría, y la que añadimos tarde nos obligó a reescribir.
+Un directorio que ya se mantiene se convierte en [bundle](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md): un `index.md` en la raíz, tres claves de frontmatter en cada página y una línea de índice por página. A la vez se adoptan cinco reglas. Empezamos con casi todas, y la única que añadimos tarde nos obligó a reescribir páginas y código.
 
-Esto es `experienced`. Los pasos y las reglas proceden de migrar unas 360 páginas y unas 1000 fichas de referencia a OKF v0.3. No cronometramos un primer bundle desde cero, así que esta página no da ninguna duración.
+Nivel de evidencia: `experienced`. Los pasos y las reglas salen de migrar unas 360 páginas y unas 1000 fichas de referencia a OKF v0.3. No cronometramos un primer bundle desde cero, así que esta página no da ninguna duración.
 
 ![Un primer bundle es un directorio con un índice raíz, tres claves por página y una línea de índice por página, comprobado por un validador y por un checker propio.](first-bundle-steps.svg)
 
 ## Paso 1: elegir un directorio y conservar sus rutas
 
-Un directorio se convierte en un bundle. Conviene elegir uno que la gente ya use, como una carpeta de guías prácticas o de registros de diseño. No hay que mover ni renombrar archivos: otras páginas, scripts y enlaces apuntan a esas rutas. Se añaden el frontmatter y las líneas de índice, y la disposición de los archivos se deja como está. Véase [Migrar un directorio cada vez](../adopt/migrate-one-directory-at-a-time.md) y [Mantener estables las rutas](../adopt/keep-paths-stable.md).
+Un directorio se convierte en un bundle. Conviene elegir uno que la gente ya use, como un directorio de guías prácticas o de registros de diseño. No hay que mover ni renombrar archivos: otras páginas, scripts y enlaces apuntan a esas rutas. Se añaden el frontmatter y las líneas de índice, y la disposición de los archivos se deja como está. Véase [Migrar un directorio cada vez](../adopt/migrate-one-directory-at-a-time.md) y [Mantener estables las rutas](../adopt/keep-paths-stable.md).
 
 Las páginas que todavía no se han convertido pueden quedarse donde están. Un archivo `.md` sin `type` no es un concepto, y los consumidores lo omiten (OKF v0.3 §3.2). Véase [Los bundles mixtos son válidos](../adopt/mixed-bundles-are-valid.md).
 
@@ -58,11 +58,11 @@ description: The accounts, shadowing sessions and reading a new support engineer
 ---
 ```
 
-Cada `description` se escribe después de leer la página, no a partir del nombre del archivo. Una descripción escrita sin leer engaña a todos los que leen el índice. Véase [Escribir las descripciones después de leer](../frontmatter/write-descriptions-by-reading.md). Si la página ya tiene un frontmatter que lee alguna herramienta, las tres claves se añaden al principio y las claves existentes se dejan como están. Véase [Añadir claves sin romper las existentes](../frontmatter/add-keys-without-breaking-existing-ones.md).
+Cada `description` se escribe después de leer la página, no a partir del nombre del archivo. Una descripción escrita sin leer la página engaña a quien lea el índice. Véase [Escribir las descripciones después de leer](../frontmatter/write-descriptions-by-reading.md). Si la página ya tiene un frontmatter que lee alguna herramienta, las tres claves se añaden al principio y las claves existentes se dejan como están. Véase [Añadir claves sin romper las existentes](../frontmatter/add-keys-without-breaking-existing-ones.md).
 
 ## Paso 4: dar a cada página una línea de índice
 
-Cada entrada es `* [Title](url) - description` y debería llevar la `description` del concepto (OKF v0.3 §8). Los archivos `index.md` de nivel inferior no tienen frontmatter (OKF v0.3 §8). Un grupo grande se separa en su propio índice de nivel inferior, en lugar de dejar que el índice raíz crezca sin límite. Véase [Los índices crecen](../index-and-log/indexes-grow.md).
+Cada entrada es `* [Title](url) - description` y debería llevar la `description` del concepto (OKF v0.3 §8). Los archivos `index.md` de nivel inferior no tienen frontmatter (OKF v0.3 §8). Un grupo grande de páginas pasa a su propio índice de nivel inferior, para que el índice raíz no crezca sin límite. Véase [Los índices crecen](../index-and-log/indexes-grow.md).
 
 ## Paso 5: empezar el registro de cambios
 
@@ -76,14 +76,14 @@ Cada entrada es `* [Title](url) - description` y debería llevar la `description
 
 ## Paso 6: comprobarlo
 
-Se ejecuta el validador que se publica en el repositorio de la especificación y después una comprobación de las reglas propias. El validador confirma la conformidad. No conoce las reglas propias. Véase [El validador oficial es un mínimo](../checks/the-official-validator-is-a-floor.md).
+Se ejecuta el validador que se publica en el repositorio de la especificación y después una comprobación de las reglas propias. El validador confirma la conformidad, pero no conoce las reglas propias. Véase [El validador oficial es un mínimo](../checks/the-official-validator-is-a-floor.md).
 
 ## Cinco reglas que adoptar el primer día
 
 1. **Exigir `type`, `title` y `description`.** La especificación exige solo `type` (OKF v0.3 §4.1). Sin las otras dos, el índice no tiene nada que mostrar. Véase [Exigir tres claves](../frontmatter/require-three-keys.md).
-2. **Fijar el vocabulario de tipos en una tabla pequeña.** Los tipos no se registran de forma central (OKF v0.3 §4.1), así que los decide cada productor. La tabla y el checker se cambian en el mismo cambio. Las páginas copiadas de una plantilla pueden conservar el tipo de la plantilla, así que hay que comprobarlo. Véase [Fijar el vocabulario de tipos](../frontmatter/fix-the-type-vocabulary.md) y [El tipo de la plantilla que se queda atrás](../frontmatter/template-type-left-behind.md).
+2. **Fijar el vocabulario de tipos en una tabla pequeña.** Los tipos no se registran de forma central (OKF v0.3 §4.1), así que los decide cada productor. La tabla y el checker se cambian en el mismo cambio. Las páginas copiadas de una plantilla pueden quedarse con el tipo de la plantilla, así que también hay que comprobarlo. Véase [Fijar el vocabulario de tipos](../frontmatter/fix-the-type-vocabulary.md) y [El tipo de la plantilla que se queda atrás](../frontmatter/template-type-left-behind.md).
 3. **Todo concepto es accesible desde un índice, y la comprobación imprime la línea que falta.** Véase [Todo concepto accesible desde un índice](../index-and-log/every-concept-reachable-from-an-index.md).
-4. **Elegir ya el prefijo de extensión.** La especificación pide `x-<producer>-<name>` (OKF v0.3 §4.1). Nosotros cambiamos el nuestro más tarde y reescribimos 17 páginas y el código que las leía. Véase [Elegir el prefijo pronto](../extensions/choose-your-prefix-early.md).
+4. **Elegir ya el prefijo de extensión.** La especificación pide `x-<producer>-<name>` (OKF v0.3 §4.1). Cambiamos el nuestro más tarde y tuvimos que reescribir 17 páginas y el código que las leía. Véase [Elegir el prefijo pronto](../extensions/choose-your-prefix-early.md).
 5. **Hacer cumplir las reglas con una comprobación, no con una regla escrita.** Se ejecuta en las pruebas y antes de que los cambios se fusionen. Una regla escrita no se lee cada vez. Véase [Hacer cumplir con comprobaciones, no con prosa](../checks/enforce-with-checks-not-prose.md).
 
 Un archivo de reglas para un checker puede ser así de pequeño:
@@ -95,7 +95,7 @@ types: [Overview, Playbook, Reference, Policy, Decision]
 extension_prefix: x-acme-
 ```
 
-Y un buen mensaje de fallo indica a quien escribe la línea exacta que hay que añadir:
+Un buen mensaje de error indica a quien escribe la línea exacta que debe añadir:
 
 ```text
 onboarding/escalation.md: not reachable from any index
@@ -103,10 +103,10 @@ onboarding/escalation.md: not reachable from any index
   * [Escalating a ticket](escalation.md) - When and how support staff hand a ticket to the on-call engineer.
 ```
 
-## Qué cuesta, y cuándo parar aquí
+## Qué cuesta y cuándo no seguir
 
 Cada página que se añade cuesta una línea de índice, y el checker es código que hay que mantener. Si el directorio tiene una docena de páginas y la búsqueda ya las encuentra, conviene leer [Cuándo no usar OKF](when-not-to-use-okf.md) antes de seguir.
 
 ## Cómo lo sabemos
 
-Esto es `experienced`. Las reglas 1, 3 y 5 formaron parte de nuestra decisión de adoptar OKF y estuvieron presentes durante toda la migración. La comprobación del índice imprime la línea que hay que añadir porque los agentes que escribían páginas olvidaban las entradas del índice y escribían mal las rutas. La regla 4 es la que pagamos: cambiamos el nombre de nuestro prefijo de extensión cuando ya estaba en uso, y el cambio afectó a 17 páginas y al código que las leía. No hemos medido cuánto tarda un primer bundle.
+Nivel de evidencia: `experienced`. Las reglas 1, 3 y 5 formaron parte de nuestra decisión de adoptar OKF y se aplicaron durante toda la migración. La comprobación del índice imprime la línea que hay que añadir porque los agentes que escribían páginas olvidaban las entradas del índice y escribían mal las rutas. La regla 4 es la que nos costó cara: cambiamos el nombre de nuestro prefijo de extensión cuando ya estaba en uso, y el cambio afectó a 17 páginas y al código que las leía. No hemos medido cuánto tarda un primer bundle.

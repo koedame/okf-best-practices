@@ -38,7 +38,7 @@ Pasar los documentos a una base de datos habría ahorrado unos 14 ms en una ejec
 | Opción | Qué medimos | Decisión |
 |---|---|---|
 | Empaquetar el bundle en una base de datos de un solo archivo | Lectura: 37 ms de los archivos, 23 ms de la base de datos | Descartada. La lectura es alrededor del 1 % de la espera, y una base de datos como fuente pierde el diff línea a línea, la fusión y grep. |
-| Mantener un proceso residente con todo en memoria | Lint: 5,3 s, después 4,3 s con los documentos retenidos y 2,9 s con todo retenido | Descartada. Casi la misma ganancia que guardar los resultados en caché, más un proceso que gestionar y un estado obsoleto que descartar. |
+| Mantener un proceso residente con todo en memoria | Lint: 5,3 s, después 4,3 s con los documentos retenidos y 2,9 s con todo retenido | Descartada. Casi la misma ganancia que guardar los resultados en caché, más un proceso que gestionar y un estado desactualizado que descartar. |
 | Reescribir en un lenguaje compilado | Solo el recorrido: de 724 ms a 4 ms. No se midió la ejecución completa | Descartada por ahora. Acotar el recorrido en el código existente lo redujo de 817 ms a 72 ms, sin una segunda base de código. |
 | Repartir el trabajo entre procesos | No se midió | Descartada. La máquina ya tenía más de 15 de sus 16 núcleos ocupados con otros trabajos. |
 | Desactivar la recolección de basura | Lint: de 5,3 s a 5,1 s | Descartada. Dentro de la variación entre ejecuciones. |
@@ -58,7 +58,7 @@ Al acotar el recorrido, primero reescribimos el `\d` de un patrón como `[0-9]`.
 
 ## Qué cuesta y cuándo replantearlo
 
-Guardar resultados en caché cuesta código que debe saber cuándo un resultado está desactualizado. Indexar las cachés por contenido, y no por tiempo o por nombre de archivo, lo mantuvo sencillo: si el texto de entrada es el mismo, el resultado es el mismo.
+Guardar resultados en caché exige código que sepa cuándo un resultado está desactualizado. Indexar las cachés por contenido, y no por tiempo o por nombre de archivo, lo mantuvo sencillo: si el texto de entrada es el mismo, el resultado es el mismo.
 
 Dejamos escrito cuándo reconsiderar las opciones descartadas, para que nadie las proponga de nuevo sin datos nuevos:
 
@@ -69,4 +69,4 @@ Incluso entonces, el plan es mantener Markdown como fuente y añadir una base de
 
 ## Cómo lo sabemos
 
-`measured` una sola vez, en un bundle de unos 1300 documentos, en una máquina de 16 núcleos con la carga de otros trabajos. Los tiempos de ejecución variaron entre 2,5 y 5,3 segundos para el mismo comando, así que las diferencias pequeñas son ruido. La comparación de corrección usó 200 000 entradas aleatorias. Conviene medir la propia herramienta con un perfilador antes de elegir una solución; la causa puede ser distinta.
+Nivel de evidencia: `measured`, una sola vez, en un bundle de unos 1300 documentos, en una máquina de 16 núcleos con la carga de otros trabajos. Los tiempos de ejecución variaron entre 2,5 y 5,3 segundos para el mismo comando, así que las diferencias pequeñas son ruido. La comparación de corrección usó 200 000 entradas aleatorias. Conviene medir la propia herramienta con un perfilador antes de elegir una solución; la causa puede ser distinta.

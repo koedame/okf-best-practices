@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" role="img" aria-labelledby="t d">
 <title id="t">frontmatter だけのコミットが、陳腐化したページを隠す理由</title>
-<desc id="d">最後のコミットで日付を決めると、移行したページは説明するコードより新しく見え、候補のリストから外れます。本文を最後に変えた日で決めると、ページはコードより古いままで、移行後も候補に残ります。</desc>
+<desc id="d">最後のコミットで日付を決めると、移行したページは説明対象のコードより新しく見え、候補のリストから外れます。本文を最後に変えた日で決めると、ページはコードより古いままで、移行後も候補に残ります。</desc>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}

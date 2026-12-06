@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" role="img" aria-labelledby="t d">
 <title id="t">OKF のバージョンと破壊的変更</title>
-<desc id="d">OKF は 1.0 より前に、2 回のアップグレードで 4 つの破壊的変更を行いました。v0.1 から v0.2 で 2 つ、v0.2 から v0.3 で 2 つです。v0.3 は 2026 年 10 月にドラフトとして初めて公開され、2026 年 11 月にドラフトの表記が外れました。</desc>
+<desc id="d">OKF は 1.0 より前に、2 回のアップグレードで 4 つの破壊的変更を入れました。v0.1 から v0.2 で 2 つ、v0.2 から v0.3 で 2 つです。v0.3 は 2026 年 10 月にドラフトとして初めて公開され、2026 年 11 月にドラフトの表記が外れました。</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
 .h{font-size:16px;font-weight:600}
@@ -21,8 +21,8 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <!-- upgrade 1 -->
 <rect x="64" y="94" width="632" height="84" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
 <text class="v" x="80" y="117">破壊的変更 2 つ</text>
-<text x="80" y="141">generated.at が timestamp を置き換えた</text>
-<text x="80" y="165">frontmatter の sources が本文の # Citations リストを置き換えた</text>
+<text x="80" y="141">timestamp が generated.at に置き換わった</text>
+<text x="80" y="165">本文の # Citations リストが frontmatter の sources に置き換わった</text>
 
 <!-- v0.2 -->
 <circle cx="44" cy="200" r="7" fill="#2563eb"/>
@@ -31,8 +31,8 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <!-- upgrade 2 -->
 <rect x="64" y="222" width="632" height="84" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
 <text class="v" x="80" y="245">破壊的変更 2 つ</text>
-<text x="80" y="269">パスフィールドは、ファイルのディレクトリから解決される</text>
-<text x="80" y="293">信頼レベルは、現在有効な検証からのみ決まる</text>
+<text x="80" y="269">パスフィールドを、書いたファイルのディレクトリから解決する</text>
+<text x="80" y="293">信頼レベルは、いま有効な検証だけで決まる</text>
 
 <!-- v0.3 -->
 <circle cx="44" cy="330" r="7" fill="#2563eb"/>

@@ -1,7 +1,7 @@
 ---
 type: Practice
-title: 要求 title 和 description，而不只是 type
-description: 规范只要求 type，但 index 的每一行是由 title 和 description 构成的。在你自己的 bundle 里把这三个键都设为必需，并拒绝缺少它们的页面，页面的每一种出错方式给出不同的提示。
+title: 除了 type，还要求 title 和 description
+description: 规范只要求 type，但 index 的每一行由 title 和 description 组成。在自己的 bundle 里把这三个键都设为必需，拒绝缺键的页面，并针对每种出错情形给出不同的提示。
 tags: [frontmatter, index, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
@@ -9,23 +9,23 @@ x-okfbp-translation-of: /frontmatter/require-three-keys.md
 x-okfbp-source-sha256: "a8fb83679b6c9866a8cdc60da492e8dd7c35254e0244488f569c2848a972060a"
 ---
 
-# 要求 title 和 description，而不只是 type
+# 除了 type，还要求 title 和 description
 
-[规范](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)只要求一个 frontmatter 键，即 `type`。我们要求三个：`type`、`title` 和 `description`，因为我们想读的 index 就是由标题和描述构成的。这是我们选定并强制执行的规则，不是测量出来的。
+[规范](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)只要求 `type` 这一个 frontmatter 键。我们要求三个：`type`、`title` 和 `description`，因为我们想要的 index 正是由标题和描述组成的。这是我们自己选定并强制执行的规则，不是测量的结果。
 
-## 规范要求什么
+## 规范的规定
 
-规范明确指出 `type` 就够了："`type` is the only key that is always required. A concept that has only `type` is fully conformant" (OKF v0.3 §4.1)。`title`、`description`、`resource` 和 `tags` 是可选的 (OKF v0.3 §4.1)。
+规范明确说只有 `type` 就够了："`type` is the only key that is always required. A concept that has only `type` is fully conformant" (OKF v0.3 §4.1)。`title`、`description`、`resource` 和 `tags` 都是可选的 (OKF v0.3 §4.1)。
 
-同一份规范把 index 描述为一组形如 `* [Title](url) - description` 的行，并说每个条目应当包含该概念的 `description` (OKF v0.3 §8)。所以它所推荐的 index 需要两个它并不要求的键。如果页面没有 `description`，写它那一行 index 的人就得自己编一句，而编出来的一行，正是会误导读者的那种行。
+同一份规范又把 index 描述为一组 `* [Title](url) - description` 形式的行，并说每个条目应当包含该概念的 `description` (OKF v0.3 §8)。也就是说，规范推荐的 index 要用到两个它并不要求的键。页面没有 `description` 时，写 index 的人只能自己编一句，而编出来的句子最容易误导读者。
 
-我们选这三个键，还因为从 v0.1 到 v0.3 的不兼容变更没有触及它们。那些变更涉及时间戳、引用、路径解析和信任层级 (OKF v0.3 §13.1, Appendix B.1)。
+选这三个键还有一个原因：从 v0.1 到 v0.3 的不兼容变更都没有动过它们。那些变更涉及的是时间戳、引用、路径解析和信任层级 (OKF v0.3 §13.1, Appendix B.1)。
 
-## 我们做了什么
+## 我们的做法
 
-我们 bundle 中的每个概念都带有这么多 frontmatter。`tags` 仍是可选的。
+我们 bundle 里的每个概念至少带有下面这些 frontmatter，其中 `tags` 仍是可选的。
 
-![规范只要求 type；title 和 description 是 index 每一行的构成部分。](require-three-keys.svg)
+![规范只要求 type；index 的每一行由 title 和 description 组成。](require-three-keys.svg)
 
 ```markdown
 ---
@@ -36,7 +36,7 @@ tags: [security, keys]
 ---
 ```
 
-我们写的检查工具会拒绝任何违反这条规则的页面。它把页面可能出错的方式区分开来，因为每一种的修法都不同：
+我们自己写的检查工具会拒绝违反这条规则的页面。页面出错的方式各不相同，修法也不同，所以检查工具把它们分开报告：
 
 ```text
 how-to/rotate-keys.md: no frontmatter. Add type, title and description between --- lines at the top. type is one of: Overview, Concept, Playbook, Reference, Policy
@@ -45,18 +45,18 @@ how-to/old-notes.md: frontmatter is not a YAML mapping (line 3: mapping values a
 how-to/purge-cache.md: frontmatter is missing description
 ```
 
-没有 frontmatter 的页面需要补上整个块。有 frontmatter 但没有 `type` 的页面需要补一行。YAML 无法解析的页面，需要先修语法，而规范要求 frontmatter 必须能解析为 YAML 1.2 映射 (OKF v0.3 §4)。如果只给一条笼统的“frontmatter 无效”，会让写作者找错地方。检查工具的测试就以这些情形命名，所以测试同时也是这条规则的规范；见[测试名称就是规范](../checks/test-names-as-specification.md)。
+没有 frontmatter 的页面要补上整个块；有 frontmatter 但缺 `type` 的页面只需补一行；YAML 解析失败的页面要先修语法，因为规范要求 frontmatter 能解析为 YAML 1.2 映射 (OKF v0.3 §4)。如果一律报“frontmatter 无效”，写作者就会找错地方。检查工具的测试按这几种情形命名，所以测试本身也是这条规则的规范，见[测试名称就是规范](../checks/test-names-as-specification.md)。
 
-有些 Markdown 文件不是概念，也应当保持这样：`README.md`、给智能体的指令文件。规范允许它们不带 `type` 放在 bundle 里 (OKF v0.3 §3.2)。我们把它们列在一张排除表里，每个都写明理由，这样检查工具是有意跳过它们，而不是碰巧跳过；见[排除要有理由](../adopt/exclusions-need-reasons.md)。
+有些 Markdown 文件本来就不是概念，也应该保持这样，例如 `README.md` 和给智能体看的指令文件。规范允许这类文件不带 `type` 留在 bundle 里 (OKF v0.3 §3.2)。我们把它们列进一张排除表，每个文件都写明理由。这样检查工具跳过它们是有意为之，而不是碰巧，见[排除要有理由](../adopt/exclusions-need-reasons.md)。
 
-## 代价，以及何时不要这样做
+## 代价与不适用的场景
 
-主要的代价是描述。每个页面都需要一句有人读完之后写下的话，而我们迁移约 360 个现有页面时，是逐页写下这些句子的。见[读完再写描述](write-descriptions-by-reading.md)。
+主要的代价在描述上。每个页面都需要一句由人读完页面后写下的话。我们迁移约 360 个现有页面时，就是逐页写的，见[每个描述都在读完页面之后再写](write-descriptions-by-reading.md)。
 
-这是针对生产者的规则。把它用在你写的 bundle 上，不要用在你读的 bundle 上：消费者不得因为缺少某个可选的键而拒绝一个概念 (OKF v0.3 §11)。如果你的工具读取别人的 bundle，缺少 `title` 时就回退到文件名，缺少 `description` 时就用空的描述。
+这是给生产者的规则。只用在你写的 bundle 上，不要用在你读的 bundle 上：消费者不得因为缺少某个可选键而拒绝概念 (OKF v0.3 §11)。如果你的工具要读别人的 bundle，缺 `title` 时就退回用文件名，缺 `description` 时就留空。
 
-如果没有人读你的 index，或者页面及其元数据是由生成器从一个已经有标题和摘要的来源一起写出来的，就跳过这条规则。这两种情况下，额外的键只增加工作量，并不增加读者。
+以下两种情况可以不用这条规则：没有人读你的 index；或者页面和元数据都由生成器从一个已有标题和摘要的来源一并生成。这时多出来的键只会增加工作量，不会多出读者。
 
-## 我们怎么知道
+## 证据
 
-本页的证据等级是 `reasoned`。我们从规范的 index 格式 (OKF v0.3 §8) 推出这条规则，并用一项检查来强制执行它。我们没有测量要求写描述是否改变了人或智能体找到页面的速度。在一次相关的测试中，把页面改成 OKF 的形态，并没有改变 LLM 智能体答对的问题数；见[结构没有提高准确率](../agents/structure-did-not-raise-accuracy.md)。这条规则带给我们的，是一个每个页面都出现在其中、并附有描述它的一句话的 index。
+证据等级：推论 (`reasoned`)。这条规则是从规范的 index 格式 (OKF v0.3 §8) 推出来的，由一项检查强制执行。我们没有测量要求写描述以后，人或智能体找到页面是否更快。在一次相关的测试中，把页面改成 OKF 的形式，并没有让 LLM 智能体多答对问题，见[结构没有提高准确率](../agents/structure-did-not-raise-accuracy.md)。这条规则带来的，是一份收录了每个页面、每个页面都附有一句描述的 index。

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 336" role="img" aria-labelledby="t d">
-<title id="t">시험에서 항상 로드되는 텍스트(파일 전체)</title>
-<desc id="d">항상 로드되는 파일에 들어간 인덱스와 frontmatter가 합계를 약 65 KB에서 약 90 KB로 올려, 65 KB 한도를 약 38% 넘었습니다.</desc>
+<title id="t">시험 구성별 항상 로드되는 텍스트 양(파일 전체)</title>
+<desc id="d">항상 로드되는 파일에 인덱스와 frontmatter를 넣자 합계가 약 65 KB에서 약 90 KB로 늘어, 65 KB 한도를 약 38% 넘었습니다.</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
 .h{font-size:16px;font-weight:600}
@@ -9,7 +9,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 .w{fill:#dc2626;font-weight:600}
 </style>
 <rect width="720" height="336" rx="12" fill="#f8fafc"/>
-<text class="h" x="24" y="36">시험에서 항상 로드되는 텍스트(파일 전체)</text>
+<text class="h" x="24" y="36">시험 구성별 항상 로드되는 텍스트 양(파일 전체)</text>
 
 <!-- scale: 5 px per KB from x=24; limit 65 KB at x=349 -->
 <line x1="24" y1="80" x2="24" y2="268" stroke="#475569" stroke-width="1"/>
