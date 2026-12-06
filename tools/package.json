@@ -10,6 +10,7 @@
   },
   "bin": {
     "check-bundle": "./check-bundle",
+    "check-skill": "./check-skill",
     "stamp-translation": "./stamp-translation"
   },
   "scripts": {

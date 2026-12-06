@@ -1,0 +1,30 @@
+#!/usr/bin/env node
+import { existsSync, statSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { checkSkills } from './lib/skill.js';
+
+const USAGE = `Usage: check-skill [<repository dir>]
+
+Checks the agent skills under skills/ and the plugin manifests in .claude-plugin/ (default: the repository
+that holds this script). Prints one line per finding: <severity> <code> <path>: <message>
+Exit status: 0 = no findings, 1 = findings, 2 = bad usage.`;
+
+const args = process.argv.slice(2);
+if (args.includes('--help')) {
+  console.log(USAGE);
+  process.exit(0);
+}
+if (args.length > 1 || args.some((arg) => arg.startsWith('--'))) {
+  console.error(USAGE);
+  process.exit(2);
+}
+const root = resolve(args[0] ?? fileURLToPath(new URL('..', import.meta.url)));
+if (!existsSync(root) || !statSync(root).isDirectory()) {
+  console.error(`Not a directory: ${root}`);
+  process.exit(2);
+}
+const findings = checkSkills(root);
+for (const f of findings) console.log(`${f.severity} ${f.code} ${f.path}: ${f.message}`);
+if (findings.length === 0) console.log('check-skill: no findings');
+process.exit(findings.length === 0 ? 0 : 1);

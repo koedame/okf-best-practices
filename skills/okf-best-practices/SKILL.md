@@ -1,0 +1,147 @@
+---
+name: okf-best-practices
+description: Create, convert, fix and check Open Knowledge Format (OKF) bundles, directories of Markdown files with YAML frontmatter, following field-tested practices. Use when asked to start an OKF bundle, move existing documentation into OKF, write or repair OKF frontmatter, index.md or log.md, set up checks for a bundle, handle stale pages, or decide whether OKF fits at all.
+license: Apache-2.0
+compatibility: Plain Markdown instructions; needs only file reading and writing. Running the optional official validator needs Python 3 with PyYAML.
+metadata:
+  okf-version: "0.3"
+  homepage: https://okf-best-practices.koeda.me/
+---
+
+# OKF best practices
+
+Use this skill to build an OKF bundle that conforms to the specification and stays useful as it grows. It is part of
+[OKF Best Practices](https://okf-best-practices.koeda.me/), an unofficial, community-maintained guide. It is not
+affiliated with the maintainers of OKF. The normative source is
+[SPEC.md](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md); where this skill and the
+specification disagree, the specification wins. Section numbers below (§N) refer to OKF v0.3.
+
+## 1. Find the version first
+
+OKF is not at 1.0, and a minor version may break the one before it (§12). Rules from different versions must not be mixed.
+
+1. Find the bundle root: the directory whose `index.md` has frontmatter (§2, §8.1). If you are creating a bundle, that
+   is the directory you are about to turn into one.
+2. Read `okf_version` from that frontmatter.
+   - `"0.3"`, or a new bundle: follow [references/okf-v0.3.md](references/okf-v0.3.md).
+   - `"0.2"`, `"0.1"` or missing: the bundle may use older rules. Read the migration notes in
+     [references/okf-v0.3.md](references/okf-v0.3.md#reading-and-upgrading-older-bundles) before you change anything.
+   - A version newer than 0.3: tell the user this skill covers 0.3, read the bundle on a best-effort basis (§12), and
+     check the current SPEC.md before writing.
+3. Before you raise `okf_version`, search the page text for sentences that name the old version, and fix them in the
+   same change.
+
+## 2. Decide whether OKF fits
+
+OKF gives every page a type and gives every directory a list of its pages. That pays off when people or agents read
+the index to find out what exists. Say so to the user, and suggest plain Markdown instead, when:
+
+- search (grep, site search, retrieval) already finds what readers need, and nobody reads an index;
+- the set is small, about a dozen pages, where a list in a README does the same job;
+- the files are read by a tool in a fixed shape (agent rule files, prompt templates, generated reports): frontmatter
+  changes what the tool sees, and an index in always-loaded context costs tokens on every call;
+- the pages are copied unchanged into a system that would show the frontmatter as text (a wiki, a size-limited export);
+- the real goal is detecting stale pages: OKF has `stale_after` (§5.5) but no content hash, so detection comes from
+  version history or your own tooling, not from the format.
+
+OKF does not need to cover everything. A `.md` file without `type` is not a concept and consumers skip it (§3.2), so
+one directory can be a bundle while the rest of a repository stays as it is.
+
+The guide explains each case in detail; start from its [introduction](https://okf-best-practices.koeda.me/start/what-is-okf/)
+or its [full page list](https://okf-best-practices.koeda.me/llms.txt).
+
+## 3. Create a bundle
+
+Follow these steps in order. Templates for every file are in [references/templates.md](references/templates.md).
+
+1. **Pick one directory and keep its paths.** A concept's ID is its path without `.md` (§2), and other files already
+   point at those paths. Add frontmatter; do not move or rename files. If a page must move, leave a short page at the
+   old path with `status: deprecated` and `superseded_by` (§5.4).
+2. **Write the root `index.md`** with frontmatter: `okf_version: "0.3"` (quoted, §4), `title`, a one-sentence
+   `description` that says what the bundle covers and when to use it, and `license` if known (§8.1).
+3. **Fix the rules before the first page**, in a short table the user agrees to:
+   - the list of `type` values the bundle uses (the specification registers none, §4.1);
+   - the keys every page must have: use `type`, `title` and `description`, although the specification requires only
+     `type` (§4.1), because an index line is made of a title and a description;
+   - the extension prefix, `x-<producer>-` (§4.1). Choose it once; renaming it later means editing every page that
+     uses it.
+4. **Add frontmatter to each page after reading it.** Write the `description` from the page's content, never from the
+   file name: the description is what an index reader uses to decide whether to open the page. If the page already has
+   frontmatter that some tool reads, add the new keys at the top and leave the existing keys and their formatting alone.
+5. **List every page in an index.** Each directory that has pages gets an `index.md` without frontmatter (§8). One line
+   per page: `* [Title](relative/path.md) - description`. When a group passes a few dozen lines, give it a
+   subdirectory and an index of its own; indexes grow by one line for every page and get long quickly.
+6. **Start `log.md`** at the root: date headings `## YYYY-MM-DD`, newest first, one prose line per structural change,
+   no frontmatter (§9). Write the line in the same change as the edit it records.
+7. **Check the bundle** as in section 5 below, then continue with the next directory.
+
+Convert in batches you actually read. A scripted pass over hundreds of files fills descriptions nobody checked.
+
+## 4. Edit or fix a bundle
+
+- **Preserve what you did not change.** Keep unknown keys (§4.1), do not reorder or re-serialize values you did not
+  edit (§4), and keep `verified` history.
+- **Links are for readers.** Write `[text](path.md)` links, relative to the file or from the bundle root with a leading
+  `/` (§6). `[[wikilinks]]` are not links in OKF (§6.1). A link written for another system, such as `/issues/42`,
+  resolves inside the bundle and points at nothing: write it as plain text or a full URL.
+- **Links are not dependencies.** A link says where to read next, not that the page goes stale when the target
+  changes. Treating every link as a dependency floods a staleness check with warnings from a few busy hub pages.
+  Declare what a page restates in `sources` (§5.1) or in your own extension key, and keep links out of it.
+- **Path fields** (`resource`, `sources[].resource`, `superseded_by`, and the computation fields, §6.2) resolve from the
+  file's own directory unless they start with `/`. Paths written from the repository root are a common mistake.
+- **Status** has three values: `draft`, `stable`, `deprecated` (§5.4). Any other value makes the page disappear from
+  "current knowledge" filters. Mark other states with an extension key instead.
+- **Retire, do not delete.** Set `status: deprecated` and, when there is a successor, `superseded_by` (§5.4).
+- **Footnotes** with a label are read as pointers into `sources` (§4.2, §5.1). Give every cited source an `id` that
+  matches its footnote label.
+
+## 5. Check the bundle
+
+Conformance is a low bar: frontmatter that parses and well-formed `index.md` and `log.md` files (§11.1). Most of what
+makes a bundle useful is left to you, so check your own rules too. The checklist, with commands, is in
+[references/checks.md](references/checks.md). In short:
+
+1. Every `.md` file under the root starts with a line that is exactly `---` if it has frontmatter, and the block parses
+   as a YAML mapping without duplicate keys (§4).
+2. Every concept has the required keys, and its `type` is in the agreed list.
+3. Every concept is reachable from the root index. When one is not, print the exact line to add and the index to add it to.
+4. `log.md` has no frontmatter, and its `## YYYY-MM-DD` date headings run newest first (§9).
+5. In-bundle links and path fields resolve. Report broken links as information: OKF allows them (§6.1).
+6. Run the official validator if Python is available:
+   `python3 validate.py <bundle-root>` from `skills/okf-generate/scripts/` in the
+   [specification repository](https://github.com/open-knowledge-format/open-knowledge-format). Ask the user before
+   downloading and running it.
+
+When you set up checks for a team, run them in the test suite and again before changes reach the main branch. Make a
+checker that cannot run (missing tool, unreadable file) fail, not pass. Block only on findings that are almost always
+right, and list the rest.
+
+## 6. Trust and staleness fields
+
+All of these are optional (§5). Add them where something will read them, not on every page.
+
+- `generated: { by: <actor>, at: <date-time> }` records who last made a meaningful change (§5.2). For yourself, use
+  `<tool>/<model>`: the name of the agent product and the model you run on (§7).
+- `verified` is a list of `{ by, at }` events (§5.2). A review counts only if it is not older than `generated.at`
+  (§5.3), so every rewrite drops the page back to unverified until someone checks it again.
+- `stale_after` is a fixed date-time after which the page must be checked again (§5.5). Set it only when a real review
+  date exists.
+
+## 7. Never do these
+
+1. Never write a `verified` entry with a `human:` actor unless that person reviewed that page and asked you to record
+   it. Only `human:` raises a page to human-reviewed (§5.3, §7); a `team:` actor does not.
+2. Never mark a page as checked or confirmed when you did not read it, even to get past a failing check. Report the
+   check instead.
+3. Never invent facts, sources, owners, numbers or review dates. Leave a field out rather than guess.
+4. Never write a description without reading the page.
+5. Never delete or rename keys you do not recognize, and never rewrite frontmatter lines you did not mean to change.
+6. Never move or rename a concept file without leaving a deprecated page with `superseded_by` at the old path.
+7. Never add frontmatter to files that another tool reads in a fixed shape without asking.
+
+## More
+
+- The guide, page by page: <https://okf-best-practices.koeda.me/llms.txt>; every page is also available as Markdown by
+  replacing the trailing slash of its address with `.md`.
+- The guide as a read-only MCP server: `https://okf-best-practices.koeda.me/mcp` (tools `search`, `get_page`, `list_pages`).
+- OKF specification: <https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md>

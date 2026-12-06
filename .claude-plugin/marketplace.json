@@ -1,0 +1,11 @@
+{
+  "name": "okf-best-practices",
+  "owner": { "name": "koedame" },
+  "plugins": [
+    {
+      "name": "okf-best-practices",
+      "source": "./",
+      "description": "Create, convert, fix and check Open Knowledge Format (OKF) bundles, following the OKF Best Practices guide."
+    }
+  ]
+}
