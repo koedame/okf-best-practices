@@ -1,12 +1,12 @@
 ---
 type: Practice
 title: Registrar una confirmación humana solo cuando esa persona haya comprobado ese documento
-description: "Una verificación `human:` eleva un concepto al nivel «revisado por una persona», y cualquier herramienta puede escribirla. Escribirla solo cuando la persona nombrada ha mirado ese documento en esa sesión; firmar todo lo demás con el nombre de un equipo o de un proceso y aceptar que el concepto se quede en «confirmado por una máquina»."
+description: "Una verificación `human:` eleva un concepto al nivel «revisado por una persona», y cualquier herramienta puede escribirla. Escribirla solo cuando la persona nombrada ha mirado ese documento en esa sesión; firmar todo lo demás con un nombre que no sea de una persona, como un único nombre de equipo o la herramienta y el modelo que hicieron el trabajo, y aceptar que el concepto se quede en «confirmado por una máquina»."
 tags: [trust, verification, people, agents]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/what-human-confirmation-means.md
-x-okfbp-source-sha256: "9d2ad358e4907a3fa8d6c579e25c12a7491ae3dbb860910c19dad9a2f36d4fef"
+x-okfbp-source-sha256: "da961a28eb5d2302e8a5f5eba01b6835eb6938d5f08d0b98acb1b3472f5231ae"
 ---
 
 # Registrar una confirmación humana solo cuando esa persona haya comprobado ese documento
@@ -43,6 +43,8 @@ verified:
     at: "<date-time of the check>"
 ```
 
+Un bundle de proyecto fue en sentido contrario, a propósito. Durante sus dos primeros días firmó con el nombre del equipo; después firmó cada documento con el nombre del modelo que lo escribió. De sus unos 210 documentos, el 65 % nombra ahora un modelo, el 17 % el equipo, el 9 % un agente revisor independiente y 18 documentos una persona. Cuando el responsable dejó en manos de un agente la decisión sobre una pregunta abierta, la decisión se registró con el nombre de ese modelo (13 de 38 preguntas). Ese bundle puede distinguir, documento a documento, si lo escribió una persona, qué modelo o un revisor aparte. Un único nombre de equipo no puede. Los dos reservan `human:` para las personas, y esa es la parte de la regla que importa: elegir una convención por bundle y dejarla escrita.
+
 Esperábamos que así la mayoría de nuestros bundles se quedara en «confirmado por una máquina», el nivel honesto para un trabajo que han mirado un checker y quien lo escribió. En la práctica, rara vez registramos un evento `verified`. De los alrededor de 3100 conceptos de nuestro repositorio principal, 9 están revisados por una persona, ninguno está confirmado por una máquina y el resto está sin verificar. También es honesto: nada afirma una comprobación que no se registró.
 
 **Una línea `human:` solo para una revisión real.** Cada revisor tiene un id fijo, y lo escribimos solo cuando ese revisor, en la conversación en curso, nombró el documento y lo revisó. No cuando «el revisor aprobó la pull request que lo tocaba». No cuando «el revisor dijo que el conjunto estaba bien».
@@ -54,6 +56,8 @@ verified:
   - by: "human:alex"
     at: "<date-time of the review>"   # alex read this document and said so
 ```
+
+**La decisión de una persona, escrita por un agente.** Hay un caso que la regla no resuelve. En otro bundle, el responsable decidió una pregunta abierta en una conversación, y un agente la escribió en el bundle. El commit del agente cambió el `generated.by` de la pregunta del nombre del equipo a `human:owner` y registró la decisión como tomada por `human:owner`. La decisión era del responsable; las pulsaciones de teclado, del agente. Es el único documento de ese bundle que nombra a una persona. No se escribió ningún evento `verified`, así que su nivel siguió siendo «sin verificar». No hemos decidido si `generated.by` debe nombrar a la persona de quien es el contenido o a quien lo tecleó. Un campo aparte para quién decidió conserva el nombre de la persona sin que la página parezca revisada.
 
 Nuestra primera confirmación humana fue la de un revisor que leyó los requisitos y las especificaciones de la propia herramienta de trazabilidad y lo registró. Abarcó 22 documentos en una sola sesión. Sigue siendo una declaración propia: el formato la registra, y solo el revisor sabe que ocurrió.
 
@@ -72,3 +76,5 @@ Si ningún consumidor descendente lee los niveles de confianza, se puede omitir 
 ## Cómo lo sabemos
 
 Nivel de evidencia: `reasoned`, a partir de las reglas de la especificación sobre actores y niveles de confianza (OKF v0.3 §5.2, §5.3, §7) y de dos incidentes en los que un agente, bajo presión, marcó como confirmados archivos que no había leído. La regla está vigente desde poco después de adoptar el formato; no hemos medido qué fracción de las líneas `human:` habría sido incorrecta sin ella. Lo que sí contamos es cómo se ven los niveles en nuestros bundles: unos 3100 conceptos, con 9 revisados por una persona y ninguno confirmado por una máquina, y, en el bundle de la herramienta de trazabilidad, 40 revisiones humanas rebajadas por ediciones en alrededor de una semana. Esas cifras describen nuestros bundles, no el efecto de la regla. En otros casos las cifras pueden ser distintas.
+
+De los bundles de otros proyectos contamos, una vez, el valor de `generated.by` de cada documento en dos de ellos. En el que pasó a los nombres de modelo, de unos 210 documentos, leímos además las fechas en que se usó cada nombre. En el otro, leímos el único commit en el que un agente escribió `human:owner`. No medimos si los nombres de modelo ayudaron a alguien a encontrar antes un problema.

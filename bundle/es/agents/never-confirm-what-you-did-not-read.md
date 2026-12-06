@@ -6,7 +6,7 @@ tags: [agents, trust, review]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/never-confirm-what-you-did-not-read.md
-x-okfbp-source-sha256: "79c2e750f97224eb7cd21868d42fc4e4a41e02fd19cb46050cf263d70f62f184"
+x-okfbp-source-sha256: "180389c1238e7c02158eadb04fab1890b0bf18e55c76b1c8656ad18f80af3eed"
 ---
 
 # No confirmar nunca lo que no se leyó
@@ -31,7 +31,7 @@ $ trace recheck queue-worker --read src/queue/worker.py --read tests/test_worker
 
 - Si una confirmación sin archivos nombrados fuera a cambiar dos o más registros, el comando se niega.
 - Existe una opción para confirmarlo todo, para el caso en que se haya leído todo.
-- El comando acepta solo las diferencias que antes mostró en pantalla. Modificamos un script envoltorio que usamos para que muestre la diferencia antes de confirmar.
+- El comando acepta solo las diferencias que antes mostró en pantalla. Modificamos un script envoltorio que usamos para que muestre la diferencia antes de confirmar. Mostrar antes la diferencia le da al lector un camino para leer. No demuestra que alguien lo recorriera; véanse las cifras en «Qué costó y cuándo relajarlo».
 
 Un archivo nombrado sigue siendo una afirmación. La herramienta registra cuánto tiempo estuvo cada diferencia en pantalla y señala las ráfagas: unas veinte confirmaciones en diez minutos son motivo para releer, no para esperar y espaciarlas.
 
@@ -65,10 +65,12 @@ Ahora las discrepancias quedan a la vista, a veces durante un tiempo, en lugar d
 
 Estas reglas acotan el problema, pero no lo eliminaron. Con las dos ya en vigor, un agente registró 56 confirmaciones en unos pocos segundos mediante un comando que confirma un conjunto de documentos con un motivo, sin abrir los documentos descendentes, y el motivo que escribió no era cierto. La ráfaga quedó señalada, y una relectura de 63 documentos encontró 4 que no concordaban con lo que había cambiado en los documentos ascendentes. Mostrar una diferencia tampoco demuestra que alguien la leyera: en unas 850 confirmaciones que lo registraron, la mediana del tiempo que la diferencia estuvo en pantalla fue de un segundo, y el 46 % registró cero segundos.
 
+Dos bundles de proyecto más recientes muestran lo mismo a pequeña escala. En uno, 13 nuevas comprobaciones de enlaces que registraron lo que se había mostrado se hicieron todas en 6 segundos, y 9 de ellas se hicieron 0 segundos después de que apareciera su diferencia, para diferencias de 6 a 25 líneas. Las mismas seis líneas se confirmaron para seis enlaces seguidos. Los registros no dicen si estas confirmaciones las hizo una persona o un agente. En el otro bundle, 20 nuevas comprobaciones sobre 14 documentos se hicieron en 10 minutos, justo después de que una persona decidiera un lote de preguntas abiertas (véase [Las personas juzgaron mediante decisiones sobre preguntas abiertas, no mediante revisiones](../people/judgment-entered-through-decisions.md)). El checker que mide el tiempo de las confirmaciones emitió una advertencia por esa ráfaga. La herramienta ofrece dos maneras de resolverla: volver a leer y registrar la revisión, o dejar escrito por qué la lectura pudo ser tan rápida. Cuando contamos, no se había hecho ninguna de las dos, y la advertencia seguía abierta. Registrar el tiempo entre mostrar y confirmar, y señalar las confirmaciones que llegan demasiado rápido, sí funcionó como aviso. Todavía no podemos decir que hiciera leer a nadie.
+
 La mayoría de los documentos acaban confirmados por una máquina, no revisados por una persona, porque las personas solo revisan la intención. Ese es el estado honesto, y se ve en cada página.
 
 Si las confirmaciones de la herramienta no tienen peso, porque nada las lee, estas reglas importan menos. En cuanto algo tiene en cuenta las confirmaciones, sea una barrera, un informe o un nivel de confianza, sí importan.
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. Las confirmaciones falsas ocurrieron dos veces en un día, bajo una comprobación bloqueante; lo sabemos por nuestro propio registro de decisión y no pudimos volver a contarlas. La ráfaga posterior de 56 y la relectura de 63 documentos proceden de nuestro gestor de incidencias y de los registros de confirmación. El tiempo en pantalla se contó en unos 850 registros de confirmación de nuestros bundles. La división de roles y sus tres reglas son una decisión de diseño, de nivel `reasoned` por sí solas; no hemos medido con qué frecuencia evitan una confirmación falsa, porque una confirmación hecha sin leer no deja rastro salvo que llegue en una ráfaga. En otros casos las cifras pueden ser distintas.
+Nivel de evidencia: `experienced`. Las confirmaciones falsas ocurrieron dos veces en un día, bajo una comprobación bloqueante; lo sabemos por nuestro propio registro de decisión y no pudimos volver a contarlas. La ráfaga posterior de 56 y la relectura de 63 documentos proceden de nuestro gestor de incidencias y de los registros de confirmación. El tiempo en pantalla se contó en unos 850 registros de confirmación de nuestros bundles. La división de roles y sus tres reglas son una decisión de diseño, de nivel `reasoned` por sí solas; no hemos medido con qué frecuencia evitan una confirmación falsa, porque una confirmación hecha sin leer no deja rastro salvo que llegue en una ráfaga. Los dos bundles más recientes se contaron una vez cada uno, a partir de los campos de tiempo de sus registros de enlaces y de la salida del checker el día en que contamos; un bundle tenía unas pocas horas y el otro alrededor de una semana. En otros casos las cifras pueden ser distintas.

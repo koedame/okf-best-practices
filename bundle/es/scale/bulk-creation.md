@@ -6,7 +6,7 @@ tags: [scale, performance, tooling, migration]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /scale/bulk-creation.md
-x-okfbp-source-sha256: "1cf2d66bc91422e4de061b9e0a012fc1fea86363c949c9e4a46abacf3155196e"
+x-okfbp-source-sha256: "a9401b2dc67ff9ea0154e189d657f2a8dd5f1b9d9f86866dad49adb1bd2639df"
 ---
 
 # Crear documentos en bloque sin recargar el bundle cada vez
@@ -71,6 +71,18 @@ No hace falta si los documentos se crean de pocos en pocos, o si la herramienta 
 
 El mismo patrón puede esconderse en un script de migración que convierte páginas existentes a OKF. Conviene comprobar que no reconstruye los índices ni recarga el bundle después de cada página. En una migración, además, hace falta que personas lean cada página y escriban su descripción, algo que ninguna aceleración sustituye. Véase [migrar un directorio cada vez](../adopt/migrate-one-directory-at-a-time.md).
 
+## La creación en bloque en nuestros bundles de proyecto
+
+La creación en bloque no fue rara en los unos 20 bundles que mantenemos para proyectos aparte. Tres ejemplos:
+
+| Bundle | Qué se creó | A qué velocidad |
+|---|---|---|
+| Un proyecto nuevo, escrito desde cero | 84 documentos en tres commits | 13 minutos después de crearse el bundle |
+| Un proyecto nuevo, escrito antes que su código | unos 210 documentos | todos en los primeros 7 días, 84 de ellos en el primer commit en bloque |
+| Un proyecto trasladado desde otros dos repositorios | unos 1000 documentos | una ejecución de un script de un solo uso, en una tarde |
+
+En estos casos no medimos el tiempo de la herramienta, así que no dicen nada sobre la aceleración de esta página. Muestran dónde apareció el siguiente costo. En el primer caso, quien escribía no reconstruyó los índices ni las secciones generadas después de los commits en bloque. Una comprobación en la rama principal falló e impidió integrar un cambio sin relación hasta la reconstrucción, que tocó 83 documentos. En el tercer bundle, los índices y las secciones generadas se quedaron atrás dos veces más adelante y se pusieron al día en commits de 10 y 42 documentos. Sea lo que sea lo que escribe documentos en bloque, una persona, un agente o un comando, tiene que reconstruir los índices en el mismo cambio.
+
 ## Cómo lo sabemos
 
-Nivel de evidencia: `measured`, en un bundle de prueba de unos 1900 documentos y unos 4800 archivos fuente. Medimos la creación por lotes antes y después del cambio, y lint, status, health y build después. La cifra de «alrededor de una hora» procede de la ejecución lenta; no la repetimos. La prueba de regresión forma parte del conjunto de pruebas de la herramienta. Para otra causa de lentitud con un tamaño parecido, véase [recalcular, no leer](recomputation-not-reading.md).
+Nivel de evidencia: `measured`, en un bundle de prueba de unos 1900 documentos y unos 4800 archivos fuente. Medimos la creación por lotes antes y después del cambio, y lint, status, health y build después. La cifra de «alrededor de una hora» procede de la ejecución lenta; no la repetimos. La prueba de regresión forma parte del conjunto de pruebas de la herramienta. Los bundles de proyecto se contaron a partir de su historial en un momento dado: documentos por commit y por día; no se midió el tiempo de la herramienta. Para otra causa de lentitud con un tamaño parecido, véase [recalcular, no leer](recomputation-not-reading.md).

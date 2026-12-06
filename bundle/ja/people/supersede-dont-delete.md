@@ -6,7 +6,7 @@ tags: [decisions, status, lifecycle, people]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/supersede-dont-delete.md
-x-okfbp-source-sha256: "4e85e60d3d8b71b891229a7ba3ef92dde0d70288253ff155fd2f70a682563dad"
+x-okfbp-source-sha256: "4df1e6d1473749643374084c84ab414120431dab6325e9fbe6f28eed161e4bad"
 ---
 
 # 決定が置き換えられたら、古いレコードを残して印を付ける
@@ -55,6 +55,8 @@ Accepted. Decision 1 (do not move documents to OKF) is replaced by
 ### コンセプトの移動や削除
 
 この考え方は、決定に限らずどのコンセプトにも当てはまります。仕様は、コンセプトを移動・削除するときは古いパスに短い非推奨のコンセプトを残すよう述べています（OKF v0.3 §5.4）。古いパスを指すリンクから、何が起きたかを説明するページにたどり着けるようにするためです。
+
+テストの記録も同じ考え方に従います。物理的なデバイスを持つあるプロジェクトでは、ネットワーク上でデバイスを見つけやすくするための修正をしましたが、デバイスでの前後のテストでは改善が見られませんでした。その実行は失敗として記録され、残されました。原因が書き残され、修正は取り除かれ、次のバージョンの合格した実行が、失敗した実行の隣に記録されました。テストの記録を読めば、何を試し、なぜ失敗し、何に置き換えたかがわかります。[物理的なデバイスでのテストは、誰が準備し、誰が実行し、誰が判定したかを記録する](../trust/record-who-judged-a-physical-test.md)を参照してください。
 
 ## 削除しない理由
 

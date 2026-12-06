@@ -6,7 +6,7 @@ tags: [links, staleness, measurement]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/links-are-not-dependencies.md
-x-okfbp-source-sha256: "61ef47f38be006bc258f36f6f6b5b7db556b94c34d668a650363e5f5e1b9787c"
+x-okfbp-source-sha256: "e4a987dae07c976b6db70cf5eaa77c3bb53dab5fd9063cf44fa84030ef42ea32"
 ---
 
 # Los enlaces no son dependencias
@@ -32,6 +32,12 @@ Cada advertencia era un episodio: desde el commit en que cambiaba una dependenci
 Las advertencias adicionales llegaron a través de páginas centrales. Unas pocas páginas a las que enlazan muchas otras (páginas de visión general y guías prácticas de uso extendido) cambiaban con frecuencia, y cada página que las enlazaba heredaba cada cambio.
 
 La referencia también tenía ruido. Leímos una muestra aleatoria de 40 advertencias de la referencia y 4 (10 %) apuntaban a un texto que se había quedado incorrecto o incompleto. Multiplicar eso por 14 habría enterrado las advertencias útiles.
+
+### Un bundle que hizo lo contrario
+
+Otro bundle de proyecto tomó la decisión contraria, y el costo apareció en forma de advertencias que nadie leyó. Cuando copió un conjunto de documentos de reglas desde otro repositorio, convirtió las menciones entre los documentos copiados en enlaces de dependencia con tipo: unos 280. Su herramienta marca para una nueva comprobación cada enlace que depende de un documento cuando ese documento cambia. Los enlaces se concentraron en unas pocas páginas centrales: hay 107 documentos de los que depende algún otro, y de los más solicitados dependen 12, 10 y 9 documentos.
+
+En dos días, algunos de esos documentos centrales se corrigieron para que coincidieran con cómo se trabajaba de verdad. Cada corrección marcó sus enlaces descendentes. 36 enlaces quedaron a la espera de una nueva comprobación, la mayoría de tres documentos (11, 7 y 6 enlaces). Cuando contamos, de 6 a 7 días después, no se había mirado ninguno de los 36. El bundle había rebajado estas advertencias a información y no se bloquea con ninguna comprobación, así que nada obligaba a nadie a leerlas. No comprobamos cuántos de los 36 necesitaban una corrección.
 
 ## Qué hicimos
 
@@ -77,5 +83,7 @@ Cuando un documento depende realmente de otro, nuestra herramienta de trazabilid
 ## Cómo lo sabemos
 
 Nivel de evidencia: `measured`, en una sola medición sobre nuestro propio historial: una reproducción de unos 2200 commits a lo largo de unos cinco meses, unas 220 páginas, frente a unos 1400 pares de verdad fundamental. Las páginas seguían OKF v0.2 en aquel momento. El 10 % de precisión sale de leer una muestra de 40 advertencias.
+
+El bundle que convirtió las menciones en dependencias se contó una vez, a partir de sus registros de enlaces y de la salida de su checker, unos 12 días después de crearse. Eso da el número de nuevas comprobaciones abiertas y cuánto tiempo llevaban abiertas, no cuántas eran acertadas.
 
 El multiplicador de cada equipo depende de cuántas páginas centrales tenga y de la frecuencia con que cambien. En un bundle sin páginas centrales el aumento puede ser mucho menor. La tendencia debería mantenerse: la propagación transitiva a través de enlaces sin tipo añade advertencias más deprisa que verdaderos positivos.

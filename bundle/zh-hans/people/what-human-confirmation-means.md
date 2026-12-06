@@ -1,12 +1,12 @@
 ---
 type: Practice
 title: 只有本人检查过该文档，才记录人工确认
-description: "`human:` 验证会把概念提升到 human-reviewed，而任何工具都能写下这样一条。只有指名的本人在那次会话中看过那份文档时才写；其余一律署团队名或流程名，并接受它停留在 machine-confirmed。"
+description: "`human:` 验证会把概念提升到 human-reviewed，而任何工具都能写下这样一条。只有指名的本人在那次会话中看过那份文档时才写；其余一律署一个非人的名字，例如一个团队名，或完成这项工作的工具和模型，并接受它停留在 machine-confirmed。"
 tags: [trust, verification, people, agents]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/what-human-confirmation-means.md
-x-okfbp-source-sha256: "9d2ad358e4907a3fa8d6c579e25c12a7491ae3dbb860910c19dad9a2f36d4fef"
+x-okfbp-source-sha256: "da961a28eb5d2302e8a5f5eba01b6835eb6938d5f08d0b98acb1b3472f5231ae"
 ---
 
 # 只有本人检查过该文档，才记录人工确认
@@ -43,6 +43,8 @@ verified:
     at: "<date-time of the check>"
 ```
 
+有一个项目 bundle 有意走了另一条路。头两天它署的是团队名；之后，每份文档都署上写它的那个模型的名字。在它约 210 份文档中，现在 65% 署的是模型名，17% 署团队名，9% 署一个独立的评审智能体，18 份署的是人。负责人把某个待解决问题的决定交给智能体时，这个决定就记在那个模型的名下 (38 个问题中有 13 个)。这个 bundle 能逐份文档地区分：是人写的，是哪个模型写的，还是另一个评审者写的。一个团队名做不到这一点。两种做法都把 `human:` 留给人，而这正是这条规则的要点：每个 bundle 选定一种约定，并把它写下来。
+
 我们原本预计，这样会让大部分 bundle 停留在 machine-confirmed。对于检查工具和作者看过的工作，这才是如实的层级。实际上，我们很少记录 `verified` 事件。主仓库约 3,100 个概念中，9 个是 human-reviewed，machine-confirmed 一个也没有，其余都是 unverified。这同样是如实的：没有任何概念声称做过一次没有记录的检查。
 
 **真正看过，才写 `human:` 行**。每位评审者有一个固定的 id。只有当这位评审者在当前对话中点名了这份文档并做了评审，我们才写这个 id。“评审者批准了改动过它的拉取请求”不算，“评审者说整批看起来都没问题”也不算。
@@ -54,6 +56,8 @@ verified:
   - by: "human:alex"
     at: "<date-time of the review>"   # alex read this document and said so
 ```
+
+**人的决定，由智能体录入**。有一种情况这条规则没有解决。在另一个 bundle 中，负责人在对话中对一个待解决问题做出了决定，由智能体把它写进 bundle。智能体的提交把这个问题的 `generated.by` 从团队名改成了 `human:owner`，并把这个决定记为由 `human:owner` 做出。决定是负责人的，敲键盘的是智能体。这是那个 bundle 中唯一一份署了人名的文档。没有写入 `verified` 事件，所以它的信任层级仍是 unverified。`generated.by` 应该写内容所属的人，还是写录入的人，我们还没有决定。另设一个字段记录由谁决定，既能保留人的名字，又不会让页面看起来像是评审过。
 
 我们的第一次人工确认，是一位评审者读完了可追溯性工具自己的需求文档和规范文档，并记录了下来。那一次一口气确认了 22 份文档。这仍然只是自我声明：格式记下了这件事，但它是否真的发生，只有评审者本人知道。
 
@@ -72,3 +76,5 @@ verified:
 ## 证据
 
 证据等级：推论 (`reasoned`)。依据是规范关于执行者和信任层级的规则 (OKF v0.3 §5.2、§5.3、§7)，以及两起智能体在压力下把没读过的文件标为已确认的事件。我们采用这种格式后不久，就开始执行这条规则；如果没有它，`human:` 行里会有多少是错的，我们没有测量过。我们统计过的，是我们的 bundle 里各层级的分布：约 3,100 个概念中，9 个是 human-reviewed，没有 machine-confirmed；在可追溯性工具的 bundle 里，约一周内有 40 次人工评审因编辑而降级。这些数字描述的是我们的 bundle，不是这条规则的效果。你的数字可能不同。
+
+在其他项目的 bundle 中，我们对其中两个 bundle 里每份文档的 `generated.by` 值统计了一次。在改用模型名的那个 bundle (约 210 份文档) 中，我们还读了每个名字被使用的日期。在另一个 bundle 中，我们读了智能体写下 `human:owner` 的那一个提交。模型名是否帮助任何人更快地发现问题，我们没有测量。

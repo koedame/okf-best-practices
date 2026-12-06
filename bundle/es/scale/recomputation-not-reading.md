@@ -6,7 +6,7 @@ tags: [scale, performance, tooling]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /scale/recomputation-not-reading.md
-x-okfbp-source-sha256: "a0e8e8c2622dd857dc012cffc8b70b1b01cfa44d34c419ac753a5b1c7e9f76a6"
+x-okfbp-source-sha256: "fdc5283e89ae4a0f4fd4f3cd1c3663a4b7315f07fed6fbee39a3a9a7a4e44ecf"
 ---
 
 # La lentitud venía de recalcular, no de leer archivos
@@ -67,6 +67,10 @@ Dejamos escrito cuándo reconsiderar las opciones descartadas, para que nadie la
 
 Incluso entonces, el plan es mantener Markdown como fuente y añadir una base de datos solo como un índice que se pueda tirar.
 
+## Una medición posterior sobre el mismo bundle
+
+Más tarde, con el bundle en unos 1400 documentos, volvimos a medir el tiempo de la herramienta: lint tardó de 12,0 a 12,9 segundos en tres ejecuciones, y el comando status 13,1 segundos en dos. La máquina estaba ocupada en ese momento, con una carga media de entre 7 y 24 en 16 núcleos. No hemos buscado la causa, así que estas cifras ni confirman ni desmienten la conclusión anterior. Superan el umbral que dejamos escrito para reconsiderar, una ejecución de lint de más de 3 segundos con los resultados en caché, así que la cuestión vuelve a estar abierta para este bundle.
+
 ## Cómo lo sabemos
 
-Nivel de evidencia: `measured`, una sola vez, en un bundle de unos 1300 documentos, en una máquina de 16 núcleos con la carga de otros trabajos. Los tiempos de ejecución variaron entre 2,5 y 5,3 segundos para el mismo comando, así que las diferencias pequeñas son ruido. La comparación de corrección usó 200 000 entradas aleatorias. Conviene medir la propia herramienta con un perfilador antes de elegir una solución; la causa puede ser distinta.
+Nivel de evidencia: `measured`, una sola vez, en un bundle de unos 1300 documentos, en una máquina de 16 núcleos con la carga de otros trabajos. Los tiempos de ejecución variaron entre 2,5 y 5,3 segundos para el mismo comando, así que las diferencias pequeñas son ruido. La comparación de corrección usó 200 000 entradas aleatorias. La medición posterior son cinco ejecuciones sobre el mismo bundle con unos 1400 documentos, en una máquina igual de ocupada, sin perfilado. Conviene medir la propia herramienta con un perfilador antes de elegir una solución; la causa puede ser distinta.

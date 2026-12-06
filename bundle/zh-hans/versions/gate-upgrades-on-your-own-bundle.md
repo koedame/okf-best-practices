@@ -1,12 +1,12 @@
 ---
 type: Practice
 title: "工具新版本在你的 bundle 上通过检查后再采用"
-description: "我们依赖的一个文档工具，有时一天发布好几个版本。自动任务只在该工具自己的测试通过、且它的检查工具在我们的文档上不报错时，才安装新版本；改变指纹计算方式的版本，要等迁移完成后再装。"
+description: "我们依赖的一个文档工具，有时一天发布好几个版本。自动任务只在该工具自己的测试通过、且它的检查工具在我们的主 bundle 上没有报告新的错误时，才安装新版本。所以一个不在这项检查范围内的小型 bundle，带着一个错误经历了 106 次升级。"
 tags: [versions, tools, automation]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/gate-upgrades-on-your-own-bundle.md
-x-okfbp-source-sha256: "bba10c1b2e63dfd4d39211eb956a563d4cd6faad6dceb4172f49f343c6aaa89c"
+x-okfbp-source-sha256: "8cb44a19aa63c8ed9cadffe752601feaee07ab23639a0561508e7b583379b0ba"
 ---
 
 # 工具新版本在你的 bundle 上通过检查后再采用
@@ -19,7 +19,7 @@ x-okfbp-source-sha256: "bba10c1b2e63dfd4d39211eb956a563d4cd6faad6dceb4172f49f343
 
 ## 我们的做法
 
-一个定时任务每 15 分钟检查一次有没有新版本，通过两道关口才安装：
+一个定时任务每 15 分钟检查一次有没有新版本，通过两道关口才安装。第二道关口比本页早先的版本所说的要窄：新版本的检查工具只在我们的主 bundle 上运行，而且只有当它报告了已安装版本没有报告的错误时，才会拦下这个版本。已经存在的错误可以通过。
 
 ```text
 every 15 minutes:
@@ -29,13 +29,18 @@ every 15 minutes:
     run the tool's own test suite, with no secrets in the environment
         if any test fails: skip this release
 
-    run the new release's checker on every bundle we own
-        if it reports any error: skip this release
+    run the installed and the new release's checker on the main bundle
+        if the new one reports an error the installed one does not:
+            skip this release
+        (errors both releases report do not stop it)
 
     if the release changes how fingerprints are computed:
         open a migration task; skip this release until the task is done
 
     install the release
+    for every other bundle:
+        run the tool's upgrade step
+        if it fails or adds checker errors: leave that bundle out of this commit
     log how many tests were skipped
 ```
 
@@ -50,6 +55,16 @@ every 15 minutes:
 
 现在更新任务和可追溯性报告共用一个查找 bundle 的函数，两边对“有哪些 bundle”的认识不会出现分歧。工具版本提高时，任务对每个 bundle 运行该工具的升级，结果放进同一个提交。
 
+看得到每个 bundle，不等于检查了每个 bundle。升级步骤覆盖所有 bundle；检查工具这道关口只覆盖主 bundle。
+
+### 关口之外发生了什么
+
+后来我们查看了约 20 个项目 bundle，它们与主 bundle 并列，接收同样的自动升级。
+
+- **一个错误跟着 106 次升级一路通过**。在一个 8 份文档的小型 bundle 中，有人手工更正了一个页面，没有记录新的哈希。此后检查工具一直把这个页面报告为错误。我们用工具的七个发布版本 (从早于那次编辑的一个版本到最新版本) 检查了这个页面的现状，七个版本都报告了这个错误，所以它从引入它的那个提交起就一直存在，约七天半。在此期间，任务安装了 106 个版本。没有一个被拦下，因为没有一个新增了这个错误。
+- **已经存在的错误，这道关口按设计就看不到**。在 12 个小型 bundle (每个 4 到 11 份文档) 之一中，对一条安全记录的手工编辑留下了同类错误。三天多以后它仍然存在，期间的每一次升级都没有拦下它。我们的测试套件只对主 bundle 运行 lint，所以也没有别的东西报红 (见[必须有人读取检查结果](../checks/someone-must-read-the-result.md))。
+- **升级带来的警告是事后清理的，没有经过关口**。一个约 210 份文档的较新 bundle，九天里接收了 109 次升级。其中一次升级改写了它的 133 份文档，改的是版本行和链接上的附加数据。升级和上游文档的变化，一批批地引发了几十条评审警告，人和智能体在版本已经安装之后才去读并清理它们。在这个 bundle 上，没有任何一次检查工具运行决定过某个版本是否装入。
+
 ### 对规范用同样的关口
 
 在 bundle 根目录的 index 里提高 `okf_version` (OKF v0.3 §8.1) 时，思路相同：用针对新版本的验证器检查你的 bundle，并在同一次变更里修好它报告的问题。1.0 之前，次版本可以包含不兼容变更 (OKF v0.3 §12)，所以提高版本可能改变现有页面的含义。
@@ -58,6 +73,8 @@ every 15 minutes:
 
 这个任务每遇到一个新版本都要消耗 CI 时间。它也可能拦住你想要的版本：新版本如果新增了一项在旧页面上失败的检查，那么在你修好页面或者工具改变之前，就拿不到更新。新版本一直没有装上时，得有人去读日志。
 
+只按新错误设关口是一种取舍。它让一个旧错误不会拦住以后的每一个版本，但也意味着，对于你已经有的错误，这道关口什么也不说。如果你接受这种取舍，就得有别的东西在每个 bundle 中报告已有的错误，而且要报告在人看得到的地方。像本页以前声称我们做的那样，在每个 bundle 上运行新版本的检查工具，每个版本、每个 bundle 都要运行一次检查工具，而且任何一个 bundle 的旧错误都会让所有 bundle 停下来。
+
 如果工具很少发布，就读每次的发布说明，手动升级。如果工具不写你的文档、它的检查工具也只是提示性的，升级失败的代价很小，这道关口可能比你需要的复杂。
 
 ## 证据
@@ -65,3 +82,5 @@ every 15 minutes:
 证据等级：混合。关口本身是推论 (`reasoned`)：我们根据发布节奏和在上游看到的那次失败提交设计了它，没有统计它拦下过多少个版本。被更新任务漏掉的那个 bundle 是亲历 (`experienced`)：发生过一次，统一 bundle 清单就是我们的修复。
 
 有两部分是根据记录实测的，各一次。上面的发布节奏，是统计该工具更新日志标题得到的。任务如何采用新版本，来自它所做的提交：约 170 次安装，除 4 次外都在版本发布当天完成，那 4 次在第二天。大多数安装只前进一个版本。约 40 次一下子前进了二到八个版本，这些跳过的版本中约有 90 个从来没有单独安装过。任务不保存每次运行的记录，所以我们无法分清，这些跳过有多少是关口造成的，有多少是因为一个 15 分钟间隔内发布了好几个版本。
+
+关口的范围来自阅读任务的代码：代码只在主 bundle 上比较新版本和已安装版本的错误。关口之外发生的事是实测的，在项目 bundle 中测了一次：106 次升级是那个小型 bundle 历史中的提交，错误存在的时长来自用七个工具版本检查那个页面。三天多的那个错误，来自在 6 个小型 bundle 中回放每一个改动文档正文的提交，并在每个提交上运行当前的检查工具；我们在这些过去的提交上运行的是今天发布的版本，而不是当时的版本。109 次升级和被改写的 133 份文档，是根据那个较新 bundle 的历史统计的。升级引发的每条警告等了多久才被清理，我们没有统计。

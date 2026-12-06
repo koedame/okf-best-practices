@@ -6,7 +6,7 @@ tags: [decisions, status, lifecycle, people]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/supersede-dont-delete.md
-x-okfbp-source-sha256: "4e85e60d3d8b71b891229a7ba3ef92dde0d70288253ff155fd2f70a682563dad"
+x-okfbp-source-sha256: "4df1e6d1473749643374084c84ab414120431dab6325e9fbe6f28eed161e4bad"
 ---
 
 # 결정이 대체되면 이전 기록을 남기고 표시하세요
@@ -55,6 +55,8 @@ Accepted. Decision 1 (do not move documents to OKF) is replaced by
 ### 개념을 옮기거나 삭제할 때
 
 이 방식은 결정뿐 아니라 모든 개념에 해당합니다. 명세는 개념을 옮기거나 삭제할 때 이전 경로에 짧은 deprecated 개념을 남기라고 합니다 (OKF v0.3 §5.4). 그러면 이전 경로를 가리키던 링크가, 무슨 일이 있었는지 설명하는 페이지로 이어집니다.
+
+테스트 기록에도 같은 방식이 적용됩니다. 물리 장치가 있는 한 프로젝트에서, 네트워크에서 장치를 더 쉽게 찾게 하려는 수정을 넣었는데, 장치에서 수정 전후를 비교한 테스트에서는 개선이 보이지 않았습니다. 이 실행은 실패로 기록해 남겼습니다. 원인을 적고 수정을 되돌렸으며, 다음 버전에서 통과한 실행을 실패한 실행 옆에 기록했습니다. 테스트 기록을 읽는 사람은 무엇을 시도했고, 왜 실패했고, 무엇으로 대체했는지 알 수 있습니다. [물리 장치 테스트마다 누가 준비하고, 실행하고, 판정했는지 기록하세요](../trust/record-who-judged-a-physical-test.md)를 참고하세요.
 
 ## 삭제하지 않는 이유
 

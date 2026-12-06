@@ -1,17 +1,19 @@
 ---
 type: Practice
 title: Escribir la línea del registro de cambios en el mismo cambio que altera la estructura
-description: Mantener log.md como una línea de prosa por cada cambio de estructura, bajo encabezados de fecha con la más reciente primero, y escribir la línea en el propio cambio. La pusimos al final de la lista de verificación del cambio, y una comprobación rechaza el frontmatter y los encabezados fuera de orden. Escribir la línea en el mismo cambio no la puso bajo la fecha correcta, y solo el 29 % de nuestras entradas quedó bajo el encabezado del día en que se escribió.
+description: Mantener log.md como una línea de prosa por cada cambio de estructura, bajo encabezados de fecha con la más reciente primero, y escribir la línea en el propio cambio. La pusimos al final de la lista de verificación del cambio, y una comprobación rechaza el frontmatter y los encabezados fuera de orden. Escribir la línea en el mismo cambio no la puso bajo la fecha correcta, y solo el 29 % de nuestras entradas quedó bajo el encabezado del día en que se escribió. Ninguno de los unos 20 bundles de proyecto que contamos además mantenía un registro de cambios; sus cambios solo quedan en los commits.
 tags: [log, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/write-the-log-in-the-same-change.md
-x-okfbp-source-sha256: "0d0712274ade1a002281a0289003cd94b1111647eac76c1e86eb68c6f8a228c7"
+x-okfbp-source-sha256: "c8fc1039e07a3dd565ec9e1468b9ace0767f5c5333f308e2f968c5c7f0840834"
 ---
 
 # Escribir la línea del registro de cambios en el mismo cambio que altera la estructura
 
 Un `log.md` indica a quien lee qué cambió en un bundle y cuándo, sin tener que leer el historial del control de versiones. Escribimos una línea por cada cambio de estructura, en el mismo cambio que lo produce. Medimos hasta qué punto seguimos la regla. La seguimos, pero por sí sola no mantuvo correctas las fechas.
+
+Esta práctica corresponde a un solo bundle, el de nuestras páginas de diseño. Otros unos 20 bundles que mantenemos para proyectos aparte no tienen ningún `log.md`, y no encontramos constancia de ningún problema causado por eso.
 
 ## Qué dice la especificación
 
@@ -71,6 +73,22 @@ En los primeros días, la mayoría de las entradas quedaron bajo el encabezado c
 
 Escribir en el mismo cambio le da la fecha a quien escribe, pero no hace que abra un encabezado para ella. Si las fechas importan, conviene comprobarlas: por ejemplo, rechazar un cambio que añada una entrada en cualquier sitio que no sea bajo el encabezado del día de ese cambio. Esa comprobación aún no la hemos construido.
 
+## Nuestros bundles de proyecto no mantenían registro de cambios
+
+Más tarde contamos unos 20 bundles que mantenemos para proyectos aparte, con la misma herramienta de trazabilidad. El más grande tiene unos 1400 documentos, y doce tienen de 4 a 11 cada uno. Ninguno tiene un `log.md`.
+
+Su constancia de los cambios está en otro sitio:
+
+- **Commits.** Los cambios de estructura solo aparecen en los mensajes de commit. En un bundle, la hoja de ruta se reescribió dos veces en un día, tocando 29 y 39 archivos, y 58 archivos se renombraron en un solo commit; nada fuera del historial registra ninguna de las dos cosas. En otro, unos 1000 documentos llegaron desde otros repositorios, unos 840 enlaces rotos se repararon en un solo commit sobre unos 500 documentos, y se retiró una segunda copia de las páginas que estaba en una wiki. Cada uno de estos hechos queda registrado solo en un mensaje de commit que nombra la tarea.
+- **Registros de nueva comprobación.** Cuando un documento se confirma de nuevo después de que cambie algo de lo que depende, nuestra herramienta escribe un archivo breve que dice por qué. Un bundle de unos 210 documentos tiene unos 200 de estos archivos y unos 260 commits, y ningún registro de cambios.
+- **Comentarios en la configuración.** Un bundle empezó en un modo que relajaba sus comprobaciones y salió de él unas 22 horas después. El motivo está en un comentario de su archivo de configuración y en un mensaje de commit.
+
+Buscamos en los mensajes de commit y en los documentos problemas causados por la falta de registro de cambios, y no encontramos ninguno registrado. No preguntamos a los lectores, así que esto no demuestra que un registro de cambios no les hubiera servido.
+
+El producto de un proyecto es en sí mismo un bundle, aparte de su bundle de proyecto, y ese sí mantiene un registro de cambios de unas 90 líneas. Cuando pasó a OKF v0.3, la entrada del registro de cambios en el mismo cambio dejó constancia de qué cambios importantes se aplicaban y de lo que informó el validador.
+
+Si el bundle está en un repositorio que también usa cada lector, el historial puede bastar, como bastó para estos bundles. El costo es que el lector tiene que separar en el historial los cambios de estructura de los rutinarios; en la mayoría de estos bundles, las actualizaciones automáticas de la herramienta son la mayor parte de los commits. Véase [ruido en el registro de cambios](log-noise.md).
+
 ## Qué cuesta y cuándo no conviene hacerlo
 
 Una línea por cada cambio de estructura. El costo aumenta cuando muchos cambios son mecánicos. En nuestro registro de cambios, aproximadamente una cuarta parte de las entradas anotaba una renovación de huella digital sin ningún cambio de contenido; véase [ruido en el registro de cambios](log-noise.md).
@@ -89,3 +107,5 @@ Medimos dos partes, en un solo registro de cambios que mantiene un equipo peque�
 También ejecutamos una vez ambas comprobaciones sobre copias del registro de cambios: con frontmatter añadido al principio (las dos lo rechazan) y con una entrada añadida al final del archivo bajo el encabezado más antiguo (ninguna informa de ella).
 
 Las proporciones dependen de cómo añada las entradas cada equipo. Un equipo cuyas herramientas insertan el encabezado por él puede no encontrarse con esto en absoluto.
+
+En los bundles de proyecto contamos, en los archivos de unos 20 bundles y en un momento dado, si existía un `log.md` en algún nivel (no existía en ninguno), y leímos los mensajes de commit no automáticos de los más grandes en busca de cambios de estructura. Si se echó en falta un registro de cambios se juzgó solo a partir de esos mensajes y de los documentos; no consultamos a los lectores.

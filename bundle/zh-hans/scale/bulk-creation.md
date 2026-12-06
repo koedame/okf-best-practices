@@ -6,7 +6,7 @@ tags: [scale, performance, tooling, migration]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /scale/bulk-creation.md
-x-okfbp-source-sha256: "1cf2d66bc91422e4de061b9e0a012fc1fea86363c949c9e4a46abacf3155196e"
+x-okfbp-source-sha256: "a9401b2dc67ff9ea0154e189d657f2a8dd5f1b9d9f86866dad49adb1bd2639df"
 ---
 
 # 批量创建文档时，不要每建一个就重新加载 bundle
@@ -71,6 +71,18 @@ else:
 
 把现有页面转换成 OKF 的迁移脚本里，也可能藏着同样的写法。要检查它是不是每处理一个页面就重建 index 或重新加载 bundle。另外，迁移还需要有人读每个页面、写出它的 description，这一点再怎么提速也替代不了。参见[一次迁移一个目录](../adopt/migrate-one-directory-at-a-time.md)。
 
+## 我们项目 bundle 中的批量创建
+
+在我们为各个项目单独维护的约 20 个 bundle 中，批量创建并不少见。三个例子：
+
+| bundle | 创建了什么 | 有多快 |
+|---|---|---|
+| 一个从零写起的新项目 | 3 次提交中的 84 个文档 | bundle 创建后 13 分钟 |
+| 一个在代码之前先写文档的新项目 | 约 210 个文档 | 全部在头 7 天内，其中 84 个在第一次批量提交中 |
+| 一个从另外两个仓库迁来的项目 | 约 1,000 个文档 | 一个一次性脚本运行一次，在一个晚上完成 |
+
+在这些情况下，我们没有给工具计时，所以它们说明不了本页所说的提速。它们说明的是下一项代价出现在哪里。在第一个例子中，写作者在批量提交之后没有重建 index 和生成节。主分支上的一项检查失败，拦住了一个无关变更的合并，直到重建完成；那次重建涉及 83 个文档。在第三个 bundle 中，index 和生成节后来又两次落后，分别由涉及 10 个和 42 个文档的提交补上。无论批量写文档的是人、智能体还是命令，都必须在同一次变更里重建 index。
+
 ## 证据
 
-证据等级：实测 (`measured`)。在一个约 1,900 个文档、约 4,800 个源文件的测试 bundle 上，测量了改动前后的批量创建，以及改动后的 lint、status、health 和 build。“约一小时”来自那次慢速运行，没有重复测量。回归测试已纳入工具的测试套件。规模相近、原因不同的变慢，参见[慢是因为重复计算，不是因为读文件](recomputation-not-reading.md)。
+证据等级：实测 (`measured`)。在一个约 1,900 个文档、约 4,800 个源文件的测试 bundle 上，测量了改动前后的批量创建，以及改动后的 lint、status、health 和 build。“约一小时”来自那次慢速运行，没有重复测量。回归测试已纳入工具的测试套件。项目 bundle 是在某一个时间点根据其历史统计的：每次提交和每天的文档数；没有给工具计时。规模相近、原因不同的变慢，参见[慢是因为重复计算，不是因为读文件](recomputation-not-reading.md)。

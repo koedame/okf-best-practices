@@ -5,7 +5,7 @@ description: Cada práctica y cada trampa de esta guía lleva uno de cuatro nive
 tags: [meta, evidence]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/evidence-levels.md
-x-okfbp-source-sha256: "c648ac633d585b850bfe657d6977cb2e3fb6cc9e901a5351d0bb4d874f753f50"
+x-okfbp-source-sha256: "ec1ccce040dbcaf372f4cd743d45656abb2b668b9e807a081c4b01dfd9f6c8b3"
 ---
 
 # Cada práctica indica uno de cuatro niveles de evidencia, y ninguna página afirma más de lo que tiene
@@ -50,7 +50,7 @@ Las primeras líneas del cuerpo dicen lo mismo con palabras, para que el nivel n
 
 **Ante la duda, tomar el nivel más bajo.** Si el material en que se apoya una página queda entre dos niveles, la página toma el más bajo. Una página que combina una parte medida y otra sin medir toma el nivel de la afirmación de su título, y el cuerpo indica qué partes se midieron.
 
-**Una medición vale para el equipo que la hizo.** Una página `measured` indica qué se midió, sobre qué volumen y cuántas veces, y advierte que las cifras pueden ser distintas en otros casos. No se presenta como una ley. Una medición sobre un conjunto de documentación de unos 3000 archivos dice lo que ocurrió allí.
+**Una medición vale para el equipo que la hizo.** Una página `measured` indica qué se midió, sobre qué volumen y cuántas veces, y advierte que las cifras pueden ser distintas en otros casos. No se presenta como una ley. La mayoría de las páginas proceden de un conjunto de documentación de unos 3000 archivos y del repositorio de nuestra propia herramienta. Algunas páginas se basan además en unos 20 bundles de proyecto que usan la misma herramienta, el más grande de unos 1400 documentos y doce de 4 a 11 documentos cada uno. Sigue siendo la medición de un equipo, y la sección «Cómo lo sabemos» de cada página indica de qué bundles sale cada recuento.
 
 **Redondear los tamaños, conservar las proporciones.** Las cantidades que permitirían identificar un sistema real se redondean («unas 1000 fichas de referencia»). Los porcentajes, las proporciones y los tiempos se dan tal como se midieron (54,2 %, unas 14 veces, de 4,0 a 4,9 segundos).
 

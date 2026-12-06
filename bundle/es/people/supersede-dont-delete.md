@@ -6,7 +6,7 @@ tags: [decisions, status, lifecycle, people]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/supersede-dont-delete.md
-x-okfbp-source-sha256: "4e85e60d3d8b71b891229a7ba3ef92dde0d70288253ff155fd2f70a682563dad"
+x-okfbp-source-sha256: "4df1e6d1473749643374084c84ab414120431dab6325e9fbe6f28eed161e4bad"
 ---
 
 # Cuando se sustituye una decisión, conservar el registro antiguo y marcarlo
@@ -55,6 +55,8 @@ El registro nuevo nombra, en su propia sección de estado, exactamente qué deci
 ### Mover o eliminar un concepto
 
 La misma idea vale para cualquier concepto, no solo para las decisiones. Al mover o eliminar un concepto, la especificación indica dejar un concepto obsoleto breve en la ruta antigua (OKF v0.3 §5.4), de modo que los enlaces que apuntan allí sigan llegando a un lugar que explica lo ocurrido.
+
+Los registros de pruebas siguen la misma idea. En un proyecto con un dispositivo físico, una corrección pretendía que el dispositivo fuera más fácil de encontrar en la red, y la prueba de antes y después en el dispositivo no mostró ninguna mejora. La ejecución se registró como fallida y se conservó. Se dejó escrita la causa, se retiró la corrección y la ejecución superada de la versión siguiente se registró junto a la fallida. Quien lea los registros de pruebas ve qué se intentó, por qué falló y qué lo sustituyó. Véase [Registrar quién preparó, ejecutó y juzgó cada prueba en un dispositivo físico](../trust/record-who-judged-a-physical-test.md).
 
 ## Por qué no eliminar
 

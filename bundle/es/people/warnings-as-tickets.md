@@ -6,7 +6,7 @@ tags: [people, warnings, issue-tracker, automation]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/warnings-as-tickets.md
-x-okfbp-source-sha256: "8e25656ea886f985667a9c35f9b7ff2e245d643c64192ae9701e744b4759e703"
+x-okfbp-source-sha256: "57d8a2f652d79583d9bc165baff179333a00949dfe7c861aa77e1664eeec3fe6"
 ---
 
 # Las advertencias que se registran automáticamente como incidencias llegan en el momento equivocado
@@ -61,6 +61,13 @@ skip_this_run(project) if any of:
 
 **Una incidencia por proyecto, con todos los tipos juntos, y sin demasiada frecuencia.** Un proyecto tiene como máximo una incidencia de advertencias abierta, que abarca todos los tipos de advertencia. Solo se registra una nueva cuando no hay ninguna abierta y han pasado al menos siete días desde la última.
 
+## El mismo filtro dejó pasar los errores
+
+El proceso registra incidencias solo para las advertencias. Los errores, que son más graves, nunca se convierten en incidencias. En nuestro bundle principal eso no era un problema, porque allí el conjunto de pruebas ejecuta el checker y un error pone la compilación en rojo. El proceso cubre también bundles de proyecto que ninguna prueba comprueba, y allí nada recogía los errores.
+
+En un bundle de proyecto pequeño, una edición a mano de un registro de seguridad se integró sin un hash nuevo, y desde entonces el checker la informa como error. Más de tres días después no había producido ninguna incidencia ni ninguna prueba fallida. En otro bundle pequeño, un error del mismo tipo llevaba ahí unos siete días y medio.
+Si un proceso convierte los hallazgos del checker en incidencias, conviene decidir qué pasa con los errores en cada lugar donde se ejecuta, no solo en el bundle donde las pruebas ya los detectan. Véase [Alguien tiene que leer el resultado](../checks/someone-must-read-the-result.md).
+
 ## Qué cuesta y cuándo no registrar nada
 
 - **Las advertencias esperan más.** Un problema real puede quedar hasta una semana sin atender, o más mientras el proyecto siga activo. Para las advertencias que anticipan una rotura, una semana es demasiado tiempo; conviene convertirlas en una comprobación que falle (véase [hacer cumplir con comprobaciones, no con prosa](../checks/enforce-with-checks-not-prose.md)).
@@ -72,3 +79,5 @@ Conviene plantearse no registrar incidencias por las advertencias. Si las advert
 ## Cómo lo sabemos
 
 Nivel de evidencia: `measured`. Contamos 50 incidencias de advertencias de un gestor de incidencias, en cinco proyectos durante unos cinco días, y clasificamos cada una según el comentario con el que se cerró. Leímos todos los comentarios y corregimos dos que nuestro primer patrón había puesto en el grupo equivocado. Las incidencias registradas durante la discusión de una decisión, la segunda situación descrita arriba, no se pueden distinguir en los registros, así que esa parte es `experienced`. No medimos cuánto tiempo costaron las incidencias no deseadas ni cómo funcionan las reglas ahora. En otros casos las cifras pueden ser distintas.
+
+Los errores que se colaron se encontraron más tarde, una vez, ejecutando el checker sobre los bundles de proyecto y reproduciendo los commits que cambiaron sus documentos. Que el proceso omite los errores sale de leer su código, que selecciona los hallazgos cuya gravedad es de advertencia. No abrimos el gestor de incidencias para confirmar que no se registró ninguna; los commits y los bundles no mencionan ninguna.

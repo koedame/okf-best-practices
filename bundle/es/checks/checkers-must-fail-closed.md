@@ -6,7 +6,7 @@ tags: [checks, ci, reliability]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/checkers-must-fail-closed.md
-x-okfbp-source-sha256: "4d3946a57811c3ccc41c157c28fd5769dbd2395078e77f3c7b39dff8f93770d4"
+x-okfbp-source-sha256: "7aab2811ae026902c90635c1654dfd01def4e46b75e4ef387720e498a20a7e4f"
 ---
 
 # Cuando un checker no puede ejecutarse, la respuesta no es «correcto»
@@ -58,6 +58,10 @@ La corrección: `-h` y `--help` imprimen el modo de uso y terminan con 0. Un com
 
 La corrección es más limitada de lo que parece. Cuando la probamos más tarde, `stamp --some-unknown-flag` se seguía leyendo como un nombre de página. No pasó: el comando dijo que no existía esa página y terminó con 1. Pero la opción volvió a tomarse como un dato, que es justo el error que la corrección pretendía eliminar.
 
+## Dónde termina esta página
+
+Fallar de forma segura cubre el caso de un checker que no puede hacer su trabajo. No cubre el de un checker que se ejecuta, encuentra un error y lo informa, mientras nadie lee el informe. En unos 20 bundles de proyecto junto a nuestro bundle principal, el checker se ejecutó e imprimió errores, y aun así un error siguió ahí más de tres días en un bundle y unos siete días y medio en otro, porque ninguna prueba, incidencia ni barrera de actualización miraba los errores de esos bundles. Es un fallo distinto, con un remedio distinto: véase [Alguien tiene que leer el resultado](someone-must-read-the-result.md).
+
 ## Qué cuesta y cuándo no conviene hacerlo
 
 - **Cada dependencia se convierte en una forma de bloquear el trabajo.** Si la herramienta de trazabilidad se rompe, nadie puede integrar cambios hasta que se arregle. Lo aceptamos para las páginas de diseño, porque, si ahí la comprobación pasara en silencio, la configuración se alejaría de su documentación sin que nadie lo viera.
@@ -70,3 +74,5 @@ Conviene fallar de forma segura donde un «correcto» falso es caro y el checker
 Es una regla de diseño, razonada a partir de cómo trata la especificación los valores que no se pueden interpretar y de lo que costaría un «correcto» silencioso. Establecimos la regla cuando pasamos nuestras páginas de diseño a las huellas digitales de la herramienta de trazabilidad; antes no habíamos visto ocurrir un «correcto» silencioso. El cierre inesperado con `--help` sí ocurrió. El comportamiento queda fijado por pruebas cuyos nombres lo enuncian; véase [Nombres de prueba como especificación](test-names-as-specification.md).
 
 Esta parte sí se midió: si nuestro checker falla de verdad de forma segura. En una copia desechable del repositorio rompimos la delegación de una manera cada vez y ejecutamos la comprobación tres veces por cada una: la herramienta de trazabilidad no puede arrancar, se cierra inesperadamente, imprime algo que no es JSON, imprime JSON con una forma desconocida, a un hallazgo le faltan campos, la regla de desfase está desactivada y su archivo de configuración no se puede analizar. En las 21 ejecuciones, la comprobación imprimió la línea de «la comprobación delegada está rota» y terminó con un código distinto de cero; ninguna pasó. Cuando se borró por completo el archivo de configuración de la herramienta de trazabilidad, la comprobación no dijo «rota», pero falló igualmente: sin ese archivo, la comprobación ya no podía ver qué página describe cada archivo de configuración, así que informó de 9 archivos de configuración como no descritos por ninguna página. La afirmación central, que un «correcto» silencioso cuesta más que una integración bloqueada, sigue siendo razonada.
+
+Dos datos de otros bundles marcan los límites de esta página. En seis bundles pequeños reprodujimos cada commit que cambió el cuerpo de un documento y encontramos errores que el checker había informado correctamente durante días sin que nadie los leyera; fallar de forma segura no habría servido, porque el checker no estaba roto. En el bundle de proyecto más grande, el script que lee los resultados de las pruebas en los registros de CI anota cualquier línea que no puede leer como «no ejecutada», no como «superada». Cuando la CI cambió su formato de salida, esa decisión evitó un «correcto» falso, pero nada informó de la caída repentina de las pruebas superadas durante cuatro días ([Un cambio de formato convirtió las pruebas superadas en «no ejecutadas»](format-change-turned-passes-into-not-run.md)).

@@ -6,7 +6,7 @@ tags: [getting-started, bundle, index]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/your-first-bundle.md
-x-okfbp-source-sha256: "a06b6409becc8a11cef029b04686f424f24a02967795921e818482fe1d41a1cc"
+x-okfbp-source-sha256: "42944710ce4a34a203a567c3f7dc64390e44eb2fe5d4ebfede7dcadcd78d475a"
 ---
 
 # Un primer bundle es un directorio, un índice en la raíz y cinco reglas desde el primer día
@@ -20,6 +20,8 @@ Nivel de evidencia: `experienced`. Los pasos y las reglas salen de migrar unas 3
 ## Paso 1: elegir un directorio y conservar sus rutas
 
 Un directorio se convierte en un bundle. Conviene elegir uno que la gente ya use, como un directorio de guías prácticas o de registros de diseño. No hay que mover ni renombrar archivos: otras páginas, scripts y enlaces apuntan a esas rutas. Se añaden el frontmatter y las líneas de índice, y la disposición de los archivos se deja como está. Véase [Migrar un directorio cada vez](../adopt/migrate-one-directory-at-a-time.md) y [Mantener estables las rutas](../adopt/keep-paths-stable.md).
+
+Si el proyecto es nuevo y no hay ningún directorio que mover, este paso no se aplica. Los demás pasos sí, pero un bundle escrito desde cero se llena enseguida de páginas que todavía no comprueba nada. Véase [Empezar un bundle desde cero como borrador marcado y activar todas las comprobaciones cuando lleguen el código y las pruebas](starting-from-nothing.md).
 
 Las páginas que todavía no se han convertido pueden quedarse donde están. Un archivo `.md` sin `type` no es un concepto, y los consumidores lo omiten (OKF v0.3 §3.2). Véase [Los bundles mixtos son válidos](../adopt/mixed-bundles-are-valid.md).
 
@@ -74,6 +76,8 @@ Cada entrada es `* [Title](url) - description` y debería llevar la `description
 - **Update** Converted the onboarding pages to OKF concepts.
 ```
 
+En la especificación este paso es opcional, y nuestro propio uso de él es limitado. Nuestro bundle de páginas de diseño mantiene un registro de cambios. Unos 20 bundles que mantenemos para proyectos aparte nunca empezaron uno; sus cambios de estructura solo quedan en los mensajes de commit, y no encontramos constancia de ningún problema causado por eso. Si cada lector del bundle lee también su historial del control de versiones, se puede omitir este paso y añadir un registro de cambios más adelante.
+
 ## Paso 6: comprobarlo
 
 Se ejecuta el validador que se publica en el repositorio de la especificación y después una comprobación de las reglas propias. El validador confirma la conformidad, pero no conoce las reglas propias. Véase [El validador oficial es un mínimo](../checks/the-official-validator-is-a-floor.md).
@@ -85,6 +89,8 @@ Se ejecuta el validador que se publica en el repositorio de la especificación y
 3. **Todo concepto es accesible desde un índice, y la comprobación imprime la línea que falta.** Véase [Todo concepto accesible desde un índice](../index-and-log/every-concept-reachable-from-an-index.md).
 4. **Elegir ya el prefijo de extensión.** La especificación pide `x-<producer>-<name>` (OKF v0.3 §4.1). Cambiamos el nuestro dos días después de usarlo por primera vez, y el cambio afectó a 18 archivos de ese bundle (17 páginas y su registro de cambios), a dos registros de decisión de otro lugar y al checker y su prueba. Véase [Elegir el prefijo pronto](../extensions/choose-your-prefix-early.md).
 5. **Hacer cumplir las reglas con una comprobación, no con una regla escrita.** Se ejecuta en las pruebas y antes de que los cambios se fusionen. Una regla escrita no se lee cada vez. Véase [Hacer cumplir con comprobaciones, no con prosa](../checks/enforce-with-checks-not-prose.md).
+
+Adoptamos estas reglas mientras migrábamos páginas que ya existían. Un bundle de proyecto que empezó sin código y sin pruebas lo hizo de otra manera: empezó en un modo que relajaba sus comprobaciones y activó todas las reglas unas 22 horas después, en cuanto estuvieron vinculados su código y los resultados de sus pruebas y las comprobaciones no informaban de ninguna advertencia. Al principio, un bundle nuevo tiene poco que comprobar para algunas reglas; véase [Empezar un bundle desde cero como borrador marcado y activar todas las comprobaciones cuando lleguen el código y las pruebas](starting-from-nothing.md).
 
 Un archivo de reglas para un checker puede ser así de pequeño:
 
@@ -112,3 +118,5 @@ Cada página que se añade cuesta una línea de índice, y el checker es código
 Nivel de evidencia: `experienced`. Las reglas 1, 3 y 5 formaron parte de nuestra decisión de adoptar OKF y se aplicaron durante toda la migración. La comprobación del índice imprime la línea que hay que añadir porque los agentes que escribían páginas olvidaban las entradas del índice y escribían mal las rutas. La regla 4 es la que nos costó cara: cambiamos el nombre de nuestro prefijo de extensión cuando ya estaba en uso. Contado a partir del commit, el cambio modificó unas 35 líneas en 22 archivos: 17 páginas del bundle, el registro de cambios del bundle, dos registros de decisión que la nombraban y dos archivos de código.
 
 Esta parte también la medimos: construimos el bundle de ejemplo de los pasos 2 y 3 (un índice raíz, dos páginas y un registro de cambios) y ejecutamos el validador oficial y el script de listado de conceptos publicados con la especificación. El validador informó de 0 errores y 0 advertencias, y el script listó las dos páginas con sus tipos. Eso muestra que los ejemplos son conformes; no muestra que las cinco reglas sean las adecuadas, lo que sigue siendo `experienced`. No hemos medido cuánto tarda un primer bundle.
+
+Más tarde contamos unos 20 bundles que mantenemos para proyectos aparte. Dos partes de esta página no se cumplieron en todos ellos. El paso 1 supone un directorio que mover; tres de esos proyectos eran nuevos, no lo tenían y escribieron sus bundles desde cero. El paso 5 se omitió en todos: ninguno de esos bundles tiene un `log.md`. Los pasos de arriba siguen siendo los que seguimos en nuestro bundle principal.

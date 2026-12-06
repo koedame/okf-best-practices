@@ -6,7 +6,7 @@ tags: [checks, validation, conformance]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/the-official-validator-is-a-floor.md
-x-okfbp-source-sha256: "ce53d2af0819dd676f50527a744be698ce8a782738e5f7b227966b2404d1ecc6"
+x-okfbp-source-sha256: "15abc33b54d50f7906f8ca7c27ffb7397bd501eb41a337bcd4984eb943acbe8c"
 ---
 
 # 通过官方验证器只是起点
@@ -71,6 +71,8 @@ docs-house-rules:          # the rules your team added
 
 如果团队没有在规范之外加任何规则，验证器就是全部的检查，这样也挺好。
 
+你自己的规则，只有在有东西可查的地方才算底线。在 12 个小型项目 bundle (每个 4 到 11 份文档) 中，官方验证器判定每个 bundle 都符合规范，而我们的 12 条内部规则，每一条适用的文档都是 0 份，因为这些 bundle 里只有笔记和安全记录。其中 6 个 bundle 的两项检查都绿了 8 天，却什么也没有确认 ([检查对象为零不算通过](zero-subjects-is-not-a-pass.md))。在另一个小型 bundle 中，有一个页面的 `status` 不在规范规定的三个值之内 (OKF v0.3 §5.4)，我们自己的检查工具对此什么也没有报告。
+
 ## 证据
 
-证据等级：实测 (`measured`)。我们用官方验证器检查了 14 个 bundle 一次，用社区验证器检查了其中六个一次。上面的计数来自这些运行，已取整。事故清单来自同一时期我们自己的记录。你的 bundle 会产生不同的警告；决定保留哪些之前，先在自己的 bundle 上运行验证器。
+证据等级：实测 (`measured`)。我们用官方验证器检查了 14 个 bundle 一次，用社区验证器检查了其中六个一次。上面的计数来自这些运行，已取整。事故清单来自同一时期我们自己的记录。后来，我们在那 12 个小型项目 bundle 上把官方验证器和我们自己的检查工具各运行了一次：全部符合规范，状态报告显示 12 条内部规则每一条都是 0/0。你的 bundle 会产生不同的警告；决定保留哪些之前，先在自己的 bundle 上运行验证器。

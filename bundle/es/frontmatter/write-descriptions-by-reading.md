@@ -6,7 +6,7 @@ tags: [frontmatter, description, migration]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/write-descriptions-by-reading.md
-x-okfbp-source-sha256: "f58033bb5fe7ea368bfc913d655917f42b9191f06851daccf3239b96c8931ea2"
+x-okfbp-source-sha256: "90643d52b127e2f3b520010b1aa42ab28644b9ef7b3fb4359dd0804af2c9e752"
 ---
 
 # Escribir cada descripción después de leer la página
@@ -62,6 +62,24 @@ También dimos a un LLM lector un índice de 90 de estas páginas y 15 preguntas
 
 Con títulos, el lector encontró todas las páginas dijera lo que dijera la descripción: nuestros títulos estaban escritos a mano y eran los que permitían la búsqueda. Sin títulos, las frases del conversor perdieron algunas respuestas. El índice de primeras frases falló la misma pregunta las tres veces. Esa página es una decisión de aislar una máquina que está en casa de otra persona, y su primera frase solo dice por qué se colocó allí la máquina. La prueba es pequeña, las preguntas las escribió alguien que había visto las descripciones y el lector era un modelo, así que las cifras muestran una dirección, no una magnitud.
 
+## Qué ocurrió en los bundles donde las descripciones se rellenaron en bloque
+
+La regla se cumplió en el bundle descrito arriba. No se cumplió en unos 20 bundles que mantenemos para proyectos aparte, la mayoría de los cuales los creó un script de una sola pasada. Lo que contamos después:
+
+| Dónde | Qué se rellenó de forma mecánica | Qué dice |
+|---|---|---|
+| Índice raíz de 16 de 21 bundles | La misma frase predeterminada de la plantilla de la herramienta | Que el bundle contiene requisitos, diseños y diseños de pruebas con enlaces de trazabilidad. Varios de estos bundles no contienen nada de eso, y sus documentos están escritos en otro idioma. |
+| 25 notas en seis bundles pequeños, extraídas de registros de tareas | Una frase de rellenar huecos | De qué registros de tareas salieron los elementos y que nadie los revisó. El título era «Registros de tareas:» seguido de un tema. |
+| Unos 640 requisitos en un bundle, traídos desde tablas | Un patrón de frase | De qué fila de la tabla salió el requisito y la fecha del traslado. Nada sobre el requisito. |
+
+La descripción raíz es la frase que lee un agente para elegir entre bundles (OKF v0.3 §8.1). Con 16 bundles que la comparten, solo sus títulos los distinguen.
+
+El mismo traslado en bloque generó también los títulos. Cada título era el principio del texto del requisito, cortado a una longitud fija. Unos 200 terminaban a mitad de frase con «…», y en 5 el corte cayó dentro de un enlace de Markdown. Nuestra herramienta reutiliza el título como texto del enlace en el índice y en las secciones generadas de otros documentos, así que esos enlaces quedaron anidados y se rompieron. Cinco líneas del índice de requisitos quedaron en una forma que no se lee como un enlace a la página, y el checker informó de 8 enlaces rotos en las secciones generadas. No comprueba las líneas de índice, así que de esas líneas no informó. En el momento en que contamos, no estaban corregidas.
+
+Ese traslado tenía un motivo para hacerse en bloque: los documentos tenían que salir de otro repositorio el mismo día. Su script comprobó que cada línea de las tablas de origen acabara exactamente en un documento, y copió byte a byte los demás documentos, unos 200. No se perdió nada del cuerpo, hasta donde llega esa comprobación. Lo que salió mal fue lo que creó el traslado, no lo que copió: las descripciones, los títulos y unos 840 enlaces relativos que se rompieron al cambiar las rutas. Los enlaces se repararon cinco días después, en un solo commit sobre unos 500 documentos.
+
+Una descripción también puede quedar desactualizada en la dirección contraria. Cuando retiramos una wiki que contenía copias de algunas páginas, una edición en bloque reescribió las descripciones de esas páginas para decir que la wiki estaba desactivada y que el bundle era la única copia. El cuerpo de una página seguía indicando al lector que subiera un diagrama nuevo a la wiki, con el comando para hacerlo. La descripción y el cuerpo dicen ahora cosas opuestas. Véase [Los commits que solo cambian el frontmatter ocultan las páginas desactualizadas](frontmatter-only-commits-hide-stale-pages.md).
+
 ## Qué cuesta y cuándo no conviene hacerlo
 
 Es más lento. Hay que abrir y entender cada página antes de incorporarla al bundle, y una migración grande dura lo que se tarda en leer todas las páginas. No lo cronometramos.
@@ -75,3 +93,5 @@ Nivel de evidencia: `reasoned`, para la regla en sí. La fijamos antes de migrar
 Estas partes las medimos después. A partir del historial del paso a OKF, contamos las descripciones que escribimos y las comparamos con la primera frase de prosa de cada página tal como estaba antes del paso, en unas 360 páginas, con dos conversores: uno que toma la primera frase tal cual y otro que se salta la sección de estado; cinco registros se compararon a mano. La prueba de búsqueda se ejecutó 18 veces: tres versiones del índice, dos disposiciones, tres ejecuciones de cada una y 15 preguntas en cada ejecución. Otro conjunto de páginas, otros títulos o un lector humano podrían cambiar todas estas cifras.
 
 La afirmación central, que las descripciones que nadie leyó engañan a los lectores lo bastante como para que el índice deje de ser fiable, sigue siendo razonada. Cuando nuestros títulos estaban presentes, las descripciones del conversor no engañaron al lector en nuestra prueba. No tenemos un recuento de lectores reales enviados a la página equivocada. Si se prueba esto con las propias páginas, conviene usar un índice cuyos títulos también sean débiles o generados, y juzgar por la frecuencia con que el índice lleva al lector a la página equivocada, no por lo fluidas que parezcan las frases.
+
+En los bundles de proyecto contamos en un momento dado: las descripciones de los índices raíz de los 21 bundles, comparadas como texto; las descripciones de un bundle que siguen el patrón de frase del traslado; los títulos que terminan en «…»; y los enlaces rotos que encontró el checker. Con un analizador de CommonMark confirmamos que una de las 5 líneas de índice no funciona como enlace; las otras cuatro tienen la misma forma y no se analizaron. No contamos lectores engañados por nada de esto.

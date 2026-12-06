@@ -1,17 +1,17 @@
 ---
 type: Practice
-title: Documentar primero donde cambia el código y cubrir el resto a grandes rasgos
-description: No conviene intentar escribir documentos detallados para todo un código base a la vez. Se añaden documentos detallados donde el código está cambiando, se cubre el resto con resúmenes generales cuyo desfase se lista en lugar de señalarse con advertencias, y los registros que no siguen al código se dejan fuera del bundle que sigue al código.
+title: En un código base existente, documentar primero donde cambia el código y cubrir el resto a grandes rasgos
+description: Se añaden documentos detallados donde el código está cambiando, se cubre el resto con resúmenes generales cuyo desfase se lista en lugar de señalarse con advertencias, y los registros que no siguen al código se dejan fuera del bundle que sigue al código. Doce bundles pequeños que empezaron, en cambio, por lo que había para copiar sumaron 0 documentos detallados mientras su código avanzaba.
 tags: [adoption, scope, traceability]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/start-where-change-happens.md
-x-okfbp-source-sha256: "0604e9de8589c32a62d5a412664aa436e3a87ca4cf3ab68d43d2e91476628b8a"
+x-okfbp-source-sha256: "9a15bd20cdcb006a151484451e30eda101ae112af3490e2c21e0f7dd9c48faeb"
 ---
 
-# Documentar primero donde cambia el código y cubrir el resto a grandes rasgos
+# En un código base existente, documentar primero donde cambia el código y cubrir el resto a grandes rasgos
 
-Al empezar a vincular documentos con el código, conviene escribir documentos detallados solo donde el código está cambiando. Todo lo demás se cubre con documentos de resumen general que no piden una revisión cada vez que cambia su código. Se dejan fuera los documentos que nunca estuvieron pensados para seguir al código.
+Al empezar a vincular documentos con un código base existente, conviene escribir documentos detallados solo donde el código está cambiando. Todo lo demás se cubre con documentos de resumen general que no piden una revisión cada vez que cambia su código. Se dejan fuera los documentos que nunca estuvieron pensados para seguir al código. Un proyecto nuevo, todavía sin código, es otro caso: ahí ha funcionado escribir primero los documentos y vincular cada archivo a medida que aparece.
 
 ## Qué ocurrió
 
@@ -51,13 +51,23 @@ También consideramos y descartamos:
 | Cubrir todo a grandes rasgos y revisar en cada cambio | Los documentos se mantienen actualizados, pero alrededor de la mitad de todas las tareas carga con una revisión |
 | Documentar solo los cerca de 170 archivos centrales | Nada registra qué documento cubre los cerca de 550 archivos restantes |
 
+## Qué hicieron otros bundles
+
+Más tarde examinamos unos 20 bundles de proyecto que usan la misma herramienta de trazabilidad. Destacan tres patrones.
+
+**Documentos situados donde había algo que copiar.** Doce bundles pequeños (de 4 a 11 documentos cada uno) se crearon de una vez. Sus documentos están donde había material de origen: registros extraídos de incidencias, páginas de wiki copiadas, notas legales y de seguridad. Ninguno contiene un requisito, un diseño o un diseño de pruebas, y ningún documento nombra un archivo de código. Después de crearse los bundles, el código de esos repositorios avanzó unos 70 commits en total, y no se añadió ni un documento detallado. Los documentos que siguieron el ritmo fueron líneas sueltas en registros: registros de comprobaciones de seguridad escritos por una herramienta y unas pocas líneas legales y de seguridad editadas en la misma tarea que el cambio de código, entre 0,3 y 11 minutos después del commit de código. Lo que eso dejó atrás se explica en [Los bundles llenados con lo que había para copiar se congelaron el día en que se crearon](bundles-that-froze-on-day-one.md).
+
+**Un proyecto nuevo que escribió primero los documentos.** Un proyecto creó su bundle 9 minutos antes del primer commit en su repositorio de código. En los primeros 7 días escribió unos 210 documentos, desde necesidades y requisitos hasta diseños de pruebas, y vinculó cada archivo de código a un documento a medida que aparecía: hoy están vinculados 52 de 52 archivos de código. Pagó por escribir por delante del código. Siete de sus preguntas abiertas tienen la forma «cambiar el documento para que coincida con código ya fusionado o publicado», y su checker lista 6 documentos cuya última confirmación es posterior al cambio del código que describen. No había código existente que cubrir a grandes rasgos, así que el orden en dos pasos de arriba no se aplicaba.
+
+**Registros que no siguen al código, guardados de todos modos en el bundle que sigue al código.** Dos bundles fueron en contra de la última regla. Uno movió sus páginas de wiki, sus notas legales y de seguridad y sus notas de planificación a su bundle que sigue al código, que ahora tiene 12 registros de ese tipo entre 92 documentos. En el otro, los 20 documentos son registros de ese tipo, sin enlaces al código ni diseños de pruebas, y el informe de salud de la herramienta califica su forma de sostenible. En el primer bundle no encontramos ningún daño. En el segundo, 8 de los 10 registros escritos a partir de incidencias no se tocaron después del día en que se crearon, y ninguna comprobación los examina.
+
 ## Qué costó y cuándo no conviene hacerlo
 
 - **Los resúmenes se desactualizan en los detalles.** Ninguna comprobación evita que se desfasen. Quien lea uno tiene que confirmar los detalles en el código.
 - **La cobertura parece mejor de lo que es.** Cada archivo pertenece a algún documento, pero la mayoría de los documentos son generales. Conviene marcarlos como tales y hacer que los informes muestren por separado la cobertura general y la detallada.
 - **Dos reglas que explicar.** Quienes contribuyen necesitan saber qué documentos bloquean y cuáles solo informan.
 
-Si el código base es pequeño o cambia poco, se documenta al detalle una vez y se prescinde de la capa general. En [Documentos generales, alertas generales](../staleness/coarse-documents-coarse-alerts.md) se explica cómo tratar las advertencias de desfase en los documentos generales.
+Si el código base es pequeño o cambia poco, se documenta al detalle una vez y se prescinde de la capa general. Si el proyecto es nuevo y aún no tiene código, se pueden escribir primero los requisitos y los diseños y vincular cada archivo a medida que se crea, pero hay que contar con reescribir partes de ellos para que coincidan con el código que se publica. Si un bundle se llena a partir de incidencias o de una wiki, eso no cuenta como documentar donde ocurre el cambio: es la fuente la que decide dónde caen esos documentos, no el código. En [Documentos generales, alertas generales](../staleness/coarse-documents-coarse-alerts.md) se explica cómo tratar las advertencias de desfase en los documentos generales.
 
 ## Cómo lo sabemos
 
@@ -68,3 +78,5 @@ Nivel de evidencia: `measured`. Lo elegimos antes de documentar el código base 
 - **Resultado en uso.** En las cerca de dos semanas posteriores a la decisión, unas 1150 tareas: el 55,4 % cambiaba código, y el 10,8 % tocaba un archivo con seguimiento estricto.
 
 Así que el diseño de todo al detalle habría pedido una revisión en alrededor de la mitad de todas las tareas, no en casi todas como esperábamos al principio, y 6,6 veces más a menudo que el diseño que elegimos. Esto cuenta las tareas que generarían un aviso, no el tiempo que lleva una revisión. El alcance del código y la lista de archivos estrictos son los vigentes el día de la decisión, las cifras proceden de un solo repositorio con un equipo pequeño y muchas tareas de agentes en paralelo, y un código base que cambie más despacio mostrará tasas más bajas. Los recuentos de archivos de «Qué ocurrió» proceden del mismo historial.
+
+Los otros bundles se contaron a partir de sus archivos y de su historial, alrededor de una semana después de que se creara la mayoría. En los doce bundles pequeños: los tipos de documento, los documentos que nombran archivos de código (0), los documentos añadidos después del primer día (0) y los commits de código en sus repositorios desde que se crearon los bundles, a partir de copias locales que no se actualizaron. En el proyecto nuevo: los documentos por día, los archivos de código vinculados a documentos y los títulos de sus preguntas abiertas. En los dos bundles con registros que no siguen al código: los tipos de documento y cuántos commits tocaron cada documento después de crearse. Los pares de cambios de código y de documento se emparejaron a mano a partir de los mensajes de commit, así que solo se cuentan los pares que encontramos.

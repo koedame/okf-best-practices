@@ -6,7 +6,7 @@ tags: [trust, sources, staleness, measurement]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/trust-fields-where-they-pay.md
-x-okfbp-source-sha256: "c471747fd1e8a7a9f4e797e7d30ae85bb77ebd1f06b61e5ef0eba4d4cddd65d5"
+x-okfbp-source-sha256: "fdf6dcc1db84e61b0b003cd13135a89e739b55dabd059aca9f093ad0bc46fb9b"
 ---
 
 # Poner los campos de confianza solo en las páginas que deben mantenerse al día con una fuente
@@ -74,6 +74,10 @@ Todos los demás bundles llevan `type`, `title` y `description`, y ningún campo
 - Las páginas sin hashes no pueden comprobarse por sí solas. Si se entrega una sola página a otra organización o herramienta sin acceso al historial, nada en ella demuestra que esté al día. Si surge esa necesidad, conviene añadir `sources` con un hash a esas páginas.
 - Si las páginas no están en control de versiones, el historial no puede sustituir a los campos, y la comparación anterior no se aplica.
 
+Poner los campos en todas partes tiene además un costo que llega más tarde: cuesta quitarlos. Un bundle de proyecto da un hash de contenido a cada uno de sus unos 210 documentos, y `sources` a 156 de ellos. La mayoría de esas fuentes apuntaban a archivos de otro repositorio. Después, los archivos se sacaron de ese repositorio y se llevaron al bundle, y las fuentes se dejaron como estaban. Ahora 147 de 160 fuentes apuntan a archivos que ya no existen, y el checker del bundle no informa de ellas. Las propias reglas del bundle las conservan a propósito: quitarlas marcaría para una nueva comprobación unos 310 enlaces a esos documentos. Los campos se quedan porque quitarlos sale caro, no porque algo los use.
+
 ## Cómo lo sabemos
 
-Nivel de evidencia: `measured`, en una sola ocasión: una reproducción de unos 2200 commits a lo largo de unos cinco meses, unas 215 páginas y una muestra aleatoria de 40 advertencias. Las páginas seguían OKF v0.2 en aquel momento. Las reglas del bundle de diseño tienen nivel `experienced`: están en vigor desde entonces, y la prueba falla cuando cambia un archivo de la lista. Los resultados de cada equipo dependerán de cuántas de sus páginas repiten el contenido de archivos que cambian a menudo.
+Nivel de evidencia: `measured`, en una sola ocasión: una reproducción de unos 2200 commits a lo largo de unos cinco meses, unas 215 páginas y una muestra aleatoria de 40 advertencias. Las páginas seguían OKF v0.2 en aquel momento. Las reglas del bundle de diseño tienen nivel `experienced`: están en vigor desde entonces, y la prueba falla cuando cambia un archivo de la lista. El bundle de proyecto con fuentes muertas se contó una vez, resolviendo cada valor de `resource` que contiene, unos 12 días después de crearse. Un segundo bundle de proyecto, más grande, muestra el mismo patrón: unos 800 de sus documentos llevan `sources`, y unas 640 de esas fuentes apuntan a archivos que se eliminaron de otro repositorio; lo que todavía detecta cambios son sus enlaces con tipo y siete entradas que vigilan documentos que siguen guardados en otro sitio.
+
+Los resultados de cada equipo dependerán de cuántas de sus páginas repiten el contenido de archivos que cambian a menudo.

@@ -1,12 +1,12 @@
 ---
 type: Practice
 title: "Adoptar una versión nueva de una herramienta solo si funciona con el propio bundle"
-description: "Una herramienta de documentación de la que dependemos a veces publica varias versiones en un día. Un trabajo automatizado instala una versión nueva solo después de que pasen las pruebas de la propia herramienta y de que su checker no dé errores sobre nuestros documentos; las versiones que cambian cómo se calculan las huellas digitales esperan a una migración."
+description: "Una herramienta de documentación de la que dependemos a veces publica varias versiones en un día. Un trabajo automatizado instala una versión nueva solo después de que pasen las pruebas de la propia herramienta y de que su checker no informe de errores nuevos sobre nuestro bundle principal, así que un bundle pequeño que quedaba fuera de esa comprobación recibió 106 actualizaciones con un error encima."
 tags: [versions, tools, automation]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/gate-upgrades-on-your-own-bundle.md
-x-okfbp-source-sha256: "bba10c1b2e63dfd4d39211eb956a563d4cd6faad6dceb4172f49f343c6aaa89c"
+x-okfbp-source-sha256: "8cb44a19aa63c8ed9cadffe752601feaee07ab23639a0561508e7b583379b0ba"
 ---
 
 # Adoptar una versión nueva de una herramienta solo si funciona con el propio bundle
@@ -19,7 +19,7 @@ Nuestra herramienta de trazabilidad lee y escribe el frontmatter de nuestra docu
 
 ## Qué hicimos
 
-Un trabajo programado busca una versión nueva cada 15 minutos y la instala solo si pasa dos barreras:
+Un trabajo programado busca una versión nueva cada 15 minutos y la instala solo si pasa dos barreras. La segunda barrera es más estrecha de lo que decía una versión anterior de esta página: el checker de la versión nueva se ejecuta solo sobre nuestro bundle principal, y detiene la versión solo cuando informa de un error del que no informa la versión instalada. Un error que ya existía pasa.
 
 ```text
 every 15 minutes:
@@ -29,13 +29,18 @@ every 15 minutes:
     run the tool's own test suite, with no secrets in the environment
         if any test fails: skip this release
 
-    run the new release's checker on every bundle we own
-        if it reports any error: skip this release
+    run the installed and the new release's checker on the main bundle
+        if the new one reports an error the installed one does not:
+            skip this release
+        (errors both releases report do not stop it)
 
     if the release changes how fingerprints are computed:
         open a migration task; skip this release until the task is done
 
     install the release
+    for every other bundle:
+        run the tool's upgrade step
+        if it fails or adds checker errors: leave that bundle out of this commit
     log how many tests were skipped
 ```
 
@@ -50,6 +55,16 @@ Esto nos ocurrió de verdad. El trabajo actualizaba los bundles de una parte de 
 
 Ahora encontramos los bundles en una sola función, que usan tanto el actualizador como nuestro informe de trazabilidad, de modo que no puedan discrepar sobre qué bundles existen. Cuando sube la versión de la herramienta, el trabajo ejecuta la actualización de la herramienta sobre cada bundle y pone el resultado en el mismo commit.
 
+Ver todos los bundles no es lo mismo que comprobar todos los bundles. El paso de actualización llega a todos; la barrera del checker solo llega al bundle principal.
+
+### Qué ocurrió fuera de la barrera
+
+Más tarde examinamos unos 20 bundles de proyecto que están junto al bundle principal y reciben las mismas actualizaciones automáticas.
+
+- **Un error atravesó 106 actualizaciones.** En un bundle pequeño de 8 documentos, una persona corrigió una página a mano y no registró un hash nuevo. Desde entonces, el checker informa de esa página como error. Ejecutamos siete versiones de la herramienta, desde una anterior a la edición hasta la más reciente, sobre la página tal como está, y las siete informan del error, así que está ahí desde el commit que lo introdujo: unos siete días y medio. En ese tiempo, el trabajo instaló 106 versiones. Ninguna se detuvo, porque ninguna añadió el error.
+- **Un error que ya existía es invisible para esta barrera por diseño.** En uno de doce bundles pequeños (de 4 a 11 documentos cada uno), una edición a mano de un registro de seguridad dejó un error del mismo tipo. Seguía ahí más de tres días después, a través de todas las actualizaciones intermedias. Nuestro conjunto de pruebas solo pasa lint sobre el bundle principal, así que tampoco se puso nada más en rojo (véase [Alguien tiene que leer el resultado](../checks/someone-must-read-the-result.md)).
+- **Las advertencias de las actualizaciones se resolvieron después, no se usaron como barrera.** Un bundle más reciente, de unos 210 documentos, recibió 109 actualizaciones en nueve días. Una actualización reescribió 133 de sus documentos y cambió la línea de versión y los datos adicionales de los enlaces. Las actualizaciones y los cambios en los documentos ascendentes generaron advertencias de revisión en tandas de docenas, y personas y agentes las leyeron y resolvieron cuando la versión ya estaba instalada. Ninguna ejecución del checker sobre este bundle decidió si una versión entraba.
+
 ### La misma barrera para la especificación
 
 La misma idea vale cuando se sube `okf_version` en el índice de la raíz del bundle (OKF v0.3 §8.1): ejecutar un validador de la versión nueva sobre el bundle, y corregir lo que informe en el mismo cambio. Antes de la 1.0, una versión menor puede contener cambios importantes (OKF v0.3 §12), así que subir la versión puede cambiar lo que significan las páginas existentes.
@@ -58,6 +73,8 @@ La misma idea vale cuando se sube `okf_version` en el índice de la raíz del bu
 
 El trabajo cuesta tiempo de CI en cada versión. También puede retener una versión que sí se quiere: si una versión nueva añade una comprobación que falla en una página antigua, no hay actualización hasta que se corrija la página o cambie la herramienta. Alguien tiene que leer el registro cuando dejan de llegar versiones.
 
+Usar como barrera solo los errores nuevos es un compromiso. Evita que un error antiguo bloquee todas las versiones futuras, pero también significa que la barrera no dice nada de los errores que ya existen. Si se acepta ese compromiso, otra cosa tiene que informar de los errores existentes, en cada bundle, donde una persona los vea. Ejecutar el checker de la versión nueva sobre cada bundle, como esta página afirmaba antes que hacíamos, cuesta una ejecución del checker por bundle y por versión, y convierte el error antiguo de cualquier bundle en una parada para todos.
+
 Si la herramienta publica pocas veces, conviene leer las notas de cada versión y actualizar a mano. Si la herramienta no escribe en los documentos y su checker solo informa, una actualización fallida cuesta poco, y la barrera puede ser más maquinaria de la necesaria.
 
 ## Cómo lo sabemos
@@ -65,3 +82,5 @@ Si la herramienta publica pocas veces, conviene leer las notas de cada versión 
 La barrera tiene nivel `reasoned`: la diseñamos a partir del ritmo de publicación y del commit con una prueba fallida que vimos en el repositorio de la herramienta, y no hemos contado cuántas versiones retuvo. El caso del bundle que el actualizador dejó atrás tiene nivel `experienced`: ocurrió una vez, y la lista única de bundles es nuestra corrección.
 
 Hay dos partes medidas, una vez cada una, a partir de registros. El ritmo de publicación de arriba es un recuento de los encabezados del registro de cambios de la herramienta. Cómo instalaba las versiones el trabajo sale de los commits que hizo: unas 170 instalaciones, todas el mismo día en que se publicó la versión salvo 4, que fueron al día siguiente. La mayoría de las instalaciones avanzaron una versión. Unas 40 avanzaron de dos a ocho versiones de golpe, y unas 90 de esas versiones nunca se instalaron por sí solas. El trabajo no guarda un registro de cada ejecución, así que no podemos saber cuántos de esos saltos se debieron a la barrera y cuántos a que varias versiones se publicaron dentro de un mismo intervalo de 15 minutos.
+
+El alcance de la barrera sale de leer el código del trabajo, que compara los errores de la versión nueva con los de la versión instalada solo sobre el bundle principal. Lo que ocurrió fuera de la barrera está medido, una vez, en los bundles de proyecto: las 106 actualizaciones son commits del historial del bundle pequeño, y la antigüedad del error sale de ejecutar siete versiones de la herramienta sobre la página. El error de tres días sale de reproducir cada commit que cambió el cuerpo de un documento en seis bundles pequeños y ejecutar sobre él el checker actual; sobre esos commits pasados ejecutamos la versión actual, no la de aquel día. Las 109 actualizaciones y los 133 documentos reescritos son recuentos del historial del bundle más reciente. No contamos cuánto esperó cada advertencia generada por una actualización antes de resolverse.

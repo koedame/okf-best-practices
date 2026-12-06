@@ -6,7 +6,7 @@ tags: [adoption, scope, agents]
 x-okfbp-evidence: anticipated
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/decide-what-stays-outside.md
-x-okfbp-source-sha256: "62a888bd6d964a9e0641f10d2232e4c82ec54787bee054c512a973258df71330"
+x-okfbp-source-sha256: "6f176482a8d26de012344785406a88c4292b1a7a02ec2b06c34987fe9f2c1c72"
 ---
 
 # Dejar fuera del bundle los archivos que otra herramienta lee en su propio formato
@@ -47,6 +47,14 @@ Para decidir sobre un archivo, se pregunta quién lo lee y en qué forma:
 
 Un archivo que debe permanecer dentro del directorio de un bundle pero no puede llevar frontmatter de OKF puede quedarse ahí sin ser un concepto: los consumidores omiten un archivo `.md` sin `type` (OKF v0.3 §3.2). Conviene anotar el motivo en una tabla, para que quien venga después sepa que se hizo a propósito; véase [Las exclusiones necesitan motivos](exclusions-need-reasons.md).
 
+## Otros dos tipos de archivo que otros bundles dejaron fuera, o no
+
+Los formatos de herramienta no son el único motivo para dejar archivos fuera. Dos de los unos 20 bundles de proyecto que examinamos más tarde muestran otros dos.
+
+**Secretos, binarios y operaciones en la máquina.** Un proyecto con un dispositivo físico necesitaba la ubicación de sus claves de firma, el origen de distribución del firmware, los pasos para grabarlo, certificados, una solución provisional para el bootloader y unos pocos scripts de medición. Lo puso todo en una carpeta privada aparte, junto al bundle, no dentro de él. Su bundle de 90 archivos no contiene secretos, binarios ni procedimientos de operación, de modo que se puede leer, copiar y comprobar sin exponer nada de eso. El costo es un segundo lugar sin comprobaciones: la página de entrada de la carpeta lleva frontmatter de OKF pero no pertenece a ningún bundle, y los documentos del bundle no enlazan con ella; la relación solo aparece en los mensajes de commit.
+
+**Registros y gráficos que una herramienta escribe cada día.** El bundle más grande (unos 1400 documentos) incorporó los resultados de una comprobación nocturna: los resultados anteriores se importaron una vez y, desde entonces, un script añade un documento al día, reescribe una página de resumen y añade gráficos SVG. Cuando contamos, alrededor de una semana después de la importación, el bundle tenía 30 documentos diarios y unos 2350 archivos de gráficos, 99 MB en total: seis veces el tamaño de todo su Markdown (15,9 MB) y más del 60 % de sus archivos. La página de resumen que reescribe la herramienta es el documento con más cambios del bundle, con 16. Nada se rompió, pero quien clona, busca o mide ese bundle maneja sobre todo la salida de la herramienta. Si una herramienta escribe de forma programada, conviene decidir antes de la primera ejecución si su salida es documentación o son datos que corresponden a otro lugar.
+
 ## Qué costó y cuándo no conviene hacerlo
 
 - **Las reglas del agente son invisibles para las herramientas de OKF.** Un consumidor que lea nuestros bundles no ve qué instrucciones de comportamiento recibe el agente. Lo aceptamos: el agente lee sus reglas directamente.
@@ -59,3 +67,5 @@ Si ninguna herramienta lee el Markdown en una forma fija, no hay nada que dejar 
 Nivel de evidencia: `anticipated`. Lo decidimos antes de migrar, y en el uso diario nunca ejecutamos el agente con un índice en su directorio de reglas. Las cifras de bytes proceden de un experimento con mediciones: unos 65 KB antes, unos 73 KB con una lista de hashes añadida a cada página, unos 90 KB con el frontmatter completo de OKF, enlaces y dos archivos de índice. Las reglas de carga y los límites de otro agente serán distintos.
 
 Esta parte la medimos de nuevo más tarde, sobre los archivos actuales: copiamos el conjunto que se carga siempre (28 archivos, unos 65 KB) y le aplicamos la misma regla con la que el agente decide qué carga en cada llamada. Añadir frontmatter de OKF a todos los archivos de reglas (unos 90) aumentó el texto siempre cargado un 11,0 % y no cambió qué archivos se cargaban, porque el agente decide según si una regla nombra las rutas del código a las que se aplica, y las claves de OKF no cambian eso. Un `index.md` con una línea por regla pasó a ser el archivo número 29 que se carga siempre y aumentó el texto un 35,3 %; los dos cambios juntos, un 46,3 %. Las descripciones de ese índice eran sustitutos breves de unos 70 caracteres, así que un índice escrito a mano probablemente sería más largo. La afirmación central sigue siendo `anticipated`: no ejecutamos el agente con estos archivos en el uso diario, y no probamos qué hacen sus propias claves de frontmatter cuando se añaden las de OKF.
+
+Los otros dos casos proceden de contar archivos y tamaños en esos bundles y en su historial. La carpeta privada la listamos solo por nombres de archivo y no abrimos su contenido. En los registros diarios contamos archivos, bytes y commits por documento; no medimos si el tamaño ralentizaba alguna herramienta.

@@ -6,7 +6,7 @@ tags: [adoption, alternatives, costs]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/when-not-to-use-okf.md
-x-okfbp-source-sha256: "63a228ea437cb90f928cc541e2ea933a89ee61e5855692c01d316d0fbc1c8957"
+x-okfbp-source-sha256: "8b680b8633b8711b34f0e2fc2e9888f4b35ff31135f3b86f50b9fa79c4f3755e"
 ---
 
 # Puede que OKF no haga falta si la búsqueda ya responde, el conjunto es pequeño o nadie lee el índice
@@ -24,6 +24,14 @@ Por tanto, si los lectores hacen sobre todo preguntas que ya responden grep, un 
 ## Hay pocas páginas
 
 Donde OKF nos compensó fue en el índice: una línea por página, con una descripción, que se lee sin abrir ninguna página. Cuantas más páginas hay, más rinde. Con una docena de páginas, una lista en un README hace el mismo trabajo, y los costos fijos no bajan aunque haya pocas páginas: frontmatter en cada página, un vocabulario de tipos que acordar y un checker que mantener en marcha. Véase [Beneficios y costos](benefits-and-costs.md).
+
+Más tarde lo vimos en doce bundles pequeños que mantenemos para proyectos aparte, cada uno con 4 a 11 documentos. En los doce, entre el 89 % y el 96 % de los commits de cada bundle eran actualizaciones automáticas de la herramienta. En seis de ellos, el archivo de configuración de la herramienta tenía por sí solo unas 86 líneas, entre el 12 % y el 50 % de las líneas de todos los documentos del bundle juntos. En los otros seis, el informe de trazabilidad que genera nuestra herramienta medía entre unas 4 y 7 veces lo que los documentos que describía. Ninguno de estos costos bajó con el número de páginas. Véase [ruido en el registro de cambios](../index-and-log/log-noise.md).
+
+## Nuestras comprobaciones no dijeron cuándo un bundle no hacía falta
+
+Otro de nuestros bundles de proyecto encaja de lleno en esta página: 18 notas, un registro de decisión y un registro de seguridad, sin enlaces de trazabilidad entre documentos y sin diseños de pruebas. Sus documentos no están vinculados al código, así que las partes de la herramienta que siguen al código y a las pruebas no tienen nada que seguir. El conocimiento del dominio propio del proyecto, unas 430 entradas, se quedó en su repositorio en un formato propio, fuera del bundle. El bundle se convirtió en un lugar para notas.
+
+El informe de salud de la herramienta para ese bundle decía que no había recomendaciones y que la forma parecía sostenible. Nuestro checker no informó de ningún error; su única advertencia era que 40 archivos de prueba no estaban vinculados a ningún diseño de pruebas. Ninguna de estas comprobaciones está hecha para decir «esto no hace falta», y ninguna lo dijo. Si merece la pena mantener un bundle es una cuestión de criterio que una persona tiene que juzgar a partir de para qué se usa el bundle.
 
 ## Nadie lee el índice
 
@@ -47,3 +55,5 @@ Dentro de un bundle adoptado, no todos los campos tienen sentido en todas las p�
 ## Cómo lo sabemos
 
 Nivel de evidencia: `reasoned`. Cada caso se deduce de lo que OKF nos aportó y nos costó, o del texto de la especificación, citado por sección. No probamos OKF con un conjunto de documentación pequeño ni con un equipo que nunca lea su índice. Un costo sí lo contamos: en nuestra migración, una página sin frontmatter ganó normalmente 5 líneas y una que ya tenía frontmatter ganó 3, más una línea en un índice, y unos 340 archivos Markdown que una herramienta lee o escribe con una forma fija tuvieron que excluirse mediante una tabla de 7 entradas. Esos costos por página son los mismos para un conjunto de una docena de páginas; no separamos el tamaño del checker del de las demás comprobaciones que ejecuta. Los casos anteriores siguen siendo `reasoned`. Las mediciones que respaldan la primera sección, una ejecución de 24 preguntas, están en las páginas a las que remite.
+
+Para los conjuntos pequeños tenemos ahora observaciones, no una prueba. Contamos doce bundles de proyecto con 4 a 11 documentos cada uno, en un momento dado: las líneas de configuración, la proporción de commits que eran actualizaciones automáticas de la herramienta y el tamaño de los informes generados. En otro bundle más, de 20 documentos, leímos el informe de salud de la herramienta y la salida del checker. No comparamos estos bundles con los mismos proyectos sin OKF, y no tenemos constancia de si alguien leyó sus índices, así que la página sigue siendo `reasoned`.

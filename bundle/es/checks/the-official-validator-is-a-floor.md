@@ -6,7 +6,7 @@ tags: [checks, validation, conformance]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/the-official-validator-is-a-floor.md
-x-okfbp-source-sha256: "ce53d2af0819dd676f50527a744be698ce8a782738e5f7b227966b2404d1ecc6"
+x-okfbp-source-sha256: "15abc33b54d50f7906f8ca7c27ffb7397bd501eb41a337bcd4984eb943acbe8c"
 ---
 
 # Pasar el validador oficial es el punto de partida
@@ -71,6 +71,8 @@ Ejecutar el validador oficial exige un entorno de Python con una biblioteca de Y
 
 Si el equipo no añade reglas más allá de la especificación, el validador es toda la comprobación, y con eso basta.
 
+Las reglas propias solo son un suelo donde tienen algo que comprobar. En doce bundles de proyecto pequeños (de 4 a 11 documentos cada uno), el validador oficial encontró conformes todos los bundles, y cada una de nuestras 12 reglas propias tenía 0 documentos a los que aplicarse, porque los bundles solo contenían notas y registros de seguridad. En seis de ellos, las dos comprobaciones siguieron en verde durante 8 días sin confirmar nada ([Cero documentos comprobados no es un «correcto»](zero-subjects-is-not-a-pass.md)). En otro bundle pequeño, una página llevaba un `status` fuera de los tres valores de la especificación (OKF v0.3 §5.4), y nuestro propio checker no informó de nada al respecto.
+
 ## Cómo lo sabemos
 
-Lo medimos: una ejecución del validador oficial sobre 14 bundles, más una ejecución de un validador de la comunidad sobre seis de ellos. Los recuentos anteriores proceden de esas ejecuciones, redondeados. La lista de incidentes sale de nuestros propios registros del mismo periodo. Los bundles de cada equipo producirán advertencias distintas; conviene ejecutar el validador sobre los propios antes de decidir qué mantener.
+Lo medimos: una ejecución del validador oficial sobre 14 bundles, más una ejecución de un validador de la comunidad sobre seis de ellos. Los recuentos anteriores proceden de esas ejecuciones, redondeados. La lista de incidentes sale de nuestros propios registros del mismo periodo. Más tarde ejecutamos el validador oficial y nuestro propio checker una vez cada uno sobre los doce bundles de proyecto pequeños: todos conformes, y un informe de estado que mostraba cada una de las 12 reglas propias en 0 de 0. Los bundles de cada equipo producirán advertencias distintas; conviene ejecutar el validador sobre los propios antes de decidir qué mantener.
