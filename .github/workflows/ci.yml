@@ -62,6 +62,8 @@ jobs:
         with:
           name: site-dist
           path: site/dist
+          # dist/.well-known holds security.txt; hidden files are skipped by default.
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
 
