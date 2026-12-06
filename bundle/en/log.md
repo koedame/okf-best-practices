@@ -1,5 +1,6 @@
 # Log
 
+- 2026-12-07: Added a page on what goes in frontmatter and what stays in the body, with counts from tool-maintained and hand-written bundles, and a page on grouping recheck requests by the upstream change.
 - 2026-12-07: Added three pages for readers deciding whether to adopt: what our traceability tool does with each part of the specification, answers to five worries before adopting, and a comparison with the LLM Wiki pattern.
 - 2026-12-07: Stated who publishes the guide, why we adopted OKF, and why we publish what we learned.
 - 2026-12-06: Corrected counts and wording that disagreed inside five of the new pages, and shortened two descriptions.

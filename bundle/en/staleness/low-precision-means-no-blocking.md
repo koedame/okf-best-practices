@@ -23,7 +23,7 @@ If each of those warnings had stopped a commit, someone would have had to read a
 
 ## What we did
 
-We do not block commits or pushes on staleness. Once a week, a scheduled job collects open warnings, groups them by page, drops pages already recorded as checked, and asks a judge, an LLM agent, one question per page: did the page become wrong or incomplete because of these changes? A "yes" becomes an issue for someone to fix. A "no" goes into a ledger, so the same warning does not return until something changes again (see [Record pages you checked and left unchanged](record-checked-and-unchanged.md)).
+We do not block commits or pushes on staleness. Once a week, a scheduled job collects open warnings, groups them by page (for grouping by the upstream change instead, see [Group recheck requests by the upstream change that caused them](group-rechecks-by-the-upstream-change.md)), drops pages already recorded as checked, and asks a judge, an LLM agent, one question per page: did the page become wrong or incomplete because of these changes? A "yes" becomes an issue for someone to fix. A "no" goes into a ledger, so the same warning does not return until something changes again (see [Record pages you checked and left unchanged](record-checked-and-unchanged.md)).
 
 ```text
 weekly:

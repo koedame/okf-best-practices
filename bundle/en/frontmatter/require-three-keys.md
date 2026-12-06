@@ -67,6 +67,8 @@ This is a producer rule. Apply it to bundles you write. Do not apply it to bundl
 
 Skip the rule if nobody reads your index, or if a generator writes your pages and their metadata together from a source that already holds a title and summary. In both cases the extra keys add work without adding a reader.
 
+A bundle that a tool maintains carries much more than these three keys; what moves into its frontmatter and what stays in the body is on [Put what a tool compares in frontmatter and what a reader weighs in the body](what-moves-to-frontmatter-and-what-stays-in-the-body.md).
+
 ## How we know
 
 This is reasoned. We derived the rule from the specification's index format (OKF v0.3 §8) and enforced it with a check. We did not measure whether requiring descriptions changed how quickly people or agents found pages. In a related test, putting pages into the OKF shape did not change how many questions an LLM agent answered correctly; see [structure did not raise accuracy](../agents/structure-did-not-raise-accuracy.md). What the rule gave us is an index that every page appears in with a sentence that describes it.
