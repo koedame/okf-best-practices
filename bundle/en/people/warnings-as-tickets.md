@@ -64,6 +64,7 @@ skip_this_run(project) if any of:
 The job files issues for warnings only. Errors, which are more serious, never become issues. In our main bundle that was fine, because the test suite runs the checker there and an error turns the build red. The job also covers project bundles that no test checks, and there nothing picked errors up.
 
 In one small project bundle, a hand edit to a security record landed without a fresh hash, and the checker has reported it as an error since. More than three days later it had produced no issue and no failing test. In another small bundle, an error of the same kind had stood for about seven and a half days.
+
 If a job turns checker findings into issues, decide what happens to errors in every place it runs, not only in the bundle where tests already catch them. See [Someone must read the result](../checks/someone-must-read-the-result.md).
 
 ## What it costs, and when not to file at all

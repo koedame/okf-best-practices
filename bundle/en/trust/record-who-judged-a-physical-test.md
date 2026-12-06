@@ -22,7 +22,7 @@ Each result records who prepared and operated the test and who judged it:
 | Set up and operated | 10 | 2 |
 | Judged pass or fail | 12 | 0 |
 
-In the 2 results where a person did the work, such as plugging the device in and cycling its power, an agent still decided the outcome. The bundle's checker lists 10 results as judged by an agent only, at information level, and the status screen counts none of them as a person's check. So the release verdict was "cannot release", with 15 of 15 requirements unverified, and the tool's health report said 0 requirements were verified end to end.
+In the 2 results where a person did the work, such as plugging the device in and cycling its power, an agent still decided the outcome. The bundle's checker lists 10 of the 12 results as judged by an agent only, at information level (we did not check why the other 2 are not on its list), and the status screen counts none of them as a person's check. So the release verdict was "cannot release", with 15 of 15 requirements unverified, and the tool's health report said 0 requirements were verified end to end.
 
 **A failed run was kept.** One version tried to make the device easier to find on the network. The before-and-after comparison on the real device showed name lookups failing no less often than before. That run was recorded as a fail. The cause was found and written down, the change was taken out, and the pass criteria were rewritten as what the device promises. The next version's run passed, with lookups failing once in 31 tries, and was recorded next to the failed one. The failed record was not deleted.
 

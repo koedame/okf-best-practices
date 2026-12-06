@@ -1,7 +1,7 @@
 ---
 type: Pitfall
 title: About a quarter of our log said nothing changed
-description: About a quarter of the entries in our structural log recorded a fingerprint refresh with no change in content, and in about one in seven no page text changed at all. The same few pages appeared again and again. Separately, 20 lines sat above the first date heading, where neither our format check nor the official validator looked. Version-control history had the same problem at a larger scale; in about 20 project bundles, 58% to 96% of commits were automatic tool updates.
+description: About a quarter of the entries in our structural log recorded a fingerprint refresh with no change in content, and 20 lines sat above the first date heading, where no check looked. Version-control history had the same noise at a larger scale; in about 20 project bundles, 58% to 96% of commits were automatic tool updates.
 tags: [log, fingerprints, checks]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"

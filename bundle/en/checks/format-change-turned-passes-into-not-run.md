@@ -45,7 +45,7 @@ The tests themselves passed. We opened the CI log and found the `PASS` lines.
 
 Nothing told anyone. The status report showed that the results came from the same commit as the head of the branch, which was true, so the results looked fresh. No line said that more than half of the tests in the log had not been read.
 
-## Two related choices that held up
+## Three related choices that held up
 
 A second project bundle (about 210 documents) takes its evidence from CI too, and made three choices that worked:
 

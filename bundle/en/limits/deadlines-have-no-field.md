@@ -21,7 +21,7 @@ The project also wrote a note listing what it could not express in the bundle:
 2. **The ledger itself.** No document type or key held a deferred item with its reason, deadline, state and the number of times it had been postponed, so no check could find an expired row, a row without a reason, or a second postponement.
 3. **"Not now, but by then" on a requirement.** Priority described the current iteration only. Marking a requirement as one the project would not do stopped it counting toward the baseline, so the ledger rows were not written as requirements.
 4. **Whether a requirement can be undone.** There was a free tag for it, but no key, and nothing checked that such a requirement stayed at "must" and out of the ledger.
-5. **A review finding sent below the line.** The review record had no field for "deferred to the ledger".
+5. **A review finding moved to the ledger.** The review record had no field for "deferred to the ledger".
 6. **What the release check looks at.** It counted verified requirements only, not the legal checklist or the owner's decision to publish.
 7. **Anything happening on the day.** The tool sends no notice when a date arrives.
 
@@ -41,4 +41,4 @@ If you need deadlines now, this project's split is one way to do it: the plan an
 
 ## How we know
 
-This happened in one project bundle, and the 7 items are the project's own list, written in its note. We read that note, the two commits that rewrote the plan, and the tool's status and checker output at one point in time. In the materials we gathered from about 20 project bundles, no other bundle wrote down the same gap; we did not check where the others kept their dates. We have not built a field for deadlines or tested one.
+Experienced, in one project bundle. The 7 items are the project's own list, written in its note. We read that note, the two commits that rewrote the plan, and the tool's status and checker output at one point in time. In the materials we gathered from about 20 project bundles, no other bundle wrote down the same gap; we did not check where the others kept their dates. We have not built a field for deadlines or tested one.

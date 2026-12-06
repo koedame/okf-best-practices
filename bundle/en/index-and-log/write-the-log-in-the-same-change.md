@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: Write the log line in the same change that alters the structure
-description: Keep log.md as one prose line per structural change, under date headings with the newest first, and write the line in the change itself. We put it at the end of the change checklist, and a check rejects frontmatter and out-of-order headings. Writing the line in the same change did not put it under the right date, and only 29% of our entries landed under the heading for the day they were written. None of the about 20 project bundles we also counted kept a log; their changes are recorded only in commits.
+description: Keep log.md as one prose line per structural change under date headings, newest first, and write the line in the change itself; even so, only 29% of our entries landed under the heading for the day they were written. None of the about 20 project bundles we also counted kept a log.
 tags: [log, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"

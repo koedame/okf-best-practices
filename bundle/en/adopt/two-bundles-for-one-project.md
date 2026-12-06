@@ -13,7 +13,7 @@ Some projects end up with two bundles: one that is the project's own content, an
 
 ## What happened
 
-Among about 20 project bundles that use one traceability tool, five projects had a second body of documents next to their development bundle. It came in three forms.
+Among about 20 project bundles that use one traceability tool, five projects had a second body of documents next to their development bundle. Three of them took the forms below; the other two are at the end of this section.
 
 **The product is itself an OKF bundle.** One project's public repository is a bundle: 75 files with a log and some documents that carry `verified`. When it moved to OKF v0.3, the log recorded which breaking changes applied and what the validator reported. The project's private development bundle, created later in a batch, has 4 documents, no log and no `verified`, and its only human change was one line in a legal note. There are 0 links between the two, and neither mentions the other. The development bundle's configuration says that nothing is placed in the repository, which is true of the tool's documents but says nothing about the bundle that the repository is.
 
