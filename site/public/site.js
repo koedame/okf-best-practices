@@ -13,14 +13,4 @@
       menu.querySelector('summary').focus();
     });
   });
-
-  // A table or code block wider than the page scrolls inside its box; make that box reachable by keyboard.
-  function markScrollable() {
-    document.querySelectorAll('.table-wrap, .prose pre').forEach(function (box) {
-      if (box.scrollWidth > box.clientWidth + 1) box.setAttribute('tabindex', '0');
-      else box.removeAttribute('tabindex');
-    });
-  }
-  markScrollable();
-  window.addEventListener('resize', markScrollable);
 })();

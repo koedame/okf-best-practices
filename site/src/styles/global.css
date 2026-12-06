@@ -338,9 +338,12 @@
   .evidence-card [data-level="measured"] .meter > span { background: #7aa5ff; }
   .evidence-card a { @apply mt-6 inline-block text-sm font-medium text-[#a9c4ff] underline underline-offset-4 hover:text-white; }
 
-  .section-list { @apply grid gap-x-12 sm:grid-cols-2; }
-  /* Each item is ruled above and below; the -1px pulls stacked items onto one shared line in either column. */
-  .section-list > li { @apply -mt-px border-y; }
+  /* One row per group: its heading beside a single column of sections, so a one-section group leaves no hole. */
+  .section-group { @apply mt-6 grid gap-1 md:mt-8 md:grid-cols-[11rem_minmax(0,46rem)] md:gap-10; }
+  .section-group > h3 { @apply text-sm font-semibold text-muted-foreground md:pt-[1.4rem]; }
+  .section-list { @apply grid; }
+  /* A rule above each section; the space between groups, not a second rule, marks where a group ends. */
+  .section-list > li { @apply border-t; }
   .section-list a { @apply grid h-full content-start gap-1.5 py-5; }
   .section-list a:hover .name { @apply text-[var(--link)] underline decoration-1 underline-offset-4; }
   .section-list code { @apply rounded-[0.3rem] bg-muted px-[0.3em] font-mono text-[0.88em]; }

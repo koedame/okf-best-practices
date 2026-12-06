@@ -126,7 +126,16 @@ export const contentShape = ({ fileURL }) => {
         visit(node, ctx) {
           const parent = ctx.parent(node);
           if (parent?.type === 'element' && parent.properties?.className?.includes?.('table-wrap')) return;
-          ctx.wrapNode(node, el('div', { className: ['table-wrap'], role: 'region', ariaLabel: t.table }));
+          // The box scrolls when the table is wider than the column, so it takes keyboard focus. Whether it is
+          // wider depends on the reader's screen and fonts, so it is always focusable rather than measured by script.
+          ctx.wrapNode(node, el('div', { className: ['table-wrap'], role: 'region', ariaLabel: t.table, tabIndex: 0 }));
+        },
+      },
+      {
+        // Code blocks scroll sideways instead of wrapping, so like tables they take keyboard focus.
+        filter: ['pre'],
+        visit(node, ctx) {
+          ctx.setProperty(node, 'tabIndex', 0);
         },
       },
       {

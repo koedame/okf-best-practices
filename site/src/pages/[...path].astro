@@ -106,8 +106,8 @@ const showBreadcrumb = !isHome && context.section && context.section.url !== pag
       <section class="mt-20 sm:mt-24" aria-labelledby="sections-heading">
         <h2 id="sections-heading" class="font-display text-2xl font-bold tracking-tight">{t.sections}</h2>
         {nav.map((group) => (
-          <div class="mt-6">
-            {group.heading && <h3 class="mb-3 text-sm font-semibold text-muted-foreground">{group.heading}</h3>}
+          <div class="section-group">
+            {group.heading && <h3>{group.heading}</h3>}
             <ul class="section-list">
               {group.items.map((item) => (
                 <li>

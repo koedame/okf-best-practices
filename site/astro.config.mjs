@@ -21,5 +21,7 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    // Small font subsets would otherwise be inlined as data: URLs, which font-src 'self' blocks.
+    build: { assetsInlineLimit: 0 },
   },
 });
