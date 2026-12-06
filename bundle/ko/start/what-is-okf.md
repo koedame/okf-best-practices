@@ -15,4 +15,4 @@ Open Knowledge Format (OKF)은 지식을 Markdown 파일의 디렉터리로 배�
 
 이 가이드는 OKF 번들을 작성하고 유지하는 방법을 실제로 시도해 본 결과를 바탕으로 모았습니다. 이 가이드 자체도 OKF 번들이므로, 여기서 설명하는 방법을 스스로 따릅니다.
 
-명세는 [open-knowledge-format](https://github.com/open-knowledge-format/open-knowledge-format) 저장소에서 관리됩니다. 이 가이드는 비공식이며 명세 관리자와 관련이 없습니다. 둘이 어긋나면 명세를 따릅니다.
+명세는 [open-knowledge-format](https://github.com/open-knowledge-format/open-knowledge-format) 리포지토리에서 관리됩니다. 이 가이드는 비공식이며 명세 관리자와 관련이 없습니다. 둘이 어긋나면 명세를 따릅니다.
