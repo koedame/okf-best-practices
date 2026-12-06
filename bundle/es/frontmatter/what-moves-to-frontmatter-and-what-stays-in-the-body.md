@@ -6,7 +6,7 @@ tags: [frontmatter, extensions, tools]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/what-moves-to-frontmatter-and-what-stays-in-the-body.md
-x-okfbp-source-sha256: "28f7fbe9dee3d691f87124a0dd38ee10fd3b6e981034f4392915994b161bc865"
+x-okfbp-source-sha256: "668477966c3abd6c70d6008c7a72c7144a32fcdfb5c6382b1947d6bb9238d4e0"
 ---
 
 # Poner en el frontmatter lo que compara una herramienta y en el cuerpo lo que sopesa quien lee
@@ -20,8 +20,8 @@ Nos había dado la impresión de que el frontmatter ocupaba buena parte de cada 
 | Bundles | Documentos | Mediana de líneas de frontmatter | Mediana de líneas de cuerpo | Mediana de la proporción de líneas de frontmatter | Frontmatter más largo que el cuerpo |
 |---|---|---|---|---|---|
 | El bundle de la propia herramienta | unos 650 | 17 | 27 | 39 % | 9 % |
-| Unos 20 bundles de proyecto | unos 2200 | 17 | 24 | 40 % | 40 % |
-| El mayor de ellos | unos 1400 | 19 | 16 | 57 % | 61 % |
+| Unos 20 bundles de proyecto | unos 2240 | 17 | 24 | 40 % | 40 % |
+| El mayor de ellos | unos 1350 | 19 | 16 | 57 % | 61 % |
 | Los demás | unos 890 | 15 | 31 | 34 % | 9 % |
 | Bundles escritos a mano | unos 580 | 5 | 54 | 9 % | 1,6 % |
 

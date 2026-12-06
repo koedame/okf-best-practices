@@ -6,7 +6,7 @@ tags: [frontmatter, extensions, tools]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/what-moves-to-frontmatter-and-what-stays-in-the-body.md
-x-okfbp-source-sha256: "28f7fbe9dee3d691f87124a0dd38ee10fd3b6e981034f4392915994b161bc865"
+x-okfbp-source-sha256: "668477966c3abd6c70d6008c7a72c7144a32fcdfb5c6382b1947d6bb9238d4e0"
 ---
 
 # 工具要比对的值放进 frontmatter，读者要权衡的内容留在正文
@@ -20,8 +20,8 @@ x-okfbp-source-sha256: "28f7fbe9dee3d691f87124a0dd38ee10fd3b6e981034f4392915994b
 | bundle | 文档数 | frontmatter 行数中位数 | 正文行数中位数 | frontmatter 占行数比例的中位数 | frontmatter 比正文长 |
 |---|---|---|---|---|---|
 | 工具自身的 bundle | 约 650 | 17 | 27 | 39% | 9% |
-| 约 20 个项目 bundle | 约 2,200 | 17 | 24 | 40% | 40% |
-| 其中最大的一个 | 约 1,400 | 19 | 16 | 57% | 61% |
+| 约 20 个项目 bundle | 约 2,240 | 17 | 24 | 40% | 40% |
+| 其中最大的一个 | 约 1,350 | 19 | 16 | 57% | 61% |
 | 其余的 | 约 890 | 15 | 31 | 34% | 9% |
 | 手写 bundle | 约 580 | 5 | 54 | 9% | 1.6% |
 

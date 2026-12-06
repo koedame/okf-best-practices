@@ -6,7 +6,7 @@ tags: [staleness, recheck, review]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/group-rechecks-by-the-upstream-change.md
-x-okfbp-source-sha256: "c093865cd43a4d7a257f844ed02aad24d3be128618309965baeb25cb653e8015"
+x-okfbp-source-sha256: "d3caabfa32d25c564af1de22f58d92ee1688ce2c744f0ad15b687ff5b1ea4a01"
 ---
 
 # 재확인 요청은 그 요청을 일으킨 업스트림 변경별로 묶으세요

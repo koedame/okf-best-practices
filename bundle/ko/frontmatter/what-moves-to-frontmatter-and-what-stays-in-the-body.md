@@ -6,7 +6,7 @@ tags: [frontmatter, extensions, tools]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/what-moves-to-frontmatter-and-what-stays-in-the-body.md
-x-okfbp-source-sha256: "28f7fbe9dee3d691f87124a0dd38ee10fd3b6e981034f4392915994b161bc865"
+x-okfbp-source-sha256: "668477966c3abd6c70d6008c7a72c7144a32fcdfb5c6382b1947d6bb9238d4e0"
 ---
 
 # 도구가 비교하는 값은 frontmatter에, 독자가 따져 볼 내용은 본문에 두세요
@@ -20,8 +20,8 @@ frontmatter가 파일의 많은 부분을 차지하는 것 같다는 인상이 �
 | 번들 | 문서 수 | frontmatter 줄 수 중앙값 | 본문 줄 수 중앙값 | 줄 수에서 frontmatter가 차지하는 비율의 중앙값 | frontmatter가 본문보다 긴 문서 |
 |---|---|---|---|---|---|
 | 도구 자체의 번들 | 약 650 | 17 | 27 | 39% | 9% |
-| 프로젝트 번들 약 20개 | 약 2,200 | 17 | 24 | 40% | 40% |
-| 그중 가장 큰 번들 | 약 1,400 | 19 | 16 | 57% | 61% |
+| 프로젝트 번들 약 20개 | 약 2,240 | 17 | 24 | 40% | 40% |
+| 그중 가장 큰 번들 | 약 1,350 | 19 | 16 | 57% | 61% |
 | 나머지 번들 | 약 890 | 15 | 31 | 34% | 9% |
 | 손으로 쓴 번들 | 약 580 | 5 | 54 | 9% | 1.6% |
 

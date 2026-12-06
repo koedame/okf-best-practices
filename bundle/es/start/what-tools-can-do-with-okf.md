@@ -6,7 +6,7 @@ tags: [adoption, traceability, tools, extensions]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-tools-can-do-with-okf.md
-x-okfbp-source-sha256: "4fb3cba85b223253b4102d3908b0842f68730a58e95466f3fa2ab2caeda036fc"
+x-okfbp-source-sha256: "06f0a42312e37fe0c9b5db27877b7c59111bf081e65f8aec078e54443d76a267"
 ---
 
 # Con los tipos, el frontmatter y las claves x- de OKF, una herramienta de trazabilidad comprueba, rastrea y vuelve a revisar documentos

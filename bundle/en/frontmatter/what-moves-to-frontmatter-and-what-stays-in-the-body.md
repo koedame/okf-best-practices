@@ -18,8 +18,8 @@ We had noticed that frontmatter seemed to fill much of each file. We split every
 | Bundles | Documents | Median frontmatter lines | Median body lines | Median frontmatter share of lines | Frontmatter longer than body |
 |---|---|---|---|---|---|
 | The tool's own bundle | about 650 | 17 | 27 | 39% | 9% |
-| About 20 project bundles | about 2,200 | 17 | 24 | 40% | 40% |
-| The largest of them | about 1,400 | 19 | 16 | 57% | 61% |
+| About 20 project bundles | about 2,240 | 17 | 24 | 40% | 40% |
+| The largest of them | about 1,350 | 19 | 16 | 57% | 61% |
 | The others | about 890 | 15 | 31 | 34% | 9% |
 | Hand-written bundles | about 580 | 5 | 54 | 9% | 1.6% |
 

@@ -80,7 +80,7 @@ Skip grouping if an upstream change rarely raises more than a handful of request
 
 We counted once, from version-control history, every added confirmation record with a time and a group key, deduplicated by bundle, file, target, time and key: about 4,000 records. Timed records exist only since grouping began, so there is no period without it to compare.
 
-- **Group sizes.** One of the about 20 project bundles and the tool's own repository used commit keys: about 1,500 requests under 84 groups, about 18 per group on average, a median of 6 and at most about 280. 39 were confirmed at a single moment. Only 3 of the about 20 project bundles recorded any timed confirmation through a group.
+- **Group sizes.** One of the about 20 project bundles and the tool's own repository used commit keys: about 1,500 requests under 84 groups, about 18 per group on average, a median of 6 and at most about 280. 39 of the groups were confirmed at a single moment. Only 3 of the about 20 project bundles recorded any timed confirmation through a group.
 - **Time to confirm.** For 69 groups whose commit we could find, the last confirmation came a median of about 8 minutes after the commit was authored; 59 within an hour, all within about 4 hours. The open groups above are the other case.
 - **Replay.** We checked out every fifth commit of the tool's repository since grouping began, 106 commits, and listed open requests with that commit's own tool. 42 had any: a median of 5.5 requests in 1 group. The largest had 113 requests in 4 groups (79, 17, 9 and 8).
 

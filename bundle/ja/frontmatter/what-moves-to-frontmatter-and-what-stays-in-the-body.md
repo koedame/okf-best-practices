@@ -6,7 +6,7 @@ tags: [frontmatter, extensions, tools]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/what-moves-to-frontmatter-and-what-stays-in-the-body.md
-x-okfbp-source-sha256: "28f7fbe9dee3d691f87124a0dd38ee10fd3b6e981034f4392915994b161bc865"
+x-okfbp-source-sha256: "668477966c3abd6c70d6008c7a72c7144a32fcdfb5c6382b1947d6bb9238d4e0"
 ---
 
 # ツールが比べる値は frontmatter に、読み手が判断に使う内容は本文に置く
@@ -20,8 +20,8 @@ frontmatter が各ファイルの大部分を占めているように見えて�
 | バンドル | 文書 | frontmatter の行数の中央値 | 本文の行数の中央値 | 行に占める frontmatter の割合の中央値 | frontmatter が本文より長い文書 |
 |---|---|---|---|---|---|
 | ツール自身のバンドル | 約 650 | 17 | 27 | 39% | 9% |
-| 約 20 のプロジェクトのバンドル | 約 2,200 | 17 | 24 | 40% | 40% |
-| そのうち最も大きいもの | 約 1,400 | 19 | 16 | 57% | 61% |
+| 約 20 のプロジェクトのバンドル | 約 2,240 | 17 | 24 | 40% | 40% |
+| そのうち最も大きいもの | 約 1,350 | 19 | 16 | 57% | 61% |
 | それ以外 | 約 890 | 15 | 31 | 34% | 9% |
 | 手書きのバンドル | 約 580 | 5 | 54 | 9% | 1.6% |
 
