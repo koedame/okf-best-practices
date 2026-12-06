@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { parseFrontmatter } from './frontmatter.js';
 import { extractLinks, resolveLink } from './links.js';
-import { validateTerms, checkTermsInFile } from './terms.js';
+import { validateTerms, checkTermsInFile, maskNonProse } from './terms.js';
 
 export const SOURCE_LANGUAGE = 'en';
 export const TYPES = ['Overview', 'Concept', 'Practice', 'Pitfall', 'Comparison', 'Playbook', 'Reference', 'Policy'];
@@ -34,10 +34,43 @@ export function checkBundle(root, { strictTranslations = false, terms } = {}) {
 
   for (const [lang, bundle] of bundles) {
     checkBundleFiles(lang, bundle, add, source);
+    for (const [rel, { buffer }] of bundle.files) {
+      if (!rel.endsWith('.md')) continue;
+      for (const line of unrenderedBold(buffer.toString('utf8'))) {
+        add('error', 'unrendered-emphasis', `${lang}/${rel}`, `Line ${line}: a ** next to punctuation will not render as bold (CommonMark needs a space or punctuation on the outer side). Move the punctuation outside the bold text, as in **text**。`);
+      }
+    }
     if (lang !== SOURCE_LANGUAGE) checkTranslations(lang, bundle, source, add, translationSeverity);
   }
   if (terms) checkTerms(bundles, terms, add);
   return finish(findings);
+}
+
+const PUNCT = /[\p{P}\p{S}]/u;
+const SPACE = /\s/;
+
+/**
+ * Line numbers where a ** pair cannot open or close under the CommonMark flanking rules,
+ * which happens in CJK text when the bold text starts or ends with punctuation: **文。**次 shows the asterisks.
+ * Pairs are taken in order within a line; a line with an odd number of ** is left alone.
+ */
+export function unrenderedBold(text) {
+  const code = (span) => 'x'.repeat(span.length);
+  const lines = maskNonProse(text.replace(/``[^\n]*?``|`[^`\n]*`/g, code)).split('\n');
+  const bad = [];
+  lines.forEach((line, i) => {
+    const at = [...line.matchAll(/(?<!\*)\*\*(?!\*)/g)].map((m) => m.index);
+    if (at.length === 0 || at.length % 2) return;
+    const ok = at.every((pos, n) => {
+      const prev = line[pos - 1] ?? ' ';
+      const next = line[pos + 2] ?? ' ';
+      const [inner, outer] = n % 2 === 0 ? [next, prev] : [prev, next];
+      if (SPACE.test(inner)) return false;
+      return !PUNCT.test(inner) || SPACE.test(outer) || PUNCT.test(outer);
+    });
+    if (!ok) bad.push(i + 1);
+  });
+  return bad;
 }
 
 function finish(findings) {

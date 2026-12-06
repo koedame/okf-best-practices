@@ -298,3 +298,34 @@ describe('the command line', () => {
     assert.equal(r.status, 2);
   });
 });
+
+describe('unrendered emphasis', () => {
+  const body = (line) => {
+    const files = validBundle();
+    files['en/practices/keep-required-keys-small.md'] = `${PRACTICE}${line}\n`;
+    return checkBundle(writeBundle(files));
+  };
+  const found = (line) => body(line).findings.filter((f) => f.code === 'unrendered-emphasis');
+
+  test('when bold text ends with a full-width full stop and a character follows, it is an error naming the line', () => {
+    const [finding] = found('**止めます。**次の文です。');
+    assert.equal(finding.severity, 'error');
+    assert.match(finding.message, /^Line 10:/);
+  });
+
+  test('when the punctuation is outside the bold text, it reports nothing', () => {
+    assert.deepEqual(found('**止めます**。次の文です。'), []);
+  });
+
+  test('when bold text ends with a full stop and a space follows, it reports nothing', () => {
+    assert.deepEqual(found('**Stop here.** The next sentence.'), []);
+  });
+
+  test('when bold text starts with inline code, it reports nothing', () => {
+    assert.deepEqual(found('1. **`type` is required.** The rest is optional.'), []);
+  });
+
+  test('when bold text is wrapped in brackets, it reports nothing', () => {
+    assert.deepEqual(found('See (**this**) and "**that**".'), []);
+  });
+});
