@@ -1,7 +1,7 @@
 ---
 okf_version: "0.3"
 title: OKF Best Practices
-description: "Field-tested practices for the Open Knowledge Format (OKF): what worked, what failed, what it cost, and how we know."
+description: "Field-tested practices for the Open Knowledge Format (OKF): what worked, what failed, and why."
 license: CC-BY-4.0
 ---
 # OKF Best Practices
