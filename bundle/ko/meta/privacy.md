@@ -17,7 +17,7 @@ x-okfbp-source-sha256: "7652724d544b391d8d79cf1908ae978c4e96c1ed55f8915fa134161d
 
 ## 호스팅
 
-이 사이트는 [Cloudflare](https://www.cloudflare.com/)가 제공합니다. 페이지를 전달하려면 Cloudflare가 요청을 받아야 하며, 요청에는 IP 주소, 페이지 주소, 브라우저가 보내는 브라우저 정보가 들어 있습니다. Cloudflare는 이 요청의 접속 로그를 보관하고 [Cloudflare 개인정보 처리방침](https://www.cloudflare.com/privacypolicy/)에 따라 처리합니다.
+이 사이트는 [Cloudflare](https://www.cloudflare.com/)를 통해 제공됩니다. 페이지를 전달하려면 Cloudflare가 요청을 받아야 하며, 요청에는 IP 주소, 페이지 주소, 브라우저가 보내는 브라우저 정보가 들어 있습니다. Cloudflare는 이 요청의 접속 로그를 보관하고 [Cloudflare 개인정보 처리방침](https://www.cloudflare.com/privacypolicy/)에 따라 처리합니다.
 
 프로그램이 이 가이드를 읽을 때 쓰는 MCP 엔드포인트(`/mcp`)에는, 마찬가지로 Cloudflare에서 실행되는 작은 프로그램이 응답합니다. 클라이언트 하나가 보내는 호출 횟수를 제한하려고 Cloudflare의 속도 제한 기능으로 IP 주소별 요청 수를 집계합니다. 이 횟수는 Cloudflare가 보관하며, 우리는 보관하지 않습니다. 엔드포인트는 요청 내용을 저장하지 않습니다.
 

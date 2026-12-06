@@ -43,7 +43,7 @@ x-okfbp-source-sha256: "ed651d3006b4718f66c02b3a4298006e44a0b8a420cdd5e3427150ee
 | `status` | `draft`, `stable`, `deprecated` 중 하나입니다. 생략하면 `stable`입니다. 모르는 값을 stable로 취급하지 않습니다. | OKF v0.3 §5.4 |
 | `superseded_by` | 대체하는 개념을 가리키는 경로 하나입니다. `status`가 `deprecated`일 때만 의미가 있습니다. | OKF v0.3 §5.4 |
 | `stale_after` | 절대 시각입니다. 이 시각부터 콘텐츠는 오래된 것으로 봅니다. "a person or a process must check the content again. It does not mean that the content is false." (사람이나 프로세스가 콘텐츠를 다시 확인해야 한다는 뜻이며, 콘텐츠가 거짓이라는 뜻은 아닙니다.) 파싱할 수 없는 값이면 최신으로 취급해서는 안 됩니다. | OKF v0.3 §5.5 |
-| 행위자(actor) | 콘텐츠를 만들거나 검증한 주체입니다. 에이전트는 `<producer>/<version>`, 그 밖에는 `<scheme>:<id>`이며 scheme은 `human:`, `team:`, `process:`입니다. 사람이 쓰거나 확인한 콘텐츠에는 `human:`을 써야 합니다. `team:`은 사람이 검토함에 이르지 못합니다. | OKF v0.3 §7 |
+| 행위자(actor) | 콘텐츠를 만들거나 검증한 주체입니다. 에이전트는 `<producer>/<version>`, 그 밖에는 `<scheme>:<id>`이며 scheme은 `human:`, `team:`, `process:`입니다. 사람이 쓰거나 확인한 콘텐츠에는 `human:`을 써야 합니다. `team:`만으로는 human-reviewed가 되지 않습니다. | OKF v0.3 §7 |
 | Attested Computation | 내용이 계산이고 `runtime`이 필수인 개념 타입입니다. 소비자는 `runtime`과 `attester`가 없는 값을 attested로 보여 주어서는 안 됩니다. | OKF v0.3 §10 |
 | 적합성(conformance) | 모든 `.md` 파일의 frontmatter가 YAML 매핑으로 파싱되고, `index.md`와 `log.md`가 각각 해당 절을 따르면 번들은 적합합니다. | OKF v0.3 §11 |
 | 버전 정책(version policy) | 버전은 `<major>.<minor>` 형태입니다. 1.0 이전에는 마이너 버전에도 호환성이 손상되는 변경이 들어갈 수 있으며, 그런 변경은 모두 변경 절에 나열합니다. 1.0부터는 마이너 버전에 하위 호환되는 변경만 넣습니다. | OKF v0.3 §12 |
