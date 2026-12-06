@@ -6,3 +6,4 @@
 * [每个实践都标明四个证据等级之一，没有页面声称高于自己实际具有的等级](evidence-levels.md) - 本指南中的每个实践和陷阱，都在 frontmatter 和开头几行里标为 measured、experienced、anticipated 或 reasoned。当材料介于两个等级之间时，页面取较弱的那个。
 * [语气与措辞](tone-of-voice.md) - 本指南如何措辞。我们为谁写作，这种声音的五个特点，如何陈述证据，我们绝不写什么，以及这种声音如何跨语言延续。
 * [OKF 术语表，以及本指南所用词语的表](glossary.md) - 本指南所用的 OKF v0.3 术语的定义，每一条都附有规范中定义它的章节；还有本指南只按一种固定含义使用的词语，例如 bundle、concept、index、producer 和 consumer。
+* [在智能体中使用本指南](use-with-agents.md) - 通过只读的 MCP 端点把智能体连接到本指南，以插件形式或手动安装 okf-best-practices Skill，或者以 llms.txt、逐页 Markdown 或每种语言一个归档文件的形式阅读本指南，并附有可直接复制的配置。
