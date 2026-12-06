@@ -9,7 +9,7 @@ x-okfbp-okf-version: "0.3"
 
 # Start a bundle from nothing as a marked draft, and turn every check on when code and tests arrive
 
-[A first bundle](your-first-bundle.md) starts from a directory you already maintain. A new project has no such directory. Three of our project bundles were written from nothing, before or alongside the first code. They filled up within minutes or days, their checks had nothing yet to check against, and the indexes and the code both moved faster than the documents.
+[A first bundle](your-first-bundle.md) starts from a directory you already maintain. A new project has no such directory. Three of our project bundles were written from nothing, before or alongside the first code. They filled up within minutes or days, their checks had nothing yet to check against, and the indexes fell behind the documents while the code moved ahead of them.
 
 ## What happened
 
