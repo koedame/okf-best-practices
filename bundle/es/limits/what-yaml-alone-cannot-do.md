@@ -1,0 +1,97 @@
+---
+type: Concept
+title: Lo que el frontmatter no pudo hacer por sí solo
+description: Cinco problemas que se intentó resolver en el frontmatter YAML y que no se pudieron resolver sin ayuda del cuerpo o de una herramienta - hashes de contenido, relaciones con tipo, valores que YAML interpreta como otro tipo, coste del análisis sintáctico y estilo escrito a mano. En cada uno, qué se intentó, qué faltaba y qué se añadió.
+tags: [frontmatter, yaml, limits, tooling]
+x-okfbp-evidence: experienced
+x-okfbp-okf-version: "0.3"
+x-okfbp-translation-of: /limits/what-yaml-alone-cannot-do.md
+x-okfbp-source-sha256: "2a200a8efe9721b5217704defab7c867e2b154d27f38740a7f6e5a6754f9a499"
+---
+
+# Lo que el frontmatter no pudo hacer por sí solo
+
+El frontmatter es un buen lugar para guardar datos sobre una página. Es un mal lugar para guardar cualquier cosa que deba calcularse, comprobarse o leerse con una herramienta que no conoce las claves propias. En cinco ocasiones intentamos resolver un problema solo con YAML y tuvimos que añadir una herramienta o poner además la información en el cuerpo.
+
+La evidencia es mixta. Algunos casos están medidos, otros nos ocurrieron y uno es una decisión de diseño. Cada sección indica cuál es el caso.
+
+## Hashes de contenido: la especificación no tiene un campo para ellos
+
+**Qué probamos.** Teníamos un pequeño conjunto de páginas de diseño, cada una describiendo unos cuantos archivos de configuración. Queríamos que una página hiciera fallar una comprobación cuando uno de sus archivos de configuración cambiara y la página no. La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) define `sources`, `generated`, `verified`, `status` y `stale_after` (OKF v0.3 §5), pero ningún campo de hash. Así que cada página enumeraba sus archivos de configuración en `sources` y guardaba un hash en una clave de extensión, con la forma que da la especificación para las claves de los productores (OKF v0.3 §4.1):
+
+```yaml
+---
+type: Design
+title: Job runner layout
+description: Which machine runs scheduled jobs, and which files it reads.
+sources:
+  - id: runner-config
+    resource: ../../config/runner.yaml
+x-acme-sha256:
+  ../../config/runner.yaml: "9f2c41..."
+---
+```
+
+**Qué faltaba.** YAML puede contener un hash. No puede compararlo. Nada en el frontmatter nota que el archivo cambió. Las demás herramientas de OKF tratan la entrada de `sources` como una referencia a material externo e ignoran la clave de extensión, como permite la especificación (OKF v0.3 §4.1).
+
+**Qué añadimos.** Un checker que escribimos lee la clave de extensión, calcula el hash de los archivos y hace fallar la ejecución de las pruebas cuando no coinciden. Más tarde encontramos una segunda herramienta que hacía el mismo trabajo con sus propias huellas digitales y fusionamos las dos (véase [un único mecanismo de huella digital](../staleness/one-fingerprint-mechanism.md)). La clave siguió siendo una clave de extensión. Evidencia: una decisión de diseño, no un resultado medido.
+
+## Relaciones con tipo: el frontmatter puede contenerlas, pero nadie las lee
+
+**Qué probamos.** La herramienta de trazabilidad necesita saber que una prueba *verifica* un requisito y que un diseño *deriva de* él. La especificación dice que un enlace no tiene tipo (OKF v0.3 §2) y que las relaciones con tipo figuran como consideradas y aplazadas (OKF v0.3 §12.2). Así que la herramienta guardó los enlaces con tipo en una clave de extensión.
+
+```yaml
+x-acme-relations:
+  - relation: derived-from
+    target: REQ-0012
+  - relation: verifies
+    target: REQ-0014
+```
+
+**Qué faltaba.** Las herramientas genéricas de OKF construyen el grafo del bundle a partir de los enlaces del cuerpo y de los campos de ruta que nombra la especificación (OKF v0.3 §6.2, §6.4). Una clave de extensión no es ninguna de las dos cosas. Un visor o una herramienta de grafos muestra estas páginas como desconectadas.
+
+**Qué añadimos.** La herramienta escribe las mismas relaciones en el cuerpo como enlaces Markdown ordinarios, entre dos marcas, y nunca pide a una persona que edite ese bloque. Los detalles están en [las herramientas genéricas ignoran las claves de extensión](generic-tools-ignore-your-extensions.md). Evidencia: una decisión de diseño.
+
+## Valores que YAML interpreta como otro tipo
+
+**Qué probamos.** Añadimos una segunda implementación, más rápida, de un comando lento y queríamos que produjera exactamente los mismos bytes que la primera.
+
+**Qué faltaba.** El mismo frontmatter puede significar cosas distintas para analizadores distintos. Un título como `Off` es una cadena en YAML 1.2 y un booleano en YAML 1.1, y muchos analizadores siguen usando 1.1 por defecto. Un `1.10` sin comillas es un número en ambas versiones, así que se pierde el cero final. La especificación exige YAML 1.2 con el esquema core y recomienda poner entre comillas los valores que parecen números o booleanos (OKF v0.3 §4), pero las páginas escritas a mano no siempre lo cumplen. Las claves duplicadas y el YAML roto añaden más casos en los que dos analizadores discrepan. Los productores no deben escribir claves duplicadas; los consumidores pueden rechazarlas (OKF v0.3 §4).
+
+```yaml
+title: Off          # a string to a YAML 1.2 parser, a boolean to a YAML 1.1 parser
+version: 1.10       # a number to both: 1.1, not "1.10"
+title: Off switch   # duplicate key: which one wins depends on the parser
+```
+
+**Qué añadimos.** La implementación rápida rechaza toda entrada que no pueda prometer leer de la misma manera, no imprime nada y devuelve la página a la implementación original. El checker informa de una página cuyo frontmatter no es un mapa YAML como un hallazgo, en lugar de fallar. Evidencia: nos ocurrió.
+
+## El análisis sintáctico era la mayor parte del coste
+
+**Qué probamos.** El checker analizaba el frontmatter de todas las páginas en cada ejecución, unas 1700 páginas en total.
+
+**Qué faltaba.** Una comprobación tardaba de 4,0 a 4,9 segundos, y un profiler situaba unos 7 de 8,5 segundos en el análisis del YAML. Escribir frontmatter sale barato, pero leerlo a ese tamaño no es gratis.
+
+**Qué añadimos.** Un analizador respaldado por C redujo la comprobación a entre 1,4 y 1,9 segundos, con los mismos resultados en unas 1650 páginas. La herramienta de trazabilidad también guardó en caché los resultados del análisis, con una clave que es el hash del propio texto del frontmatter; en unos 250 documentos, una comprobación sin cambios pasó de 195 ms a 128 ms de tiempo de CPU. Como la clave es el texto, una página editada nunca puede devolver un valor antiguo. Los valores que el formato de la caché no puede contener con exactitud no se guardan en caché. Evidencia: `measured`, una sola vez, en nuestras propias máquinas. Véase [acelerar el checker](../checks/make-the-checker-fast.md).
+
+## El estilo escrito a mano rompió la reescritura línea a línea
+
+**Qué probamos.** Una herramienta que edita frontmatter no debe reformatear los valores que no cambió (OKF v0.3 §4) y debe conservar las claves que no conoce (OKF v0.3 §4.1). La herramienta de trazabilidad reescribía el frontmatter línea a línea para conservar byte a byte toda línea intacta, y decidía dónde terminaba cada clave por el aspecto de las líneas.
+
+**Qué faltaba.** Las personas escriben YAML en muchas formas válidas. Cuatro de ellas rompieron la edición: un comentario en el margen izquierdo en mitad de una lista, una clave entre comillas, una lista en estilo de flujo que se cierra en el margen izquierdo y una cadena entre comillas que continúa en el margen izquierdo.
+
+```yaml
+tags: [design,
+  storage
+]                       # flow style closing at the left edge
+"owner": platform       # quoted key
+# a comment at the left edge
+notes: "first line
+continues here"         # quoted string continuing at the left edge
+```
+
+**Qué añadimos.** Ahora la herramienta toma los rangos de las claves del resultado del analizador, no del aspecto de las líneas. Hicimos un viaje de ida y vuelta con cada clave de cada documento de cuatro bundles reales, de entre 85 y 160 documentos cada uno, y comprobamos que no cambiaba ninguna otra línea, valor, orden ni el cuerpo. El viaje de ida y vuelta encontró tres defectos: listas anidadas escritas con la forma de cadena de un lenguaje de programación, los rangos de clave rotos descritos arriba y archivos CRLF convertidos a LF en cada escritura. Evidencia: `measured` en esos cuatro bundles. Véase [conservar lo que no se tocó](../extensions/preserve-what-you-did-not-touch.md).
+
+## Qué tienen en común
+
+El frontmatter enuncia hechos. No calcula, no compara ni hace que otra herramienta entienda las claves propias. Cuando un dato debe comprobarse, hay que añadir un checker. Cuando un dato debe verlo una herramienta que no conoce las claves propias, hay que ponerlo donde la especificación pone la estructura: en los enlaces del cuerpo y en los campos de ruta con nombre. La página complementaria es [lo que el cuerpo en Markdown no pudo hacer por sí solo](what-markdown-alone-cannot-do.md).

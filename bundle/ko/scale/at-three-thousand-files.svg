@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 356" role="img" aria-labelledby="t d">
+<title id="t">번들별 Markdown 파일 수, 합계 약 3,100개</title>
+<desc id="d">약 1,400개 파일로 이루어진 모음 하나가 전체 파일의 절반 가까이를 차지하며, 그중 약 1,000개가 참조 카드입니다. 나머지 번들은 각각 수십 개에서 수백 개의 파일을 담습니다.</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+</style>
+<rect width="720" height="356" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">번들별 Markdown 파일 수, 합계 약 3,100개</text>
+
+<!-- scale: 0 to 1,400 files over x=248..628, 0.2714 px per file -->
+<text x="232" y="77" text-anchor="end">참조 카드 모음</text>
+<rect x="248" y="60" width="271.4" height="24" rx="3" fill="#2563eb"/>
+<rect x="521.4" y="60" width="106.6" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text class="v" x="638" y="77">≈1,400</text>
+<text class="s" x="248" y="104">그중 ≈1,000개가 참조 카드 · 전체 파일의 절반 가까이</text>
+
+<text x="232" y="149" text-anchor="end">추적성 문서</text>
+<rect x="248" y="132" width="95" height="24" rx="3" fill="#94a3b8"/>
+<text class="v" x="353" y="149">≈350</text>
+
+<text x="232" y="185" text-anchor="end">결정 기록</text>
+<rect x="248" y="168" width="59.7" height="24" rx="3" fill="#94a3b8"/>
+<text class="v" x="318" y="185">≈220</text>
+
+<text x="232" y="221" text-anchor="end">방법 안내 페이지</text>
+<rect x="248" y="204" width="51.6" height="24" rx="3" fill="#94a3b8"/>
+<text class="v" x="310" y="221">≈190</text>
+
+<text x="232" y="257" text-anchor="end">프로필 페이지</text>
+<rect x="248" y="240" width="35.3" height="24" rx="3" fill="#94a3b8"/>
+<text class="v" x="294" y="257">≈130</text>
+
+<text x="232" y="293" text-anchor="end">작은 번들 네 개</text>
+<rect x="248" y="276" width="21.7" height="24" rx="3" fill="#94a3b8"/>
+<text class="v" x="280" y="293">합쳐서 ≈80</text>
+
+<text x="232" y="329" text-anchor="end">나머지 전부</text>
+<rect x="248" y="312" width="203.6" height="24" rx="3" fill="#94a3b8"/>
+<text class="v" x="462" y="329">≈750</text>
+
+<line x1="248" y1="52" x2="248" y2="344" stroke="#475569" stroke-width="1"/>
+</svg>

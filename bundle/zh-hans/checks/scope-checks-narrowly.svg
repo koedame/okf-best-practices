@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 256" role="img" aria-labelledby="t d">
+<title id="t">抽样的过时警告是对的吗？</title>
+<desc id="d">在所有页面上抽样的 40 条警告中，4 条指向了变得错误或不完整的页面，36 条是误报：约 9/10。</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+</style>
+<rect width="720" height="256" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">抽样的过时警告是对的吗？</text>
+
+<!-- scale: 14 px per warning (40 = 560 px) -->
+<line x1="24" y1="66" x2="24" y2="186" stroke="#475569" stroke-width="1"/>
+
+<text x="24" y="84">正确：页面已变得错误或不完整</text>
+<rect x="24" y="94" width="56" height="28" rx="3" fill="#2563eb"/>
+<text class="v" x="90" y="113">4</text>
+
+<text x="24" y="150">误报：页面依然没问题</text>
+<rect x="24" y="160" width="504" height="28" rx="3" fill="#94a3b8"/>
+<text class="v" x="538" y="179">36（约 9/10）</text>
+
+<text class="s" x="24" y="224">对所有页面做回放后，随机抽取 40 条警告，人工阅读。</text>
+</svg>

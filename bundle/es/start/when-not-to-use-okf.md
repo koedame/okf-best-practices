@@ -1,0 +1,49 @@
+---
+type: Concept
+title: Puede que OKF no haga falta si la búsqueda ya responde, el conjunto es pequeño o nadie lee el índice
+description: Lo que OKF devuelve es una forma con tipos e índice. Si la búsqueda ya encuentra lo que necesitan los lectores, hay pocas páginas o ninguna persona ni agente lee el índice, los costes se pagan sin ese beneficio.
+tags: [adoption, alternatives, costs]
+x-okfbp-evidence: reasoned
+x-okfbp-okf-version: "0.3"
+x-okfbp-translation-of: /start/when-not-to-use-okf.md
+x-okfbp-source-sha256: "e64cdbbe02c38e48477aaa16f01062c957088c58a67ad3c315988e8f8adab872"
+---
+
+# Puede que OKF no haga falta si la búsqueda ya responde, el conjunto es pequeño o nadie lee el índice
+
+OKF da a la documentación una forma con tipos e índice, y cuesta una línea en un índice por cada página, un checker y una migración. Si nada en la situación aprovecha esa forma, los costes se quedan y el beneficio no llega.
+
+Esta página es `reasoned`. Argumenta a partir de lo que OKF aportó y costó en nuestro propio uso, que otras páginas recogen con sus propios niveles de evidencia, y a partir de la [especificación de OKF](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md). La situación de cada equipo puede diferir de maneras que cambien la respuesta.
+
+## La búsqueda ya llega a las respuestas
+
+En nuestra prueba, un agente LLM respondió 24 preguntas casi igual de bien con la documentación sin más que con la documentación en forma de OKF: 23 de 24 en todas las condiciones, y la forma de OKF usó algo más de tokens. Cada una de esas preguntas pedía un dato que una palabra distintiva podía encontrar con grep. Véase [Poner los documentos en forma de OKF no mejoró la precisión del agente](../agents/structure-did-not-raise-accuracy.md) y [OKF y la búsqueda](../compare/okf-and-search.md).
+
+La consecuencia: si los lectores hacen sobre todo preguntas que ya responden grep, un buscador del sitio o la recuperación mediante embeddings, añadir tipos e índices no hará esas respuestas más correctas. La recuperación y OKF actúan en capas distintas, y pueden usarse las dos. No las hemos medido una frente a otra. Véase [OKF y RAG](../compare/okf-and-rag.md).
+
+## Hay pocas páginas
+
+El índice es donde OKF nos compensó: una línea por página, con una descripción, legible sin abrir ninguna página. Eso rinde más cuanto mayor es el número de páginas. Con una docena de páginas, una lista en un README hace el mismo trabajo, y los costes fijos no disminuyen con el número de páginas: frontmatter en cada página, un vocabulario de tipos que acordar y un checker que mantener en marcha. Véase [Beneficios y costes](benefits-and-costs.md).
+
+## Nadie lee el índice
+
+Si ninguna persona abre el índice, y a los agentes se les entregan los archivos mediante búsqueda o una lista fija en lugar de leer primero el índice, el beneficio principal desaparece. El índice sigue creciendo con cada página que se añade. Véase [Los índices crecen](../index-and-log/indexes-grow.md).
+
+## Otros casos en los que OKF no encaja
+
+- **Archivos que una herramienta lee en una forma fija.** Las plantillas que se copian en prompts, los informes que un script reescribe en cada ejecución y el texto fijo de los benchmarks cambian de significado al añadirles frontmatter. Conviene dejarlos fuera. Los archivos sin `type` se omiten y no afectan a la conformidad (OKF v0.3 §3.2). Véase [Decidir qué queda fuera](../adopt/decide-what-stays-outside.md) y [Las exclusiones necesitan motivos](../adopt/exclusions-need-reasons.md).
+- **Páginas que se envían a otro sitio sin cambios.** El frontmatter aparece como líneas sueltas en una wiki y cuenta para los límites de tamaño. Véase [El frontmatter rompe las exportaciones](../adopt/frontmatter-breaks-exports.md).
+- **Texto que se carga en cada llamada de un agente.** Un índice en ese lugar cuesta contexto en cada llamada. Véase [Los índices en el contexto siempre cargado](../index-and-log/indexes-in-always-loaded-context.md).
+- **El problema son las páginas desactualizadas.** La especificación ofrece `stale_after`, un instante absoluto a partir del cual hay que volver a comprobar el contenido (OKF v0.3 §5.5), pero ninguna de sus claves contiene un hash del contenido. Nuestra detección salió del historial de git, no de OKF. Véase [El contenido desactualizado según el historial](../staleness/staleness-from-history.md) y [Con baja precisión no se bloquea](../staleness/low-precision-means-no-blocking.md).
+- **Hacen falta relaciones con tipo.** Un enlace no tiene tipo (OKF v0.3 §2), y los tipos de relación se consideraron y se aplazaron (OKF v0.3 §12.2). Si los documentos dependen de relaciones como "deriva de" o "verifica", habrá que construirlas con claves de extensión. Véase [Lo que YAML por sí solo no puede hacer](../limits/what-yaml-alone-cannot-do.md).
+- **No se pueden absorber cambios de formato.** Antes de la 1.0, una versión menor puede contener cambios importantes (OKF v0.3 §12), y la especificación no dice cuándo llegará la 1.0. Véase [Cuatro cambios importantes en dos actualizaciones](../versions/four-breaking-changes-in-two-upgrades.md).
+
+## Usar solo una parte de OKF es una opción
+
+La elección no es de todo o nada. Como los archivos sin `type` se omiten (OKF v0.3 §3.2), es posible convertir un directorio y dejar el resto como está. Véase [Los bundles mixtos son válidos](../adopt/mixed-bundles-are-valid.md).
+
+Dentro de un bundle que se adopta, no todos los campos corresponden a todas las páginas. Cuando pusimos hashes de las fuentes en todas las páginas, solo 4 de 40 advertencias muestreadas apuntaban a una página que se había quedado incorrecta, una precisión del 10 %. Acotamos la comprobación a las pocas páginas que tenían que seguir a una fuente. Véase [Acotar las comprobaciones](../checks/scope-checks-narrowly.md) y [Campos de confianza donde rinden](../trust/trust-fields-where-they-pay.md).
+
+## Cómo lo sabemos
+
+Esta página es `reasoned`. Cada caso se deduce de lo que OKF aportó y costó en nuestro uso, o del texto de la especificación, citado por sección. No probamos OKF con un conjunto de documentación pequeño ni con un equipo que nunca lea su índice. Las mediciones que respaldan la primera sección, una ejecución de 24 preguntas, están en las páginas a las que remite.

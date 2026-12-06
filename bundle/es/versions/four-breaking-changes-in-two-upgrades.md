@@ -1,0 +1,77 @@
+---
+type: Pitfall
+title: "Cuatro cambios importantes en dos actualizaciones"
+description: "De la v0.1 a la v0.3, la especificación de OKF hizo cuatro cambios importantes, dos en cada actualización. Antes de la 1.0 eso está permitido, así que conviene limitar el frontmatter a las claves que se han mantenido estables y fijar la versión a la que se apunta."
+tags: [versions, breaking-changes, adoption]
+x-okfbp-evidence: experienced
+x-okfbp-okf-version: "0.3"
+x-okfbp-translation-of: /versions/four-breaking-changes-in-two-upgrades.md
+x-okfbp-source-sha256: "0f476f4e85b88b4e626a5ed1cf8312125ddcf5bb9860caeefa0562cc66766d6f"
+---
+
+# Cuatro cambios importantes en dos actualizaciones
+
+OKF no ha llegado a la 1.0. Pasó de la v0.1 a la v0.3, y cada actualización rompió dos cosas. Quien lo adopte ahora debería prever la próxima ruptura: limitar el frontmatter a las claves que no se han movido, y registrar qué versión se sigue, y qué texto de ella.
+
+## Qué pasó
+
+![OKF hizo cuatro cambios importantes en dos actualizaciones antes de la 1.0, dos en cada una.](okf-version-timeline.svg)
+
+Las propias listas de cambios de la especificación nombran los cambios importantes. De la v0.1 a la v0.2 (OKF v0.3 Appendix B.1):
+
+1. **`generated.at` sustituyó a `timestamp`.** Un consumidor puede recurrir al antiguo `timestamp` cuando falta `generated`.
+
+   ```yaml
+   # v0.1
+   timestamp: "<when the content last changed>"
+   # v0.2 and later
+   generated: { by: writer-agent/1.0, at: "<when the content last changed>" }
+   ```
+
+2. **El `sources` del frontmatter sustituyó a la lista `# Citations` del cuerpo.** Un consumidor aún puede analizar una sección `# Citations` antigua.
+
+De la v0.2 a la v0.3 (OKF v0.3 §13.1):
+
+3. **Un campo de ruta sin `/` inicial se resuelve desde el directorio del archivo que lo contiene.** Una ruta sin más escrita desde la raíz del bundle, como hacían los ejemplos de la v0.2, ya no se resuelve. Para los bundles que declaran 0.2 o anterior, o ninguna versión, un consumidor puede probar la raíz del bundle como alternativa (OKF v0.3 §6.2).
+
+   ```yaml
+   # in the file guides/deploy.md
+   superseded_by: guides/deploy-v2.md     # v0.2 reading: from the bundle root
+                                          # v0.3 reading: guides/guides/deploy-v2.md
+   superseded_by: deploy-v2.md            # v0.3: from this file's directory
+   superseded_by: /guides/deploy-v2.md    # both versions: a leading / means the bundle root
+   ```
+
+4. **El nivel de confianza procede solo de las verificaciones vigentes.** Un evento `verified` cuenta solo si su hora es igual o posterior a `generated.at` (OKF v0.3 §5.3). Una página editada después de una revisión humana deja de figurar como revisada por una persona. No hay alternativa.
+
+La v0.3 también añadió `superseded_by`, `title`, `description` y `license` en el índice de la raíz del bundle, y reglas para las claves de extensión `x-` (OKF v0.3 §13.3). Aclaró varias reglas sin romperlas, entre ellas el formato de la marca de tiempo y cómo se resuelven los enlaces y las rutas (OKF v0.3 §13.2).
+
+Nada de esto rompe las reglas. Antes de la 1.0, una versión menor puede contener cambios importantes, siempre que la sección de cambios enumere cada uno (OKF v0.3 §12). La especificación no dice cuándo llegará la 1.0 ni qué exigirá.
+
+## Qué hicimos
+
+Algunos de nuestros bundles estaban escritos para la v0.2, y los pasamos a la v0.3.
+
+- **Fijamos la versión.** El `index.md` de la raíz de cada bundle declara `okf_version: "0.3"`, y nuestro checker falla si el valor es otro. Subirla es un cambio deliberado.
+- **Limitamos el frontmatter a tres claves.** Nuestras páginas llevan `type`, `title` y `description`. Ninguno de los cuatro cambios importantes las tocó, así que la mayoría de las páginas no necesitaron ninguna edición al cambiar la versión.
+- **Releímos el vocabulario en cada actualización.** Cuando sube la versión, revisamos nuestra lista de tipos y las claves obligatorias frente al texto nuevo.
+- **Registramos el commit, no solo el número de versión.** El día en que la v0.3 perdió su etiqueta de borrador, también se eliminó del texto la frase que define palabras clave como MUST y SHOULD. La especificación dice que, una vez publicada una versión, un cambio en su texto normativo exige una versión nueva (OKF v0.3 §12). No se explicó si esa edición cuenta. Registrar el commit que se leyó permite responder esa pregunta más adelante.
+
+```yaml
+# bundle-root index.md
+---
+okf_version: "0.3"
+title: Operations handbook
+description: How our services are deployed, monitored and recovered.
+---
+```
+
+## Qué cuesta y cuándo importa menos
+
+La inestabilidad fue una de las razones por las que al principio decidimos no adoptar: el coste de seguir el formato llegó antes que cualquier beneficio medido (véase [Medir antes de adoptar](../adopt/measure-before-you-adopt.md)). Cada actualización cuesta una revisión del vocabulario, del checker y de cualquier página que use campos de ruta o verificaciones.
+
+Si las páginas usan solo `type`, `title` y `description`, los cuatro cambios no las habrían tocado. Las rupturas afectaron a `sources`, a los campos de ruta y a los niveles de confianza. Cuantos más de esos se usen, más cuesta cada actualización.
+
+## Cómo lo sabemos
+
+Esto es `experienced`. Pasamos nuestros propios bundles de la v0.2 a la v0.3. La lista de cuatro cambios está tomada de las secciones de cambios de la especificación (OKF v0.3 Appendix B.1 y §13.1), no de un recuento propio. Las fechas de la v0.3 proceden del historial público de commits del repositorio de la especificación.

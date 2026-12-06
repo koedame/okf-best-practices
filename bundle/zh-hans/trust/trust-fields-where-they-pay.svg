@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" role="img" aria-labelledby="t d">
+<title id="t">我们在哪里写信任字段</title>
+<desc id="d">把信任字段放在每个页面上，发现的东西没有一样是版本历史发现不了的，所以它们只用于一个设计 bundle，那里与所列配置文件不一致时必须让工作停下来。</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0 0L10 5L0 10z" fill="#475569"/>
+</marker>
+</defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+.ln{stroke:#475569;stroke-width:1.5;fill:none}
+.bx{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.5}
+</style>
+<rect width="720" height="448" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">我们在哪里写信任字段</text>
+
+<!-- left column: tried on every page -->
+<text class="v" x="186" y="72" text-anchor="middle">在每个页面上试过</text>
+<rect class="bx" x="24" y="88" width="324" height="62" rx="8"/>
+<text class="v" x="186" y="112" text-anchor="middle">≈215 个页面</text>
+<text class="s" x="186" y="134" text-anchor="middle">每个页面都有 sources + 哈希</text>
+<path class="ln" d="M186 150V176" marker-end="url(#a)"/>
+<rect class="bx" x="24" y="180" width="324" height="62" rx="8"/>
+<text class="v" x="186" y="204" text-anchor="middle">≈1,900 条警告</text>
+<text class="s" x="186" y="226" text-anchor="middle">抽样中 10% 需要修复</text>
+<path class="ln" d="M186 242V268" marker-end="url(#a)"/>
+<rect x="24" y="272" width="324" height="62" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text class="v" x="186" y="296" text-anchor="middle">未采用</text>
+<text x="186" y="318" text-anchor="middle">候选页面与版本历史相同</text>
+
+<line x1="360" y1="60" x2="360" y2="334" stroke="#cbd5e1" stroke-width="1"/>
+
+<!-- right column: kept on one design bundle -->
+<text class="v" x="534" y="72" text-anchor="middle">只保留在一个设计 bundle 上</text>
+<rect class="bx" x="372" y="88" width="324" height="62" rx="8"/>
+<text class="v" x="534" y="112" text-anchor="middle">17 个设计页面</text>
+<text class="s" x="534" y="134" text-anchor="middle">每个页面都有 sources + 哈希</text>
+<path class="ln" d="M534 150V176" marker-end="url(#a)"/>
+<rect class="bx" x="372" y="180" width="324" height="62" rx="8"/>
+<text class="v" x="534" y="204" text-anchor="middle">清单中的 11 个配置文件</text>
+<text class="s" x="534" y="226" text-anchor="middle">每个都在某个页面的 sources 里</text>
+<path class="ln" d="M534 242V268" marker-end="url(#a)"/>
+<rect x="372" y="272" width="324" height="62" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+<text class="v" x="534" y="296" text-anchor="middle">不一致时测试失败</text>
+<text x="534" y="318" text-anchor="middle">文件改了，页面没有重新打戳记</text>
+
+<!-- every other bundle -->
+<rect x="24" y="362" width="672" height="62" rx="8" fill="#e2e8f0"/>
+<text class="v" x="360" y="386" text-anchor="middle">其他每个 bundle：只有 type、title、description</text>
+<text x="360" y="408" text-anchor="middle">过时情况从版本历史读出</text>
+</svg>

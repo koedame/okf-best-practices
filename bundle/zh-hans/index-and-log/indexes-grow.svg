@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" role="img" aria-labelledby="t d">
+<title id="t">index 长度：预期与实际</title>
+<desc id="d">估计过的两个 index 在几周内都超过了 190 行的估计上限，分别达到约 220 行和 230 行，参考卡片的 index 超过了 1,000 行。</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+</style>
+<rect width="720" height="352" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">index 长度：预期与实际（行）</text>
+
+<!-- expected range band: 150 to 190 lines; scale 0.4 px per line from x=200 -->
+<rect x="260" y="84" width="16" height="204" fill="#dbeafe"/>
+<line x1="276" y1="84" x2="276" y2="288" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text class="s" x="268" y="72" text-anchor="middle">预期：150 到 190</text>
+
+<!-- baseline -->
+<line x1="200" y1="84" x2="200" y2="288" stroke="#475569" stroke-width="1"/>
+
+<text x="24" y="114">操作指南页面 index</text>
+<rect x="200" y="100" width="88" height="24" rx="3" fill="#2563eb"/>
+<text class="v" x="298" y="117">≈220</text>
+
+<text x="24" y="182">决策记录 index</text>
+<rect x="200" y="168" width="92" height="24" rx="3" fill="#2563eb"/>
+<text class="v" x="302" y="185">≈230</text>
+
+<text x="24" y="242">参考卡片 index</text>
+<text class="s" x="24" y="262">（未估计）</text>
+<rect x="200" y="236" width="400" height="24" rx="3" fill="#2563eb"/>
+<text class="v" x="610" y="253">≈1,000</text>
+
+<text class="s" x="24" y="318">在估计之后约两周半时统计。</text>
+<text class="s" x="24" y="338">统计包含标题和空行。</text>
+</svg>

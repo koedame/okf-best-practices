@@ -1,0 +1,48 @@
+---
+type: Pitfall
+title: "Los números de versión escritos en el texto quedan desactualizados al actualizar"
+description: "Al pasar un bundle de OKF v0.2 a v0.3, una página seguía diciendo en su texto que los documentos usaban la v0.2. Conviene buscar en el texto las menciones de versión en el mismo cambio que sube okf_version."
+tags: [versions, prose, upgrades]
+x-okfbp-evidence: experienced
+x-okfbp-okf-version: "0.3"
+x-okfbp-translation-of: /versions/version-mentions-in-prose.md
+x-okfbp-source-sha256: "a411500e5fba9ac5214b08f38e98dd2e1ae2e9e7d25be75faa9cdf5f351ef569"
+---
+
+# Los números de versión escritos en el texto quedan desactualizados al actualizar
+
+Subir `okf_version` actualiza una sola clave. Las frases de otros lugares que nombran la versión no se actualizan con ella. Hay que encontrarlas en el mismo cambio.
+
+## Qué pasó
+
+Pasamos uno de nuestros bundles de OKF v0.2 a v0.3. La herramienta que lo mantiene también avanzó muchas versiones menores en el mismo paso. El frontmatter y el `okf_version` de la raíz del bundle los actualizó la migración.
+
+Una página del bundle, una revisión de las licencias y condiciones de las que depende el proyecto, decía en texto corriente: «Documents use OKF (Open Knowledge Format v0.2).» Nada de la migración la tocó. Necesitaba su propia edición, y quien la leyera habría recibido de otro modo la versión equivocada.
+
+## Qué hicimos
+
+En el commit que sube la versión, también cambiamos cada página que declara qué versión de OKF usan los documentos.
+
+Para encontrarlas, conviene buscar en el Markdown del bundle la versión escrita en el texto antes de hacer el commit:
+
+```text
+$ grep -rniE 'OKF[^0-9]{0,40}v?0\.[0-9]+' --include='*.md' .
+legal/license-review.md:14: Documents use OKF (Open Knowledge Format v0.2).
+index.md:2: okf_version: "0.3"
+```
+
+La segunda coincidencia es la propia clave, y es lo esperado. Cada una de las demás coincidencias es una frase que hay que leer y, normalmente, cambiar.
+
+Siempre que se pueda, conviene declarar la versión en un solo lugar y remitir a él. El `index.md` de la raíz del bundle la declara con `okf_version` (OKF v0.3 §8.1). Una frase como «Los documentos usan la versión de OKF declarada en el índice de la raíz del bundle» no queda desactualizada.
+
+## Qué cuesta y cuándo no se aplica
+
+La búsqueda lleva segundos. El patrón anterior detecta «OKF v0.2», «OKF 0.2» y «OKF (Open Knowledge Format v0.2)», sin distinguir mayúsculas de minúsculas. No detecta «Open Knowledge Format v0.2» escrito sin la abreviatura; conviene añadir un segundo patrón si las páginas usan solo el nombre completo. Tampoco detectará una versión declarada sin el nombre cerca, como «las reglas 0.2».
+
+Si las páginas nunca declaran la versión en el texto, no hay nada que encontrar. El mismo error se aplica a cualquier número de versión en un texto, como el de una herramienta o el de una API, siempre que otra cosa contenga el valor de referencia.
+
+Para el proceso de actualización en general, véanse [Cuatro cambios importantes en dos actualizaciones](four-breaking-changes-in-two-upgrades.md) y [Adoptar una versión nueva de una herramienta solo si funciona con el propio bundle](gate-upgrades-on-your-own-bundle.md).
+
+## Cómo lo sabemos
+
+Esto es `experienced`. Ocurrió una vez, en un bundle, durante una actualización de la v0.2 a la v0.3.

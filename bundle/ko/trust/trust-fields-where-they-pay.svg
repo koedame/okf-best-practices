@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" role="img" aria-labelledby="t d">
+<title id="t">신뢰 필드를 쓰는 곳</title>
+<desc id="d">모든 페이지의 신뢰 필드는 버전 이력이 찾지 못하는 것을 하나도 찾지 못했으므로, 목록에 있는 설정 파일과의 불일치가 작업을 멈춰야 하는 설계 번들 하나에만 두었습니다.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0 0L10 5L0 10z" fill="#475569"/>
+</marker>
+</defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+.ln{stroke:#475569;stroke-width:1.5;fill:none}
+.bx{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.5}
+</style>
+<rect width="720" height="448" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">신뢰 필드를 쓰는 곳</text>
+
+<!-- left column: tried on every page -->
+<text class="v" x="186" y="72" text-anchor="middle">모든 페이지에 시도</text>
+<rect class="bx" x="24" y="88" width="324" height="62" rx="8"/>
+<text class="v" x="186" y="112" text-anchor="middle">페이지 ≈215개</text>
+<text class="s" x="186" y="134" text-anchor="middle">각각 sources + 해시</text>
+<path class="ln" d="M186 150V176" marker-end="url(#a)"/>
+<rect class="bx" x="24" y="180" width="324" height="62" rx="8"/>
+<text class="v" x="186" y="204" text-anchor="middle">경고 ≈1,900건</text>
+<text class="s" x="186" y="226" text-anchor="middle">표본의 10%만 수정 필요</text>
+<path class="ln" d="M186 242V268" marker-end="url(#a)"/>
+<rect x="24" y="272" width="324" height="62" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text class="v" x="186" y="296" text-anchor="middle">채택하지 않음</text>
+<text x="186" y="318" text-anchor="middle">버전 이력과 같은 후보</text>
+
+<line x1="360" y1="60" x2="360" y2="334" stroke="#cbd5e1" stroke-width="1"/>
+
+<!-- right column: kept on one design bundle -->
+<text class="v" x="534" y="72" text-anchor="middle">설계 번들 하나에 유지</text>
+<rect class="bx" x="372" y="88" width="324" height="62" rx="8"/>
+<text class="v" x="534" y="112" text-anchor="middle">설계 페이지 17개</text>
+<text class="s" x="534" y="134" text-anchor="middle">각각 sources + 해시</text>
+<path class="ln" d="M534 150V176" marker-end="url(#a)"/>
+<rect class="bx" x="372" y="180" width="324" height="62" rx="8"/>
+<text class="v" x="534" y="204" text-anchor="middle">목록의 설정 파일 11개</text>
+<text class="s" x="534" y="226" text-anchor="middle">각각 어떤 페이지의 sources에 있음</text>
+<path class="ln" d="M534 242V268" marker-end="url(#a)"/>
+<rect x="372" y="272" width="324" height="62" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+<text class="v" x="534" y="296" text-anchor="middle">불일치하면 테스트 실패</text>
+<text x="534" y="318" text-anchor="middle">파일은 바뀌고 페이지는 그대로</text>
+
+<!-- every other bundle -->
+<rect x="24" y="362" width="672" height="62" rx="8" fill="#e2e8f0"/>
+<text class="v" x="360" y="386" text-anchor="middle">그 밖의 모든 번들: type, title, description만</text>
+<text x="360" y="408" text-anchor="middle">staleness는 버전 이력에서 읽음</text>
+</svg>

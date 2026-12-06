@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" role="img" aria-labelledby="t d">
+<title id="t">遅いリントの実行が時間を使った場所</title>
+<desc id="d">1,300 のドキュメントすべてをファイルから読むのに 37 ms かかった。2,500〜5,300 ms のリント 1 回の約 1% で、残りは計算だった。データベースからは 23 ms で読めた。</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+</style>
+<rect width="720" height="384" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">遅いリントの実行が時間を使った場所</text>
+<text class="s" x="24" y="62">すべてのファイルを読む時間は、リント 1 回の約 1% だった。</text>
+
+<!-- scale: 0 to 5,300 ms over x=24..524, 0.09434 px per ms -->
+<line x1="118.3" y1="340" x2="118.3" y2="345" stroke="#475569" stroke-width="1"/>
+<line x1="212.7" y1="340" x2="212.7" y2="345" stroke="#475569" stroke-width="1"/>
+<line x1="307" y1="340" x2="307" y2="345" stroke="#475569" stroke-width="1"/>
+<line x1="401.4" y1="340" x2="401.4" y2="345" stroke="#475569" stroke-width="1"/>
+<line x1="495.7" y1="340" x2="495.7" y2="345" stroke="#475569" stroke-width="1"/>
+
+<text x="24" y="94">1,300 のドキュメントすべてをファイルから読む</text>
+<rect x="24" y="105" width="3.5" height="20" fill="#2563eb"/>
+<text class="v" x="36" y="120">37 ms</text>
+
+<text x="24" y="146">単一ファイルのデータベースから読む</text>
+<rect x="24" y="157" width="2.2" height="20" fill="#2563eb"/>
+<text class="v" x="36" y="172">23 ms</text>
+
+<text x="24" y="198">ファイルから読む (ページキャッシュなし)</text>
+<rect x="24" y="209" width="13.8" height="20" fill="#2563eb"/>
+<text class="v" x="46" y="224">146 ms</text>
+
+<text x="24" y="250">データベースから読む (ページキャッシュなし)</text>
+<rect x="24" y="261" width="4" height="20" fill="#2563eb"/>
+<text class="v" x="36" y="276">42 ms</text>
+
+<text x="24" y="302">リント 1 回</text>
+<rect x="24" y="310" width="235.8" height="24" rx="3" fill="#94a3b8"/>
+<rect x="261.8" y="310" width="262.2" height="24" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+<text class="v" x="534" y="327">2,500〜5,300 ms</text>
+
+<line x1="24" y1="340" x2="524" y2="340" stroke="#475569" stroke-width="1"/>
+<text class="s" x="24" y="360" text-anchor="middle">0</text>
+<text class="s" x="118.3" y="360" text-anchor="middle">1,000</text>
+<text class="s" x="212.7" y="360" text-anchor="middle">2,000</text>
+<text class="s" x="307" y="360" text-anchor="middle">3,000</text>
+<text class="s" x="401.4" y="360" text-anchor="middle">4,000</text>
+<text class="s" x="495.7" y="360" text-anchor="middle">5,000 ms</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" role="img" aria-labelledby="t d">
+<title id="t">人によるレビューに起こること</title>
+<desc id="d">意味を変えるエージェントの編集は、ページを unverified に落とし、古いレビューを履歴として残します。human-reviewed に戻せるのは、新しい人によるレビューだけです。軽微スタンプで記録した、意味を保つ編集は、レビューを消しません。</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0 0L10 5L0 10z" fill="#475569"/>
+</marker>
+</defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+.ln{stroke:#475569;stroke-width:1.5;fill:none}
+</style>
+<rect width="720" height="470" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">人によるレビューに起こること</text>
+
+<!-- start state -->
+<rect x="240" y="56" width="240" height="48" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+<text class="v" x="360" y="85" text-anchor="middle">human-reviewed</text>
+
+<path class="ln" d="M360 104V122"/>
+<path class="ln" d="M186 122H534"/>
+<path class="ln" d="M186 122V138" marker-end="url(#a)"/>
+<path class="ln" d="M534 122V138" marker-end="url(#a)"/>
+
+<!-- events -->
+<rect x="24" y="142" width="324" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="v" x="186" y="166" text-anchor="middle">軽微スタンプ</text>
+<text class="s" x="186" y="188" text-anchor="middle">誤字、書式、リンクの修復、</text>
+<text class="s" x="186" y="210" text-anchor="middle">または用語集の語の置き換え</text>
+
+<rect x="372" y="142" width="324" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="v" x="534" y="166" text-anchor="middle">エージェントが意味を変える</text>
+<text class="s" x="534" y="188" text-anchor="middle">ページに押印する</text>
+<text class="s" x="534" y="210" text-anchor="middle">generated.at が進む</text>
+
+<path class="ln" d="M186 226V256" marker-end="url(#a)"/>
+<path class="ln" d="M534 226V256" marker-end="url(#a)"/>
+
+<!-- results -->
+<rect x="24" y="260" width="324" height="62" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+<text class="v" x="186" y="284" text-anchor="middle">human-reviewed のまま</text>
+<text x="186" y="306" text-anchor="middle">generated.at は変わらない</text>
+
+<rect x="372" y="260" width="324" height="84" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+<text class="v" x="534" y="284" text-anchor="middle">unverified</text>
+<text x="534" y="306" text-anchor="middle">古いレビューは履歴として残る</text>
+<text x="534" y="328" text-anchor="middle">エージェントが「外れたレビュー」として挙げる</text>
+
+<path class="ln" d="M534 344V374" marker-end="url(#a)"/>
+
+<rect x="372" y="378" width="324" height="62" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+<text class="v" x="534" y="403" text-anchor="middle">再び human-reviewed</text>
+<text x="534" y="425" text-anchor="middle">新しい human:&lt;id&gt; のレビューのあとだけ</text>
+</svg>

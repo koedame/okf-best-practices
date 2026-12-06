@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 408" role="img" aria-labelledby="t d">
+<title id="t">全バンドルを 1 回チェックする時間</title>
+<desc id="d">YAML のパースを直すと、1 回のチェックは 4.0〜4.9 秒から 1.4〜1.9 秒になり、約 3 分の 2 短くなりました。Rust で書き直すと 0.11 秒、約 0.1 秒になりました。</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+</style>
+<rect width="720" height="408" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">全バンドルを 1 回チェックする時間（秒）</text>
+
+<!-- scale: 100 px per second from x=24 -->
+<line x1="24" y1="64" x2="24" y2="352" stroke="#475569" stroke-width="1"/>
+
+<text x="24" y="82">開始時: 純 Python の YAML ローダー</text>
+<rect x="24" y="92" width="400" height="26" rx="3" fill="#2563eb"/>
+<rect x="424" y="92.75" width="89.25" height="24.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text class="v" x="524" y="110">4.0〜4.9 秒</text>
+
+<text x="24" y="146">1 回目: C の YAML ローダー、各ページを 1 回だけ読む</text>
+<rect x="24" y="156" width="140" height="26" rx="3" fill="#2563eb"/>
+<rect x="164" y="156.75" width="49.25" height="24.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text class="v" x="224" y="174">1.4〜1.9 秒: 約 3 分の 2 短縮</text>
+
+<line x1="24" y1="204" x2="696" y2="204" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+<text class="s" x="40" y="226">あとで別に行った比較</text>
+
+<text x="24" y="256">キャッシュ付き Python（2 回目）</text>
+<rect x="24" y="266" width="21" height="26" rx="3" fill="#2563eb"/>
+<text class="v" x="55" y="284">0.21 秒</text>
+
+<text x="24" y="320">Rust で書き直し（3 回目）</text>
+<rect x="24" y="330" width="11" height="26" rx="3" fill="#2563eb"/>
+<text class="v" x="45" y="348">0.11 秒: 約 0.1 秒</text>
+
+<rect x="24" y="377" width="20" height="14" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text class="s" x="54" y="389">数回の計測のばらつき</text>
+</svg>

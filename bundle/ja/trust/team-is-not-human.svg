@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 406" role="img" aria-labelledby="t d">
+<title id="t">信頼レベルの計算方法</title>
+<desc id="d">数えられるのは、現在の verified イベントだけです。team: アクターはページを machine-confirmed まで上げられますが、human-reviewed には上げられません。それには human: アクターが 1 つ以上必要です。</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0 0L10 5L0 10z" fill="#475569"/>
+</marker>
+</defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+.ln{stroke:#475569;stroke-width:1.5;fill:none}
+</style>
+<rect width="720" height="406" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">信頼レベルの計算方法</text>
+
+<!-- step 1 -->
+<rect x="24" y="56" width="672" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="v" x="360" y="80" text-anchor="middle">ステップ 1: 現在の verified イベントだけを残す</text>
+<text class="s" x="360" y="102" text-anchor="middle">at が generated.at より前でないもの。</text>
+<text class="s" x="360" y="124" text-anchor="middle">generated がなければ、すべて</text>
+
+<!-- branch -->
+<path class="ln" d="M360 140V158"/>
+<path class="ln" d="M116 158H604"/>
+<path class="ln" d="M116 158V180" marker-end="url(#a)"/>
+<path class="ln" d="M360 158V180" marker-end="url(#a)"/>
+<path class="ln" d="M604 158V180" marker-end="url(#a)"/>
+
+<!-- step 2: conditions -->
+<text class="s" x="24" y="174">ステップ 2</text>
+<rect x="24" y="184" width="184" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="116" y="230" text-anchor="middle">現在のイベントなし</text>
+
+<rect x="224" y="184" width="272" height="84" rx="8" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
+<text x="360" y="208" text-anchor="middle">それ以外のアクターだけ:</text>
+<text class="v" x="360" y="230" text-anchor="middle">team:, process:,</text>
+<text x="360" y="252" text-anchor="middle">agent/version、その他のスキーム</text>
+
+<rect x="512" y="184" width="184" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="604" y="219" text-anchor="middle">1 つ以上</text>
+<text class="v" x="604" y="241" text-anchor="middle">human:&lt;id&gt;</text>
+
+<path class="ln" d="M116 268V288" marker-end="url(#a)"/>
+<path class="ln" d="M360 268V288" marker-end="url(#a)"/>
+<path class="ln" d="M604 268V288" marker-end="url(#a)"/>
+
+<!-- tiers -->
+<rect x="24" y="292" width="184" height="48" rx="8" fill="#e2e8f0"/>
+<text class="v" x="116" y="321" text-anchor="middle">unverified</text>
+<rect x="224" y="292" width="272" height="48" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text class="v" x="360" y="321" text-anchor="middle">machine-confirmed</text>
+<rect x="512" y="292" width="184" height="48" rx="8" fill="#d1fae5"/>
+<text class="v" x="604" y="321" text-anchor="middle">human-reviewed</text>
+
+<text class="s" x="360" y="372" text-anchor="middle">team: アクターは machine-confirmed で止まる。</text>
+<text class="s" x="360" y="392" text-anchor="middle">ページを human-reviewed にできるのは human: アクターだけ。</text>
+</svg>

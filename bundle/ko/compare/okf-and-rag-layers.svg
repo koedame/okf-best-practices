@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-labelledby="t d">
+<title id="t">OKF와 RAG의 위치</title>
+<desc id="d">OKF 번들은 RAG 인덱스를 만드는 원본이 될 수 있고, 번들의 frontmatter는 필터용 메타데이터가 됩니다. 사람과 에이전트는 index.md를 통해 번들을 직접 읽을 수도 있습니다.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+<path d="M1 1L9 5L1 9" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+.arr{stroke:#475569;stroke-width:1.5;fill:none}
+</style>
+<rect width="720" height="400" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">OKF와 RAG의 위치</text>
+
+<!-- source layer -->
+<rect x="24" y="56" width="672" height="62" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text class="v" x="360" y="81" text-anchor="middle">OKF 번들</text>
+<text x="360" y="105" text-anchor="middle">git 안의 Markdown 파일, frontmatter, index.md, log.md</text>
+
+<!-- optional RAG layer -->
+<rect x="300" y="162" width="396" height="108" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="v" x="498" y="184" text-anchor="middle">RAG 인덱스 (선택)</text>
+<text x="498" y="208" text-anchor="middle">개념 본문의 청크</text>
+<text x="498" y="232" text-anchor="middle">frontmatter에서 가져온 메타데이터:</text>
+<text x="498" y="256" text-anchor="middle">type, status, trust tier, tags</text>
+
+<!-- consumers -->
+<rect x="24" y="312" width="152" height="62" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="100" y="337" text-anchor="middle">사람이</text>
+<text x="100" y="361" text-anchor="middle">index.md를 읽습니다</text>
+
+<rect x="188" y="312" width="252" height="62" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="314" y="337" text-anchor="middle">에이전트가 index.md를 읽고</text>
+<text x="314" y="361" text-anchor="middle">개념을 엽니다</text>
+
+<rect x="452" y="312" width="244" height="62" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="574" y="337" text-anchor="middle">메타데이터로 거른</text>
+<text x="574" y="361" text-anchor="middle">RAG 쿼리</text>
+
+<!-- arrows -->
+<line x1="498" y1="118" x2="498" y2="158" class="arr" marker-end="url(#a)"/>
+<line x1="100" y1="118" x2="100" y2="308" class="arr" marker-end="url(#a)"/>
+<line x1="240" y1="118" x2="240" y2="308" class="arr" marker-end="url(#a)"/>
+<line x1="574" y1="270" x2="574" y2="308" class="arr" marker-end="url(#a)"/>
+</svg>

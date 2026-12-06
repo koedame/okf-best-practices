@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" role="img" aria-labelledby="t d">
+<title id="t">人工评审会怎样</title>
+<desc id="d">智能体改变含义的编辑，会让页面退回到 unverified，并把旧评审保留为历史；只有新的人工评审才能恢复 human-reviewed。用 trivial 戳记记录的、保持含义不变的编辑，不会移除评审。</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0 0L10 5L0 10z" fill="#475569"/>
+</marker>
+</defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+.ln{stroke:#475569;stroke-width:1.5;fill:none}
+</style>
+<rect width="720" height="470" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">人工评审会怎样</text>
+
+<!-- start state -->
+<rect x="240" y="56" width="240" height="48" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+<text class="v" x="360" y="85" text-anchor="middle">Human-reviewed</text>
+
+<path class="ln" d="M360 104V122"/>
+<path class="ln" d="M186 122H534"/>
+<path class="ln" d="M186 122V138" marker-end="url(#a)"/>
+<path class="ln" d="M534 122V138" marker-end="url(#a)"/>
+
+<!-- events -->
+<rect x="24" y="142" width="324" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="v" x="186" y="166" text-anchor="middle">trivial 戳记</text>
+<text class="s" x="186" y="188" text-anchor="middle">错别字、格式、链接修复，</text>
+<text class="s" x="186" y="210" text-anchor="middle">或术语表替换</text>
+
+<rect x="372" y="142" width="324" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="v" x="534" y="166" text-anchor="middle">智能体改变了含义</text>
+<text class="s" x="534" y="188" text-anchor="middle">并给页面打上戳记</text>
+<text class="s" x="534" y="210" text-anchor="middle">generated.at 向前推进</text>
+
+<path class="ln" d="M186 226V256" marker-end="url(#a)"/>
+<path class="ln" d="M534 226V256" marker-end="url(#a)"/>
+
+<!-- results -->
+<rect x="24" y="260" width="324" height="62" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+<text class="v" x="186" y="284" text-anchor="middle">保持 Human-reviewed</text>
+<text x="186" y="306" text-anchor="middle">generated.at 不变</text>
+
+<rect x="372" y="260" width="324" height="84" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+<text class="v" x="534" y="284" text-anchor="middle">Unverified</text>
+<text x="534" y="306" text-anchor="middle">旧评审保留为历史</text>
+<text x="534" y="328" text-anchor="middle">智能体把它列为“评审作废”</text>
+
+<path class="ln" d="M534 344V374" marker-end="url(#a)"/>
+
+<rect x="372" y="378" width="324" height="62" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+<text class="v" x="534" y="403" text-anchor="middle">再次 Human-reviewed</text>
+<text x="534" y="425" text-anchor="middle">只有在新的 human:&lt;id&gt; 评审之后</text>
+</svg>

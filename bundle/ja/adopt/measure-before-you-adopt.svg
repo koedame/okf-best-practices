@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 482" role="img" aria-labelledby="t d">
+<title id="t">5 日間で、見送りから導入へ</title>
+<desc id="d">理由を分けたことで、閾値に届かなかった陳腐化の検出と回答の正確さについては OKF を見送り、5 日後に、統一された形と読めるインデックスのために導入できました。測定で見えたコストには、それぞれ 1 つずつ対策を用意しました。</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
+.ti{font-size:16px;font-weight:600}
+.b{font-weight:600}
+.m{fill:#475569}
+.ar{stroke:#475569;stroke-width:1.5;fill:none}
+</style>
+<rect x="0" y="0" width="720" height="482" rx="12" fill="#f8fafc"/>
+<text class="ti" x="24" y="30">5 日間で、見送りから導入へ</text>
+<text class="b m" x="24" y="64">最初に期待したこと</text>
+<rect x="24" y="80" width="340" height="110" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="b" x="40" y="99">より良い陳腐化の検出</text>
+<text class="" x="40" y="123">再現率 +2.6 ポイント (必要は +10)</text>
+<text class="" x="40" y="147">警告は約 14 倍</text>
+<text class="b" x="40" y="171">未達</text>
+<rect x="24" y="202" width="340" height="110" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="b" x="40" y="221">エージェントのより良い回答</text>
+<text class="" x="40" y="245">どの条件でも 24 問中 23 問が正解</text>
+<text class="" x="40" y="269">必要なのは正解 3 問の増加</text>
+<text class="b" x="40" y="293">未達</text>
+<rect x="440" y="163" width="256" height="66" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text class="b" x="568.0" y="184" text-anchor="middle">OKF を見送る</text>
+<text class="" x="568.0" y="208" text-anchor="middle">3 つのコストを記録</text>
+<path class="ar" d="M366 135 H400 V184 H436" marker-end="url(#ah)"/>
+<path class="ar" d="M366 257 H400 V208 H436" marker-end="url(#ah)"/>
+<line x1="24" y1="338" x2="696" y2="338" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="b m" x="24" y="356">5 日後: 新しい期待</text>
+<rect x="24" y="376" width="340" height="86" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text class="b" x="40" y="395">統一された形、読めるインデックス</text>
+<text class="" x="40" y="419">測定はしていない。</text>
+<text class="" x="40" y="443">変換した 1 つのバンドルから判断</text>
+<rect x="440" y="386" width="256" height="66" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+<text class="b" x="568.0" y="407" text-anchor="middle">OKF を導入する</text>
+<text class="" x="568.0" y="431" text-anchor="middle">コストごとに対策を 1 つ</text>
+<line class="ar" x1="366" y1="419" x2="436" y2="419" marker-end="url(#ah)"/>
+<line class="ar" x1="568" y1="231" x2="568" y2="382" marker-end="url(#ah)"/>
+<text class="m" x="580" y="286">3 つのコスト</text>
+</svg>

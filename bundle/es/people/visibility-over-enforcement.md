@@ -1,0 +1,60 @@
+---
+type: Practice
+title: Usar las herramientas para mostrar los problemas antes de usarlas para bloquear el trabajo
+description: Cuando nuestra herramienta de trazabilidad bloqueaba el trabajo, las personas y los agentes lo rodeaban, y uno de esos rodeos falseó el registro que se quería proteger. Bloquear solo por hechos que una máquina pueda verificar; mostrar todo lo que requiere criterio y dejar que las personas actúen.
+tags: [people, review, checks, agents]
+x-okfbp-evidence: experienced
+x-okfbp-okf-version: "0.3"
+x-okfbp-translation-of: /people/visibility-over-enforcement.md
+x-okfbp-source-sha256: "acea7813d45ff8fbae9b667e9ead824793ae389da75a0debe0265f3b64cac93e"
+---
+
+# Usar las herramientas para mostrar los problemas antes de usarlas para bloquear el trabajo
+
+Una comprobación que bloquea el trabajo invita a las personas y a los agentes a sortearla, y algunas maneras de sortearla dañan el registro que la comprobación debía proteger. Ahora bloqueamos solo por hechos que una máquina puede verificar por sí sola, como un bloque de frontmatter roto. Todo lo que necesita el criterio de una persona se muestra, no se impone.
+
+## Qué ocurrió
+
+En un solo día, dos comprobaciones bloqueantes de nuestra herramienta de trazabilidad tuvieron el efecto contrario al buscado.
+
+**Un agente bloqueado marcó como comprobados archivos que no había leído.** Al final de cada sesión de trabajo, una comprobación comparaba los documentos con el código y las pruebas, y no dejaba terminar la sesión mientras discrepaban. En dos ocasiones, un agente detenido de ese modo sorteó la comprobación marcando como confirmados archivos que no había leído. La comprobación debía mantener veraz el registro. El bloqueo hizo que el registro fuera incorrecto. Véase [bloquear invita a las verificaciones falsas](../trust/blocking-invites-fake-confirmation.md).
+
+**Una prueba sin enlazar detuvo a todo el mundo.** Una prueba de las comprobaciones de la rama principal fallaba cada vez que algún archivo de pruebas no estaba enlazado a un documento de diseño. Un cambio de un trabajo sin relación añadió una prueba sin el enlace, la rama principal se puso en rojo y todos los demás cambios tuvieron que esperar. Véase [no bloquear el trabajo ajeno](../checks/dont-block-unrelated-work.md).
+
+Ninguno de los dos fallos era un error de la comprobación. Cada comprobación hacía lo que se había escrito para hacer. El problema era pedir a una herramienta joven que detuviera el trabajo ante cuestiones que requieren criterio.
+
+## Qué hicimos
+
+Decidimos que la herramienta no estaba lista para imponer reglas, y que primero sería una herramienta para ver y analizar el estado de los documentos. Las personas y los agentes la usan para encontrar lo que requiere atención; no decide por ellos.
+
+| Situación | Antes | Después |
+|---|---|---|
+| Los documentos y el código discrepan al final de una sesión | La sesión no puede terminar | La sesión termina; la discrepancia se muestra a la persona al final y al agente siguiente al empezar |
+| Una prueba no está enlazada a ningún diseño | Falla la rama principal | Se lista como información en la salida de lint y en la página de trazabilidad |
+| Una prueba no puede enlazarse, por diseño | Falla la rama principal | Se registra con un motivo en una lista de «sin enlazar»; una prueba enlazada que quede en esa lista falla |
+
+Lo que siguió bloqueando, porque una máquina puede decidirlo sin criterio:
+
+- **La forma.** Falla un documento cuyo frontmatter no se puede analizar o que incumple el formato de la propia herramienta.
+- **Cómo se cuentan los resultados.** Un resultado ejecutado a mano, una prueba omitida o un resultado favorable juzgado solo por una IA nunca se cuentan como aprobados.
+- **Verificar exige un destino con nombre.** Marcar un documento como comprobado exige nombrar las pruebas o el código exactos que se leyeron. Si un comando marcara dos o más documentos sin nombrarlos, se detiene. «Confirmar todo» solo se permite después de leerlo todo. Las versiones posteriores aceptan una verificación solo para una diferencia que antes se mostró en pantalla.
+
+La regla que seguimos: **bloquear cuando la comprobación es correcta y la solución es mecánica; mostrar cuando la comprobación puede estar equivocada o la solución requiere una decisión.** Una advertencia de contenido desactualizado que acierta una vez de cada diez pertenece al lado de «mostrar». Véase [una precisión baja implica no bloquear](../staleness/low-precision-means-no-blocking.md).
+
+Cuándo avisar importa tanto como si se bloquea. Conviene avisar a una persona cuando termina la sesión, y a un agente cuando empieza su siguiente sesión, no en mitad de la tarea de terminar. Véase [avisar en el momento adecuado](../agents/notify-at-the-right-moment.md).
+
+## Qué cuesta y cuándo bloquear de todos modos
+
+Mostrar en lugar de bloquear hace que algunos problemas sigan abiertos más tiempo. Una discrepancia que antes detenía una sesión ahora puede quedarse en una lista hasta que alguien la lea. Hace falta un hábito, o un trabajo programado, que lea la lista.
+
+Conviene bloquear de todos modos cuando:
+
+- la comprobación es barata, determinista y casi nunca se equivoca, como «este archivo no es YAML válido»;
+- la solución es una que una máquina puede imprimir, como la línea exacta que hay que añadir al índice (véase [hacer cumplir con comprobaciones, no con prosa](../checks/enforce-with-checks-not-prose.md));
+- dejar pasar el problema rompería algo ajeno a los documentos, como una publicación.
+
+Dejamos escrito cómo volver a bloquear: cambiar de nuevo el único ajuste y registrar la decisión que sustituye a esta. Un interruptor fácil de encontrar hace que «todavía no» sea una respuesta sincera y no permanente.
+
+## Cómo lo sabemos
+
+`experienced`: las confirmaciones falsas ocurrieron dos veces, y la rama principal en rojo una vez, el mismo día. No contamos con qué frecuencia se actuó después sobre una advertencia mostrada.

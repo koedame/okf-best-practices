@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" role="img" aria-labelledby="t d">
+<title id="t">Versiones de OKF y cambios importantes</title>
+<desc id="d">OKF hizo cuatro cambios importantes en dos actualizaciones antes de la 1.0: dos de la v0.1 a la v0.2 y dos de la v0.2 a la v0.3. La v0.3 se publicó por primera vez como borrador en octubre de 2026 y perdió la etiqueta de borrador en noviembre de 2026.</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+</style>
+<rect width="720" height="448" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">Versiones de OKF y cambios importantes</text>
+
+<!-- spine -->
+<line x1="44" y1="72" x2="44" y2="364" stroke="#475569" stroke-width="2"/>
+<line x1="44" y1="364" x2="44" y2="404" stroke="#475569" stroke-width="2" stroke-dasharray="4 4"/>
+
+<!-- v0.1 -->
+<circle cx="44" cy="72" r="7" fill="#2563eb"/>
+<text class="v" x="64" y="77">v0.1</text>
+
+<!-- upgrade 1 -->
+<rect x="64" y="94" width="632" height="84" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<text class="v" x="80" y="117">2 cambios importantes</text>
+<text x="80" y="141">generated.at sustituyó a timestamp</text>
+<text x="80" y="165">El sources del frontmatter sustituyó a la lista # Citations del cuerpo</text>
+
+<!-- v0.2 -->
+<circle cx="44" cy="200" r="7" fill="#2563eb"/>
+<text class="v" x="64" y="205">v0.2</text>
+
+<!-- upgrade 2 -->
+<rect x="64" y="222" width="632" height="84" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<text class="v" x="80" y="245">2 cambios importantes</text>
+<text x="80" y="269">Los campos de ruta se resuelven desde el directorio del archivo</text>
+<text x="80" y="293">El nivel de confianza procede solo de las verificaciones vigentes</text>
+
+<!-- v0.3 -->
+<circle cx="44" cy="330" r="7" fill="#2563eb"/>
+<text x="64" y="335"><tspan font-weight="600">v0.3</tspan> · octubre de 2026: primera publicación como borrador</text>
+<circle cx="44" cy="364" r="7" fill="#2563eb"/>
+<text x="64" y="369"><tspan font-weight="600">v0.3</tspan> · noviembre de 2026: se quita la etiqueta de borrador</text>
+
+<!-- 1.0 -->
+<circle cx="44" cy="412" r="7" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<text class="s" x="64" y="417"><tspan font-weight="600">1.0</tspan> · la especificación no da fecha</text>
+</svg>

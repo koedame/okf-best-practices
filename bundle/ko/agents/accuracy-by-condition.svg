@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 256" role="img" aria-labelledby="t d">
+<title id="t">조건별 정답 수, 토큰, 도구 호출</title>
+<desc id="d">모든 조건이 24문항 중 23문항을 맞혔습니다. OKF 형태가 토큰을 가장 많이 썼습니다. 122.2K로, 그대로 둔 조건은 117.1K, 해시 조건은 110.7K였습니다.</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+</style>
+<rect width="720" height="256" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">조건별 정답 수, 토큰, 도구 호출</text>
+
+<!-- condition labels -->
+<text x="154" y="135" text-anchor="end">그대로</text>
+<text x="154" y="175" text-anchor="end">해시</text>
+<text x="154" y="215" text-anchor="end">OKF 형태</text>
+
+<!-- panel 1: correct answers, 0 to 24 over 96 px -->
+<text class="v" x="170" y="74">정답 수</text>
+<text class="s" x="170" y="98">24개 중</text>
+<rect x="170" y="119" width="96" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="170" y="119" width="92" height="22" rx="3" fill="#94a3b8"/>
+<text class="v" x="276" y="135">23</text>
+<rect x="170" y="159" width="96" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="170" y="159" width="92" height="22" rx="3" fill="#94a3b8"/>
+<text class="v" x="276" y="175">23</text>
+<rect x="170" y="199" width="96" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="170" y="199" width="92" height="22" rx="3" fill="#2563eb"/>
+<text class="v" x="276" y="215">23</text>
+<line x1="170" y1="110" x2="170" y2="230" stroke="#475569" stroke-width="1"/>
+
+<!-- panel 2: tokens, 0 to 130K over 96 px -->
+<text class="v" x="350" y="74">토큰</text>
+<rect x="350" y="119" width="86.5" height="22" rx="3" fill="#94a3b8"/>
+<text class="v" x="446" y="135">117.1K</text>
+<rect x="350" y="159" width="81.7" height="22" rx="3" fill="#94a3b8"/>
+<text class="v" x="442" y="175">110.7K</text>
+<rect x="350" y="199" width="90.2" height="22" rx="3" fill="#2563eb"/>
+<text class="v" x="450" y="215">122.2K</text>
+<line x1="350" y1="110" x2="350" y2="230" stroke="#475569" stroke-width="1"/>
+
+<!-- panel 3: tool calls, 0 to 25 over 96 px -->
+<text class="v" x="550" y="74">도구 호출</text>
+<rect x="550" y="119" width="61.4" height="22" rx="3" fill="#94a3b8"/>
+<text class="v" x="621" y="135">16</text>
+<rect x="550" y="159" width="76.8" height="22" rx="3" fill="#94a3b8"/>
+<text class="v" x="637" y="175">20</text>
+<rect x="550" y="199" width="76.8" height="22" rx="3" fill="#2563eb"/>
+<text class="v" x="637" y="215">20</text>
+<line x1="550" y1="110" x2="550" y2="230" stroke="#475569" stroke-width="1"/>
+</svg>

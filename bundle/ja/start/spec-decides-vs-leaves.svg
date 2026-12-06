@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 434" role="img" aria-labelledby="t d">
+<title id="t">OKF v0.3 が決めることと、利用者に任せること</title>
+<desc id="d">仕様が決めるのは、ファイルの形と、コンシューマーが許容しなければならないことです。type の語彙、必須キー、インデックスの網羅といった、バンドルを読みやすくする規約は、プロデューサーに任されています。</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
+.ti{font-size:16px;font-weight:600}
+.b{font-weight:600}
+.m{fill:#475569}
+</style>
+<rect x="0" y="0" width="720" height="434" rx="12" fill="#f8fafc"/>
+<text class="ti" x="24" y="30">OKF v0.3 が決めることと、利用者に任せること</text>
+
+<rect x="16" y="56" width="336" height="362" rx="10" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="b" x="32" y="82">仕様が決めること</text>
+<text class="m" x="32" y="106">ファイルの形と、コンシューマーの許容</text>
+<line x1="32" y1="124" x2="336" y2="124" stroke="#cbd5e1" stroke-width="1"/>
+<circle cx="38" cy="144" r="3" fill="#475569"/>
+<text x="50" y="144">適合: 2 つの条件</text>
+<text class="m" x="336" y="144" text-anchor="end">§11</text>
+<circle cx="38" cy="172" r="3" fill="#475569"/>
+<text x="50" y="172">コンセプトとは何か</text>
+<text class="m" x="336" y="172" text-anchor="end">§3.2</text>
+<circle cx="38" cy="200" r="3" fill="#475569"/>
+<text x="50" y="200">予約名 index.md、log.md</text>
+<text class="m" x="336" y="200" text-anchor="end">§3.1</text>
+<circle cx="38" cy="228" r="3" fill="#475569"/>
+<text x="50" y="228">必須のキーは type だけ</text>
+<text class="m" x="336" y="228" text-anchor="end">§4.1</text>
+<circle cx="38" cy="256" r="3" fill="#475569"/>
+<text x="50" y="256">パスの解決</text>
+<text class="m" x="336" y="256" text-anchor="end">§6</text>
+<circle cx="38" cy="284" r="3" fill="#475569"/>
+<text x="50" y="284">status の値</text>
+<text class="m" x="336" y="284" text-anchor="end">§5.4</text>
+<circle cx="38" cy="312" r="3" fill="#475569"/>
+<text x="50" y="312">信頼レベルの計算</text>
+<text class="m" x="336" y="312" text-anchor="end">§5.3</text>
+<circle cx="38" cy="340" r="3" fill="#475569"/>
+<text x="50" y="340">ログの見出しの形式</text>
+<text class="m" x="336" y="340" text-anchor="end">§9</text>
+<circle cx="38" cy="368" r="3" fill="#475569"/>
+<text x="50" y="368">コンシューマーが許容すること</text>
+<text class="m" x="336" y="368" text-anchor="end">§11</text>
+<rect x="368" y="56" width="336" height="362" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text class="b" x="384" y="82">利用者に任されていること</text>
+<text class="m" x="384" y="106">バンドルを読みやすくする規約</text>
+<line x1="384" y1="124" x2="688" y2="124" stroke="#cbd5e1" stroke-width="1"/>
+<circle cx="390" cy="144" r="3" fill="#475569"/>
+<text x="402" y="144">type の語彙</text>
+<circle cx="390" cy="172" r="3" fill="#475569"/>
+<text x="402" y="172">type 以外の必須キー</text>
+<circle cx="390" cy="200" r="3" fill="#475569"/>
+<text x="402" y="200">全コンセプトをインデックスに載せるか</text>
+<circle cx="390" cy="228" r="3" fill="#475569"/>
+<text x="402" y="228">陳腐化の検出方法</text>
+<circle cx="390" cy="256" r="3" fill="#475569"/>
+<text x="402" y="256">関係の種類</text>
+<circle cx="390" cy="284" r="3" fill="#475569"/>
+<text x="402" y="284">拡張プレフィックスの名前</text>
+<circle cx="390" cy="312" r="3" fill="#475569"/>
+<text x="402" y="312">誰を人のレビュアーとみなすか</text>
+<circle cx="390" cy="340" r="3" fill="#475569"/>
+<text x="402" y="340">どのファイルを外に置くか</text>
+<circle cx="390" cy="368" r="3" fill="#475569"/>
+<text x="402" y="368">どの信頼フィールドを埋めるか</text>
+<circle cx="390" cy="396" r="3" fill="#475569"/>
+<text x="402" y="396">ルールの強制方法</text>
+</svg>

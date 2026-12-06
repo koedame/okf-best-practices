@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 336" role="img" aria-labelledby="t d">
+<title id="t">試験での常時読み込みテキスト（ファイル全体）</title>
+<desc id="d">常時読み込まれるファイルにインデックスと frontmatter を入れると、合計が約 65 KB から約 90 KB になり、上限の 65 KB を約 38% 超えました。</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+.w{fill:#dc2626;font-weight:600}
+</style>
+<rect width="720" height="336" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">試験での常時読み込みテキスト（ファイル全体）</text>
+
+<!-- scale: 5 px per KB from x=24; limit 65 KB at x=349 -->
+<line x1="24" y1="80" x2="24" y2="268" stroke="#475569" stroke-width="1"/>
+
+<text x="24" y="100">ページをそのまま</text>
+<rect x="24" y="110" width="325" height="24" rx="3" fill="#2563eb"/>
+<text class="v" x="359" y="127">≈65 KB</text>
+
+<text x="24" y="162">frontmatter のフィールドを 2 つ追加</text>
+<rect x="24" y="172" width="324" height="24" rx="3" fill="#2563eb"/>
+<rect x="350" y="172" width="39" height="24" rx="3" fill="#dc2626"/>
+<text class="v" x="399" y="189">≈73 KB</text>
+
+<text x="24" y="224">完全な OKF の形（インデックス付き）</text>
+<rect x="24" y="234" width="324" height="24" rx="3" fill="#2563eb"/>
+<rect x="350" y="234" width="74" height="24" rx="3" fill="#dc2626"/>
+<text class="v" x="434" y="251">≈90 KB</text>
+<text class="w" x="434" y="273">上限を 38% 超過</text>
+
+<line x1="349" y1="72" x2="349" y2="268" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>
+<text class="w" x="349" y="64" text-anchor="middle">上限: 65 KB</text>
+
+<text class="s" x="24" y="310">試験用のブランチで 1 回測定。赤は上限を超えた部分です。</text>
+</svg>

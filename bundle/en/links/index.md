@@ -1,6 +1,6 @@
 # Links and dependencies
 
-OKF links are untyped and point one way, and every path in a bundle resolves from the bundle, not from wherever you happen to be. These pages cover what went wrong when we treated links as more, or less, than that.
+OKF links are untyped and point one way, and every path resolves inside the bundle: from the page's own directory, or from the bundle root when it starts with a slash, never from the repository root or from the application that displays the page. These pages cover what went wrong when we treated links as more, or less, than that.
 
 * [Links are not dependencies](links-are-not-dependencies.md) - When we treated every link between pages as a staleness dependency, the links added about 14 times as many warnings as the baseline and raised recall by 2.6 points. Keep links for reading and declare dependencies separately.
 * [Write each relationship once, from downstream to upstream, and compute the reverse](write-links-in-one-direction.md) - A relationship written on both pages will drift apart. Our traceability documents record each typed link only on the downstream page, pointing upstream by a stable ID, and a tool computes the reverse direction when someone asks for it and copies the stored links into the body as plain Markdown links.

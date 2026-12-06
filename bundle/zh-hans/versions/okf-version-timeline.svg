@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" role="img" aria-labelledby="t d">
+<title id="t">OKF 的版本与不兼容变更</title>
+<desc id="d">OKF 在 1.0 之前的两次升级中做了四处不兼容变更：v0.1 到 v0.2 两处，v0.2 到 v0.3 两处。v0.3 于 2026 年 10 月首次以草稿发布，2026 年 11 月去掉了草稿标记。</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+</style>
+<rect width="720" height="448" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">OKF 的版本与不兼容变更</text>
+
+<!-- spine -->
+<line x1="44" y1="72" x2="44" y2="364" stroke="#475569" stroke-width="2"/>
+<line x1="44" y1="364" x2="44" y2="404" stroke="#475569" stroke-width="2" stroke-dasharray="4 4"/>
+
+<!-- v0.1 -->
+<circle cx="44" cy="72" r="7" fill="#2563eb"/>
+<text class="v" x="64" y="77">v0.1</text>
+
+<!-- upgrade 1 -->
+<rect x="64" y="94" width="632" height="84" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<text class="v" x="80" y="117">2 处不兼容变更</text>
+<text x="80" y="141">generated.at 取代了 timestamp</text>
+<text x="80" y="165">frontmatter 的 sources 取代了正文里的 # Citations 列表</text>
+
+<!-- v0.2 -->
+<circle cx="44" cy="200" r="7" fill="#2563eb"/>
+<text class="v" x="64" y="205">v0.2</text>
+
+<!-- upgrade 2 -->
+<rect x="64" y="222" width="632" height="84" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<text class="v" x="80" y="245">2 处不兼容变更</text>
+<text x="80" y="269">路径字段从所在文件的目录开始解析</text>
+<text x="80" y="293">信任层级只来自当前有效的验证</text>
+
+<!-- v0.3 -->
+<circle cx="44" cy="330" r="7" fill="#2563eb"/>
+<text x="64" y="335"><tspan font-weight="600">v0.3</tspan> · 2026 年 10 月：首次以草稿发布</text>
+<circle cx="44" cy="364" r="7" fill="#2563eb"/>
+<text x="64" y="369"><tspan font-weight="600">v0.3</tspan> · 2026 年 11 月：去掉草稿标记</text>
+
+<!-- 1.0 -->
+<circle cx="44" cy="412" r="7" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<text class="s" x="64" y="417"><tspan font-weight="600">1.0</tspan> · 规范没有给出日期</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="t d">
+<title id="t">이력 기반 탐지기가 표시해 둔 실제 수정의 비율</title>
+<desc id="d">이력만으로는 실제 수정의 54.2%를 표시했고, 의존 대상과 같은 커밋에서 수정된 페이지를 제외하면 89.1%였습니다. 페이지 사이의 링크를 따라가도 56.8%로 2.6포인트만 늘었습니다.</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+</style>
+<rect width="720" height="300" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">이력 기반 탐지기가 표시해 둔 실제 수정의 비율</text>
+
+<!-- scale: 0 to 100% over x=24..624, 6 px per point -->
+<line x1="174" y1="252" x2="174" y2="257" stroke="#475569" stroke-width="1"/>
+<line x1="324" y1="252" x2="324" y2="257" stroke="#475569" stroke-width="1"/>
+<line x1="474" y1="252" x2="474" y2="257" stroke="#475569" stroke-width="1"/>
+<line x1="624" y1="252" x2="624" y2="257" stroke="#475569" stroke-width="1"/>
+
+<text x="24" y="74">전체 쌍 (약 1,400)</text>
+<rect x="24" y="84" width="325.2" height="24" rx="3" fill="#2563eb"/>
+<text class="v" x="359" y="101">54.2%</text>
+
+<text x="24" y="140">전체 쌍, 페이지 사이의 링크를 따라간 경우</text>
+<rect x="24" y="150" width="340.8" height="24" rx="3" fill="#94a3b8"/>
+<text class="v" x="375" y="167">56.8%</text>
+<text class="s" x="428" y="167">+2.6포인트</text>
+
+<text x="24" y="206">같은 커밋의 페이지 수정이 없는 쌍 (약 850)</text>
+<rect x="24" y="216" width="534.6" height="24" rx="3" fill="#2563eb"/>
+<text class="v" x="568" y="233">89.1%</text>
+
+<line x1="24" y1="252" x2="624" y2="252" stroke="#475569" stroke-width="1"/>
+<text class="s" x="24" y="272" text-anchor="middle">0%</text>
+<text class="s" x="174" y="272" text-anchor="middle">25%</text>
+<text class="s" x="324" y="272" text-anchor="middle">50%</text>
+<text class="s" x="474" y="272" text-anchor="middle">75%</text>
+<text class="s" x="624" y="272" text-anchor="middle">100%</text>
+</svg>

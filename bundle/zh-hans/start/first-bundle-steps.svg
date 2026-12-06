@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" role="img" aria-labelledby="t d">
+<title id="t">第一个 bundle 的步骤</title>
+<desc id="d">第一个 bundle 是一个带根 index 的目录，每个页面三个键、在 index 中一行，由官方验证器和你自己的检查工具检查。步骤 3 到 6 对后续每个页面重复。</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
+.ti{font-size:16px;font-weight:600}
+.b{font-weight:600}
+.m{fill:#475569}
+</style>
+<rect x="0" y="0" width="720" height="448" rx="12" fill="#f8fafc"/>
+<text class="ti" x="24" y="30">第一个 bundle 的步骤</text>
+<rect x="24" y="60" width="480" height="44" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="48" cy="82" r="12" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+<text class="b" x="48" y="82" text-anchor="middle">1</text>
+<text x="72" y="82">选一个目录，保持其中的路径不变</text>
+<line x1="264" y1="106" x2="264" y2="122" stroke="#475569" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="24" y="124" width="480" height="44" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="48" cy="146" r="12" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+<text class="b" x="48" y="146" text-anchor="middle">2</text>
+<text x="72" y="146">写带 okf_version 的根 index.md</text>
+<line x1="264" y1="170" x2="264" y2="186" stroke="#475569" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="24" y="188" width="480" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<circle cx="48" cy="210" r="12" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+<text class="b" x="48" y="210" text-anchor="middle">3</text>
+<text x="72" y="210">读完页面后添加 type、title 和 description</text>
+<line x1="264" y1="234" x2="264" y2="250" stroke="#475569" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="24" y="252" width="480" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<circle cx="48" cy="274" r="12" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+<text class="b" x="48" y="274" text-anchor="middle">4</text>
+<text x="72" y="274">每个页面添加一行 index</text>
+<line x1="264" y1="298" x2="264" y2="314" stroke="#475569" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="24" y="316" width="480" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<circle cx="48" cy="338" r="12" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+<text class="b" x="48" y="338" text-anchor="middle">5</text>
+<text x="72" y="338">开始写 log.md</text>
+<line x1="264" y1="362" x2="264" y2="378" stroke="#475569" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="24" y="380" width="480" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<circle cx="48" cy="402" r="12" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+<text class="b" x="48" y="402" text-anchor="middle">6</text>
+<text x="72" y="402">运行官方验证器和你自己的检查工具</text>
+<path d="M516 190 H530 V422 H516" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="546" y="282">重复步骤</text>
+<text x="546" y="306">3 到 6，</text>
+<text x="546" y="330">处理下一页</text>
+</svg>

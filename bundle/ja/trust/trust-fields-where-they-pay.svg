@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" role="img" aria-labelledby="t d">
+<title id="t">信頼フィールドを書く場所</title>
+<desc id="d">すべてのページに信頼フィールドを置いても、バージョン履歴が見つけないものは何も見つからなかったので、置いたのは、一覧にある設定ファイルとの不一致が作業を止めなければならない 1 つの設計バンドルだけです。</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0 0L10 5L0 10z" fill="#475569"/>
+</marker>
+</defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+.ln{stroke:#475569;stroke-width:1.5;fill:none}
+.bx{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.5}
+</style>
+<rect width="720" height="448" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">信頼フィールドを書く場所</text>
+
+<!-- left column: tried on every page -->
+<text class="v" x="186" y="72" text-anchor="middle">すべてのページで試した</text>
+<rect class="bx" x="24" y="88" width="324" height="62" rx="8"/>
+<text class="v" x="186" y="112" text-anchor="middle">≈215 ページ</text>
+<text class="s" x="186" y="134" text-anchor="middle">各ページに sources とハッシュ</text>
+<path class="ln" d="M186 150V176" marker-end="url(#a)"/>
+<rect class="bx" x="24" y="180" width="324" height="62" rx="8"/>
+<text class="v" x="186" y="204" text-anchor="middle">≈1,900 件の警告</text>
+<text class="s" x="186" y="226" text-anchor="middle">標本の 10% が要修正</text>
+<path class="ln" d="M186 242V268" marker-end="url(#a)"/>
+<rect x="24" y="272" width="324" height="62" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text class="v" x="186" y="296" text-anchor="middle">採用せず</text>
+<text x="186" y="318" text-anchor="middle">バージョン履歴と同じ候補</text>
+
+<line x1="360" y1="60" x2="360" y2="334" stroke="#cbd5e1" stroke-width="1"/>
+
+<!-- right column: kept on one design bundle -->
+<text class="v" x="534" y="72" text-anchor="middle">1 つの設計バンドルに残した</text>
+<rect class="bx" x="372" y="88" width="324" height="62" rx="8"/>
+<text class="v" x="534" y="112" text-anchor="middle">17 の設計ページ</text>
+<text class="s" x="534" y="134" text-anchor="middle">各ページに sources とハッシュ</text>
+<path class="ln" d="M534 150V176" marker-end="url(#a)"/>
+<rect class="bx" x="372" y="180" width="324" height="62" rx="8"/>
+<text class="v" x="534" y="204" text-anchor="middle">一覧にある 11 の設定ファイル</text>
+<text class="s" x="534" y="226" text-anchor="middle">どれもいずれかのページの sources に載る</text>
+<path class="ln" d="M534 242V268" marker-end="url(#a)"/>
+<rect x="372" y="272" width="324" height="62" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+<text class="v" x="534" y="296" text-anchor="middle">不一致でテストが失敗</text>
+<text x="534" y="318" text-anchor="middle">ファイルが変わり、ページは再押印されていない</text>
+
+<!-- every other bundle -->
+<rect x="24" y="362" width="672" height="62" rx="8" fill="#e2e8f0"/>
+<text class="v" x="360" y="386" text-anchor="middle">他のバンドルすべて: type・title・description のみ</text>
+<text x="360" y="408" text-anchor="middle">陳腐化はバージョン履歴から読む</text>
+</svg>

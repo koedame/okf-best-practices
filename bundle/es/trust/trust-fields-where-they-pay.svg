@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" role="img" aria-labelledby="t d">
+<title id="t">Dónde escribimos los campos de confianza</title>
+<desc id="d">Los campos de confianza en todas las páginas no encontraron nada que el historial de versiones no encontrara, así que fueron solo a un bundle de diseño, donde un desajuste con un archivo de configuración listado debe detener el trabajo.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0 0L10 5L0 10z" fill="#475569"/>
+</marker>
+</defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+.ln{stroke:#475569;stroke-width:1.5;fill:none}
+.bx{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.5}
+</style>
+<rect width="720" height="448" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">Dónde escribimos los campos de confianza</text>
+
+<!-- left column: tried on every page -->
+<text class="v" x="186" y="72" text-anchor="middle">Probado en todas las páginas</text>
+<rect class="bx" x="24" y="88" width="324" height="62" rx="8"/>
+<text class="v" x="186" y="112" text-anchor="middle">≈215 páginas</text>
+<text class="s" x="186" y="134" text-anchor="middle">sources + hash en cada una</text>
+<path class="ln" d="M186 150V176" marker-end="url(#a)"/>
+<rect class="bx" x="24" y="180" width="324" height="62" rx="8"/>
+<text class="v" x="186" y="204" text-anchor="middle">≈1900 advertencias</text>
+<text class="s" x="186" y="226" text-anchor="middle">El 10 % de una muestra necesitaba arreglo</text>
+<path class="ln" d="M186 242V268" marker-end="url(#a)"/>
+<rect x="24" y="272" width="324" height="62" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text class="v" x="186" y="296" text-anchor="middle">No adoptado</text>
+<text x="186" y="318" text-anchor="middle">los mismos candidatos que el historial</text>
+
+<line x1="360" y1="60" x2="360" y2="334" stroke="#cbd5e1" stroke-width="1"/>
+
+<!-- right column: kept on one design bundle -->
+<text class="v" x="534" y="72" text-anchor="middle">Conservado en un bundle de diseño</text>
+<rect class="bx" x="372" y="88" width="324" height="62" rx="8"/>
+<text class="v" x="534" y="112" text-anchor="middle">17 páginas de diseño</text>
+<text class="s" x="534" y="134" text-anchor="middle">sources + hash en cada una</text>
+<path class="ln" d="M534 150V176" marker-end="url(#a)"/>
+<rect class="bx" x="372" y="180" width="324" height="62" rx="8"/>
+<text class="v" x="534" y="204" text-anchor="middle">11 archivos de configuración listados</text>
+<text class="s" x="534" y="226" text-anchor="middle">cada uno en los sources de alguna página</text>
+<path class="ln" d="M534 242V268" marker-end="url(#a)"/>
+<rect x="372" y="272" width="324" height="62" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+<text class="v" x="534" y="296" text-anchor="middle">La prueba falla si no coinciden</text>
+<text x="534" y="318" text-anchor="middle">archivo cambiado, página sin volver a sellar</text>
+
+<!-- every other bundle -->
+<rect x="24" y="362" width="672" height="62" rx="8" fill="#e2e8f0"/>
+<text class="v" x="360" y="386" text-anchor="middle">Todos los demás bundles: solo type, title y description</text>
+<text x="360" y="408" text-anchor="middle">contenido desactualizado, detectado en el historial de versiones</text>
+</svg>

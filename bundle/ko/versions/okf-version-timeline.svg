@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" role="img" aria-labelledby="t d">
+<title id="t">OKF 버전과 호환성이 손상되는 변경</title>
+<desc id="d">OKF는 1.0 이전에 두 번의 업그레이드에서 호환성이 손상되는 변경을 네 번 했습니다. v0.1에서 v0.2로 갈 때 두 번, v0.2에서 v0.3으로 갈 때 두 번입니다. v0.3은 2026년 10월에 초안으로 처음 공개되었고 2026년 11월에 초안 표시가 빠졌습니다.</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+</style>
+<rect width="720" height="448" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">OKF 버전과 호환성이 손상되는 변경</text>
+
+<!-- spine -->
+<line x1="44" y1="72" x2="44" y2="364" stroke="#475569" stroke-width="2"/>
+<line x1="44" y1="364" x2="44" y2="404" stroke="#475569" stroke-width="2" stroke-dasharray="4 4"/>
+
+<!-- v0.1 -->
+<circle cx="44" cy="72" r="7" fill="#2563eb"/>
+<text class="v" x="64" y="77">v0.1</text>
+
+<!-- upgrade 1 -->
+<rect x="64" y="94" width="632" height="84" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<text class="v" x="80" y="117">호환성이 손상되는 변경 2건</text>
+<text x="80" y="141">generated.at이 timestamp를 대체</text>
+<text x="80" y="165">frontmatter의 sources가 본문의 # Citations 목록을 대체</text>
+
+<!-- v0.2 -->
+<circle cx="44" cy="200" r="7" fill="#2563eb"/>
+<text class="v" x="64" y="205">v0.2</text>
+
+<!-- upgrade 2 -->
+<rect x="64" y="222" width="632" height="84" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<text class="v" x="80" y="245">호환성이 손상되는 변경 2건</text>
+<text x="80" y="269">경로 필드는 그 파일의 디렉터리에서 해석</text>
+<text x="80" y="293">trust tier는 현재 유효한 검증에서만 결정</text>
+
+<!-- v0.3 -->
+<circle cx="44" cy="330" r="7" fill="#2563eb"/>
+<text x="64" y="335"><tspan font-weight="600">v0.3</tspan> · 2026년 10월: 초안으로 처음 공개</text>
+<circle cx="44" cy="364" r="7" fill="#2563eb"/>
+<text x="64" y="369"><tspan font-weight="600">v0.3</tspan> · 2026년 11월: 초안 표시 제거</text>
+
+<!-- 1.0 -->
+<circle cx="44" cy="412" r="7" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<text class="s" x="64" y="417"><tspan font-weight="600">1.0</tspan> · 명세는 날짜를 밝히지 않음</text>
+</svg>

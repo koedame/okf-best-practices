@@ -1,0 +1,60 @@
+---
+type: Practice
+title: Un actor team nunca es una revisión humana, así que conviene elegir antes los nombres de actor
+description: En OKF, solo un actor human puede hacer que una página esté revisada por humanos; un actor team se queda en confirmado por máquina. Firmamos el trabajo rutinario con un único actor team, usamos un actor human solo cuando esa persona comprobó esa página, y fijamos los nombres antes de escribir la primera página.
+tags: [trust, actors, review]
+x-okfbp-evidence: reasoned
+x-okfbp-okf-version: "0.3"
+x-okfbp-translation-of: /trust/team-is-not-human.md
+x-okfbp-source-sha256: "52b784ad687db8026e3e0b0cf15348b8596210ed9139a4cd6bbb1d8253e9c7f6"
+---
+
+# Un actor team nunca es una revisión humana, así que conviene elegir antes los nombres de actor
+
+Quién firma `generated` y `verified` decide hasta dónde puede llegar el nivel de confianza de una página. Un actor `team:` no nombra a una persona, así que nunca hace que una página esté revisada por humanos. Conviene elegir los nombres de actor con deliberación y antes de que la primera página los lleve.
+
+## Qué dice la especificación
+
+[La especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) define un actor como `<producer>/<version>` para un agente, o como `<scheme>:<id>`. Los esquemas definidos son `human:`, `team:` y `process:`; los consumidores deben tratar cualquier otro esquema como no humano. El contenido que una persona escribió o comprobó debe usar `human:` (OKF v0.3 §7).
+
+El nivel de confianza se calcula, no se almacena. Un evento `verified` está vigente cuando su `at` no es anterior a `generated.at`, o cuando no hay `generated`. Los consumidores deben calcular el nivel solo a partir de los eventos vigentes (OKF v0.3 §5.3):
+
+| Eventos `verified` vigentes | Nivel |
+|---|---|
+| ninguno | no verificado |
+| solo actores distintos de `human:` | confirmado por máquina |
+| al menos un `human:<id>` | revisado por humanos |
+
+![Un actor team: puede subir una página a «confirmado por máquina», pero nunca a «revisado por humanos».](team-is-not-human.svg)
+
+Así que `team:` se queda en «confirmado por máquina», por definición (OKF v0.3 §7). La especificación también establece que los niveles de confianza son señales orientativas, no control de acceso (OKF v0.3 §5.3).
+
+## Qué hicimos
+
+Decidimos tres cosas y las dejamos por escrito antes de sellar ninguna página.
+
+**Un único actor team para el trabajo rutinario.** Todo `generated.by` y `verified.by` que escriben nuestras herramientas usa un solo actor, sea una persona o un agente de programación quien hizo el trabajo:
+
+```yaml
+generated: { by: "team:acme", at: "<time>" }
+verified:
+  - { by: "team:acme", at: "<time>" }
+```
+
+No escribimos nombres de productos de agentes ni nombres personales en estos campos. El resultado es que todo nuestro conjunto de documentación llega como máximo a «confirmado por máquina», y lo aceptamos. El nivel dice aquello que podemos respaldar: un proceso comprobó la página, y ninguna persona identificada lo hizo.
+
+**Un actor human solo para una revisión real.** Escribimos `human:<id>` solo cuando esa persona revisó esa página concreta, la nombró en la conversación y dijo que estaba revisada. «La última vez parecía bien» y «seguramente alguien la leyó» no cuentan. El comando de verificación de nuestra herramienta de trazabilidad registra el actor que se le dé; cualquiera puede ejecutarlo con `human:` y tendrá éxito. La regla se mantiene por disciplina, no por la herramienta. Las primeras revisiones humanas que registramos fueron exactamente esto: una persona leyó un conjunto de necesidades y requisitos y declaró que estaban revisados.
+
+**Un nombre de rol, no un nombre personal, para la persona.** Usamos un id como `human:docs-lead` en lugar del nombre de la persona. Los nombres personales quedan fuera del frontmatter, tanto para las personas como para los agentes.
+
+## Qué cuesta y cuándo no conviene hacerlo
+
+- Tener «confirmado por máquina» en todas partes significa que el nivel no separa las páginas que una persona miró de las que miró un proceso. Si los lectores necesitan esa distinción, conviene usar ids `human:` para las personas y aceptar que aparezcan nombres en el frontmatter.
+- Un `human:` declarado por uno mismo vale lo que valga el hábito que lo respalda. Los proyectos que necesiten más pueden comparar el evento `human:` con el autor del commit que lo registró. Nuestra herramienta de trazabilidad lo ofrece como comprobación opcional; la dejamos desactivada por defecto porque es pesada al empezar.
+- Cambiar los nombres de actor más adelante obliga a reescribir todas las páginas que los llevan. Una vez renombramos un prefijo de extensión y tocamos todas las páginas y el checker; véase [Renombrar un prefijo de extensión obliga a reescribir todas las páginas y todas las herramientas](../extensions/choose-your-prefix-early.md). Lo mismo vale para los actores.
+
+La skill oficial de generación que se distribuye con la especificación sigue la misma línea: un agente no debe añadir `verified` al contenido que produjo, y debe usar `human:<id>` solo cuando esa persona confirmó el contenido y dio el id.
+
+## Cómo lo sabemos
+
+`reasoned`. Las reglas del nivel son las de la especificación (OKF v0.3 §5.3, §7). Nuestras elecciones de actor son decisiones, no mediciones. Se observa una consecuencia: nuestros bundles de documentación muestran como máximo «confirmado por máquina».

@@ -1,0 +1,54 @@
+---
+type: Concept
+title: OKF nos dio una forma única y un índice legible, no mejor detección ni mejores respuestas
+description: Pasar nuestra documentación a OKF dio a cada página una misma forma y permitió usar el índice como tabla de consulta. No mejoró la detección de contenido desactualizado ni la precisión de las respuestas de un LLM en nuestras pruebas, y costó una línea de índice por página, un checker y una migración página por página.
+tags: [adoption, costs, evidence]
+x-okfbp-evidence: experienced
+x-okfbp-okf-version: "0.3"
+x-okfbp-translation-of: /start/benefits-and-costs.md
+x-okfbp-source-sha256: "f6ccd38f5aa7d949225438b68c01cc913b9383d9ffa909aad9e88c56fa655c09"
+---
+
+# OKF nos dio una forma única y un índice legible, no mejor detección ni mejores respuestas
+
+Lo que obtuvimos de OKF fue una forma uniforme y un índice que dice qué existe. Lo que no obtuvimos fue una mejor detección de páginas desactualizadas ni respuestas más correctas de un agente LLM. Los costes fueron pequeños por página y reales en conjunto.
+
+Esto es `experienced`: le ocurrió a un equipo pequeño con unos 3000 archivos Markdown repartidos en varios [bundles](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md). Algunas partes se midieron, y esas cifras se dan con lo que se contó y con qué tamaño. Las cifras de otros equipos pueden diferir.
+
+## Qué ocurrió
+
+Primero medimos si pasar a la forma de OKF (tipos, enlaces y archivos de índice) mejoraría dos cosas: detectar páginas desactualizadas y obtener respuestas correctas de un agente LLM. No mejoró ninguna, y decidimos no adoptarlo. En menos de una semana revertimos esa decisión por otro motivo: una forma uniforme, un índice que muestra cada página con una descripción y archivos que las herramientas ajenas a OKF pueden leer. La detección de páginas desactualizadas se quedó en el sistema que ya teníamos, que lee el historial de git. Esa secuencia está en [Medir antes de adoptar](../adopt/measure-before-you-adopt.md).
+
+## Qué ganamos
+
+- **Una forma única para cada página.** Cada página lleva `type`, `title` y `description`, y un checker puede decir exactamente qué falta. Véase [Exigir tres claves](../frontmatter/require-three-keys.md).
+- **Un índice en el que consultar.** En una biblioteca de unas 1000 fichas de referencia, cada `description` indica para qué sirve la ficha. Leer el índice de fichas, de unas 1000 líneas, basta para encontrar una. Véase [Las descripciones convierten el índice en una tabla de consulta](../index-and-log/descriptions-make-the-index-a-lookup.md).
+- **Archivos que otras herramientas pueden leer.** El validador oficial se ejecutó sobre más de una docena de nuestros bundles sin errores. Un agente lee los archivos como Markdown corriente, sin ninguna API especial. Véase [OKF y una wiki](../compare/okf-and-a-wiki.md).
+
+## Qué no ganamos
+
+- **Detección de páginas desactualizadas.** Añadir hashes de las fuentes al frontmatter de unas 220 páginas produjo los mismos candidatos que ya nos daba el historial de git. Véase [El contenido desactualizado según el historial](../staleness/staleness-from-history.md). Tratar los enlaces entre páginas como dependencias multiplicó las advertencias unas 14 veces y subió la recuperación (recall) 2,6 puntos, del 54,2 % al 56,8 %. Véase [Los enlaces no son dependencias](../links/links-are-not-dependencies.md).
+- **Precisión de las respuestas.** Hicimos 24 preguntas a un agente LLM sobre tres versiones de la documentación: tal como estaba, con hashes de las fuentes añadidos y en forma de OKF. Las tres versiones obtuvieron 23 de 24. Las llamadas a herramientas fueron 16, 20 y 20, y los tokens fueron unos 117 000, 111 000 y 122 000, de modo que la forma de OKF fue la que más usó. Fue una sola ejecución, y cada pregunta pedía un dato que una palabra distintiva podía encontrar con grep. Véase [Poner los documentos en forma de OKF no mejoró la precisión del agente](../agents/structure-did-not-raise-accuracy.md) y [OKF y la búsqueda](../compare/okf-and-search.md).
+
+## Qué costó
+
+- **Una línea de índice por página, y los índices crecen.** Habíamos previsto índices de 150 a 190 líneas. Al contar, dos de ellos tenían unas 220 y 230 líneas, y el índice de fichas, unas 1000. Véase [Los índices crecen](../index-and-log/indexes-grow.md).
+- **Un checker.** La especificación no hace cumplir las reglas propias, así que escribimos un checker y lo ejecutamos en las pruebas y antes de fusionar. Véase [Hacer cumplir con comprobaciones, no con prosa](../checks/enforce-with-checks-not-prose.md). Se ejecuta a menudo, así que hubo que acelerarlo: de 4,0–4,9 segundos a 1,4–1,9 segundos sobre unas 1700 páginas. Véase [Acelerar el checker](../checks/make-the-checker-fast.md).
+- **Una migración lenta, a propósito.** Unas 360 páginas llevaron seis días, porque cada `description` se escribió después de leer la página. Unas 1000 fichas de referencia entraron en ocho tandas de unas 125. Véase [Migrar un directorio cada vez](../adopt/migrate-one-directory-at-a-time.md).
+- **Efectos secundarios en otras herramientas.** El frontmatter aparecía como líneas sueltas al enviar páginas a una wiki, y contaba para un límite de líneas. Véase [El frontmatter rompe las exportaciones](../adopt/frontmatter-breaks-exports.md). Algunos archivos no admitían frontmatter en absoluto y necesitaron una lista de exclusiones. Véase [Las exclusiones necesitan motivos](../adopt/exclusions-need-reasons.md).
+- **Una especificación que se mueve.** OKF tuvo cuatro cambios importantes en sus dos primeras actualizaciones, de v0.1 a v0.3 (OKF v0.3 §12 permite cambios importantes en versiones menores antes de la 1.0). Limitamos la exposición exigiendo solo tres claves estables. Véase [Cuatro cambios importantes en dos actualizaciones](../versions/four-breaking-changes-in-two-upgrades.md).
+- **Tamaño del contexto, si un índice va en el lugar equivocado.** En una prueba, poner en forma de OKF los archivos que un agente carga en cada llamada, con un índice entre ellos, hizo pasar ese texto de unos 65 000 a unos 90 000 bytes. Véase [Los índices en el contexto siempre cargado](../index-and-log/indexes-in-always-loaded-context.md).
+
+| | Lo que observamos |
+|---|---|
+| Ganancia | Una forma única para cada página; un índice que funciona como tabla de consulta; archivos que las herramientas ajenas pueden leer |
+| Sin ganancia | Mejor detección de páginas desactualizadas; mejor precisión de las respuestas del LLM; menos tokens |
+| Coste | Una línea de índice por página; un checker que hay que mantener; una migración página por página; efectos secundarios en las exportaciones; una especificación que todavía cambia |
+
+## Cuándo compensa el intercambio
+
+Si el problema es que nadie sabe qué documentación existe, o que un agente necesita ver qué contiene un directorio antes de abrir archivos, el intercambio funcionó para nosotros. Si el problema son las páginas desactualizadas o las respuestas erróneas, OKF por sí solo no arregló ninguno de los dos en nuestro caso. Conviene leer [Cuándo no usar OKF](when-not-to-use-okf.md) antes de empezar.
+
+## Cómo lo sabemos
+
+La página en conjunto es `experienced`: un equipo pequeño, un conjunto de documentación, registrado a medida que ocurría. Las partes con cifras se midieron: una reproducción de unos cinco meses de historial (unos 2200 commits) para la detección de páginas desactualizadas, una ejecución de 24 preguntas sobre tres versiones de la documentación, el número de líneas de los índices y los tiempos del checker antes y después de cada cambio. No hemos repetido estas mediciones con la documentación de otro equipo.

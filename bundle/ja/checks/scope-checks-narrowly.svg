@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 256" role="img" aria-labelledby="t d">
+<title id="t">サンプルした陳腐化の警告は正しかったか</title>
+<desc id="d">全ページを対象にしてサンプルした警告 40 件のうち、ページが実際に間違った、または不完全になっていたのは 4 件で、36 件は誤報でした。約 10 件に 9 件です。</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+</style>
+<rect width="720" height="256" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">サンプルした陳腐化の警告は正しかったか</text>
+
+<!-- scale: 14 px per warning (40 = 560 px) -->
+<line x1="24" y1="66" x2="24" y2="186" stroke="#475569" stroke-width="1"/>
+
+<text x="24" y="84">正しい: ページが間違った、または不完全になっていた</text>
+<rect x="24" y="94" width="56" height="28" rx="3" fill="#2563eb"/>
+<text class="v" x="90" y="113">4</text>
+
+<text x="24" y="150">誤報: ページは問題なかった</text>
+<rect x="24" y="160" width="504" height="28" rx="3" fill="#94a3b8"/>
+<text class="v" x="538" y="179">36（約 10 件に 9 件）</text>
+
+<text class="s" x="24" y="224">全ページを対象にした再生から警告 40 件をランダムに選び、手で読んだ。</text>
+</svg>

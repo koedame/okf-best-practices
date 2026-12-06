@@ -1,0 +1,79 @@
+---
+type: Practice
+title: Poner los campos de confianza solo en las páginas que deben mantenerse al día con una fuente
+description: Añadir sources y un hash del contenido a todas las páginas (unas 215) no encontró nada que el historial de versiones no encontrara ya, y el 90 % de las advertencias no necesitaba ninguna corrección. Conservamos sources, generated y verified en un solo bundle de 17 páginas de diseño que siguen 11 archivos de configuración, y una prueba falla cuando uno de esos archivos cambia y su página no.
+tags: [trust, sources, staleness, measurement]
+x-okfbp-evidence: measured
+x-okfbp-okf-version: "0.3"
+x-okfbp-translation-of: /trust/trust-fields-where-they-pay.md
+x-okfbp-source-sha256: "f0dcdce1c5fe64dd8a430c6e9b250f74c1ef6fb94e1aade85cf34e14dc42279b"
+---
+
+# Poner los campos de confianza solo en las páginas que deben mantenerse al día con una fuente
+
+Los campos de procedencia y de confianza de OKF son opcionales. Conviene escribirlos donde una herramienta vaya a actuar sobre ellos y omitirlos en el resto. En nuestras páginas, ponerlos en todas partes no aportó nada que el historial de versiones no nos diera ya.
+
+## Qué define la especificación
+
+Todo lo de esta parte de [la especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) es opcional (OKF v0.3 §5).
+
+| Clave | Qué dice la especificación |
+|---|---|
+| `sources` | Una lista. Cada entrada necesita `resource`: una URL o una ruta del bundle que se pueda seguir, o la descripción de un ámbito que no se puede seguir. `id`, `title`, `author`, `usage_count` y `last_modified` son opcionales. Las fuentes aportan señales, no puntuaciones. Para citar una fuente en una afirmación concreta, se usa su `id` como etiqueta de nota al pie. (§5.1) |
+| `generated` | `{ by, at }`, con `by` obligatorio. `generated.at` es el último cambio significativo del contenido; los espacios en blanco, el formato y las reparaciones de enlaces no lo actualizan. (§5.2) |
+| `verified` | Una lista de eventos `{ by, at }`, con ambas claves obligatorias; un evento al que le falte una se ignora. Un solo evento puede escribirse como mapeo. (§5.2) |
+| nivel de confianza | Se calcula a partir de los eventos `verified` vigentes. Véase [Un actor team nunca es una revisión humana](team-is-not-human.md). (§5.3) |
+| `status`, `stale_after` | Ciclo de vida. Véanse [Usar solo draft, stable y deprecated](three-status-values.md) y [Dejar stale_after vacío salvo que la fecha de revisión sea real](stale-after-or-history.md). (§5.4, §5.5) |
+
+Los instantes son date-times RFC 3339 o fechas completas. Un date-time sin desplazamiento horario no es válido, y `generated.at` y `verified[].at` deberían ser date-times (OKF v0.3 §5). No hay ninguna clave para un hash del contenido. Un hash va en una clave de extensión llamada `x-<producer>-<name>` (OKF v0.3 §4.1).
+
+## Qué ocurrió
+
+Queríamos saber cuándo una guía práctica se queda atrás respecto de los scripts y la configuración que describe. Una idea era dar a cada página un hash de cada archivo del que depende y señalar la página cuando un hash dejara de coincidir.
+
+Lo probamos con unos cinco meses de historial (unos 2200 commits). Añadir `sources` con un hash a todas las páginas supuso tocar unas 215 páginas y añadir unas 3800 líneas de frontmatter. El resultado:
+
+- Un detector que tomaba la última edición de cada página del historial de versiones y sus dependencias de las rutas de archivo del cuerpo produjo los mismos candidatos. Los hashes del frontmatter no aportaron nada que no encontrara ya.
+- De unas 1900 advertencias, leímos una muestra aleatoria de 40. Cuatro (10 %) apuntaban a un texto que se había quedado incorrecto o incompleto. El otro 90 % no necesitaba ninguna corrección.
+
+Por eso no añadimos campos de confianza a esas páginas.
+
+Pocos días después tuvimos el problema contrario en otro lugar. Mientras se movían servicios entre máquinas, tres cambios se dejaron cada uno un ajuste o un registro que otro componente leía, porque nada mostraba en un solo sitio qué estado vivía dónde y quién lo leía. Aquí sí valía la pena pagar un enlace estrecho y exigido entre la página y el archivo.
+
+## Qué hicimos
+
+Pusimos los campos de confianza en un solo bundle: 17 páginas de diseño que describen cómo está montado el sistema. Cada página lista los archivos de configuración en los que se basa, con un hash en una clave de extensión:
+
+```yaml
+---
+type: Design Record
+title: Where job state lives
+description: Which machine holds each queue and lock, and which services read them.
+sources:
+  - id: compose
+    resource: https://git.example.com/acme/ops/blob/main/compose.yaml
+    x-acme-sha256: "4be1c07f9a2d3e58"
+generated: { by: "team:acme", at: "<time of last meaningful change>" }
+verified:
+  - { by: "team:acme", at: "<time of last check>" }
+---
+```
+
+Dos reglas lo hacen funcionar:
+
+- **Todo archivo de configuración de una lista fija de 11 debe aparecer en los `sources` de alguna página.** Un archivo estructural nuevo sin página hace fallar la prueba.
+- **Cuando cambia un archivo de la lista y el hash de su página no coincide, falla la batería completa de pruebas.** La corrección consiste en volver a leer la página, corregirla, registrarla con nuestro comando de sellado y añadir una línea a `log.md`.
+
+![Los campos de confianza fueron solo adonde un desajuste debe detener el trabajo.](trust-fields-where-they-pay.svg)
+
+Todos los demás bundles llevan `type`, `title` y `description`, y ningún campo de confianza. Su contenido desactualizado se detecta a partir del historial de versiones; véase [Dejar stale_after vacío salvo que la fecha de revisión sea real](stale-after-or-history.md).
+
+## Qué cuesta y cuándo no conviene hacerlo
+
+- Un cambio solo en un comentario de un archivo de la lista también hace fallar la prueba. Entonces hay que volver a leer la página y sellarla. Lo aceptamos: volver a leer 1 de 17 páginas es barato, y queríamos «siempre» en lugar de «casi siempre».
+- Las páginas sin hashes no pueden comprobarse por sí solas. Si se entrega una sola página a otra organización o herramienta sin acceso al historial, no lleva ninguna prueba de que esté al día. Si surge esa necesidad, conviene añadir `sources` con un hash a esas páginas.
+- Si las páginas no están en control de versiones, el historial no puede sustituir a los campos, y la comparación anterior no se aplica.
+
+## Cómo lo sabemos
+
+`measured`, una sola vez: una reproducción de unos 2200 commits a lo largo de unos cinco meses, unas 215 páginas y una muestra de 40 advertencias leída a mano. Las páginas seguían OKF v0.2 en aquel momento. Las reglas del bundle de diseño son `experienced`: están en vigor desde entonces, y la prueba falla cuando cambia un archivo de la lista. Los resultados de cada equipo dependerán de cuántas de sus páginas reproducen archivos que cambian a menudo.

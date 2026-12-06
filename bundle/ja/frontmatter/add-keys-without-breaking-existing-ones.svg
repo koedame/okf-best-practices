@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" role="img" aria-labelledby="t d">
+<title id="t">1 枚のカードの前と後</title>
+<desc id="d">先頭に足すのは type、title、description の 3 行だけです。既存のツールが読む id、name、applies_to、sources のキーは、バイト単位でそのまま残ります。</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
+.ti{font-size:16px;font-weight:600}
+.b{font-weight:600}
+.m{fill:#475569}
+</style>
+<rect x="0" y="0" width="720" height="372" rx="12" fill="#f8fafc"/>
+<text class="ti" x="24" y="30">1 枚のカードの前と後</text>
+<text class="b" x="16" y="150">前</text>
+<rect x="16" y="168" width="240" height="180" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="b" x="300" y="66">後</text>
+<rect x="300" y="84" width="248" height="264" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="308" y="116" width="232" height="88" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+<text x="32" y="188">---</text><text x="32" y="328">---</text>
+<text x="316" y="104">---</text><text x="316" y="328">---</text>
+<text x="316" y="132">type: Reference</text>
+<text x="316" y="160">title: Retry with jitter</text>
+<text x="316" y="188">description: Spread retries…</text>
+<text x="32" y="216">id: card-0412</text>
+<text x="316" y="216">id: card-0412</text>
+<line x1="260" y1="216" x2="296" y2="216" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text x="32" y="244">name: Retry with jitter</text>
+<text x="316" y="244">name: Retry with jitter</text>
+<line x1="260" y1="244" x2="296" y2="244" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text x="32" y="272">applies_to: […]</text>
+<text x="316" y="272">applies_to: […]</text>
+<line x1="260" y1="272" x2="296" y2="272" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text x="32" y="300">sources: […]</text>
+<text x="316" y="300">sources: […]</text>
+<line x1="260" y1="300" x2="296" y2="300" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M556 121 H566 V199 H556" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text class="b" x="578" y="160">3 行を追加</text>
+<path d="M556 205 H566 V311 H556" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="578" y="246">変更なし。</text><text x="578" y="270">バイト単位で同一</text>
+</svg>

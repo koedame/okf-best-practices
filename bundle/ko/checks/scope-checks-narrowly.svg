@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 256" role="img" aria-labelledby="t d">
+<title id="t">표본으로 뽑은 오래된 페이지 경고는 맞았을까?</title>
+<desc id="d">모든 페이지에 걸친 표본 경고 40건 중 4건만 실제로 틀리거나 불완전해진 페이지를 가리켰고, 36건은 오탐이었습니다. 열 건 중 아홉 건가량입니다.</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+</style>
+<rect width="720" height="256" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">표본으로 뽑은 오래된 페이지 경고는 맞았을까?</text>
+
+<!-- scale: 14 px per warning (40 = 560 px) -->
+<line x1="24" y1="66" x2="24" y2="186" stroke="#475569" stroke-width="1"/>
+
+<text x="24" y="84">맞음: 페이지가 틀리거나 불완전해졌음</text>
+<rect x="24" y="94" width="56" height="28" rx="3" fill="#2563eb"/>
+<text class="v" x="90" y="113">4</text>
+
+<text x="24" y="150">오탐: 페이지는 여전히 문제없었음</text>
+<rect x="24" y="160" width="504" height="28" rx="3" fill="#94a3b8"/>
+<text class="v" x="538" y="179">36 (열 건 중 약 9건)</text>
+
+<text class="s" x="24" y="224">모든 페이지에 대한 재실행에서 무작위로 뽑은 경고 40건을 직접 읽었습니다.</text>
+</svg>

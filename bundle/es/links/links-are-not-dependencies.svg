@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 408" role="img" aria-labelledby="t d">
+<title id="t">Advertencias de contenido desactualizado en cinco meses de historial</title>
+<desc id="d">Seguir los enlaces añadió unas 26 000 advertencias a una referencia de unas 1900, unas 14 veces la referencia, y subió la recuperación (recall) solo del 54,2 % al 56,8 %.</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+.in{fill:#f8fafc;font-weight:600}
+</style>
+<rect width="720" height="408" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">Advertencias de contenido desactualizado en cinco meses de historial</text>
+
+<!-- Panel A: warnings, 0.02 px per warning (28,000 = 560 px) -->
+<text class="v" x="24" y="72">Advertencias emitidas</text>
+<line x1="24" y1="84" x2="24" y2="192" stroke="#475569" stroke-width="1"/>
+
+<text x="24" y="102">Enlaces ignorados</text>
+<rect x="24" y="110" width="38" height="26" rx="3" fill="#2563eb"/>
+<text class="v" x="72" y="128">≈1900</text>
+
+<text x="24" y="160">Enlaces como dependencias</text>
+<rect x="24" y="168" width="38" height="26" rx="3" fill="#2563eb"/>
+<rect x="64" y="168" width="520" height="26" rx="3" fill="#dc2626"/>
+<text class="in" x="76" y="186">≈26 000 añadidas por enlaces: ≈14× la referencia</text>
+<text class="v" x="594" y="186">≈28 000</text>
+
+<!-- Panel B: recall, 5.6 px per percentage point (100 % = 560 px) -->
+<text class="v" x="24" y="236">Recuperación (recall): pares de verdad fundamental señalados</text>
+<line x1="24" y1="248" x2="24" y2="356" stroke="#475569" stroke-width="1"/>
+
+<text x="24" y="266">Enlaces ignorados</text>
+<rect x="24" y="274" width="560" height="26" rx="3" fill="#e2e8f0"/>
+<rect x="24" y="274" width="304" height="26" rx="3" fill="#2563eb"/>
+<text class="v" x="338" y="292">54,2 %</text>
+
+<text x="24" y="324">Enlaces como dependencias</text>
+<rect x="24" y="332" width="560" height="26" rx="3" fill="#e2e8f0"/>
+<rect x="24" y="332" width="318" height="26" rx="3" fill="#2563eb"/>
+<text class="v" x="352" y="350">56,8 % (+2,6 puntos)</text>
+<text class="s" x="594" y="350">100 %</text>
+
+<text class="s" x="24" y="388">Una reproducción: unos 2200 commits, unas 220 páginas, unos 1400 pares de verdad fundamental.</text>
+</svg>

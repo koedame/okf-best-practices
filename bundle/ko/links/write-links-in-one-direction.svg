@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" role="img" aria-labelledby="t d">
+<title id="t">관계는 하류 페이지에 한 번만 저장됩니다</title>
+<desc id="d">하류 페이지만 상류를 가리키는 링크를 저장합니다. 상류에서 하류로 가는 모든 보기는 그것에서 계산되므로 두 방향이 어긋날 수 없습니다.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0 0L10 5L0 10z" fill="#2563eb"/>
+</marker>
+<marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0 0L10 5L0 10z" fill="#475569"/>
+</marker>
+</defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+.st{stroke:#2563eb;stroke-width:2;fill:none}
+.cp{stroke:#475569;stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+.bx{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.5}
+</style>
+<rect width="720" height="500" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">관계는 하류 페이지에 한 번만 저장됩니다</text>
+
+<!-- position labels -->
+<text class="s" x="24" y="89">하류</text>
+<text class="s" x="24" y="365">상류</text>
+
+<!-- nodes -->
+<rect class="bx" x="200" y="60" width="160" height="48" rx="8"/>
+<text class="v" x="280" y="89" text-anchor="middle">테스트 설계</text>
+<rect class="bx" x="200" y="152" width="160" height="48" rx="8"/>
+<text class="v" x="280" y="181" text-anchor="middle">설계</text>
+<rect class="bx" x="200" y="244" width="160" height="48" rx="8"/>
+<text class="v" x="280" y="273" text-anchor="middle">요구사항</text>
+<rect class="bx" x="200" y="336" width="160" height="48" rx="8"/>
+<text class="v" x="280" y="365" text-anchor="middle">요구</text>
+<rect class="bx" x="496" y="152" width="160" height="48" rx="8"/>
+<text class="v" x="576" y="181" text-anchor="middle">다른 설계</text>
+
+<!-- stored links: downstream to upstream -->
+<path class="st" d="M304 108V148" marker-end="url(#a)"/>
+<text x="316" y="133">verifies</text>
+<path class="st" d="M304 200V240" marker-end="url(#a)"/>
+<text x="316" y="225">refines</text>
+<path class="st" d="M304 292V332" marker-end="url(#a)"/>
+<text x="316" y="317">refines</text>
+<path class="st" d="M360 168H492" marker-end="url(#a)"/>
+<text x="428" y="160" text-anchor="middle">uses</text>
+
+<!-- computed views: upstream to downstream -->
+<path class="cp" d="M256 148V112" marker-end="url(#c)"/>
+<path class="cp" d="M256 240V204" marker-end="url(#c)"/>
+<path class="cp" d="M256 332V296" marker-end="url(#c)"/>
+<path class="cp" d="M496 186H364" marker-end="url(#c)"/>
+
+<!-- legend -->
+<line x1="24" y1="420" x2="64" y2="420" class="st"/>
+<text x="76" y="425">저장: 하류 페이지에 한 번만 기록</text>
+<line x1="24" y1="450" x2="64" y2="450" class="cp"/>
+<text x="76" y="455">도구가 요청 시 계산하며 저장하지 않음</text>
+<text class="s" x="76" y="477">영향 보고서와 추적 보기에 사용</text>
+</svg>

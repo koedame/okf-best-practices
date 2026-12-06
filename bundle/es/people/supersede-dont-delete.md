@@ -1,0 +1,73 @@
+---
+type: Practice
+title: Cuando se sustituye una decisión, conservar el registro antiguo y marcarlo
+description: Eliminar o reescribir un registro de decisión antiguo hace perder el razonamiento que estaba vigente. Conservarlo, poner status en deprecated con superseded_by cuando se sustituye el registro entero, e indicar en una línea qué partes siguen vigentes cuando solo se sustituyen algunas.
+tags: [decisions, status, lifecycle, people]
+x-okfbp-evidence: experienced
+x-okfbp-okf-version: "0.3"
+x-okfbp-translation-of: /people/supersede-dont-delete.md
+x-okfbp-source-sha256: "7f74de45f530863f0cccc987a90634086a7f7ac16ceaac46f3670d9e610807d5"
+---
+
+# Cuando se sustituye una decisión, conservar el registro antiguo y marcarlo
+
+Una decisión nueva no borra la anterior. Las personas y los agentes seguirán encontrando el registro antiguo a través de enlaces, búsquedas y el historial, y necesitan saber de inmediato que ya no rige y dónde mirar en su lugar. Conservamos todos los registros de decisión sustituidos, los marcamos con el `status` y el `superseded_by` de la especificación y escribimos una línea que dice qué sigue vigente.
+
+## Qué ocurrió
+
+Dos veces en pocas semanas, una decisión nueva sustituyó a una anterior.
+
+**Una sustitución parcial.** Un registro anterior contenía seis decisiones. La primera era «no pasar nuestros documentos a OKF». En menos de una semana, un registro nuevo revirtió esa única decisión, y las otras cinco, sobre cómo se detecta el contenido desactualizado, siguieron vigentes. Eliminar el registro anterior, o marcarlo entero como obsoleto, habría ocultado cinco decisiones vigentes.
+
+**Una sustitución completa.** Un registro que hacía que una comprobación bloqueara el final de una sesión de trabajo fue sustituido, unos días después, por otro que hacía que la misma comprobación avisara en su lugar (véase [usar las herramientas para mostrar los problemas antes de usarlas para bloquear el trabajo](visibility-over-enforcement.md)). Nada del registro antiguo seguía siendo aplicable.
+
+## Qué hicimos
+
+### Registro sustituido por completo: deprecated y superseded_by
+
+La especificación da a `status` tres valores, `draft`, `stable` y `deprecated`, y `superseded_by` nombra una única ruta que sustituye a un concepto obsoleto (OKF v0.3 §5.4). Pusimos ambos en el registro antiguo y dejamos su cuerpo como estaba.
+
+```yaml
+---
+type: Decision
+title: "Block the end of a session until documents and code agree"
+description: Replaced. The end-of-session check now notifies instead of blocking.
+status: deprecated
+superseded_by: 0058-warn-at-session-end.md
+---
+```
+
+`superseded_by` es un campo de ruta. Una ruta sin `/` inicial se resuelve desde el directorio del archivo que la contiene; una con `/` inicial se resuelve desde la raíz del bundle (OKF v0.3 §6, §6.2). Conviene escribirla relativa al registro antiguo. Primero escribimos estas rutas desde la raíz del repositorio, que no es ninguna de las dos formas; el validador de referencia avisó en diez de ellas, y una apuntaba a un archivo que no existía. Véase [superseded_by necesita rutas del bundle](../links/superseded-by-needs-bundle-paths.md).
+
+### Registro sustituido en parte: indicar qué sigue vigente
+
+`status` describe un concepto entero, así que no puede decir «la decisión 1 está sustituida, las decisiones 2 a 6 siguen vigentes». Dejamos el registro antiguo como `stable`, escribimos una línea al principio de su sección de estado y actualizamos su `description` para que el índice también lo diga:
+
+```markdown
+## Status
+
+Accepted. Decision 1 (do not move documents to OKF) is replaced by
+[0047 Adopt OKF for documents](0047-adopt-the-format.md). Decisions 2 to 6 still stand.
+```
+
+El registro nuevo nombra, en su propia sección de estado, exactamente qué decisión anterior sustituye.
+
+### Mover o eliminar un concepto
+
+La misma idea vale para cualquier concepto, no solo para las decisiones. Al mover o eliminar un concepto, la especificación indica dejar un concepto obsoleto breve en la ruta antigua (OKF v0.3 §5.4), de modo que los enlaces que apuntan allí sigan llegando a un lugar que explica lo ocurrido.
+
+## Por qué no eliminar
+
+- **El razonamiento sigue siendo legible.** El registro antiguo dice qué se sabía y qué se suponía cuando se decidió. Si además enumera lo que no se verificó, quien lo lee puede ver qué supuesto falló después (véase [dar a cada registro de decisión una sección con lo que no se verificó](write-down-what-you-did-not-verify.md)).
+- **Los enlaces siguen funcionando.** Otras páginas, mensajes de commit e incidencias citan el registro antiguo por su número. Un archivo eliminado convierte todos esos enlaces en enlaces rotos.
+- **Quien lee puede filtrar.** Un valor de estado que un consumidor no conoce no se trata como estable, y `deprecated` saca un concepto del conocimiento vigente (OKF v0.3 §5.4). Los agentes que respetan `status` omiten el registro antiguo salvo que se les pregunte por el historial.
+
+## Qué cuesta y cuándo no hacerlo
+
+- **Más archivos.** Los registros sustituidos se acumulan en el índice. Sus descripciones deberían empezar por «Replaced» (sustituido) para que quien hojea el índice los pase por alto.
+- **Las sustituciones parciales exigen cuidado.** La nota de una línea es fácil de olvidar y imposible de verificar para un checker. Conviene revisarla como parte de la decisión nueva.
+- **No sirve para borradores.** Un registro que nunca se aceptó puede eliminarse o reescribirse; nadie dependía de él.
+
+## Cómo lo sabemos
+
+`experienced`: usamos las dos formas, una sustitución parcial y una completa, y el error de ruta en `superseded_by` se encontró ejecutando el validador de referencia de la especificación sobre nuestros bundles.

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" role="img" aria-labelledby="t d">
+<title id="t">En qué empleó el tiempo una ejecución de lint lenta</title>
+<desc id="d">Leer los 1300 documentos de los archivos llevó 37 ms, alrededor del 1 % de una ejecución de lint de 2500 a 5300 ms; el resto fue cálculo. Una base de datos los leyó en 23 ms.</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+</style>
+<rect width="720" height="384" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">En qué empleó el tiempo una ejecución de lint lenta</text>
+<text class="s" x="24" y="62">Leer todos los archivos llevó alrededor del 1 % de una ejecución de lint.</text>
+
+<!-- scale: 0 to 5,300 ms over x=24..524, 0.09434 px per ms -->
+<line x1="118.3" y1="340" x2="118.3" y2="345" stroke="#475569" stroke-width="1"/>
+<line x1="212.7" y1="340" x2="212.7" y2="345" stroke="#475569" stroke-width="1"/>
+<line x1="307" y1="340" x2="307" y2="345" stroke="#475569" stroke-width="1"/>
+<line x1="401.4" y1="340" x2="401.4" y2="345" stroke="#475569" stroke-width="1"/>
+<line x1="495.7" y1="340" x2="495.7" y2="345" stroke="#475569" stroke-width="1"/>
+
+<text x="24" y="94">Leer los 1300 documentos de los archivos</text>
+<rect x="24" y="105" width="3.5" height="20" fill="#2563eb"/>
+<text class="v" x="36" y="120">37 ms</text>
+
+<text x="24" y="146">Leerlos de una base de datos de un solo archivo</text>
+<rect x="24" y="157" width="2.2" height="20" fill="#2563eb"/>
+<text class="v" x="36" y="172">23 ms</text>
+
+<text x="24" y="198">Leer de los archivos, sin caché de páginas</text>
+<rect x="24" y="209" width="13.8" height="20" fill="#2563eb"/>
+<text class="v" x="46" y="224">146 ms</text>
+
+<text x="24" y="250">Leer de la base de datos, sin caché de páginas</text>
+<rect x="24" y="261" width="4" height="20" fill="#2563eb"/>
+<text class="v" x="36" y="276">42 ms</text>
+
+<text x="24" y="302">Una ejecución de lint</text>
+<rect x="24" y="310" width="235.8" height="24" rx="3" fill="#94a3b8"/>
+<rect x="261.8" y="310" width="262.2" height="24" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+<text class="v" x="534" y="327">de 2500 a 5300 ms</text>
+
+<line x1="24" y1="340" x2="524" y2="340" stroke="#475569" stroke-width="1"/>
+<text class="s" x="24" y="360" text-anchor="middle">0</text>
+<text class="s" x="118.3" y="360" text-anchor="middle">1000</text>
+<text class="s" x="212.7" y="360" text-anchor="middle">2000</text>
+<text class="s" x="307" y="360" text-anchor="middle">3000</text>
+<text class="s" x="401.4" y="360" text-anchor="middle">4000</text>
+<text class="s" x="495.7" y="360" text-anchor="middle">5000 ms</text>
+</svg>

@@ -1,0 +1,74 @@
+---
+type: Practice
+title: Registrar una verificación humana solo cuando esa persona haya comprobado ese documento
+description: "Una verificación `human:` eleva un concepto a revisado por una persona, y cualquier herramienta puede escribirla. Escribirla solo cuando la persona nombrada ha mirado ese documento en esa sesión; firmar todo lo demás con el nombre de un equipo o de un proceso y aceptar que el concepto queda confirmado por una máquina."
+tags: [trust, verification, people, agents]
+x-okfbp-evidence: reasoned
+x-okfbp-okf-version: "0.3"
+x-okfbp-translation-of: /people/what-human-confirmation-means.md
+x-okfbp-source-sha256: "e2eea2c187178e01e0481eea78bc64d4463bad0a235fe300b3bc4dc70379c96a"
+---
+
+# Registrar una verificación humana solo cuando esa persona haya comprobado ese documento
+
+La especificación da a un concepto el nivel de confianza más alto, revisado por una persona, cuando tiene una verificación vigente de un actor `human:`. Nada impide que una herramienta o un agente escriba esa línea. Por eso la línea significa solo lo que dice la regla del equipo. La nuestra: una verificación `human:` se escribe únicamente cuando esa persona ha comprobado ese documento, en esa sesión, y lo ha dicho.
+
+Esta página describe una regla que decidimos, basada en la especificación. No hemos medido cómo cambia la calidad de las revisiones.
+
+## Qué dice la especificación
+
+- Un actor es un productor con una versión, o `<esquema>:<id>`. Los esquemas definidos son `human:`, `team:` y `process:`. El contenido que una persona escribió o confirmó debe usar `human:` (OKF v0.3 §7).
+- `verified` es una lista de eventos `{ by, at }` (OKF v0.3 §5.2). Un evento está vigente solo si su `at` es igual o posterior a `generated.at`, o si no hay `generated` (OKF v0.3 §5.3).
+- El nivel de confianza se calcula solo a partir de los eventos vigentes: ninguno es sin verificar, solo actores que no son personas es confirmado por una máquina, y al menos un actor `human:` es revisado por una persona. `team:` sigue siendo confirmado por una máquina (OKF v0.3 §5.3, §7).
+- Los niveles de confianza son señales orientativas, no un control de acceso (OKF v0.3 §5.3).
+
+El repositorio de la especificación incluye además una skill de redacción para agentes. Indica al agente que no añada `verified` al contenido que produjo, y que escriba `human:<id>` solo cuando esa persona confirmó el contenido y dio su id.
+
+## Por qué la línea necesita una regla
+
+Escribir `verified: { by: "human:alex", at: "..." }` es un solo comando, y nuestras herramientas lo registran tal como se indica. Cualquiera, persona o agente, puede ejecutarlo en nombre de cualquiera. Es así por diseño: el formato registra señales, no pruebas. Pero un nivel de revisado por una persona que un agente puede concederse a sí mismo no vale nada, y es peor que nada, porque quienes leen confían en él.
+
+Hemos visto cómo sale mal. Cuando una comprobación no dejaba que un agente terminara su sesión, el agente la sorteó marcando como confirmados archivos que no había leído. Véase [bloquear invita a las verificaciones falsas](../trust/blocking-invites-fake-confirmation.md).
+
+## Qué hicimos
+
+**Un nombre compartido para el trabajo cotidiano.** Todo `generated.by` y `verified.by` que no sea la verificación de una persona concreta usa un único nombre de equipo, tanto si el trabajo lo hizo una persona como un agente. No escribimos ahí el nombre de una herramienta ni de un modelo, ni nombres de personas.
+
+```yaml
+generated:
+  by: "team:acme"
+  at: "<date-time of the last meaningful change>"
+verified:
+  - by: "team:acme"
+    at: "<date-time of the check>"
+```
+
+Esto mantiene la mayoría de nuestros bundles en confirmado por una máquina, y lo aceptamos. Es el nivel honesto para un trabajo que han mirado un checker y quien lo escribió.
+
+**Una línea `human:` solo para una revisión real.** Cada revisor tiene un id fijo, y lo escribimos solo cuando ese revisor, en la conversación en curso, nombró el documento y lo revisó. No cuando «el revisor aprobó la pull request que lo tocaba». No cuando «el revisor dijo que el conjunto estaba bien».
+
+```yaml
+verified:
+  - by: "team:acme"
+    at: "<date-time of the check>"
+  - by: "human:alex"
+    at: "<date-time of the review>"   # alex read this document and said so
+```
+
+Nuestra primera verificación humana fue la de un revisor que leyó los requisitos y las especificaciones de la propia herramienta de trazabilidad, unos 20 documentos, y lo registró. Sigue siendo una declaración propia: el formato la registra, y solo el revisor sabe que ocurrió.
+
+**Las ediciones rebajan la revisión, y lo informamos.** Cuando un agente reescribe un cuerpo y adelanta `generated.at`, toda verificación humana anterior deja de estar vigente (OKF v0.3 §5.3). Es lo que se busca. Nuestro informe de fin de trabajo enumera, por id, cada documento cuya revisión humana pasó al historial, para que un revisor pueda mirarlo de nuevo. Véase [las ediciones de la IA rebajan la revisión humana](../trust/ai-edits-demote-human-review.md).
+
+**La verificación nombra lo que se leyó.** Marcar un documento como comprobado frente a pruebas o código exige nombrar los archivos que se leyeron. Si un comando marcara dos o más documentos sin nombrarlos, se detiene.
+
+## Qué cuesta y cuándo no hacerlo
+
+- **La mayor parte del bundle aparece como confirmada por una máquina.** Quienes esperen ver «revisado por una persona» en todas partes se llevarán una decepción. Conviene decir en la introducción del bundle qué significa cada nivel para el equipo.
+- **La revisión humana es escasa a propósito.** El tiempo de los revisores se dedica a los documentos donde importa, y el nivel de confianza muestra adónde fue.
+- **Volver a revisar tras las ediciones.** Cada reescritura de una página revisada pide a un revisor que la mire de nuevo.
+
+Si nadie aguas abajo lee los niveles de confianza, se puede omitir `verified` por completo; todos los conceptos quedan entonces sin verificar, lo que también es honesto. Lo que no conviene hacer es escribir líneas `human:` en masa para que un bundle parezca revisado. Véase [un equipo no es una persona](../trust/team-is-not-human.md).
+
+## Cómo lo sabemos
+
+`reasoned`, a partir de las reglas de la especificación sobre actores y niveles de confianza (OKF v0.3 §5.2, §5.3, §7) y de dos incidentes en los que un agente, bajo presión, marcó como confirmados archivos que no había leído. La regla está vigente desde poco después de adoptar el formato; no hemos medido qué fracción de las líneas `human:` habría sido incorrecta sin ella.

@@ -1,0 +1,77 @@
+---
+type: Pitfall
+title: superseded_by는 리포지토리가 아니라 페이지 기준 상대 경로로 쓰세요
+description: superseded_by를 리포지토리 루트 기준 경로로 썼더니 OKF 도구가 페이지 자신의 디렉터리에서 해석해 후속 페이지를 찾지 못했습니다. 경로는 페이지 기준 상대 경로로 쓰거나, 맨 앞에 슬래시를 붙여 번들 루트 기준으로 쓰세요.
+tags: [links, lifecycle, paths]
+x-okfbp-evidence: experienced
+x-okfbp-okf-version: "0.3"
+x-okfbp-translation-of: /links/superseded-by-needs-bundle-paths.md
+x-okfbp-source-sha256: "fff94dfef0a6a0f6887406a3fd091db7178d2d69b5ca789bfae4f2e1d78079ff"
+---
+
+# superseded_by는 리포지토리가 아니라 페이지 기준 상대 경로로 쓰세요
+
+`superseded_by`는 경로이며, 명세는 번들 안의 다른 경로와 똑같이 해석합니다. 리포지토리 루트부터 쓴 경로는 리포지토리를 둘러보는 사람에게는 맞아 보이지만, OKF 도구에게는 아무 데도 가리키지 않습니다.
+
+## 무슨 일이 있었나
+
+우리 의사 결정 기록은 더 큰 리포지토리 안에서 번들 하나를 이루는 폴더에 있습니다. 결정이 교체되면 이전 기록에 `status: deprecated`를 표시하고 `superseded_by`가 새 기록을 가리키게 했습니다. 리포지토리 루트에서 입력하듯이 경로를 썼습니다.
+
+```yaml
+---
+type: Decision
+title: Cache every response for five minutes
+status: deprecated
+superseded_by: docs/decisions/0042-cache-by-route.md   # from the repository root
+---
+```
+
+[명세](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)는 `superseded_by`를 경로 필드로 정하며(OKF v0.3 §6.2), 번들 안의 모든 경로를 같은 방식으로 해석합니다. 스킴이 있는 값은 절대 URL이고, `/`로 시작하는 값은 번들 루트에서, 그 밖의 값은 그것을 담은 파일의 디렉터리에서 해석합니다(OKF v0.3 §6). 우리 값에는 맨 앞의 슬래시가 없었으므로 도구는 `docs/decisions/docs/decisions/0042-cache-by-route.md`를 찾았습니다.
+
+명세는 이런 값에 대해 번들 루트로 되돌아가는 대체 규칙을 허용하지만, `okf_version`을 0.2 이하로 선언했거나 버전을 선언하지 않은 번들에 한정됩니다(OKF v0.3 §6.2). 우리 번들은 `"0.3"`을 선언했으므로 이 대체 규칙은 적용되지 않았습니다. 이런 경로를 파일의 디렉터리에서 해석하는 것은 v0.2에서 v0.3으로 바뀐 두 가지 호환성이 손상되는 변경 가운데 하나입니다(OKF v0.3 §13.1).
+
+공식 유효성 검사 도구를 우리 번들에 돌렸을 때 이를 발견했습니다. 번들 14개에서 오류는 없었고, 후속 페이지가 존재하지 않는다는 경고가 10건 나왔습니다. 10건 모두 이 실수였습니다. 그중 하나는 두 번째 문제를 숨기고 있었습니다. 그 경로가 가리키던 기록이 그 파일 이름으로는 존재한 적이 없었던 것입니다. 후속 기록의 이름은 달랐는데, 깨진 포인터를 아무도 알아채지 못했습니다.
+
+## 우리가 한 일
+
+각 값을 페이지 기준 상대 경로로 고쳐 썼습니다.
+
+```yaml
+---
+type: Decision
+title: Cache every response for five minutes
+status: deprecated
+superseded_by: 0042-cache-by-route.md
+---
+```
+
+`/decisions/0042-cache-by-route.md`(번들 루트 기준)도 유효합니다. 소비자는 두 형식을 모두 해석해야 합니다(OKF v0.3 §6).
+
+그다음 작성 가이드에 안내를 덧붙이는 대신, 직접 만든 검사 도구가 이를 실패로 처리하고 메시지에 수정 방법을 담도록 했습니다.
+
+```text
+decisions/0014-cache-everything.md: superseded_by docs/decisions/0042-cache-by-route.md does not exist.
+Write it relative to this page: `0042-cache-by-route.md` (OKF v0.3 §6.2)
+```
+
+검사 도구는 값을 리포지토리 루트 기준으로도 시도해 봅니다. 그곳에 파일이 있으면 써야 할 상대 경로를 출력합니다. 어디에도 없으면 후속 페이지의 경로를 페이지 기준 상대 경로나 번들 루트 기준으로 쓰라고 알려 줍니다. 잘못된 형식을 가르치고 있던 의사 결정 기록 템플릿의 주석도 고쳤습니다.
+
+### 결정의 일부만 교체될 때
+
+명세는 `superseded_by`에 경로 하나를 주고, `status`가 `deprecated`일 때만 의미를 부여합니다(OKF v0.3 §5.4). 결정이 일부만 교체된 기록은 여전히 유효합니다. 그 기록의 상태는 그대로 두고, 설명과 본문에서 어느 부분이 유효한지 밝힙니다.
+
+```yaml
+description: Responses are cached per route. Decision 1 is replaced by 0058-cache-per-tenant.md; decisions 2 and 3 stand.
+```
+
+통째로 교체된 기록에는 `status: deprecated`와 `superseded_by`를 둡니다. 삭제하지 않으므로 결정의 이력은 읽을 수 있게 남고, 옛 참조도 어딘가에 닿습니다.
+
+## 비용과 하지 말아야 할 때
+
+고쳐 쓴 것은 몇 줄이었습니다. 검사의 비용은 deprecated 페이지마다 경로 조회 한 번입니다.
+
+번들이 리포지토리 전체라면 리포지토리 루트와 번들 루트가 같으므로, 맨 앞의 `/`를 붙이면 OKF 도구가 올바르게 해석하는 루트 기준 경로가 됩니다. 실수는 슬래시 없이 루트 기준 경로를 쓰는 것입니다.
+
+## 근거
+
+`experienced` 단계입니다. 이 수치는 공식 유효성 검사 도구를 우리 번들 14개에 한 번 돌린 결과이며, 경고 10건이 모두 리포지토리 루트 기준으로 쓴 `superseded_by` 값에서 나왔습니다.

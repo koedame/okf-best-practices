@@ -1,0 +1,78 @@
+---
+type: Practice
+title: 원본 파일이 아니라 정규화한 내용의 핑거프린트를 만드세요
+description: 페이지의 핑거프린트는 type, title, description과 정규화한 본문으로 만들어, 공백, 줄바꿈, 링크 수정, 생성된 절이 변경으로 취급되지 않게 하세요. 원본 파일 해시는 의미가 바뀌지 않은 편집에도 표시를 달고, 하류 페이지를 모두 오래된 것처럼 보이게 합니다.
+tags: [extensions, fingerprints, staleness]
+x-okfbp-evidence: reasoned
+x-okfbp-okf-version: "0.3"
+x-okfbp-translation-of: /extensions/fingerprint-normalized-content.md
+x-okfbp-source-sha256: "ebe09b030338831b0d7fbeb1671da3c78774997f91e29d0530d57c2952c8df39"
+---
+
+# 원본 파일이 아니라 정규화한 내용의 핑거프린트를 만드세요
+
+나중에 페이지가 바뀌었는지 알 수 있도록 핑거프린트를 기록한다면, 의미를 담은 부분을 정규화한 뒤 그것으로 만드세요. 원본 파일의 해시는 누군가 줄 끝 공백을 지울 때, Windows 체크아웃이 줄바꿈을 바꿀 때, 도구가 생성된 절을 다시 쓸 때 바뀝니다. 그때마다 그 페이지에 의존하는 모든 페이지가 아무 이유 없이 다시 확인해야 하는 처지가 됩니다.
+
+## 원본 해시가 만드는 문제
+
+우리 추적성 도구는 문서 사이의 의존성을 기록합니다. 문서 B가 문서 A에 의존하면, B는 누군가 B가 A와 여전히 일치한다고 마지막으로 확인했을 때 A가 가졌던 핑거프린트를 저장합니다. A의 핑거프린트가 바뀌면 B는 다시 확인하라는 표시를 받습니다.
+
+A의 원본 바이트 해시를 쓴다면 다음이 모두 B에 표시를 답니다.
+
+- A에 빈 줄을 하나 추가함
+- 다른 운영 체제에서 체크아웃하며 LF가 CRLF로 바뀜
+- 도구가 A의 frontmatter에 `verified`를 기록함
+- A 끝의 링크 목록을 다시 생성함
+- 누군가 A를 한 글자도 바꾸지 않고 확인함
+
+이 가운데 B가 의존한 것을 바꾸는 것은 없습니다.
+
+명세도 `generated.at`에 대해 같은 선을 긋습니다. 이는 콘텐츠의 마지막 의미 있는 변경을 표시하며, 공백, 서식, 링크 수정은 이를 갱신하지 않습니다([OKF v0.3 §5.2](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). 핑거프린트도 같은 규칙을 따라야 합니다.
+
+## 우리가 한 일
+
+핑거프린트는 네 부분, 즉 `type`, `title`, `description`, 정규화한 본문의 SHA-256에서 앞 16개의 16진 문자를 가져온 것입니다.
+
+```text
+fingerprint(page):
+    body = page.body
+    body = remove_generated_section(body)      # text between the tool's begin/end markers
+    body = body.replace("\r\n", "\n")
+    body = strip_trailing_whitespace_on_each_line(body)
+    body = collapse_runs_of_blank_lines(body)
+    material = join("\n", page.type, page.title, page.description, body)
+    return sha256(material).hex()[:16]
+```
+
+의도적으로 빼는 것은 다음과 같습니다.
+
+- **그 밖의 frontmatter 키.** 링크, 신뢰 기록, 도구의 부기 정보는 콘텐츠가 아닙니다. 확인을 기록하는 일이 편집처럼 보여서는 안 됩니다.
+- **생성된 절.** 도구는 각 페이지 끝에 두 개의 마커 주석 사이에 링크 목록을 씁니다. 그것을 다시 생성해도 핑거프린트는 바뀌지 않습니다.
+- **줄바꿈과 줄 끝 공백.**
+
+한 번들이 다른 번들을 가리킬 때도 같은 정규화를 적용합니다. 다른 번들의 문서에 대해 저장하는 확인된 핑거프린트는 원본 파일 해시가 아니라 이 핑거프린트이므로, 다른 번들이 자기 페이지를 확인하거나 빈 줄을 추가해도 우리 쪽에는 표시가 달리지 않습니다.
+
+문서가 설명하는 코드 파일은 CRLF를 LF로 바꾼 뒤 해시를 만듭니다. 서로 다른 운영 체제에서 같은 커밋을 체크아웃한 두 사람은 같은 해시를 얻습니다.
+
+```yaml
+x-acme-relations:
+  - type: uses
+    target: ../modules/export-pipeline.md
+    checked_fingerprint: 4c7d0e9a12b3f655    # fingerprint of the target when last confirmed
+```
+
+`checked_fingerprint`가 대상의 현재 핑거프린트와 더 이상 맞지 않으면 링크는 다시 확인해야 한다고 보고됩니다.
+
+## 비용과 하지 말아야 할 때
+
+- **정규화 규칙은 안정적으로 유지해야 하는 결정입니다.** 바꾸면 저장된 핑거프린트가 한꺼번에 맞지 않게 됩니다. 문서 형태의 일부로 보고 버전을 매기세요([각 문서에 그 문서의 형태 버전을 기록하세요](version-your-document-shape.md)).
+- **실제 변경이 일부 통과합니다.** 네 부분 밖의 키만 바뀐 변경은 핑거프린트를 움직이지 않습니다. 의도한 일이지만 받아들여야 합니다. 어떤 키가 독자에게 의미를 담고 있다면 그 키를 재료에 추가하세요.
+- **의미 없는 변경이 여전히 계산됩니다.** 의미를 바꾸지 않고 문장의 표현만 바꿔도 핑거프린트는 바뀝니다. 도구는 구별할 수 없지만, 편집을 사소한 것으로 표시하는 사람은 구별할 수 있습니다([실제 변경에 붙은 사소한 변경 스탬프는 하류 전체에서 그 변경을 가립니다](../trust/trivial-stamps-hide-real-changes.md)).
+
+페이지의 핑거프린트에 의존하는 것이 없고 파일이 바뀌었는지만 알고 싶다면, 원본 해시나 버전 관리 시스템 자체의 오브젝트 ID가 더 단순하고 충분합니다.
+
+한 가지 일에는 핑거프린트 메커니즘을 하나만 두세요. 우리는 같은 번들에서 같은 일을 하는 메커니즘이 둘 있었던 적이 있습니다. [핑거프린트 방식 두 개가 같은 일을 하게 되었습니다](../staleness/one-fingerprint-mechanism.md)를 참고하세요.
+
+## 근거
+
+이것은 설계 결정이며, 핑거프린트가 감지해야 하는 것과 명세가 정의하는 의미 있는 변경에서 이끌어 냈습니다(reasoned). 원본 파일 해시와 비교해 본 적은 없습니다. CRLF에 대해서는 어느 정도 경험이 있습니다. 실제 번들에서 왕복 테스트를 해 보니 우리 쓰기 도구가 쓸 때마다 CRLF 파일을 LF로 바꾸고 있었습니다([건드리지 않은 바이트는 모두 그대로 두고, 실제 번들로 증명하세요](preserve-what-you-did-not-touch.md)).

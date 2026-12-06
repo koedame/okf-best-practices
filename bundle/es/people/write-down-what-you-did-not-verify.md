@@ -1,0 +1,79 @@
+---
+type: Practice
+title: Dar a cada registro de decisión una sección con lo que no se verificó
+description: Una decisión descansa en supuestos, y quien lee no puede ver cuáles se comprobaron. Enumerar cada uno con cómo se comprobó y el resultado, o con el motivo de seguir adelante sin comprobarlo y qué haría volver a mirarlo, y dejar que un checker rechace los elementos que no tengan ninguna de las dos cosas.
+tags: [decisions, review, people, checks]
+x-okfbp-evidence: reasoned
+x-okfbp-okf-version: "0.3"
+x-okfbp-translation-of: /people/write-down-what-you-did-not-verify.md
+x-okfbp-source-sha256: "19c536b31af2e3750098e3a78264267f866782a4b01f5102755f8bedb2504822"
+---
+
+# Dar a cada registro de decisión una sección con lo que no se verificó
+
+Todo registro de decisión descansa en supuestos: que las condiciones de un servicio permiten el uso, que un coste se mantiene por debajo de un límite, que una biblioteca hace lo que dice su documentación. Quien lee no puede saber cuáles de esos supuestos comprobó quien escribió el registro y cuáles solo esperaba. Añadimos a nuestra plantilla de registro de decisión una sección que enumera cada supuesto con una de dos respuestas, y un checker que rechaza un elemento que no tenga ninguna.
+
+Esta es una práctica que decidimos y hacemos cumplir con una comprobación. No hemos medido si cambia las decisiones.
+
+## El problema que aborda
+
+Un registro de decisión suele decir qué se decidió y por qué. Rara vez dice lo que quien lo escribió no sabía. Meses después, cuando la decisión parece equivocada, nadie puede saber si un riesgo se consideró y se aceptó, o nunca se vio. Cuando es un agente quien redacta el registro, la brecha es mayor: un texto fluido suena igual de seguro se haya comprobado algo o no.
+
+## Qué hicimos
+
+### Una sección con dos formas permitidas
+
+La plantilla tiene una sección titulada «What we did not verify» (lo que no verificamos). Cada elemento es una preocupación de la que depende la decisión, escrita en una de dos formas:
+
+- **Comprobado:** cómo se comprobó y el resultado.
+- **No comprobado:** por qué se siguió adelante sin comprobarlo y qué suceso haría que se comprobara.
+
+```markdown
+## What we did not verify
+
+- Concern: the export service allows one request per second without a paid plan.
+  - How we checked: read the service's published rate-limit page.
+  - Result: one request per second on the free plan; our nightly job sends one request every five seconds.
+- Concern: the nightly export finishes before the morning report runs.
+  - Why we went ahead: the export took under ten minutes on today's data, and the report starts six hours later.
+  - What would make us check: the export's run time passes one hour, or the report starts failing on missing data.
+```
+
+### Comprobar antes de escribir lo que sale barato
+
+Si un supuesto se puede comprobar en pocos minutos, quien escribe lo comprueba antes de redactar el registro: lee las condiciones, hace la multiplicación, ejecuta una prueba breve. La forma «no comprobado» es para los supuestos que cuesta comprobar, no para los que nadie intentó.
+
+Cuando una comprobación sale peor de lo esperado, quien escribe no decide por su cuenta si subir un límite, recortar el alcance o abandonar el plan. Escribe el resultado y consulta a quien es responsable de la decisión.
+
+### Un checker rechaza los elementos incompletos
+
+Un checker que escribimos lee la sección y hace fallar la compilación cuando un elemento:
+
+- no tiene ninguna de las dos formas,
+- tiene solo la mitad de una forma (un método sin resultado, un motivo sin desencadenante), o
+- todavía contiene el texto de relleno de la plantilla.
+
+```text
+decisions/0042-nightly-export.md: "What we did not verify", item 2:
+  has "Why we went ahead" but no "What would make us check".
+```
+
+### No se tocan los registros antiguos
+
+Los registros de decisión escritos antes de que existiera la sección quedan exentos, y también la propia plantilla. No volvimos atrás para añadir la sección a los registros antiguos. Escribirla a posteriori registraría lo que creemos ahora, no lo que sabíamos cuando se decidió. Véase [no aplicar reglas nuevas con carácter retroactivo](../checks/dont-apply-new-rules-retroactively.md).
+
+## Qué cuesta y cuándo no hacerlo
+
+- **Tiempo de redacción.** Cada elemento ocupa dos o tres líneas, y pensar en los elementos es el verdadero trabajo.
+- **Presión por rellenar.** Una sección obligatoria puede llenarse de preocupaciones triviales. El checker ve la forma, no la importancia; sigue haciendo falta que un revisor la lea.
+- **No hace verdadero un registro.** «How we checked» es el relato de quien escribe. Hace visibles las afirmaciones y más fáciles de cuestionar; no las demuestra.
+
+Conviene omitirla en los registros que no deciden nada arriesgado, como las convenciones de nombres. Conviene usarla siempre que una decisión dependa de un hecho externo: un precio, un límite, una licencia, el comportamiento de un servicio.
+
+## Prácticas relacionadas
+
+Cuando una decisión posterior sustituye a esta, conviene conservar este registro y marcarlo, para que los supuestos que estaban vigentes sigan siendo legibles: véase [cuando se sustituye una decisión, conservar el registro antiguo y marcarlo](supersede-dont-delete.md). Un registro de decisión es un concepto como cualquier otro, con un `type` que la especificación no fija (OKF v0.3 §4.1); la sección es una convención del cuerpo, y la especificación no tiene un campo para ella.
+
+## Cómo lo sabemos
+
+`reasoned`. La sección de la plantilla y el checker están en uso en los registros de decisión nuevos. No hemos contado con qué frecuencia un elemento de esta sección resultó importante más tarde.

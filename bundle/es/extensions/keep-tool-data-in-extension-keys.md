@@ -1,0 +1,73 @@
+---
+type: Practice
+title: Poner todo lo que posee una herramienta bajo claves x-
+description: Guardar los datos de una herramienta en claves x-<producer>- y usar las claves estándar solo para lo que significan en la especificación. Así cualquier consumidor de OKF puede leer las páginas, y ninguna versión futura de la especificación puede chocar con las claves propias.
+tags: [extensions, frontmatter, tools]
+x-okfbp-evidence: reasoned
+x-okfbp-okf-version: "0.3"
+x-okfbp-translation-of: /extensions/keep-tool-data-in-extension-keys.md
+x-okfbp-source-sha256: "715bdaea60386952ec999383936db0c950e2fa1696093473bcec1a16b4b5bf1c"
+---
+
+# Poner todo lo que posee una herramienta bajo claves x-
+
+Si una herramienta escribe sus propios datos en el frontmatter, conviene ponerlos todos bajo claves `x-<producer>-`. Las claves estándar se usan solo para lo que la especificación define que significan. Un consumidor que nunca haya oído hablar de la herramienta puede entonces leer todas las páginas, y las claves propias no pueden chocar con una versión futura de la especificación.
+
+## Qué garantiza la especificación
+
+Tres reglas hacen que esto sea seguro (todas de [OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)):
+
+- «Future OKF versions will not define keys that start with `x-`.» (Las versiones futuras de OKF no definirán claves que empiecen por `x-`.) Los productores DEBERÍAN nombrar sus propias claves `x-<producer>-<name>` (§4.1).
+- Los consumidores NO DEBEN rechazar un concepto por una clave que no conozcan (§4.1, §11).
+- Un productor que modifica un archivo existente DEBE conservar las claves que no conoce (§4.1).
+
+Una clave sin `x-` no tiene la primera garantía. Si hoy se inventa `owner:` o `links:`, una versión posterior puede definir el mismo nombre con otro significado, y entonces las páginas dirán algo que no se pretendía.
+
+## Qué hicimos
+
+Nuestra herramienta de trazabilidad escribe mucho frontmatter: enlaces entre documentos con un tipo de relación, la huella digital de cada documento enlazado en el momento de su última comprobación, las rutas de código que describe un documento y la versión de la forma de documento de la herramienta. Su interfaz lista unas pocas decenas de claves. Todas empiezan por el prefijo de la herramienta. Lo único más que añade es un comentario marcador en el cuerpo.
+
+De las claves estándar, escribe solo cuatro, y solo con su significado en la especificación: `generated`, `verified`, `status` y `superseded_by` (§5.2, §5.4).
+
+```yaml
+---
+type: Module
+title: Export pipeline
+description: Turns stored records into the nightly export files.
+status: stable
+generated:
+  by: team:acme
+x-acme-paths: [src/export/]
+x-acme-relations:
+  - type: implements
+    target: REQ-0012
+    checked_fingerprint: 9b2e41c07d5a3f18
+x-acme-fingerprint: 4c7d0e9a12b3f655
+x-acme-shape-version: "3"
+---
+```
+
+Dividimos las claves de la herramienta en dos grupos y dejamos la división por escrito:
+
+- **Claves que escribe una persona**: el tipo de relación, el destino, la ruta de código. Una persona las edita a mano.
+- **Claves que escribe la herramienta**: las huellas digitales, la huella digital comprobada de cada destino, `generated`, `verified`. Nadie las edita a mano; la herramienta las reescribe cuando se confirma algo.
+
+Esa división no está en la especificación. Existe para que un revisor pueda saber, a partir de una diferencia, si una persona cambió el significado o si una herramienta registró una comprobación.
+
+## Un contraste en el mismo repositorio
+
+No todas nuestras páginas siguen esto. Una biblioteca de unas 1100 fichas de referencia usa claves simples como `id` y `name`, escritas antes de que adoptáramos OKF y leídas por un script propio. El validador oficial notifica cada una de esas claves como un hallazgo informativo (unos 1100). Las dejamos, porque reescribir el frontmatter de las fichas no valía el riesgo para el script que las lee ([Añadir las claves de OKF sobre el frontmatter que ya se tiene](../frontmatter/add-keys-without-breaking-existing-ones.md)). Son OKF válido. Son también exactamente las claves con las que podría chocar una versión futura.
+
+## Qué cuesta y cuándo no conviene hacerlo
+
+- Las claves se alargan. `x-acme-relations` es menos agradable de teclear que `relations`.
+- Las herramientas genéricas ven las claves propias pero no las entienden. Un visor que dibuje el grafo del bundle no dibujará una arista a partir de `x-acme-relations`. Si una relación importa a lectores que no ejecutan la herramienta, conviene ponerla también en el cuerpo como un enlace corriente; véase [Las herramientas genéricas ignoran las claves de extensión](../limits/generic-tools-ignore-your-extensions.md).
+- Sigue haciendo falta elegir bien el nombre del productor; véase [Renombrar un prefijo de extensión obliga a reescribir todas las páginas y todas las herramientas](choose-your-prefix-early.md).
+
+Si una clave estándar ya significa lo que se quiere, conviene usarla en lugar de inventar una extensión. No se debe escribir `x-acme-deprecated: true` cuando existe `status: deprecated` (§5.4).
+
+Si ya hay frontmatter con claves simples que leen otros scripts, no hace falta renombrarlas para adoptar OKF. Conviene dejarlas y usar `x-` para todo lo nuevo.
+
+## Cómo lo sabemos
+
+Es un argumento a partir de la especificación, no una medición. Diseñamos nuestra herramienta así desde el principio, así que no tenemos un «antes» con el que comparar. El riesgo de colisión es algo que la especificación descarta para las claves `x-`; no hemos visto ocurrir una colisión con una clave simple. El número de claves y el de fichas de referencia salen de la lista de nuestra interfaz y de una ejecución del validador.

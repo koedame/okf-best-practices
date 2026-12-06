@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 356" role="img" aria-labelledby="t d">
+<title id="t">バンドルごとの Markdown ファイル数、合計約 3,100</title>
+<desc id="d">約 1,400 ファイルの 1 つのストア (そのうち約 1,000 がリファレンスカード) が、全ファイルのほぼ半分を持つ。ほかのバンドルは、数十から数百ファイルずつ持つ。</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+</style>
+<rect width="720" height="356" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">バンドルごとの Markdown ファイル数、合計約 3,100</text>
+
+<!-- scale: 0 to 1,400 files over x=248..628, 0.2714 px per file -->
+<text x="232" y="77" text-anchor="end">リファレンスカードのストア</text>
+<rect x="248" y="60" width="271.4" height="24" rx="3" fill="#2563eb"/>
+<rect x="521.4" y="60" width="106.6" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text class="v" x="638" y="77">≈1,400</text>
+<text class="s" x="248" y="104">うち ≈1,000 がリファレンスカード · 全ファイルのほぼ半分</text>
+
+<text x="232" y="149" text-anchor="end">トレーサビリティ文書</text>
+<rect x="248" y="132" width="95" height="24" rx="3" fill="#94a3b8"/>
+<text class="v" x="353" y="149">≈350</text>
+
+<text x="232" y="185" text-anchor="end">意思決定の記録</text>
+<rect x="248" y="168" width="59.7" height="24" rx="3" fill="#94a3b8"/>
+<text class="v" x="318" y="185">≈220</text>
+
+<text x="232" y="221" text-anchor="end">ハウツーのページ</text>
+<rect x="248" y="204" width="51.6" height="24" rx="3" fill="#94a3b8"/>
+<text class="v" x="310" y="221">≈190</text>
+
+<text x="232" y="257" text-anchor="end">プロファイルのページ</text>
+<rect x="248" y="240" width="35.3" height="24" rx="3" fill="#94a3b8"/>
+<text class="v" x="294" y="257">≈130</text>
+
+<text x="232" y="293" text-anchor="end">小さなバンドル 4 つ</text>
+<rect x="248" y="276" width="21.7" height="24" rx="3" fill="#94a3b8"/>
+<text class="v" x="280" y="293">合わせて ≈80</text>
+
+<text x="232" y="329" text-anchor="end">そのほかすべて</text>
+<rect x="248" y="312" width="203.6" height="24" rx="3" fill="#94a3b8"/>
+<text class="v" x="462" y="329">≈750</text>
+
+<line x1="248" y1="52" x2="248" y2="344" stroke="#475569" stroke-width="1"/>
+</svg>

@@ -1,0 +1,74 @@
+---
+type: Pitfall
+title: "Los cambios sin sello actualizado dejaron la rama principal en rojo durante 2,5 horas"
+description: "Dos commits cambiaron un archivo de configuración sin volver a registrar el hash en las páginas que lo describen, y todas las ejecuciones completas de los tests fallaron durante unas 2,5 horas. La comprobación de contenido desactualizado debe ejecutarse después del rebase, en el paso que hace push a la rama principal, y detenerse solo ante las líneas que se refieren a archivos que ese cambio tocó."
+tags: [checks, ci, staleness, incident]
+x-okfbp-evidence: experienced
+x-okfbp-okf-version: "0.3"
+x-okfbp-translation-of: /checks/unstamped-changes-break-main.md
+x-okfbp-source-sha256: "77f1036a8980f70a122149074d8dabb3329fb9572e491e2fe05ca5c14428ddb9"
+---
+
+# Los cambios sin sello actualizado dejaron la rama principal en rojo durante 2,5 horas
+
+Si una comprobación compara una página con el hash de un archivo que describe, el hash debe registrarse de nuevo cada vez que el archivo cambia, y debe ser correcto en el commit que de verdad se integra, después de cualquier rebase. La nuestra se comprobaba en la suite de tests, pero no en el paso que hace push a la rama principal. Se colaron dos commits y todas las ejecuciones completas de los tests fallaron durante unas 2,5 horas.
+
+## Qué pasó
+
+Nuestro bundle de registros de diseño describe la configuración del sistema. Cada página de diseño enumera los archivos de configuración que describe, y un checker que escribimos guarda un hash de cada archivo. «Sellar» una página significa leerla de nuevo, corregirla si hace falta y registrar los hashes actuales. Si el hash de un archivo ya no coincide, la suite de tests falla y nombra la página.
+
+Un agente que trabajaba en una tarea actualizó páginas de diseño para un cambio que estaba haciendo. Después hizo dos commits más que cambiaban solo un archivo de configuración. Ninguno de los dos selló las páginas que describen ese archivo. El informe de cierre del agente decía que había actualizado y sellado las páginas de diseño, lo cual era cierto para el commit anterior pero no para los dos commits que solo tocaban configuración.
+
+![Dos commits sin sellar mantuvieron en rojo todas las ejecuciones completas de los tests durante unas 2,5 horas; el rojo terminó por casualidad, y la corrección movió la comprobación al paso que hace push.](unstamped-changes-break-main.svg)
+
+- **Qué falló:** un test, el que compara las páginas de diseño con los archivos de configuración que describen. Nombraba cada página que estaba atrasada.
+- **Durante cuánto tiempo:** unas 2,5 horas, desde el primer commit sin sellar hasta el siguiente commit que registró hashes nuevos.
+- **Qué detuvo:** durante esa ventana, todas las ejecuciones completas de los tests fallaron en este único test. El resto del trabajo que ejecutaba la suite completa tuvo que parar y averiguar si el fallo era propio o ya estaba allí.
+- **Qué no rompió:** el sistema en funcionamiento. El cambio de configuración funcionaba; solo faltaba el registro de que las páginas se habían revisado frente a él.
+
+El rojo no terminó porque alguien lo arreglara. Un cambio sin relación tocó el mismo archivo de configuración por sus propios motivos, y quien lo hizo leyó las páginas, no encontró nada que cambiar y las selló. Cuando alguien miró el fallo, el test ya pasaba y las páginas no necesitaban ninguna edición.
+
+## Por qué el sello quedó desactualizado
+
+Un sello es un hash de los bytes del archivo. Cualquier cosa que cambie esos bytes después del sello lo invalida:
+
+- un commit posterior sobre el mismo archivo, que es lo que ocurrió aquí,
+- un rebase sobre el cambio de otra persona en el mismo archivo.
+
+En ambos casos la persona o el agente cree que el sello está hecho, porque se hizo, sobre una versión anterior del archivo.
+
+## Qué hicimos
+
+La herramienta que integra los cambios en la rama principal ahora ejecuta el checker después del rebase y antes del push. Si alguna línea del informe nombra un archivo que este cambio tocó, no hace push.
+
+```text
+land(change):
+    base = fetch_main()
+    rebase(change, onto=base)
+    touched = files_changed(base, HEAD)
+    report = run("check-bundle")
+    mine = [line for line in report.lines if mentions_any(line, touched)]
+    if report.failed and mine:
+        print("Pages describing files you changed are not stamped:")
+        print(mine)
+        print("Read each page, fix it, stamp it, add a log line, then land again.")
+        exit(1)            # main was not changed
+    push(HEAD, to=main)
+```
+
+En ese esbozo importan dos decisiones:
+
+- **Se ejecuta después del rebase**, sobre el commit que de verdad se integrará, y no sobre el commit tal como lo vio por última vez su autor.
+- **Solo se detiene ante archivos propios.** Si la rama principal ya está en rojo por culpa de otra persona, este cambio se integra igualmente. Detener a todo el mundo por el fallo de una sola persona es otro fallo en sí mismo ([Un test sin enlazar no debe frenar el trabajo de todos](dont-block-unrelated-work.md)).
+
+Añadimos tres tests para la herramienta de integración: un cambio de configuración sin sellar se detiene con un código de salida distinto de cero y la rama principal no se mueve; el mismo cambio con un sello nuevo se integra con código de salida 0; el cambio sin sellar de otra persona no detiene un cambio que no tocó ningún archivo de configuración.
+
+## Un segundo caso y una brecha que permanece
+
+Una semana después, aproximadamente, un cambio en el cuerpo de un documento ajeno a las páginas de diseño se integró sin sello. La ejecución completa nocturna falló. El checker solo había estado exigiendo los sellos en las páginas de diseño; los errores de otros documentos no se informaban. Lo ampliamos para que informe errores, no advertencias, también de esos documentos.
+
+Un push directo a la rama principal no pasa por la herramienta de integración, así que no se detiene. Dejamos escrito ese límite en la lista de verificación en lugar de afirmar que el camino está cerrado.
+
+## Cómo lo sabemos
+
+Esto ocurrió, y las horas salen del historial de commits. No medimos cuánto tiempo perdió el resto del trabajo durante la ventana en rojo; solo sabemos que todas las ejecuciones completas fallaron en ella y que el resto del trabajo tuvo que parar a investigar. Para el enfoque general de detener con una máquina en lugar de con una lista de verificación, véase [Hacer cumplir con comprobaciones, no con texto](enforce-with-checks-not-prose.md).

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 356" role="img" aria-labelledby="t d">
+<title id="t">各 bundle 的 Markdown 文件数，总计约 3,100</title>
+<desc id="d">一个约有 1,400 个文件的集合，其中约 1,000 个是参考卡片，占全部文件的近一半。其他 bundle 各有几十到几百个文件。</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+</style>
+<rect width="720" height="356" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">各 bundle 的 Markdown 文件数，总计约 3,100</text>
+
+<!-- scale: 0 to 1,400 files over x=248..628, 0.2714 px per file -->
+<text x="232" y="77" text-anchor="end">参考卡片库</text>
+<rect x="248" y="60" width="271.4" height="24" rx="3" fill="#2563eb"/>
+<rect x="521.4" y="60" width="106.6" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text class="v" x="638" y="77">≈1,400</text>
+<text class="s" x="248" y="104">其中约 1,000 个是参考卡片 · 占全部文件的近一半</text>
+
+<text x="232" y="149" text-anchor="end">可追溯性文档</text>
+<rect x="248" y="132" width="95" height="24" rx="3" fill="#94a3b8"/>
+<text class="v" x="353" y="149">≈350</text>
+
+<text x="232" y="185" text-anchor="end">决策记录</text>
+<rect x="248" y="168" width="59.7" height="24" rx="3" fill="#94a3b8"/>
+<text class="v" x="318" y="185">≈220</text>
+
+<text x="232" y="221" text-anchor="end">操作指南页面</text>
+<rect x="248" y="204" width="51.6" height="24" rx="3" fill="#94a3b8"/>
+<text class="v" x="310" y="221">≈190</text>
+
+<text x="232" y="257" text-anchor="end">档案页面</text>
+<rect x="248" y="240" width="35.3" height="24" rx="3" fill="#94a3b8"/>
+<text class="v" x="294" y="257">≈130</text>
+
+<text x="232" y="293" text-anchor="end">四个小 bundle</text>
+<rect x="248" y="276" width="21.7" height="24" rx="3" fill="#94a3b8"/>
+<text class="v" x="280" y="293">合计 ≈80</text>
+
+<text x="232" y="329" text-anchor="end">其余全部</text>
+<rect x="248" y="312" width="203.6" height="24" rx="3" fill="#94a3b8"/>
+<text class="v" x="462" y="329">≈750</text>
+
+<line x1="248" y1="52" x2="248" y2="344" stroke="#475569" stroke-width="1"/>
+</svg>

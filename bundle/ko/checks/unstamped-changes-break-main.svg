@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" role="img" aria-labelledby="t d">
+<title id="t">main 브랜치가 실패 상태였던 시간</title>
+<desc id="d">스탬프를 찍지 않은 커밋 두 개가 전체 테스트 실행을 약 2.5시간 동안 실패 상태로 만들었습니다. 실패는 관계없는 변경이 페이지에 스탬프를 찍으면서 우연히 끝났고, 고치는 방법은 검사를 푸시하는 단계로 옮기는 것이었습니다.</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+</style>
+<rect width="720" height="372" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">main 브랜치가 실패 상태였던 시간</text>
+
+<!-- start event -->
+<text x="60" y="76">스탬프를 찍지 않은 커밋 두 개가</text>
+<text x="60" y="96">설정 파일을 바꿉니다</text>
+<line x1="60" y1="106" x2="60" y2="124" stroke="#475569" stroke-width="1.5"/>
+
+<!-- red window: 0 to about 2.5 h -->
+<rect x="60" y="124" width="440" height="56" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text class="v" x="280" y="147" text-anchor="middle">main 브랜치 실패 상태:</text>
+<text x="280" y="167" text-anchor="middle">전체 테스트 실행이 모두 실패</text>
+<circle cx="60" cy="152" r="7" fill="#dc2626"/>
+<circle cx="500" cy="152" r="7" fill="#059669"/>
+
+<!-- time axis -->
+<line x1="60" y1="196" x2="500" y2="196" stroke="#475569" stroke-width="1"/>
+<line x1="60" y1="190" x2="60" y2="202" stroke="#475569" stroke-width="1"/>
+<line x1="500" y1="190" x2="500" y2="202" stroke="#475569" stroke-width="1"/>
+<text class="s" x="60" y="220" text-anchor="middle">0시간</text>
+<text class="v" x="500" y="220" text-anchor="middle">약 2.5시간</text>
+
+<!-- end event -->
+<text x="500" y="248" text-anchor="middle">관계없는 변경이 페이지에 스탬프를 찍어</text>
+<text x="500" y="268" text-anchor="middle">테스트가 우연히 다시 통과합니다</text>
+
+<!-- fix -->
+<rect x="24" y="292" width="672" height="56" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+<text class="v" x="40" y="315">이후: 반영 도구가 리베이스한 뒤</text>
+<text x="40" y="335">main에 푸시하기 전에 검사를 돌립니다</text>
+</svg>

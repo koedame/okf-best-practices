@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 276" role="img" aria-labelledby="t d">
+<title id="t">陳腐化の警告が、直す必要のあるページを指していた割合</title>
+<desc id="d">適合率の 2 つの推定は、どちらもブロックするチェックの基準 30% を大きく下回りました。ジャッジしたサンプル 40 件の警告では 10%（95% 信頼区間は約 4% から 24%）、14 日以内に修正が続いた警告では 7.1% です。</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+</style>
+<rect width="720" height="276" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">陳腐化の警告が、直す必要のあるページを指していた割合</text>
+
+<!-- scale: 0 to 40% over x=24..600, 14.4 px per point -->
+<line x1="168" y1="232" x2="168" y2="237" stroke="#475569" stroke-width="1"/>
+<line x1="312" y1="232" x2="312" y2="237" stroke="#475569" stroke-width="1"/>
+<line x1="600" y1="232" x2="600" y2="237" stroke="#475569" stroke-width="1"/>
+
+<!-- blocking bar at 30% -->
+<line x1="456" y1="76" x2="456" y2="232" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+<text class="v" x="464" y="72">ブロックするチェックの基準: 30%</text>
+
+<text x="24" y="94">ジャッジしたサンプル 40 件の警告</text>
+<rect x="24" y="104" width="144" height="24" rx="3" fill="#2563eb"/>
+<text class="v" x="178" y="121">10%</text>
+<line x1="81.6" y1="140" x2="369.6" y2="140" stroke="#475569" stroke-width="1.5"/>
+<line x1="81.6" y1="134" x2="81.6" y2="146" stroke="#475569" stroke-width="1.5"/>
+<line x1="369.6" y1="134" x2="369.6" y2="146" stroke="#475569" stroke-width="1.5"/>
+<text class="s" x="225.6" y="164" text-anchor="middle">95% 信頼区間: 約 4% から約 24%</text>
+
+<text x="24" y="190">14 日以内に修正が続いた警告</text>
+<rect x="24" y="200" width="102.2" height="24" rx="3" fill="#2563eb"/>
+<text class="v" x="136" y="217">7.1%</text>
+
+<line x1="24" y1="232" x2="600" y2="232" stroke="#475569" stroke-width="1"/>
+<text class="s" x="24" y="252" text-anchor="middle">0%</text>
+<text class="s" x="168" y="252" text-anchor="middle">10%</text>
+<text class="s" x="312" y="252" text-anchor="middle">20%</text>
+<text class="s" x="456" y="252" text-anchor="middle">30%</text>
+<text class="s" x="600" y="252" text-anchor="middle">40%</text>
+</svg>

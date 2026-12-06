@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 406" role="img" aria-labelledby="t d">
+<title id="t">Cómo se calcula un nivel de confianza</title>
+<desc id="d">Solo cuentan los eventos verified vigentes. Un actor team: puede llevar una página a «confirmado por máquina», pero nunca a «revisado por humanos»; para eso hace falta al menos un actor human:.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0 0L10 5L0 10z" fill="#475569"/>
+</marker>
+</defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+.ln{stroke:#475569;stroke-width:1.5;fill:none}
+</style>
+<rect width="720" height="406" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">Cómo se calcula un nivel de confianza</text>
+
+<!-- step 1 -->
+<rect x="24" y="56" width="672" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="v" x="360" y="80" text-anchor="middle">Paso 1: conservar solo los eventos verified vigentes</text>
+<text class="s" x="360" y="102" text-anchor="middle">los cuyo at no es anterior a generated.at,</text>
+<text class="s" x="360" y="124" text-anchor="middle">o todos si no hay generated</text>
+
+<!-- branch -->
+<path class="ln" d="M360 140V158"/>
+<path class="ln" d="M116 158H604"/>
+<path class="ln" d="M116 158V180" marker-end="url(#a)"/>
+<path class="ln" d="M360 158V180" marker-end="url(#a)"/>
+<path class="ln" d="M604 158V180" marker-end="url(#a)"/>
+
+<!-- step 2: conditions -->
+<text class="s" x="24" y="174">Paso 2</text>
+<rect x="24" y="184" width="184" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="116" y="230" text-anchor="middle">Ningún evento vigente</text>
+
+<rect x="224" y="184" width="272" height="84" rx="8" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
+<text x="360" y="208" text-anchor="middle">Solo otros actores:</text>
+<text class="v" x="360" y="230" text-anchor="middle">team:, process:,</text>
+<text x="360" y="252" text-anchor="middle">agent/version, otros esquemas</text>
+
+<rect x="512" y="184" width="184" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="604" y="219" text-anchor="middle">Al menos un</text>
+<text class="v" x="604" y="241" text-anchor="middle">human:&lt;id&gt;</text>
+
+<path class="ln" d="M116 268V288" marker-end="url(#a)"/>
+<path class="ln" d="M360 268V288" marker-end="url(#a)"/>
+<path class="ln" d="M604 268V288" marker-end="url(#a)"/>
+
+<!-- tiers -->
+<rect x="24" y="292" width="184" height="48" rx="8" fill="#e2e8f0"/>
+<text class="v" x="116" y="321" text-anchor="middle">No verificado</text>
+<rect x="224" y="292" width="272" height="48" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text class="v" x="360" y="321" text-anchor="middle">Confirmado por máquina</text>
+<rect x="512" y="292" width="184" height="48" rx="8" fill="#d1fae5"/>
+<text class="v" x="604" y="321" text-anchor="middle">Revisado por humanos</text>
+
+<text class="s" x="360" y="372" text-anchor="middle">Un actor team: se queda en «confirmado por máquina». Solo un actor human:</text>
+<text class="s" x="360" y="392" text-anchor="middle">deja una página «revisada por humanos».</text>
+</svg>

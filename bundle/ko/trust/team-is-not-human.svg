@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 406" role="img" aria-labelledby="t d">
+<title id="t">trust tier를 계산하는 방법</title>
+<desc id="d">유효한 verified 이벤트만 셉니다. team: 행위자는 페이지를 machine-confirmed까지 올릴 수 있지만 human-reviewed로는 올릴 수 없으며, 그러려면 human: 행위자가 하나 이상 필요합니다.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0 0L10 5L0 10z" fill="#475569"/>
+</marker>
+</defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+.ln{stroke:#475569;stroke-width:1.5;fill:none}
+</style>
+<rect width="720" height="406" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">trust tier를 계산하는 방법</text>
+
+<!-- step 1 -->
+<rect x="24" y="56" width="672" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="v" x="360" y="80" text-anchor="middle">1단계: 유효한 verified 이벤트만 남김</text>
+<text class="s" x="360" y="102" text-anchor="middle">at이 generated.at보다 이르지 않은 것,</text>
+<text class="s" x="360" y="124" text-anchor="middle">generated가 없으면 모두</text>
+
+<!-- branch -->
+<path class="ln" d="M360 140V158"/>
+<path class="ln" d="M116 158H604"/>
+<path class="ln" d="M116 158V180" marker-end="url(#a)"/>
+<path class="ln" d="M360 158V180" marker-end="url(#a)"/>
+<path class="ln" d="M604 158V180" marker-end="url(#a)"/>
+
+<!-- step 2: conditions -->
+<text class="s" x="24" y="174">2단계</text>
+<rect x="24" y="184" width="184" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="116" y="230" text-anchor="middle">유효한 이벤트 없음</text>
+
+<rect x="224" y="184" width="272" height="84" rx="8" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
+<text x="360" y="208" text-anchor="middle">다른 행위자만 있음:</text>
+<text class="v" x="360" y="230" text-anchor="middle">team:, process:,</text>
+<text x="360" y="252" text-anchor="middle">agent/version, 그 밖의 스킴</text>
+
+<rect x="512" y="184" width="184" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="604" y="219" text-anchor="middle">하나 이상</text>
+<text class="v" x="604" y="241" text-anchor="middle">human:&lt;id&gt;</text>
+
+<path class="ln" d="M116 268V288" marker-end="url(#a)"/>
+<path class="ln" d="M360 268V288" marker-end="url(#a)"/>
+<path class="ln" d="M604 268V288" marker-end="url(#a)"/>
+
+<!-- tiers -->
+<rect x="24" y="292" width="184" height="48" rx="8" fill="#e2e8f0"/>
+<text class="v" x="116" y="321" text-anchor="middle">unverified</text>
+<rect x="224" y="292" width="272" height="48" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text class="v" x="360" y="321" text-anchor="middle">machine-confirmed</text>
+<rect x="512" y="292" width="184" height="48" rx="8" fill="#d1fae5"/>
+<text class="v" x="604" y="321" text-anchor="middle">human-reviewed</text>
+
+<text class="s" x="360" y="372" text-anchor="middle">team: 행위자는 machine-confirmed에서 멈춥니다. human: 행위자만</text>
+<text class="s" x="360" y="392" text-anchor="middle">페이지를 human-reviewed로 만듭니다.</text>
+</svg>

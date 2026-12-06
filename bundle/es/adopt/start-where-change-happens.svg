@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 408" role="img" aria-labelledby="t d">
+<title id="t">Tres maneras de cubrir un código base</title>
+<desc id="d">El seguimiento estricto se aplica solo donde el código está cambiando: allí los documentos detallados emiten una advertencia o bloquean. El resto del código, unos 720 archivos, recibe un resumen general por funcionalidad cuyo desfase solo se lista, y los registros que no siguen al código no se siguen frente a él en absoluto.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
+.ti{font-size:16px;font-weight:600}
+.b{font-weight:600}
+.m{fill:#475569}
+.ar{stroke:#475569;stroke-width:1.5;fill:none}
+</style>
+<rect x="0" y="0" width="720" height="408" rx="12" fill="#f8fafc"/>
+<text class="ti" x="24" y="30">Tres maneras de cubrir un código base</text>
+<text class="m" x="48" y="66">Alcance</text>
+<text class="m" x="288" y="66">Documentos</text>
+<text class="m" x="512" y="66">Si cambia el código vinculado</text>
+<rect x="16" y="84" width="688" height="196" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+<text class="b m" x="32" y="106">Código base, unos 730 archivos</text>
+<rect x="32" y="124" width="208" height="62" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text class="b" x="48" y="155">Área con cambios</text>
+<rect x="272" y="124" width="192" height="62" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text class="" x="288" y="155">Documentos detallados</text>
+<rect x="496" y="124" width="192" height="62" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text class="" x="512" y="155">Advertencia o bloqueo</text>
+<line class="ar" x1="243" y1="155" x2="269" y2="155" marker-end="url(#ah)"/>
+<line class="ar" x1="467" y1="155" x2="493" y2="155" marker-end="url(#ah)"/>
+<rect x="32" y="202" width="208" height="62" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="b" x="48" y="221">Todo el resto del código</text>
+<text class="m" x="48" y="245">≈720 archivos</text>
+<rect x="272" y="202" width="192" height="62" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="" x="288" y="221">Resumen general</text>
+<text class="m" x="288" y="245">uno por funcionalidad</text>
+<rect x="496" y="202" width="192" height="62" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="" x="512" y="233">Se lista como información</text>
+<line class="ar" x1="243" y1="233" x2="269" y2="233" marker-end="url(#ah)"/>
+<line class="ar" x1="467" y1="233" x2="493" y2="233" marker-end="url(#ah)"/>
+<rect x="32" y="300" width="208" height="62" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="b" x="48" y="319">Registros que no</text>
+<text class="b" x="48" y="343">siguen al código</text>
+<rect x="272" y="300" width="192" height="62" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="" x="288" y="331">Bundles corrientes</text>
+<rect x="496" y="300" width="192" height="62" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="" x="512" y="331">Sin vínculo con el código</text>
+<line class="ar" x1="243" y1="331" x2="269" y2="331" marker-end="url(#ah)"/>
+<line class="ar" x1="467" y1="331" x2="493" y2="331" marker-end="url(#ah)"/>
+<text class="m" x="32" y="384">Registros de decisión, guías prácticas, notas de investigación, material de proyectos</text>
+</svg>

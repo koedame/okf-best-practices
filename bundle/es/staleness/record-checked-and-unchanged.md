@@ -1,0 +1,63 @@
+---
+type: Practice
+title: "Registrar las páginas que se revisaron y se dejaron sin cambios"
+description: "Un detector de contenido desactualizado sigue señalando una página después de que alguien decide que no necesita corrección, porque nada de lo que vigila ha cambiado. Conviene llevar un libro de registro de «revisada, sin cambios» con clave en el contenido de la página y de cada dependencia, de modo que la entrada caduque sola cuando cualquiera de los dos cambie."
+tags: [staleness, ledger, review]
+x-okfbp-evidence: anticipated
+x-okfbp-okf-version: "0.3"
+x-okfbp-translation-of: /staleness/record-checked-and-unchanged.md
+x-okfbp-source-sha256: "100d5e81e99adf9be063846c38804f3926e0476bf74f65471ce5e480c6fe72aa"
+---
+
+# Registrar las páginas que se revisaron y se dejaron sin cambios
+
+Cuando alguien que revisa decide que una página señalada sigue siendo correcta, el detector no lo sabe. La página y sus dependencias están exactamente como estaban, así que la misma advertencia vuelve en la ejecución siguiente. Hay que registrar la decisión y atarla al contenido que se revisó, no a una fecha.
+
+## Qué pasó
+
+Lo previmos antes de que pudiera costarnos algo. Nuestro detector de contenido desactualizado señala una página cuando cambia un archivo nombrado en su cuerpo después de la última edición de la página (véase [El contenido desactualizado se puede detectar con el historial, sin hashes en el frontmatter](staleness-from-history.md)). Una evaluación semanal lee las páginas señaladas y responde «sí, hay que corregirla» o «no, sigue siendo correcta» (véase [Una advertencia de contenido desactualizado que acierta una de cada diez veces no debe bloquear](low-precision-means-no-blocking.md)).
+
+Aproximadamente nueve de cada diez advertencias acaban en «no». Un «no» no cambia nada de lo que mira el detector: la página no se edita, así que su referencia no se mueve. Sin un registro, cada «no» se volvería a preguntar la semana siguiente, y el presupuesto semanal de 20 páginas se iría en páginas ya despejadas.
+
+## Qué hicimos
+
+Llevamos un libro de registro en un archivo fuera del bundle. Cada entrada guarda el contenido de la página y de cada dependencia en el momento del «no»:
+
+```json
+{
+  "guides/deploy-release.md": {
+    "page_hash": "3b18e512c0d4",
+    "dependency_hashes": {
+      "tools/release.sh": "a9c04f7e1b22",
+      "settings/release.yaml": "51d2be90f7a6"
+    }
+  }
+}
+```
+
+Una entrada silencia una advertencia solo mientras siga coincidiendo:
+
+```text
+suppressed(P) =
+    ledger has an entry for P
+    and content(P, now) == entry.page_hash
+    and for every dependency D of P: content(D, now) == entry.dependency_hashes[D]
+```
+
+Si la página se edita, o cualquier dependencia vuelve a cambiar, la entrada deja de coincidir y la página puede volver como candidata. Nadie tiene que hacer caducar entradas a mano, y un «no» antiguo no puede ocultar un cambio más reciente.
+
+### Por qué no usar `verified`
+
+La especificación tiene un lugar donde registrar una comprobación: un evento `verified` con `by` y `at` (OKF v0.3 §5.2). Un evento verificado cuenta como vigente cuando su `at` es igual o posterior a `generated.at` (OKF v0.3 §5.3), y `generated.at` marca el último cambio significativo del contenido propio de la página (OKF v0.3 §5.2). Un cambio en una dependencia no mueve ninguno de los dos. Un «revisada» registrado como `verified` seguiría vigente después de que la dependencia volviera a cambiar, que es justo el caso que necesitamos detectar. Por tanto, el registro tiene que tener como clave el contenido de las dependencias, y eso no cabe en el frontmatter.
+
+## Qué costó y cuándo no conviene
+
+El libro de registro es estado de la herramienta fuera del bundle. Un consumidor que lea solo el bundle no ve qué páginas se revisaron. Para nosotros fue aceptable, porque el libro solo decide qué lee la evaluación semanal.
+
+Las páginas que nombran un archivo que cambia todo el tiempo vuelven después de cada cambio, haya libro de registro o no. Para esas páginas, la evaluación tiene una tercera opción además de «corregir» y «dejar»: reescribir la página para que nombre menos archivos, de modo que deje de depender de algo que no necesita seguir.
+
+No hace falta un libro de registro si el detector es lo bastante preciso como para que la mayoría de las advertencias lleven a una corrección. Entonces el libro registraría sobre todo excepciones, y un comentario breve en la incidencia puede bastar.
+
+## Cómo lo sabemos
+
+Esto es `anticipated`. Diseñamos el libro de registro dentro de la evaluación semanal desde la primera semana, así que nunca funcionamos sin él y no podemos contar las advertencias repetidas que evitó. La proporción de respuestas «no» que se habrían repetido sale de nuestra muestra de precisión: aproximadamente el 10 % de las advertencias necesitó una corrección, así que aproximadamente el 90 % se habría vuelto a preguntar.
