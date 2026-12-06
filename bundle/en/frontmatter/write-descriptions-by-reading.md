@@ -60,6 +60,24 @@ We also gave an LLM reader an index of 90 of these pages and 15 questions, each 
 
 With titles, the reader found every page whatever the description said: our titles were written by hand and carried the lookup. Without titles, the converter sentences lost a few answers. The first-sentence index missed the same question all three times. That page is a decision to isolate a machine kept at someone else's home, and its first sentence says only why the machine was placed there. The test is small, the questions were written by someone who had seen the descriptions, and the reader was a model, so the numbers show a direction, not a size.
 
+## What happened in bundles where descriptions were filled in bulk
+
+The rule held in the bundle described above. It did not hold in about 20 bundles we keep for separate projects, most of which a script created in one pass. Counted afterwards:
+
+| Where | What was filled mechanically | What it says |
+|---|---|---|
+| Root index of 16 of 21 bundles | The same default sentence from the tool's template | That the bundle holds requirements, designs and test designs with trace links. Several of these bundles hold none of those, and their documents are written in another language. |
+| 25 notes in six small bundles, extracted from task records | One fill-in-the-blanks sentence | Which task records the items came from and that nobody reviewed them. The title was "Task records:" and a topic. |
+| About 640 requirements in one bundle, moved in from tables | One sentence pattern | Which table row the requirement came from and the date of the move. Nothing about the requirement. |
+
+The root description is the sentence an agent reads to choose between bundles (OKF v0.3 §8.1). With 16 bundles sharing it, only their titles tell them apart.
+
+The same bulk move also generated titles. Each title was the start of the requirement's text, cut off at a fixed length. About 200 ended mid-sentence with "…", and in 5 the cut fell inside a Markdown link. Our tool reuses a title as the link text in the index and in generated sections of other documents, so those links nested and broke. Five lines in the requirements index were left in a form that does not read as a link to the page, and the checker reported 8 broken links in the generated sections. It does not check index lines, so the index lines went unreported. At the time we counted, they were not fixed.
+
+That move had a reason to be done in bulk: the documents had to leave another repository on the same day. Its script checked that every line of the source tables landed in exactly one document, and copied the other documents, about 200, byte for byte. Nothing in the body was lost, as far as that check reaches. What went wrong was what the move created, not what it copied: descriptions, titles and about 840 relative links that broke when paths changed. The links were repaired five days later in one commit across about 500 documents.
+
+A description can also go stale in the other direction. When we retired a wiki that held copies of some pages, a bulk edit rewrote those pages' descriptions to say the wiki was disabled and the bundle was the only copy. One page's body still told the reader to upload a new diagram to the wiki, with the command to do it. The description and the body now say opposite things. See [frontmatter-only commits hide stale pages](frontmatter-only-commits-hide-stale-pages.md).
+
 ## What it costs, and when not to do it
 
 It is slower. Every page has to be opened and understood before it can join the bundle, and a large migration takes as long as reading every page. We did not time it.
@@ -73,3 +91,5 @@ The rule itself is reasoned. We set it before migrating, based on what the speci
 These parts we measured afterwards. From the history of the move, we counted the descriptions we wrote and compared them with the first prose sentence of each page as it was before the move, for about 360 pages, with two converters: one that takes the first sentence as it is, and one that skips the status section; five records were compared by hand. The lookup test ran 18 times: three index versions, two layouts, three runs each, 15 questions each. A different set of pages, different titles or a human reader could change all of these numbers.
 
 The central claim, that descriptions nobody read mislead readers enough to make an index untrustworthy, is still reasoned. When our titles were present, the converter descriptions did not mislead the reader in our test. We have no count of real readers sent to the wrong page. If you test this on your own pages, use an index whose titles are weak or generated too. Judge by how often the index sends a reader to the wrong page, not by how fluent the sentences look.
+
+For the project bundles, we counted at one point in time: root index descriptions across all 21 bundles, compared as text; descriptions in one bundle that match the move's sentence pattern; titles that end in "…"; and the checker's broken-link findings. We confirmed with a CommonMark parser that one of the 5 index lines fails as a link; the other four have the same shape and were not parsed. We did not count readers misled by any of these.

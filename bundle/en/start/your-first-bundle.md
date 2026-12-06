@@ -19,6 +19,8 @@ This is `experienced`. The steps and rules come from migrating about 360 pages a
 
 One directory becomes one bundle. Choose one people already use, such as a folder of how-to pages or design records. Do not move or rename files: other pages, scripts and links point to those paths. Add frontmatter and index lines, and leave the file layout alone. See [Migrate one directory at a time](../adopt/migrate-one-directory-at-a-time.md) and [Keep paths stable](../adopt/keep-paths-stable.md).
 
+If your project is new and there is no directory to move, this step does not apply. The rest of the steps still do, but a bundle written from nothing fills quickly with pages that nothing checks yet. See [Start a bundle from nothing as a marked draft, and turn every check on when code and tests arrive](starting-from-nothing.md).
+
 Pages you have not converted yet can stay where they are. A `.md` file without `type` is not a concept, and consumers skip it (OKF v0.3 §3.2). See [Mixed bundles are valid](../adopt/mixed-bundles-are-valid.md).
 
 ## Step 2: Write the root index
@@ -72,6 +74,8 @@ Each entry is `* [Title](url) - description`, and it should carry the concept's 
 - **Update** Converted the onboarding pages to OKF concepts.
 ```
 
+This step is optional in the specification, and our own use of it is narrow. Our bundle of design pages keeps a log. About 20 bundles we keep for separate projects never started one; their structural changes are recorded only in commit messages, and we found no record of a problem caused by that. If every reader of your bundle also reads its version-control history, you can skip this step and add a log later.
+
 ## Step 6: Check it
 
 Run the validator published in the specification repository, then a check of your own rules. The validator confirms conformance. It does not know your rules. See [The official validator is a floor](../checks/the-official-validator-is-a-floor.md).
@@ -83,6 +87,8 @@ Run the validator published in the specification repository, then a check of you
 3. **Every concept is reachable from an index, and the check prints the missing line.** See [Every concept reachable from an index](../index-and-log/every-concept-reachable-from-an-index.md).
 4. **Choose your extension prefix now.** The specification asks for `x-<producer>-<name>` (OKF v0.3 §4.1). We renamed ours two days after we first used it, and the rename touched 18 files in that bundle (17 pages and its log), two decision records elsewhere, and the checker and its test. See [Choose your prefix early](../extensions/choose-your-prefix-early.md).
 5. **Enforce the rules with a check, not a written rule.** Run it in your tests and before changes merge. A written rule is not read every time. See [Enforce with checks, not prose](../checks/enforce-with-checks-not-prose.md).
+
+We adopted these rules while migrating pages that already existed. One project bundle that started with no code and no tests did it differently: it began in a mode that relaxed its checks, and turned every rule on about 22 hours later, once its code and test results were linked and the checks reported no warnings. A new bundle has little for some rules to check at first; see [Start a bundle from nothing as a marked draft, and turn every check on when code and tests arrive](starting-from-nothing.md).
 
 A rules file for a checker can be this small:
 
@@ -110,3 +116,5 @@ Each page you add costs one index line, and the checker is code you maintain. If
 This is `experienced`. Rules 1, 3 and 5 were part of our decision to adopt OKF and ran through the whole migration. The index check prints the line to add, because agents writing pages forgot index entries and wrote paths the wrong way. Rule 4 is the one we paid for: we renamed our extension prefix after it was in use. Counted from the commit, the rename changed about 35 lines in 22 files: 17 pages in the bundle, the bundle's log, two decision records that named it, and two code files.
 
 This part we also measured: we built the example bundle from Step 2 and Step 3 (a root index, two pages, a log) and ran the official validator and the concept-listing script published with the specification. The validator reported 0 errors and 0 warnings, and the script listed both pages with their types. That shows the examples conform; it does not show that the five rules are the right ones, which stays `experienced`. We have not measured the time a first bundle takes.
+
+Later we counted about 20 bundles kept for separate projects. Two parts of this page did not hold for all of them. Step 1 assumes a directory to move; three of those projects were new, had none, and wrote their bundles from nothing. Step 5 was skipped everywhere: none of those bundles has a `log.md`. The steps above are still the ones we followed for our main bundle.

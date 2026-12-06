@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: Write the log line in the same change that alters the structure
-description: Keep log.md as one prose line per structural change, under date headings with the newest first, and write the line in the change itself. We put it at the end of the change checklist, and a check rejects frontmatter and out-of-order headings. Writing the line in the same change did not put it under the right date, and only 29% of our entries landed under the heading for the day they were written.
+description: Keep log.md as one prose line per structural change, under date headings with the newest first, and write the line in the change itself. We put it at the end of the change checklist, and a check rejects frontmatter and out-of-order headings. Writing the line in the same change did not put it under the right date, and only 29% of our entries landed under the heading for the day they were written. None of the about 20 project bundles we also counted kept a log; their changes are recorded only in commits.
 tags: [log, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
@@ -10,6 +10,8 @@ x-okfbp-okf-version: "0.3"
 # Write the log line in the same change that alters the structure
 
 A `log.md` tells a reader what changed in a bundle and when, without reading version-control history. We write one line per structural change, in the same change that makes it. We measured how well we followed the rule. We did, but it did not keep the dates right on its own.
+
+This practice belongs to one bundle, our bundle of design pages. About 20 other bundles that we keep for separate projects have no `log.md` at all, and we found no record of a problem caused by that.
 
 ## What the specification says
 
@@ -69,6 +71,22 @@ In the first few days most entries went under the right heading. After the ninth
 
 Writing in the same change gives the writer the date. It does not make them open a heading for it. If the dates matter, check them: for example, reject a change that adds an entry anywhere other than under the heading for the day of that change. We have not built that check yet.
 
+## Our project bundles kept no log
+
+We later counted about 20 bundles that we keep for separate projects, with the same traceability tool. The largest has about 1,400 documents and twelve have 4 to 11 each. None of them has a `log.md`.
+
+Their record of change is elsewhere:
+
+- **Commits.** Structural changes appear only in commit messages. In one bundle the roadmap was rewritten twice on one day, touching 29 and 39 files, and 58 files were renamed in one commit; nothing outside the history records either. In another, about 1,000 documents moved in from other repositories, about 840 broken links were repaired in one commit across about 500 documents, and a second copy of the pages in a wiki was retired. Each of these is recorded only in a commit message that names the task.
+- **Recheck records.** When a document is confirmed again after something it depends on changed, our tool writes a short file that says why. One bundle of about 210 documents has about 200 of these files and about 260 commits, and no log.
+- **Comments in the configuration.** One bundle started in a mode that relaxed its checks and left it about 22 hours later. The reason is a comment in its configuration file and a commit message.
+
+We looked for trouble caused by the missing logs in the commit messages and the documents, and found none recorded. We did not ask readers, so this does not show that a log would not have helped them.
+
+One project's product is itself a bundle, separate from its project bundle, and that one does keep a log of about 90 lines. When it moved to OKF v0.3, the log entry in the same change recorded which breaking changes applied and what the validator reported.
+
+If your bundle lives in a repository that every reader also uses, the history may be enough, as it was for these bundles. The cost is that a reader has to separate structural changes from routine ones in the history; in most of these bundles, automatic tool updates make up most of the commits. See [log noise](log-noise.md).
+
 ## What it costs, and when not to do it
 
 One line per structural change. The cost rises when many changes are mechanical. In our log, about a quarter of the entries recorded a fingerprint refresh with no change in content; see [log noise](log-noise.md).
@@ -87,3 +105,5 @@ Two parts we did measure, on one log kept by a small team (about 280 entries ove
 We also ran both checks once on copies of the log: frontmatter added at the top (both reject it), and an entry appended at the end of the file under the oldest heading (neither reports it).
 
 The shares depend on how a team adds entries. A team whose tooling inserts the heading for them may not see this at all.
+
+For the project bundles we counted, in the files of about 20 bundles at one point in time, whether a `log.md` exists at any level (none did), and read the non-automatic commit messages of the larger ones for structural changes. Whether a log was missed is from those messages and the documents only; we did not survey readers.

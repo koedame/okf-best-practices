@@ -72,6 +72,10 @@ Every other bundle carries `type`, `title` and `description`, and no trust field
 - Pages without hashes cannot be checked on their own. If you hand a single page to another organization or tool that has no access to your history, it carries no evidence of freshness. If that need appears, add `sources` with a hash to those pages.
 - If your pages are not kept in version control, history cannot replace the fields, and the comparison above does not apply.
 
+Putting the fields everywhere also has a cost that arrives later: they are hard to take off. One project bundle gives every one of its about 210 documents a content hash, and 156 of them `sources`. Most of those sources pointed at files in another repository. The files were then moved out of that repository and into the bundle, and the sources were left as they were. Now 147 of 160 sources point at files that no longer exist, and the bundle's checker does not report them. The bundle's own rules keep them on purpose: removing them would mark about 310 links to those documents for re-check. The fields stay because removing them is expensive, not because anything uses them.
+
 ## How we know
 
-Measured, once: one replay of about 2,200 commits over about five months, about 215 pages, and a random sample of 40 warnings. The pages followed OKF v0.2 at the time. The design bundle's rules are experienced: they have been in force since, and the test fails when a listed file changes. Your numbers will depend on how many of your pages restate files that change often.
+Measured, once: one replay of about 2,200 commits over about five months, about 215 pages, and a random sample of 40 warnings. The pages followed OKF v0.2 at the time. The design bundle's rules are experienced: they have been in force since, and the test fails when a listed file changes. The project bundle with dead sources was counted once, by resolving every `resource` value in it, about 12 days after it was created. A second, larger project bundle shows the same pattern: about 800 of its documents carry `sources`, and about 640 of those sources point at files that were removed from another repository, and the parts that still catch changes are its typed links and seven entries that watch documents still kept elsewhere.
+
+Your numbers will depend on how many of your pages restate files that change often.

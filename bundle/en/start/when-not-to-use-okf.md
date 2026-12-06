@@ -23,6 +23,14 @@ The implication: if your readers mostly ask questions that grep, a site search, 
 
 The index is where OKF paid off for us: one line per page, with a description, readable without opening any page. That pays more as the number of pages grows. With a dozen pages, a list in a README does the same job, and the fixed costs do not shrink with the page count: frontmatter on every page, a type vocabulary to agree on, and a checker to keep running. See [Benefits and costs](benefits-and-costs.md).
 
+We later saw this in twelve small bundles that we keep for separate projects, each with 4 to 11 documents. Across all twelve, 89% to 96% of each bundle's commits were automatic tool updates. In six of them, the tool's configuration file alone was about 86 lines, 12% to 50% of the lines of all the bundle's documents together. In the other six, the trace report our tool generates was about 4 to 7 times the size of the documents it described. None of these costs shrank with the page count. See [log noise](../index-and-log/log-noise.md).
+
+## Our checks did not say when a bundle was not needed
+
+Another of our project bundles fits this page closely: 18 notes, one decision record and one security record, no trace links between documents, and no test designs. Its documents are not linked to the code, so the parts of the tool that follow code and tests have nothing to follow. The project's own domain knowledge, about 430 entries, stayed in its repository in a format of its own, outside the bundle. The bundle became a place for notes.
+
+The tool's health report for that bundle said there was no advice and that the shape looked sustainable. Our checker reported no errors; its one warning was that 40 test files were not tied to any test design. None of these checks is built to say "you do not need this", and none did. Whether a bundle is worth keeping is a judgment a person has to make from what the bundle is used for.
+
 ## Nobody reads the index
 
 If no person opens the index, and your agents are handed files by search or by a fixed list instead of reading the index first, the main return is gone. The index still grows with every page you add. See [Indexes grow](../index-and-log/indexes-grow.md).
@@ -45,3 +53,5 @@ Inside a bundle you adopt, not every field belongs on every page. When we put so
 ## How we know
 
 This page is `reasoned`. Each case follows from what OKF returned and cost in our use, or from the specification text, cited by section. We did not test OKF against a small documentation set or against a team that never reads its index. One cost we did count: in our migration, a page with no frontmatter gained typically 5 lines and a page that already had frontmatter gained 3, plus one line in an index, and about 340 Markdown files that a tool reads or writes in a fixed form had to be excluded through a table of 7 entries. Those per-page costs are the same for a set of a dozen pages; we did not separate the size of the checker from the other checks it runs. The cases above stay `reasoned`. The measurements behind the first section, one run of 24 questions, are on the pages it links to.
+
+For small sets we now have observations, not a test. We counted twelve project bundles with 4 to 11 documents each, at one point in time: configuration lines, the share of commits that were automatic tool updates, and the size of generated reports. For one more bundle, of 20 documents, we read the tool's health report and checker output. We did not compare these bundles with the same projects without OKF, and we have no record of whether anyone read their indexes, so the page stays `reasoned`.

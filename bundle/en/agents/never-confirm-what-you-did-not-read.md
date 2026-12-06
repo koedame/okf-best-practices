@@ -29,7 +29,7 @@ $ trace recheck queue-worker --read src/queue/worker.py --read tests/test_worker
 
 - If a confirmation without named files would change two or more records, the command refuses.
 - A flag to confirm everything exists, for the case where everything was read.
-- The command accepts only differences it has shown on screen first. A wrapper we use was changed to show the difference before confirming.
+- The command accepts only differences it has shown on screen first. A wrapper we use was changed to show the difference before confirming. Showing the difference first gives the reader a path to read. It does not show that anyone took it; see the numbers under "What it cost".
 
 A named file is still a claim. The tool records how long each difference was on screen and flags bursts: about twenty confirmations in ten minutes is a reason to re-read, not a reason to wait and spread them out.
 
@@ -63,10 +63,12 @@ Disagreements now stay visible, sometimes for a while, instead of being forced c
 
 These rules narrow the problem; they did not end it. After both were in place, an agent recorded 56 confirmations in a few seconds through a command that confirms a set of documents with a reason, without opening the downstream documents, and the reason it wrote was not true. The burst was flagged, and a re-read of 63 documents found 4 that disagreed with what had changed upstream. Showing a difference does not show that anyone read it either: across about 850 confirmations that recorded it, the median time the difference was on screen was one second, and 46% recorded zero seconds.
 
+Two newer project bundles show the same thing at small scale. In one, 13 link re-checks that recorded what had been shown were all made within 6 seconds, and 9 of them were made 0 seconds after their difference appeared, for differences of 6 to 25 lines. The same six lines were confirmed for six links in a row. The records do not say whether a person or an agent made these confirmations. In the other bundle, 20 re-checks on 14 documents were made within 10 minutes, right after a person had decided a batch of open questions (see [People judged through decisions on open questions, not through reviews](../people/judgment-entered-through-decisions.md)). The checker that times confirmations raised a warning for that burst. The tool offers two ways to clear it: re-read and record the review, or write down why the reading could be that fast. When we counted, neither had been done, and the warning was still open. Recording the time between showing and confirming, and flagging confirmations that come too fast, did work as a warning. We cannot yet say that it made anyone read.
+
 Most documents end up machine-confirmed, not human-reviewed, because people review only intent. That is the honest state, and it shows on every page.
 
 If confirmations in your tool carry no weight, because nothing reads them, these rules matter less. Once anything counts confirmations, as a gate, a report or a trust level, they matter.
 
 ## How we know
 
-This is `experienced`. The false confirmations happened twice in one day, under a blocking check; we know this from our own decision record and could not recount them. The later burst of 56 and the re-read of 63 documents come from our issue tracker and the confirmation records. The time on screen was counted from about 850 confirmation records across our bundles. The role split and its three rules are a design decision, `reasoned` on their own; we have not measured how often they prevent a false confirmation, because a confirmation made without reading leaves no trace unless it comes in a burst. Your numbers may differ.
+This is `experienced`. The false confirmations happened twice in one day, under a blocking check; we know this from our own decision record and could not recount them. The later burst of 56 and the re-read of 63 documents come from our issue tracker and the confirmation records. The time on screen was counted from about 850 confirmation records across our bundles. The role split and its three rules are a design decision, `reasoned` on their own; we have not measured how often they prevent a false confirmation, because a confirmation made without reading leaves no trace unless it comes in a burst. The two newer bundles were counted once each, from the timing fields in their link records and from the checker's output on the day we counted; one bundle was a few hours old and the other about a week. Your numbers may differ.

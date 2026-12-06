@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: Record a human confirmation only when that person checked that document
-description: "A human: verification raises a concept to human-reviewed, and any tool can write one. Write it only when the named person has looked at that document in that session; sign everything else with a team or process name, and accept that it stays machine-confirmed."
+description: "A human: verification raises a concept to human-reviewed, and any tool can write one. Write it only when the named person has looked at that document in that session; sign everything else with a non-human name, such as one team name or the tool and model that did the work, and accept that it stays machine-confirmed."
 tags: [trust, verification, people, agents]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
@@ -41,6 +41,8 @@ verified:
     at: "<date-time of the check>"
 ```
 
+One project bundle went the other way, on purpose. For its first two days it signed with the team name; after that it signed each document with the name of the model that wrote it. Of its about 210 documents, 65% now name a model, 17% the team, 9% an independent reviewing agent, and 18 documents a person. When the owner left a decision on an open question to an agent, the decision was recorded under that model's name (13 of 38 questions). That bundle can tell, document by document, whether a person, which model, or a separate reviewer wrote it. One team name cannot. Both keep `human:` for people, and that is the part of the rule that matters: choose one convention per bundle and write it down.
+
 We expected this to keep most of our bundles at machine-confirmed, the honest tier for work that a checker and an author have looked at. In practice we rarely record a `verified` event at all. Of about 3,100 concepts in our main repository, 9 are human-reviewed, none is machine-confirmed, and the rest are unverified. That is honest too: nothing claims a check that was not recorded.
 
 **A `human:` line only for a real look.** Each reviewer has one fixed id, and we write it only when that reviewer, in the current conversation, named the document and reviewed it. Not "the reviewer approved the pull request that touched it". Not "the reviewer said the whole set looked fine".
@@ -52,6 +54,8 @@ verified:
   - by: "human:alex"
     at: "<date-time of the review>"   # alex read this document and said so
 ```
+
+**A person's decision, typed by an agent.** One case the rule does not settle. In another bundle, the owner decided an open question in conversation, and an agent wrote it into the bundle. The agent's commit changed the question's `generated.by` from the team name to `human:owner` and recorded the decision as made by `human:owner`. The decision was the owner's; the keystrokes were the agent's. It is the only document in that bundle that names a person. No `verified` event was written, so its tier stayed unverified. We have not decided whether `generated.by` should name the person whose content it is or the one who typed it. A separate field for who decided keeps the person's name without making the page look reviewed.
 
 Our first human confirmation was a reviewer reading the traceability tool's own requirements and specifications and recording that. It covered 22 documents in one sitting. It is still a self-declaration: the format records it, and only the reviewer knows it happened.
 
@@ -70,3 +74,5 @@ If nobody downstream reads trust tiers, you can skip `verified` entirely; every 
 ## How we know
 
 Reasoned, from the specification's rules for actors and trust tiers (OKF v0.3 §5.2, §5.3, §7) and from two incidents in which an agent marked unread files as confirmed under pressure. The rule has been in place since shortly after we adopted the format; we have not measured what fraction of `human:` lines would have been wrong without it. What we did count is how the tiers look in our bundles: about 3,100 concepts with 9 human-reviewed and none machine-confirmed, and, in the traceability tool's bundle, 40 human reviews demoted by edits in about a week. Those counts describe our bundles, not the effect of the rule. Your numbers may differ.
+
+From the bundles of other projects we counted the `generated.by` value of every document in two of them, once. In the one that switched to model names, about 210 documents, we also read the dates on which each name was used. In the other, we read the one commit in which an agent wrote `human:owner`. We did not measure whether model names helped anyone find a problem faster.

@@ -1,15 +1,15 @@
 ---
 type: Practice
-title: Document where change happens first, then cover the rest coarsely
-description: Do not try to write detailed documents for a whole codebase at once. Add detailed documents where code is changing, cover the rest with coarse overviews whose drift is listed rather than flagged, and leave records that do not follow code out of the code-tracking bundle.
+title: In an existing codebase, document where change happens first, then cover the rest coarsely
+description: Add detailed documents where code is changing, cover the rest with coarse overviews whose drift is listed rather than flagged, and leave records that do not follow code out of the code-tracking bundle. Twelve small bundles that started from what there was to copy instead gained 0 detailed documents while their code moved.
 tags: [adoption, scope, traceability]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Document where change happens first, then cover the rest coarsely
+# In an existing codebase, document where change happens first, then cover the rest coarsely
 
-When you start tying documents to code, write detailed documents only where the code is changing. Cover everything else with coarse overview documents that do not ask for a review every time their code moves. Leave out documents that were never meant to follow code.
+When you start tying documents to an existing codebase, write detailed documents only where the code is changing. Cover everything else with coarse overview documents that do not ask for a review every time their code moves. Leave out documents that were never meant to follow code. A new project with no code yet is a different case: there, writing the documents first and tying every file as it appears has worked.
 
 ## What happened
 
@@ -49,13 +49,23 @@ We also considered and rejected:
 | Cover everything coarsely and review on every change | Documents stay fresh, but about half of all tasks pay for a review |
 | Document only the about 170 core files | Nothing records which document covers the remaining about 550 files |
 
+## What other bundles did
+
+We later looked at about 20 project bundles that use the same traceability tool. Three patterns stand out.
+
+**Documents placed where there was something to copy.** Twelve small bundles (4 to 11 documents each) were created in one batch. Their documents sit where source material existed: records pulled out of tickets, copied wiki pages, legal and security notes. None of them holds a requirement, design or test design, and no document names a code file. After the bundles were created, the code in those repositories moved on by about 70 commits in total, and not one detailed document was added. The documents that kept up were single lines in records: security check records written by a tool, and a few legal and security lines edited in the same task as the code change, between 0.3 and 11 minutes after the code commit. What that left behind is on [Bundles filled from what there was to copy froze on the day they were created](bundles-that-froze-on-day-one.md).
+
+**A new project that wrote the documents first.** One project created its bundle 9 minutes before the first commit in its code repository. In the first 7 days it wrote about 210 documents, from needs and requirements down to test designs, and tied each code file to a document as it appeared: today 52 of 52 code files are tied. It paid for writing ahead of the code. Seven of its open questions are of the form "change the document to match code that is already merged or released", and its checker lists 6 documents whose last confirmation came after the code they describe changed. There was no existing code to cover coarsely, so the two-step order above did not apply.
+
+**Records that do not follow code, kept in the code-tracking bundle anyway.** Two bundles went against the last rule. One moved its wiki pages, legal and security notes and planning notes into its code-tracking bundle, which now holds 12 such records among 92 documents. In the other, all 20 documents are records of that kind, with no links to code and no test designs, and the tool's health report calls its shape sustainable. We found no harm in the first bundle. In the second, 8 of the 10 records written from tickets were never touched after the day they were created, and no check looks at them.
+
 ## What it cost, and when not to do this
 
 - **Overviews go stale in detail.** No check stops them from drifting. Anyone reading one must confirm details in the code.
 - **Coverage looks better than it is.** Every file belongs to some document, but most documents are coarse. Mark them so, and make reports show coarse and detailed coverage separately.
 - **Two rules to explain.** Contributors need to know which documents block and which only inform.
 
-If your codebase is small or rarely changes, document it in detail once and skip the coarse layer. How to treat drift warnings on coarse documents is on [Coarse documents, coarse alerts](../staleness/coarse-documents-coarse-alerts.md).
+If your codebase is small or rarely changes, document it in detail once and skip the coarse layer. If the project is new and has no code yet, you can write requirements and designs first and tie each file as it is created, but expect to rewrite parts of them to match the code that ships. If you are filling a bundle from tickets or a wiki, do not count that as documenting where change happens: the source decides where those documents land, not the code. How to treat drift warnings on coarse documents is on [Coarse documents, coarse alerts](../staleness/coarse-documents-coarse-alerts.md).
 
 ## How we know
 
@@ -66,3 +76,5 @@ We chose this before documenting the codebase and never ran the all-detailed alt
 - **Result in use.** In the about two weeks after the decision, about 1,150 tasks: 55.4% changed code, and 10.8% touched a strictly tracked file.
 
 So the all-detailed design would have asked for a review on about half of all tasks, not on almost every task as we first expected, and 6.6 times as often as the design we chose. This counts tasks that would raise a finding, not the time a review takes. The code scope and the strict file list are the ones in force on the day of the decision, the numbers come from one repository with a small team and many parallel agent tasks, and a slower-moving codebase will show lower rates. The file counts in "What happened" come from the same history.
+
+The other bundles were counted from their files and history, about a week after most of them were created. For the twelve small bundles: document types, documents that name code files (0), documents added after the first day (0), and code commits in their repositories since the bundles were created, from local copies that were not refreshed. For the new project: documents per day, code files tied to documents, and the titles of its open questions. For the two bundles with records that do not follow code: document types and how many commits touched each document after it was created. Pairs of code and document changes were matched by hand from commit messages, so only the pairs we found are counted.

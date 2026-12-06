@@ -65,6 +65,10 @@ We wrote down when to reconsider the rejected options, so nobody proposes them a
 
 Even then, the plan is to keep Markdown as the source and add a database only as an index that can be thrown away.
 
+## A later measurement on the same bundle
+
+Later, with the bundle at about 1,400 documents, we timed the tool again: lint took 12.0 to 12.9 seconds in three runs, and the status command 13.1 seconds in two. The machine was busy at the time, with a load average between 7 and 24 on 16 cores. We have not looked for the cause, so these numbers neither confirm nor overturn the finding above. They are past the line we wrote down for reconsidering, a lint run over 3 seconds with results cached, so the question is open again for this bundle.
+
 ## How we know
 
-Measured once, on one bundle of about 1,300 documents, on a 16-core machine under load from other jobs. Run times varied between 2.5 and 5.3 seconds for the same command, so small differences are noise. The correctness comparison used 200,000 random inputs. Profile your own tool before you choose a fix; the cause may be different.
+Measured once, on one bundle of about 1,300 documents, on a 16-core machine under load from other jobs. Run times varied between 2.5 and 5.3 seconds for the same command, so small differences are noise. The correctness comparison used 200,000 random inputs. The later timing is five runs on the same bundle at about 1,400 documents, on the same kind of busy machine, with no profiling. Profile your own tool before you choose a fix; the cause may be different.

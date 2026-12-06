@@ -69,6 +69,18 @@ You do not need this if you create documents a few at a time, or if your tool ne
 
 The same pattern can hide in a migration script that converts existing pages to OKF. Check that it does not rebuild indexes or reload the bundle after each page. For a migration you also need people to read each page and write its description, which no speed-up replaces. See [migrate one directory at a time](../adopt/migrate-one-directory-at-a-time.md).
 
+## Bulk creation in our project bundles
+
+Bulk creation was not rare in the about 20 bundles we keep for separate projects. Three examples:
+
+| Bundle | What was created | How fast |
+|---|---|---|
+| A new project, written from nothing | 84 documents in three commits | 13 minutes after the bundle was created |
+| A new project, written before its code | about 210 documents | all within the first 7 days, 84 of them in the first bulk commit |
+| A project moved from two other repositories | about 1,000 documents | one run of a one-off script, in one evening |
+
+We did not time the tool in these cases, so they say nothing about the speed-up on this page. They show where the next cost appeared. In the first case, the writer did not rebuild the indexes and generated sections after the bulk commits. A check on the main branch failed and blocked an unrelated change from merging until the rebuild, which touched 83 documents. In the third bundle, indexes and generated sections later fell behind twice and were caught up in commits of 10 and 42 documents. Whatever writes documents in bulk, a person, an agent or a command, has to rebuild the indexes in the same change.
+
 ## How we know
 
-Measured on one test bundle of about 1,900 documents and about 4,800 source files: batch creation before and after the change, and lint, status, health and build after it. The "about an hour" figure is from the slow run; we did not repeat it. The regression test is part of the tool's test suite. For a different cause of slowness at a similar size, see [recomputation, not reading](recomputation-not-reading.md).
+Measured on one test bundle of about 1,900 documents and about 4,800 source files: batch creation before and after the change, and lint, status, health and build after it. The "about an hour" figure is from the slow run; we did not repeat it. The regression test is part of the tool's test suite. The project bundles were counted from their history at one point in time: documents per commit and per day; the tool was not timed. For a different cause of slowness at a similar size, see [recomputation, not reading](recomputation-not-reading.md).

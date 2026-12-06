@@ -59,6 +59,13 @@ skip_this_run(project) if any of:
 
 **One issue per project, all kinds together, and not too often.** A project gets at most one open warning issue, covering every kind of warning. A new one is filed only when no warning issue is open and at least seven days have passed since the last one.
 
+## The same filter let errors through
+
+The job files issues for warnings only. Errors, which are more serious, never become issues. In our main bundle that was fine, because the test suite runs the checker there and an error turns the build red. The job also covers project bundles that no test checks, and there nothing picked errors up.
+
+In one small project bundle, a hand edit to a security record landed without a fresh hash, and the checker has reported it as an error since. More than three days later it had produced no issue and no failing test. In another small bundle, an error of the same kind had stood for about seven and a half days.
+If a job turns checker findings into issues, decide what happens to errors in every place it runs, not only in the bundle where tests already catch them. See [Someone must read the result](../checks/someone-must-read-the-result.md).
+
 ## What it costs, and when not to file at all
 
 - **Warnings wait longer.** A real problem can sit for up to a week, or longer while a project stays active. For warnings that predict breakage, a week is too slow; make those a failing check instead (see [enforce with checks, not prose](../checks/enforce-with-checks-not-prose.md)).
@@ -70,3 +77,5 @@ Consider not filing issues for warnings at all. If the warnings are shown where 
 ## How we know
 
 Measured: we counted 50 warning issues from one issue tracker, across five projects over about five days, and classified each by the comment it was closed with. We read every comment and corrected two that our first pattern had put in the wrong group. Issues filed during a discussion of a decision, the second situation above, cannot be told apart in the records, so that part is experienced. We did not measure how much time the unwanted issues cost, or how the rules perform now. Your numbers may differ.
+
+The errors that slipped through were found later, once, by running the checker on project bundles and replaying the commits that changed their documents. That the job skips errors comes from reading its code, which selects findings whose severity is a warning. We did not open the issue tracker to confirm that no issue was filed; the commits and the bundles carry no mention of one.

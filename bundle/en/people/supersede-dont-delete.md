@@ -54,6 +54,8 @@ The new record names, in its own status section, exactly which earlier decision 
 
 The same idea applies to any concept, not only decisions. When you move or delete a concept, the specification says to leave a short deprecated concept at the old path (OKF v0.3 §5.4), so links that point there still land somewhere that explains what happened.
 
+Test records follow the same idea. In one project with a physical device, a fix was meant to make the device easier to find on the network, and the before-and-after test on the device showed no improvement. The run was recorded as a fail and kept. The cause was written down, the fix was taken out, and the next version's passing run was recorded beside the failed one. Anyone reading the test records sees what was tried, why it failed and what replaced it. See [Record who set up, ran and judged each test on a physical device](../trust/record-who-judged-a-physical-test.md).
+
 ## Why not delete
 
 - **The reasoning stays readable.** The old record says what was known and assumed when it was decided. If it also lists what was not verified, a reader can see which assumption later failed (see [give every decision record a section for what you did not verify](write-down-what-you-did-not-verify.md)).

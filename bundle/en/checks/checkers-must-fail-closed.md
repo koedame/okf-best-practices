@@ -56,6 +56,10 @@ The fix: `-h` and `--help` print usage and exit 0. An unknown command, or the wr
 
 The fix is narrower than it sounds. When we tried it later, `stamp --some-unknown-flag` was still read as a page name. It did not pass: the command said no such page exists and exited 1. But the flag was again taken as data, which is the mistake the fix was meant to remove.
 
+## Where this page stops
+
+Failing closed covers a checker that cannot do its job. It does not cover a checker that runs, finds an error and reports it, while nothing reads the report. In about 20 project bundles next to our main bundle, the checker ran and printed errors, and an error still sat for more than three days in one bundle and about seven and a half days in another, because no test, issue or upgrade gate looked at those bundles' errors. That is a different failure with a different fix: see [Someone must read the result](someone-must-read-the-result.md).
+
 ## What it costs, and when not to do it
 
 - **Every dependency becomes a way to block work.** If the traceability tool breaks, nobody can land changes until it is fixed. We accept that for design pages, because silently passing there means configuration drifts away from its documentation without anyone seeing it.
@@ -68,3 +72,5 @@ Fail closed where a false "pass" is costly and the checker sits on a path that p
 This is a design rule, reasoned from the specification's handling of uninterpretable values and from what a silent pass would cost. We made the rule when we moved our design pages onto the traceability tool's fingerprints; we did not first see a silent pass happen. The `--help` crash did happen. The behavior is pinned by tests whose names state it; see [Test names as specification](test-names-as-specification.md).
 
 This part was measured: whether our checker actually fails closed. On a throwaway copy of the repository we broke the delegation one way at a time and ran the check three times for each: the traceability tool cannot start, it crashes, it prints something that is not JSON, it prints JSON of an unknown shape, a finding is missing fields, the drift rule is switched off, and its configuration file does not parse. In all 21 runs the check printed the "delegated check is broken" line and exited nonzero; none passed. When the traceability tool's configuration file was deleted outright, the check did not say "broken", but it still failed: without that file the check could no longer see which page describes each configuration file, so it reported 9 configuration files as described by no page. The central claim, that a silent pass costs more than a blocked merge, remains reasoned.
+
+Two things from other bundles mark the edges of this page. In six small bundles, we replayed every commit that changed a document body and found errors the checker had reported correctly for days with nobody reading them; failing closed would not have helped, because the checker was not broken. In the largest project bundle, the script that reads test results from CI logs records any line it cannot read as "not run", not "passed". When the CI changed its output format, that choice prevented a false pass, but nothing reported the sudden drop in passing tests for four days ([A format change turned passing tests into "not run"](format-change-turned-passes-into-not-run.md)).

@@ -31,6 +31,12 @@ The extra warnings came through hub pages. A few pages that many others link to 
 
 The baseline was not quiet either. When we read a random sample of 40 baseline warnings, 4 (10%) pointed at text that had become wrong or incomplete. Multiplying that by 14 would have buried the useful warnings.
 
+### A bundle that did the opposite
+
+Another project bundle made the opposite choice, and the cost showed up as warnings nobody read. When it copied in a set of rule documents from another repository, it turned the mentions between the copied documents into typed dependency links: about 280 of them. Its tool marks every link that depends on a document for re-check when that document changes. The links gathered on a few hubs: 107 documents are depended on, and the most depended-on ones have 12, 10 and 9 documents leaning on them.
+
+Over two days, a few of those hub documents were corrected to match how work was really done. Each correction marked its downstream links. 36 links ended up waiting for a re-check, most of them from three documents (11, 7 and 6 links). When we counted, 6 to 7 days later, none of the 36 had been looked at. The bundle had lowered these warnings to information and blocks on no check, so nothing forced anyone to read them. We did not check how many of the 36 needed a fix.
+
 ## What we did
 
 We kept links for readers and declared dependencies in a separate place.
@@ -75,5 +81,7 @@ When one document truly depends on another document, our traceability tool recor
 ## How we know
 
 Measured, once, on our own history: one replay of about 2,200 commits over about five months, about 220 pages, against about 1,400 ground-truth pairs. The pages followed OKF v0.2 at the time. The 10% precision comes from reading a sample of 40 warnings.
+
+The bundle that turned mentions into dependencies was counted once, from its link records and its checker's output, about 12 days after it was created. That gives the number of open re-checks and how long they had been open, not how many were right.
 
 Your multiplier depends on how many hub pages you have and how often they change. A bundle without hubs may see a much smaller increase. The direction should hold: transitive propagation through untyped links adds warnings faster than it adds true positives.

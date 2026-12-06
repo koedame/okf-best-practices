@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: Take a new tool version only if it passes on your own bundle
-description: A documentation tool we depend on sometimes ships several versions in a day. An automated job installs a new version only after the tool's own tests pass and its checker raises no errors on our documents; versions that change how fingerprints are computed wait for a migration.
+description: A documentation tool we depend on sometimes ships several versions in a day. An automated job installs a new version only after the tool's own tests pass and its checker reports no new errors on our main bundle, so a small bundle outside that check took 106 upgrades while carrying an error.
 tags: [versions, tools, automation]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
@@ -17,7 +17,7 @@ Our traceability tool reads and writes the frontmatter of our documentation and 
 
 ## What we did
 
-A scheduled job checks for a new release every 15 minutes and installs it only if it passes two gates:
+A scheduled job checks for a new release every 15 minutes and installs it only if it passes two gates. The second gate is narrower than an earlier version of this page said: the new release's checker runs on our main bundle only, and it stops the release only when it reports an error that the installed release does not. An error that is already there passes.
 
 ```text
 every 15 minutes:
@@ -27,13 +27,18 @@ every 15 minutes:
     run the tool's own test suite, with no secrets in the environment
         if any test fails: skip this release
 
-    run the new release's checker on every bundle we own
-        if it reports any error: skip this release
+    run the installed and the new release's checker on the main bundle
+        if the new one reports an error the installed one does not:
+            skip this release
+        (errors both releases report do not stop it)
 
     if the release changes how fingerprints are computed:
         open a migration task; skip this release until the task is done
 
     install the release
+    for every other bundle:
+        run the tool's upgrade step
+        if it fails or adds checker errors: leave that bundle out of this commit
     log how many tests were skipped
 ```
 
@@ -48,6 +53,16 @@ This part did happen to us. The job updated the bundles in one part of our repos
 
 We now find bundles in one function, which both the updater and our traceability report use, so the two cannot disagree about what exists. When the tool's version goes up, the job runs the tool's upgrade on every bundle and puts the result in the same commit.
 
+Seeing every bundle is not the same as checking every bundle. The upgrade step reaches all of them; the checker gate reaches only the main bundle.
+
+### What happened outside the gate
+
+We later looked at about 20 project bundles that sit next to the main bundle and take the same automatic upgrades.
+
+- **An error rode through 106 upgrades.** In a small bundle of 8 documents, a person corrected a page by hand and did not record a fresh hash. The checker has reported that page as an error ever since. We ran seven releases of the tool, from one older than the edit to the latest, on the page as it stands, and all seven report the error, so it has been there from the commit that introduced it, about seven and a half days. In that time the job installed 106 releases. None of them stopped, because none of them added the error.
+- **A pre-existing error is invisible to this gate by design.** In one of twelve small bundles (4 to 11 documents each), a hand edit to a security record left the same kind of error. It was still there more than three days later, through every upgrade in between. Our test suite lints only the main bundle, so nothing else turned red either (see [Someone must read the result](../checks/someone-must-read-the-result.md)).
+- **Warnings from upgrades were cleared afterwards, not gated.** A newer bundle of about 210 documents took 109 upgrades in nine days. One upgrade rewrote 133 of its documents, changing the version line and the extra data on links. Upgrades and changes to the documents upstream raised review warnings in batches of dozens, and people and agents read and cleared them after the release was already installed. No checker run on this bundle decided whether a release went in.
+
 ### The same gate for the specification
 
 The same idea applies when you raise `okf_version` in your bundle-root index (OKF v0.3 §8.1): run a validator for the new version on your bundle, and fix what it reports in the same change. Before 1.0, a minor version may contain breaking changes (OKF v0.3 §12), so a version bump can change what your existing pages mean.
@@ -56,6 +71,8 @@ The same idea applies when you raise `okf_version` in your bundle-root index (OK
 
 The job costs CI time on every release. It can also hold back a release you want: if a new version adds a check that fails on an old page of yours, you get no update until you fix the page or the tool changes. Someone has to read the log when releases stop arriving.
 
+Gating on new errors only is a trade. It keeps one old error from blocking every future release, but it also means the gate says nothing about errors you already have. If you take that trade, something else has to report existing errors, in every bundle, where a person sees them. Running the new release's checker on every bundle, as this page used to claim we did, costs a checker run per bundle per release and turns any one bundle's old error into a stop for all of them.
+
 If the tool releases rarely, read each release note and upgrade by hand. If the tool does not write to your documents and its checker is advisory, a failed upgrade costs little, and the gate may be more machinery than you need.
 
 ## How we know
@@ -63,3 +80,5 @@ If the tool releases rarely, read each release note and upgrade by hand. If the 
 The gate is `reasoned`: we designed it from the release pace and the failing commit we saw upstream, and we have not counted how many releases it held back. The bundle left behind by the updater is `experienced`: it happened once, and the single list of bundles is our fix.
 
 Two parts are measured, once each, from records. The release pace above is a count of the tool's change-log headings. How the job took releases comes from the commits it made: about 170 installs, all but 4 on the day the version was released and those 4 on the next day. Most installs moved one version forward. About 40 moved two to eight versions at once, and about 90 of those versions were never installed on their own. The job does not keep a record of each run, so we cannot tell how many of those skips came from the gate and how many came from several releases landing within one 15-minute interval.
+
+The scope of the gate comes from reading the job's code, which compares the new release's errors with the installed release's errors on the main bundle only. What happened outside the gate is measured, once, in the project bundles: the 106 upgrades are commits in the small bundle's history, and the error's age comes from running seven tool releases on the page. The three-day error comes from replaying each commit that changed a document body in six small bundles and running the current checker on it; we ran today's release, not the release of the day, on those past commits. The 109 upgrades and the 133 rewritten documents are counts from the newer bundle's history. We did not count how long each warning raised by an upgrade waited before it was cleared.

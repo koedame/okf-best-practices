@@ -48,7 +48,7 @@ The first lines of the body say the same thing in words, so the level survives w
 
 **Take the weaker level when in doubt.** If the material behind a page sits between two levels, the page takes the weaker one. A page that combines a measured part and an unmeasured part takes the level of the claim in its title, and the body says which parts were measured.
 
-**A measurement is one team's measurement.** A `measured` page states what was counted, at what size, and how many times, and says that your numbers may differ. It is not written as a law. A count from one documentation set of about 3,000 files says what happened there.
+**A measurement is one team's measurement.** A `measured` page states what was counted, at what size, and how many times, and says that your numbers may differ. It is not written as a law. Most pages come from one documentation set of about 3,000 files and from the repository of our own tool. Some pages also draw on about 20 project bundles that use the same tool, the largest about 1,400 documents and twelve with 4 to 11 documents each. That is still one team's measurement, and the "How we know" section of each page says which bundles a count comes from.
 
 **Round sizes, keep ratios.** Counts that would identify a real system are rounded ("about 1,000 reference cards"). Percentages, ratios and timings are given as measured (54.2%, about 14 times, 4.0 to 4.9 seconds).
 

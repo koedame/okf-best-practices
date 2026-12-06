@@ -45,6 +45,14 @@ To decide for a file, ask who reads it and in what shape:
 
 A file that must stay inside a bundle directory but cannot take OKF frontmatter can stay there as a non-concept: a `.md` file without `type` is skipped by consumers (OKF v0.3 §3.2). Record why in a table, so the next person knows it was deliberate; see [Exclusions need reasons](exclusions-need-reasons.md).
 
+## Two more kinds of file that other bundles kept out, or did not
+
+Tool formats are not the only reason to keep files out. Two of about 20 project bundles we later looked at show two more.
+
+**Secrets, binaries and host operations.** A project with a physical device needed the location of its signing keys, the firmware distribution source, flashing steps, certificates, a bootloader workaround and a few measurement scripts. It put all of them in a separate private folder next to the bundle, not in the bundle. Its bundle of 90 files holds no secrets, binaries or operating procedures, so the bundle can be read, copied and checked without exposing any of them. The cost is a second place with no checks: the folder's own entry page carries OKF frontmatter but belongs to no bundle, and the bundle's documents do not link to it; the connection shows up only in commit messages.
+
+**Records and charts that a tool writes every day.** The largest bundle (about 1,400 documents) took in the results of a nightly check: the past results were imported once, and since then a script adds one document per day, rewrites a summary page and adds SVG charts. When we counted, about a week after the import, the bundle held 30 daily documents and about 2,350 chart files, 99 MB in total, six times the size of all its Markdown (15.9 MB) and over 60% of its files. The summary page the tool rewrites is the most-changed document in the bundle, with 16 changes. Nothing broke, but anyone who clones, searches or measures that bundle mostly handles the tool's output. If a tool writes on a schedule, decide before the first run whether its output is documentation or data that belongs somewhere else.
+
 ## What it cost, and when not to do this
 
 - **The agent's rules are invisible to OKF tools.** A consumer reading our bundles does not see how the agent is told to behave. We accepted that; the agent reads its rules directly.
@@ -57,3 +65,5 @@ If no tool reads your Markdown in a fixed shape, you have nothing to keep outsid
 Anticipated. We decided before migrating and never ran the agent with an index in its rule directory in daily use. The byte counts come from one measured experiment: about 65 KB before, about 73 KB with a hash list added to each page, about 90 KB with full OKF frontmatter, links and two index files. Your agent's loading rules and limits will differ.
 
 This part we measured again later, on today's files: we copied the always-loaded set (28 files, about 65 KB) and applied the same rule the agent uses to decide what it loads on every call. Adding OKF frontmatter to every rule file (about 90 files) raised the always-loaded text by 11.0% and left the set of loaded files unchanged, because the agent decides by whether a rule names the source paths it applies to, and OKF keys do not change that. An `index.md` with one line per rule became a 29th always-loaded file and raised the text by 35.3%; both together by 46.3%. The descriptions in that index were short stand-ins of about 70 characters, so a hand-written index would likely be longer. The central claim stays `anticipated`: we did not run the agent with these files in daily use, and we did not test what its own frontmatter keys do when OKF keys are added.
+
+The two other cases come from counting files and sizes in those bundles and their history. We listed the private folder by file name only and did not open its contents. For the daily records we counted files, bytes and commits per document; we did not measure whether the size slowed any tool down.
