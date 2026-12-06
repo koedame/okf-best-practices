@@ -63,6 +63,8 @@ If you need a wiki for readers and a bundle for review and agents, pick one as t
 - **Pick a bundle** when pages change alongside code, when you want a reviewer to see the change before it lands, or when agents are expected to read the knowledge.
 - **Pick both** only with one source and a one-way sync.
 
+This page compares OKF with a wiki that people edit. For a wiki that an LLM writes and maintains, see [An LLM Wiki starts from one prompt, and OKF fixes its shape so other tools can rely on it](okf-and-the-llm-wiki-pattern.md).
+
 ## How we know
 
 Experienced, and partly anticipated. The failing size check and the broken link happened to us; the link was found by running the specification's official validator over our bundles, and it was the only warning of its kind. The frontmatter showing on the wiki did not happen: our history shows both sending tools were changed before the pages they send got frontmatter, and we found no frontmatter in about 1,300 revisions of 36 wiki pages edited in the same weeks. Those 36 are the recently edited pages on the wikis we could read, not the 35 pages we send: most of the pages we send are on a wiki our access could not read, so for those we have the order of the changes and not the wiki's own history. We did not measure editing speed or the number of contributors under either system.

@@ -17,7 +17,7 @@ The practices give tools the checks that have one right answer, give LLM agents 
 
 ## Start here
 
-- [Start here](/start/index.md): What OKF is, what the specification leaves to you, what it gained and cost one team, when to skip it, and how to build a first bundle. Read these before the practice pages.
+- [Start here](/start/index.md): What OKF is, what the specification leaves to you, what a tool can build on it, what it gained and cost one team, answers to the worries that come before adopting, when to skip it, and how to build a first bundle. Read these before the practice pages.
 
 ## Adopt
 
@@ -41,7 +41,7 @@ The practices give tools the checks that have one right answer, give LLM agents 
 ## Know the edges
 
 - [Limits](/limits/index.md): What frontmatter and the Markdown body could not do by themselves, and what we added: a checker, a body block, or a marker that a linter reads. Read these before you expect the format to enforce anything.
-- [Compare](/compare/index.md): How OKF relates to RAG, keyword search, plain Markdown and a wiki. Each page states what the alternative is better at before it states where OKF fits.
+- [Compare](/compare/index.md): How OKF relates to RAG, keyword search, plain Markdown, a wiki and the LLM Wiki pattern. Each page states what the alternative is better at before it states where OKF fits.
 - [Scale](/scale/index.md): What happened as our bundles grew to about 3,000 files: where the time went, what we measured before fixing it, and what kept the work manageable.
 - [People](/people/index.md): How people and agents use the bundle day to day: what to block and what to show, what a human confirmation means, how warnings reach people, and how decisions are recorded and replaced. These are habits of a team, not features of a tool.
 

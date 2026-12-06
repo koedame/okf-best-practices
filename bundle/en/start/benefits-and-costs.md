@@ -45,7 +45,7 @@ We first measured whether moving to the OKF shape (types, links and index files)
 
 ## When the trade is worth it
 
-If your problem is that nobody knows what documentation exists, or an agent needs to see what a directory holds before it opens files, the trade worked for us. If your problem is stale pages or wrong answers, OKF alone did not fix either in our case. Read [When not to use OKF](when-not-to-use-okf.md) before you start.
+If your problem is that nobody knows what documentation exists, or an agent needs to see what a directory holds before it opens files, the trade worked for us. If your problem is stale pages or wrong answers, OKF alone did not fix either in our case. What a tool built on the format can add, and where its rules come from, is on [What a traceability tool does with OKF](what-tools-can-do-with-okf.md). Read [When not to use OKF](when-not-to-use-okf.md) before you start.
 
 ## How we know
 

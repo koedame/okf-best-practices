@@ -1,0 +1,70 @@
+---
+type: Concept
+title: OKF 0.3 is usable before 1.0, starts in one directory, and leaves plain Markdown behind if you stop
+description: The worries teams raise before adopting OKF, answered with what this guide has already counted, such as four breaking changes in two upgrades that needed no edit to pages carrying only type, title and description. Where we have not tried something, such as leaving OKF, the page says so.
+tags: [adoption, costs, versions, evidence]
+x-okfbp-evidence: reasoned
+x-okfbp-okf-version: "0.3"
+---
+
+# OKF 0.3 is usable before 1.0, starts in one directory, and leaves plain Markdown behind if you stop
+
+Before adopting OKF, teams tend to ask the same five questions. This page answers each with what we have already counted, so you can spend your own time on what we could not check for you.
+
+This page is `reasoned`. Most answers rest on `measured` or `experienced` pages, linked from each section. Two answers, on stopping and on being tied to a tool, are partly argument: we have not left OKF ourselves.
+
+| Concern | Short answer | Read more |
+|---|---|---|
+| Version 0.3 is not 1.0 | We keep about 3,000 files on it. Upgrades did break things; pages with three keys needed no edit | [Four breaking changes in two upgrades](../versions/four-breaking-changes-in-two-upgrades.md) |
+| Can we start small? | Yes. One directory, any share of pages converted, still conformant | [Mixed bundles are valid](../adopt/mixed-bundles-are-valid.md) |
+| What if we stop? | The files stay Markdown. OKF added 3 to 5 lines per page, and a short function removes them. We have not tried leaving | [Frontmatter breaks exports](../adopt/frontmatter-breaks-exports.md) |
+| Do we need a product? | No. The specification is a public Apache-2.0 text and the checks are yours to write. Your own extension keys can tie you to your own tool | [Enforce with checks, not prose](../checks/enforce-with-checks-not-prose.md) |
+| What does it cost, and what comes back? | Days of migration and a checker. Back came one shape and a readable index, not better staleness detection or answers | [Benefits and costs](benefits-and-costs.md) |
+
+## Is a specification at 0.3 ready to use?
+
+For us it has been. Our bundles hold about 3,000 Markdown files, our checker covers 11 of them with about 1,700 concepts, and about 20 project bundles, the largest about 1,400 documents, use our traceability tool. The official validator reported 0 errors on every bundle we ran it on. Our record is short, though: the main documentation was migrated within six days of the decision, and most project bundles were one to two weeks old when we counted them.
+
+The [OKF specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) asks for two things to conform: every `.md` file's frontmatter parses as a YAML mapping, and `index.md` and `log.md` follow their sections (OKF v0.3 §11). Everything else is your choice, so a version change can reach only what you chose to use ([What the specification leaves to you](what-the-spec-leaves-to-you.md)).
+
+The specification did break compatibility between minor versions. From v0.1 to v0.3 it made four breaking changes, two in each upgrade, which is allowed before 1.0 (OKF v0.3 §12). They fell on `generated`, `sources`, path fields and trust tiers. Our hand-written pages carry only `type`, `title` and `description`, and none of them needed an edit. Counted afterwards, about 830 of about 4,200 pages (20%) used something the v0.2 to v0.3 changes could reach, almost all in two bundles our traceability tool writes. One page named "v0.2" in its prose and needed a hand edit ([Version numbers in prose](../versions/version-mentions-in-prose.md)).
+
+Prepare for two things. Pin `okf_version` in the bundle-root index and fail a check when it differs. And expect other tools to lag: about ten days after v0.3 dropped its draft label, 21 of the 25 tools in our survey that stated a version still said v0.2 ([Most OKF tools lag](../versions/tools-lag-the-spec.md)).
+
+## Can we start with one directory?
+
+Yes. A `.md` file without `type` is not a concept, and consumers skip it (OKF v0.3 §3.2). We made directories into bundles while about 360 of their pages still had no frontmatter. On a copy of 11 bundles we stripped the frontmatter from 0% to 100% of the concepts, and the official validator reported 0 errors at every level ([Mixed bundles are valid](../adopt/mixed-bundles-are-valid.md)).
+
+Small bundles conform too. Twelve project bundles with 4 to 11 documents each were all conformant. Their fixed costs did not shrink with size: in six of them the tool's configuration file alone was about 86 lines, and in all twelve 89% to 96% of commits were automatic tool updates ([When not to use OKF](when-not-to-use-okf.md)). The steps for one directory are on [Your first bundle](your-first-bundle.md).
+
+## What happens if we stop?
+
+The files stay Markdown with a YAML block at the top. In our migration, OKF added 3 lines to a page that already had frontmatter and typically 5 to a page without, plus one index line; no body line was deleted and no file was renamed ([Benefits and costs](benefits-and-costs.md)).
+
+Stopping means removing the checks that enforce your rules. The frontmatter can stay or go: the specification fixes exactly where it starts and ends (OKF v0.3 §4), so stripping it is a short function. After stripping, it was gone from all of our about 1,700 pages except one that quotes an example. Left in place, it has a cost: three general-purpose Markdown libraries showed it as visible text on every page, and as a heading on about 40% ([Frontmatter breaks exports](../adopt/frontmatter-breaks-exports.md)).
+
+We have not left OKF, so this answer is argued, not tried. The nearest case we have: twelve small bundles stopped growing on their first day. They stayed conformant and readable, but nothing marked them as out of date, so a stopped bundle reads as current ([Bundles that froze on day one](../adopt/bundles-that-froze-on-day-one.md)).
+
+## Do we need a product, and can we get locked in?
+
+The specification is a public text under Apache-2.0, and the files are Markdown and YAML ([What is OKF](what-is-okf.md)). Conformance is defined on the files alone (OKF v0.3 §11), so no service or particular tool is required. For the jobs a tool can take on, see [what a tool can do once documents are OKF](what-tools-can-do-with-okf.md).
+
+You write the checks for your own rules, because the specification does not enforce them ([Enforce with checks, not prose](../checks/enforce-with-checks-not-prose.md)). The official validator depends on a YAML parser and nothing else; we read its whole source ([Most OKF tools lag](../versions/tools-lag-the-spec.md)). The checker for this guide's own bundle, translation checks included, is about 720 lines with one dependency, a YAML parser; we did not record how long it took to write. A checker needs upkeep: three rounds of work took one of ours from 4.0 to 4.9 seconds per run to 0.11 seconds ([Make the checker fast](../checks/make-the-checker-fast.md)).
+
+Lock-in can come from your own extensions. Other OKF tools must keep your `x-` keys but do not interpret them: five tools that build links found 0 of 3 relationships kept only in an extension key ([Generic tools ignore your extensions](../limits/generic-tools-ignore-your-extensions.md)). Meaning you put in `x-` keys lives in your own tool, so write relationships into the body as ordinary links as well.
+
+## What does it take, and what comes back?
+
+About 360 pages took six days from the decision, because each `description` was written after reading the page; the batches themselves landed in about 2 hours 20 minutes. About 1,000 reference cards went in eight batches of about 125. A single scripted pass is faster, but in one move of about 1,000 documents it left about 640 template descriptions and about 840 broken links ([Migrate one directory at a time](../adopt/migrate-one-directory-at-a-time.md)).
+
+What came back was one shape for every page and an index you can look things up in. What did not: stale-page detection was no better than what git history already gave us, and an LLM agent scored 23 of 24 with and without the OKF shape ([Benefits and costs](benefits-and-costs.md)). If search already finds what your readers need, read [When not to use OKF](when-not-to-use-okf.md) first.
+
+## How to use this guide
+
+Every practice and pitfall states an [evidence level](../meta/evidence-levels.md). A `measured` page says what was counted and at what size, so you may not need to measure it again, though your numbers will differ. A `reasoned` page argues from the specification or first principles; check it in your own setting before you rely on it.
+
+## How we know
+
+- **Measured**: conformance at every share of migrated pages; the lines OKF added and the effect of stripping them; the 20% of pages the upgrade could reach; the tool survey; the 0 of 3 relationships; the migration timings; the 23 of 24 answers. Each is one team's count, made once. For this page we also counted the lines and dependencies of this guide's own checker.
+- **Experienced**: that our three-key pages needed no edit across the upgrade, and that the format held at our size over a few weeks of use.
+- **Reasoned**: that stopping means removing your checks, and that nothing outside your own extensions ties you to a tool. Other tools have read our files (two validators, eight tools in the extension test), but we have not left OKF or kept a bundle up with another tool.

@@ -58,6 +58,7 @@ Each OKF term below gives the section of the [OKF v0.3 specification](https://gi
 | producer / consumer | Whoever writes a bundle / whoever reads it, human or tool | author / user |
 | the specification | The OKF specification text, at a stated version | "the standard", "OKF says" |
 | we | The maintainers of this guide | the OKF project |
+| LLM Wiki | The pattern described in [Andrej Karpathy's "LLM Wiki" gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f): an LLM writes and maintains a Markdown wiki from raw sources a person collects, guided by a schema document, with an `index.md` and a `log.md`. The post that announced OKF describes OKF as formalizing this pattern; the specification does not use the term. See [OKF and the LLM Wiki pattern](../compare/okf-and-the-llm-wiki-pattern.md). | OKF itself, or any wiki an LLM can read |
 | evidence level | One of `measured`, `experienced`, `anticipated`, `reasoned`, stated on each practice and pitfall. See [Evidence levels](evidence-levels.md). | - |
 
 Who maintains this guide, and how it relates to the specification, is on [How this guide is maintained](how-this-guide-is-maintained.md).

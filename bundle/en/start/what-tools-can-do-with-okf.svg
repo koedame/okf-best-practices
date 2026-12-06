@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 464" role="img" aria-labelledby="t d">
+<title id="t">What the OKF specification gives a traceability tool</title>
+<desc id="d">Each of seven parts of the OKF v0.3 specification gives our traceability tool one job. The type key lets it apply rules per document kind. YAML frontmatter lets it read typed relations and compute impact lists and coverage tables. Extension keys hold fingerprints of pages, code and tests. Body links that resolve inside the bundle carry the same relations to generic tools. Index lines with descriptions let it rebuild every index by type. Generated and verified events let it compute the trust tier without storing it. okf_version and an extension key for the tool's own shape version let it migrate only documents in an old shape.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
+.ti{font-size:16px;font-weight:600}
+.b{font-weight:600}
+.m{fill:#475569}
+.ar{stroke:#475569;stroke-width:1.5;fill:none}
+</style>
+<rect x="0" y="0" width="720" height="464" rx="12" fill="#f8fafc"/>
+<text class="ti" x="24" y="30">What the OKF specification gives a traceability tool</text>
+
+<text class="b" x="16" y="70">In the specification (OKF v0.3)</text>
+<text class="b" x="404" y="70">What our tool does with it</text>
+<rect x="16" y="92" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="112">type on every concept</text>
+<text class="m" x="304" y="112" text-anchor="end">§4.1</text>
+<path class="ar" d="M318 112H402" marker-end="url(#ah)"/>
+<rect x="404" y="92" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="112">Rules per document kind</text>
+<rect x="16" y="144" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="164">Frontmatter is a YAML mapping</text>
+<text class="m" x="304" y="164" text-anchor="end">§4</text>
+<path class="ar" d="M318 164H402" marker-end="url(#ah)"/>
+<rect x="404" y="144" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="164">Impact lists and coverage tables</text>
+<rect x="16" y="196" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="216">x- keys reserved for producers</text>
+<text class="m" x="304" y="216" text-anchor="end">§4.1</text>
+<path class="ar" d="M318 216H402" marker-end="url(#ah)"/>
+<rect x="404" y="196" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="216">Fingerprints of pages, code, tests</text>
+<rect x="16" y="248" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="268">Body links resolve in the bundle</text>
+<text class="m" x="304" y="268" text-anchor="end">§6</text>
+<path class="ar" d="M318 268H402" marker-end="url(#ah)"/>
+<rect x="404" y="248" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="268">Relations copied as body links</text>
+<rect x="16" y="300" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="320">index.md lines carry descriptions</text>
+<text class="m" x="304" y="320" text-anchor="end">§8</text>
+<path class="ar" d="M318 320H402" marker-end="url(#ah)"/>
+<rect x="404" y="300" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="320">Every index rebuilt by type</text>
+<rect x="16" y="352" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="372">generated and verified events</text>
+<text class="m" x="304" y="372" text-anchor="end">§5.3</text>
+<path class="ar" d="M318 372H402" marker-end="url(#ah)"/>
+<rect x="404" y="352" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="372">Trust tier computed, never stored</text>
+<rect x="16" y="404" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="424">okf_version and x- shape version</text>
+<text class="m" x="304" y="424" text-anchor="end">§8.1</text>
+<path class="ar" d="M318 424H402" marker-end="url(#ah)"/>
+<rect x="404" y="404" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="424">Only old-shape documents migrated</text>
+</svg>
