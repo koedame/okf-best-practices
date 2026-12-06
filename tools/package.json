@@ -1,0 +1,21 @@
+{
+  "name": "okfbp-tools",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Checks for the OKF Best Practice bundle.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "check-bundle": "./check-bundle",
+    "stamp-translation": "./stamp-translation"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "yaml": "^2.8.0"
+  }
+}

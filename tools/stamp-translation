@@ -1,0 +1,31 @@
+#!/usr/bin/env node
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { stampTranslation } from './lib/stamp.js';
+
+const USAGE = `Usage: stamp-translation [--bundle <bundle dir>] <translation file>...
+
+Writes the SHA-256 of the current English original into x-okfbp-source-sha256 of each translation.
+Nothing else in the file changes. Run it after you have updated the translation to match the English file.`;
+
+const args = process.argv.slice(2);
+let bundle = fileURLToPath(new URL('../bundle', import.meta.url));
+const files = [];
+for (let i = 0; i < args.length; i += 1) {
+  if (args[i] === '--bundle') bundle = args[++i];
+  else if (args[i] === '--help') { console.log(USAGE); process.exit(0); }
+  else files.push(args[i]);
+}
+if (files.length === 0 || !bundle) { console.error(USAGE); process.exit(2); }
+
+let failed = false;
+for (const file of files) {
+  try {
+    const { changed, hash } = stampTranslation(resolve(file), resolve(bundle));
+    console.log(`${changed ? 'stamped' : 'unchanged'} ${file} ${hash.slice(0, 12)}`);
+  } catch (error) {
+    console.error(error.message);
+    failed = true;
+  }
+}
+process.exit(failed ? 1 : 0);

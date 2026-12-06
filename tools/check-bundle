@@ -1,0 +1,40 @@
+#!/usr/bin/env node
+import { existsSync, statSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { checkBundle } from './lib/check.js';
+
+const USAGE = `Usage: check-bundle [--json] [--strict-translations] [<bundle dir>]
+
+Checks every language directory under the bundle directory (default: ../bundle).
+Prints one line per finding: <severity> <code> <path>: <message>
+Exit status: 0 = no errors, 1 = errors found, 2 = bad usage.
+Stale or missing translations are warnings unless --strict-translations is given.`;
+
+const args = process.argv.slice(2);
+const flags = new Set(args.filter((a) => a.startsWith('--')));
+const known = new Set(['--json', '--strict-translations', '--help']);
+const positional = args.filter((a) => !a.startsWith('--'));
+const unknown = [...flags].filter((f) => !known.has(f));
+if (flags.has('--help') || unknown.length || positional.length > 1) {
+  console.error(unknown.length ? `Unknown option: ${unknown.join(', ')}\n${USAGE}` : USAGE);
+  process.exit(flags.has('--help') ? 0 : 2);
+}
+
+const root = resolve(positional[0] ?? fileURLToPath(new URL('../bundle', import.meta.url)));
+if (!existsSync(root) || !statSync(root).isDirectory()) {
+  console.error(`Not a directory: ${root}`);
+  process.exit(2);
+}
+
+const result = checkBundle(root, { strictTranslations: flags.has('--strict-translations') });
+const { errors, warnings } = result.summary;
+
+if (flags.has('--json')) {
+  console.log(JSON.stringify(result, null, 2));
+} else {
+  for (const f of result.findings) console.log(`${f.severity} ${f.code} ${f.path}: ${f.message}`);
+  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  console.log(`${plural(errors, 'error')}, ${plural(warnings, 'warning')}`);
+}
+process.exit(errors > 0 ? 1 : 0);

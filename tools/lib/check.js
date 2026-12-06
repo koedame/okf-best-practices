@@ -1,0 +1,215 @@
+import { createHash } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, posix } from 'node:path';
+import { parseFrontmatter } from './frontmatter.js';
+import { extractLinks, resolveLink } from './links.js';
+
+export const SOURCE_LANGUAGE = 'en';
+export const TYPES = ['Overview', 'Concept', 'Practice', 'Pitfall', 'Comparison', 'Playbook', 'Reference', 'Policy'];
+export const EVIDENCE = ['measured', 'experienced', 'anticipated', 'reasoned'];
+const EVIDENCE_REQUIRED_FOR = ['Practice', 'Pitfall'];
+const ROOT_KEYS = ['okf_version', 'title', 'description', 'license'];
+
+export const sha256 = (buffer) => createHash('sha256').update(buffer).digest('hex');
+
+/**
+ * Checks every language directory under `root` (the `bundle/` directory).
+ * Returns { findings: [{ severity, code, path, message }], summary: { errors, warnings } }.
+ */
+export function checkBundle(root, { strictTranslations = false } = {}) {
+  const findings = [];
+  const add = (severity, code, path, message) => findings.push({ severity, code, path, message });
+  const translationSeverity = strictTranslations ? 'error' : 'warning';
+
+  const languages = readdirSync(root).filter((name) => statSync(join(root, name)).isDirectory()).sort();
+  if (!languages.includes(SOURCE_LANGUAGE)) {
+    add('error', 'missing-source-bundle', SOURCE_LANGUAGE, `Create the English bundle at ${SOURCE_LANGUAGE}/; every translation is checked against it.`);
+    return finish(findings);
+  }
+
+  const bundles = new Map(languages.map((lang) => [lang, loadBundle(root, lang)]));
+  const source = bundles.get(SOURCE_LANGUAGE);
+
+  for (const [lang, bundle] of bundles) {
+    checkBundleFiles(lang, bundle, add, source);
+    if (lang !== SOURCE_LANGUAGE) checkTranslations(lang, bundle, source, add, translationSeverity);
+  }
+  return finish(findings);
+}
+
+function finish(findings) {
+  const order = { error: 0, warning: 1 };
+  findings.sort((a, b) => order[a.severity] - order[b.severity] || a.path.localeCompare(b.path) || a.code.localeCompare(b.code));
+  const errors = findings.filter((f) => f.severity === 'error').length;
+  return { findings, summary: { errors, warnings: findings.length - errors } };
+}
+
+function loadBundle(root, lang) {
+  const files = new Map();
+  const assets = new Set();
+  const walk = (dir) => {
+    for (const entry of readdirSync(join(root, lang, dir), { withFileTypes: true })) {
+      const rel = dir ? `${dir}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) walk(rel);
+      else if (!entry.name.endsWith('.md')) assets.add(rel);
+      else {
+        const buffer = readFileSync(join(root, lang, rel));
+        files.set(rel, { buffer, frontmatter: parseFrontmatter(buffer.toString('utf8')) });
+      }
+    }
+  };
+  walk('');
+  return { lang, files, assets };
+}
+
+const kindOf = (rel) => {
+  const name = posix.basename(rel);
+  if (name === 'index.md') return rel === 'index.md' ? 'root-index' : 'index';
+  if (name === 'log.md') return 'log';
+  return 'maybe-concept';
+};
+
+const isFilled = (value) => typeof value === 'string' && value.trim() !== '';
+
+function checkBundleFiles(lang, bundle, add, source) {
+  const here = (rel) => `${lang}/${rel}`;
+  const conceptPaths = [];
+
+  if (!bundle.files.has('index.md')) {
+    add('error', 'missing-root-index', here('index.md'), 'Add an index.md at the root of the bundle; it is the entry point every concept must be reachable from.');
+  }
+
+  for (const [rel, { frontmatter }] of bundle.files) {
+    const kind = kindOf(rel);
+    if (frontmatter.error) {
+      add('error', 'bad-frontmatter', here(rel), `The frontmatter is not valid YAML (${frontmatter.error}).`);
+      continue;
+    }
+    if (kind === 'root-index') {
+      const data = frontmatter.data ?? {};
+      for (const key of ROOT_KEYS) {
+        if (!isFilled(data[key])) add('error', 'missing-root-key', here(rel), `Add "${key}" to the frontmatter of the root index.md.`);
+      }
+    } else if (kind === 'index' || kind === 'log') {
+      if (frontmatter.present) {
+        add('error', 'unexpected-frontmatter', here(rel), `Remove the frontmatter; ${posix.basename(rel)} files other than the root index.md have none.`);
+      }
+    } else if (!frontmatter.present) {
+      add('warning', 'no-frontmatter', here(rel), 'This file has no frontmatter, so it is not treated as a concept. Add frontmatter or remove the file.');
+    } else {
+      conceptPaths.push(rel);
+      checkConceptFrontmatter(lang, rel, frontmatter.data, add);
+    }
+  }
+
+  checkLinks(lang, bundle, conceptPaths, add, source);
+}
+
+function checkConceptFrontmatter(lang, rel, data, add) {
+  const path = `${lang}/${rel}`;
+  for (const key of ['type', 'title', 'description']) {
+    if (!isFilled(data[key])) add('error', 'missing-key', path, `Add a non-empty "${key}" to the frontmatter.`);
+  }
+  if (isFilled(data.type) && !TYPES.includes(data.type)) {
+    add('error', 'bad-type', path, `"type: ${data.type}" is not in the vocabulary; use one of ${TYPES.join(', ')}.`);
+  }
+  if ('tags' in data && !(Array.isArray(data.tags) && data.tags.every((tag) => typeof tag === 'string'))) {
+    add('error', 'bad-tags', path, '"tags" must be a YAML list of strings, for example [a, b].');
+  }
+  const evidence = data['x-okfbp-evidence'];
+  if (evidence === undefined || evidence === null) {
+    if (EVIDENCE_REQUIRED_FOR.includes(data.type)) {
+      add('error', 'missing-evidence', path, `Add "x-okfbp-evidence" (${EVIDENCE.join(', ')}); it is required for ${data.type} pages.`);
+    }
+  } else if (!EVIDENCE.includes(evidence)) {
+    add('error', 'bad-evidence', path, `"x-okfbp-evidence: ${evidence}" is not valid; use one of ${EVIDENCE.join(', ')}.`);
+  }
+  if ('x-okfbp-okf-version' in data && !isFilled(data['x-okfbp-okf-version'])) {
+    add('error', 'bad-okf-version', path, 'Write "x-okfbp-okf-version" as a quoted string such as "0.3"; an unquoted 0.3 is read as a number.');
+  }
+}
+
+function checkLinks(lang, bundle, conceptPaths, add, source) {
+  const targetFile = (resolved) => {
+    if (bundle.files.has(resolved)) return resolved;
+    const asDir = posix.join(resolved, 'index.md');
+    return bundle.files.has(asDir) ? asDir : null;
+  };
+  // A translation may link to a page that is not translated yet: that is reported as
+  // "missing-translation" and the site falls back to the English page, so it is not a broken link here.
+  const existsElsewhere = (resolved) =>
+    bundle.assets.has(resolved) || (source !== bundle && (source.files.has(resolved) || source.assets.has(resolved)));
+
+  const outgoing = new Map();
+  for (const [rel, { buffer }] of bundle.files) {
+    const reached = [];
+    for (const target of extractLinks(buffer.toString('utf8'))) {
+      const resolved = resolveLink(target, rel);
+      if (resolved === null) continue;
+      const found = targetFile(resolved);
+      if (found) reached.push(found);
+      else if (!existsElsewhere(resolved)) {
+        add('error', 'broken-link', `${lang}/${rel}`, `The link "${target}" points at ${lang}/${resolved}, which does not exist; fix the path or remove the link.`);
+      }
+    }
+    outgoing.set(rel, reached);
+  }
+
+  const reachable = new Set();
+  const queue = bundle.files.has('index.md') ? ['index.md'] : [];
+  while (queue.length) {
+    const rel = queue.pop();
+    if (reachable.has(rel)) continue;
+    reachable.add(rel);
+    queue.push(...outgoing.get(rel));
+  }
+  for (const rel of bundle.files.keys()) {
+    const isConcept = conceptPaths.includes(rel);
+    if ((isConcept || kindOf(rel) === 'index') && !reachable.has(rel)) {
+      add('error', 'orphan', `${lang}/${rel}`, `Nothing links to this ${isConcept ? 'concept' : 'index'}; add a link to it from an index.md${isConcept ? '' : ' that is itself reachable from the root index.md'}.`);
+    }
+  }
+}
+
+function checkTranslations(lang, bundle, source, add, severity) {
+  const here = (rel) => `${lang}/${rel}`;
+
+  for (const [rel, { frontmatter }] of bundle.files) {
+    if (!source.files.has(rel) && kindOf(rel) !== 'maybe-concept') {
+      add('error', 'missing-source', here(rel), `There is no ${SOURCE_LANGUAGE}/${rel}; remove this file or add the English original first.`);
+      continue;
+    }
+    if (kindOf(rel) !== 'maybe-concept' || !frontmatter.present || frontmatter.error) continue;
+    const data = frontmatter.data;
+    const translationOf = data['x-okfbp-translation-of'];
+    const stamped = data['x-okfbp-source-sha256'];
+    if (!isFilled(translationOf)) add('error', 'missing-key', here(rel), 'Add "x-okfbp-translation-of" with the bundle path of the English original, for example /start/what-is-okf.md.');
+    if (!isFilled(stamped)) add('error', 'missing-key', here(rel), 'Add "x-okfbp-source-sha256"; run tools/stamp-translation on this file.');
+
+    const expected = `/${rel}`;
+    if (isFilled(translationOf) && translationOf !== expected) {
+      add('error', 'translation-path-mismatch', here(rel), `"x-okfbp-translation-of" is ${translationOf} but this file sits at ${expected}; a translation lives at the same path as its original.`);
+    }
+    const original = source.files.get(rel);
+    if (!original) {
+      add('error', 'missing-source', here(rel), `There is no ${SOURCE_LANGUAGE}${expected}; the translation points at nothing. Fix the path or add the English original.`);
+      continue;
+    }
+    if (isFilled(translationOf) && translationOf !== expected) {
+      const named = translationOf.replace(/^\/+/, '');
+      if (!source.files.has(named)) {
+        add('error', 'missing-source', here(rel), `"x-okfbp-translation-of: ${translationOf}" names ${SOURCE_LANGUAGE}${translationOf}, which does not exist.`);
+      }
+      continue;
+    }
+    if (isFilled(stamped) && stamped !== sha256(original.buffer)) {
+      add(severity, 'stale-translation', here(rel), `The English original changed since this was translated; update the translation, then run tools/stamp-translation ${here(rel)}.`);
+    }
+  }
+
+  for (const rel of source.files.keys()) {
+    if (!bundle.files.has(rel)) {
+      add(severity, 'missing-translation', here(rel), `${SOURCE_LANGUAGE}/${rel} has no ${lang} translation yet; add ${here(rel)}.`);
+    }
+  }
+}
