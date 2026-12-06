@@ -1,4 +1,4 @@
-// Packs each language of the bundle into dist/bundle/okf-bestpractice-<lang>.tar.gz.
+// Packs each language of the bundle into dist/bundle/okf-best-practices-<lang>.tar.gz.
 // Run after `astro build`; the languages come from site.config.mjs.
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
@@ -13,7 +13,7 @@ mkdirSync(out, { recursive: true });
 const stage = mkdtempSync(join(tmpdir(), 'okfbp-archive-'));
 try {
   for (const { dir } of LANGUAGES) {
-    const name = `okf-bestpractice-${dir}`;
+    const name = `okf-best-practices-${dir}`;
     cpSync(join(bundle, dir), join(stage, name), { recursive: true });
     cpSync(join(bundle, 'LICENSE'), join(stage, name, 'LICENSE'));
     execFileSync('tar', ['-czf', join(out, `${name}.tar.gz`), '-C', stage, name]);

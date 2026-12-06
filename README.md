@@ -1,4 +1,4 @@
-# OKF Best Practice
+# OKF Best Practices
 
 Field-tested practices for the [Open Knowledge Format (OKF)](https://github.com/open-knowledge-format/open-knowledge-format):
 what worked, what failed, and why.
@@ -20,6 +20,12 @@ normative source; where this guide and the specification disagree, the specifica
 | `.github/` | Workflows (bundle checks, dependency audit, CodeQL) and Dependabot settings. |
 
 More will be listed here as it lands.
+
+## Issues and pull requests
+
+This repository does not take issues or pull requests; both are turned off. The guide records what one team
+measured and experienced, so every claim has to trace back to that team's own evidence.
+Security problems are the exception: report them privately as described in [SECURITY.md](./SECURITY.md).
 
 ## Working on the bundle
 

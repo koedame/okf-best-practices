@@ -29,7 +29,7 @@ export const GET: APIRoute = async () => {
 
   lines.push('## Optional', '');
   for (const language of LANGUAGES) {
-    const archive = absoluteUrl(`/bundle/okf-bestpractice-${language.dir}.tar.gz`);
+    const archive = absoluteUrl(`/bundle/okf-best-practices-${language.dir}.tar.gz`);
     lines.push(`- [The whole guide in ${language.name} as an archive of Markdown files](${archive})`);
   }
   for (const language of LANGUAGES.filter((l) => l.dir !== DEFAULT_LANGUAGE)) {

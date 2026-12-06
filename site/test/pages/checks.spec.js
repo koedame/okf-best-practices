@@ -65,7 +65,7 @@ test.describe('every page', () => {
       expect(head.viewport).toContain('width=device-width');
       expect(head.title.length).toBeGreaterThan(3);
       expect(head.description.length).toBeGreaterThan(10);
-      expect(head.canonical).toMatch(/^https:\/\/okf-bestpractice\.koeda\.me\//);
+      expect(head.canonical).toMatch(/^https:\/\/okf-best-practices\.koeda\.me\//);
       expect(head.ogTitle).toBe(head.title);
       expect(head.ogDescription).toBe(head.description);
       expect(head.ogUrl).toBe(head.canonical);
@@ -152,14 +152,14 @@ test.describe('the whole site', () => {
 
   test('when the files meant for machines are requested, they exist with the right type', async ({ request }) => {
     const expectations = [
-      ['/robots.txt', /text\/plain/, /Content-Signal: search=yes, ai-input=yes, ai-train=yes[\s\S]*Allow: \/[\s\S]*Sitemap: https:\/\/okf-bestpractice\.koeda\.me\/sitemap\.xml/],
+      ['/robots.txt', /text\/plain/, /Content-Signal: search=yes, ai-input=yes, ai-train=yes[\s\S]*Allow: \/[\s\S]*Sitemap: https:\/\/okf-best-practices\.koeda\.me\/sitemap\.xml/],
       ['/llms.txt', /text\/plain/, /^# OKF Best Practice\n\n> /],
       ['/sitemap.xml', /xml/, /<urlset/],
-      ['/.well-known/security.txt', /text\/plain/, /Contact: https:\/\/github\.com\/koedame\/okf-bestpractice\/security\/advisories\/new[\s\S]*Expires: 2027-11-30T00:00:00\.000Z/],
+      ['/.well-known/security.txt', /text\/plain/, /Contact: https:\/\/github\.com\/koedame\/okf-best-practices\/security\/advisories\/new[\s\S]*Expires: 2027-11-30T00:00:00\.000Z/],
       ['/start/what-is-okf.md', /text\/markdown; charset=utf-8/, /^---\ntype: Overview\n/],
       ['/ja/start/what-is-okf.md', /text\/markdown/, /x-okfbp-translation-of: \/start\/what-is-okf\.md/],
       ['/index.md', /text\/markdown/, /okf_version: "0\.3"/],
-      ['/bundle/okf-bestpractice-en.tar.gz', /gzip/, null],
+      ['/bundle/okf-best-practices-en.tar.gz', /gzip/, null],
     ];
     for (const [path, type, body] of expectations) {
       const response = await request.get(path);

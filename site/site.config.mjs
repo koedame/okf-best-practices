@@ -1,7 +1,7 @@
 // The one place that knows where the site lives and which languages it has.
 
-export const SITE_URL = 'https://okf-bestpractice.koeda.me';
-export const SOURCE_REPO_URL = 'https://github.com/koedame/okf-bestpractice';
+export const SITE_URL = 'https://okf-best-practices.koeda.me';
+export const SOURCE_REPO_URL = 'https://github.com/koedame/okf-best-practices';
 export const SECURITY_REPORT_URL = `${SOURCE_REPO_URL}/security/advisories/new`;
 
 /**
