@@ -6,7 +6,7 @@ tags: [checks, ci, staleness, incident]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/unstamped-changes-break-main.md
-x-okfbp-source-sha256: "77f1036a8980f70a122149074d8dabb3329fb9572e491e2fe05ca5c14428ddb9"
+x-okfbp-source-sha256: "50ecf7ecddf8f87c0cb04d1981cb7359ed8e7d4eff8cf888c0cd81f75d845224"
 ---
 
 # Los cambios sin sello actualizado dejaron la rama principal en rojo durante 2,5 horas
@@ -71,4 +71,6 @@ Un push directo a la rama principal no pasa por la herramienta de integración, 
 
 ## Cómo lo sabemos
 
-Ocurrió así, y las horas salen del historial de commits. No medimos cuánto tiempo perdió el resto del trabajo durante la ventana en rojo; solo sabemos que todas las ejecuciones completas fallaron en ella y que el resto del trabajo tuvo que parar a investigar. Para el enfoque general de detener con una máquina en lugar de con una lista de verificación, véase [Hacer cumplir el formato con comprobaciones, no con una regla escrita](enforce-with-checks-not-prose.md).
+Ocurrió así, y las horas salen del historial de commits. No medimos cuánto tiempo perdió el resto del trabajo durante la ventana en rojo; solo sabemos que todas las ejecuciones completas fallaron en ella y que el resto del trabajo tuvo que parar a investigar.
+
+Esta parte se midió reproduciendo la rama principal commit a commit durante todo el periodo en que se usó el esquema de hashes, unos 430 commits en 2,7 días, y recalculando en cada commit todos los hashes registrados, como hace la prueba. La ventana de este caso duró 2 horas y 39 minutos, y unos 17 commits llegaron a la rama principal mientras estaba en rojo. No fue la única: la rama principal estuvo en rojo 15 veces en esos 2,7 días. Once de ellas duraron menos de 20 segundos, porque un commit posterior del mismo push selló las páginas. Cuatro duraron un minuto o más: esta, y tres de entre 2 y 11 minutos. Una de las largas fue anterior a la comprobación de integración, y las tres cortas, posteriores, así que la comprobación no acabó con las ventanas en rojo, pero ninguna posterior duró más de unos 11 minutos. El historial no muestra por qué camino llegaron esos tres cambios a la rama principal. Los registros de pruebas de aquel periodo ya no existen, así que no pudimos contar las ejecuciones completas fallidas. Para el enfoque general de detener con una máquina en lugar de con una lista de verificación, véase [Hacer cumplir el formato con comprobaciones, no con una regla escrita](enforce-with-checks-not-prose.md).

@@ -1,19 +1,19 @@
 ---
 type: Comparison
 title: OKF y RAG funcionan en capas distintas
-description: RAG encuentra los pasajes que responden a una pregunta; OKF registra lo que existe, con una forma fija y comprobable. No son competidores, y un bundle de OKF puede ser la entrada de RAG. No hemos medido uno frente al otro.
+description: RAG encuentra los pasajes que responden a una pregunta; OKF registra lo que existe, con una forma fija y comprobable. No son competidores, y un bundle de OKF puede ser la entrada de RAG. En una prueba pequeña, tanto la recuperación por palabras clave como un índice respondieron a datos sueltos, y solo el índice respondió a las preguntas de listas. No hemos probado la búsqueda por embeddings.
 tags: [rag, retrieval, agents, comparison]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-rag.md
-x-okfbp-source-sha256: "02da2f2869c292327ad30325c355bc682a5d41e851ffd08ecbfff8ad70adb97e"
+x-okfbp-source-sha256: "c911ed88e7104bb2499e171d3a04a515893b3266cce2dc0811beaf18ce0f8c85"
 ---
 
 # OKF y RAG funcionan en capas distintas
 
 La generación aumentada por recuperación (RAG) es una manera de encontrar texto. OKF es una manera de guardar texto con una forma conocida. Cualquiera de las dos se puede usar sola, y un bundle de OKF se puede dar como entrada a un flujo de RAG.
 
-**No hemos medido OKF frente a RAG.** Todo lo que dice esta página está razonado a partir de la especificación y de lo que se sabe en general sobre cómo funciona RAG. La única medición relacionada que tenemos es más acotada, y se describe más abajo con sus límites.
+**Solo hemos medido una parte acotada de esta comparación:** leer un índice frente a la recuperación por palabras clave, en un bundle de unas 110 páginas, con 15 preguntas. No hemos probado la búsqueda por embeddings. Esa medición se describe más abajo con sus límites; el resto de la página está razonado a partir de la especificación y de lo que se sabe en general sobre cómo funciona RAG.
 
 ## En qué es buena RAG
 
@@ -49,11 +49,11 @@ Un bundle de OKF puede ser la entrada de RAG. Se fragmenta el cuerpo de cada con
 
 Nada de esto exige que la especificación conozca RAG, y RAG no exige que el bundle sea de OKF. El formato da al recuperador una entrada más limpia; el recuperador da al bundle una manera de responder a preguntas con las palabras del lector.
 
-## Qué medimos y qué no demuestra
+## Una medición anterior con búsqueda en archivos
 
 Medimos algo más acotado: 24 preguntas sobre nuestra propia configuración y nuestros scripts, respondidas por el mismo LLM sobre nuestros documentos en tres formas, una de ellas con forma OKF. Las respuestas fueron las mismas: 23 de 24 en todas las condiciones. La estructura no ayudó, y la forma OKF consumió algo más de tokens. Las preguntas eran de un solo dato y se resuelven con una búsqueda por palabras clave, así que la estructura tenía poco que aportar. Los detalles están en [OKF y la búsqueda](okf-and-search.md).
 
-Ese resultado dice que la estructura de OKF no mejora las respuestas a preguntas que la búsqueda por palabras clave ya resuelve. No dice nada sobre la búsqueda por embeddings, ni sobre las preguntas que necesitan una lista o un inventario.
+Ese resultado dice que la estructura de OKF no mejora las respuestas a preguntas que la búsqueda por palabras clave ya resuelve. No dice nada sobre la búsqueda por embeddings, ni sobre las preguntas que necesitan una lista o un inventario. La medición de más abajo añade preguntas de listas.
 
 ## Cómo elegir
 
@@ -62,6 +62,34 @@ Ese resultado dice que la estructura de OKF no mejora las respuestas a preguntas
 - **Usar ambos** cuando la colección es grande y además hace falta filtrar por estado, tipo o confianza. El índice de RAG se construye a partir del bundle, y el bundle sigue siendo la copia que las personas revisan y corrigen.
 - **No usar ninguno** cuando la búsqueda por palabras clave sobre archivos sin más ya encuentra lo que la gente necesita. Véase [cuándo no usar OKF](../start/when-not-to-use-okf.md).
 
+## Qué medimos: un índice frente a la recuperación por palabras clave
+
+Hicimos las mismas 15 preguntas sobre esta guía al mismo LLM de dos maneras. En una, el agente empezaba por el `index.md` de la raíz y seguía los enlaces, con libertad para abrir cualquier página y sin herramienta de búsqueda. En la otra, un motor de búsqueda por palabras clave (BM25, sin embeddings) se ejecutaba una vez por pregunta sobre la guía dividida por sus encabezados `##`, y el agente solo veía los 5 o los 10 primeros pasajes. Las preguntas eran de cuatro clases: un dato suelto con las palabras de la propia guía, un dato suelto preguntado con otras palabras, una lista («todas las páginas de esta sección cuyo nivel de evidencia es `measured`») y un tema que la guía no trata. Un script puntuó las respuestas frente a la fuente: un patrón para los datos, el conjunto exacto de páginas para las listas y un «no se trata» exacto para los temas ausentes.
+
+| Clase de pregunta | Leer el índice | 5 primeros pasajes | 10 primeros pasajes |
+|---|---|---|---|
+| Dato suelto, palabras de la guía (6 preguntas) | 30 de 30 | 30 de 30 | 30 de 30 |
+| Dato suelto, otras palabras (3) | 15 de 15 | 15 de 15 | 15 de 15 |
+| Lista de páginas (3) | 15 de 15 | 0 de 3 | 0 de 3 |
+| Tema no tratado (3) | 15 de 15 | 15 de 15 | 15 de 15 |
+
+Cinco ejecuciones por condición, cada una respondiendo a las 15 preguntas. La fila de listas para la recuperación sale de ejecuciones aparte que solo veían los pasajes recuperados para esa pregunta concreta, una ejecución por pregunta en cada profundidad; el tercer punto de abajo explica por qué.
+
+- **Los datos sueltos no distinguieron entre las dos.** Todas las condiciones respondieron a todas las preguntas de datos. Estas preguntas eran demasiado fáciles para diferenciar las condiciones; solo muestran que la recuperación no perdió nada en los datos sueltos.
+- **Las listas sí.** En las preguntas de listas, los pasajes que devolvía la búsqueda no contenían casi ninguna de las páginas de la respuesta: ninguna de las 11 páginas esperadas con los 5 primeros, y una con los 10 primeros. Con solo esos pasajes, el agente no dio una lista exacta en ninguna de las 6 ejecuciones. En 2 respondió que la guía no trata el tema, aunque dos páginas lo tratan. En las otras 4 enumeró una página y dijo que la lista podía estar incompleta. El fallo que vimos no fue una lista equivocada dada con seguridad, sino que el lector concluyera «no existe nada» o «no puedo saberlo» a partir de un resultado corto.
+- **Detectamos un error de diseño.** En las primeras ejecuciones dimos al agente los pasajes de las 15 preguntas en un solo archivo. Entonces respondió bien a las preguntas de listas, usando un `index.md` de sección que la búsqueda había devuelto para otra pregunta. Una recuperación real no entrega pasajes de otras preguntas, así que repetimos las preguntas de listas de una en una. Una página de índice es un buen resultado para una pregunta de lista, cuando la búsqueda da la casualidad de devolverla.
+- **El frontmatter en los pasajes volvió al agente prudente, no exhaustivo.** Cuando cada pasaje mostraba también el `type` y el nivel de evidencia de su página (con los pasajes de todas las preguntas en un solo archivo), el agente dejó de enumerar las páginas cuyo tipo no podía ver. Las respuestas de listas bajaron de 15 de 15 a 11 de 15, y todas las páginas que sí enumeró eran correctas.
+- **Los temas ausentes se resolvieron bien en todos los casos.** Con pasajes cercanos pero ajenos al tema, el agente respondió «no se trata» para los tres temas ausentes en todas las ejecuciones.
+
 ## Lo que aún no hemos medido
 
-No hemos comparado, con las mismas preguntas, leer un índice, la búsqueda por embeddings y las dos juntas. Un experimento justo tendría esta forma: un único conjunto de preguntas y tres condiciones (un agente que lee `index.md` y abre conceptos; búsqueda por embeddings sobre el mismo bundle; ambas), con las respuestas puntuadas frente a hechos comprobados en la fuente. Mientras nadie lo ejecute, toda comparación de esta página debe tomarse como razonamiento, no como evidencia. Una versión justa incluiría también preguntas que la búsqueda por palabras clave no resuelve, como «¿qué páginas cubren este tema?», porque nuestro conjunto de preguntas anterior no tenía ninguna.
+- La búsqueda por embeddings, y un índice combinado con búsqueda, con las mismas preguntas.
+- Un bundle más grande. Con unas 110 páginas, a un agente le sale barato leer el índice; no sabemos dónde deja de ser así.
+- Preguntas escritas por alguien distinto de quien construyó la prueba, y preguntas de usuarios reales.
+- El costo. Registramos tokens y tiempo, pero cada ejecución incluye una gran carga fija, así que aquí no los comparamos.
+
+Un siguiente experimento justo mantendría las preguntas de listas y de ausencia, y compararía en ellas tres condiciones: leer el índice, la búsqueda por embeddings sobre el mismo bundle y ambas.
+
+## Cómo lo sabemos
+
+Nivel de evidencia: `reasoned`. La afirmación principal de esta página, que OKF y RAG funcionan en capas distintas, es una afirmación sobre el diseño y no se puede medir. Medimos una parte de la comparación: un bundle de unas 110 páginas, 15 preguntas escritas por una persona, un LLM, cinco ejecuciones por condición más seis ejecuciones de las preguntas de listas solas, puntuadas por un script. Un patrón de puntuación de una pregunta de «otras palabras» era demasiado estrecho al principio; lo ampliamos después de leer las respuestas, y todas las respuestas que había rechazado eran correctas. Seis ejecuciones aisladas son demasiado pocas para dar una tasa, así que describimos lo que ocurrió en lugar de dar un porcentaje. Las cifras pueden ser distintas con otro bundle, otro modelo o la búsqueda por embeddings.

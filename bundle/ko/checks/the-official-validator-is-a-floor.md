@@ -6,7 +6,7 @@ tags: [checks, validation, conformance]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/the-official-validator-is-a-floor.md
-x-okfbp-source-sha256: "9da001108a52b51503f4d71d48bdf2a48ed349429efb75b0f6fedfa56c090276"
+x-okfbp-source-sha256: "22baa2a35f3d01647d3c4a235cd868fb55c51d8a91413e9035724df0df3495d6"
 ---
 
 # 공식 유효성 검사 도구를 통과하는 것은 출발점입니다
@@ -34,7 +34,7 @@ x-okfbp-source-sha256: "9da001108a52b51503f4d71d48bdf2a48ed349429efb75b0f6fedfa5
 | 발견 사항 | 건수 | 위치 | 남겨 둔 이유 |
 |---|---|---|---|
 | `resource`가 없는 `sources` 항목 | 약 1,500 | 참조 카드 라이브러리 | 카드의 `sources`는 고유한 형태이며, 카드 전용 스크립트가 읽습니다 |
-| `x-` 접두사가 없는 키(정보성) | 약 1,100 | 같은 카드들 | 위험을 무릅쓰고 카드의 frontmatter를 다시 쓸 만한 가치는 없었습니다 |
+| `x-` 접두사가 없는 키(정보성) | 약 1,100 | 약 1,000개는 같은 카드들, 나머지는 다른 번들 하나 | 위험을 무릅쓰고 카드의 frontmatter를 다시 쓸 만한 가치는 없었습니다 |
 | 개념이 아닌 `.md` 파일 | 약 340 | 템플릿, 생성된 출력 | 이유와 함께 제외 표에 올려 두었습니다. 명세는 이런 파일에 유효성 검사 도구가 경고하도록 요구합니다(§3.2) |
 | 대응하는 `sources` 항목이 없는 각주 | 17 | 방법 가이드 | 일반적인 Markdown 각주입니다. `sources`는 설계 페이지에서만 씁니다 |
 

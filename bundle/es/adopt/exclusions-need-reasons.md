@@ -3,10 +3,10 @@ type: Practice
 title: Guardar en una tabla de exclusiones, con motivos, el Markdown que no admite frontmatter
 description: Algunos archivos Markdown se rompen si se les añade frontmatter de OKF. Conviene listar cada uno, o un patrón, con un motivo de una línea, y hacer que el checker avise de las entradas cuyos archivos ya no existen, para que la tabla no se llene de entradas muertas.
 tags: [adoption, checks, exclusions]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/exclusions-need-reasons.md
-x-okfbp-source-sha256: "5a81bed5e4323423ae94da99587b92029b673a2a05a0261f8a06697e3fd81253"
+x-okfbp-source-sha256: "23bbf654d22539b9a83c77bfe3d8f5c3f854713da12f733b7c0a4296ea741320"
 ---
 
 # Guardar en una tabla de exclusiones, con motivos, el Markdown que no admite frontmatter
@@ -24,7 +24,7 @@ Al migrar unas 360 páginas encontramos cuatro tipos de archivo Markdown en los 
 | Entradas fijas de benchmarks | Los textos de las tareas y las hojas de puntuación están fijados por un hash de sus bytes. Añadir frontmatter cambia la entrada y crea en silencio una nueva versión del benchmark. |
 | Copias literales de archivos de otro lugar | La copia ya lleva el frontmatter del original. Añadir `type` hace que deje de ser una copia exacta. |
 
-La especificación permite que estos archivos se queden como están: un archivo `.md` sin un `type` no vacío no es un concepto, y los consumidores lo omiten ([OKF v0.3 §3.2](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). Pero un validador DEBERÍA emitir una advertencia sobre esos archivos (OKF v0.3 §3.2). Al ejecutar el validador oficial obtuvimos unas 340 de estas advertencias, todas de los informes generados por scripts. Entre cientos de advertencias esperadas se pierde la que importa: una página nueva que alguien olvidó migrar.
+La especificación permite que estos archivos se queden como están: un archivo `.md` sin un `type` no vacío no es un concepto, y los consumidores lo omiten ([OKF v0.3 §3.2](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). Pero un validador DEBERÍA emitir una advertencia sobre esos archivos (OKF v0.3 §3.2). Al ejecutar el validador oficial obtuvimos unas 340 de estas advertencias. La mayoría procedía de los informes generados por scripts (unas 300), y el resto, de entradas y resultados de benchmarks (unas 40), plantillas (3) y copias literales (2). Entre cientos de advertencias esperadas se pierde la que importa: una página nueva que alguien olvidó migrar.
 
 ## Qué hicimos
 
@@ -47,7 +47,13 @@ El checker también avisa de las entradas de ruta exacta cuyo archivo ya no exis
 exclusion table: team/templates/handoff-prompt.md no longer exists. Remove this line.
 ```
 
-Sin ese aviso, la tabla va acumulando entradas de archivos borrados hace tiempo, y nadie sabe qué exclusiones siguen haciendo falta. Nuestro checker solo lo hace con las rutas exactas: un patrón que no coincide con nada no genera ningún aviso, otra razón para mantener pocos patrones.
+Del mismo modo avisa de un patrón que ya no coincide con ningún archivo:
+
+```
+exclusion table: reports/old/generated/*.md matches no page. Remove this line.
+```
+
+Sin estos avisos, la tabla va acumulando entradas de archivos borrados hace tiempo, y nadie sabe qué exclusiones siguen haciendo falta.
 
 ## Qué costó y cuándo no conviene hacerlo
 
@@ -59,4 +65,10 @@ Si el bundle no tiene archivos de estos tipos, la tabla no hace falta. Quien est
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. Los cuatro tipos surgieron durante la migración, en un repositorio de unos 3000 archivos Markdown repartidos en varios bundles. La cifra de unas 340 advertencias del validador sale de una ejecución del validador oficial. No llevamos la cuenta de cuántas veces ha saltado el aviso de entradas muertas.
+Nivel de evidencia: `measured`, sobre una copia de nuestra documentación: unos 3000 archivos Markdown repartidos en varios bundles, de los que unos 1700 son conceptos, con una tabla de exclusiones de 7 entradas (3 rutas exactas y 4 patrones).
+
+- **La tabla separa la página olvidada de las esperadas.** Con la tabla tal como está, nuestro checker no informó de ningún problema y el validador oficial emitió unas 340 advertencias. Después quitamos el frontmatter a un concepto elegido al azar y volvimos a ejecutar ambos, 20 veces, con una página distinta cada vez. En todas, el validador mostró la página olvidada como 1 de unas 340 advertencias del mismo tipo, y nuestro checker informó de exactamente 1 problema que nombraba la página. Con la tabla vacía, nuestro checker también informó de unos 340 problemas, y la página olvidada volvió a ser 1 de ellos.
+- **Se avisa de las entradas muertas.** Añadimos una ruta exacta de un archivo que no existe y un patrón que no coincide con nada. El checker avisó de las dos, cada una con la línea que había que quitar.
+- **Cada entrada tiene un motivo.** En el historial de la tabla, las 7 entradas llevaban un motivo desde el día en que se añadieron: 3 el primer día de la migración y 4 patrones más tarde. Todavía no se ha quitado ninguna entrada, así que el aviso de entradas muertas nunca ha saltado sobre la tabla real; solo sabemos que funciona por la prueba anterior.
+
+Las cifras dependen de cuántos archivos generados y fijos haya dentro de los bundles. Los cuatro tipos surgieron durante la migración.

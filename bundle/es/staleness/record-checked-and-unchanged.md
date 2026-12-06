@@ -3,10 +3,10 @@ type: Practice
 title: "Registrar las páginas que se revisaron y se dejaron sin cambios"
 description: "Un detector de contenido desactualizado sigue señalando una página después de que alguien decide que no necesita corrección, porque nada de lo que vigila ha cambiado. Conviene llevar un libro de registro de «revisada, sin cambios» indexado por el contenido de la página y de cada dependencia, de modo que la entrada caduque sola cuando cualquiera de ellos cambie."
 tags: [staleness, ledger, review]
-x-okfbp-evidence: anticipated
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/record-checked-and-unchanged.md
-x-okfbp-source-sha256: "100d5e81e99adf9be063846c38804f3926e0476bf74f65471ce5e480c6fe72aa"
+x-okfbp-source-sha256: "b4ac6b08970f5eac90f7712b93fa7314531fc567aa72f2fb6f617346ca049b41"
 ---
 
 # Registrar las páginas que se revisaron y se dejaron sin cambios
@@ -17,7 +17,7 @@ Cuando un revisor decide que una página señalada sigue siendo correcta, el det
 
 Lo previmos antes de que pudiera costarnos algo. Nuestro detector de contenido desactualizado señala una página cuando cambia un archivo nombrado en su cuerpo después de la última edición de la página (véase [El contenido desactualizado se puede detectar con el historial, sin hashes en el frontmatter](staleness-from-history.md)). Una evaluación semanal lee las páginas señaladas y responde «sí, hay que corregirla» o «no, sigue siendo correcta» (véase [Una advertencia de contenido desactualizado que acierta una de cada diez veces no debe bloquear](low-precision-means-no-blocking.md)).
 
-Aproximadamente nueve de cada diez advertencias acaban en «no». Un «no» no cambia nada de lo que mira el detector: la página no se edita, así que su referencia no se mueve. Sin un registro, cada «no» se volvería a preguntar la semana siguiente, y el presupuesto semanal de 20 páginas se iría en páginas ya despejadas.
+Aproximadamente nueve de cada diez advertencias acaban en «no». Un «no» no cambia nada de lo que mira el detector: la página no se edita, así que su referencia no se mueve. Sin un registro, cada «no» se volvería a preguntar la semana siguiente, y el presupuesto semanal de 20 páginas se iría en páginas ya despejadas. Cuando lo contamos más tarde, 13 de las 19 páginas despejadas tres días antes habrían vuelto a ser candidatas sin el libro de registro; las otras 6 ya habían cambiado.
 
 ## Qué hicimos
 
@@ -54,10 +54,12 @@ La especificación tiene un lugar donde registrar una comprobación: un evento `
 
 El libro de registro es estado de la herramienta fuera del bundle. Un consumidor que lea solo el bundle no ve qué páginas se revisaron. Para nosotros fue aceptable, porque el libro solo decide qué lee la evaluación semanal.
 
-Las páginas que nombran un archivo que cambia todo el tiempo vuelven después de cada cambio, haya libro de registro o no. Para esas páginas, la evaluación tiene una tercera opción además de «corregir» y «dejar»: reescribir la página para que nombre menos archivos, de modo que deje de depender de algo que no necesita seguir.
+Las páginas que nombran un archivo que cambia todo el tiempo vuelven después de cada cambio, haya libro de registro o no. En nuestro recuento, 17 de las 21 entradas creadas entre una y dos semanas antes ya habían caducado porque una dependencia había vuelto a cambiar, así que en la práctica una entrada ahorra alrededor de una semana de repeticiones, no más. Para esas páginas, la evaluación tiene una tercera opción además de «corregir» y «dejar»: reescribir la página para que nombre menos archivos, de modo que deje de depender de algo que no necesita seguir.
 
 No hace falta un libro de registro si el detector es lo bastante preciso como para que la mayoría de las advertencias lleven a una corrección. Entonces el libro registraría sobre todo excepciones, y un comentario breve en la incidencia puede bastar.
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `anticipated`. Diseñamos el libro de registro dentro de la evaluación semanal desde la primera semana, así que nunca funcionamos sin él y no podemos contar las advertencias repetidas que evitó. La proporción de respuestas «no» que se habrían repetido sale de nuestra muestra de precisión: aproximadamente el 10 % de las advertencias necesitó una corrección, así que aproximadamente el 90 % se habría vuelto a preguntar.
+Nivel de evidencia: `measured`. Lo medimos una vez, en nuestro propio repositorio, tres semanas después de poner en marcha el libro de registro. Ejecutamos el detector dos veces el mismo día, con el libro y sin él, y examinamos cada entrada. El libro tenía unas 40 entradas de tres evaluaciones semanales. Sin él había unas 190 páginas candidatas; con él, 11 menos, y en otras 3 quedaban silenciadas algunas de sus dependencias. De las 19 entradas de la evaluación más reciente, de tres días antes, 13 seguían silenciando una página que de otro modo habría vuelto. De las 21 entradas de una y dos semanas antes, 17 habían caducado solas, todas porque una dependencia había vuelto a cambiar (en la mayoría, la página también se había editado). Nadie hizo caducar una entrada a mano.
+
+Estas cifras salen de un solo repositorio en un solo momento, y dependen de la frecuencia con que cambian los archivos vigilados. El libro de registro formó parte de la evaluación semanal desde la primera semana, así que no tenemos un periodo sin él con el que comparar; en su lugar, el recuento anterior compara las dos salidas del mismo día. No medimos el tiempo ni los tokens que cuesta una comprobación repetida.

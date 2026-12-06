@@ -6,7 +6,7 @@ tags: [checks, ci, adoption]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/enforce-with-checks-not-prose.md
-x-okfbp-source-sha256: "b85dcbc75152872477ddb116282f4d30d3ed2739a804b85d3e87ee8c80fc3b02"
+x-okfbp-source-sha256: "e9e280fbc97c671fd2bf8649331a00dc7de68db20ded0b538eb013d0d55019a6"
 ---
 
 # 형식은 문서에 적은 규칙이 아니라 검사로 강제하기
@@ -76,4 +76,6 @@ docs-format:
 
 ## 근거
 
-근거 수준은 `experienced`(경험)입니다. 세 건의 놓침은 실제로 있었던 일이고, 기계 검사로 옮긴 것도 실제로 한 일입니다. 그 뒤로 이 검사들이 실제 변경을 막은 적이 있으며, 그중 한 사례는 [스탬프를 새로 찍지 않은 변경은 main을 깨뜨립니다](unstamped-changes-break-main.md)에 정리했습니다. 도입 전후의 놓친 횟수는 집계하지 않았고, 체크리스트만 두었을 때 실제로 실패하는지도 시험하지 않았습니다. 그래서 비율을 제시할 수 없고, 문장만으로는 실패했을 것이라고 주장할 수도 없습니다. 에이전트가 추가해야 할 줄을 검사 도구가 그대로 출력하는 방식은 [검사 도구가 줄을 직접 쓰게 하기](../agents/let-the-checker-write-the-line.md)를 참고하세요.
+근거 수준은 `experienced`(경험)입니다. 세 건의 놓침은 실제로 있었던 일이고, 기계 검사로 옮긴 것도 실제로 한 일입니다. 그 뒤로 이 검사들이 실제 변경을 막은 적이 있으며, 그중 한 사례는 [스탬프를 새로 찍지 않은 변경은 main을 깨뜨립니다](unstamped-changes-break-main.md)에 정리했습니다. 도입 전후의 놓친 횟수는 집계하지 않았고, 체크리스트만 두었을 때 실제로 실패하는지도 시험하지 않았습니다. 그래서 비율을 제시할 수 없고, 문장만으로는 실패했을 것이라고 주장할 수도 없습니다.
+
+형식 검사가 자리 잡은 뒤에도 유지되는지는 측정했습니다. 마지막 옛 페이지를 옮긴 뒤 열흘 동안 번들에 페이지가 약 200개 추가되었습니다. 두 개는 frontmatter 없이 커밋되었지만, 두 경우 모두 같은 push에 포함된 몇 초 뒤의 커밋이 frontmatter를 추가하거나 파일을 지웠습니다. `type` 없이 들어온 페이지는 없었고, frontmatter가 없는 페이지도 남아 있지 않습니다. 규칙과 검사를 함께 넣었으므로, 문서로 된 규칙만 있던 기간과는 비교할 수 없습니다. 문서로 된 규칙은 정작 필요한 순간에 읽히지 않는다는 핵심 주장은 여전히 경험에 근거합니다. 에이전트가 추가해야 할 줄을 검사 도구가 그대로 출력하는 방식은 [검사 도구가 줄을 직접 쓰게 하기](../agents/let-the-checker-write-the-line.md)를 참고하세요.

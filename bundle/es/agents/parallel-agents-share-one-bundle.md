@@ -1,12 +1,12 @@
 ---
 type: Pitfall
 title: "Varios agentes en paralelo en una misma copia de trabajo compiten por las mismas huellas digitales"
-description: "Cuando varios agentes trabajan en la misma copia de trabajo, una huella digital guardada en el frontmatter se convierte en un estado compartido que cada cambio concurrente reescribe. Mantuvimos las huellas digitales de revisión fuera de los documentos poco detallados y añadimos al checker la detección de números de archivo duplicados, que los escritores en paralelo sí llegaron a crear."
+description: "Cuando varios agentes trabajan en la misma copia de trabajo, una huella digital guardada en el frontmatter se convierte en un estado compartido que cada cambio concurrente reescribe. En nuestros documentos de diseño poco detallados, el 59 % de los cambios solo reescribía huellas digitales. Conviene mantener las huellas digitales de revisión fuera de los documentos poco detallados y hacer que el checker detecte los números de archivo duplicados, que los escritores en paralelo sí llegaron a crear."
 tags: [agents, concurrency, fingerprints]
-x-okfbp-evidence: anticipated
+x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/parallel-agents-share-one-bundle.md
-x-okfbp-source-sha256: "44d380bfed7b62eb9ddd55c7ff5730fd7904fe9f4ce66cc3e1b80719b3518789"
+x-okfbp-source-sha256: "487dbbfe38807ec28091b54cec33ff905aae806540da90ad3f242d971fb86b90"
 ---
 
 # Varios agentes en paralelo en una misma copia de trabajo compiten por las mismas huellas digitales
@@ -21,7 +21,9 @@ Nuestra herramienta de trazabilidad guarda huellas digitales en el frontmatter d
 
 Uno de los planes era cubrir todo el repositorio con documentos de arquitectura poco detallados, uno por directorio, cada uno con huellas digitales de revisión. Previmos que cada cambio concurrente provocaría entonces desfase en un documento compartido, y que cada agente en paralelo intentaría reescribir la misma huella digital del frontmatter para eliminarlo. Por esa razón descartamos el plan.
 
-Un segundo problema, relacionado, sí ocurrió. Nuestros registros de decisión y documentos de diseño tienen nombres de archivo numerados. Las tareas en paralelo elegían el número siguiente listando el directorio en su propio estado de trabajo, de modo que dos tareas con títulos distintos tomaron el mismo número. En un momento dado, dos de nuestros registros de decisión compartían un número.
+No evitamos el problema en todas partes. Nuestros documentos de diseño a nivel de sistema también son poco detallados: cada uno describe varios archivos de código y de configuración, registra sus huellas digitales y pide una revisión cuando cambian. En esos documentos sí se produjo la disputa que habíamos previsto. En unas dos semanas, el 59 % de los cambios que recibieron solo reescribía huellas digitales. La mayoría de los commits que los tocaban (el 64 %) tocaban tres o más a la vez, porque una sola edición de un archivo compartido mueve las huellas digitales de todos los documentos que lo describen. Y 26 de cada 100 cambios en uno de estos documentos llegaron menos de una hora después de un cambio en el mismo documento hecho por otra tarea. En los resúmenes de módulo, medidos del mismo modo, la cifra fue de unos 2 de cada 100, y en los registros de decisión, de alrededor de 1.
+
+Un segundo problema, relacionado, sí ocurrió. Nuestros registros de decisión y documentos de diseño tienen nombres de archivo numerados. Las tareas en paralelo elegían el número siguiente listando el directorio en su propio estado de trabajo, de modo que dos tareas con títulos distintos tomaron el mismo número. Dos de nuestros registros de decisión compartieron un número tres veces. En dos de esas ocasiones, la pareja se corrigió en menos de un día; en la otra, siguió así unos seis meses, hasta que se añadió la comprobación que se describe más abajo.
 
 ## Qué hicimos
 
@@ -50,10 +52,12 @@ Al enumerar todos los nombres, la comprobación salta sea cual sea el archivo qu
 
 La mayor parte del código está cubierta solo por documentos poco detallados, así que el desfase ahí no se informa en el momento en que ocurre. Es una contrapartida que aceptamos a propósito.
 
+Una revisión que se pasa por alto cuesta tiempo. Una vez, dos cambios se integraron sin volver a registrar las huellas digitales a las que afectaban, y la rama principal estuvo en rojo unas dos horas y media hasta que la revisión se puso al día. La comprobación después del rebase se añadió a raíz de aquello.
+
 Renumerar tras una colisión cambia un nombre de archivo, y cualquier enlace al nombre antiguo debe cambiar en el mismo commit.
 
 Si en una copia de trabajo solo escribe una persona o un agente cada vez, o cada agente trabaja en su propia copia de trabajo y los cambios se encuentran solo al integrarse, la disputa por las huellas digitales casi desaparece. La colisión de numeración no: aparece siempre que dos ramas eligen números de forma independiente.
 
 ## Cómo lo sabemos
 
-Esta página mezcla dos niveles. La disputa por las huellas digitales tiene nivel `anticipated`: la vimos venir y elegimos una estructura que la evita, así que nunca medimos su costo. La colisión de numeración tiene nivel `experienced`: ocurrió, y la encontramos en nuestros registros de decisión. El frontmatter declara el más débil de los dos.
+Nivel de evidencia: `experienced`. Los dos problemas nos ocurrieron, y los contamos en nuestro historial de versiones. La colisión de numeración apareció tres veces en nuestros registros de decisión. La disputa por las huellas digitales apareció en nuestros documentos de diseño a nivel de sistema, que llevan las huellas digitales que el plan descartado habría extendido por todas partes: unos 240 commits en unas dos semanas, con las proporciones de arriba. No ejecutamos el plan descartado, así que no podemos decir cuánto peor habría sido. Nuestro historial muestra los cambios una vez resueltos, así que no pudimos contar los conflictos de integración en sí; la cifra de «menos de una hora después de otra tarea» mide con qué frecuencia los escritores coincidieron en el mismo documento, no con qué frecuencia chocaron. En otros casos las cifras pueden ser distintas.

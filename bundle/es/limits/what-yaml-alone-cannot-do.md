@@ -6,7 +6,7 @@ tags: [frontmatter, yaml, limits, tooling]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-yaml-alone-cannot-do.md
-x-okfbp-source-sha256: "2a200a8efe9721b5217704defab7c867e2b154d27f38740a7f6e5a6754f9a499"
+x-okfbp-source-sha256: "f17f5b31d210790ae8cddc9966921eddc5ef7fa49c9a55d4edf382e660398453"
 ---
 
 # Lo que el frontmatter no pudo hacer por sí solo
@@ -50,13 +50,13 @@ x-acme-relations:
 
 **Qué faltaba.** Las herramientas genéricas de OKF construyen el grafo del bundle a partir de los enlaces del cuerpo y de los campos de ruta que nombra la especificación (OKF v0.3 §6.2, §6.4). Una clave de extensión no es ninguna de las dos cosas. Un visor o una herramienta de grafos muestra estas páginas como desconectadas.
 
-**Qué añadimos.** La herramienta escribe las mismas relaciones en el cuerpo como enlaces Markdown ordinarios, entre dos marcas, y nunca pide a una persona que edite ese bloque. Los detalles están en [las herramientas genéricas ignoran las claves de extensión](generic-tools-ignore-your-extensions.md). Evidencia: una decisión de diseño.
+**Qué añadimos.** La herramienta escribe las mismas relaciones en el cuerpo como enlaces Markdown ordinarios, entre dos marcas, y nunca pide a una persona que edite ese bloque. Los detalles están en [las herramientas genéricas ignoran las claves de extensión](generic-tools-ignore-your-extensions.md). Evidencia: una decisión de diseño; que las herramientas genéricas no leen la clave de extensión se midió en esa página (cinco herramientas, ninguna encontró las relaciones).
 
 ## Valores que YAML interpreta como otro tipo
 
 **Qué probamos.** Añadimos una segunda implementación, más rápida, de un comando lento y queríamos que produjera exactamente los mismos bytes que la primera.
 
-**Qué faltaba.** El mismo frontmatter puede significar cosas distintas para analizadores distintos. Un título como `Off` es una cadena en YAML 1.2 y un booleano en YAML 1.1, y muchos analizadores siguen usando 1.1 por defecto. Un `1.10` sin comillas es un número en ambas versiones, así que se pierde el cero final. La especificación exige YAML 1.2 con el esquema core y recomienda poner entre comillas los valores que parecen números o booleanos (OKF v0.3 §4), pero las páginas escritas a mano no siempre lo cumplen. Las claves duplicadas y el YAML roto añaden más casos en los que dos analizadores discrepan. Los productores no deben escribir claves duplicadas; los consumidores pueden rechazarlas (OKF v0.3 §4).
+**Qué faltaba.** El mismo frontmatter puede significar cosas distintas para analizadores distintos. Un título como `Off` es una cadena en YAML 1.2 y un booleano en YAML 1.1, y algunos analizadores de uso muy extendido siguen usando 1.1 por defecto. Un `1.10` sin comillas es un número en ambas versiones, así que se pierde el cero final. La especificación exige YAML 1.2 con el esquema core y recomienda poner entre comillas los valores que parecen números o booleanos (OKF v0.3 §4), pero las páginas escritas a mano no siempre lo cumplen. Las claves duplicadas y el YAML roto añaden más casos en los que dos analizadores discrepan. Los productores no deben escribir claves duplicadas; los consumidores pueden rechazarlas (OKF v0.3 §4).
 
 ```yaml
 title: Off          # a string to a YAML 1.2 parser, a boolean to a YAML 1.1 parser
@@ -65,6 +65,8 @@ title: Off switch   # duplicate key: which one wins depends on the parser
 ```
 
 **Qué añadimos.** La implementación rápida rechaza toda entrada que no pueda garantizar que lee igual, no imprime nada y devuelve la página a la implementación original. Cuando el frontmatter de una página no es un mapa YAML, el checker lo informa como un hallazgo en lugar de fallar. Evidencia: nos ocurrió.
+
+Más tarde medimos hasta qué punto discrepan los analizadores. Dimos 15 bloques de frontmatter pequeños a cinco bibliotecas de YAML en cuatro lenguajes (una de ellas con dos backends), más un lector de un subconjunto de YAML. Entre los lectores de YAML completo, 10 de los 15 bloques se leyeron de forma distinta en al menos un lector. `Off`, `yes`, `NO` y `on` se convirtieron en booleanos en 2 de las 5 bibliotecas, las más usadas en Python y en Ruby, y en cadenas en las otras 3. `1.10` y un `0.3` sin comillas se convirtieron en números en todas. `0012` se leyó como 10, como 12 o como la cadena `"0012"`, y `12:30` como 750, como 45000 o como una cadena. Tres lectores se quedaron con la última de dos claves duplicadas sin avisar; tres rechazaron el bloque. Solo el bloque con los valores entre comillas se leyó igual en todos. Después leímos el frontmatter de nuestras propias páginas, unas 3100, con un analizador de 1.1 y otro de 1.2: ninguna página se leyó de forma distinta. Las comillas y nuestro checker habían mantenido fuera estos casos, pero nada en el propio YAML lo hace.
 
 ## El análisis sintáctico era la mayor parte del costo
 

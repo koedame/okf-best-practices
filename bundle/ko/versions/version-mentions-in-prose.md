@@ -6,7 +6,7 @@ tags: [versions, prose, upgrades]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/version-mentions-in-prose.md
-x-okfbp-source-sha256: "a411500e5fba9ac5214b08f38e98dd2e1ae2e9e7d25be75faa9cdf5f351ef569"
+x-okfbp-source-sha256: "8c48e9532779ada222de633f94b28b03e145a4415fd95a1a55bca006ac5982e1"
 ---
 
 # 업그레이드하면 본문에 적은 버전 번호가 오래된 것이 됩니다
@@ -46,3 +46,5 @@ index.md:2: okf_version: "0.3"
 ## 근거
 
 근거 수준은 `experienced`(경험)입니다. 번들 하나를 v0.2에서 v0.3으로 업그레이드하는 동안 한 번 겪었습니다.
+
+검색으로 무엇이 찾아지는지는 측정했습니다. 위의 검색을, frontmatter와 코드 블록을 빼고 보관하는 모든 번들의 본문(약 3,950페이지)에 한 번 돌렸습니다. 22개 페이지에서 언급 30개가 나왔습니다. 26개는 번들이 선언한 버전을 가리켰습니다. 다른 버전을 가리킨 4개 가운데 3개는 앞선 결정이 어느 버전을 검토했는지처럼 지금도 사실인 과거에 관한 서술이었고, 1개는 다른 도구의 버전 번호였습니다. 고쳐야 할 것은 없었습니다. 따라서 `okf_version`과 다른 버전이 검색되면, 자동으로 고칠 문장이 아니라 읽어 볼 문장입니다.

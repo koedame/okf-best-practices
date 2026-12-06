@@ -6,7 +6,7 @@ tags: [people, review, checks, agents]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/visibility-over-enforcement.md
-x-okfbp-source-sha256: "acea7813d45ff8fbae9b667e9ead824793ae389da75a0debe0265f3b64cac93e"
+x-okfbp-source-sha256: "90d427d0183c96314af32dd11f879b2228bf66350572164fc4afb466a19b747c"
 ---
 
 # Usar las herramientas para mostrar los problemas antes de usarlas para bloquear el trabajo
@@ -47,6 +47,8 @@ El momento de avisar importa tanto como la decisión de bloquear. Conviene avisa
 
 Mostrar en lugar de bloquear hace que algunos problemas sigan abiertos más tiempo. Una discrepancia que antes detenía una sesión ahora puede quedarse en una lista hasta que alguien la lea. Hace falta un hábito, o un trabajo programado, que lea la lista.
 
+Medimos este costo en el caso de las pruebas sin enlazar. De los archivos de pruebas que existían cuando dejamos de bloquear, el 92 % estaba enlazado a un diseño. De los alrededor de 220 archivos de pruebas añadidos en los doce días siguientes, lo estaba el 20 %. Unos 170 archivos de pruebas nuevos siguen ahí sin enlace y sin un motivo registrado. Con la comprobación antigua, la rama principal estaría en rojo hasta que se corrigiera cada uno de ellos. Todavía no hemos creado el hábito de leer la lista, y la cifra lo refleja.
+
 Conviene bloquear de todos modos cuando:
 
 - la comprobación es barata, determinista y casi nunca se equivoca, como «este archivo no es YAML válido»;
@@ -57,4 +59,4 @@ Dejamos escrito cómo volver a bloquear: cambiar de nuevo el único ajuste y reg
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. El mismo día, las confirmaciones falsas ocurrieron dos veces y la rama principal se puso en rojo una vez. No medimos con qué frecuencia se actuó después sobre una advertencia mostrada.
+Nivel de evidencia: `experienced`. El mismo día, las confirmaciones falsas ocurrieron dos veces y la rama principal se puso en rojo una vez. Después medimos un efecto de no bloquear, a partir de nuestro historial de versiones: la proporción de archivos de pruebas enlazados a un diseño, antes y después de dejar de bloquear las pruebas sin enlazar. La cifra de antes incluye archivos enlazados durante el esfuerzo que acompañó la introducción de la comprobación, así que la caída no se debe toda al cambio. No medimos con qué frecuencia se actuó después sobre una advertencia mostrada. En otros casos las cifras pueden ser distintas.

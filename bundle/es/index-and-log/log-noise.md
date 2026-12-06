@@ -1,17 +1,17 @@
 ---
 type: Pitfall
 title: Una quinta parte de nuestro registro de cambios decía que no había cambiado nada
-description: Aproximadamente una de cada cinco líneas de nuestro registro de cambios de estructura anotaba solo que se había renovado la huella digital de una página sin que cambiara el contenido, y las mismas pocas páginas aparecían una y otra vez. Aparte, 17 líneas estaban por encima del primer encabezado de fecha, donde la comprobación de formato no miraba.
+description: Aproximadamente una cuarta parte de las entradas de nuestro registro de cambios de estructura anotaba una renovación de la huella digital sin cambio de contenido, y en aproximadamente una de cada siete no cambió ningún texto de página. Las mismas pocas páginas aparecían una y otra vez. Aparte, 20 líneas estaban por encima del primer encabezado de fecha, donde no miraban ni nuestra comprobación de formato ni el validador oficial.
 tags: [log, fingerprints, checks]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/log-noise.md
-x-okfbp-source-sha256: "e832136097cb055242b4f912e20ea8f9f65a424d8da22c3afdfc1a9b925f371d"
+x-okfbp-source-sha256: "9a26d95aee79522483563686770d5de2a5eeeee5069ccf40ee05e8fa1df5a3fc"
 ---
 
 # Una quinta parte de nuestro registro de cambios decía que no había cambiado nada
 
-Un registro de cambios sirve cuando cada línea dice que algo cambió. En el nuestro, aproximadamente una de cada cinco líneas decía que una página se había vuelto a comprobar sin que cambiara lo que dice. Los cambios reales seguían ahí, pero quien lee tenía que saltarse el ruido para encontrarlos.
+Un registro de cambios sirve cuando cada línea dice que algo cambió. En el nuestro, aproximadamente una de cada cinco entradas decía que una página se había vuelto a comprobar sin que cambiara lo que dice cuando contamos por primera vez, y aproximadamente una cuarta parte cuando volvimos a contar con más cuidado. Los cambios reales seguían ahí, pero quien lee tenía que saltarse el ruido para encontrarlos.
 
 ## Qué ocurrió
 
@@ -19,9 +19,22 @@ Nuestras páginas de diseño llevan una huella digital de los archivos de config
 
 La huella digital cubría el archivo en bruto, así que cualquier cambio hacía fallar las pruebas, incluido un cambio en un comentario o una línea añadida que no afectaba a lo que dice la página. Cuando tomamos esa decisión, lo esperábamos y juzgamos que volver a leer una página era un costo pequeño. Al decidir no tuvimos en cuenta el registro de cambios: según nuestras reglas, cada renovación era un cambio de estructura, así que cada una recibía una línea en el registro de cambios.
 
-Al contar, unas 55 de las aproximadamente 270 líneas del registro de cambios (21 %) decían solo que se había renovado una huella digital o que se había hecho coincidir un hash de origen, sin ningún cambio de contenido. Las mismas pocas páginas aparecían en esas líneas una y otra vez.
+Nuestro primer recuento buscó una sola frase en el registro de cambios y encontró unas 55 de aproximadamente 270 líneas (21 %). Para esta página volvimos a contar. Buscamos en cada entrada todas las frases que habíamos usado para una renovación sin cambio de contenido, y leímos cada coincidencia:
 
-![Aproximadamente una de cada cinco líneas del registro de cambios no anotaba ningún cambio de contenido.](log-noise.svg)
+| Entradas del registro de cambios | Número | Proporción |
+|---|---|---|
+| Todas las entradas | unas 280 | |
+| Anotan una renovación de la huella digital sin cambio de contenido | 70 | 25 % |
+| ...y no cambiaron ningún texto de página | 42 | 15 % |
+| ...y además editaron otras páginas | 28 | 10 % |
+
+Las entradas «sin ningún texto de página» anotan un cambio en un archivo de configuración o en el código y, a continuación, que las páginas que lo describen se volvieron a leer y no necesitaban nada. Las entradas mixtas editan una página y enumeran varias otras que solo recibieron una renovación.
+
+Hicimos el mismo recuento en cada una de las aproximadamente 290 versiones del registro de cambios. La proporción fue inferior al 8 % en los primeros días, subió hasta un máximo del 36 % al cabo de una semana y bajó de nuevo hasta alrededor del 25 % a medida que las entradas posteriores traían más cambios reales. De las entradas añadidas en los últimos nueve días, el 18 % seguía anotando una renovación sin cambio de contenido.
+
+Las mismas páginas aparecían una y otra vez. Las 70 entradas nombran 24 páginas por su identificador. Una página aparece en 16 de ellas, y 30 de las 70 (43 %) nombran al menos una de las mismas cinco páginas. Algunas entradas nombran las páginas por su descripción en lugar de por su identificador, así que la repetición real es mayor de lo que muestran estas cifras.
+
+![Nuestro primer recuento: aproximadamente una de cada cinco líneas del registro de cambios no anotaba ningún cambio de contenido.](log-noise.svg)
 
 Las líneas con ruido tenían este aspecto:
 
@@ -32,9 +45,17 @@ Las líneas con ruido tenían este aspecto:
 
 ## Un segundo problema en el mismo archivo
 
-Al leer el registro de cambios con atención, encontramos 17 líneas por encima del primer encabezado de fecha. Algunas describían cambios de fechas posteriores a la del primer encabezado que tenían debajo. La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) exige encabezados de fecha (OKF v0.3 §9), y una entrada fuera de todo encabezado no tiene una fecha en la que un lector pueda confiar.
+Al leer el registro de cambios con atención, encontramos 17 líneas por encima del primer encabezado de fecha. Cuando volvimos a contar para esta página, eran 20. Cada una se había escrito en un día posterior al del primer encabezado que tenía debajo: quienes escribían seguían añadiendo entradas nuevas al principio del archivo sin abrir un nuevo encabezado de fecha. La primera línea fuera de sitio apareció un día después de ese encabezado, y su número creció en 7 días distintos. La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) exige encabezados de fecha (OKF v0.3 §9), y una entrada fuera de todo encabezado no tiene una fecha en la que un lector pueda confiar.
 
-Nuestra comprobación de formato dio el archivo por bueno. Comprueba que los encabezados sean fechas y que vayan con la más reciente primero. No mira las líneas anteriores al primer encabezado.
+Nuestra comprobación de formato dio el archivo por bueno. Comprueba que los encabezados sean fechas y que vayan con la más reciente primero. No mira las líneas anteriores al primer encabezado. El validador oficial se comporta igual. Ejecutamos ambos sobre una copia del registro de cambios de tres maneras:
+
+| Cambio en la copia | Líneas por encima del primer encabezado | Validador oficial | Nuestro checker |
+|---|---|---|---|
+| Ninguno | 20 | no informa de nada | no informa de nada |
+| Una línea más por encima del primer encabezado | 21 | no informa de nada | no informa de nada |
+| Los dos primeros encabezados de fecha intercambiados (control) | 20 | advertencia sobre el orden de los encabezados | error sobre el orden de los encabezados |
+
+Ambas comprobaciones detectan encabezados desordenados. Ninguna informa de entradas que quedan fuera de todo encabezado.
 
 ## Qué hicimos y qué sigue abierto
 
@@ -57,7 +78,7 @@ if stray:
 ```
 
 ```text
-design/log.md: 17 lines above the first date heading. Move each under a '## YYYY-MM-DD' heading for the day it happened (OKF v0.3 §9)
+design/log.md: 20 lines above the first date heading. Move each under a '## YYYY-MM-DD' heading for the day it happened (OKF v0.3 §9)
 ```
 
 ## Cuándo vigilar este problema
@@ -66,4 +87,11 @@ Cualquier regla que obligue a escribir una línea de registro de cambios por un 
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. Contamos las líneas una sola vez, buscando en el registro de cambios la redacción usada para las renovaciones sin cambio de contenido, y leímos a ojo el principio del archivo para encontrar las líneas anteriores al primer encabezado. Es un solo registro de cambios, de un solo equipo, contado una vez. El recuento depende de cómo redactamos esas entradas, así que puede que se hayan pasado por alto o contado mal algunas.
+Nivel de evidencia: `measured`, en un solo registro de cambios que mantiene un equipo pequeño, de unas 300 líneas en el momento del recuento.
+
+- Entradas sin cambio de contenido: buscamos en cada entrada cada frase que habíamos usado para una renovación sin cambio de contenido, leímos después las 70 coincidencias y las separamos en entradas que no cambiaron ningún texto de página y entradas que además editaron páginas. La búsqueda por sí sola clasificó mal 8 de las 70; las cifras de arriba son posteriores a la lectura. Las entradas redactadas de un modo que no buscamos quedan fuera, así que la proporción real puede ser mayor. El primer recuento (unas 55, 21 %) usó una sola frase.
+- Evolución: la misma búsqueda, ejecutada en cada versión del registro de cambios a lo largo de su historial.
+- Líneas por encima del primer encabezado: contadas con un script en cada versión, y fechadas a partir del historial de versiones de cada línea.
+- Comprobaciones: una ejecución de nuestro checker y otra del validador oficial sobre copias con los tres cambios de la tabla.
+
+Las proporciones dependen de cómo redacte cada equipo las entradas de su registro de cambios y de la frecuencia con que cambien sus archivos de configuración. No hemos medido cuánto tiempo le cuesta el ruido a quien lee.

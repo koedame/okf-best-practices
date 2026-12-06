@@ -6,7 +6,7 @@ tags: [checks, rules, migration]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/dont-apply-new-rules-retroactively.md
-x-okfbp-source-sha256: "1d3f79f7be40f56f21860c9b3138efcf14496c97cbf33e51583d3ddf81250700"
+x-okfbp-source-sha256: "a48bcd878d742ee9d185f90701800a04cd4a0525422712f99b040e311013d8f9"
 ---
 
 # Aplicar una regla nueva a las páginas nuevas, no a todas las que ya existen
@@ -66,10 +66,12 @@ Si un registro antiguo se edita por otro motivo, su autor puede añadir la secci
 ## Qué cuesta y cuándo no conviene hacerlo
 
 - **El bundle queda desigual.** Los registros antiguos y los nuevos tienen formas distintas, y quien lee, sea una persona o una herramienta, tiene que manejar ambas. Por la presencia de la sección se puede saber con qué tipo de registro se está tratando.
-- **La acotación por presencia se puede esquivar.** Un registro nuevo escrito sin la plantilla y sin la sección no se comprueba. Si eso importa, conviene añadir una segunda regla que exija la sección en los registros posteriores a la regla, usando una fecha o una clave de versión.
+- **La acotación por presencia se puede esquivar.** Un registro nuevo escrito sin la plantilla y sin la sección no se comprueba. Nos ocurrió: de los 8 registros de decisión escritos en la primera semana después de la regla, 3 no tenían la sección y nunca se comprobaron. Si eso importa, conviene añadir una segunda regla que exija la sección en los registros posteriores a la regla, usando una fecha o una clave de versión.
 
 Conviene aplicar una regla con efecto retroactivo cuando las páginas antiguas son realmente dañinas sin ella: un `type` ausente que hace invisibles las páginas para los consumidores ([OKF v0.3 §3.2](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)), un enlace roto, un secreto. Son defectos, no cuestiones de estilo.
 
 ## Cómo lo sabemos
 
-Es una decisión de diseño, razonada a partir de lo que habría exigido una regla retroactiva. No probamos la versión retroactiva ni medimos el resultado. La sección en sí, y por qué merece la pena, se explican en [Escribir lo que no se verificó](../people/write-down-what-you-did-not-verify.md). El mismo enfoque ante el contenido antiguo durante la adopción está en [Los bundles mixtos son válidos](../adopt/mixed-bundles-are-valid.md).
+Es una decisión de diseño, razonada a partir de lo que habría exigido una regla retroactiva. No probamos la versión retroactiva ni medimos el resultado.
+
+Esta parte se midió a partir del historial de commits. Cuando entró la regla había unos 210 registros de decisión y ninguno tenía la sección, así que una regla retroactiva los habría hecho fallar todos en su primera ejecución. Una semana después había unos 220 registros; 6 tenían la sección, todos pasaron la comprobación, y 3 de los 8 registros escritos después de la regla no tenían la sección, así que nunca se comprobaron. La afirmación central, que una regla que hace fallar todas las páginas antiguas se convierte en un proyecto de limpieza o acaba desactivada, sigue siendo razonada. La sección en sí, y por qué merece la pena, se explican en [Escribir lo que no se verificó](../people/write-down-what-you-did-not-verify.md). El mismo enfoque ante el contenido antiguo durante la adopción está en [Los bundles mixtos son válidos](../adopt/mixed-bundles-are-valid.md).

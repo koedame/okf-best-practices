@@ -6,14 +6,14 @@ tags: [markdown, index, checks, comparison]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-plain-markdown.md
-x-okfbp-source-sha256: "ca641dc02149d8b4581d0d987020182014de2b5e76eefa112f9eb1e1e72e967f"
+x-okfbp-source-sha256: "662deccae78ac18949f2050d1a38525fc96c8f727d9329c96a723a5957c5cdd1"
 ---
 
 # OKF sobre Markdown sin más aporta tipos, índices y comprobaciones
 
 OKF no sustituye a Markdown. Un concepto es un archivo Markdown con frontmatter YAML que declara un `type` (OKF v0.3 §3.2, §4.1). Lo que se gana frente al Markdown sin más es un tipo en cada página, un índice de cada directorio y la posibilidad de comprobar ambas cosas con una máquina. El costo es una línea en un índice por cada página y un checker que ejecutar.
 
-Pasamos a OKF unas 360 páginas existentes de Markdown sin más, un directorio cada vez, y desde entonces escribimos las páginas nuevas en OKF.
+Pasamos a OKF unas 360 páginas existentes de Markdown sin más, directorio a directorio, y desde entonces escribimos las páginas nuevas en OKF.
 
 ## En qué es mejor el Markdown sin más
 
@@ -61,13 +61,13 @@ Esta es la diferencia que más nos importó. Antes, «las páginas nuevas necesi
 
 ## El paso de uno a otro es gradual
 
-Un archivo `.md` sin frontmatter, o sin `type`, no es un concepto. Los consumidores lo omiten, y no afecta a la conformidad (OKF v0.3 §3.2). Así que las páginas migradas y las no migradas pueden convivir en el mismo bundle, y se puede convertir un directorio cada vez. Véase [los bundles mixtos son válidos](../adopt/mixed-bundles-are-valid.md). Convertimos unas 360 páginas en una semana, leyendo cada página para escribir su descripción.
+Un archivo `.md` sin frontmatter, o sin `type`, no es un concepto. Los consumidores lo omiten, y no afecta a la conformidad (OKF v0.3 §3.2). Así que las páginas migradas y las no migradas pueden convivir en el mismo bundle, y se puede convertir un directorio cada vez. Véase [los bundles mixtos son válidos](../adopt/mixed-bundles-are-valid.md). Convertimos unas 360 páginas en una tarde, seis días después de decidirlo: el 99 % de ellas en unas dos horas y media, con varias sesiones de trabajo en paralelo, cada una en sus propios directorios. Hasta que se terminó el último directorio, las páginas convertidas y las no convertidas convivieron sin romper nada.
 
 ## Qué cuesta
 
-- **Una línea de índice por página, para siempre.** Cada página que se añade o se elimina cambia un índice. Dos de nuestros índices llegaron a unas 220 y 230 líneas, y uno que lista unas 1000 fichas de referencia tiene unas 1000 líneas. Véase [los índices crecen](../index-and-log/indexes-grow.md).
-- **Un checker que ejecutar y mantener rápido.** Con unas 1700 páginas, nuestro primer checker tardaba más de cuatro segundos por ejecución, y se llamaba cientos de veces. Véase [acelerar el checker](../checks/make-the-checker-fast.md).
-- **Fallos en las herramientas de alrededor.** Una comprobación de tamaño que contaba líneas falló en cuanto se añadió el frontmatter, y las páginas enviadas a una wiki mostraban su frontmatter como texto. Ambos casos exigieron arreglos en las herramientas que rodean al bundle.
+- **Una línea de índice por página, para siempre.** Cada página que se añade o se elimina cambia un índice. Dos de nuestros índices de documentación pasaron de unas 180 y 220 líneas al terminar el paso a OKF a unas 225 y 230 líneas diez días después, y uno que lista unas 1000 fichas de referencia tiene unas 1000 líneas. Véase [los índices crecen](../index-and-log/indexes-grow.md).
+- **Un checker que ejecutar y mantener rápido.** Con unas 1700 páginas, nuestro primer checker tardaba entre 4,0 y 4,9 segundos por ejecución. Véase [acelerar el checker](../checks/make-the-checker-fast.md).
+- **Fallos en las herramientas de alrededor.** Una comprobación de tamaño en una página de entrada falló en cuanto se añadió el frontmatter, porque contaba el frontmatter. Las páginas que enviamos a una wiki habrían mostrado su frontmatter como texto, así que primero cambiamos las herramientas de envío. Ambos casos fueron arreglos en las herramientas que rodean al bundle, no en el bundle (véase [OKF frente a una wiki](okf-and-a-wiki.md)).
 - **Ninguna mejora en la exactitud de las respuestas** para las preguntas que la búsqueda ya resuelve.
 
 ## Cuándo quedarse con Markdown sin más
@@ -76,4 +76,4 @@ Conviene quedarse con Markdown sin más si nadie va a leer los índices, nadie v
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. Pasamos unas 360 páginas a OKF y desde entonces ejecutamos el checker en cada cambio. Los recuentos de líneas de los índices están medidos. No medimos el tiempo de lectura ni la tasa de hallazgo antes y después.
+Nivel de evidencia: `experienced`, con algunas cifras. El número de páginas, el tiempo que llevó el paso y los recuentos de líneas de los índices están medidos a partir de nuestro historial. Ese mismo día añadimos también frontmatter a unas 1100 páginas de otros directorios, la mayoría fichas de referencia, que no entran en la cifra de «unas 360». Que el checker falla en los casos enumerados arriba lo cubren sus pruebas. Cuántas veces detuvo un cambio real no podemos decirlo: en los dos días de registros de pruebas que conservamos, todos los fallos de las comprobaciones del bundle fueron una huella digital de revisión que había que actualizar, y ninguno fue un frontmatter ausente, un tipo desconocido, una página inaccesible ni un enlace roto. No medimos el tiempo de lectura ni la tasa de hallazgo antes y después.

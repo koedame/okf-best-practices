@@ -3,10 +3,10 @@ type: Pitfall
 title: superseded_by 要写成相对于页面的路径，而不是相对于仓库的路径
 description: 我们把 superseded_by 写成了从仓库根目录算起的路径，而 OKF 工具从页面所在的目录解析它，结果找不到后继页面。应写成相对于页面的路径，或以斜杠开头、从 bundle 根目录算起的路径。
 tags: [links, lifecycle, paths]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/superseded-by-needs-bundle-paths.md
-x-okfbp-source-sha256: "fff94dfef0a6a0f6887406a3fd091db7178d2d69b5ca789bfae4f2e1d78079ff"
+x-okfbp-source-sha256: "7a48d655e3649db597ebb86822fca86a7f89cade1554ded787df19766195bba8"
 ---
 
 # superseded_by 要写成相对于页面的路径，而不是相对于仓库的路径
@@ -28,9 +28,9 @@ superseded_by: docs/decisions/0042-cache-by-route.md   # from the repository roo
 
 [规范](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)把 `superseded_by` 列为路径字段 (OKF v0.3 §6.2)，bundle 内的所有路径都按同一套方式解析：带 scheme 的值是绝对 URL，以 `/` 开头的值从 bundle 根目录开始解析，其余的值从所在文件的目录开始解析 (OKF v0.3 §6)。我们的值开头没有斜杠，所以工具去找的是 `docs/decisions/docs/decisions/0042-cache-by-route.md`。
 
-规范确实允许这类值退回到从 bundle 根目录解析，但仅限于声明 `okf_version` 为 0.2 或更早、或者没有声明版本的 bundle (OKF v0.3 §6.2)。我们声明的是 `"0.3"`，用不上这个退路。从所在文件的目录解析这类路径，正是 v0.2 到 v0.3 的两项不兼容变更之一 (OKF v0.3 §13.1)。
+规范为旧的 bundle 留了一条退路：如果 bundle 声明的 `okf_version` 为 0.2 或更早，或者没有声明版本，消费者可以尝试从 bundle 根目录解析这类值 (OKF v0.3 §6.2)。但这条退路也救不了我们。它从 bundle 根目录算起，而不是从仓库根目录算起，所以找的同样是 `docs/decisions/docs/decisions/0042-cache-by-route.md`。我们试过：把 bundle 的 `okf_version` 改成 `"0.2"` 之后，验证器报的还是同一条警告。从所在文件的目录解析不带斜杠的路径，是 v0.2 到 v0.3 的两项不兼容变更之一 (OKF v0.3 §13.1)，但这个错误在这项变更之前就已经存在。
 
-我们是在用官方验证器检查 bundle 时发现的：14 个 bundle，没有错误，有 10 条警告说后继页面不存在。这 10 条全都是这个错误。其中一条还藏着另一个问题：它指向的记录从来没有用过那个文件名。后继页面的名字不一样，而这个失效的指针一直没人注意到。
+我们是在用官方验证器检查 bundle 时发现的：14 个 bundle，没有错误，有 10 条警告说后继页面不存在。这 10 条全都是这个错误。决策记录的 bundle 里约有 210 条记录、11 个 `superseded_by` 值；11 个中有 10 个是从仓库根目录写起的，唯一一个相对于页面写的值，也是工具唯一能顺着找到的。这 10 个值里，有九个从仓库根目录读时指向的文件确实存在，其中一个是相邻 bundle 里的页面。第十个还藏着另一个问题：它指向的记录从来没有用过那个文件名。后继页面的名字不一样，而这个失效的指针一直没人注意到。
 
 ## 我们的做法
 
@@ -74,4 +74,4 @@ description: Responses are cached per route. Decision 1 is replaced by 0058-cach
 
 ## 证据
 
-证据等级：亲历 (`experienced`)。数字来自官方验证器对我们 14 个 bundle 的一次运行，共 10 条警告，全部来自从仓库根目录写起的 `superseded_by` 值。
+证据等级：实测 (`measured`)，测量对象是一组 bundle。我们在修复前和修复后两个版本的仓库上重新运行了官方 v0.3 验证器：两次都是 14 个 bundle、0 个错误；修复前有 10 条警告，修复后没有。接着，我们读了决策记录里的每个 `superseded_by` 值，分别从页面和从仓库根目录解析，得到上面的分布 (11 个值，10 个从根目录写起，其中 9 个能从根目录解析，1 个哪里都解析不到)。为了验证修复和那条退路，我们在 bundle 的副本里放回一个从根目录写起的值：我们的检查工具失败，并给出了应写的相对路径；验证器发出警告；声明 `okf_version` 为 0.2 也没有让警告消失。这些检查的结果是确定的，各运行了一次。从根目录写起的值占多大比例，只是我们的情况；一直从页面出发写路径的团队，一个也不会遇到。

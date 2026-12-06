@@ -6,7 +6,7 @@ tags: [frontmatter, index, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/require-three-keys.md
-x-okfbp-source-sha256: "a8fb83679b6c9866a8cdc60da492e8dd7c35254e0244488f569c2848a972060a"
+x-okfbp-source-sha256: "616278e38646a87125271247f1619c91e557efbe2e15099a4e74dc21c0b31c0b"
 ---
 
 # type만이 아니라 title과 description도 필수로 합니다
@@ -45,7 +45,19 @@ how-to/old-notes.md: frontmatter is not a YAML mapping (line 3: mapping values a
 how-to/purge-cache.md: frontmatter is missing description
 ```
 
-frontmatter가 없는 페이지에는 블록 전체를 추가해야 합니다. frontmatter는 있지만 `type`이 없는 페이지는 한 줄만 추가하면 됩니다. YAML이 파싱되지 않는 페이지는 무엇보다 먼저 구문을 고쳐야 합니다. 명세는 frontmatter가 YAML 1.2 매핑으로 파싱되어야 한다고 요구합니다(OKF v0.3 §4). "frontmatter가 잘못되었습니다" 같은 뭉뚱그린 메시지 하나로는, 작성자가 엉뚱한 곳을 찾게 됩니다. 검사 도구의 테스트 이름은 이 경우들을 그대로 따서 지었으므로, 테스트가 규칙의 명세 역할도 합니다. [테스트 이름이 곧 명세](../checks/test-names-as-specification.md)를 참고하세요.
+frontmatter가 없는 페이지에는 블록 전체를 추가해야 합니다. frontmatter는 있지만 `type`이 없는 페이지는 한 줄만 추가하면 됩니다. YAML이 파싱되지 않는 페이지는 무엇보다 먼저 구문을 고쳐야 합니다. 명세는 frontmatter가 YAML 1.2 매핑으로 파싱되어야 한다고 요구합니다(OKF v0.3 §4). "frontmatter가 잘못되었습니다" 같은 뭉뚱그린 메시지 하나로는, 작성자가 엉뚱한 곳을 찾게 됩니다.
+
+한 페이지를 다섯 가지 방법으로 망가뜨려 보았습니다. 방법마다 번들 사본을 따로 만들고, 직접 만든 검사 도구와 공식 유효성 검사 도구를 모두 실행했습니다.
+
+| 망가뜨린 방법 | 공식 유효성 검사 도구 | 직접 만든 검사 도구 |
+|---|---|---|
+| frontmatter 삭제 | 경고: 개념이 아님 | frontmatter 없음. type, title, description을 추가하라고 안내 |
+| `type` 삭제 | 경고: 개념이 아님(위와 같음) | frontmatter에 type이 없음 |
+| YAML 구문 깨뜨림 | 오류: frontmatter를 파싱할 수 없음 | YAML 매핑이 아님. 줄과 열을 표시 |
+| `description` 삭제 | 보고 없음 | frontmatter에 description이 없음 |
+| `title` 삭제 | 보고 없음 | frontmatter에 title이 없음 |
+
+명세에 비추면 유효성 검사 도구가 옳습니다. 마지막 두 페이지는 적합합니다. 또한 유효성 검사 도구는 처음 두 경우에 같은 메시지를 냅니다. 한쪽은 블록 전체가, 다른 쪽은 한 줄만 있으면 되는데도 그렇습니다. 검사 도구의 테스트 이름은 이 경우들을 그대로 따서 지었으므로, 테스트가 규칙의 명세 역할도 합니다. [테스트 이름이 곧 명세](../checks/test-names-as-specification.md)를 참고하세요.
 
 일부 Markdown 파일은 개념이 아니며 그대로 두어야 합니다. `README.md`나 에이전트용 지침 파일이 그렇습니다. 명세는 이런 파일이 `type` 없이 번들 안에 있는 것을 허용합니다(OKF v0.3 §3.2). 이런 파일은 이유와 함께 제외 표에 올려서, 검사 도구가 우연이 아니라 의도적으로 건너뛰게 합니다. [제외에는 이유가 필요합니다](../adopt/exclusions-need-reasons.md)를 참고하세요.
 
@@ -60,3 +72,5 @@ frontmatter가 없는 페이지에는 블록 전체를 추가해야 합니다. f
 ## 근거
 
 근거 수준은 `reasoned`(추론)입니다. 명세의 인덱스 형식(OKF v0.3 §8)에서 규칙을 이끌어 냈고, 검사로 강제했습니다. 설명을 필수로 한 것이 사람이나 에이전트가 페이지를 찾는 속도를 바꾸었는지는 측정하지 않았습니다. 관련된 시험에서, 페이지를 OKF 형태로 만들어도 LLM 에이전트가 맞게 답한 질문의 수는 바뀌지 않았습니다. [구조는 정확도를 높이지 못했습니다](../agents/structure-did-not-raise-accuracy.md)를 참고하세요. 이 규칙으로 얻은 것은, 모든 페이지가 그 페이지를 설명하는 문장과 함께 실린 인덱스입니다.
+
+이 부분은 집계했습니다. 검사 대상 번들에서 개념 페이지 약 1,700개는 모두 title과 description이 있고, 그 페이지들을 가리키는 인덱스 줄 약 1,700개에도 모두 설명이 있습니다. 그 줄의 96%는 페이지의 description을 글자 그대로 옮긴 것입니다. 나머지 4%는 줄을 쓸 때 줄이거나 바꾸어 썼으므로, 키를 필수로 해도 인덱스 줄이 페이지와 어긋날 수 있습니다. 이 규칙이 없는 큰 번들은 비교할 대상을 찾지 못했습니다. 함께 쓰는 추적성 도구도 두 키를 모두 필수로 하므로, 그 도구의 페이지에도 두 키가 있습니다. 위의 실패 메시지 다섯 가지는 사본에서 한 번 실행한 결과입니다.

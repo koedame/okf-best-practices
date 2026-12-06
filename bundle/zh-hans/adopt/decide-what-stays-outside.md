@@ -6,7 +6,7 @@ tags: [adoption, scope, agents]
 x-okfbp-evidence: anticipated
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/decide-what-stays-outside.md
-x-okfbp-source-sha256: "b8bd198af8ac74847c7e2bfe0fa56c1627131e87784e0652982ee5d17a199f08"
+x-okfbp-source-sha256: "62a888bd6d964a9e0641f10d2232e4c82ec54787bee054c512a973258df71330"
 ---
 
 # 把其他工具按自己的格式读取的文件留在 bundle 之外
@@ -57,3 +57,5 @@ docs/decisions/        bundle
 ## 证据
 
 证据等级：预判 (`anticipated`)。我们在迁移之前就做了这个决定，日常使用中从没让智能体带着规则目录里的 index 运行过。字节数来自一次实际测量的实验：原来约 65 KB，每页加一个哈希列表后约 73 KB，再加上完整的 OKF frontmatter、链接和两个 index 文件后约 90 KB。你的智能体的加载规则和上限会有所不同。
+
+这一部分我们后来用现在的文件重新测量过。我们复制了每次都会加载的那组文件 (28 个文件，约 65 KB)，并套用智能体判断每次调用要加载哪些文件的同一条规则。给每个规则文件 (约 90 个) 加上 OKF frontmatter 后，每次都要加载的文本增加了 11.0%，加载的文件集合没有变化：智能体是看规则有没有写明自己适用的源码路径来判断的，OKF 的键不会改变这一点。每条规则一行的 `index.md` 成了第 29 个每次都要加载的文件，使文本增加了 35.3%；两者合在一起增加了 46.3%。这个 index 里的描述是约 70 个字符的简短占位文字，人工写的 index 很可能更长。页面的核心主张仍定为预判 (`anticipated`)：我们没有在日常使用中让智能体带着这些文件运行，也没有测试加上 OKF 的键之后，智能体自己的 frontmatter 键会怎样。

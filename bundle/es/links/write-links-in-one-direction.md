@@ -6,7 +6,7 @@ tags: [links, traceability, extensions]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/write-links-in-one-direction.md
-x-okfbp-source-sha256: "9881e88b4c3826a71ba539f28e9b1ea072537cf75870c222b12bbfce515b012e"
+x-okfbp-source-sha256: "e56d766da2ed15728a26e59688153bd0f1d5af47a69a68ae30ce4978eb19d8d6"
 ---
 
 # Escribir cada relación una sola vez, de descendente a ascendente, y calcular la inversa
@@ -83,4 +83,6 @@ Si las páginas solo necesitan enlaces de «véase también» para los lectores,
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`. Es una regla de diseño que adoptamos desde el principio, con el argumento de que dos copias mantenidas a mano de un mismo hecho acaban desajustándose. No probamos la versión que escribe en los dos lados ni medimos el desajuste. Las partes que se apoyan en la especificación (enlaces sin tipo, relaciones con tipo aplazadas, ID de concepto basados en rutas, el grafo del bundle) se citan más arriba.
+Nivel de evidencia: `reasoned`. Es una regla de diseño que adoptamos desde el principio, con el argumento de que dos copias mantenidas a mano de un mismo hecho acaban desajustándose. Nunca usamos enlaces con tipo escritos en los dos lados, así que no tenemos una tasa de desajuste para ellos. Las partes que se apoyan en la especificación (enlaces sin tipo, relaciones con tipo aplazadas, ID de concepto basados en rutas, el grafo del bundle) se citan más arriba.
+
+Sí medimos el argumento en una relación cercana. En nuestros registros de decisión, «este registro fue sustituido» se escribe a mano en hasta tres lugares: el `status` del registro antiguo, el párrafo de estado del registro antiguo y el texto del registro nuevo. En unos 220 registros, 16 párrafos de estado decían que el registro estaba retirado, pero solo 14 bloques de frontmatter decían `status: deprecated`, así que 2 de los 16 registros retirados siguen pareciendo vigentes para un consumidor de OKF. De los 6 registros cuyo texto dice que sustituyen por completo a otro registro, 1 no se refleja en el frontmatter del registro antiguo. Las copias que escribe nuestra herramienta no se desajustaron: en unas 1700 páginas de trazabilidad con unos 2500 enlaces guardados, todas las secciones generadas coincidían con los enlaces guardados. Estos recuentos se tomaron una vez, en un solo repositorio, y los registros de decisión son una relación distinta de los enlaces con tipo de esta página.

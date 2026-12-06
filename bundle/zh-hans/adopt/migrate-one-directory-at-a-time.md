@@ -6,7 +6,7 @@ tags: [adoption, migration, descriptions]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/migrate-one-directory-at-a-time.md
-x-okfbp-source-sha256: "a90fbf5fd43a3f91e0ea6b846c7cf34370b776a13d2b4cd7dd029156bdd593c2"
+x-okfbp-source-sha256: "36a109711d38e68bc7fc2bb5f267a80256306f22cb9db74613cdd50c751e2dd5"
 ---
 
 # 按目录逐个迁移，每个页面都要读
@@ -70,4 +70,4 @@ decisions/0007-use-a-queue.md
 
 ## 证据
 
-证据等级：亲历 (`experienced`)，没有作为实验来测量。页面数量来自待迁移清单文件的历史：决定当天约 360 行，六天后为零。我们没有与脚本转换做过对比，所以说不出生成的描述会有多少是错的。
+证据等级：亲历 (`experienced`)，没有作为实验来测量。页面数量来自待迁移清单文件的历史：决定当天约 360 行，六天后为零。下面这一部分是我们根据历史记录数出来的：待迁移清单在决定当天约有 360 行，五天后仍约有 360 行。8 批页面每批 28 到 61 个，从第一批到最后一批，都在同一个下午约 2 小时 20 分钟内提交；8 批每批约 125 张的卡片在约 20 分钟内提交完。迁移的提交重命名了 0 个文件，删除了 0 行正文。我们没有与脚本转换做过对比，所以说不出生成的描述会有多少是错的。逐页阅读写出的描述和脚本生成的描述，可以抽一部分页面来比较，但我们还没有做过，所以页面的核心主张仍定为亲历 (`experienced`)。

@@ -6,7 +6,7 @@ tags: [adoption, costs, evidence]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/benefits-and-costs.md
-x-okfbp-source-sha256: "f6ccd38f5aa7d949225438b68c01cc913b9383d9ffa909aad9e88c56fa655c09"
+x-okfbp-source-sha256: "58f75673f5f24d9eb2df3935f53d895a44b4189d8818311db760ed10895f6692"
 ---
 
 # OKF 带来的是统一的页面形态和好查的 index，而不是更好的检测或回答
@@ -34,7 +34,7 @@ OKF 带给我们的，是统一的页面形态，以及一份能说明有哪些�
 
 - **每个页面要在 index 中写一行，而且 index 会越来越长**。我们预计 index 会有 150 到 190 行。实际统计后，其中两个分别约有 220 行和 230 行，卡片 index 约有 1,000 行。见 [index 会增长](../index-and-log/indexes-grow.md)。
 - **要维护一个检查工具**。规范不会替你执行你自己定的规则，所以我们写了一个检查工具，在测试中和合并前运行。见[用检查来强制执行，而不是靠文字规定](../checks/enforce-with-checks-not-prose.md)。它运行得很频繁，我们只好把它改快：在约 1,700 个页面上，耗时从 4.0 到 4.9 秒降到 1.4 到 1.9 秒。见[让检查工具变快](../checks/make-the-checker-fast.md)。
-- **刻意放慢的迁移**。约 360 个页面用了六天，因为每个 `description` 都是读完页面后才写的。约 1,000 张参考卡片分八批迁移，每批约 125 张。见[一次迁移一个目录](../adopt/migrate-one-directory-at-a-time.md)。
+- **刻意放慢的迁移**。约 360 个页面从做出决定起用了六天，因为每个 `description` 都是读完页面后才写的，而且各批迁移只在有空闲产能时才运行：积压的工作等了五天，各批本身则在约 2 小时 20 分钟内全部完成。约 1,000 张参考卡片分八批迁移，每批约 125 张。见[一次迁移一个目录](../adopt/migrate-one-directory-at-a-time.md)。
 - **对其他工具的副作用**。把页面发布到 wiki 时，frontmatter 变成了散乱的几行，还占用了行数上限。见 [frontmatter 会破坏导出](../adopt/frontmatter-breaks-exports.md)。有些文件根本加不了 frontmatter，所以需要一张排除表。见[排除要有理由](../adopt/exclusions-need-reasons.md)。
 - **规范仍在变化**。OKF 在最初的两次升级 (v0.1 到 v0.3) 中有四项不兼容变更 (1.0 之前，OKF v0.3 §12 允许次版本包含不兼容变更)。我们只要求三个稳定的键，把受到的影响控制在小范围内。见[两次升级里的四处不兼容变更](../versions/four-breaking-changes-in-two-upgrades.md)。
 - **index 放错位置会撑大上下文**。在一次试验中，我们把智能体每次调用都会加载的文件改成 OKF 形态，其中包含一个 index，这部分文本从约 65,000 字节增加到约 90,000 字节。见[始终加载的上下文中的 index](../index-and-log/indexes-in-always-loaded-context.md)。
@@ -51,4 +51,4 @@ OKF 带给我们的，是统一的页面形态，以及一份能说明有哪些�
 
 ## 证据
 
-证据等级：亲历 (`experienced`)。这是一个小团队在一套文档上的经历，按实际经过记录。带数字的部分做过测量：回放约五个月的历史 (约 2,200 次提交) 来检测过时页面；在三个版本的文档上运行一次 24 个问题的测试；统计 index 的行数；测量检查工具每次改动前后的耗时。这些测量没有在其他团队的文档上重复过。
+证据等级：亲历 (`experienced`)。这是一个小团队在一套文档上的经历，按实际经过记录。带数字的部分做过测量：回放约五个月的历史 (约 2,200 次提交) 来检测过时页面；在三个版本的文档上运行一次 24 个问题的测试；统计 index 的行数；测量检查工具每次改动前后的耗时。为了写这份指南，我们又在现在的文件上重新统计了其中一部分：三个 index 分别约 220、230 和 1,000 行；我们的检查工具覆盖的 11 个 bundle 共约 1,700 个概念，官方验证器对每个 bundle 都报告 0 个错误；这些概念全都带有 `type`、`title` 和 `description`，因为我们的检查工具要求这三个键齐全，且报告 0 个问题；迁移时的提交没有重命名任何文件，也没有删除任何一行正文。本页的核心主张，即这种形态和 index 值得付出这些代价，是一个判断，仍然属于亲历 (`experienced`)。这些测量没有在其他团队的文档上重复过。

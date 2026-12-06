@@ -6,7 +6,7 @@ tags: [staleness, fingerprints, extensions]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/one-fingerprint-mechanism.md
-x-okfbp-source-sha256: "2271e0a4cd7d90c3ef4e9bdb3a936f2a3b4ae85ba3d6c295b0de7323522550b2"
+x-okfbp-source-sha256: "59c483f445865e1e271f6c2bc422a2e3dc3456a8e59554f060c621bc19667b8a"
 ---
 
 # Dos mecanismos de huella digital acabaron haciendo el mismo trabajo
@@ -59,7 +59,7 @@ Descartamos una alternativa. La herramienta tiene un tipo de documento para arqu
 
 ## Qué costó y cuándo tiene sentido tener dos
 
-El cambio supuso tocar 16 páginas, modificar el interior de la comprobación y cambiar el formato de la huella digital. También ató las páginas de diseño a la versión de la herramienta: una versión que cambie cómo se calculan las huellas digitales debe esperar hasta que las páginas estén migradas (véase [Adoptar una versión nueva de una herramienta solo si funciona con el propio bundle](../versions/gate-upgrades-on-your-own-bundle.md)).
+El cambio supuso tocar 16 páginas, modificar el interior de la comprobación y cambiar el formato de la huella digital. Además, no fue completo: otra página más, una lista de comprobación, también llevaba el hash antiguo y se quedó con él. Dos semanas después sigue teniendo el hash antiguo, y la comprobación sigue leyendo los dos formatos. Un segundo mecanismo que se piensa retirar tiende a quedarse por sus últimos usuarios. El cambio también ató las páginas de diseño a la versión de la herramienta: una versión que cambie cómo se calculan las huellas digitales debe esperar hasta que las páginas estén migradas (véase [Adoptar una versión nueva de una herramienta solo si funciona con el propio bundle](../versions/gate-upgrades-on-your-own-bundle.md)).
 
 Dos mecanismos están bien cuando responden a preguntas distintas. Mantuvimos a la vez un detector de contenido desactualizado basado en el historial, que avisa cada semana (véase [El contenido desactualizado se puede detectar con el historial, sin hashes en el frontmatter](staleness-from-history.md)), y una huella digital que bloquea integraciones en unas pocas páginas de diseño: hacen trabajos distintos con distinta fuerza. El problema eran dos mecanismos para las mismas páginas, con la misma fuerza, para la misma pregunta.
 
@@ -67,4 +67,6 @@ Antes de añadir un hash o una huella digital al frontmatter, conviene enumerar 
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. Ocurrió una vez, con un conjunto de unas 16 páginas, y se notó en pocos días. No medimos cuánto habría costado mantener ambos.
+Nivel de evidencia: `experienced`. Ocurrió una vez, con un conjunto de unas 16 páginas. No medimos cuánto habría costado mantener ambos.
+
+Esta parte se midió en el historial de commits: el esquema de hash funcionó durante 2,7 días antes de que la herramienta de trazabilidad llegara al repositorio, y las páginas se pasaron 36 minutos después de la herramienta, de modo que los dos mecanismos convivieron en la rama principal mucho menos de una hora. Justo antes del cambio, diecisiete páginas llevaban el hash antiguo; 16 se pasaron y una se quedó. Durante esos 2,7 días, alrededor de 1 de cada 5 commits de la rama principal, unos 90 de unos 430, tocaron las páginas de diseño. La afirmación central, que dos mecanismos para un mismo trabajo obligan a mantener los dos, sigue siendo una experiencia, no una medición.

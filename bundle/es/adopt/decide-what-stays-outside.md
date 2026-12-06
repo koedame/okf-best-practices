@@ -6,7 +6,7 @@ tags: [adoption, scope, agents]
 x-okfbp-evidence: anticipated
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/decide-what-stays-outside.md
-x-okfbp-source-sha256: "b8bd198af8ac74847c7e2bfe0fa56c1627131e87784e0652982ee5d17a199f08"
+x-okfbp-source-sha256: "62a888bd6d964a9e0641f10d2232e4c82ec54787bee054c512a973258df71330"
 ---
 
 # Dejar fuera del bundle los archivos que otra herramienta lee en su propio formato
@@ -57,3 +57,5 @@ Si ninguna herramienta lee el Markdown en una forma fija, no hay nada que dejar 
 ## Cómo lo sabemos
 
 Nivel de evidencia: `anticipated`. Lo decidimos antes de migrar, y en el uso diario nunca ejecutamos el agente con un índice en su directorio de reglas. Las cifras de bytes proceden de un experimento con mediciones: unos 65 KB antes, unos 73 KB con una lista de hashes añadida a cada página, unos 90 KB con el frontmatter completo de OKF, enlaces y dos archivos de índice. Las reglas de carga y los límites de otro agente serán distintos.
+
+Esta parte la medimos de nuevo más tarde, sobre los archivos actuales: copiamos el conjunto que se carga siempre (28 archivos, unos 65 KB) y le aplicamos la misma regla con la que el agente decide qué carga en cada llamada. Añadir frontmatter de OKF a todos los archivos de reglas (unos 90) aumentó el texto siempre cargado un 11,0 % y no cambió qué archivos se cargaban, porque el agente decide según si una regla nombra las rutas del código a las que se aplica, y las claves de OKF no cambian eso. Un `index.md` con una línea por regla pasó a ser el archivo número 29 que se carga siempre y aumentó el texto un 35,3 %; los dos cambios juntos, un 46,3 %. Las descripciones de ese índice eran sustitutos breves de unos 70 caracteres, así que un índice escrito a mano probablemente sería más largo. La afirmación central sigue siendo `anticipated`: no ejecutamos el agente con estos archivos en el uso diario, y no probamos qué hacen sus propias claves de frontmatter cuando se añaden las de OKF.

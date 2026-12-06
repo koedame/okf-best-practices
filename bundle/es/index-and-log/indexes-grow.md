@@ -3,10 +3,10 @@ type: Pitfall
 title: Los índices crecen más de lo previsto
 description: Esperábamos que nuestros mayores índices llegaran a entre 150 y 190 líneas. En pocas semanas llegaron a unas 220 y 230, y el índice de una biblioteca de fichas superó las 1000. Cada página que se añade o se quita cuesta una línea de índice, así que conviene dividir los grupos grandes en su propio índice desde el principio.
 tags: [index, scale]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/indexes-grow.md
-x-okfbp-source-sha256: "cd3d320ce2871c3a812576b6ce67a5ff77773a8d6956f392e49bfd03f26d0095"
+x-okfbp-source-sha256: "982b565d18d4c4bc1e3a5b261bbb90f3648fce90977729f842655b918498167d"
 ---
 
 # Los índices crecen más de lo previsto
@@ -25,7 +25,17 @@ Cuando decidimos pasar nuestras páginas a OKF, anotamos el costo previsto: los 
 
 ![Los dos índices estimados superaron el límite superior de la estimación en pocas semanas, y el índice de fichas superó las 1000 líneas.](indexes-grow.svg)
 
-No analizamos en qué falló la estimación. Ambos directorios siguieron recibiendo páginas nuevas durante esas semanas, y cada página nueva añadió una línea. El formato no tuvo ninguna culpa; el índice es una lista, y las listas crecen con su contenido.
+Más tarde leímos el historial de cada archivo de índice, commit a commit, para ver en qué falló la estimación. Falló de dos maneras distintas:
+
+| Índice | El día de la estimación | Al terminar la migración, seis días después | Unas dos semanas y media después de la estimación |
+|---|---|---|---|
+| Guías prácticas | unas 150 páginas aún por pasar | unas 180 líneas, dentro de la estimación | unas 220 líneas |
+| Registros de decisión | unos 190 registros ya escritos | unas 220 líneas, ya por encima | unas 230 líneas |
+
+- **La estimación de los registros de decisión fue baja desde el principio.** Una línea por registro, más unos pocos encabezados, ya alcanzaba el límite superior el mismo día en que la escribimos. Habíamos estimado el índice sin contar lo que había en el directorio.
+- **La estimación de las guías prácticas acertó, durante poco tiempo.** El índice terminó la migración dentro del intervalo y superó el límite superior dos días después, a medida que llegaban páginas nuevas. En los diez días posteriores a la migración creció unas 40 líneas; el índice de registros de decisión creció unas 14.
+
+El formato no tuvo ninguna culpa; el índice es una lista, y las listas crecen con su contenido. Conviene contar lo que hay en el directorio antes de estimar y contar con que el índice siga creciendo después de terminar la migración.
 
 ## Qué hicimos
 
@@ -57,4 +67,4 @@ Si los índices se generan a partir del frontmatter (OKF v0.3 §8 lo permite), e
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. Teníamos una estimación escrita en el momento de la decisión y medimos la longitud real una sola vez, unas semanas después, contando las líneas de cada archivo de índice. Las cifras incluyen encabezados y líneas en blanco, así que el número de entradas es algo menor. Es un solo conjunto de bundles y una sola medición; el ritmo de crecimiento depende de la rapidez con que se añadan páginas.
+Nivel de evidencia: `measured`, en un solo conjunto de bundles. Teníamos una estimación escrita en el momento de la decisión. Después contamos las líneas de cada archivo de índice en cada commit que lo modificó, desde el día de la estimación hasta unas dos semanas y media después, y el número de páginas de cada directorio el día de la estimación. Los recuentos de líneas incluyen encabezados y líneas en blanco; las entradas por sí solas son entre unas 10 y 35 menos por índice (por ejemplo, unas 190 entradas en el índice de guías prácticas y unas 1000 en el de fichas). Leer el historial da siempre el mismo resultado, así que lo hicimos una sola vez. El ritmo de crecimiento depende de la rapidez con que se añadan páginas.

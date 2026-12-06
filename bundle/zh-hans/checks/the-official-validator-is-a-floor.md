@@ -6,7 +6,7 @@ tags: [checks, validation, conformance]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/the-official-validator-is-a-floor.md
-x-okfbp-source-sha256: "9da001108a52b51503f4d71d48bdf2a48ed349429efb75b0f6fedfa56c090276"
+x-okfbp-source-sha256: "22baa2a35f3d01647d3c4a235cd868fb55c51d8a91413e9035724df0df3495d6"
 ---
 
 # 通过官方验证器只是起点
@@ -34,7 +34,7 @@ x-okfbp-source-sha256: "9da001108a52b51503f4d71d48bdf2a48ed349429efb75b0f6fedfa5
 | 发现 | 约数 | 位置 | 保留的原因 |
 |---|---|---|---|
 | `sources` 条目没有 `resource` | 1,500 | 一套参考卡片库 | 卡片的 `sources` 有自己的结构，由专门的脚本读取 |
-| 键没有 `x-` 前缀 (提示) | 1,100 | 同一批卡片 | 为此重写它们的 frontmatter，风险不值得 |
+| 键没有 `x-` 前缀 (提示) | 1,100 | 约 1,000 条在同一批卡片上，其余在另一个 bundle 里 | 为此重写它们的 frontmatter，风险不值得 |
 | 不是概念的 `.md` 文件 | 340 | 模板、生成的输出 | 已列入附有理由的排除表；规范要求验证器对此发出警告 (§3.2) |
 | 脚注没有对应的 `sources` 条目 | 17 | 操作指南页面 | 普通的 Markdown 脚注；`sources` 只用在设计页面上 |
 

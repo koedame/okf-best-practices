@@ -6,7 +6,7 @@ tags: [frontmatter, index, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/require-three-keys.md
-x-okfbp-source-sha256: "a8fb83679b6c9866a8cdc60da492e8dd7c35254e0244488f569c2848a972060a"
+x-okfbp-source-sha256: "616278e38646a87125271247f1619c91e557efbe2e15099a4e74dc21c0b31c0b"
 ---
 
 # Exigir title y description, no solo type
@@ -45,7 +45,19 @@ how-to/old-notes.md: frontmatter is not a YAML mapping (line 3: mapping values a
 how-to/purge-cache.md: frontmatter is missing description
 ```
 
-Una página sin frontmatter necesita el bloque entero. Una página con frontmatter pero sin `type` necesita una línea. Una página cuyo YAML no se puede interpretar necesita primero una corrección de sintaxis, y la especificación exige que el frontmatter se interprete como un mapeo de YAML 1.2 (OKF v0.3 §4). Un único mensaje genérico de «frontmatter no válido» mandaría a quien escribe a buscar en el lugar equivocado. Las pruebas del checker llevan el nombre de estos casos, así que sirven también de especificación de la regla; véase [nombres de prueba como especificación](../checks/test-names-as-specification.md).
+Una página sin frontmatter necesita el bloque entero. Una página con frontmatter pero sin `type` necesita una línea. Una página cuyo YAML no se puede interpretar necesita primero una corrección de sintaxis, y la especificación exige que el frontmatter se interprete como un mapeo de YAML 1.2 (OKF v0.3 §4). Un único mensaje genérico de «frontmatter no válido» mandaría a quien escribe a buscar en el lugar equivocado.
+
+Rompimos una página de cinco maneras, cada una en su propia copia de un bundle, y ejecutamos tanto nuestro checker como el validador oficial:
+
+| Qué rompimos | Validador oficial | Nuestro checker |
+|---|---|---|
+| Quitamos el frontmatter | advertencia: no es un concepto | no hay frontmatter; añadir type, title y description |
+| Quitamos `type` | advertencia: no es un concepto (la misma) | el frontmatter no tiene type |
+| Rompimos el YAML | error: el frontmatter no se puede interpretar | no es un mapeo de YAML, con línea y columna |
+| Quitamos `description` | nada | al frontmatter le falta description |
+| Quitamos `title` | nada | al frontmatter le falta title |
+
+El validador tiene razón según la especificación: las dos últimas páginas son conformes. También da el mismo mensaje a los dos primeros casos, aunque uno necesita el bloque entero y el otro una línea. Las pruebas del checker llevan el nombre de estos casos, así que sirven también de especificación de la regla; véase [nombres de prueba como especificación](../checks/test-names-as-specification.md).
 
 Algunos archivos Markdown no son conceptos y conviene que sigan sin serlo: un `README.md`, un archivo de instrucciones para un agente. La especificación permite que estén en un bundle sin `type` (OKF v0.3 §3.2). Los listamos en una tabla de exclusiones con un motivo para cada uno, de modo que el checker los omite a propósito y no por accidente; véase [las exclusiones necesitan motivos](../adopt/exclusions-need-reasons.md).
 
@@ -60,3 +72,5 @@ Conviene prescindir de la regla si nadie lee el índice, o si un generador escri
 ## Cómo lo sabemos
 
 Nivel de evidencia: `reasoned`. Dedujimos la regla del formato de índice de la especificación (OKF v0.3 §8) y la hicimos cumplir con una comprobación. No medimos si exigir descripciones cambió la rapidez con que las personas o los agentes encontraban páginas. En una prueba relacionada, dar a las páginas la forma de OKF no cambió el número de preguntas que un agente LLM respondía correctamente; véase [la estructura no mejoró la exactitud](../agents/structure-did-not-raise-accuracy.md). Lo que nos dio la regla es un índice en el que aparece cada página con una frase que la describe.
+
+Esa parte sí la contamos. En nuestros bundles comprobados, las unas 1700 páginas de concepto tienen todas un título y una descripción, y las unas 1700 líneas de índice que llevan a ellas tienen todas una descripción. El 96 % de esas líneas repite palabra por palabra la descripción de la página; el otro 4 % se acortó o se reformuló al escribir la línea, así que, incluso con la clave obligatoria, una línea de índice puede desfasarse respecto a su página. No encontramos ningún bundle grande sin la regla con el que comparar: la herramienta de trazabilidad que usamos también exige las dos claves, así que sus páginas también las tienen. Los cinco mensajes de fallo de arriba proceden de una sola ejecución sobre copias.

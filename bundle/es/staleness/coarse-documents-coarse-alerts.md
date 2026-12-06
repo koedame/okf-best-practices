@@ -1,12 +1,12 @@
 ---
 type: Practice
 title: "Los documentos poco detallados reciben avisos informativos de desfase, no advertencias"
-description: "Cuando cubrimos unos 720 archivos sin documentar con resúmenes de módulo poco detallados, unos 540 de ellos habían cambiado unas 2100 veces en los 30 días anteriores. Informar de cada cambio como desfase habría añadido una nueva revisión a casi todas las tareas, así que el desfase de los documentos poco detallados es informativo y solo bloquean las páginas de diseño detalladas."
+description: "Cuando cubrimos unos 720 archivos sin documentar con resúmenes de módulo poco detallados, unos 540 de ellos habían cambiado unas 2100 veces en los 30 días anteriores. Al reproducir las dos semanas siguientes, vimos que las advertencias de desfase habrían pedido una nueva revisión a unas 7 de cada 10 tareas, y que solo alrededor del 2 % de esas revisiones iba acompañado de una edición del resumen, así que el desfase de los documentos poco detallados es informativo y solo bloquean las páginas de diseño detalladas."
 tags: [staleness, drift, granularity]
-x-okfbp-evidence: anticipated
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/coarse-documents-coarse-alerts.md
-x-okfbp-source-sha256: "9656b11d7bb4ba99df64a390843b619146c7056d6d9b6e1fa13a94bb146d4e2a"
+x-okfbp-source-sha256: "a48d3ede008bb6e40a933a7c58e11bef1bb478b78c4b732c386ccb8f93662ccf"
 ---
 
 # Los documentos poco detallados reciben avisos informativos de desfase, no advertencias
@@ -17,7 +17,9 @@ La alerta que da un documento cuando cambia su código debe corresponder a su ni
 
 Queríamos que la documentación cubriera todo nuestro código, no solo las partes ya descritas. Nuestra herramienta de trazabilidad registra, para cada documento, una huella digital del código que describe, e informa de desfase cuando ese código cambia. La mayor parte del código no tenía documento. Documentarlo todo con detalle de una sola vez no estaba a nuestro alcance, así que escribimos resúmenes de módulo poco detallados: uno por área funcional, que enuncia su responsabilidad, sus puntos de entrada, sus límites y sus dependencias.
 
-Antes de activar el desfase para esos resúmenes, medimos con qué frecuencia cambiaba su código. De unos 720 archivos que no tenían documento, unos 540 habían cambiado en los últimos 30 días, unos 2100 cambios en total. Si el desfase hubiera sido una advertencia, casi todas las tareas que tocaran el código habrían tenido que releer un resumen y confirmarlo, con el consiguiente gasto de tiempo de las personas y de tokens de los agentes en una página que casi nunca necesitaba una edición.
+Antes de activar el desfase para esos resúmenes, medimos con qué frecuencia cambiaba su código. De unos 720 archivos que no tenían documento, unos 540 habían cambiado en los últimos 30 días, unos 2100 cambios en total. Si el desfase hubiera sido una advertencia, la mayoría de las tareas que tocaran el código habrían tenido que releer un resumen y confirmarlo, con el consiguiente gasto de tiempo de las personas y de tokens de los agentes en una página que casi nunca necesitaba una edición.
+
+Tras dos semanas con los resúmenes en uso, reprodujimos la rama principal para ver cuánto habrían costado las advertencias. Unos 1500 commits cambiaron código. Unos 850 de ellos, el 56 %, tocaron un archivo del que era dueño un resumen, y procedían de unas 580 de las unas 810 tareas que había detrás de esos commits, el 71 %. Contando una revisión por resumen y por commit, son unas 2600 revisiones en dos semanas. Solo en unas 50 de ellas, el 1,9 %, el mismo commit cambió el texto del resumen. En el conjunto de las dos semanas, el texto de los resúmenes cambió unas 100 veces, alrededor del 4 % de las revisiones que habría pedido una advertencia.
 
 ## Qué hicimos
 
@@ -58,4 +60,6 @@ Las huellas digitales en el frontmatter también se convierten en estado compart
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `anticipated`. Los recuentos de cambios sí se midieron: unos 720 archivos sin documentar, unos 540 de ellos cambiados, unos 2100 cambios en 30 días, en un solo repositorio. El costo de revisar en cada cambio es una previsión hecha a partir de esos recuentos. Dejamos como informativo el desfase de los documentos poco detallados antes de llegar a usarlo como advertencia, así que nunca asumimos ese costo y no podemos mostrar su magnitud.
+Nivel de evidencia: `measured`. Lo medimos reproduciendo el historial, no ejecutando la advertencia. Los primeros recuentos se hicieron antes de elegir el nivel de alerta: unos 720 archivos sin documentar, unos 540 de ellos cambiados, unos 2100 cambios en 30 días, en un solo repositorio. Dos semanas después de introducir los resúmenes, reprodujimos todos los commits de la rama principal de ese periodo, unos 3200, y en cada commit tomamos los archivos de los que era dueño cada resumen en ese momento. Contamos los commits y las tareas que tocaron un archivo con dueño, las revisiones que habría provocado una advertencia y cuántos de esos commits editaron también el texto del resumen.
+
+Hay dos límites. Una edición en el mismo commit sustituye a «la revisión encontró algo»: nadie hizo de verdad las revisiones, así que no podemos decir cuántas habrían terminado en «no hace falta ningún cambio». Y no medimos el tiempo ni los tokens que cuesta una revisión. Las proporciones dependen de lo rápido que cambie el código y del tamaño de las áreas de los resúmenes.

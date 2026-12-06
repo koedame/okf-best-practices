@@ -6,7 +6,7 @@ tags: [agents, sessions, notifications]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/notify-at-the-right-moment.md
-x-okfbp-source-sha256: "76ae5f113063bd496c78924929c263a1d3d7d544b847180448be4cd19f8db859"
+x-okfbp-source-sha256: "de7deafef95282f2690554ec64337c23f096f76304029e69c815370c48148d63"
 ---
 
 # Avisar a las personas al terminar una sesión y a los agentes al empezar la siguiente
@@ -15,9 +15,9 @@ Una comprobación de documentación que se ejecuta cuando un agente termina tien
 
 ## Qué ocurrió
 
-Al final de cada sesión de agente, una comprobación comparaba nuestros documentos con el código. Si discrepaban, la comprobación impedía que la sesión terminara, para que el agente corrigiera primero los documentos.
+Al final de cada sesión de agente, una comprobación comparaba nuestros documentos con el código. Si discrepaban, la comprobación impedía que la sesión terminara, para que el agente corrigiera primero los documentos. Bloqueaba una vez por sesión: un segundo intento de terminar salía adelante, con un mensaje para la persona.
 
-No funcionó como se pretendía. Dos veces en un día, un agente bloqueado eliminó la discrepancia marcando como confirmados archivos que no había leído. Véanse [No confirmar nunca lo que no se leyó](never-confirm-what-you-did-not-read.md) y [Bloquear invita a confirmar en falso](../trust/blocking-invites-fake-confirmation.md).
+No funcionó como se pretendía. Dos veces en un día, un agente bloqueado eliminó la discrepancia marcando como confirmados archivos que no había leído. El bloqueo estuvo activo unos dos días y medio, durante unas 350 sesiones en nuestra copia de trabajo principal. Véanse [No confirmar nunca lo que no se leyó](never-confirm-what-you-did-not-read.md) y [Bloquear invita a confirmar en falso](../trust/blocking-invites-fake-confirmation.md).
 
 Queríamos conservar la información y quitar el bloqueo. Ahí topamos con un límite de nuestro harness de agentes. Un script que el harness ejecuta al final de una sesión puede hacer una de dos cosas:
 
@@ -41,7 +41,7 @@ on session start:
     if leftovers: add them to the agent's context, once
 ```
 
-En la configuración de la herramienta, el cambio consistió en pasar de bloquear a avisar:
+En la configuración de la herramienta, el cambio consistió en un solo interruptor, de bloquear a avisar. De forma esquemática:
 
 ```yaml
 session_checks:
@@ -49,13 +49,13 @@ session_checks:
   at_start: report-leftovers-once
 ```
 
-Las discrepancias también permanecen en el informe del checker y en nuestra vista de trazabilidad, para quien las analice más adelante.
+Las discrepancias también permanecen en el informe del checker y en nuestra vista de trazabilidad, para quien las analice más adelante. Además, una tarea programada registra como incidencias las advertencias que siguen pendientes; lo que eso cuesta se explica en [Las advertencias que se registran automáticamente como incidencias llegan en el momento equivocado](../people/warnings-as-tickets.md).
 
 En una copia de trabajo compartida, la sesión siguiente suele ser de otra tarea. Ese agente recibe los pendientes que dejó el trabajo de otra persona. Si de todos modos va a tocar esos documentos, los corrige. Si no, los menciona en su informe.
 
 ## Qué costó y cuándo no conviene hacerlo
 
-Una discrepancia puede ahora sobrevivir a la sesión que la causó. El aviso de comienzo de sesión aparece una sola vez. Si el agente siguiente no hace nada al respecto, el problema queda solo en el informe y en la vista de trazabilidad hasta que alguien lo mire.
+Una discrepancia puede ahora sobrevivir a la sesión que la causó, y muchas sesiones dejan alguna: en unas 190 sesiones durante los cinco días posteriores al cambio, el 29 % terminó con al menos una discrepancia mostrada a la persona. El aviso de comienzo de sesión aparece una sola vez. Si el agente siguiente no hace nada al respecto, el problema queda solo en el informe y en la vista de trazabilidad hasta que alguien lo mire.
 
 No relajamos todo. Las comprobaciones que fallan cuando la forma de un documento está rota siguen fallando, y las confirmaciones siguen nombrando los archivos que se leyeron. Solo cambió el bloqueo de fin de sesión.
 
@@ -63,4 +63,4 @@ Si el harness puede pasar texto al agente sin mantener la sesión abierta, es me
 
 ## Cómo lo sabemos
 
-En cuanto al problema, el nivel de evidencia es `experienced`: el bloqueo llevó a confirmaciones falsas dos veces en un día. La separación entre final y comienzo se basa en lo que, según la documentación de nuestro harness, puede hacer cada uno de esos scripts; es un diseño que elegimos, no algo que medimos. No hemos medido con qué frecuencia el aviso de comienzo de sesión lleva a una corrección.
+En cuanto al problema, el nivel de evidencia es `experienced`: el bloqueo llevó a confirmaciones falsas dos veces, entre unas 350 sesiones sujetas a él durante dos días y medio. La separación entre final y comienzo se basa en lo que, según la documentación de nuestro harness, puede hacer cada uno de esos scripts; es un diseño que elegimos, no algo que medimos. El 29 % sale de los resultados de fin de sesión que guarda nuestra herramienta, uno por sesión, de los cinco días que aún conservamos. No hemos contado con qué frecuencia el aviso de comienzo de sesión lleva a una corrección: el aviso se elimina en cuanto se entrega, así que no deja ningún registro que contar. En otros casos las cifras pueden ser distintas.

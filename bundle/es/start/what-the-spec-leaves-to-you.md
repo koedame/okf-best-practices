@@ -6,7 +6,7 @@ tags: [specification, conformance, conventions]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-the-spec-leaves-to-you.md
-x-okfbp-source-sha256: "d22ea1a0f582cf133eaa0e9a729f4c81e49fedf77df5060d888f6e0855c60373"
+x-okfbp-source-sha256: "1cf3b613495d31952417fb3a52f10d16b6b2647da0285741b5dc63e48e91e511"
 ---
 
 # La conformidad exige solo dos condiciones; las convenciones las pone cada productor
@@ -53,6 +53,20 @@ La especificación dice que los consumidores deben aceptar tipos desconocidos, e
 
 Lo que ayuda al lector, como un índice que se puede consultar como una tabla, sale de convenciones que el productor añade y comprueba. El validador oficial no informó de ningún error en nuestros bundles; todos los problemas que habíamos encontrado estaban en nuestras propias convenciones. Esa medición está en [El validador oficial es un mínimo](../checks/the-official-validator-is-a-floor.md).
 
+También probamos directamente esta consecuencia, sobre una copia de nuestros bundles (11 bundles, unos 1700 conceptos). Estropeamos una convención cada vez y ejecutamos el validador oficial y nuestro checker sobre cada copia:
+
+| Cambio en la copia | Validador oficial: errores | Validador oficial: advertencias nuevas | Nuestro checker: problemas |
+|---|---|---|---|
+| Ninguno | 0 | ninguna | 0 |
+| Eliminada la mitad de todas las líneas de índice | 0 | ninguna | unos 800 |
+| Eliminados todos los `index.md` de nivel inferior | 0 | 4 (enlaces a los archivos eliminados) | unos 1100 |
+| Dos tercios de los valores de `type` mal escritos de dos maneras | 0 | ninguna | unos 1250 |
+| Eliminados `title` y `description` de todos los conceptos | 0 | ninguna | unos 1700 |
+| Rotos todos los enlaces relativos entre páginas (unos 65 enlaces) | 0 | unas 40 | 0 (no comprueba los enlaces relativos) |
+| Todo lo anterior a la vez | 0 | unas 40 | unos 4300 |
+
+Todas las copias siguieron siendo conformes. Cuando, en cambio, incumplimos una de las dos condiciones en un solo archivo (frontmatter que no se puede analizar, una clave repetida, frontmatter en un `index.md` de nivel inferior, un encabezado del registro de cambios que no es una fecha, frontmatter en `log.md`), el validador informó de exactamente un error cada vez.
+
 ## Lo que cuesta añadir convenciones
 
 Cada convención necesita una comprobación; sin ella, se va incumpliendo a medida que se añaden páginas. Por eso conviene tener pocas. Antes de la 1.0, una versión menor puede contener cambios importantes (OKF v0.3 §12), así que las convenciones basadas en claves que se han mantenido estables, como `type`, `title` y `description`, resultan más baratas de mantener que las basadas en campos más recientes. Los cambios de versión que nos afectaron están en [Cuatro cambios importantes en dos actualizaciones](../versions/four-breaking-changes-in-two-upgrades.md).
@@ -61,4 +75,4 @@ Si las convenciones no hacen falta, puede que OKF tampoco. Véase [Cuándo no us
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`. Es un razonamiento a partir del texto de OKF v0.3, y cada afirmación sobre la especificación lleva su número de sección. No hemos estudiado cómo resuelven otros equipos estos huecos. La columna derecha de la tabla remite a páginas basadas en nuestro propio uso, y cada una indica su nivel de evidencia.
+Nivel de evidencia: `reasoned`. Es un razonamiento a partir del texto de OKF v0.3, y cada afirmación sobre la especificación lleva su número de sección. La tabla de «Un bundle conforme puede seguir siendo difícil de usar» sí se midió: una copia de nuestros propios bundles por fila, cada una ejecutada una vez, con una sola versión del validador oficial; otro validador podría dar más advertencias. Muestra que el validador sigue las dos condiciones; las afirmaciones sobre la propia especificación siguen siendo `reasoned`. No hemos estudiado cómo resuelven otros equipos estos huecos. La columna derecha de la tabla remite a páginas basadas en nuestro propio uso, y cada una indica su nivel de evidencia.

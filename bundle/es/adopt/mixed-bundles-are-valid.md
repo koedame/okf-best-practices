@@ -3,10 +3,10 @@ type: Practice
 title: Las páginas migradas y las no migradas pueden compartir un bundle
 description: Un archivo Markdown sin type no es un concepto y los consumidores lo omiten, así que un bundle a medio migrar sigue siendo conforme. Eso permite migrar poco a poco, pero la lista de excepciones debe vivir en el checker y borrarse cuando termine la migración.
 tags: [adoption, migration, conformance]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/mixed-bundles-are-valid.md
-x-okfbp-source-sha256: "ffe46c587731ef7cb0d03bfc9c7ae6c16b34169d21b5717b70db4bc3194496e0"
+x-okfbp-source-sha256: "495aa708cec3dca879a025f16c55be6546bd2e25f524df9e5bf70af9796c573a"
 ---
 
 # Las páginas migradas y las no migradas pueden compartir un bundle
@@ -39,7 +39,7 @@ Hubo dos detalles importantes.
 reference-cards/cards/*.md
 ```
 
-Cualquier ficha que coincidiera con ella pasaba sin `type`. Cuando todas tenían uno, borramos la línea y las fichas quedaron sujetas a la comprobación completa ese mismo día.
+Cualquier ficha que coincidiera con ella pasaba sin `type`. Cuando todas tenían uno, borramos la línea y las fichas quedaron sujetas a la comprobación completa ese mismo día. Fue la única línea con patrón que tuvo nunca la lista de pendientes.
 
 **Eliminar la vía de escape.** Cuando la lista de pendientes llegó a cero, borramos el archivo, el código que lo leía y el comando auxiliar que sacaba una página de él. Una lista de pendientes que sobrevive a la migración se convierte en el lugar al que van las páginas nuevas para evitar las reglas. Sin ese código, una página nueva sin frontmatter falla la comprobación.
 
@@ -51,4 +51,15 @@ Cualquier ficha que coincidiera con ella pasaba sin `type`. Cuando todas tenían
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. Mantuvimos bundles mixtos durante seis días en varios directorios y unas 1400 páginas, incluidas las fichas de referencia, con el checker ejecutándose en cada cambio. El comportamiento de los archivos sin tipo está recogido en la especificación (OKF v0.3 §3.2, §11); nuestra experiencia coincidió con ella. La migración en sí se describe en [Migrar un directorio cada vez](migrate-one-directory-at-a-time.md).
+Nivel de evidencia: `measured`, sobre una copia de nuestra documentación: 11 bundles con unos 1700 conceptos. Quitamos el frontmatter a un 0, 10, 25, 50, 90 y 100 % de los conceptos, elegidos al azar, con tres selecciones aleatorias distintas en cada nivel, y ejecutamos tres programas sobre cada copia: el validador oficial, el script de listado de conceptos publicado junto a él y nuestro checker.
+
+| Páginas sin frontmatter | Validador oficial: errores | Validador oficial: advertencias por falta de `type` | Conceptos listados por el script de escaneo publicado con la especificación | Nuestro checker sin lista de pendientes | Nuestro checker con las páginas despojadas en la lista de pendientes |
+|---|---|---|---|---|---|
+| 0 % | 0 | unas 340 (archivos excluidos a propósito) | unos 1700 | 0 | 0 |
+| 10 % | 0 | unas 340 + 1 por página despojada | unos 1500 | 1 por página despojada | 0 |
+| 50 % | 0 | unas 340 + 1 por página despojada | unos 840 | 1 por página despojada | 0 |
+| 100 % | 0 | unas 340 + 1 por página despojada | 0 | 1 por página despojada | 0 |
+
+Los niveles del 25 % y del 90 % siguieron el mismo patrón, y las tres selecciones aleatorias dieron recuentos idénticos en todos los niveles. Los bundles siguieron siendo conformes en todos los niveles, como establecen OKF v0.3 §3.2 y §11; el script de listado listó menos conceptos; y la lista de pendientes fue lo que evitó que nuestras propias reglas fallaran en cada página sin migrar.
+
+El resto sale del historial de nuestro archivo de pendientes: unas 360 entradas el día en que decidimos, cero seis días después, unas 1400 páginas incluidas las fichas de referencia, y una línea con patrón. Estas cifras corresponden a nuestros bundles y a una versión de las herramientas oficiales; otro validador puede redactar o contar sus advertencias de otra manera. La migración en sí se describe en [Migrar un directorio cada vez](migrate-one-directory-at-a-time.md).

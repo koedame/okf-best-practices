@@ -6,7 +6,7 @@ tags: [adoption, alternatives, costs]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/when-not-to-use-okf.md
-x-okfbp-source-sha256: "e64cdbbe02c38e48477aaa16f01062c957088c58a67ad3c315988e8f8adab872"
+x-okfbp-source-sha256: "63a228ea437cb90f928cc541e2ea933a89ee61e5855692c01d316d0fbc1c8957"
 ---
 
 # Puede que OKF no haga falta si la búsqueda ya responde, el conjunto es pequeño o nadie lee el índice
@@ -19,7 +19,7 @@ Nivel de evidencia: `reasoned`. El argumento parte de lo que OKF nos aportó y n
 
 En nuestra prueba, un agente LLM respondió 24 preguntas casi igual de bien con la documentación sin más que con la documentación en forma de OKF: 23 de 24 en todas las condiciones, y la forma de OKF usó algo más de tokens. Cada una de esas preguntas pedía un dato que una palabra distintiva podía encontrar con grep. Véase [La estructura no mejoró la exactitud](../agents/structure-did-not-raise-accuracy.md) y [OKF y la búsqueda](../compare/okf-and-search.md).
 
-Por tanto, si los lectores hacen sobre todo preguntas que ya responden grep, un buscador del sitio o la recuperación mediante embeddings, añadir tipos e índices no hará esas respuestas más correctas. La recuperación y OKF actúan en capas distintas, y pueden usarse las dos. No las hemos medido una frente a otra. Véase [OKF y RAG](../compare/okf-and-rag.md).
+Por tanto, si los lectores hacen sobre todo preguntas que ya responden grep, un buscador del sitio o la recuperación mediante embeddings, añadir tipos e índices no hará esas respuestas más correctas. La recuperación y OKF actúan en capas distintas, y pueden usarse las dos. Solo hemos medido una parte estrecha de la comparación, un índice frente a la recuperación por palabras clave, y no la recuperación mediante embeddings. Véase [OKF y RAG](../compare/okf-and-rag.md).
 
 ## Hay pocas páginas
 
@@ -46,4 +46,4 @@ Dentro de un bundle adoptado, no todos los campos tienen sentido en todas las p�
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`. Cada caso se deduce de lo que OKF nos aportó y nos costó, o del texto de la especificación, citado por sección. No probamos OKF con un conjunto de documentación pequeño ni con un equipo que nunca lea su índice. Las mediciones que respaldan la primera sección, una ejecución de 24 preguntas, están en las páginas a las que remite.
+Nivel de evidencia: `reasoned`. Cada caso se deduce de lo que OKF nos aportó y nos costó, o del texto de la especificación, citado por sección. No probamos OKF con un conjunto de documentación pequeño ni con un equipo que nunca lea su índice. Un costo sí lo contamos: en nuestra migración, una página sin frontmatter ganó normalmente 5 líneas y una que ya tenía frontmatter ganó 3, más una línea en un índice, y unos 340 archivos Markdown que una herramienta lee o escribe con una forma fija tuvieron que excluirse mediante una tabla de 7 entradas. Esos costos por página son los mismos para un conjunto de una docena de páginas; no separamos el tamaño del checker del de las demás comprobaciones que ejecuta. Los casos anteriores siguen siendo `reasoned`. Las mediciones que respaldan la primera sección, una ejecución de 24 preguntas, están en las páginas a las que remite.

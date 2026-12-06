@@ -6,7 +6,7 @@ tags: [checks, validation, conformance]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/the-official-validator-is-a-floor.md
-x-okfbp-source-sha256: "9da001108a52b51503f4d71d48bdf2a48ed349429efb75b0f6fedfa56c090276"
+x-okfbp-source-sha256: "22baa2a35f3d01647d3c4a235cd868fb55c51d8a91413e9035724df0df3495d6"
 ---
 
 # 公式バリデーターに通るのは出発点
@@ -34,7 +34,7 @@ x-okfbp-source-sha256: "9da001108a52b51503f4d71d48bdf2a48ed349429efb75b0f6fedfa5
 | 指摘 | 件数 | 場所 | 残した理由 |
 |---|---|---|---|
 | `resource` のない `sources` エントリ | 約 1,500 | リファレンスカードのライブラリ | カードの `sources` は独自の形で、専用のスクリプトが読む |
-| `x-` プレフィックスのないキー（参考情報） | 約 1,100 | 同じカード | frontmatter を書き換える価値がリスクに見合わない |
+| `x-` プレフィックスのないキー（参考情報） | 約 1,100 | 約 1,000 件は同じカード、残りはほかの 1 つのバンドル | frontmatter を書き換える価値がリスクに見合わない |
 | コンセプトではない `.md` ファイル | 約 340 | テンプレート、生成された出力 | 理由付きの除外表に載せた。仕様はバリデーターが警告することを求めている（§3.2） |
 | 対応する `sources` エントリのない脚注 | 17 | ハウツーのページ | ふつうの Markdown の脚注。`sources` は設計ページだけで使っている |
 

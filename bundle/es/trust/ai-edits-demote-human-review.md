@@ -3,10 +3,10 @@ type: Practice
 title: Cuando un agente reescribe una página, la revisión humana pasa a ser historial
 description: Con OKF v0.3, una revisión anterior al último cambio significativo deja de contar, así que cada reescritura de un agente deja una página sin verificar. Mantuvimos esa regla, hicimos que cada agente liste las revisiones que descartó y limitamos la revisión humana a los requisitos después de que solo 9 de unos 300 documentos conservaran una revisión vigente.
 tags: [trust, review, agents]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/ai-edits-demote-human-review.md
-x-okfbp-source-sha256: "82dcee616148ff32e5f6322807165c12726ab5b930e3ec723b301af64588ac51"
+x-okfbp-source-sha256: "cd474d0f03d22ec8b56964ac36cb274fdbf592e3e95717871cd6410eb69a144c"
 ---
 
 # Cuando un agente reescribe una página, la revisión humana pasa a ser historial
@@ -40,6 +40,8 @@ Nuestros documentos de trazabilidad (necesidades, requisitos, diseños, diseños
 
 Por tanto, cada edición de un agente dejaba sin efecto la revisión humana de la página que tocaba. En un bundle de unos 300 documentos, 9 tenían una revisión humana vigente. La pantalla de estado informaba de unos 290 documentos sin revisar. Esa cifra era cierta e inútil: no decía a nadie por dónde empezar, y nunca bajaría mientras los agentes siguieran editando.
 
+Más tarde reprodujimos el historial de versiones de los propios documentos de la herramienta para contarlo. En unas dos semanas, 36 documentos tuvieron en algún momento una revisión humana vigente. Las revisiones pasaron al historial 40 veces, en 27 de esos documentos. Una persona volvió a revisar 20 veces, todas en una misma sesión de revisión. Una sola pasada de redacción, que sustituyó términos por sus nombres del glosario, descartó 19 revisiones en un solo commit. Los 21 descartes posteriores a esa sesión de revisión no se han vuelto a revisar. Hoy, unos 650 documentos llevan 15 revisiones humanas vigentes.
+
 Había además un riesgo más discreto. El comando de verificación humana de la herramienta registra el actor que se le dé, y cualquiera puede ejecutarlo. Nada en la herramienta impide que un agente escriba por sí mismo `human:docs-lead` para que una página vuelva a parecer revisada.
 
 ## Qué hicimos
@@ -70,4 +72,8 @@ Reviews dropped by this change (please review again):
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. La regla es la de la especificación (OKF v0.3 §5.3, §13.1). La cifra de 9 de unos 300 es una observación en un solo bundle, y es lo que nos hizo acotar el ámbito. El informe y la regla de que «nadie registra una revisión por otra persona» son decisiones que seguimos desde entonces; no hemos medido con qué frecuencia se descartan revisiones.
+Nivel de evidencia: `measured`. La regla es la de la especificación (OKF v0.3 §5.3, §13.1). La cifra de 9 de unos 300 es una observación en un solo bundle, hecha antes de medir, y es lo que nos hizo acotar el ámbito.
+
+Las cifras de «Qué ocurrió» salen de una sola reproducción del historial de versiones completo de los propios documentos de la herramienta, de unas dos semanas. Para cada versión guardada de cada documento que alguna vez llevó un evento `human:`, comprobamos si la revisión estaba vigente (su `at` no era anterior a `generated.at`) o había pasado al historial. Un descarte es una versión en la que pasó de vigente a historial, y una recuperación es lo contrario. La reproducción da el mismo resultado cada vez que se ejecuta sobre el mismo historial. El control de versiones no registra si cada commit lo escribió una persona o un agente, así que no podemos repartir los descartes entre unos y otros, aunque en ese repositorio la mayor parte de las ediciones las hacen agentes. Tampoco valoramos cuántos de los descartes correspondían a cambios reales de significado. Las cifras dependen de lo rápido que edite un proyecto y de la frecuencia con que revisen sus personas, y en otros casos serán distintas.
+
+El informe y la regla de que «nadie registra una revisión por otra persona» son decisiones que seguimos desde entonces. No hemos medido su efecto.

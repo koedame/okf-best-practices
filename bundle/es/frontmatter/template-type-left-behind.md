@@ -3,15 +3,15 @@ type: Pitfall
 title: Una página copiada de una plantilla conserva el tipo Template
 description: Si el archivo de plantilla es en sí un concepto con type Template, una página copiada de él empieza con el tipo equivocado y nada en la especificación se queja. Se asocia el tipo esperado al directorio y la comprobación indica la línea que hay que cambiar.
 tags: [frontmatter, type, templates]
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/template-type-left-behind.md
-x-okfbp-source-sha256: "c426fc04f0cadce12710c21d912d1e330f6f271ea2d99cfc599436695ccb4d5a"
+x-okfbp-source-sha256: "5f372e6dd1f99551c11b08c45d766b28e2e6738197e2e7b83691533acc4ec8e9"
 ---
 
 # Una página copiada de una plantilla conserva el tipo Template
 
-Una plantilla que está dentro de un bundle necesita un `type` como cualquier otra página, y `Template` es el valor evidente. Así, cada página copiada de ella hereda `type: Template` hasta que alguien se acuerda de cambiarlo. Añadimos una comprobación para esto cuando vimos el hueco; no tenemos un recuento de las páginas que se colaron.
+Una plantilla que está dentro de un bundle necesita un `type` como cualquier otra página, y `Template` es el valor evidente. Así, cada página copiada de ella hereda `type: Template` hasta que alguien se acuerda de cambiarlo. Añadimos una comprobación para esto cuando vimos el hueco. En nuestro historial nunca se hizo commit de un registro con el tipo de la plantilla, así que no podemos decir cuántos detuvo la comprobación.
 
 ## La situación
 
@@ -28,7 +28,9 @@ description: What was decided, in one sentence
 
 Quien escribe copia el archivo, rellena el título, la descripción y el cuerpo, y hace el commit. Si no lee el comentario, el registro nuevo dice `type: Template`.
 
-Ninguna de las comprobaciones generales lo detecta. La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) acepta cualquier tipo (OKF v0.3 §4.1). Nuestra comprobación del vocabulario también lo deja pasar, porque `Template` está en el vocabulario; la propia plantilla lo necesita. El registro es un concepto válido, pero con el tipo equivocado. Un lector que filtre por `type: Decision` no lo ve, y la línea del índice parece normal.
+Ninguna de las comprobaciones generales lo detecta; lo probamos. La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) acepta cualquier tipo (OKF v0.3 §4.1). Nuestra comprobación del vocabulario también lo deja pasar, porque `Template` está en el vocabulario; la propia plantilla lo necesita. El registro es un concepto válido, pero con el tipo equivocado. Un lector que filtre por `type: Decision` no lo ve, y la línea del índice parece normal.
+
+En una copia de nuestro bundle, copiamos la plantilla en un registro nuevo, rellenamos solo el título y la descripción, añadimos una línea de índice y ejecutamos el validador oficial: no informó de nada sobre el registro nuevo.
 
 ## Qué hicimos
 
@@ -38,13 +40,15 @@ Asociamos el tipo esperado a la ubicación. En el directorio de registros de dec
 decisions/0042-cache-invalidation.md: a decision record has type Decision. Copied from the template? Change "type: Template" to "type: Decision"
 ```
 
+La comprobación se añadió en el mismo cambio que dio su tipo a la plantilla, así que nunca hubo un periodo sin ella. Desde entonces se han añadido unos 35 registros. Ninguno llegó al repositorio con `type: Template`, y ninguno conservaba las líneas de comentario de la plantilla. Al buscar `type: Template` en todo el historial de versiones solo aparece la propia plantilla. La comprobación se ejecuta antes de un commit y no guarda ningún registro de ejecución, así que no sabemos cuántas veces detuvo a quien escribía.
+
 La plantilla lleva además el recordatorio como comentario en la propia línea de `type`, que es donde mira quien escribe cuando edita el frontmatter. YAML trata el texto posterior a `#` como un comentario, así que la plantilla se sigue interpretando como `type: Template`.
 
 El mismo comentario de la plantilla cubre `status`. Un registro propuesto necesita `status: draft`, y uno sustituido necesita `status: deprecated` con `superseded_by` (OKF v0.3 §5.4). El comando que usamos para añadir frontmatter a una página incorporó opciones para ambos, de modo que quien escribe no tenga que teclear las claves a mano. Véase [tres valores de estado](../trust/three-status-values.md) y [sustituir, no borrar](../people/supersede-dont-delete.md).
 
 ## Otra forma
 
-Se puede dejar la plantilla sin `type`. Un archivo sin un `type` no vacío no es un concepto y los lectores lo omiten (OKF v0.3 §3.2). Entonces una página copiada no tiene `type`, y una comprobación de «type es obligatorio» la detecta sin ninguna regla especial. El costo se traslada a otra parte: la plantilla necesita una entrada en la lista de archivos Markdown que deliberadamente no son conceptos, con un motivo (véase [las exclusiones necesitan motivos](../adopt/exclusions-need-reasons.md)), y la plantilla deja de mostrar a quienes escriben cómo es un bloque de frontmatter completo. Optamos por mantener la plantilla como concepto y añadir la regla del directorio.
+Se puede dejar la plantilla sin `type`. Un archivo sin un `type` no vacío no es un concepto y los lectores lo omiten (OKF v0.3 §3.2). Entonces una página copiada no tiene `type`, y una comprobación de «type es obligatorio» la detecta sin ninguna regla especial. El validador oficial también advierte sobre un archivo así («no es un concepto»); lo vimos al quitar la línea de `type` de la misma copia de prueba. El costo se traslada a otra parte: la plantilla necesita una entrada en la lista de archivos Markdown que deliberadamente no son conceptos, con un motivo (véase [las exclusiones necesitan motivos](../adopt/exclusions-need-reasons.md)), y la plantilla deja de mostrar a quienes escriben cómo es un bloque de frontmatter completo. Optamos por mantener la plantilla como concepto y añadir la regla del directorio.
 
 ## Qué cuesta
 
@@ -52,4 +56,8 @@ Una regla en el checker, asociada a un directorio. Si los registros de decisión
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`. Vimos que el tipo de la plantilla pasaría a cada copia y añadimos la comprobación y el comentario. No llevamos la cuenta de cuántos registros, si es que hubo alguno, llegaron al repositorio con el tipo equivocado antes de que existiera la comprobación. Si el bundle ya tiene plantillas, conviene buscar `type: Template` fuera de los archivos de plantilla; esa cifra mide justo el problema que describe esta página.
+Nivel de evidencia: `measured`. Medimos el hueco con un experimento, ejecutado una vez sobre una copia de nuestros registros de decisión: un registro copiado de la plantilla con `type: Template` pasa el validador oficial sin ningún hallazgo, y nuestro checker indica la línea que hay que cambiar. Si en cambio se quita la línea de `type`, el validador advierte que el archivo no es un concepto, y nuestro checker dice que falta el tipo.
+
+También buscamos en el historial de versiones de un repositorio que mantiene un equipo pequeño. Ninguna página aparte de la plantilla tuvo nunca `type: Template`, entre los unos 35 registros añadidos desde que la plantilla recibió su tipo. Esa cifra muestra que no se hizo commit de ningún tipo equivocado. No muestra cuántos evitó la comprobación, porque estuvo ahí desde el principio y sus ejecuciones antes de cada commit no se registran.
+
+Si el bundle ya tiene plantillas, conviene buscar `type: Template` fuera de los archivos de plantilla; esa cifra mide justo el problema que describe esta página.

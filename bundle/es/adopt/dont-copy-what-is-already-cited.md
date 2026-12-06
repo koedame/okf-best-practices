@@ -1,12 +1,12 @@
 ---
 type: Practice
 title: Apuntar a los registros que ya se citan por número en lugar de copiarlos
-description: Cuando un bundle nuevo necesita registros numerados que ya existen, como registros de decisión citados unas 190 veces, conviene dejarlos donde están y referirse a ellos desde fuera. Una copia crea dos cosas con un mismo ID, y un tipo nuevo con el mismo prefijo hace ambiguos todos los ID.
+description: Cuando un bundle nuevo necesita registros numerados que ya existen, como registros de decisión citados más de 1000 veces, conviene dejarlos donde están y referirse a ellos desde fuera. Una copia crea dos cosas con un mismo ID, y un tipo nuevo con el mismo prefijo hace ambiguos todos los ID.
 tags: [adoption, identifiers, decision-records]
 x-okfbp-evidence: anticipated
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/dont-copy-what-is-already-cited.md
-x-okfbp-source-sha256: "6560839426cff9f4d2017b60f08166590448d211c4de5295b36637bd04e313a6"
+x-okfbp-source-sha256: "7aa64a8d9dae41a0ce9edac7c7535e55b7fda657414bad7a2496e035eb301842"
 ---
 
 # Apuntar a los registros que ya se citan por número en lugar de copiarlos
@@ -15,7 +15,7 @@ Si unos registros existentes ya se citan por número, no hay que copiarlos en un
 
 ## Qué ocurrió
 
-Teníamos unos 220 registros de decisión, cada uno con un nombre formado por un prefijo y un número, como `DEC-17`. Esos números eran el destino de unas 190 referencias. Un registro de decisión no se edita después de tomar la decisión; cuando una decisión cambia, un registro nuevo la sustituye. El resto del repositorio lo cita por su número y su ubicación.
+Teníamos unos 190 registros de decisión, cada uno con un nombre formado por un prefijo y un número, como `DEC-17`. Unos 140 de ellos se citaban desde fuera de su propia carpeta, unas 1200 veces en unos 390 archivos. Un registro de decisión no se edita después de tomar la decisión; cuando una decisión cambia, un registro nuevo la sustituye. El resto del repositorio lo cita por su número y su ubicación.
 
 Después añadimos una herramienta de trazabilidad con su propio bundle. La herramienta identifica cada documento mediante un prefijo de tipo y un número, y ofrece un tipo de registro de decisión que usa el mismo prefijo. Lee esos ID en el texto de los documentos y en los nombres de las pruebas para averiguar qué prueba cubre cada documento.
 
@@ -53,4 +53,6 @@ Si los registros existentes no se citan en ninguna parte, o sus números no coin
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `anticipated`. Nunca copiamos los registros, así que no llegamos a ver las colisiones. La cifra de unas 190 referencias sale de una búsqueda en el repositorio. El riesgo de ID mal interpretados lo describen las propias indicaciones de la herramienta de trazabilidad para códigos base existentes. La regla sobre las rutas que salen de la raíz del bundle está en la especificación (OKF v0.3 §6).
+Nivel de evidencia: `anticipated`. Nunca copiamos los registros, así que no llegamos a ver las colisiones. Las cifras de referencias salen de una búsqueda en el repositorio hecha en el momento de la decisión. El riesgo de ID mal interpretados lo describen las propias indicaciones de la herramienta de trazabilidad para códigos base existentes. La regla sobre las rutas que salen de la raíz del bundle está en la especificación (OKF v0.3 §6).
+
+Esta parte, el tamaño del riesgo, la medimos más tarde. Hoy hay unos 220 registros, citados unas 3200 veces en unos 760 archivos. Dentro del propio bundle de trazabilidad, unas 180 menciones en 56 documentos usan el prefijo de decisión, y hay unas 210 más en unos 120 archivos de prueba. Cada una de ellas es una mención que la herramienta leería como uno de sus propios documentos si su tipo de decisión estuviera activado. Intentamos provocar la colisión en una copia, activando el tipo y copiando dentro los registros, pero la herramienta no cargó las copias en esa forma, así que no pudimos observarla. La afirmación central sigue siendo `anticipated`.

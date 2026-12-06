@@ -3,10 +3,10 @@ type: Practice
 title: Conservar los nombres y las ubicaciones de los archivos al migrar
 description: El ID de un concepto es su ruta, y otros archivos ya apuntan a las páginas por su ruta. Se migra añadiendo frontmatter y una línea de índice, no moviendo ni renombrando archivos.
 tags: [adoption, migration, paths]
-x-okfbp-evidence: anticipated
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/keep-paths-stable.md
-x-okfbp-source-sha256: "50afd55f06e10c65b4dd9b5c7cf2b248602d9f3a267fb3357149fc3f9aa82491"
+x-okfbp-source-sha256: "b37cdbd02b4322700b86e9fbb594e8947839dcd764fae8f46664040fa3e0e5fd"
 ---
 
 # Conservar los nombres y las ubicaciones de los archivos al migrar
@@ -15,9 +15,9 @@ Una página se migra añadiendo frontmatter y una línea en un índice. No hay q
 
 ## Qué ocurrió
 
-Antes de migrar unas 360 páginas, miramos qué apuntaba a ellas. Nuestros archivos de instrucciones para agentes, los archivos de reglas y los scripts se referían a las páginas de documentación por su ruta. Los registros de decisión se nombraban con un número, y ese número era el destino de unas 190 referencias.
+Antes de migrar unas 360 páginas, miramos qué apuntaba a ellas. Nuestros archivos de instrucciones para agentes, los archivos de reglas y los scripts se referían a las páginas de documentación por su ruta. Los registros de decisión se nombraban con un número. Había unos 190, y unos 140 se citaban desde fuera de su propia carpeta: unas 1200 menciones en unos 390 archivos, muchas de ellas solo por el número.
 
-Una migración es un momento tentador para ordenar: agrupar las páginas en una jerarquía más limpia, quitar los prefijos numéricos, dar coherencia a los nombres. Esperábamos que cada movimiento rompiera alguna de esas referencias, y que una referencia que se nos escapara solo saliera a la luz cuando alguien la siguiera.
+Una migración es un momento tentador para ordenar: agrupar las páginas en una jerarquía más limpia, quitar los prefijos numéricos, dar coherencia a los nombres. Esperábamos que cada movimiento rompiera alguna de esas referencias, y que una referencia que se nos escapara solo saliera a la luz cuando alguien la siguiera. No movimos nada. Más tarde medimos lo que habría costado un movimiento; las cifras están más abajo.
 
 ## Qué hicimos
 
@@ -51,4 +51,11 @@ Solo conviene reestructurar durante la migración si hay pocas referencias entra
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `anticipated`. No movimos archivos para contar cuántas referencias se rompían; evitamos que se rompieran. La cifra de unas 190 referencias a registros de decisión numerados sale de una búsqueda. La regla de que el ID de un concepto es su ruta está en la especificación (OKF v0.3 §2), igual que la del concepto obsoleto breve para los conceptos movidos (OKF v0.3 §5.4).
+Nivel de evidencia: `measured`. Durante la migración evitamos que las referencias se rompieran, así que nunca pagamos ese costo. Más tarde lo medimos sobre los archivos actuales, en una copia, sin mover nada en el repositorio real.
+
+- **Qué apunta a las páginas.** Tomamos las páginas de los cuatro primeros directorios que migramos, unas 450, y buscamos en todo el repositorio las referencias a cada una: una ruta, un nombre de archivo o un enlace. Todas las páginas tenían al menos una referencia entrante. Había unas 2500 referencias, con una mediana de 2 por página, 11 en el percentil 90 y unas 130 en la página más citada. Unas 2000 eran rutas escritas en otros archivos (Markdown, scripts, configuración), unas 440 eran enlaces de índice y 50 eran enlaces relativos en el cuerpo de las páginas.
+- **Qué notaría un checker.** Nuestro checker verifica los enlaces de índice y los enlaces escritos desde la raíz del bundle. El 82,3 % de las referencias eran de otros tipos, y el 60 % de las páginas tenía al menos una referencia de ese tipo. Un movimiento las rompería sin que fallara ninguna comprobación.
+- **Una reorganización simulada.** Quitar el prefijo numérico a los registros de decisión que existen hoy, unos 220, rompería unas 390 referencias, y nuestro checker no avisaría de unas 170 de ellas.
+- **Qué cambió de verdad la migración.** En los commits de la migración no se renombró ningún archivo y no se borró ninguna línea del cuerpo.
+
+Las cifras corresponden a un solo repositorio y dependen de cuántas de las herramientas propias se refieran a las páginas por su ruta. Cuentan las referencias por el texto, así que algunas pueden ser menciones de un nombre y no enlaces. La regla de que el ID de un concepto es su ruta está en la especificación (OKF v0.3 §2), igual que la del concepto obsoleto breve para los conceptos movidos (OKF v0.3 §5.4).

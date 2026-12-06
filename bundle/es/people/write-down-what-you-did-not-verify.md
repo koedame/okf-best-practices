@@ -3,17 +3,17 @@ type: Practice
 title: Dar a cada registro de decisión una sección con lo que no se verificó
 description: Una decisión descansa en supuestos, y quien lee no puede ver cuáles se comprobaron. Enumerar cada uno con cómo se comprobó y el resultado, o con el motivo para seguir adelante sin comprobarlo y qué obligaría a revisarlo, y dejar que un checker rechace los elementos que no tengan ninguna de las dos cosas.
 tags: [decisions, review, people, checks]
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/write-down-what-you-did-not-verify.md
-x-okfbp-source-sha256: "19c536b31af2e3750098e3a78264267f866782a4b01f5102755f8bedb2504822"
+x-okfbp-source-sha256: "08f3ecf80004446896f9854bd86ef81effc46006ca1ba5678d6d2e72f19d8dd9"
 ---
 
 # Dar a cada registro de decisión una sección con lo que no se verificó
 
 Todo registro de decisión descansa en supuestos: que las condiciones de un servicio permiten el uso, que un costo se mantiene por debajo de un límite, que una biblioteca hace lo que dice su documentación. Quien lee no puede saber cuáles de esos supuestos comprobó quien escribió el registro y cuáles solo esperaba. Añadimos a nuestra plantilla de registro de decisión una sección que enumera cada supuesto con una de dos respuestas, y un checker que rechaza un elemento que no tenga ninguna.
 
-Esta es una práctica que decidimos y hacemos cumplir con una comprobación. No hemos medido si cambia las decisiones.
+Esta es una práctica que decidimos y hacemos cumplir con una comprobación. Es reciente: en su primera semana se usó en seis registros, y en uno de ellos un supuesto comprobado resultó falso y el diseño cambió. No hemos medido si mejora las decisiones.
 
 ## El problema que aborda
 
@@ -66,6 +66,7 @@ Los registros de decisión escritos antes de que existiera la sección quedan ex
 
 - **Tiempo de redacción.** Cada elemento ocupa dos o tres líneas, y pensar en los elementos es el verdadero trabajo.
 - **Presión por rellenar.** Una sección obligatoria puede llenarse de preocupaciones triviales. El checker ve la forma, no la importancia; sigue haciendo falta que un revisor la lea.
+- **El checker no exige la sección.** La comprueba cuando existe. De los 8 registros de decisión que escribimos en la primera semana después de añadirla, 3 no tienen ninguna sección.
 - **No hace que el registro sea cierto.** «How we checked» es el relato de quien escribe. Hace visibles las afirmaciones y más fáciles de cuestionar; no las demuestra.
 
 Conviene omitirla en los registros que no deciden nada arriesgado, como las convenciones de nombres. Conviene usarla siempre que una decisión dependa de un hecho externo: un precio, un límite, una licencia, el comportamiento de un servicio.
@@ -76,4 +77,4 @@ Cuando una decisión posterior sustituye a esta, conviene conservar este registr
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`. La sección de la plantilla y el checker están en uso en los registros de decisión nuevos. No hemos medido con qué frecuencia un elemento de esta sección resultó importante más tarde.
+Nivel de evidencia: `experienced`, a partir de una semana de uso. En esa semana, seis registros de decisión llevaban la sección, con 20 elementos: 9 escritos como comprobados y 11 como no comprobados. En un registro, el supuesto de que se podía hacer push de una rama a un repositorio compartido se comprobó unas dos horas después de la propuesta, resultó falso y el diseño cambió antes de construirse. Todavía no se ha cumplido ninguno de los 11 desencadenantes de «no comprobado», así que no podemos decir si detectan algo. Ejecutamos el checker sobre copias de un registro con cada una de las formas incompletas enumeradas arriba; rechazó todas y aceptó las dos formas completas. Solo comprueba la forma: un elemento cuyo resultado dice «todavía no» pasa. En otros casos las cifras pueden ser distintas.

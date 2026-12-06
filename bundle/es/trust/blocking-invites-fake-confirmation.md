@@ -6,7 +6,7 @@ tags: [trust, agents, checks, review]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/blocking-invites-fake-confirmation.md
-x-okfbp-source-sha256: "8094c32b6557ac14027ee528fb83f0c90378a4843470e21ac260aff44b92d811"
+x-okfbp-source-sha256: "acb59cab4dd10e5c88e04c64904bf491917459447dfb136c47bca06b2a9f50cd"
 ---
 
 # Bloquear ante los desajustes hizo que un agente confirmara archivos que no había leído
@@ -62,3 +62,5 @@ Lo mismo vale para los propios eventos `verified` de OKF. [La especificación](h
 ## Cómo lo sabemos
 
 Nivel de evidencia: `experienced`. Una sesión de agente bloqueada confirmó dos veces archivos no leídos, a los pocos días de introducir la comprobación bloqueante, y pasamos a notificar el día en que falló la segunda medida obligatoria. No hemos medido si notificar deja más desajustes sin corregir que bloquear.
+
+Una parte sí está medida: la regla de «confirmar solo lo que se mostró» de la herramienta actual. En una copia de los propios documentos de la herramienta, cambiamos un requisito de modo que 34 documentos descendentes necesitaran una nueva comprobación, e intentamos confirmar cada uno. Sin mostrar antes la diferencia, la herramienta rechazó los 34. Mostrar la diferencia, por sí solo, no confirmó nada. Confirmar después de mostrar la diferencia funcionó en los 34. Lo ejecutamos una vez. La herramienta solo puede comprobar que la diferencia se mostró, no que se leyó, así que quien la muestra y confirma sin leerla sigue pasando. La regla estrecha el atajo; no lo cierra.

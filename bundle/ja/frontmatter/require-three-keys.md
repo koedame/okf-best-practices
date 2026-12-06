@@ -6,7 +6,7 @@ tags: [frontmatter, index, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/require-three-keys.md
-x-okfbp-source-sha256: "a8fb83679b6c9866a8cdc60da492e8dd7c35254e0244488f569c2848a972060a"
+x-okfbp-source-sha256: "616278e38646a87125271247f1619c91e557efbe2e15099a4e74dc21c0b31c0b"
 ---
 
 # type だけでなく title と description も必須にする
@@ -45,7 +45,19 @@ how-to/old-notes.md: frontmatter is not a YAML mapping (line 3: mapping values a
 how-to/purge-cache.md: frontmatter is missing description
 ```
 
-frontmatter のないページには、ブロックを丸ごと足す必要があります。frontmatter はあるが `type` がないページなら、足すのは 1 行です。YAML として解析できないページは、何より先に構文を直す必要があります。仕様は、frontmatter が YAML 1.2 のマッピングとして解析できることを求めています（OKF v0.3 §4）。「frontmatter が不正」という汎用のメッセージ 1 つでは、書き手は見当違いの場所を探すことになります。チェッカーのテストはこのケースごとに名前を付けているので、テストがそのままルールの仕様になります。[テスト名を仕様にする](../checks/test-names-as-specification.md)を参照してください。
+frontmatter のないページには、ブロックを丸ごと足す必要があります。frontmatter はあるが `type` がないページなら、足すのは 1 行です。YAML として解析できないページは、何より先に構文を直す必要があります。仕様は、frontmatter が YAML 1.2 のマッピングとして解析できることを求めています（OKF v0.3 §4）。「frontmatter が不正」という汎用のメッセージ 1 つでは、書き手は見当違いの場所を探すことになります。
+
+1 つのページを 5 通りに壊し、それぞれをバンドルの別々のコピーに置いて、自作のチェッカーと公式バリデーターの両方を実行しました。
+
+| 壊したもの | 公式バリデーター | 自作のチェッカー |
+|---|---|---|
+| frontmatter を消した | 警告: コンセプトではない | frontmatter がない。type・title・description を足す |
+| `type` を消した | 警告: コンセプトではない（同じ） | frontmatter に type がない |
+| YAML を壊した | エラー: frontmatter を解析できない | YAML のマッピングではない（行と列つき） |
+| `description` を消した | なし | frontmatter に description がない |
+| `title` を消した | なし | frontmatter に title がない |
+
+仕様に照らせば、バリデーターは正しく動いています。最後の 2 つのページは仕様に適合しているからです。また、最初の 2 つには同じメッセージを出しますが、一方はブロック全体が、もう一方は 1 行が必要です。チェッカーのテストはこのケースごとに名前を付けているので、テストがそのままルールの仕様になります。[テスト名を仕様にする](../checks/test-names-as-specification.md)を参照してください。
 
 コンセプトにせず、そのままにしておくべき Markdown ファイルもあります。`README.md` や、エージェント向けの指示ファイルです。仕様は、こうしたファイルを `type` なしでバンドルに置くことを認めています（OKF v0.3 §3.2）。このバンドルでは、それぞれを理由つきの除外表に載せ、チェッカーがたまたまではなく意図して読み飛ばすようにしています。[frontmatter を付けられない Markdown は、理由つきの除外表に置く](../adopt/exclusions-need-reasons.md)を参照してください。
 
@@ -60,3 +72,5 @@ frontmatter のないページには、ブロックを丸ごと足す必要が�
 ## 根拠
 
 `reasoned` です。仕様のインデックスの形式（OKF v0.3 §8）からルールを導き、チェックで守らせています。description を必須にしたことで、人やエージェントがページを見つける速さが変わったかは測っていません。関連するテストでは、ページを OKF の形にしても、LLM エージェントが正しく答えた質問の数は変わりませんでした。[構造は正確さを上げなかった](../agents/structure-did-not-raise-accuracy.md)を参照してください。このルールで得られたのは、どのページもそれを説明する文と一緒に載っているインデックスです。
+
+この部分は数えました。チェック対象のバンドルでは、約 1,700 のコンセプトのページのすべてに title と description があり、それらを指す約 1,700 のインデックスの行のすべてに description が付いています。そのうち 96% の行はページの description を一字一句そのまま写していて、残りの 4% は行を書いたときに短くしたり言い換えたりしたものでした。キーを必須にしても、インデックスの行がページとずれることはあります。このルールのない大きなバンドルで比べられるものは見つかりませんでした。使っているトレーサビリティツールも両方のキーを必須にしているので、そのページにも両方があります。上の 5 つの失敗のメッセージは、コピーでの 1 回の実行から取りました。

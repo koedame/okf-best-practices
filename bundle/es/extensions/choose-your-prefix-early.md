@@ -3,10 +3,10 @@ type: Pitfall
 title: Renombrar un prefijo de extensión obliga a reescribir todas las páginas y todas las herramientas
 description: Pusimos a nuestra primera clave de extensión el nombre de un repositorio y dos días después la renombramos con el de la organización, lo que afectó a 17 páginas, al checker y a sus pruebas. Conviene elegir de una vez el nombre del productor en x-<producer>-<name>, antes de que la primera página lo lleve.
 tags: [extensions, frontmatter, naming]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/choose-your-prefix-early.md
-x-okfbp-source-sha256: "b02080ce52ac5347bd9597785afde5903dba1846b82d21f0be44695d31286a7a"
+x-okfbp-source-sha256: "5a1de870e809e283bb20bc6fdf3ca3deebeb905691cfb363650f2110e594d899"
 ---
 
 # Renombrar un prefijo de extensión obliga a reescribir todas las páginas y todas las herramientas
@@ -47,7 +47,9 @@ Las reglas que seguimos:
 
 - **La parte del productor nombra a quien produce el bundle.** Una organización, un equipo o una herramienta con un nombre estable. No un repositorio, un directorio o un nombre de proyecto que pueda renombrarse o fusionarse.
 - **Un solo nombre de productor por productor.** Si el actor `team:` dice `acme`, las claves dicen `x-acme-…`. Así un lector puede ver que la clave y el actor proceden del mismo lugar.
-- **Decidir antes de que la primera página lleve la clave.** El costo de un renombrado es una edición por cada página que lleva la clave, más todas las herramientas y pruebas que la nombran. En nuestro caso fueron 17 páginas; una clave en cada página de un bundle de 1000 páginas serían 1000 ediciones.
+- **Decidir antes de que la primera página lleve la clave.** El costo de un renombrado es una edición por cada página que lleva la clave, más todas las herramientas y pruebas que la nombran. En nuestro caso fueron 17 páginas. El prefijo de nuestra herramienta de trazabilidad, que llegó unas dos semanas antes de que hiciéramos el recuento, ya está en unos 2700 archivos de un repositorio (unas 16 000 líneas) y en unos 650 de otro.
+
+Un renombrado a medias es peor que ninguno, y falla sin avisar. En una copia de los documentos de la propia herramienta, renombramos el prefijo solo en las páginas y dejamos la herramienta sin cambios. Antes del renombrado, el lint de la herramienta informaba de 0 errores y nombraba unos 180 documentos en sus resultados. Después, el lint seguía informando de 0 errores, pero nombraba 1 documento: la herramienta ya no reconocía ninguna de las páginas como suya. La única señal fueron unas 530 advertencias del lado de las pruebas, que decían que había pruebas que apuntaban a ID de documento que la herramienta no conocía.
 
 La especificación solo recomienda la forma: «Producers SHOULD name their own keys `x-<producer>-<name>`» (los productores DEBERÍAN nombrar sus propias claves `x-<producer>-<name>`), y promete que las versiones futuras «will not define keys that start with `x-`» (no definirán claves que empiecen por `x-`) (OKF v0.3 §4.1). Qué cuenta como productor se deja a criterio de cada equipo.
 
@@ -61,6 +63,6 @@ Un renombrado tiene además un costo más discreto que no llegamos a sufrir: las
 
 ## Cómo lo sabemos
 
-Nos ocurrió una vez, a pequeña escala. Contamos las páginas y los archivos del commit del renombrado. No medimos nada sobre bundles más grandes; el costo de «una edición por página» es aritmética, no una observación.
+Nivel de evidencia: `measured`. El renombrado nos ocurrió una vez, a pequeña escala, y contamos las páginas y los archivos de ese commit: cambiaron 22 archivos. El tamaño que tendría hoy un renombrado es un recuento de los archivos y las líneas que llevan el prefijo de nuestra herramienta de trazabilidad, hecho una vez a partir del control de versiones. El renombrado a medias se ejecutó una vez, en una copia, con el lint de la herramienta antes y después. No llevamos a cabo un renombrado completo con el tamaño actual, así que no tenemos una cifra del tiempo que llevaría.
 
 Un problema relacionado nos afectó más tarde, cuando la misma clave de hash y la huella digital de otra herramienta acabaron haciendo el mismo trabajo: véase [Dos mecanismos de huella digital acabaron haciendo el mismo trabajo](../staleness/one-fingerprint-mechanism.md). Para saber por qué un actor `team:` nunca cuenta como revisión humana, véase [Un actor team nunca es una revisión humana, así que conviene elegir antes los nombres de actor](../trust/team-is-not-human.md).

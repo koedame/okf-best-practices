@@ -1,12 +1,12 @@
 ---
 type: Pitfall
 title: 真实变更用了 trivial stamp，下游就全都看不到
-description: OKF 允许无实质意义的编辑不更新 generated.at，我们的工具更进一步：trivial stamp 之后，下游链接仍保持已确认。如果改变含义的编辑也用了 trivial stamp，旧的人工评审会继续有效，下游页面也不会收到重读的通知。只有读者依赖的内容完全没变时才能用它，并且要审计用它记录过的页面。
+description: OKF 允许无实质意义的编辑不更新 generated.at，我们的工具更进一步：trivial stamp 之后，下游链接仍保持已确认。如果改变含义的编辑也用了 trivial stamp，旧的人工评审会继续有效，下游也不会引发任何重新检查；只有那次变更的 diff 报告还能看到它。只有读者依赖的内容完全没变时才能用它，并且要审计用它记录过的页面。
 tags: [trust, review, traceability]
-x-okfbp-evidence: anticipated
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/trivial-stamps-hide-real-changes.md
-x-okfbp-source-sha256: "36e9cb4bf3da6bc68883d4ac43aec614b5ae16076aa1f2279d84170d3ee72192"
+x-okfbp-source-sha256: "3957de2951fdc7a3afc154c11c0469dc946c3bd9c4a4952123d926051d2c7283"
 ---
 
 # 真实变更用了 trivial stamp，下游就全都看不到
@@ -29,7 +29,18 @@ x-okfbp-source-sha256: "36e9cb4bf3da6bc68883d4ac43aec614b5ae16076aa1f2279d84170d
 
 效果正如预期。在对工具自身文档的一轮修改中，13 份文档调整了措辞并用 trivial stamp 记录，27 个原本已确认的下游链接仍然保持已确认。在对同一批文档的一轮更大规模的修改中，约 100 份文档按新的写作规则重写了标题、description 和开头段落，同样用 trivial stamp 记录，人工评审全部保留了下来。
 
-代价就是本页所说的陷阱。检测范围是有意收窄的。改变了含义却用 trivial stamp 记录的编辑，现在不会通知任何人：人工评审继续有效，依赖它的下游文档也永远不会被要求重读。
+代价就是本页所说的陷阱。检测范围是有意收窄的。改变了含义却用 trivial stamp 记录的编辑，现在到不了人们事后会去看的地方：人工评审继续有效，工具的常规检查也永远不会要求下游文档重读。只有那一次变更的 diff 报告还能看到它。
+
+我们在工具自身文档的一份副本上测试了这一点。我们取出全部 15 份带有当前有效人工评审的文档，给每一份做一次把含义反转的编辑：加一句话，说明该需求不适用。每次编辑分别用普通 stamp 和 trivial stamp 各记录一次，两次之间把副本恢复原状。
+
+| 编辑之后 | 普通 stamp | trivial stamp |
+|---|---|---|
+| 信任层级 | 15 份中 15 份为 unverified | 15 份中 15 份为 human-reviewed |
+| 常规检查要求重新检查的下游链接 | 约 100 个 | 0 个 |
+| 在 diff 报告中列入“内容已变，评审保留” | 15 份中 0 份 | 15 份中 15 份 |
+| 在 diff 报告中列出待评审的下游文档 | 15 份中 15 份都列出 | 15 份中 15 份都列出 |
+
+所以，这些含义变化，trivial stamp 每一个都对信任层级和常规检查隐藏了。diff 报告仍然显示了它们，但只有阅读那次变更的报告的人才能看到。
 
 ## 我们的做法
 
@@ -55,4 +66,8 @@ Content changed, review kept (check that the change is only wording):
 
 ## 证据
 
-证据等级：预判 (`anticipated`)。每次调整措辞后的重新检查杂活，是我们实际遇到过的，也正是它促成了这次修改。上面的数字 (13 份文档和 27 个链接，约 100 份文档) 来自工具对这几轮修改的记录。本页描述的误用，是我们为此接受的风险，审计就是为它建的。至于有多少含义变化借 trivial stamp 漏了过去，我们没有统计。
+证据等级：实测 (`measured`)。每次调整措辞后的重新检查杂活，是我们实际遇到过的，也正是它促成了这次修改。那几轮修改的数字 (13 份文档和 27 个链接，约 100 份文档) 来自工具自己的记录。
+
+误用本身，我们按上文所述在副本上做了测试：15 份文档，每份两种条件，每种条件运行一次；信任层级用随规范发布的消费者脚本计算，链接数由我们工具的 lint 和 diff 报告统计。这次编辑是人为构造的，每次都是同一句话，而且每份文档至少有两份下游文档。对于没有下游链接的文档，只有评审的那一半适用。
+
+真实的含义变化有多少借 trivial stamp 漏了过去，我们没有统计。要找出它们，需要有人逐一阅读每个用 trivial stamp 记录的 diff。

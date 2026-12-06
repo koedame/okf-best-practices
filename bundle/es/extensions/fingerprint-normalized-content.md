@@ -3,10 +3,10 @@ type: Practice
 title: Calcular la huella digital sobre el contenido normalizado, no sobre el archivo en bruto
 description: Construir la huella digital de una página a partir de type, title, description y un cuerpo normalizado, de modo que los espacios en blanco, los finales de línea, las ediciones de enlaces y las secciones generadas no cuenten como cambio. Un hash del archivo en bruto señala ediciones que no cambiaron ningún significado y hace que todas las páginas dependientes parezcan desactualizadas.
 tags: [extensions, fingerprints, staleness]
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/fingerprint-normalized-content.md
-x-okfbp-source-sha256: "ebe09b030338831b0d7fbeb1671da3c78774997f91e29d0530d57c2952c8df39"
+x-okfbp-source-sha256: "0215c810a2545af687233ff4d5add3037fda5ce19a84cb6fe5d80ef5a491233c"
 ---
 
 # Calcular la huella digital sobre el contenido normalizado, no sobre el archivo en bruto
@@ -26,6 +26,8 @@ Con un hash de los bytes en bruto de A, cualquiera de estas cosas marcaría B:
 - que alguien confirme A sin cambiar una palabra.
 
 Nada de eso cambia aquello en lo que se apoyaba B.
+
+Medimos con qué frecuencia ocurre esto en la práctica. Tomamos todos los commits que modificaron un documento de trazabilidad en dos repositorios, unas 8700 modificaciones en uno y unas 7200 en el otro, y calculamos la huella digital del documento antes y después de cada una. Un hash del archivo en bruto cambia, por definición, en cada modificación. La huella digital normalizada se mantuvo igual en el 69 % y el 70 % de ellas. Ponderando por cuántos documentos enlazan con cada documento modificado, se evitaron el 52 % y el 66 % de las nuevas comprobaciones que habría pedido un hash en bruto. Casi todas estas modificaciones tocaban solo frontmatter fuera de las cuatro partes (enlaces, registros de confianza, datos de control de la herramienta); el resto fueron espacios en blanco y líneas en blanco en el cuerpo, o la sección generada. Los finales de línea por sí solos no cambiaron nunca en ninguno de los dos historiales.
 
 La especificación aplica el mismo criterio a `generated.at`: marca el último cambio significativo del contenido, y los cambios en espacios en blanco, formato o reparación de enlaces no lo actualizan ([OKF v0.3 §5.2](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). Una huella digital debería seguir la misma regla.
 
@@ -75,4 +77,6 @@ Conviene tener un solo mecanismo de huella digital por tarea. Una vez tuvimos do
 
 ## Cómo lo sabemos
 
-Es una decisión de diseño, razonada a partir de lo que queríamos que detectara la huella digital y de la definición de cambio significativo de la especificación. No hicimos una comparación con hashes del archivo en bruto. La parte de CRLF sí se apoya en la experiencia: una prueba de ida y vuelta sobre bundles reales descubrió que nuestra herramienta convertía a LF los archivos CRLF cada vez que escribía ([Conservar cada byte que no se tocó, y demostrarlo con bundles reales](preserve-what-you-did-not-touch.md)).
+Nivel de evidencia: `measured`. El diseño partió de un razonamiento sobre lo que queríamos que detectara la huella digital y sobre la definición de cambio significativo de la especificación. La comparación con hashes del archivo en bruto descrita arriba se ejecutó una vez sobre el historial completo de cada uno de los dos repositorios. Aplica la regla de normalización actual a todas las versiones pasadas, y pondera con los enlaces actuales, no con los que había en el momento de cada commit. «Sin cambio de significado» quiere decir aquí solo que el cambio quedó fuera de las cuatro partes; si una clave fuera de ellas tiene significado para los lectores, algunas de esas modificaciones fueron cambios reales. La proporción depende de cuántos datos de control escriben las herramientas en el frontmatter: en un bundle cuyo frontmatter cambia poco, la diferencia será menor.
+
+La parte de CRLF se apoya en la experiencia, no en este recuento: una prueba de ida y vuelta sobre bundles reales descubrió que nuestra herramienta convertía a LF los archivos CRLF cada vez que escribía ([Conservar cada byte que no se tocó, y demostrarlo con bundles reales](preserve-what-you-did-not-touch.md)).

@@ -3,10 +3,10 @@ type: Practice
 title: Comprobar que cada concepto sea accesible desde un índice e imprimir la línea que falta
 description: La especificación no exige un índice, pero una página a la que ningún índice enlaza es una página que los lectores no encuentran. Conviene comprobar que todo sea accesible desde el índice raíz y que la comprobación imprima la línea exacta que hay que añadir y el archivo de índice donde va.
 tags: [index, checks, agents]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/every-concept-reachable-from-an-index.md
-x-okfbp-source-sha256: "b54ce4f729298812ab86c8fcb3755f90b3624d375c25a6ca00ef712765d5e5f9"
+x-okfbp-source-sha256: "495c090dfb2b8b335a9cb797eb69e339f1ccb2df5337d14fb60863a6c540aada"
 ---
 
 # Comprobar que cada concepto sea accesible desde un índice e imprimir la línea que falta
@@ -20,6 +20,8 @@ La [especificación](https://github.com/open-knowledge-format/open-knowledge-for
 ## Qué ocurrió
 
 Muchas de nuestras páginas las escriben o las editan agentes de programación. Los errores que seguían apareciendo eran pequeños y mecánicos: una página nueva sin ninguna línea en ningún índice, un `type` fuera de nuestro vocabulario, una ruta relativa escrita desde el directorio equivocado. La regla estaba escrita («añadir la página al índice»). Las reglas escritas no siempre se leen en el momento en que importan, y una línea de índice ausente no rompe nada visible, así que nadie lo notaba hasta que alguien buscaba la página.
+
+Antes de la comprobación, nuestras guías prácticas no tenían archivo de índice. El punto de entrada era una tabla de referencia en las instrucciones que se cargan siempre. De unas 150 guías prácticas, unas 60 figuraban en esa tabla, y 5 (el 3 %) no figuraban en ningún otro archivo. Esas 5 solo se podían encontrar buscándolas.
 
 ## Qué hicimos
 
@@ -52,6 +54,14 @@ La misma comprobación falla ante los demás problemas de índice que vimos:
 - un `index.md` raíz sin `okf_version`, que la especificación dice que los productores DEBERÍAN incluir (OKF v0.3 §8.1)
 - un `index.md` por debajo de la raíz que tiene frontmatter, que la especificación reserva para la raíz (OKF v0.3 §8)
 
+Desde que empezó la comprobación, se han añadido a mano unas 100 páginas a los bundles comprobados, en unos 85 commits. Otro lote de unas 130 páginas generadas llegó en un solo commit; lo contamos aparte.
+
+- 95 de las páginas añadidas a mano (el 98 %) quedaron enlazadas desde un índice en el mismo commit que las añadió, todas desde el índice más cercano, como pide la comprobación.
+- Las otras 2 quedaron enlazadas en el commit siguiente, menos de un minuto después.
+- 66 de las líneas de índice (el 68 %) eran exactamente la línea que imprime la comprobación. En las otras 29, quien escribía había acortado o reformulado la descripción (18), el título (1) o ambos (10). Esas líneas también pasan, porque la comprobación pide un enlace, no el texto impreso.
+
+Hoy la comprobación no informa de ninguna página inaccesible en ningún bundle comprobado.
+
 La regla que siguen quienes escriben cuando la comprobación los detiene es una tabla con los mismos mensajes y las mismas correcciones, de modo que la comprobación y el texto nunca discrepan. Véanse [dejar que el checker imprima la línea exacta que hay que añadir](../agents/let-the-checker-write-the-line.md) y [hacer cumplir el formato con comprobaciones, no con una regla escrita](../checks/enforce-with-checks-not-prose.md).
 
 ## Qué cuesta y cuándo no conviene hacerlo
@@ -62,4 +72,9 @@ Si los índices se generan a partir del frontmatter, algo que la especificación
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. Los errores descritos se repitieron una y otra vez cuando los agentes escribían páginas, y después de que la comprobación empezara a imprimir la línea exacta, la corrección pasó a ser copiar esa línea. No medimos con qué frecuencia ocurría cada error antes ni después del cambio.
+Nivel de evidencia: `measured`, en el historial de versiones de un repositorio que mantiene un equipo pequeño.
+
+- Antes: las guías prácticas en la versión inmediatamente anterior a la comprobación, unas 150, y si el nombre de archivo de cada una aparecía en la tabla de entrada o en algún otro archivo Markdown. Un solo recuento.
+- Después: todas las páginas añadidas a un bundle comprobado desde que empezó la comprobación, unas 230, y si el mismo commit añadió una línea de índice que las enlaza. Consideramos accesible una página cuando algún archivo de índice del bundle la enlaza, sin seguir la cadena de índices desde la raíz. Comparamos cada línea de índice con la línea que la comprobación habría impreso en ese commit. Una sola pasada por el historial.
+
+No pudimos contar con qué frecuencia la comprobación detuvo a quien escribía antes de un commit. La comprobación se ejecuta antes de confirmar un cambio, y esas ejecuciones no dejan registro. Por eso las cifras muestran el resultado con la comprobación en marcha, no cuántos errores atrapó. Las cifras de «antes» proceden de una organización distinta, una tabla en lugar de archivos de índice, así que no son una comparación controlada. No hemos medido si los lectores encuentran las páginas más a menudo. Los demás errores enumerados arriba, como un tipo fuera del vocabulario, no se cuentan en esta página.

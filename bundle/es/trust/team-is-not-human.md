@@ -6,7 +6,7 @@ tags: [trust, actors, review]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/team-is-not-human.md
-x-okfbp-source-sha256: "52b784ad687db8026e3e0b0cf15348b8596210ed9139a4cd6bbb1d8253e9c7f6"
+x-okfbp-source-sha256: "48b25b0d4a8310804d0df4063825c2d4164eb8d222706f506afc8c5ba37b6b07"
 ---
 
 # Un actor team nunca es una revisión humana, así que conviene elegir antes los nombres de actor
@@ -41,7 +41,9 @@ verified:
   - { by: "team:acme", at: "<time>" }
 ```
 
-No escribimos nombres de productos de agentes ni nombres personales en estos campos. El resultado es que todo nuestro conjunto de documentación llega como máximo a «confirmado por una máquina», y lo aceptamos. El nivel dice aquello que podemos respaldar: un proceso comprobó la página, y ninguna persona identificada lo hizo.
+No escribimos nombres de productos de agentes ni nombres personales en estos campos. Con esta regla, una página que solo comprobó un proceso puede llegar a «confirmado por una máquina» y no más allá, y lo aceptamos. El nivel dice aquello que podemos respaldar: un proceso comprobó la página, y ninguna persona identificada lo hizo.
+
+Cuando lo contamos, la práctica no coincidía del todo con la regla. En los bundles que abarca la regla, unas 3100 páginas, unas 2500 llevan `generated.by`. De ellas, el 88 % nombra al actor del equipo. Unas 260 (10 %), en cuatro bundles, nombran en su lugar el producto y la versión del agente, y unas 30 (1 %) nombran un actor `human:`. Además, nunca habíamos escrito un evento `verified` con el actor del equipo, así que ninguna página estaba confirmada por una máquina. Todas las páginas estaban sin verificar, salvo 9, que estaban revisadas por una persona.
 
 **Un actor human solo para una revisión real.** Escribimos `human:<id>` solo cuando esa persona revisó esa página concreta, la nombró en la conversación y dijo que estaba revisada. «La última vez parecía bien» y «seguramente alguien la leyó» no cuentan. El comando de verificación de nuestra herramienta de trazabilidad registra el actor que se le dé; cualquiera puede ejecutarlo con `human:` y funcionará. La regla se mantiene por disciplina, no por la herramienta. Las primeras revisiones humanas que registramos fueron exactamente así: una persona leyó un conjunto de necesidades y requisitos y declaró que estaban revisados.
 
@@ -57,4 +59,6 @@ La skill oficial de generación que se distribuye con la especificación sigue l
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`. Las reglas del nivel son las de la especificación (OKF v0.3 §5.3, §7). Nuestras elecciones de actor son decisiones, no mediciones. Una consecuencia sí se puede observar: nuestros bundles de documentación muestran como máximo «confirmado por una máquina».
+Nivel de evidencia: `reasoned`. Las reglas del nivel son las de la especificación (OKF v0.3 §5.3, §7). Nuestras elecciones de actor son decisiones, no mediciones.
+
+Las cifras de «Qué hicimos» se midieron una vez, sobre el estado actual de nuestros bundles: leímos todas las entradas `generated.by` y `verified`, y calculamos el nivel de cada página con el script de consumidor publicado junto a la especificación. Los propios documentos de la herramienta, que se guardan en un repositorio aparte con sus propias convenciones, no entran en esas cifras. Allí la herramienta nombra el producto del agente en `generated.by`, y de unas 650 páginas, 15 están revisadas por una persona y ninguna está confirmada por una máquina. Las cifras muestran hasta qué punto se cumplía la regla. No ponen a prueba la afirmación central, que es la definición de la especificación.

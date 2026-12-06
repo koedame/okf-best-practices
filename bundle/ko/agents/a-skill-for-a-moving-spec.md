@@ -6,7 +6,7 @@ tags: [agents, skills, versions]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/a-skill-for-a-moving-spec.md
-x-okfbp-source-sha256: "2a7c74de460d9d216a23737065b9e66c9a9536cc4482e1b1e408c030f70918e4"
+x-okfbp-source-sha256: "07c20ef0b9cca45e85304a6c874e7f42a1e079b518dc9027c80e74c4c261f7b8"
 ---
 
 # 변하는 명세를 위한 에이전트 스킬은 버전마다 텍스트를 따로 둡니다
@@ -76,3 +76,5 @@ Follow `references/migrate-<from>-to-<to>.md`, then run the checker.
 ## 근거
 
 근거 수준은 `reasoned`(추론)입니다. 공개된 스킬 하나와 명세의 버전 정책을 읽고 내린 결론입니다. 이 스킬을 직접 만들어 보지 않았고, 이 스킬을 쓰는 에이전트가 버전 실수를 덜 하는지도 측정하지 않았습니다.
+
+이 스킬이 대비하는 상황이 실제로 얼마나 자주 생기는지는 집계했습니다. 관리하는 번들 34개는 모두 `okf_version: "0.3"`을 선언하며, 다른 버전을 선언한 번들은 없습니다. 별도 리포지토리에 둔 번들 하나는 업그레이드되기 전 약 12일 동안 0.2를 선언했고, 그 기간에는 에이전트가 한 주 안에 두 버전을 모두 만날 수 있었습니다. 따라서 버전이 섞이는 상황은 실제로 있지만 이 환경에서는 드물며, 이 가이드를 쓰는 동안 명세의 버전은 바뀌지 않았습니다. 오래된 번들을 유지하거나 직접 관리하지 않는 번들을 읽는 팀이라면 더 자주 만날 것입니다.

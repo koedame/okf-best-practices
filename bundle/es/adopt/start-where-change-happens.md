@@ -3,10 +3,10 @@ type: Practice
 title: Documentar primero donde cambia el código y cubrir el resto a grandes rasgos
 description: No conviene intentar escribir documentos detallados para todo un código base a la vez. Se añaden documentos detallados donde el código está cambiando, se cubre el resto con resúmenes generales cuyo desfase se lista en lugar de señalarse con advertencias, y los registros que no siguen al código se dejan fuera del bundle que sigue al código.
 tags: [adoption, scope, traceability]
-x-okfbp-evidence: anticipated
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/start-where-change-happens.md
-x-okfbp-source-sha256: "358c62d9cc830384366af1df07d7dc7f1e701e1f63c1720ac2a9d2eba889606c"
+x-okfbp-source-sha256: "3e2ac5fa91f250700e97b2d93c0ae623ab2db60686dc49bfd21d7b6f1d66b8c2"
 ---
 
 # Documentar primero donde cambia el código y cubrir el resto a grandes rasgos
@@ -17,7 +17,7 @@ Al empezar a vincular documentos con el código, conviene escribir documentos de
 
 Añadimos una herramienta de trazabilidad que mantiene los documentos de OKF vinculados a los archivos de código fuente que describen y avisa cuando cambia un archivo vinculado. El código base tenía unos 730 archivos y ningún documento de ese tipo. En los 30 días anteriores, unos 540 de esos archivos habían cambiado, unas 2100 veces en total.
 
-Esperábamos dos problemas si documentábamos todo al detalle de una vez. No daríamos abasto para revisar tantos documentos nuevos. Y con tanto cambio, cada commit generaría avisos del tipo «el código cambió, comprobar el documento», en casi todas las tareas, para documentos que nadie había pedido.
+Esperábamos dos problemas si documentábamos todo al detalle de una vez. No daríamos abasto para revisar tantos documentos nuevos. Y con tanto cambio, los commits generarían sin parar avisos del tipo «el código cambió, comprobar el documento» para documentos que nadie había pedido. Más tarde reprodujimos el historial: alrededor de la mitad de todas las tareas habría generado uno, frente al 8 % con el diseño que elegimos (véase «Cómo lo sabemos»).
 
 ## Qué hicimos
 
@@ -48,7 +48,7 @@ También consideramos y descartamos:
 
 | Opción | Por qué no |
 |---|---|
-| Cubrir todo a grandes rasgos y revisar en cada cambio | Los documentos se mantienen actualizados, pero casi todas las tareas cargan con una revisión |
+| Cubrir todo a grandes rasgos y revisar en cada cambio | Los documentos se mantienen actualizados, pero alrededor de la mitad de todas las tareas carga con una revisión |
 | Documentar solo los cerca de 170 archivos centrales | Se sigue sin saber a quién pertenecen los cerca de 550 archivos restantes |
 
 ## Qué costó y cuándo no conviene hacerlo
@@ -61,4 +61,10 @@ Si el código base es pequeño o cambia poco, se documenta al detalle una vez y 
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `anticipated`. Lo elegimos antes de documentar el código base y nunca ejecutamos la alternativa de todo al detalle, así que no podemos mostrar cuál habría sido su carga de revisión. Los recuentos de archivos y de cambios proceden de los últimos 30 días del historial del repositorio.
+Nivel de evidencia: `measured`. Lo elegimos antes de documentar el código base y nunca ejecutamos la alternativa de todo al detalle. Después reprodujimos el historial del repositorio para contar con qué frecuencia cada diseño habría pedido una revisión.
+
+- **Qué contamos.** Para cada commit de los 30 días anteriores a la decisión, los archivos de código que cambiaba. Agrupamos los commits en tareas según el número de tarea del mensaje del commit: unas 810 tareas. Con «cada archivo tiene un documento detallado», cualquier tarea que cambiara código habría generado un aviso. Con el diseño elegido, solo lo generaría una tarea que cambiara uno de los 11 archivos con documentos de diseño estrictos.
+- **Resultado antes de la decisión.** El 52,7 % de las tareas (el 28,7 % de los commits) cambiaba código y habría generado un aviso con el diseño de todo al detalle. El 8,0 % de las tareas (el 4,6 % de los commits) tocaba un archivo con seguimiento estricto.
+- **Resultado en uso.** En las cerca de dos semanas posteriores a la decisión, unas 1150 tareas: el 55,4 % cambiaba código, y el 10,8 % tocaba un archivo con seguimiento estricto.
+
+Así que el diseño de todo al detalle habría pedido una revisión en alrededor de la mitad de todas las tareas, no en casi todas como esperábamos al principio, y 6,6 veces más a menudo que el diseño que elegimos. Esto cuenta las tareas que generarían un aviso, no el tiempo que lleva una revisión. El alcance del código y la lista de archivos estrictos son los vigentes el día de la decisión, las cifras proceden de un solo repositorio con un equipo pequeño y muchas tareas de agentes en paralelo, y un código base que cambie más despacio mostrará tasas más bajas. Los recuentos de archivos de «Qué ocurrió» proceden del mismo historial.

@@ -3,10 +3,10 @@ type: Pitfall
 title: 只在另一个系统里有效的链接，指向了 bundle 之外
 description: 为 wiki 或问题跟踪系统写的链接，例如 /issues/42，在 OKF 中会从 bundle 根目录开始解析，指向一个不存在的文件。这类引用要写成纯文本，或写成带 scheme 的完整 URL。
 tags: [links, paths, migration]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/links-that-only-work-elsewhere.md
-x-okfbp-source-sha256: "0a1256400a1f7a2fc76935b8b0eab73849c6cfa7226d04c66ba3bacf7a8c4185"
+x-okfbp-source-sha256: "c353c2405ac46278390431cb39ee172a02cc6e4f702e7d34bd6bfa78ede33d8b"
 ---
 
 # 只在另一个系统里有效的链接，指向了 bundle 之外
@@ -23,7 +23,7 @@ The retry limit was raised in [#42](/issues/42).
 
 在跟踪系统里，`/issues/42` 会打开那个问题。在 bundle 里，[规范](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)规定以 `/` 开头的值从 bundle 根目录开始解析 (OKF v0.3 §6)。bundle 里没有 `issues/42`，所以官方验证器发出警告，说链接目标不在 bundle 中。
 
-这只是一个页面里的一条警告，很容易被忽略，原因有两个：
+在我们所有 bundle 约 2,000 个 Markdown 文件中，这只是一个页面里的一条警告，很容易被忽略，原因有两个：
 
 - 写下链接的人觉得它没问题，因为他上次看到它时，它在跟踪系统里能正常打开。
 - 失效的链接不算错误。消费者必须接受失效的链接 (OKF v0.3 §6.1、§11)，所以什么都不会报错。智能体顺着链接找不到东西，就接着往下做了。
@@ -44,7 +44,7 @@ The retry limit was raised in issue #42 of the task tracker.
 The retry limit was raised in [issue 42](https://tracker.example.com/acme/ops/issues/42).
 ```
 
-从 wiki 或跟踪系统把页面迁入 bundle 时，要找出以 `/` 开头、又不指向 bundle 内文件的链接。在迁入的页面里搜索 `](/`，就能列出候选。迁移之后运行官方验证器，不能只看错误，也要读关于链接目标的警告。
+从 wiki 或跟踪系统把页面迁入 bundle 时，要找出以 `/` 开头、又不指向 bundle 内文件的链接。在迁入的页面里搜索 `](/`，就能列出候选。在我们的 bundle 里，这样搜出了四行，只有一行是真正的链接；另外三行是行内代码里的示例，验证器会跳过它们。所以把搜索结果当作一份要逐条阅读的短名单，迁移之后再运行官方验证器，不能只看错误，也要读关于链接目标的警告。
 
 ## 代价与不适用的场景
 
@@ -58,4 +58,4 @@ The retry limit was raised in [issue 42](https://tracker.example.com/acme/ops/is
 
 ## 证据
 
-证据等级：亲历 (`experienced`)。官方验证器在对我们 bundle 的一次运行中，发现了一个页面里的一个这样的链接。从大型 wiki 迁移过来的 bundle 里这种情况有多常见，我们没有测量过。
+证据等级：实测 (`measured`)，测量对象是一组 bundle。我们在修复之前那一版的仓库上重新运行了官方 v0.3 验证器：在约 2,000 个 Markdown 文件中，有一条关于链接目标在 bundle 之外的警告，来自的就是这个链接。修复之后一条也没有。接着，我们在一个 bundle 的副本上把本页的三种写法逐一加进去：`/issues/42` 链接引来一条警告，纯文本和完整 URL 都没有引来警告。在同样这些文件里对 `](/` 做文本搜索，找到四个候选行，其中一个是真的。这些检查的结果是确定的，各运行了一次。从大型 wiki 迁移过来的 bundle 里这种情况有多常见，我们没有测量过。

@@ -3,10 +3,10 @@ type: Practice
 title: 对规范化后的内容计算指纹，而不是对原始文件
 description: 页面的指纹由 type、title、description 和规范化后的正文计算得出，这样空白、换行符、链接修改和生成的小节都不算变更。对原始文件做哈希，连不改变含义的编辑也会被标记，所有下游页面都会显得过时。
 tags: [extensions, fingerprints, staleness]
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/fingerprint-normalized-content.md
-x-okfbp-source-sha256: "ebe09b030338831b0d7fbeb1671da3c78774997f91e29d0530d57c2952c8df39"
+x-okfbp-source-sha256: "0215c810a2545af687233ff4d5add3037fda5ce19a84cb6fe5d80ef5a491233c"
 ---
 
 # 对规范化后的内容计算指纹，而不是对原始文件
@@ -26,6 +26,8 @@ x-okfbp-source-sha256: "ebe09b030338831b0d7fbeb1671da3c78774997f91e29d0530d57c29
 - 有人确认了 A，一个字也没改。
 
 这些都没有改变 B 所依赖的内容。
+
+我们统计了这种情况在实践中有多常见。我们取了两个仓库中所有修改过可追溯性文档的提交，一个仓库约有 8,700 次修改，另一个约有 7,200 次，对每次修改前后的文档各计算一次指纹。对原始文件做哈希，按定义每次修改都会变。规范化后的指纹则分别在 69% 和 70% 的修改中保持不变。按链接到每份被改文档的文档数加权，原始哈希本会引发的重新检查中，分别有 52% 和 66% 被避免了。这些修改几乎都只动了四个部分以外的 frontmatter (链接、信任记录、工具的簿记信息)；其余的是正文里的空白和空行，或者生成的小节。在两段历史中，从来没有出现过只改换行符的修改。
 
 规范对 `generated.at` 划了同样的界线：它表示内容最近一次实质性变更的时间，只改空白、格式或修复链接时不更新 ([OKF v0.3 §5.2](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md))。指纹也应当遵循同样的规则。
 
@@ -75,4 +77,6 @@ x-acme-relations:
 
 ## 证据
 
-证据等级：推论 (`reasoned`)。这是一项设计决定，依据是我们希望指纹检测什么，以及规范对实质性变更的定义。我们没有拿它和原始文件的哈希做过对比。CRLF 这部分有一些实际经验支撑：在真实 bundle 上做往返测试时发现，我们的写入器每次写入都会把 CRLF 文件变成 LF ([没有改动的字节一律保留](preserve-what-you-did-not-touch.md))。
+证据等级：实测 (`measured`)。这个设计最初是推论得出的，依据是我们希望指纹检测什么，以及规范对实质性变更的定义。上文与原始文件哈希的对比，在两个仓库的完整历史上各做了一次。它把如今的规范化规则套用到过去的每个版本上，并按如今的链接加权，而不是按每次提交当时的链接。这里的“没有改变含义”只表示变更落在四个部分以外；如果其中某个键对你的读者有意义，那么这些修改里就有一部分是真实的变更。这个比例取决于你的工具往 frontmatter 里写多少簿记信息：frontmatter 很少变动的 bundle，差距会更小。
+
+CRLF 这部分依据的是实际经验，而不是这次统计：在真实 bundle 上做往返测试时发现，我们的写入器每次写入都会把 CRLF 文件变成 LF ([没有改动的字节一律保留](preserve-what-you-did-not-touch.md))。

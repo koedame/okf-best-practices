@@ -3,10 +3,10 @@ type: Pitfall
 title: "La mayoría de las herramientas de OKF van por detrás de la versión actual de la especificación"
 description: "Cuando examinamos unas 40 herramientas de OKF unos diez días después de que la v0.3 perdiera la etiqueta de borrador, la mayoría de los validadores, servidores y bibliotecas seguían apuntando a la v0.2. Antes de apuntar una herramienta a un bundle, conviene comprobar qué versión lee y escribe."
 tags: [versions, tools, ecosystem]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/tools-lag-the-spec.md
-x-okfbp-source-sha256: "0912404a1833c66d9e392d2fc3460a04456d99fc0cb7c83cf8216e34a7fd3049"
+x-okfbp-source-sha256: "8962394906e5690919662e68bb8464614f4f3280d632bc310fce7d0589dad277"
 ---
 
 # La mayoría de las herramientas de OKF van por detrás de la versión actual de la especificación
@@ -17,8 +17,8 @@ Una herramienta que dice admitir OKF puede admitir en realidad una versión ante
 
 Unos diez días después de que la v0.3 perdiera la etiqueta de borrador, en noviembre de 2026, examinamos unas 40 herramientas de OKF, agrupadas por función: validadores, generadores y conversores, visores, servidores que exponen bundles a los agentes y bibliotecas.
 
-- Solo unas pocas decían admitir la v0.3: las agent skills del propio repositorio de la especificación y un compilador.
-- La mayoría de los validadores, servidores y bibliotecas seguían apuntando a la v0.2.
+- Solo unas pocas decían admitir la v0.3: las agent skills del propio repositorio de la especificación, su validador y un compilador.
+- La mayoría de los validadores, servidores y bibliotecas seguían apuntando a la v0.2. De las 37 herramientas de nuestro registro del examen, 25 indicaban una versión: 21 decían v0.2 (84 %), 2 decían v0.1 y 2 decían v0.3. Entre los validadores que indicaban una versión, 7 de 8 decían v0.2.
 - Al menos una herramienta seguía escribiendo `okf_version: "0.2"` en los bundles que producía.
 - Un catálogo de herramientas de OKF de terceros decía que no había una agent skill oficial. El repositorio de la especificación tenía dos. Los catálogos también van por detrás.
 
@@ -60,4 +60,4 @@ Las comprobaciones llevan tiempo por herramienta, y puede que hayamos descartado
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. Examinamos unas 40 herramientas una sola vez, unos diez días después de que la v0.3 perdiera la etiqueta de borrador: leímos su documentación y, en el caso de la que adoptamos, todo su código fuente. Las herramientas cambian rápido; el estado actual de cada una puede ser distinto.
+Nivel de evidencia: `measured`, en un sentido estrecho. Examinamos unas 40 herramientas una sola vez, unos diez días después de que la v0.3 perdiera la etiqueta de borrador: leímos su documentación y, en el caso de la que adoptamos, todo su código fuente. Las cifras de arriba salen de la columna de versión de ese registro del examen: la versión que decía la propia documentación de cada herramienta, o un catálogo, en ese momento. No ejecutamos cada herramienta sobre un bundle de la v0.3, así que una herramienta que dice admitir la v0.2 puede manejar aun así algunos bundles de la v0.3, y una que dice admitir la v0.3 puede no manejarlos todos. Las herramientas cambian rápido; el estado actual de cada una puede ser distinto.

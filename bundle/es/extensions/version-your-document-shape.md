@@ -3,10 +3,10 @@ type: Practice
 title: Dar a cada documento la versión de su forma
 description: Si la forma del frontmatter de una herramienta puede cambiar, conviene registrar en cada documento, en una clave x-, qué forma sigue. Así las actualizaciones migran solo los documentos que lo necesitan, y se sigue detectando un documento antiguo que llega desde otra rama después de la actualización.
 tags: [extensions, versions, tools, migration]
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/version-your-document-shape.md
-x-okfbp-source-sha256: "7aaf4c51735b6ec57b35585f2a575f398fbb0c91ae6b331754731171527eb9c0"
+x-okfbp-source-sha256: "6e9efc9c694be8ee5607c79b2332c091831fcd81d0fdf879def7fa67f3ec6644"
 ---
 
 # Dar a cada documento la versión de su forma
@@ -38,7 +38,7 @@ x-acme-relations:
 Las reglas que la acompañan:
 
 - **La herramienta escribe la clave; las personas no.** Nadie edita la versión a mano.
-- **Una comprobación lista lo que hay que migrar.** `upgrade --check` imprime los ID de los documentos cuya versión es anterior a la de la herramienta.
+- **Una comprobación lista lo que hay que migrar.** `upgrade --check` imprime los ID de los documentos cuya versión es anterior a una migración y cuyo contenido todavía no tiene la forma nueva. La versión acota la búsqueda; el contenido decide. Un documento con una versión antigua pero cuyo contenido ya tiene la forma nueva no aparece en la lista.
 - **La migración toca solo esos documentos.** `upgrade` migra los documentos listados y adelanta su versión. Los documentos que ya tienen la forma actual no se reescriben, así que el diff muestra solo migraciones reales.
 - **Una versión ausente significa «antes de que existieran las versiones».** Los documentos sin la clave se tratan como escritos por la última versión de la herramienta anterior a la incorporación de la clave. Una migración automática escribe la clave la primera vez.
 - **Un documento más nuevo que la herramienta no se toca.** Si un documento indica una versión que la herramienta no conoce, la herramienta se niega a reescribirlo o migrarlo, y su linter informa de un error. Una copia antigua de la herramienta en la máquina de alguien no puede hacer retroceder documentos más nuevos.
@@ -63,4 +63,8 @@ El mismo problema existe un nivel más arriba. La propia especificación es ante
 
 ## Cómo lo sabemos
 
-Es una decisión de diseño, razonada a partir de cómo se incorporan las ramas, no algo aprendido de un incidente. No hay un incidente registrado detrás, ni un recuento de cuántas veces la comprobación ha detectado un documento antiguo desde entonces.
+Nivel de evidencia: `measured`, en copias. El diseño salió de razonar sobre cómo se incorporan las ramas, no de un incidente, y no tenemos un recuento de cuántas veces la comprobación ha detectado un documento antiguo en el uso real. En su lugar, probamos el mecanismo.
+
+En una copia de los documentos de la propia herramienta, guardamos las versiones antiguas de 10 documentos que necesitaban la migración más reciente, ejecutamos `upgrade` y después volvimos a poner las 10 versiones antiguas, como haría la incorporación de una rama antigua. Antes de volver a ponerlas, `upgrade --check` no listaba ninguna. Después las listaba las 10. En una segunda copia, de un bundle totalmente actualizado, cambiamos solo la clave de versión en 10 documentos, quitándola en 5 y poniendo un valor antiguo en otros 5, y dejamos su contenido con la forma nueva. No apareció ninguno en la lista, que es para lo que sirve la comprobación del contenido. Cada prueba se ejecutó una vez. En la primera copia, el proyecto aún tenía dos decisiones de actualización pendientes; no repetimos la prueba con todas las decisiones tomadas.
+
+Para nosotros, las versiones mezcladas son el estado normal. En 23 de nuestros 24 bundles de trazabilidad, los documentos llevan entre 2 y 94 valores de versión distintos. El valor registra la versión de la herramienta que escribió el documento por última vez, así que un valor distinto no siempre significa una forma distinta. En los documentos de la propia herramienta, `upgrade --check` listó unos 160 de unos 650 documentos para la migración más reciente.

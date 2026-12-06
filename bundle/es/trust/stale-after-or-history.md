@@ -6,7 +6,7 @@ tags: [trust, staleness, lifecycle]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/stale-after-or-history.md
-x-okfbp-source-sha256: "6c0718afbc59dc7777927ec27c5783bef909407a4ed99502f668c8271adadfec"
+x-okfbp-source-sha256: "19417732b5d95155d46ab6792531f091a641cda1e15357cbaa5d8b78a465661c"
 ---
 
 # Dejar stale_after vacío salvo que la fecha de revisión sea real, y detectar el contenido desactualizado a partir del historial
@@ -31,7 +31,9 @@ stale_after: "<the date the support window is reviewed>"
 
 Cuando pasamos nuestra documentación a OKF, miramos dónde iría `stale_after`. Una búsqueda en todos nuestros bundles no encontró ninguna página que lo usara, salvo notas de análisis sobre herramientas ajenas y una plantilla de nuestra herramienta de trazabilidad.
 
-Las páginas que se desactualizan en nuestro caso son las que describen otra cosa: las guías prácticas describen scripts y configuración, las páginas de diseño describen la estructura del sistema, los documentos de diseño describen código. Se desactualizan cuando eso cambia, lo cual puede ocurrir al día siguiente de escribir la página o no ocurrir en un año. Quien elige una fecha al escribir la página no puede saber cuál de los dos casos se dará.
+Las páginas que se desactualizan en nuestro caso son las que describen otra cosa: las guías prácticas describen scripts y configuración, las páginas de diseño describen la estructura del sistema, los documentos de diseño describen código. Se desactualizan cuando eso cambia, lo cual puede ocurrir al día siguiente de escribir la página o no ocurrir en meses. Quien elige una fecha al escribir la página no puede saber cuál de los dos casos se dará.
+
+Lo comprobamos con el historial de versiones de unas 100 guías prácticas, divididas en unas 1700 versiones (desde una edición de una página hasta su edición siguiente). En el 75 % de las versiones, un archivo que la página nombra cambió antes de que la página se volviera a editar. El tiempo entre la edición de la página y ese primer cambio tuvo una mediana de unas 1,4 horas; el 92 % llegó en menos de un día, y la espera más larga fue de 187 días. Un `stale_after` fijado 7 días después de cada edición habría caído después del cambio en el 98 % de esas versiones, y en unas 40 versiones habría pedido una revisión antes de que cambiara nada de lo que la página nombra.
 
 Al analizar una skill externa para escribir OKF llegamos a lo mismo por el camino contrario: sus reglas para quien escribe dicen que no se rellene un campo que no se conoce. Quien escribe, sea persona o agente, rara vez sabe cuándo se desactualizará una página.
 
@@ -55,4 +57,6 @@ Si el contenido caduca según un calendario (precios, rotaciones, versiones con 
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`. Que ninguna página use `stale_after` sale de una búsqueda en todos nuestros bundles. Las razones son nuestro propio criterio y el texto de la especificación. No hemos comparado `stale_after` con la detección basada en el historial sobre las mismas páginas.
+Nivel de evidencia: `reasoned`. Que ninguna página use `stale_after` sale de una búsqueda en todos nuestros bundles, que no lo encontró en el frontmatter de ninguna de unas 4000 páginas. Las razones son nuestro propio criterio y el texto de la especificación.
+
+Las cifras de tiempo de «Qué ocurrió» se midieron una vez, a partir del historial de versiones, y usan un sustituto. «Un archivo que la página nombra cambió» es lo que busca nuestro detector basado en el historial, y la mayoría de esos cambios no hacen que la página sea incorrecta: en una comprobación por muestreo, alrededor de una advertencia de cada diez señalaba una página que necesitaba una corrección (véase [Una advertencia de contenido desactualizado que acierta una de cada diez veces no debe bloquear](../staleness/low-precision-means-no-blocking.md)). Por tanto, las cifras muestran lo imprevisibles que son los desencadenantes, no cuándo las páginas pasaron a ser incorrectas de verdad. Las dependencias se tomaron del texto actual de cada página, y las páginas describen un repositorio que cambia muchas veces al día. Las páginas sobre sistemas más lentos mostrarán intervalos más largos.

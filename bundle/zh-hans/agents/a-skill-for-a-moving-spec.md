@@ -6,7 +6,7 @@ tags: [agents, skills, versions]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/a-skill-for-a-moving-spec.md
-x-okfbp-source-sha256: "2a7c74de460d9d216a23737065b9e66c9a9536cc4482e1b1e408c030f70918e4"
+x-okfbp-source-sha256: "07c20ef0b9cca45e85304a6c874e7f42a1e079b518dc9027c80e74c4c261f7b8"
 ---
 
 # 规范还在变化时，Agent Skill 要把各版本的文本分开存放
@@ -76,3 +76,5 @@ Follow `references/migrate-<from>-to-<to>.md`, then run the checker.
 ## 证据
 
 证据等级：推论 (`reasoned`)。依据是对一个已发布 Skill 的阅读，以及规范的版本策略。我们没有构建过这个 Skill，也没有测量使用它的智能体是否会少犯版本错误。
+
+不过，这个 Skill 要应对的情况在我们这里出现得有多频繁，我们确实统计过。我们维护的 34 个 bundle 都声明 `okf_version: "0.3"`，没有一个声明过别的版本。有一个放在单独仓库里的 bundle，在升级之前声明 0.2 约 12 天；在这段时间里，智能体可能在同一周内遇到两个版本。所以，版本混用的情况确实存在，但在我们的环境里很少见；而且在我们使用规范的这段时间里，规范的版本没有变过。保留旧 bundle 的团队，或者要读取自己不控制的 bundle 的团队，会更常遇到这种情况。

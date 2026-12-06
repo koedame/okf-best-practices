@@ -6,7 +6,7 @@ tags: [checks, validation, conformance]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/the-official-validator-is-a-floor.md
-x-okfbp-source-sha256: "9da001108a52b51503f4d71d48bdf2a48ed349429efb75b0f6fedfa56c090276"
+x-okfbp-source-sha256: "22baa2a35f3d01647d3c4a235cd868fb55c51d8a91413e9035724df0df3495d6"
 ---
 
 # Pasar el validador oficial es el punto de partida
@@ -34,7 +34,7 @@ Ejecutamos el validador oficial sobre los 14 bundles.
 | Hallazgo | Aprox. | Dónde | Por qué lo mantuvimos |
 |---|---|---|---|
 | entrada de `sources` sin `resource` | 1500 | una biblioteca de fichas de referencia | el `sources` de las fichas tiene su propia forma, que lee su propio script |
-| clave sin el prefijo `x-` (informativo) | 1100 | las mismas fichas | reescribir su frontmatter no compensaba el riesgo |
+| clave sin el prefijo `x-` (informativo) | 1100 | unas 1000 en las mismas fichas y el resto en otro bundle | reescribir su frontmatter no compensaba el riesgo |
 | archivo `.md` que no es un concepto | 340 | plantillas, salida generada | listado en una tabla de exclusiones con sus razones; la especificación pide a los validadores que avisen (§3.2) |
 | nota al pie sin la entrada correspondiente en `sources` | 17 | páginas de guía | notas al pie de Markdown corrientes; usamos `sources` solo en las páginas de diseño |
 

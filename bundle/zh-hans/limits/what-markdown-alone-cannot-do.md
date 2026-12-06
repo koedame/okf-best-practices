@@ -6,7 +6,7 @@ tags: [markdown, limits, checks]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-markdown-alone-cannot-do.md
-x-okfbp-source-sha256: "2a125b9b3c421c145cd3652668bf2fba19db6b81ac2d803279195d5fae094d03"
+x-okfbp-source-sha256: "63b7de12cd10ce16130692a42b81ce2dbaa831b567c4ca537f4cdded2694811d"
 ---
 
 # 仅靠 Markdown 正文做不到的事
@@ -37,7 +37,7 @@ x-okfbp-source-sha256: "2a125b9b3c421c145cd3652668bf2fba19db6b81ac2d803279195d5f
 
 **缺了什么**。规范把链接定义为无类型、有方向的关系 (OKF v0.3 §2)。`[REQ-0012](../requirements/REQ-0012.md)` 说不清这个页面是源自 REQ-0012、验证 REQ-0012，还是只是顺带提到它。
 
-**我们补上了什么**。可追溯性工具把带类型的关系存放在扩展键里，同时在正文末尾带标记的块中生成普通 Markdown 链接，让通用工具仍然看得到这些边。两部分缺一不可：正文无法携带类型，而通用工具不读扩展键。证据：设计决定。参见[通用工具会忽略你的扩展键](generic-tools-ignore-your-extensions.md)。
+**我们补上了什么**。可追溯性工具把带类型的关系存放在扩展键里，同时在正文末尾带标记的块中生成普通 Markdown 链接，让通用工具仍然看得到这些边。两部分缺一不可：正文无法携带类型，而通用工具不读扩展键。证据：设计决定；后半部分是实测的 (五个工具，没有一个从扩展键里读出这些关系)。参见[通用工具会忽略你的扩展键](generic-tools-ignore-your-extensions.md)。
 
 ## 每个单元格都必须填写的表格
 
@@ -60,7 +60,7 @@ acme-lint warning: design/order-states.md, table at line 12 has 3 unfilled cells
   draft/approve, draft/reject, review/submit
 ```
 
-证据：设计决定。
+证据：设计决定。Markdown 的这个缺口是实测的：我们把一张含有空单元格、`-` 和 `?` 的表格交给三个 Markdown 渲染器。其中两个把三者都渲染成普通单元格，没有任何警告，标记则成了看不见的 HTML 注释。第三个是使用默认设置的 CommonMark 渲染器，它根本没有把这张表渲染成表格。
 
 ## 从正文里的路径猜出依赖
 

@@ -6,7 +6,7 @@ tags: [adoption, migration, descriptions]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/migrate-one-directory-at-a-time.md
-x-okfbp-source-sha256: "a90fbf5fd43a3f91e0ea6b846c7cf34370b776a13d2b4cd7dd029156bdd593c2"
+x-okfbp-source-sha256: "36a109711d38e68bc7fc2bb5f267a80256306f22cb9db74613cdd50c751e2dd5"
 ---
 
 # ディレクトリを 1 つずつ、各ページを読みながら移行する
@@ -70,4 +70,4 @@ decisions/0007-use-a-queue.md
 
 ## 根拠
 
-`experienced` です。実験として測ったものではありません。ページ数は、バックログのファイルの履歴から取りました。導入を決めた日に約 360 行、6 日後に 0 行です。スクリプトによる変換とは比べていないので、生成した description のうち何件が誤りになったかはわかりません。
+`experienced` です。実験として測ったものではありません。ページ数は、バックログのファイルの履歴から取りました。導入を決めた日に約 360 行、6 日後に 0 行です。次の部分は履歴から数えました。バックログは、導入を決めた日に約 360 行、5 日後にも約 360 行ありました。ページの 8 つのバッチ（1 つあたり 28〜61 ページ）は、ある日の午後、最初から最後まで約 2 時間 20 分のうちにコミットされ、約 125 枚ずつのカードの 8 つのバッチは約 20 分のうちにコミットされました。移行のコミットで名前を変えたファイルは 0 個、削除された本文の行は 0 行です。スクリプトによる変換とは比べていないので、生成した description のうち何件が誤りになったかはわかりません。一部のページを選んで、読んで書いた description とスクリプトで作った description を比べることはできますが、まだ実行していないので、中心の主張は `experienced` のままです。

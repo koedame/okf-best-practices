@@ -6,7 +6,7 @@ tags: [checks, ci, adoption]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/enforce-with-checks-not-prose.md
-x-okfbp-source-sha256: "b85dcbc75152872477ddb116282f4d30d3ed2739a804b85d3e87ee8c80fc3b02"
+x-okfbp-source-sha256: "e9e280fbc97c671fd2bf8649331a00dc7de68db20ded0b538eb013d0d55019a6"
 ---
 
 # 用检查工具约束格式，不靠书面规则
@@ -76,4 +76,6 @@ docs-format:
 
 ## 证据
 
-证据等级：亲历 (`experienced`)。三次疏漏和改用机器检查都是真实发生的。此后这些检查拦下过真实的变更，其中一例见[没有重新 stamp 的变更让主分支报红 2.5 小时](unstamped-changes-break-main.md)。我们没有统计改用前后的疏漏数量，也从未只靠检查清单运行、看它失败，所以既给不出比率，也不能断言文字说明本来会失败。让检查工具打印出智能体应当添加的那一行，见[让检查工具打印出要添加的那一行](../agents/let-the-checker-write-the-line.md)。
+证据等级：亲历 (`experienced`)。三次疏漏和改用机器检查都是真实发生的。此后这些检查拦下过真实的变更，其中一例见[没有重新 stamp 的变更让主分支报红 2.5 小时](unstamped-changes-break-main.md)。我们没有统计改用前后的疏漏数量，也从未只靠检查清单运行、看它失败，所以既给不出比率，也不能断言文字说明本来会失败。
+
+这一部分是测量过的：格式检查实施之后能不能守住。最后一个旧页面迁移完之后的十天里，我们的 bundle 新增了约 200 个页面。其中两个页面在某次提交里没有 frontmatter，但两次都是同一次推送中几秒后的另一个提交补上了 frontmatter 或删掉了文件；没有一个页面在缺少 `type` 的状态下进入，现在也没有留下任何没有 frontmatter 的页面。我们无法把这段时间与只有书面规则的时期相比，因为规则和检查是一起加入的。页面的核心主张，即书面规则在关键时刻没人读，仍然属于亲历。让检查工具打印出智能体应当添加的那一行，见[让检查工具打印出要添加的那一行](../agents/let-the-checker-write-the-line.md)。

@@ -6,7 +6,7 @@ tags: [checks, ci, reliability]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/checkers-must-fail-closed.md
-x-okfbp-source-sha256: "84cd275a427ecfc47c8af7fc5fb9635d2c776e163301eaf0ca493d3d50882eb2"
+x-okfbp-source-sha256: "129b2aab1abea0eed1ef1fca8b712543e3e491d896d81d82c1e5a495e3800452"
 ---
 
 # Cuando un checker no puede ejecutarse, la respuesta no es «correcto»
@@ -54,7 +54,9 @@ Cada caso tiene una prueba, con un nombre que describe el comportamiento: «cuan
 
 El comando `stamp` del checker recibe rutas de páginas como argumentos. Alguien escribió `stamp --help`, y el comando intentó abrir una página llamada `--help` y se cerró inesperadamente. No hubo daño, pero un argumento que el comando no entendía se había tomado como un dato.
 
-La corrección: `-h` y `--help` imprimen el modo de uso y terminan con 0. Cualquier otro argumento que el comando no reconozca se imprime en la salida de error estándar y el comando termina con 2. Una entrada desconocida se informa, no se adivina.
+La corrección: `-h` y `--help` imprimen el modo de uso y terminan con 0. Un comando desconocido, o un número equivocado de argumentos, imprime el modo de uso en la salida de error estándar y termina con 2. Una entrada desconocida se informa, no se adivina.
+
+La corrección es más limitada de lo que parece. Cuando la probamos más tarde, `stamp --some-unknown-flag` se seguía leyendo como un nombre de página. No pasó: el comando dijo que no existía esa página y terminó con 1. Pero la opción volvió a tomarse como un dato, que es justo el error que la corrección pretendía eliminar.
 
 ## Qué cuesta y cuándo no conviene hacerlo
 
@@ -66,3 +68,5 @@ Conviene fallar de forma segura donde un «correcto» falso es caro y el checker
 ## Cómo lo sabemos
 
 Es una regla de diseño, razonada a partir de cómo trata la especificación los valores que no se pueden interpretar y de lo que costaría un «correcto» silencioso. Establecimos la regla cuando pasamos nuestras páginas de diseño a las huellas digitales de la herramienta de trazabilidad; antes no habíamos visto ocurrir un «correcto» silencioso. El cierre inesperado con `--help` sí ocurrió. El comportamiento queda fijado por pruebas cuyos nombres lo enuncian; véase [Nombres de prueba como especificación](test-names-as-specification.md).
+
+Esta parte sí se midió: si nuestro checker falla de verdad de forma segura. En una copia desechable del repositorio rompimos la delegación de una manera cada vez y ejecutamos la comprobación tres veces por cada una: la herramienta de trazabilidad no puede arrancar, se cierra inesperadamente, imprime algo que no es JSON, imprime JSON con una forma desconocida, a un hallazgo le faltan campos, la regla de desfase está desactivada y su archivo de configuración no se puede analizar. En las 21 ejecuciones, la comprobación imprimió la línea de «la comprobación delegada está rota» y terminó con un código distinto de cero; ninguna pasó. Cuando se borró por completo el archivo de configuración de la herramienta de trazabilidad, la comprobación no dijo «rota», pero falló igualmente, porque los archivos de configuración perdieron sus páginas y se informó de cada uno como no descrito. La afirmación central, que un «correcto» silencioso cuesta más que una integración bloqueada, sigue siendo razonada.

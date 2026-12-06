@@ -6,7 +6,7 @@ tags: [frontmatter, type, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/fix-the-type-vocabulary.md
-x-okfbp-source-sha256: "b2f93a68ac83adc6ade0ceb7044ea80caabafa475ce20d2e4a2000b8db3fdbcf"
+x-okfbp-source-sha256: "5e8e317cced6baa08180cecba80aa7cb354820b37d50d36260742dda5319f7d8"
 ---
 
 # Fijar el vocabulario de tipos en una tabla pequeña
@@ -50,11 +50,11 @@ practices/retry-budgets.md: type `Best Practice` is not in the vocabulary (Overv
 
 Añadir un tipo es un único cambio que toca tres lugares: la tabla, la línea de las reglas de escritura y cualquier comprobación que dependa del tipo. Si se separan, las reglas pueden describir un tipo que el checker rechaza, o el checker puede aceptar un tipo que nadie ha explicado.
 
-Los tipos también caen en desuso. Cuando un grupo de páginas de diseño pasó a otra herramienta, sus tipos se quedaron en la tabla para que las páginas restantes siguieran pasando la comprobación, y las reglas de escritura los marcan como no aptos para páginas nuevas.
+Los tipos también caen en desuso. Cuando un grupo de páginas de diseño pasó a otra herramienta, sus tipos se quedaron en la tabla para que las páginas restantes siguieran pasando la comprobación, y las reglas de escritura los marcan como no aptos para páginas nuevas. Hoy nuestra tabla tiene 12 tipos. Unas 1700 páginas de los bundles comprobados usan 7 de ellos, y 5 no tienen ninguna página. La tabla no ha cambiado desde que la creamos.
 
 ## Un vocabulario por bundle
 
-Más adelante incorporamos una herramienta de trazabilidad que tiene sus propios nombres de tipo fijos, como `Requirement` y `Detailed Design`, y los coteja con identificadores de documentos. Esperábamos que su vocabulario y el nuestro chocaran en un bundle compartido, así que mantuvimos sus documentos en un bundle aparte con su propio checker. Cada bundle tiene un vocabulario y una herramienta que lo hace cumplir. Una página nunca tiene que satisfacer dos listas.
+Más adelante incorporamos una herramienta de trazabilidad que tiene sus propios nombres de tipo fijos, como `Requirement` y `Detailed Design`, y los coteja con identificadores de documentos. Esperábamos que su vocabulario y el nuestro chocaran en un bundle compartido, así que mantuvimos sus documentos en un bundle aparte con su propio checker. Las dos listas sí se solapan en significado: unas 220 de nuestras páginas son `Decision` y unas 260 de la herramienta son `Decision Record`, y nuestro `Playbook` está al lado de su `Operations Guide`. En un solo bundle, quien filtrara por tipo habría tenido que conocer los dos nombres. Cada bundle tiene un vocabulario y una herramienta que lo hace cumplir. Una página nunca tiene que satisfacer dos listas.
 
 ## Qué cuesta y cuándo no conviene hacerlo
 
@@ -66,4 +66,6 @@ Un bundle pequeño con una sola persona escribiendo puede no necesitar la compro
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`. Fijamos la tabla antes de que existieran la mayoría de las páginas y la hacemos cumplir desde entonces. No probamos un bundle sin ella para comparar cuánto se dispersan los tipos, y no tenemos un recuento de páginas rechazadas. La decisión de mantener la herramienta de trazabilidad en su propio bundle fue de nivel `anticipated`: evitamos la colisión en lugar de sufrirla.
+Nivel de evidencia: `reasoned`. Fijamos la tabla antes de que existieran la mayoría de las páginas y la hacemos cumplir desde entonces. No probamos un bundle sin ella para comparar cuánto se dispersan los tipos, y no tenemos un recuento de páginas rechazadas: la comprobación se ejecuta antes de un commit y no guarda ningún registro. La decisión de mantener la herramienta de trazabilidad en su propio bundle fue de nivel `anticipated`: evitamos la colisión en lugar de sufrirla.
+
+Algunas partes sí las medimos, en un repositorio que mantiene un equipo pequeño. Un script leyó el tipo de cada archivo Markdown con frontmatter: unas 1700 páginas de los bundles comprobados usan 7 de los 12 tipos; unas 2500 páginas bajo la herramienta de trazabilidad usan sus 29 tipos, con los solapamientos citados arriba; unas 130 páginas que no pasan por ninguna de las dos comprobaciones usan 18 tipos, y solo uno de ellos está fuera de ambas listas (un `tech` en minúsculas). El historial de versiones muestra la tabla sin cambios desde que se creó. En una copia, cambiamos el tipo de una página de `Playbook` a `Runbook`: el validador oficial no informó de nada, y nuestro checker la rechazó con la lista completa en el mensaje. No encontramos ningún bundle grande sin comprobación del vocabulario con el que comparar, así que la afirmación central, que sin ella los tipos se dispersan, sigue sin medir.

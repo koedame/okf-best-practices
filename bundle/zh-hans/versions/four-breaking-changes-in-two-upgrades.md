@@ -6,7 +6,7 @@ tags: [versions, breaking-changes, adoption]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/four-breaking-changes-in-two-upgrades.md
-x-okfbp-source-sha256: "0f476f4e85b88b4e626a5ed1cf8312125ddcf5bb9860caeefa0562cc66766d6f"
+x-okfbp-source-sha256: "cc04993888bd1baa551b56c0454a7300ca2ef315aee081f3df85c30e6978b3f2"
 ---
 
 # 两次升级里的四处不兼容变更
@@ -53,7 +53,7 @@ v0.3 还新增了 `superseded_by`、bundle 根目录 index 里的 `title`、`des
 我们有几个 bundle 是按 v0.2 写的，后来迁到了 v0.3。
 
 - **固定版本**。每个 bundle 的根目录 `index.md` 声明 `okf_version: "0.3"`，取值不同时检查工具就失败。提高版本必须是一次有意的变更。
-- **frontmatter 只保留三个键**。我们的页面只有 `type`、`title` 和 `description`。四处不兼容变更都没有涉及它们，所以换版本时大多数页面不用改。
+- **手写的 frontmatter 只保留三个键**。人和智能体手写的页面只有 `type`、`title` 和 `description`。四处不兼容变更都没有涉及它们，所以换版本时这些页面不用改。由我们的可追溯性工具写出的页面还带有 `generated` 和 `sources`，所以变更可能波及它们。
 - **每次升级都重读 type 词表**。版本提高时，对照新文本评审 type 清单和必填键。
 - **记录提交，而不只是版本号**。v0.3 去掉草稿标记的那一天，定义 MUST、SHOULD 等关键词的那句话也从文本里删掉了。规范说，版本发布后，对规范性文本的改动需要发布新版本 (OKF v0.3 §12)。这次编辑算不算数，规范没有解释。记下你读的是哪个提交，以后才能回答这个问题。
 
@@ -75,3 +75,5 @@ description: How our services are deployed, monitored and recovered.
 ## 证据
 
 证据等级：亲历 (`experienced`)。我们把自己的 bundle 从 v0.2 迁到了 v0.3。四处变更的清单取自规范的变更各节 (OKF v0.3 附录 B.1 和 §13.1)，不是我们自己统计的。v0.3 的日期来自规范仓库公开的提交历史。
+
+有一部分是实测的：v0.2 到 v0.3 的变更能波及我们多少页面。我们在约 4,200 个页面上统计了一次，看哪些页面用了不带前导 `/` 的路径字段，或者带有 `verified` 事件。约 830 个 (20%) 符合，几乎全都在由我们的可追溯性工具写出的两个 bundle 里。约 500 个 (12%) 除了 `type`、`title`、`description` 和 `tags` 之外，没有用任何规范定义的键。我们的相对路径中，现在没有一个只能从 bundle 根目录解析，所以没有一个停留在 v0.2 的解读方式上。这些是升级之后统计的、变更可能波及的页面数。当时有多少页面需要修改，我们没有还原；我们查看过的那一次升级提交改了六个文件，其中一个是页面。

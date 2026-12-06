@@ -3,10 +3,10 @@ type: Pitfall
 title: Escritores en paralelo asignan el mismo número de secuencia a dos archivos
 description: Cuando varios escritores listan cada uno el directorio y toman el siguiente número libre, dos registros acaban con el mismo número bajo nombres de archivo distintos, y ningún validador de OKF lo detecta. Conviene hacer que el checker propio falle ante números duplicados y nombre todos los archivos implicados.
 tags: [links, naming, agents, checks]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/parallel-writers-collide-on-numbers.md
-x-okfbp-source-sha256: "9a03f300375cd6cf983f763cb246dcf3f5f774b93a3ab962b63c988aa69b447a"
+x-okfbp-source-sha256: "818e50869a8a5784a365b31acc1066ff07e3eb084fff1cc6b44bad31809f4175"
 ---
 
 # Escritores en paralelo asignan el mismo número de secuencia a dos archivos
@@ -18,6 +18,17 @@ Los nombres de archivo numerados, como `0031-cache-policy.md`, son una convenci�
 Nuestros registros de decisión se llaman `NNNN-short-title.md` y se citan por número en otras páginas, en mensajes de commit y en conversaciones. Varios escritores añaden registros a la vez: personas y agentes de programación que trabajan en tareas distintas en paralelo. Cada escritor listaba el directorio en su propia copia de trabajo, tomaba el número más alto y añadía uno.
 
 Dos escritores que trabajaban al mismo tiempo veían el mismo número más alto. Como los títulos eran distintos, los archivos tenían nombres distintos, así que las ramas se fusionaron sin conflictos. Encontramos dos registros con el mismo número, uno junto al otro.
+
+Cuando más tarde recorrimos todo el historial de la rama principal, lo mismo había ocurrido cuatro veces, con nueve números en total:
+
+| Dónde | Números | Cuánto duró |
+|---|---|---|
+| Registros de decisión, al principio | 1 | unas 10 horas |
+| Registros de decisión, dos cambios integrados a la vez | 1 | el segundo escritor lo renumeró en segundos |
+| Registros de decisión | 1 | unos seis meses y medio, hasta que lo encontró la comprobación descrita más abajo |
+| Documentos de trazabilidad, un traslado en bloque | 6 a la vez | renumerados alrededor de un minuto después |
+
+El caso duradero es el que importa: nada informó de él durante meses, hasta que una comprobación lo buscó.
 
 [La especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) no tiene motivo para objetar. El ID de un concepto es su ruta en el bundle sin `.md` (OKF v0.3 §2), y dos nombres de archivo distintos son dos conceptos distintos y válidos. La colisión existe solo en nuestra convención, que es la que usa la gente al escribir «véase la decisión 31».
 
@@ -52,4 +63,4 @@ Si nadie cita los archivos por número, no hacen falta números secuenciales y e
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. Encontramos un número duplicado en los registros de decisión, lo atribuimos a escritores que numeraban desde sus propias copias de trabajo y añadimos la comprobación. La documentación de la herramienta de trazabilidad describe la misma colisión entre ramas paralelas. No hemos contado cuántas veces ha saltado la comprobación desde entonces.
+Nivel de evidencia: `measured`, en un solo repositorio. Recorrimos todos los commits de la rama principal y, para cada directorio numerado (unos 85, con unos 1200 archivos numerados hoy), anotamos cada tramo del historial en el que dos archivos compartían número. Así obtuvimos los cuatro casos de la tabla. Desde que se añadió la comprobación, ningún número de registro de decisión duplicado ha llegado a la rama principal. No pudimos contar cuántas veces la comprobación detuvo una rama antes de fusionarla, porque una comprobación fallida en una rama no deja nada en el historial, y nuestros registros de pruebas solo cubren los últimos días. En una copia del bundle, también añadimos un segundo registro con un número ya existente: el validador oficial no informó de nada, y nuestro checker falló y nombró los dos archivos. La frecuencia en cada caso depende de cuántos escritores añadan archivos numerados al mismo tiempo.

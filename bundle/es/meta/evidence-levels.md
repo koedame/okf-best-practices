@@ -5,7 +5,7 @@ description: Cada práctica y cada trampa de esta guía lleva uno de cuatro nive
 tags: [meta, evidence]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/evidence-levels.md
-x-okfbp-source-sha256: "868cf1ab1e63f7e4522bd4ace1f7324890d41c551cfb4a42572f815c0a057436"
+x-okfbp-source-sha256: "c648ac633d585b850bfe657d6977cb2e3fb6cc9e901a5351d0bb4d874f753f50"
 ---
 
 # Cada práctica indica uno de cuatro niveles de evidencia, y ninguna página afirma más de lo que tiene
@@ -54,7 +54,7 @@ Las primeras líneas del cuerpo dicen lo mismo con palabras, para que el nivel n
 
 **Redondear los tamaños, conservar las proporciones.** Las cantidades que permitirían identificar un sistema real se redondean («unas 1000 fichas de referencia»). Los porcentajes, las proporciones y los tiempos se dan tal como se midieron (54,2 %, unas 14 veces, de 4,0 a 4,9 segundos).
 
-**Indicar lo que no se midió.** Si una comparación nunca se ejecutó, la página lo dice en lugar de insinuar un resultado. Por ejemplo, la página que compara OKF con la generación aumentada por recuperación es `reasoned` porque no hemos medido una frente a otra. Véase [OKF y RAG](../compare/okf-and-rag.md).
+**Indicar lo que no se midió.** Si una comparación nunca se ejecutó, la página lo dice en lugar de insinuar un resultado. Por ejemplo, la página que compara OKF con la generación aumentada por recuperación sigue en `reasoned`: medimos una parte acotada, un índice frente a la recuperación por palabras clave, y no hemos medido la recuperación por embeddings, así que la página informa de esa parte y nombra lo que falta. Véase [OKF y RAG](../compare/okf-and-rag.md).
 
 **Cambiar la evidencia, no el nivel.** Un nivel solo sube cuando hay evidencia nueva que contar, y la página se reescribe para contarla.
 

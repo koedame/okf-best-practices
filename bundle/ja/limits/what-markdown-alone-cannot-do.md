@@ -6,7 +6,7 @@ tags: [markdown, limits, checks]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-markdown-alone-cannot-do.md
-x-okfbp-source-sha256: "2a125b9b3c421c145cd3652668bf2fba19db6b81ac2d803279195d5fae094d03"
+x-okfbp-source-sha256: "63b7de12cd10ce16130692a42b81ce2dbaa831b567c4ca537f4cdded2694811d"
 ---
 
 # Markdown の本文だけではできなかったこと
@@ -37,7 +37,7 @@ x-okfbp-source-sha256: "2a125b9b3c421c145cd3652668bf2fba19db6b81ac2d803279195d5f
 
 **足りなかったこと**: 仕様はリンクを、型のない、向きのある関係と定義しています（OKF v0.3 §2）。`[REQ-0012](../requirements/REQ-0012.md)` だけでは、そのページが REQ-0012 から導かれたのか、REQ-0012 を検証しているのか、ついでに触れているだけなのかを表せません。
 
-**足したもの**: 使っているトレーサビリティツールは、型付きの関係を拡張キーに持ち、本文末尾のマーカーで囲んだブロックに普通の Markdown リンクを生成します。そのため、汎用ツールにも辺が見えます。どちらか一方だけでは成り立ちません。本文は型を持てず、汎用ツールは拡張キーを読まないからです。根拠: 設計判断です。[汎用ツールは拡張キーを無視する](generic-tools-ignore-your-extensions.md)を参照してください。
+**足したもの**: 使っているトレーサビリティツールは、型付きの関係を拡張キーに持ち、本文末尾のマーカーで囲んだブロックに普通の Markdown リンクを生成します。そのため、汎用ツールにも辺が見えます。どちらか一方だけでは成り立ちません。本文は型を持てず、汎用ツールは拡張キーを読まないからです。根拠: 設計判断です。後半は測定しました（5 つのツールのうち、拡張キーから関係を読んだものはありませんでした）。[汎用ツールは拡張キーを無視する](generic-tools-ignore-your-extensions.md)を参照してください。
 
 ## すべてのセルを埋めるべき表
 
@@ -60,7 +60,7 @@ acme-lint warning: design/order-states.md, table at line 12 has 3 unfilled cells
   draft/approve, draft/reject, review/submit
 ```
 
-根拠: 設計判断です。
+根拠: 設計判断です。Markdown に欠けている点は測りました。空のセル、`-`、`?` を含む表を 3 つの Markdown レンダラーに渡したところ、2 つは 3 つとも普通のセルとして描画し、警告は出さず、マーカーは見えない HTML コメントとして残しました。3 つ目の、既定の設定の CommonMark レンダラーは、そもそも表を表として描画しませんでした。
 
 ## 本文のパスから推測した依存関係
 

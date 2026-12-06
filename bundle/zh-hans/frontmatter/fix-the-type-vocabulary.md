@@ -6,7 +6,7 @@ tags: [frontmatter, type, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/fix-the-type-vocabulary.md
-x-okfbp-source-sha256: "b2f93a68ac83adc6ade0ceb7044ea80caabafa475ce20d2e4a2000b8db3fdbcf"
+x-okfbp-source-sha256: "5e8e317cced6baa08180cecba80aa7cb354820b37d50d36260742dda5319f7d8"
 ---
 
 # 用一张小表固定 type 的取值
@@ -50,11 +50,11 @@ practices/retry-budgets.md: type `Best Practice` is not in the vocabulary (Overv
 
 新增 type 要同时改三处：这张表、写作规则里的说明，以及依赖这个 type 的检查。如果分开改，就可能出现写作规则介绍了一个检查工具会拒绝的 type，或者检查工具放行了一个没人解释过的 type。
 
-type 也会停用。有一组设计页面转到另一个工具管理之后，它们的 type 仍留在表里，好让剩下的页面继续通过检查；写作规则则把它们标为“新页面不要使用”。
+type 也会停用。有一组设计页面转到另一个工具管理之后，它们的 type 仍留在表里，好让剩下的页面继续通过检查；写作规则则把它们标为“新页面不要使用”。如今我们的表里有 12 个 type。受检查的 bundle 里约 1,700 个页面用了其中 7 个，另外 5 个没有任何页面使用。这张表自建立以来没有改过。
 
 ## 每个 bundle 一份词表
 
-后来我们引入了一个可追溯性工具。它有自己固定的 type 名称，例如 `Requirement` 和 `Detailed Design`，并按文档标识符检查。我们预计在共用的 bundle 里，它的词表会和我们的词表冲突，所以把它的文档放进单独的 bundle，用它自己的检查工具。每个 bundle 只有一份词表，由一个工具强制执行。没有哪个页面需要同时满足两份列表。
+后来我们引入了一个可追溯性工具。它有自己固定的 type 名称，例如 `Requirement` 和 `Detailed Design`，并按文档标识符检查。我们预计在共用的 bundle 里，它的词表会和我们的词表冲突，所以把它的文档放进单独的 bundle，用它自己的检查工具。两份列表在含义上确实有重叠：我们约有 220 个页面是 `Decision`，工具那边约有 260 个是 `Decision Record`；我们的 `Playbook` 也和它的 `Operations Guide` 相近。如果放在同一个 bundle 里，按 type 筛选的读者就得知道两种名称。每个 bundle 只有一份词表，由一个工具强制执行。没有哪个页面需要同时满足两份列表。
 
 ## 代价与不适用的场景
 
@@ -66,4 +66,6 @@ type 也会停用。有一组设计页面转到另一个工具管理之后，它
 
 ## 证据
 
-证据等级：推论 (`reasoned`)。这张表在大部分页面写出来之前就定下了，此后一直强制执行。我们没有让 bundle 在没有这张表的情况下运行，看看 type 会分散到什么程度，也没有统计被拒的页面数。把可追溯性工具放进单独的 bundle，这个决定属于预判 (`anticipated`)：我们提前避开了冲突，并没有真的遇到。
+证据等级：推论 (`reasoned`)。这张表在大部分页面写出来之前就定下了，此后一直强制执行。我们没有让 bundle 在没有这张表的情况下运行，看看 type 会分散到什么程度，也没有统计被拒的页面数：这项检查在提交前运行，不留记录。把可追溯性工具放进单独的 bundle，这个决定属于预判 (`anticipated`)：我们提前避开了冲突，并没有真的遇到。
+
+有些部分我们确实测量过，对象是一个小团队维护的一个仓库。一个脚本读取了每个带 frontmatter 的 Markdown 文件的 type：受检查的 bundle 里约 1,700 个页面，用了 12 个 type 中的 7 个；可追溯性工具管理的约 2,500 个页面，用了它的 29 个 type，重叠之处如上所述；两项检查都不覆盖的约 130 个页面，用了 18 个 type，其中只有一个不在两份列表里 (小写的 `tech`)。版本历史显示，这张表自建立以来没有改过。我们在一份副本上把一个页面的 type 从 `Playbook` 改成 `Runbook`：官方验证器什么也没报，我们的检查工具则拒绝了它，并在提示中给出完整的列表。我们没有找到可供对比的、没有词表检查的大型 bundle，所以本页的核心主张，即没有词表检查 type 就会分散，仍然没有测量过。

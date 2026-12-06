@@ -6,12 +6,12 @@ tags: [wiki, review, agents, comparison]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-a-wiki.md
-x-okfbp-source-sha256: "5bdf9255bc68b41be06d0cc1629e6c105259f5ca99696901240cbda2f89fc9e5"
+x-okfbp-source-sha256: "693759f78aa6fe49aebfe270d2c5e5abacf0914c014b06d72f241f08c92dcef1"
 ---
 
 # OKF frente a una wiki: revisión y archivos planos a cambio de edición fácil
 
-Una wiki pone el conocimiento detrás de un editor en el navegador. Un bundle de OKF lo pone en archivos, normalmente en un repositorio git. La wiki es más fácil de modificar para la mayoría de las personas. El bundle es más fácil de revisar, de comprobar con una máquina y de leer para un agente. Mantenemos algunas páginas en ambos sitios, y el paso de uno a otro falló de dos maneras.
+Una wiki pone el conocimiento detrás de un editor en el navegador. Un bundle de OKF lo pone en archivos, normalmente en un repositorio git. La wiki es más fácil de modificar para la mayoría de las personas. El bundle es más fácil de revisar, de comprobar con una máquina y de leer para un agente. Mantenemos algunas páginas en ambos sitios, y pasar páginas de un sistema al otro exigió dos arreglos y sacó a la luz un error en un enlace.
 
 ## En qué es mejor una wiki
 
@@ -29,13 +29,13 @@ Si el conocimiento lo escriben muchas personas que nunca abrirán un repositorio
 - **Los agentes leen archivos, no una API.** Un agente que puede leer un repositorio puede leer el bundle con las mismas herramientas que usa para el código. No necesita credenciales de la wiki ni un cliente para la API de una wiki, y puede empezar por el `index.md` de la raíz y seguir los enlaces (OKF v0.3 §8).
 - **El bundle viaja.** Un repositorio git, un archivo comprimido o un subdirectorio de un repositorio mayor son maneras válidas de distribuir un bundle (OKF v0.3 §3).
 
-## Qué se rompió al enviar páginas del bundle a una wiki
+## Qué ocurrió en el paso de uno a otro
 
-Mantenemos un conjunto de páginas de referencia en un bundle y además las publicamos en una wiki: el archivo de cada página se envía como texto de la wiki. Después de añadir el frontmatter de OKF, fallaron dos cosas.
+Mantenemos unas 35 páginas de referencia en un bundle y además las publicamos en una wiki: el archivo de cada página se envía como texto de la wiki. Añadir el frontmatter de OKF a esas páginas obligó a cambiar la forma de enviarlas, y una comprobación falló.
 
-### El frontmatter apareció en la página de la wiki
+### El frontmatter habría aparecido en la página de la wiki
 
-La wiki mostraba el `---` inicial como una línea horizontal y las líneas YAML como texto ordinario al principio de cada página. Un paso que volvía a leer la página para confirmar el envío comparaba la copia de la wiki con el texto que habíamos enviado, frontmatter incluido. Por otro lado, una comprobación de tamaño que limitaba una página de entrada a un número de líneas empezó a fallar, porque contaba las líneas del frontmatter.
+Si se envía tal cual, una página con frontmatter se ve en la mayoría de las wikis con el `---` inicial como una línea horizontal y las líneas YAML como texto ordinario al principio. Nuestro paso de envío también vuelve a leer la página para confirmar el envío, y habría comparado la copia de la wiki con el texto enviado, frontmatter incluido. Cambiamos las herramientas de envío antes de que las páginas recibieran su frontmatter, así que esto no llegó a la wiki. En unas 1300 revisiones de las 36 páginas de la wiki que pudimos leer, tres de ellas páginas que enviamos, ninguna empezaba con frontmatter. Lo que sí falló fue una comprobación de tamaño que limitaba una página de entrada a un número de líneas, porque contaba las líneas del frontmatter.
 
 Lo que hicimos: quitar el frontmatter antes del envío, en la propia herramienta de envío y no a mano.
 
@@ -51,7 +51,7 @@ La comprobación de tamaño ahora ignora el frontmatter. Véase [el frontmatter 
 
 ### Un enlace que solo funcionaba dentro de otro sistema
 
-Una página llevaba un enlace copiado de nuestro gestor de incidencias, `[#42](/issues/42)`. Dentro del gestor, `/issues/42` abre la incidencia. En un bundle, una ruta que empieza por `/` se resuelve desde la raíz del bundle (OKF v0.3 §6), de modo que el enlace apuntaba a un archivo `issues/42` que no existe. El validador de referencia de la especificación lo señaló como un enlace cuyo destino no está en el bundle.
+Este no lo causó la wiki, pero es el mismo tipo de paso entre sistemas. Una página del bundle llevaba un enlace copiado de nuestro gestor de incidencias, `[#42](/issues/42)`. Dentro del gestor, `/issues/42` abre la incidencia. En un bundle, una ruta que empieza por `/` se resuelve desde la raíz del bundle (OKF v0.3 §6), de modo que el enlace apuntaba a un archivo `issues/42` que no existe. El validador de referencia de la especificación lo señaló como un enlace cuyo destino no está en el bundle.
 
 Lo que hicimos: escribir la referencia como texto simple (`#42`) o como URL completa si los lectores ajenos al sistema necesitan abrirla. Los consumidores deben aceptar los enlaces rotos (OKF v0.3 §6.1), así que la lectura no falla, pero el enlace es incorrecto para todo lector ajeno al sistema. Véase [enlaces que solo funcionan en otro sitio](../links/links-that-only-work-elsewhere.md).
 
@@ -67,4 +67,4 @@ Si hace falta una wiki para los lectores y un bundle para la revisión y los age
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. Los dos fallos nos ocurrieron después de añadir frontmatter a páginas que también se enviaban a una wiki. Encontramos el enlace roto al ejecutar el validador de referencia de la especificación sobre nuestros bundles; fue la única advertencia de ese tipo. No medimos la velocidad de edición ni el número de colaboradores con ninguno de los dos sistemas.
+Nivel de evidencia: `experienced`, y en parte `anticipated`. La comprobación de tamaño que falló y el enlace roto nos ocurrieron; encontramos el enlace al ejecutar el validador de referencia de la especificación sobre nuestros bundles, y fue la única advertencia de ese tipo. Lo del frontmatter visible en la wiki no ocurrió: nuestro historial muestra que las dos herramientas de envío se cambiaron antes de que las páginas que envían recibieran frontmatter, y no encontramos frontmatter en unas 1300 revisiones de las 36 páginas de la wiki que pudimos leer. La mayoría de las páginas que enviamos están en una wiki que nuestro acceso no permitía leer, así que para esas tenemos el orden de los cambios y no el historial de la propia wiki. No medimos la velocidad de edición ni el número de colaboradores con ninguno de los dos sistemas.

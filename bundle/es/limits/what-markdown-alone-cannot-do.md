@@ -6,7 +6,7 @@ tags: [markdown, limits, checks]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-markdown-alone-cannot-do.md
-x-okfbp-source-sha256: "2a125b9b3c421c145cd3652668bf2fba19db6b81ac2d803279195d5fae094d03"
+x-okfbp-source-sha256: "63b7de12cd10ce16130692a42b81ce2dbaa831b567c4ca537f4cdded2694811d"
 ---
 
 # Lo que el cuerpo en Markdown no pudo hacer por sí solo
@@ -37,7 +37,7 @@ La evidencia es mixta: algunos casos están medidos, otros nos ocurrieron y otro
 
 **Qué faltaba.** La especificación define un enlace como una relación dirigida y sin tipo (OKF v0.3 §2). `[REQ-0012](../requirements/REQ-0012.md)` no puede decir si la página deriva de REQ-0012, lo verifica o lo menciona de pasada.
 
-**Qué añadimos.** La herramienta de trazabilidad guarda la relación con tipo en una clave de extensión y genera enlaces Markdown corrientes en un bloque marcado al final del cuerpo, de modo que las herramientas genéricas siguen viendo las conexiones. Ninguna de las dos mitades funciona sola: el cuerpo no puede contener el tipo, y las herramientas genéricas no leen la clave de extensión. Evidencia: una decisión de diseño. Véase [las herramientas genéricas ignoran las claves de extensión](generic-tools-ignore-your-extensions.md).
+**Qué añadimos.** La herramienta de trazabilidad guarda la relación con tipo en una clave de extensión y genera enlaces Markdown corrientes en un bloque marcado al final del cuerpo, de modo que las herramientas genéricas siguen viendo las conexiones. Ninguna de las dos mitades funciona sola: el cuerpo no puede contener el tipo, y las herramientas genéricas no leen la clave de extensión. Evidencia: una decisión de diseño; la segunda mitad se midió (cinco herramientas, ninguna leyó las relaciones de la clave de extensión). Véase [las herramientas genéricas ignoran las claves de extensión](generic-tools-ignore-your-extensions.md).
 
 ## Una tabla en la que debe estar llena cada celda
 
@@ -60,7 +60,7 @@ acme-lint warning: design/order-states.md, table at line 12 has 3 unfilled cells
   draft/approve, draft/reject, review/submit
 ```
 
-Evidencia: una decisión de diseño.
+Evidencia: una decisión de diseño. La carencia de Markdown se midió: dimos una tabla con una celda vacía, un `-` y un `?` a tres renderizadores de Markdown. Dos mostraron las tres como celdas ordinarias, sin ninguna advertencia, y conservaron la marca como un comentario HTML invisible. El tercero, un renderizador de CommonMark con la configuración predeterminada, ni siquiera mostró la tabla como tabla.
 
 ## Dependencias deducidas de las rutas del cuerpo
 

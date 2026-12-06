@@ -3,10 +3,10 @@ type: Practice
 title: 把无法加 frontmatter 的 Markdown 列入排除表，并写明理由
 description: 有些 Markdown 文件一加 OKF frontmatter 就会出问题。把这些文件逐个列出 (或写成模式)，每条附一行理由，并让检查工具报告文件已不存在的条目，这张表才不会慢慢失效。
 tags: [adoption, checks, exclusions]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/exclusions-need-reasons.md
-x-okfbp-source-sha256: "5a81bed5e4323423ae94da99587b92029b673a2a05a0261f8a06697e3fd81253"
+x-okfbp-source-sha256: "23bbf654d22539b9a83c77bfe3d8f5c3f854713da12f733b7c0a4296ea741320"
 ---
 
 # 把无法加 frontmatter 的 Markdown 列入排除表，并写明理由
@@ -24,7 +24,7 @@ bundle 里有些 `.md` 文件不能加 OKF frontmatter。把这些文件逐个�
 | 固定的基准测试输入 | 任务文本和评分表用自身字节的哈希固定。加上 frontmatter 会改变输入，等于悄悄生成了一个新版本的基准测试。 |
 | 从别处原样复制的文件 | 副本已经带着原文件的 frontmatter。再加 `type`，它就不再是精确的副本。 |
 
-规范允许这些文件保持原样：没有非空 `type` 的 `.md` 文件不是概念，消费者会跳过它 ([OKF v0.3 §3.2](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md))。但验证器应当对这类文件发出警告 (OKF v0.3 §3.2)。我们运行官方验证器时，它报告了约 340 条这样的警告，全部来自脚本生成的报告。几百条意料之中的警告，会淹没真正要紧的那一条：有人忘了迁移的某个新页面。
+规范允许这些文件保持原样：没有非空 `type` 的 `.md` 文件不是概念，消费者会跳过它 ([OKF v0.3 §3.2](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md))。但验证器应当对这类文件发出警告 (OKF v0.3 §3.2)。我们运行官方验证器时，它报告了约 340 条这样的警告。其中大部分来自脚本生成的报告 (约 300 条)，其余来自基准测试的输入和结果 (约 40 条)、模板 (3 条) 和原样复制的文件 (2 条)。几百条意料之中的警告，会淹没真正要紧的那一条：有人忘了迁移的某个新页面。
 
 ## 我们的做法
 
@@ -47,7 +47,13 @@ excluded_globs:
 exclusion table: team/templates/handoff-prompt.md no longer exists. Remove this line.
 ```
 
-没有这项检查，表的末尾会越拖越长，堆满早已删除的文件，谁也分不清哪些排除还有必要。我们的检查工具只对精确路径做这项检查；不匹配任何文件的模式不会被报告，这也是模式应该尽量少的又一个理由。
+不再匹配任何文件的模式，也会以同样的方式报告：
+
+```
+exclusion table: reports/old/generated/*.md matches no page. Remove this line.
+```
+
+没有这些报告，表的末尾会越拖越长，堆满早已删除的文件，谁也分不清哪些排除还有必要。
 
 ## 代价与不适用的场景
 
@@ -59,4 +65,10 @@ exclusion table: team/templates/handoff-prompt.md no longer exists. Remove this 
 
 ## 证据
 
-证据等级：亲历 (`experienced`)。这四类文件都是我们迁移时遇到的；仓库里有约 3,000 个 Markdown 文件，分布在多个 bundle 中。约 340 条验证器警告这个数字来自官方验证器的一次运行。失效条目的报告多久触发一次，我们没有统计过。
+证据等级：实测 (`measured`)。我们在一份文档副本上做了测量：约 3,000 个 Markdown 文件，分布在多个 bundle 中，其中约 1,700 个是概念；排除表有 7 个条目 (3 个精确路径，4 个模式)。
+
+- **这张表把被遗忘的页面和意料之中的文件区分开**。排除表保持原样时，我们的检查工具报告 0 个问题，官方验证器报告约 340 条警告。接着我们随机选一个概念，去掉它的 frontmatter，再把两者各运行一次；这样重复 20 次，每次换一个页面。每一次，验证器都把被遗忘的页面列为约 340 条同类警告中的 1 条，而我们的检查工具恰好报告 1 个问题，并指出了这个页面。把排除表清空后，我们的检查工具也报告了约 340 个问题，被遗忘的页面同样只是其中 1 个。
+- **失效条目会被报告**。我们添加了一个指向不存在文件的精确路径，以及一个不匹配任何文件的模式。检查工具两条都报告了，各自附上要删除的那一行。
+- **每个条目都有理由**。从排除表的历史看，7 个条目从添加当天起就都带着理由：3 个是迁移第一天添加的，4 个模式是后来加的。至今还没有删除过任何条目，所以失效条目的报告从未在真实的表上触发过；它能起作用，我们只是从上面的测试得知。
+
+数字取决于你的 bundle 里有多少生成的文件和固定不变的文件。这四类文件都是我们迁移时遇到的。

@@ -6,7 +6,7 @@ tags: [adoption, alternatives, costs]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/when-not-to-use-okf.md
-x-okfbp-source-sha256: "e64cdbbe02c38e48477aaa16f01062c957088c58a67ad3c315988e8f8adab872"
+x-okfbp-source-sha256: "63a228ea437cb90f928cc541e2ea933a89ee61e5855692c01d316d0fbc1c8957"
 ---
 
 # 搜索已经够用、页面很少或没人读 index 时，你可能不需要 OKF
@@ -19,7 +19,7 @@ OKF 让文档有了类型和 index，代价是每个页面在 index 中占一行
 
 在我们的测试中，LLM 智能体回答 24 个问题，基于普通文档和基于 OKF 形态的文档，结果相差无几：每种条件下都答对 24 题中的 23 题，而 OKF 形态用的词元略多。这些问题每个只问一个事实，用一个有辨识度的词 grep 就能找到。见[结构没有提高准确率](../agents/structure-did-not-raise-accuracy.md)和 [OKF 与搜索](../compare/okf-and-search.md)。
 
-由此可以推出：如果读者问的大多是 grep、站内搜索或基于嵌入的检索已经能回答的问题，那么加上类型和 index 也不会让回答更正确。检索和 OKF 作用于不同的层，可以同时使用。我们没有把两者放在一起测量过。见 [OKF 与 RAG](../compare/okf-and-rag.md)。
+由此可以推出：如果读者问的大多是 grep、站内搜索或基于嵌入的检索已经能回答的问题，那么加上类型和 index 也不会让回答更正确。检索和 OKF 作用于不同的层，可以同时使用。这项比较我们只测量过很窄的一部分，即 index 与关键词检索的对比，没有测量基于嵌入的检索。见 [OKF 与 RAG](../compare/okf-and-rag.md)。
 
 ## 你的页面很少
 
@@ -46,4 +46,4 @@ OKF 让文档有了类型和 index，代价是每个页面在 index 中占一行
 
 ## 证据
 
-证据等级：推论 (`reasoned`)。每一种情况都来自我们使用 OKF 时的回报和代价，或者来自规范文本 (注明了章节)。我们没有在页面很少的文档集上试过 OKF，也没有在从不读 index 的团队中试过。第一节依据的测量是一次 24 个问题的运行，详见该节链接的页面。
+证据等级：推论 (`reasoned`)。每一种情况都来自我们使用 OKF 时的回报和代价，或者来自规范文本 (注明了章节)。我们没有在页面很少的文档集上试过 OKF，也没有在从不读 index 的团队中试过。我们统计过的是一项代价：迁移时，原本没有 frontmatter 的页面通常增加 5 行，已有 frontmatter 的页面增加 3 行，另外各在 index 里增加一行；还有约 340 个由工具按固定格式读写的 Markdown 文件，必须通过一张 7 个条目的表排除在外。对只有十几个页面的文档集来说，这些按页面计的代价也一样；检查工具本身的规模，我们没有和它执行的其他检查分开统计。上面各种情况仍然属于推论 (`reasoned`)。第一节依据的测量是一次 24 个问题的运行，详见该节链接的页面。

@@ -6,7 +6,7 @@ tags: [versions, prose, upgrades]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/version-mentions-in-prose.md
-x-okfbp-source-sha256: "a411500e5fba9ac5214b08f38e98dd2e1ae2e9e7d25be75faa9cdf5f351ef569"
+x-okfbp-source-sha256: "8c48e9532779ada222de633f94b28b03e145a4415fd95a1a55bca006ac5982e1"
 ---
 
 # 正文里写下的版本号会在升级后过时
@@ -46,3 +46,5 @@ index.md:2: okf_version: "0.3"
 ## 证据
 
 证据等级：亲历 (`experienced`)。这件事发生过一次，在一个 bundle 从 v0.2 升级到 v0.3 时。
+
+有一部分是实测的：搜索能找到什么。我们对自己维护的所有 bundle 的正文 (约 3,950 个页面，不含 frontmatter 和代码块) 运行了一次上面的搜索。它在 22 个页面上找到 30 处提及。其中 26 处写的是该 bundle 声明的版本。另外 4 处写的是别的版本：3 处是关于过去、至今仍然成立的陈述，例如早先某项决策考虑的是哪个版本；1 处是另一个工具的版本号。没有一处需要修改。所以，与 `okf_version` 不一致的匹配，是一句需要读的话，而不是一句可以自动修改的话。

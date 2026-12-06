@@ -6,7 +6,7 @@ tags: [trust, lifecycle, status]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/three-status-values.md
-x-okfbp-source-sha256: "f6d1c7832a4e29b6865bee1236cf1f9731b1f75b7f36b38e76a2caf8dfda718b"
+x-okfbp-source-sha256: "bd32345a596ba299b0566f065c4e4f360fdd199f46f3745ade1f6cc883314a50"
 ---
 
 # Usar solo draft, stable y deprecated, y ser estricto solo con stable
@@ -21,7 +21,9 @@ Por tanto, un equipo que inventa `status: proposed` o `status: in-review` no ha 
 
 ## Qué hicimos
 
-**Solo tres valores.** Nuestros documentos de trazabilidad nunca llevan un cuarto valor. Una propuesta que no se ha decidido recibe en su lugar una clave de extensión:
+**Solo tres valores.** Nuestros documentos de trazabilidad no deberían llevar un cuarto valor. Cuando lo contamos, una página lo llevaba, de unas 2500 páginas con `status`: `status: superseded`, en una nota que ya había cumplido su función. El script de consumidor publicado junto a la especificación la dejó fuera al limitarse al conocimiento vigente. El validador de la especificación avisó de ella. El checker de nuestra propia herramienta no informó de nada, así que la página desapareció sin que nadie lo notara.
+
+Una propuesta que no se ha decidido recibe en su lugar una clave de extensión:
 
 ```yaml
 ---
@@ -36,6 +38,8 @@ x-acme-awaiting-review: true
 La página sigue visible para todos los consumidores de OKF como borrador, y nuestras propias herramientas pueden encontrar las propuestas por la clave de extensión.
 
 **Flexibles con draft, estrictos con stable.** Nuestra herramienta de trazabilidad comprueba cada documento frente a las reglas del proyecto (secciones obligatorias, enlaces a documentos ascendentes, cobertura de pruebas). Para un documento `draft`, una infracción de regla es una advertencia, incluso cuando la regla es de nivel error. Aparece en las listas pero no detiene la compilación. Cuando una persona revisa el documento y registra la revisión, la herramienta lo pasa a `stable`, y desde entonces las mismas infracciones son errores.
+
+En nuestros bundles, la flexibilidad todavía no ha tenido efecto. En una copia, pasamos a `stable` las unas 2100 páginas en borrador de 21 bundles y volvimos a ejecutar el checker. Los errores se quedaron en 2 y las advertencias subieron de unas 80 a unas 150: todas las reglas de nivel error ya se cumplían, así que ningún error se había quedado retenido como advertencia. El mecanismo en sí funciona como se describe. Cuando subimos todas las reglas a nivel error en cinco bundles, las páginas tal como estaban (casi todas en borrador) no dieron ningún error, y esas mismas páginas en `stable` dieron unos 190.
 
 | Estado | Infracciones de regla | Quién lo cambia |
 |---|---|---|
@@ -59,4 +63,6 @@ Si no se ejecutan reglas sobre las páginas, la diferencia de rigor entre draft 
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`. Son reglas de diseño construidas sobre la definición de `status` de la especificación (OKF v0.3 §5.4). No medimos qué efecto tenía un valor de status propio en un consumidor; lo evitamos porque la especificación dice qué ocurre.
+Nivel de evidencia: `reasoned`. Son reglas de diseño construidas sobre la definición de `status` de la especificación (OKF v0.3 §5.4).
+
+Hay dos partes medidas. Contamos los valores de `status` en unas 3750 páginas de nuestros bundles y en el historial de versiones de sus líneas de estado (unas 380 adiciones); llegaron a aparecer dos valores fuera de los tres, y uno sigue ahí. Ejecutamos el script de consumidor y el validador de la especificación, y nuestro propio checker, sobre el bundle que lo contiene, una vez cada uno. Es un ejemplo, no una medición de la frecuencia con que los valores propios causan daño. También ejecutamos una vez el paso de borrador a stable descrito arriba, sobre copias de nuestros bundles. El resultado depende de las reglas de cada proyecto: las nuestras ponen la mayoría de las reglas en nivel de advertencia, así que en un proyecto con más reglas de nivel error la flexibilidad importará más. La afirmación central, que un valor propio oculta una página a los consumidores, sigue siendo la regla de la especificación, confirmada por ese único ejemplo.

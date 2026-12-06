@@ -6,7 +6,7 @@ tags: [versions, tools, automation]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/gate-upgrades-on-your-own-bundle.md
-x-okfbp-source-sha256: "06323836d4fdc5feacb1eaa9d1536b1eb374c723f7f3099c57e988a45ac9373e"
+x-okfbp-source-sha256: "bba10c1b2e63dfd4d39211eb956a563d4cd6faad6dceb4172f49f343c6aaa89c"
 ---
 
 # Adoptar una versión nueva de una herramienta solo si funciona con el propio bundle
@@ -15,7 +15,7 @@ Cuando una herramienta que lee y escribe la documentación publica versiones con
 
 ## Qué ocurrió
 
-Nuestra herramienta de trazabilidad lee y escribe el frontmatter de nuestra documentación y lo comprueba. A veces publica varias versiones en un día; un día hubo tres. Instalar cada versión a mano hacía que siempre fuéramos por detrás. Instalarlas todas automáticamente también tenía su riesgo: en la rama principal de la herramienta había al menos un commit subido con una prueba fallida.
+Nuestra herramienta de trazabilidad lee y escribe el frontmatter de nuestra documentación y lo comprueba. Cuando montamos la barrera, a veces publicaba varias versiones en un día; un día hubo tres. Después el ritmo aumentó. Cuando contamos más tarde su registro de cambios, había publicado unas 260 versiones en 16 días, con alguna publicación en cada uno de esos días: una mediana de 13 al día y un máximo de 50. Instalar cada versión a mano hacía que siempre fuéramos por detrás. Instalarlas todas automáticamente también tenía su riesgo: en la rama principal de la herramienta había al menos un commit subido con una prueba fallida.
 
 ## Qué hicimos
 
@@ -63,3 +63,5 @@ Si la herramienta publica pocas veces, conviene leer las notas de cada versión 
 ## Cómo lo sabemos
 
 La barrera tiene nivel `reasoned`: la diseñamos a partir del ritmo de publicación y del commit con una prueba fallida que vimos en el repositorio de la herramienta, y no hemos contado cuántas versiones retuvo. El caso del bundle que el actualizador dejó atrás tiene nivel `experienced`: ocurrió una vez, y la lista única de bundles es nuestra corrección.
+
+Hay dos partes medidas, una vez cada una, a partir de registros. El ritmo de publicación de arriba es un recuento de los encabezados del registro de cambios de la herramienta. Cómo instalaba las versiones el trabajo sale de los commits que hizo: unas 170 instalaciones, todas el mismo día en que se publicó la versión salvo 4, que fueron al día siguiente. La mayoría de las instalaciones avanzaron una versión. Unas 40 avanzaron de dos a ocho versiones de golpe, y unas 90 de esas versiones nunca se instalaron por sí solas. El trabajo no guarda un registro de cada ejecución, así que no podemos saber cuántos de esos saltos se debieron a la barrera y cuántos a que varias versiones se publicaron dentro de un mismo intervalo de 15 minutos.

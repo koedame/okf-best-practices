@@ -3,10 +3,10 @@ type: Pitfall
 title: Escribir superseded_by relativo a la página, no al repositorio
 description: Escribimos superseded_by como rutas desde la raíz del repositorio, así que las herramientas de OKF las resolvían desde el directorio de la propia página y no encontraban el sucesor. Conviene escribir la ruta relativa a la página, o desde la raíz del bundle con una barra inicial.
 tags: [links, lifecycle, paths]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/superseded-by-needs-bundle-paths.md
-x-okfbp-source-sha256: "fff94dfef0a6a0f6887406a3fd091db7178d2d69b5ca789bfae4f2e1d78079ff"
+x-okfbp-source-sha256: "7a48d655e3649db597ebb86822fca86a7f89cade1554ded787df19766195bba8"
 ---
 
 # Escribir superseded_by relativo a la página, no al repositorio
@@ -28,9 +28,9 @@ superseded_by: docs/decisions/0042-cache-by-route.md   # from the repository roo
 
 [La especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) lista `superseded_by` como campo de ruta (OKF v0.3 §6.2) y resuelve todas las rutas internas del bundle de la misma manera: un valor con esquema es una URL absoluta, un valor que empieza por `/` se resuelve desde la raíz del bundle, y cualquier otro se resuelve desde el directorio del archivo que lo contiene (OKF v0.3 §6). Nuestro valor no tenía barra inicial, así que una herramienta buscaba `docs/decisions/docs/decisions/0042-cache-by-route.md`.
 
-La especificación sí permite recurrir a la raíz del bundle para esos valores, pero solo en bundles que declaran `okf_version` 0.2 o anterior, o que no declaran versión (OKF v0.3 §6.2). El nuestro declaraba `"0.3"`, así que ese recurso no se aplicaba. Resolver estas rutas desde el directorio del archivo es uno de los dos cambios importantes de v0.2 a v0.3 (OKF v0.3 §13.1).
+La especificación tiene un recurso alternativo para los bundles antiguos: si un bundle declara `okf_version` 0.2 o anterior, o no declara versión, un consumidor PUEDE probar ese valor desde la raíz del bundle (OKF v0.3 §6.2). No nos habría salvado. El recurso parte de la raíz del bundle, no de la raíz del repositorio, así que también busca `docs/decisions/docs/decisions/0042-cache-by-route.md`. Lo probamos: con el `okf_version` del bundle cambiado a `"0.2"`, el validador dio la misma advertencia. Resolver las rutas sin barra desde el directorio del archivo es uno de los dos cambios importantes de v0.2 a v0.3 (OKF v0.3 §13.1), pero el error es anterior a ese cambio.
 
-Lo descubrimos al pasar el validador oficial por nuestros bundles: 14 bundles, ningún error y 10 advertencias de que el sucesor no existía. Las 10 se debían a este error. Una de ellas ocultaba un segundo problema: el registro que nombraba nunca había existido con ese nombre de archivo. El sucesor tenía otro nombre, y nadie había notado el puntero roto.
+Lo descubrimos al pasar el validador oficial por nuestros bundles: 14 bundles, ningún error y 10 advertencias de que el sucesor no existía. Las 10 se debían a este error. El bundle de registros de decisión tenía unos 210 registros y 11 valores de `superseded_by`; 10 de los 11 estaban escritos desde la raíz del repositorio, y el único escrito relativo a la página era el único que una herramienta podía seguir. De los 10, nueve nombraban un archivo que sí existía al leerlo desde la raíz del repositorio, uno de ellos una página de un bundle vecino. El décimo ocultaba un segundo problema: el registro que nombraba nunca había existido con ese nombre de archivo. El sucesor tenía otro nombre, y nadie había notado el puntero roto.
 
 ## Qué hicimos
 
@@ -74,4 +74,4 @@ Si el bundle es el repositorio entero, la raíz del repositorio y la raíz del b
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. El recuento sale de una ejecución del validador oficial sobre nuestros 14 bundles, que produjo 10 advertencias, todas de valores de `superseded_by` escritos desde la raíz del repositorio.
+Nivel de evidencia: `measured`, en un solo conjunto de bundles. Volvimos a ejecutar el validador oficial de la v0.3 sobre el repositorio tal como estaba antes y después de la corrección: 14 bundles y 0 errores las dos veces, 10 advertencias antes y ninguna después. Después leímos cada valor de `superseded_by` de los registros de decisión y lo resolvimos de las dos maneras, desde la página y desde la raíz del repositorio, lo que dio el reparto descrito arriba (11 valores, 10 escritos desde la raíz, 9 de ellos resolubles desde la raíz, 1 sin resolver de ninguna manera). Para comprobar la corrección y el recurso alternativo, volvimos a poner un valor escrito desde la raíz en una copia del bundle: nuestro checker falló e indicó la ruta relativa que había que escribir, el validador dio una advertencia, y declarar `okf_version` 0.2 no eliminó la advertencia. Son comprobaciones deterministas, ejecutadas una vez cada una. La proporción de valores escritos desde la raíz es la nuestra; un equipo que siempre escribe las rutas desde la página no verá ninguno.

@@ -6,7 +6,7 @@ tags: [adoption, migration, descriptions]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/migrate-one-directory-at-a-time.md
-x-okfbp-source-sha256: "a90fbf5fd43a3f91e0ea6b846c7cf34370b776a13d2b4cd7dd029156bdd593c2"
+x-okfbp-source-sha256: "36a109711d38e68bc7fc2bb5f267a80256306f22cb9db74613cdd50c751e2dd5"
 ---
 
 # Migrar un directorio cada vez, leyendo cada página
@@ -70,4 +70,4 @@ Si hay unas pocas docenas de páginas, se puede prescindir de la lista de pendie
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`; no se midió como experimento. Las cifras de páginas salen del historial del archivo de pendientes: unas 360 líneas el día en que decidimos, cero seis días después. No comparamos con una conversión con script, así que no podemos decir cuántas descripciones generadas habrían sido erróneas.
+Nivel de evidencia: `experienced`; no se midió como experimento. Las cifras de páginas salen del historial del archivo de pendientes: unas 360 líneas el día en que decidimos, cero seis días después. Esta parte la contamos a partir del historial: la lista de pendientes tenía unas 360 líneas el día en que decidimos y unas 360 cinco días después. Las ocho tandas de páginas, de 28 a 61 páginas cada una, se confirmaron en commits en unas 2 horas y 20 minutos de una misma tarde, contadas desde la primera hasta la última, y las ocho tandas de fichas, de unas 125, en unos 20 minutos. Los commits de la migración no renombraron ningún archivo ni borraron ninguna línea del cuerpo. No comparamos con una conversión con script, así que no podemos decir cuántas descripciones generadas habrían sido erróneas. Se podrían comparar las descripciones escritas leyendo y las generadas con script sobre una muestra de páginas, pero no lo hemos hecho, así que la afirmación central sigue siendo `experienced`.

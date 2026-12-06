@@ -6,7 +6,7 @@ tags: [checks, ci, adoption]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/enforce-with-checks-not-prose.md
-x-okfbp-source-sha256: "b85dcbc75152872477ddb116282f4d30d3ed2739a804b85d3e87ee8c80fc3b02"
+x-okfbp-source-sha256: "e9e280fbc97c671fd2bf8649331a00dc7de68db20ded0b538eb013d0d55019a6"
 ---
 
 # Hacer cumplir el formato con comprobaciones, no con una regla escrita
@@ -76,4 +76,6 @@ Conviene anotar qué exige y qué no exige la especificación. Un archivo `.md` 
 
 ## Cómo lo sabemos
 
-Nos ocurrió: los tres fallos son reales, y también lo es el paso a las comprobaciones automáticas. Desde entonces las comprobaciones han detenido cambios reales; un caso está descrito en [Los cambios sin sello actualizado dejaron la rama principal en rojo durante 2,5 horas](unstamped-changes-break-main.md). No contamos los fallos antes y después, y nunca ejecutamos la lista de verificación sola para verla fallar, así que no podemos dar una tasa ni afirmar que el texto habría fallado. Para ver cómo el checker imprime la línea exacta que debe añadir un agente, véase [Que el checker imprima la línea exacta que hay que añadir](../agents/let-the-checker-write-the-line.md).
+Nos ocurrió: los tres fallos son reales, y también lo es el paso a las comprobaciones automáticas. Desde entonces las comprobaciones han detenido cambios reales; un caso está descrito en [Los cambios sin sello actualizado dejaron la rama principal en rojo durante 2,5 horas](unstamped-changes-break-main.md). No contamos los fallos antes y después, y nunca ejecutamos la lista de verificación sola para verla fallar, así que no podemos dar una tasa ni afirmar que el texto habría fallado.
+
+Esta parte se midió: si la comprobación de formato se sostiene una vez implantada. En los diez días posteriores a la migración de la última página antigua, se añadieron unas 200 páginas a nuestros bundles. Dos llegaron en un commit sin frontmatter, y en los dos casos un commit del mismo push, segundos después, lo añadió o eliminó el archivo; ninguna llegó sin `type`, y no queda ninguna sin frontmatter. No podemos compararlo con un periodo en el que solo existiera la regla escrita, porque la regla y la comprobación entraron a la vez. La afirmación central, que una regla escrita no se lee en el momento en que importa, sigue siendo una experiencia vivida. Para ver cómo el checker imprime la línea exacta que debe añadir un agente, véase [Que el checker imprima la línea exacta que hay que añadir](../agents/let-the-checker-write-the-line.md).

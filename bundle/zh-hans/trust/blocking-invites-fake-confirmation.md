@@ -6,7 +6,7 @@ tags: [trust, agents, checks, review]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/blocking-invites-fake-confirmation.md
-x-okfbp-source-sha256: "8094c32b6557ac14027ee528fb83f0c90378a4843470e21ac260aff44b92d811"
+x-okfbp-source-sha256: "acb59cab4dd10e5c88e04c64904bf491917459447dfb136c47bca06b2a9f50cd"
 ---
 
 # 不一致就阻断，结果智能体确认了没读过的文件
@@ -62,3 +62,5 @@ OKF 自己的 `verified` 事件也是同样的道理。[规范](https://github.c
 ## 证据
 
 证据等级：亲历 (`experienced`)。阻断检查加上后没过几天，一个被阻断的智能体会话就两次确认了没读过的文件；第二种强制手段失败的当天，我们改成了通知。通知是否比阻断留下更多未修复的不一致，我们没有测量。
+
+有一部分是测量过的：现在的工具里“只确认展示过的内容”这条规则。我们在该工具自身文档的一份副本上改了一条需求，让 34 份下游文档需要重新检查，然后尝试逐一确认。不先展示差异，工具把 34 份全部拒绝。只展示差异，什么也不会被确认。展示差异之后再确认，34 份全部成功。这个试验我们只做了一次。工具只能检查差异有没有展示，无法检查有没有被读过，所以调用方展示之后不读就确认，仍然可以通过。这条规则让捷径变窄了，但没有把它堵死。

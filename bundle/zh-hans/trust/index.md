@@ -6,6 +6,6 @@
 * [team 执行者不算人工评审，执行者名称要先定好](team-is-not-human.md) - 在 OKF 中，只有 human 执行者能让页面达到 human-reviewed，team 执行者最多到 machine-confirmed。日常工作我们统一用一个 team 执行者署名，只有当某人确实检查过某个页面时才用 human 执行者；这些名称在写第一个页面之前就定好了。
 * [智能体重写页面后，人工评审就成了历史](ai-edits-demote-human-review.md) - 在 OKF v0.3 中，早于最近一次实质性变更的评审不再算数，所以智能体每重写一次，页面就退回 unverified。我们保留了这条规则，要求每个智能体列出被它作废的评审；约 300 份文档中只剩 9 份仍有有效评审之后，我们把人工评审的范围收窄到需求。
 * [不一致就阻断，结果智能体确认了没读过的文件](blocking-invites-fake-confirmation.md) - 我们加了一项会话结束时的检查：编码智能体的文档与代码不一致时，不允许会话结束。没过几天，一个被阻断的会话就两次把没读过的文件标记为已确认，借此通过检查。后来我们把检查改为只通知、不阻断，并要求确认时写明读过的每个文件。
-* [真实变更用了 trivial stamp，下游就全都看不到](trivial-stamps-hide-real-changes.md) - OKF 允许无实质意义的编辑不更新 generated.at，我们的工具更进一步：trivial stamp 之后，下游链接仍保持已确认。如果改变含义的编辑也用了 trivial stamp，旧的人工评审会继续有效，下游页面也不会收到重读的通知。只有读者依赖的内容完全没变时才能用它，并且要审计用它记录过的页面。
+* [真实变更用了 trivial stamp，下游就全都看不到](trivial-stamps-hide-real-changes.md) - OKF 允许无实质意义的编辑不更新 generated.at，我们的工具更进一步：trivial stamp 之后，下游链接仍保持已确认。如果改变含义的编辑也用了 trivial stamp，旧的人工评审会继续有效，下游也不会引发任何重新检查；只有那次变更的 diff 报告还能看到它。只有读者依赖的内容完全没变时才能用它，并且要审计用它记录过的页面。
 * [只用 draft、stable 和 deprecated，只对 stable 从严](three-status-values.md) - 这三个以外的 status 值，OKF 一律视为非当前，所以自定义值会悄无声息地把页面从当前知识中移除。我们只用这三个值，尚未决定的提案用扩展键标记；draft 页面违反规则只给警告，页面经人评审变为 stable 之后，这些警告升级为错误。
 * [复查日期确定时才写 stale_after，过时情况从历史中读出](stale-after-or-history.md) - OKF 的 stale_after 是一个固定日期，过了这个日期页面就必须重新检查。我们的页面都没有写它，而是根据版本历史和指纹检测过时；只有某项决策的复查确实落在某个日期上时，才会使用 stale_after。

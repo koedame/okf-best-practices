@@ -6,7 +6,7 @@ tags: [frontmatter, index, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/require-three-keys.md
-x-okfbp-source-sha256: "a8fb83679b6c9866a8cdc60da492e8dd7c35254e0244488f569c2848a972060a"
+x-okfbp-source-sha256: "616278e38646a87125271247f1619c91e557efbe2e15099a4e74dc21c0b31c0b"
 ---
 
 # 除了 type，还要求 title 和 description
@@ -45,7 +45,19 @@ how-to/old-notes.md: frontmatter is not a YAML mapping (line 3: mapping values a
 how-to/purge-cache.md: frontmatter is missing description
 ```
 
-没有 frontmatter 的页面要补上整个块；有 frontmatter 但缺 `type` 的页面只需补一行；YAML 解析失败的页面要先修语法，因为规范要求 frontmatter 能解析为 YAML 1.2 映射 (OKF v0.3 §4)。如果一律报“frontmatter 无效”，写作者就会找错地方。检查工具的测试按这几种情形命名，所以测试本身也是这条规则的规范，见[测试名称就是规范](../checks/test-names-as-specification.md)。
+没有 frontmatter 的页面要补上整个块；有 frontmatter 但缺 `type` 的页面只需补一行；YAML 解析失败的页面要先修语法，因为规范要求 frontmatter 能解析为 YAML 1.2 映射 (OKF v0.3 §4)。如果一律报“frontmatter 无效”，写作者就会找错地方。
+
+我们用五种方式弄坏同一个页面，每种都在一份单独的 bundle 副本上进行，然后分别运行我们的检查工具和官方验证器：
+
+| 弄坏的方式 | 官方验证器 | 我们的检查工具 |
+|---|---|---|
+| 删掉 frontmatter | 警告：不是概念 | 没有 frontmatter；请添加 type、title 和 description |
+| 删掉 `type` | 警告：不是概念 (同上) | frontmatter 没有 type |
+| 弄坏 YAML | 错误：frontmatter 无法解析 | 不是 YAML 映射，并给出行号和列号 |
+| 删掉 `description` | 无 | frontmatter 缺少 description |
+| 删掉 `title` | 无 | frontmatter 缺少 title |
+
+按规范来说，验证器是对的：后两个页面是符合规范的。但它对前两种情形给出同样的提示，而一种要补整个块，另一种只需补一行。检查工具的测试按这几种情形命名，所以测试本身也是这条规则的规范，见[测试名称就是规范](../checks/test-names-as-specification.md)。
 
 有些 Markdown 文件本来就不是概念，也应该保持这样，例如 `README.md` 和给智能体看的指令文件。规范允许这类文件不带 `type` 留在 bundle 里 (OKF v0.3 §3.2)。我们把它们列进一张排除表，每个文件都写明理由。这样检查工具跳过它们是有意为之，而不是碰巧，见[排除要有理由](../adopt/exclusions-need-reasons.md)。
 
@@ -60,3 +72,5 @@ how-to/purge-cache.md: frontmatter is missing description
 ## 证据
 
 证据等级：推论 (`reasoned`)。这条规则是从规范的 index 格式 (OKF v0.3 §8) 推出来的，由一项检查强制执行。我们没有测量要求写描述以后，人或智能体找到页面是否更快。在一次相关的测试中，把页面改成 OKF 的形式，并没有让 LLM 智能体多答对问题，见[结构没有提高准确率](../agents/structure-did-not-raise-accuracy.md)。这条规则带来的，是一份收录了每个页面、每个页面都附有一句描述的 index。
+
+这一点我们统计过。在我们受检查的 bundle 中，约 1,700 个概念页面全部带有 title 和 description，指向它们的约 1,700 行 index 也全部带有描述。其中 96% 的行与页面的 description 一字不差；另外 4% 在写入 index 时做了缩短或改写，所以即使这个键是必需的，index 的行也可能与页面渐渐对不上。我们没有找到可供对比的、不执行这条规则的大型 bundle：我们用的可追溯性工具也要求这两个键，所以它的页面同样带有这两个键。上面五种失败的提示，来自在副本上的一次运行。

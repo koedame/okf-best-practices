@@ -1,12 +1,12 @@
 ---
 type: Pitfall
 title: Un sello trivial sobre un cambio real lo oculta a todo lo que depende de él
-description: "OKF permite que una edición sin significado deje generated.at como está, y nuestra herramienta va más allá: mantiene confirmados los enlaces descendentes tras un sello trivial. Usado sobre una edición que cambia el significado, ese sello conserva la revisión humana anterior y no avisa a ninguna página descendente de que debe volver a leerse. Conviene usarlo solo cuando no ha cambiado nada en lo que se apoya un lector, y auditar lo que se selló así."
+description: "OKF permite que una edición sin significado deje generated.at como está, y nuestra herramienta va más allá: mantiene confirmados los enlaces descendentes tras un sello trivial. Usado sobre una edición que cambia el significado, ese sello conserva la revisión humana anterior y no provoca ninguna nueva comprobación en las páginas descendentes; solo el informe de diferencias de ese cambio lo sigue mostrando. Conviene usarlo solo cuando no ha cambiado nada en lo que se apoya un lector, y auditar lo que se selló así."
 tags: [trust, review, traceability]
-x-okfbp-evidence: anticipated
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/trivial-stamps-hide-real-changes.md
-x-okfbp-source-sha256: "36e9cb4bf3da6bc68883d4ac43aec614b5ae16076aa1f2279d84170d3ee72192"
+x-okfbp-source-sha256: "3957de2951fdc7a3afc154c11c0469dc946c3bd9c4a4952123d926051d2c7283"
 ---
 
 # Un sello trivial sobre un cambio real lo oculta a todo lo que depende de él
@@ -29,7 +29,18 @@ Por eso cambiamos el sello trivial: ahora también adelanta los enlaces descende
 
 El efecto fue el que queríamos. En una pasada por los documentos de la propia herramienta, 13 se reformularon y se sellaron como triviales, y 27 enlaces descendentes que estaban confirmados siguieron confirmados. En una pasada mayor sobre el mismo conjunto, los títulos, las descripciones y los párrafos iniciales de unos 100 documentos se reescribieron según una nueva regla de redacción y se sellaron como triviales, y se conservaron sus revisiones humanas.
 
-El costo es la trampa que trata esta página. La detección se redujo a propósito. Una edición que cambia el significado pero se sella como trivial ahora no llega a nadie: la revisión humana sigue vigente, y los documentos descendentes que dependen de ella nunca reciben la petición de volver a leerla.
+El costo es la trampa que trata esta página. La detección se redujo a propósito. Una edición que cambia el significado pero se sella como trivial ya no llega a los lugares que la gente mira después: la revisión humana sigue vigente, y la comprobación permanente de la herramienta nunca pide a los documentos descendentes que vuelvan a leerla. Solo el informe de diferencias de ese cambio concreto lo sigue mostrando.
+
+Lo probamos en una copia de los propios documentos de la herramienta. Tomamos los 15 documentos que tenían una revisión humana vigente y le hicimos a cada uno una edición que invertía su significado: una frase añadida que decía que el requisito no se aplica. Registramos cada edición una vez con un sello normal y otra con un sello trivial, restaurando la copia entre una y otra.
+
+| Después de la edición | Sello normal | Sello trivial |
+|---|---|---|
+| Nivel de confianza | sin verificar en 15 de 15 | revisado por una persona en 15 de 15 |
+| Enlaces descendentes que la comprobación permanente pidió volver a comprobar | unos 100 | 0 |
+| Listado en «content changed, review kept» del informe de diferencias | 0 de 15 | 15 de 15 |
+| Documentos descendentes listados para revisión en el informe de diferencias | listados en 15 de 15 | listados en 15 de 15 |
+
+Así, el sello trivial ocultó todos estos cambios de significado al nivel de confianza y a la comprobación permanente. El informe de diferencias seguía mostrándolos, pero solo a quien leyera el informe de ese cambio.
 
 ## Qué hicimos
 
@@ -55,4 +66,8 @@ Un revisor puede leer estas diferencias y comprobar cada afirmación de «solo c
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `anticipated`. Las comprobaciones repetidas tras cada reformulación las sufrimos de primera mano, y fueron lo que motivó el cambio. Las cifras anteriores (13 documentos y 27 enlaces, unos 100 documentos) salen de los registros de la propia herramienta de esas pasadas. El abuso que se describe aquí es el riesgo que aceptamos a cambio, y construimos la auditoría para contenerlo. No tenemos un recuento de cambios de significado que se colaran por un sello trivial.
+Nivel de evidencia: `measured`. Las comprobaciones repetidas tras cada reformulación las sufrimos de primera mano, y fueron lo que motivó el cambio. Las cifras de esas pasadas (13 documentos y 27 enlaces, unos 100 documentos) salen de los registros de la propia herramienta.
+
+El abuso en sí lo probamos en una copia, como se describe arriba: 15 documentos, dos condiciones cada uno, una ejecución por condición, con el nivel de confianza calculado por el script de consumidor publicado junto a la especificación y los enlaces contados por el lint y el informe de diferencias de nuestra herramienta. La edición era artificial, la misma frase cada vez, y todos los documentos tenían al menos dos documentos descendentes. En un documento sin enlaces descendentes, solo se aplica la mitad que afecta a la revisión.
+
+No tenemos un recuento de cambios de significado reales que se colaran por un sello trivial. Encontrarlos exigiría que una persona leyera cada diferencia sellada como trivial.

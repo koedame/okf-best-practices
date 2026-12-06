@@ -5,7 +5,7 @@ description: 本指南的每个实践和陷阱，都在 frontmatter 和开头几
 tags: [meta, evidence]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/evidence-levels.md
-x-okfbp-source-sha256: "868cf1ab1e63f7e4522bd4ace1f7324890d41c551cfb4a42572f815c0a057436"
+x-okfbp-source-sha256: "c648ac633d585b850bfe657d6977cb2e3fb6cc9e901a5351d0bb4d874f753f50"
 ---
 
 # 每个实践都标有四个证据等级之一，任何页面都不把等级标得比实际更高
@@ -54,7 +54,7 @@ x-okfbp-okf-version: "0.3"
 
 **规模取整，比值照实**。可能让人认出某个真实系统的数量会取整 (“约 1,000 张参考卡片”)。百分比、倍数和耗时按实测值给出 (54.2%、约 14 倍、4.0 到 4.9 秒)。
 
-**写明没有测量的内容**。如果某项比较从未实际做过，页面就直接说明，而不是暗示有结果。例如，比较 OKF 与检索增强生成的页面标的是推论 (`reasoned`)，因为我们没有把两者放在一起测量过。参见 [OKF 与 RAG](../compare/okf-and-rag.md)。
+**写明没有测量的内容**。如果某项比较从未实际做过，页面就直接说明，而不是暗示有结果。例如，比较 OKF 与检索增强生成的页面仍标为推论 (`reasoned`)：我们只测量了很窄的一部分，即读 index 与关键词检索的对比，基于嵌入的检索没有测量过，所以页面写明测过的部分，也指出缺了什么。参见 [OKF 与 RAG](../compare/okf-and-rag.md)。
 
 **要改等级，先有新证据**。只有在有新证据可以报告时，才上调等级，并且同时改写页面，把新证据写进去。
 

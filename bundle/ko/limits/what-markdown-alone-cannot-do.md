@@ -6,7 +6,7 @@ tags: [markdown, limits, checks]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-markdown-alone-cannot-do.md
-x-okfbp-source-sha256: "2a125b9b3c421c145cd3652668bf2fba19db6b81ac2d803279195d5fae094d03"
+x-okfbp-source-sha256: "63b7de12cd10ce16130692a42b81ce2dbaa831b567c4ca537f4cdded2694811d"
 ---
 
 # Markdown 본문만으로는 할 수 없었던 일
@@ -37,7 +37,7 @@ x-okfbp-source-sha256: "2a125b9b3c421c145cd3652668bf2fba19db6b81ac2d803279195d5f
 
 **부족했던 것**. 명세는 링크를 타입 없는 방향 관계로 정의합니다 (OKF v0.3 §2). `[REQ-0012](../requirements/REQ-0012.md)`만으로는 이 페이지가 REQ-0012에서 도출되었는지, REQ-0012를 검증하는지, 그냥 지나가며 언급했을 뿐인지 알 수 없습니다.
 
-**더한 것**. 직접 만든 추적성 도구는 타입이 있는 관계를 확장 키에 보관하고, 본문 끝의 마커로 구분한 블록에 일반 Markdown 링크를 생성해서 범용 도구도 간선을 볼 수 있게 합니다. 어느 한쪽만으로는 동작하지 않습니다. 본문에는 타입을 담을 수 없고, 범용 도구는 확장 키를 읽지 않습니다. 근거: 설계 결정입니다. [범용 도구는 확장 키를 무시합니다](generic-tools-ignore-your-extensions.md)를 참고하세요.
+**더한 것**. 직접 만든 추적성 도구는 타입이 있는 관계를 확장 키에 보관하고, 본문 끝의 마커로 구분한 블록에 일반 Markdown 링크를 생성해서 범용 도구도 간선을 볼 수 있게 합니다. 어느 한쪽만으로는 동작하지 않습니다. 본문에는 타입을 담을 수 없고, 범용 도구는 확장 키를 읽지 않습니다. 근거: 설계 결정이며, 뒤쪽 절반은 측정했습니다(도구 다섯 개 모두 확장 키에서 관계를 읽지 못했습니다). [범용 도구는 확장 키를 무시합니다](generic-tools-ignore-your-extensions.md)를 참고하세요.
 
 ## 모든 칸을 채워야 하는 표
 
@@ -60,7 +60,7 @@ acme-lint warning: design/order-states.md, table at line 12 has 3 unfilled cells
   draft/approve, draft/reject, review/submit
 ```
 
-근거: 설계 결정입니다.
+근거: 설계 결정입니다. Markdown의 빈틈은 측정했습니다. 빈 칸, `-`, `?`가 든 표를 Markdown 렌더러 세 개에 넣었습니다. 두 개는 세 가지를 모두 경고 없이 평범한 칸으로 렌더링했고, 마커는 보이지 않는 HTML 주석으로 남겼습니다. 나머지 하나인 기본 설정의 CommonMark 렌더러는 표를 아예 표로 렌더링하지 않았습니다.
 
 ## 본문에 적힌 경로로 의존성을 추측하기
 

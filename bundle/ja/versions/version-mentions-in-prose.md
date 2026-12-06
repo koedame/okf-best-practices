@@ -6,7 +6,7 @@ tags: [versions, prose, upgrades]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/version-mentions-in-prose.md
-x-okfbp-source-sha256: "a411500e5fba9ac5214b08f38e98dd2e1ae2e9e7d25be75faa9cdf5f351ef569"
+x-okfbp-source-sha256: "8c48e9532779ada222de633f94b28b03e145a4415fd95a1a55bca006ac5982e1"
 ---
 
 # 本文に書いたバージョン番号は、アップグレードで古くなる
@@ -46,3 +46,5 @@ index.md:2: okf_version: "0.3"
 ## 根拠
 
 `experienced` です。v0.2 から v0.3 へのアップグレードで、1 つのバンドルで 1 回起きました。
+
+1 つの部分は測りました。検索で何が見つかるかです。上の検索を、保守しているすべてのバンドルの本文（約 3,950 ページ、frontmatter とコードブロックは除く）に 1 回かけました。見つかったのは 22 ページの 30 か所です。26 か所は、バンドルが宣言しているバージョンを指していました。別のバージョンを指していた 4 か所のうち、3 か所はいまも正しい過去についての記述（以前の決定がどのバージョンを検討したか、など）で、1 か所はほかのツールのバージョン番号でした。編集が要るものはありませんでした。つまり、`okf_version` と違う一致は、読むべき文であって、自動で書き換えるべき文ではありません。

@@ -3,10 +3,10 @@ type: Practice
 title: 已迁移和未迁移的页面可以共存于同一个 bundle
 description: 没有 type 的 Markdown 文件不是概念，消费者会跳过它，所以迁移到一半的 bundle 仍然符合规范。可以借此逐步迁移，但要在检查工具里保留一份例外清单，并在迁移结束时删掉。
 tags: [adoption, migration, conformance]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/mixed-bundles-are-valid.md
-x-okfbp-source-sha256: "ffe46c587731ef7cb0d03bfc9c7ae6c16b34169d21b5717b70db4bc3194496e0"
+x-okfbp-source-sha256: "495aa708cec3dca879a025f16c55be6546bd2e25f524df9e5bf70af9796c573a"
 ---
 
 # 已迁移和未迁移的页面可以共存于同一个 bundle
@@ -39,7 +39,7 @@ for page in bundle.markdown_files():
 reference-cards/cards/*.md
 ```
 
-凡是匹配这一行的卡片，即使没有 `type` 也能通过检查。等所有卡片都有了 `type`，我们就删掉这一行，卡片当天就开始接受完整的检查。
+凡是匹配这一行的卡片，即使没有 `type` 也能通过检查。等所有卡片都有了 `type`，我们就删掉这一行，卡片当天就开始接受完整的检查。待迁移清单里自始至终只有这一条模式行。
 
 **拆掉例外通道**。待迁移清单归零时，我们删掉了清单文件、读取它的代码，以及把页面移出清单的辅助命令。迁移结束后还留着的待迁移清单，会变成新页面绕开规则的藏身之处。代码删掉之后，没有 frontmatter 的新页面就会让检查失败。
 
@@ -51,4 +51,15 @@ reference-cards/cards/*.md
 
 ## 证据
 
-证据等级：亲历 (`experienced`)。混合 bundle 我们运行了六天，涉及多个目录、约 1,400 个页面 (含参考卡片)，每次变更都会运行检查工具。没有 `type` 的文件如何处理，规范里有规定 (OKF v0.3 §3.2, §11)，我们的实际经历与之一致。迁移过程本身见[按目录逐个迁移](migrate-one-directory-at-a-time.md)。
+证据等级：实测 (`measured`)。我们在一份文档副本上做了测量：11 个 bundle，约 1,700 个概念。我们随机去掉 0、10、25、50、90 和 100% 的概念的 frontmatter，每个比例各做三组不同的随机选择，并对每份副本运行三个程序：官方验证器、与它一起发布的概念列举脚本，以及我们的检查工具。
+
+| 没有 frontmatter 的页面 | 官方验证器：错误 | 官方验证器：缺少 `type` 的警告 | 随规范发布的扫描脚本列出的概念 | 我们的检查工具 (无待迁移清单) | 我们的检查工具 (去掉 frontmatter 的页面列入待迁移清单) |
+|---|---|---|---|---|---|
+| 0% | 0 | 约 340 (有意排除的文件) | 约 1,700 | 0 | 0 |
+| 10% | 0 | 约 340 + 每个去掉 frontmatter 的页面 1 条 | 约 1,500 | 每个去掉 frontmatter 的页面 1 个 | 0 |
+| 50% | 0 | 约 340 + 每个去掉 frontmatter 的页面 1 条 | 约 840 | 每个去掉 frontmatter 的页面 1 个 | 0 |
+| 100% | 0 | 约 340 + 每个去掉 frontmatter 的页面 1 条 | 0 | 每个去掉 frontmatter 的页面 1 个 | 0 |
+
+25% 和 90% 两个比例的结果规律相同，三组随机选择在每个比例下得到的数字也完全一样。在每个比例下，bundle 都符合规范，与 OKF v0.3 §3.2 和 §11 的规定一致；列举脚本列出的概念变少了；而让我们自己的规则不至于对每个未迁移页面都报失败的，正是待迁移清单。
+
+其余数字来自待迁移清单文件的历史：决定当天约 360 个条目，六天后为零，含参考卡片在内约 1,400 个页面，一条模式行。这些数字针对的是我们的 bundle 和某一个版本的官方工具；换一个验证器，警告的措辞或计数方式可能不同。迁移过程本身见[按目录逐个迁移](migrate-one-directory-at-a-time.md)。

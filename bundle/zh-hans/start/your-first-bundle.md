@@ -6,7 +6,7 @@ tags: [getting-started, bundle, index]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/your-first-bundle.md
-x-okfbp-source-sha256: "4ac560c619731453d1b6f51451b6391593231d638be297ac1018fe340b995fa0"
+x-okfbp-source-sha256: "6175b14548099a0e675aaa50453df74760253fddfbab7625dbfd2b781f253655"
 ---
 
 # 第一个 bundle：一个目录、一个根 index，加上从第一天起遵守的五条规则
@@ -83,7 +83,7 @@ description: The accounts, shadowing sessions and reading a new support engineer
 1. **要求写 `type`、`title` 和 `description`**。规范只要求 `type` (OKF v0.3 §4.1)。缺了另外两个，index 就没有内容可展示。见[要求三个键](../frontmatter/require-three-keys.md)。
 2. **用一张小表固定 type 的取值**。type 没有集中登记 (OKF v0.3 §4.1)，所以要由你来定。修改这张表和修改检查工具要放在同一次变更里。从模板复制的页面可能还留着模板的 type，这一点也要检查。见[固定 type 词表](../frontmatter/fix-the-type-vocabulary.md)和[遗留的模板 type](../frontmatter/template-type-left-behind.md)。
 3. **每个概念都要能从某个 index 到达，检查工具会打印出缺少的那一行**。见[每个概念都能从 index 到达](../index-and-log/every-concept-reachable-from-an-index.md)。
-4. **现在就定好扩展前缀**。规范要求使用 `x-<producer>-<name>` (OKF v0.3 §4.1)。我们后来改了自己的前缀，为此重写了 17 个页面和读取这些页面的代码。见[尽早选定前缀](../extensions/choose-your-prefix-early.md)。
+4. **现在就定好扩展前缀**。规范要求使用 `x-<producer>-<name>` (OKF v0.3 §4.1)。我们在第一次使用前缀两天后就改了名，这次改名涉及那个 bundle 里的 17 个文件 (16 个页面和它的更新日志)、别处的两份决策记录，以及检查工具和它的测试。见[尽早选定前缀](../extensions/choose-your-prefix-early.md)。
 5. **用检查来强制执行规则，而不是靠书面规定**。在测试中运行检查，变更合并前也运行。书面规定不是每次都有人读。见[用检查来强制执行，而不是靠文字规定](../checks/enforce-with-checks-not-prose.md)。
 
 检查工具的规则文件可以简单到这种程度：
@@ -109,4 +109,6 @@ onboarding/escalation.md: not reachable from any index
 
 ## 证据
 
-证据等级：亲历 (`experienced`)。规则 1、3 和 5 是我们决定采用 OKF 时就定下的，在整个迁移过程中一直遵守。index 检查之所以打印要添加的那一行，是因为编写页面的智能体漏写了 index 条目，还写错了路径。规则 4 是我们真正吃过亏的一条：前缀已经在用了，我们才改名，这次改名涉及 17 个页面和读取这些页面的代码。我们没有测量过做第一个 bundle 需要多长时间。
+证据等级：亲历 (`experienced`)。规则 1、3 和 5 是我们决定采用 OKF 时就定下的，在整个迁移过程中一直遵守。index 检查之所以打印要添加的那一行，是因为编写页面的智能体漏写了 index 条目，还写错了路径。规则 4 是我们真正吃过亏的一条：前缀已经在用了，我们才改名。按那次提交统计，改名改动了 22 个文件里的约 35 行：带有这个键的 16 个页面、该 bundle 的更新日志、提到它的两份决策记录，以及两个代码文件。
+
+以下部分我们也测量过：我们按步骤 2 和步骤 3 搭出示例 bundle (一个根 index、两个页面、一份更新日志)，然后运行官方验证器和随规范发布的概念列举脚本。验证器报告 0 个错误、0 个警告，脚本列出了两个页面及其类型。这说明示例符合规范，但不能说明这五条规则就是对的，这一点仍然属于亲历 (`experienced`)。我们没有测量过做第一个 bundle 需要多长时间。

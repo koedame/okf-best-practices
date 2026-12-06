@@ -1,12 +1,12 @@
 ---
 type: Practice
 title: "Nombrar cada prueba del checker «cuando X, Y» convierte los nombres en la especificación"
-description: "Nombramos cada prueba de nuestro checker de bundles como una condición y un comportamiento esperado. Los 72 nombres de prueba se leen como el reglamento del checker, y quien revisa puede ver qué comportamiento afecta un cambio sin leer el cuerpo de las pruebas."
+description: "Nombramos cada prueba de nuestro checker de bundles como una condición y un comportamiento esperado. Sus nombres de prueba, unos 75, se leen como el reglamento del checker, y quien revisa puede ver qué comportamiento afecta un cambio sin leer el cuerpo de las pruebas."
 tags: [checks, testing, documentation]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/test-names-as-specification.md
-x-okfbp-source-sha256: "f4318d6066a05aab2ef032d6ed6957eaa42b11551ee6dde271a3bc941e7ac90a"
+x-okfbp-source-sha256: "fe2d5a228149d71c1988cb868a2f282a66776462e7904fbc4c4e720facceea03"
 ---
 
 # Nombrar cada prueba del checker «cuando X, Y» convierte los nombres en la especificación
@@ -17,7 +17,7 @@ Conviene nombrar cada prueba del checker con la forma «cuando *condición*, *co
 
 Un checker para las reglas del propio bundle crece de regla en regla: un `type` ausente, una página inalcanzable, un sello desactualizado, una dependencia rota. Cada regla tiene casos límite, y en los casos límite es donde están las decisiones. ¿Una página excluida a propósito sigue necesitando frontmatter? ¿Una herramienta auxiliar rota debe contar como «al día»? Un documento de reglas aparte que las enumere tiende a quedarse atrás respecto al código, porque nada falla cuando eso ocurre.
 
-Nuestro checker tiene 72 pruebas en dos archivos, y cada nombre de prueba sigue un único patrón. Aplicamos esta regla de nombres a todas las pruebas del repositorio, no solo a las del checker.
+Nuestro checker tiene unas 75 pruebas en dos archivos. Cada nombre enuncia una condición y un comportamiento; todos menos 3 usan literalmente la forma «cuando…, …», y esos 3 dicen en su lugar «incluso cuando» o «después de». Aplicamos esta regla de nombres a todas las pruebas del repositorio, no solo a las del checker: de unas 11 000 funciones de prueba, el 93 % usa la forma literal.
 
 ## Qué hicimos
 
@@ -71,11 +71,13 @@ Lo que esto nos da en la práctica:
 ## Qué cuesta y cuándo no conviene hacerlo
 
 - **Nombres largos.** Una condición más un comportamiento forman un identificador largo. Los ejecutores de pruebas y los editores lo manejan, pero una línea de la salida de las pruebas puede volverse ancha.
-- **Los nombres deben mantenerse veraces.** Cuando un comportamiento cambia, el nombre debe cambiar con él. Una prueba cuyo nombre dice una cosa y cuyo cuerpo comprueba otra es peor que una prueba sin nombre descriptivo.
+- **Los nombres deben mantenerse veraces.** Cuando un comportamiento cambia, el nombre debe cambiar con él. Una prueba cuyo nombre dice una cosa y cuyo cuerpo comprueba otra es peor que una prueba sin nombre descriptivo. Encontramos una entre las nuestras: «when an argument is not understood, print usage and exit 2» comprueba cuatro listas de argumentos, pero una opción desconocida en el lugar de un nombre de página se sigue leyendo como un nombre de página y termina con 1. El nombre promete más de lo que comprueba el cuerpo.
 - **Cubre el comportamiento, no la intención.** Los nombres dicen qué hace el checker, no por qué existe la regla. El «porqué» conviene guardarlo en otro sitio, como el registro de decisión que introdujo la regla.
 
 Si el checker tiene tres reglas y ningún caso límite, bastan nombres de prueba corrientes. El patrón compensa cuando los casos límite empiezan a encerrar decisiones.
 
 ## Cómo lo sabemos
 
-Es nuestra práctica, usada en las 72 pruebas del checker. No hemos medido si reduce el tiempo de revisión o los defectos. Al escribir esta guía, consultamos cómo se comporta el checker cuando se rompe una herramienta auxiliar ([Los checkers deben fallar de forma segura](checkers-must-fail-closed.md)) leyendo nombres de prueba, no cuerpos de prueba.
+Es nuestra práctica, usada en todas las pruebas del checker, unas 75. No hemos medido si reduce el tiempo de revisión o los defectos. Al escribir esta guía, consultamos cómo se comporta el checker cuando se rompe una herramienta auxiliar ([Los checkers deben fallar de forma segura](checkers-must-fail-closed.md)) leyendo nombres de prueba, no cuerpos de prueba.
+
+Esta parte se midió: contamos los nombres con un script (las cifras de arriba) e hicimos una pequeña prueba de lectura. Un modelo de lenguaje sin herramientas respondió 11 preguntas sobre el comportamiento del checker, tres veces con solo la lista de nombres de prueba y tres veces sin ella. Con los nombres acertó 10 de 11 todas las veces; sin ellos, 9 de 11. La mayoría de las preguntas resultaron adivinables con sentido común, así que la prueba dice poco del valor de los nombres. Un resultado es claro: ante la pregunta de qué hace una opción desconocida, las seis ejecuciones respondieron «termina con 2», a partir del nombre de arriba, y las seis se equivocaron. Quien confía en los nombres hereda sus errores. La afirmación central, que los nombres funcionan como especificación en la revisión, sigue siendo nuestra experiencia.

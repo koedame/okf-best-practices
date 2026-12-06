@@ -6,7 +6,7 @@ tags: [agents, skills, versions]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/a-skill-for-a-moving-spec.md
-x-okfbp-source-sha256: "2a7c74de460d9d216a23737065b9e66c9a9536cc4482e1b1e408c030f70918e4"
+x-okfbp-source-sha256: "07c20ef0b9cca45e85304a6c874e7f42a1e079b518dc9027c80e74c4c261f7b8"
 ---
 
 # Una agent skill para una especificación que cambia mantiene separado el texto de cada versión
@@ -76,3 +76,5 @@ Cuando la especificación llegue a la 1.0, las versiones menores contendrán sol
 ## Cómo lo sabemos
 
 Nivel de evidencia: `reasoned`. Se basa en la lectura de una skill publicada y de la política de versiones de la especificación. No hemos construido esta skill ni medido si los agentes que la usan cometen menos errores de versión.
+
+Lo que sí contamos es con qué frecuencia se nos presenta el caso para el que está pensada. Los 34 bundles que mantenemos declaran `okf_version: "0.3"`, y ninguno ha declarado otra versión. Un bundle guardado en un repositorio aparte declaró 0.2 durante unos 12 días antes de actualizarse; en ese tiempo, un agente podía encontrarse con las dos versiones en una misma semana. El caso de versiones mezcladas es, por tanto, real pero poco frecuente en nuestra configuración, y la especificación no ha cambiado de versión mientras la hemos usado. Un equipo que conserve bundles antiguos, o que lea bundles que no controla, se lo encontrará más a menudo.

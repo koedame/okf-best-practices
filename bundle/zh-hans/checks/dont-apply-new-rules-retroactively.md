@@ -6,7 +6,7 @@ tags: [checks, rules, migration]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/dont-apply-new-rules-retroactively.md
-x-okfbp-source-sha256: "1d3f79f7be40f56f21860c9b3138efcf14496c97cbf33e51583d3ddf81250700"
+x-okfbp-source-sha256: "a48bcd878d742ee9d185f90701800a04cd4a0525422712f99b040e311013d8f9"
 ---
 
 # 新规则只用于新页面，不追溯已有页面
@@ -66,10 +66,12 @@ decisions/adopt-queue.md: "What we did not verify", item 1:
 ## 代价与不适用的场景
 
 - **bundle 不再整齐划一**。新旧记录结构不同，读者和工具都得兼顾两种。读者看这一节在不在，就能知道手上是哪一种。
-- **“有这一节才检查”可以被绕开**。不用模板、也不写这一节的新记录不会被检查。如果这一点很重要，就再加一条规则：用日期或版本键，要求晚于该规则的记录必须有这一节。
+- **“有这一节才检查”可以被绕开**。不用模板、也不写这一节的新记录不会被检查。这在我们这里真的发生了：规则生效后第一周写的 8 条决策记录中，有 3 条没有这一节，因而从未被检查。如果这一点很重要，就再加一条规则：用日期或版本键，要求晚于该规则的记录必须有这一节。
 
 如果缺少这条规则会让旧页面真的造成危害，就追溯适用：缺少 `type` 的页面对消费者不可见 ([OKF v0.3 §3.2](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md))、链接损坏、密钥泄露。这些是缺陷，不是风格问题。
 
 ## 证据
 
-证据等级：推论 (`reasoned`)。这是一项设计决定，依据是追溯适用需要的工作量。我们没有试过追溯的做法，也没有测量结果。这一节本身以及它为什么值得写，见[写下你没有验证的内容](../people/write-down-what-you-did-not-verify.md)。在采用阶段用同样思路对待旧内容的做法，见[混合 bundle 也符合规范](../adopt/mixed-bundles-are-valid.md)。
+证据等级：推论 (`reasoned`)。这是一项设计决定，依据是追溯适用需要的工作量。我们没有试过追溯的做法，也没有测量结果。
+
+这一部分是根据提交历史测量的。规则加入时约有 210 条决策记录，没有一条带这一节，所以追溯适用的规则第一次运行就会让每一条都失败。一周后约有 220 条记录；其中 6 条带这一节，全部通过了检查，而规则生效后写的 8 条记录中，有 3 条没有这一节，因而从未被检查。页面的核心主张，即让每个旧页面都失败的规则会变成一项清理工程或被关掉，仍然属于推论。这一节本身以及它为什么值得写，见[写下你没有验证的内容](../people/write-down-what-you-did-not-verify.md)。在采用阶段用同样思路对待旧内容的做法，见[混合 bundle 也符合规范](../adopt/mixed-bundles-are-valid.md)。

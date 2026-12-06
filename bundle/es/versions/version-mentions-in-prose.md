@@ -6,7 +6,7 @@ tags: [versions, prose, upgrades]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/version-mentions-in-prose.md
-x-okfbp-source-sha256: "a411500e5fba9ac5214b08f38e98dd2e1ae2e9e7d25be75faa9cdf5f351ef569"
+x-okfbp-source-sha256: "8c48e9532779ada222de633f94b28b03e145a4415fd95a1a55bca006ac5982e1"
 ---
 
 # Los números de versión escritos en el texto quedan desactualizados al actualizar
@@ -46,3 +46,5 @@ Para el proceso de actualización en general, véanse [Cuatro cambios importante
 ## Cómo lo sabemos
 
 Nivel de evidencia: `experienced`. Ocurrió una vez, en un bundle, durante una actualización de la v0.2 a la v0.3.
+
+Una parte sí está medida: lo que encuentra la búsqueda. Ejecutamos una vez la búsqueda de arriba sobre la prosa de todos los bundles que mantenemos, unas 3950 páginas, dejando fuera el frontmatter y los bloques de código. Encontró 30 menciones en 22 páginas. 26 nombraban la versión que declara el bundle. De las 4 que nombraban otra versión, 3 eran afirmaciones sobre el pasado que siguen siendo ciertas, como qué versión consideró una decisión anterior, y 1 era el número de versión de otra herramienta. Ninguna necesitó una edición. Por tanto, una coincidencia que difiere de `okf_version` es una frase que hay que leer, no una frase que se pueda cambiar automáticamente.

@@ -3,17 +3,17 @@ type: Pitfall
 title: Las herramientas genéricas ignoran las claves de extensión
 description: Una herramienta genérica de OKF conserva las claves x-, pero no las lee como relaciones, así que los enlaces guardados solo en el frontmatter son invisibles para los visores y las herramientas de grafos. Generar las mismas relaciones en el cuerpo como enlaces Markdown ordinarios.
 tags: [extensions, links, interoperability]
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/generic-tools-ignore-your-extensions.md
-x-okfbp-source-sha256: "77f489cfe620f80fb681676f12807dff0b4e9f30f7b6c24471cc7ebd51c4bec4"
+x-okfbp-source-sha256: "385b7b4940c7503a9e89c91dda9fd6742e81f5d1643f3e48bc05b0e70a4aec86"
 ---
 
 # Las herramientas genéricas ignoran las claves de extensión
 
 Si una herramienta guarda las relaciones en una clave de extensión, el resto de las herramientas de OKF verán esas páginas como desconectadas. La especificación obliga a las demás herramientas a conservar las claves propias, no a entenderlas. Conviene poner además las relaciones en el cuerpo, como enlaces Markdown ordinarios que escriba la propia herramienta.
 
-Lo que dice esta página está razonado a partir de la especificación y de una decisión de diseño que tomamos. No ejecutamos cada herramienta genérica sobre nuestro bundle para comprobar que no veía las conexiones.
+Esto se deduce de la especificación, y lo comprobamos: cinco herramientas que construyen enlaces o un grafo a partir de páginas de OKF no encontraron ninguna de las relaciones guardadas solo en una clave de extensión, y todas encontraron esas mismas relaciones en cuanto se escribieron en el cuerpo.
 
 ## Qué promete la especificación y qué no
 
@@ -39,7 +39,9 @@ x-acme-relations:
 ---
 ```
 
-Un visor genérico que lea este bundle dibuja `DES-0007` sin ninguna conexión. Un agente que sigue los enlaces de una página a otra nunca llega a los requisitos. La información está en el archivo y solo nuestra propia herramienta puede verla.
+Un visor genérico que lea este bundle dibuja `DES-0007` sin ninguna conexión. Un agente que solo sigue los enlaces de una página a otra nunca llega a los requisitos. Un agente que puede buscar quizá los encuentre, porque los ID aparecen también en las páginas de requisitos, pero necesita un paso más para llegar. La información está en el archivo y solo nuestra propia herramienta la lee como una relación.
+
+Un validador tampoco ayuda. Cuando pusimos en una clave de extensión la ruta de una página que no existe, el validador de referencia no dijo nada. El mismo destino roto escrito como enlace del cuerpo sí se notificó.
 
 ## Qué hicimos: generar los enlaces en el cuerpo
 
@@ -73,4 +75,10 @@ El mismo razonamiento vale para otros datos guardados en claves de extensión. U
 
 ## Cómo lo sabemos
 
-El argumento se apoya en las definiciones que da la especificación de enlace, campo de ruta y grafo del bundle (OKF v0.3 §2, §4.1, §6.2, §6.4). Nuestra herramienta de trazabilidad genera un bloque en el cuerpo a partir de su clave de extensión desde que la adoptamos. No probamos cada herramienta genérica de OKF para confirmar que ignora la clave de extensión, y una herramienta que conozca las claves de un productor podría leerlas. Conviene comprobarlo con las herramientas de las que se dependa.
+Nivel de evidencia: `measured`. El argumento parte de las definiciones que da la especificación de enlace, campo de ruta y grafo del bundle (OKF v0.3 §2, §4.1, §6.2, §6.4). Después lo medimos en dos bundles de prueba pequeños. En el primero, las relaciones de una página de diseño con otras tres páginas se guardaban solo en claves de extensión, una vez como ID y otra como rutas relativas. El segundo era igual, más un bloque generado de enlaces en el cuerpo. Pasamos ocho herramientas por ambos: el constructor de grafos del visor de referencia, el validador de referencia, el escáner de referencia y el modelo de documento de referencia del repositorio de la especificación, y cuatro analizadores de Markdown habituales, en JavaScript y Python. Cada herramienta es determinista, así que ejecutamos cada una una sola vez.
+
+- Las cinco herramientas que producen enlaces o conexiones de grafo encontraron 0 de 3 relaciones en el primer bundle y 3 de 3 en el segundo.
+- El validador ignoró una ruta rota dentro de la clave de extensión y notificó un enlace roto en el cuerpo.
+- El escáner no notificó ninguno de los dos tipos de relación. El modelo de documento conservó las tres claves de extensión, sin cambios, tras una lectura y una escritura.
+
+También preguntamos a un agente basado en un modelo de lenguaje, con herramientas de archivos y de búsqueda, cinco veces por cada bundle, de qué requisitos deriva el diseño. Respondió correctamente todas las veces en ambos bundles. Sin el bloque del cuerpo usó de media unas dos llamadas a herramientas; con él, alrededor de una. Así que «nunca llega» vale para los agentes que solo siguen enlaces, no para los que buscan. No probamos otras herramientas de OKF, ni bundles grandes, ni bundles en los que los ID no aparecen en ningún otro sitio. Una herramienta que conozca las claves de un productor podría leerlas. Conviene comprobarlo con las herramientas de las que se dependa.
