@@ -50,10 +50,10 @@ else:
 # compile each glob pattern once, and remember which files it matched
 ```
 
-Tres reglas lo hicieron seguro:
+Para que fuera seguro, seguimos tres reglas:
 
 - **La clave de la caché es el texto del archivo, no su nombre ni su fecha de modificación.** Si el texto cambió, se produce un fallo de caché y el archivo se vuelve a analizar. No puede devolverse un resultado desactualizado.
-- **La caché vive durante un solo proceso.** No hay nada que invalidar entre ejecuciones ni nada en disco que pueda fallar.
+- **La caché dura lo que dura un proceso.** No hay nada que invalidar entre ejecuciones ni nada en disco que pueda fallar.
 - **Una prueba vigila el límite.** Una prueba de regresión crea y comprueba unos 300 documentos y falla si tarda más de 30 segundos. El límite es holgado a propósito, para que la prueba falle ante un regreso al comportamiento cuadrático y no por una máquina lenta.
 
 ## Resultados
@@ -69,7 +69,7 @@ El cambio fue pequeño: unas pocas docenas de líneas en el cargador y en el com
 
 No hace falta si los documentos se crean de pocos en pocos, o si la herramienta nunca recarga el bundle dentro de un bucle. Conviene buscar el patrón «escribir un archivo y luego recargarlo todo» en cualquier comando que cree o migre muchos archivos a la vez. Es fácil de escribir, porque recargar es la manera más sencilla de hacer visible el archivo nuevo, y no se nota hasta que el lote es grande.
 
-El mismo patrón puede esconderse en un script de migración que convierte páginas existentes a OKF. Conviene comprobar que no reconstruye los índices ni recarga el bundle después de cada página. En una migración, además, hace falta que personas lean cada página y escriban su descripción, algo que ninguna aceleración sustituye. Véase [migrar un directorio cada vez](../adopt/migrate-one-directory-at-a-time.md).
+El mismo patrón puede esconderse en un script de migración que convierte páginas existentes a OKF. Conviene comprobar que no reconstruye los índices ni recarga el bundle después de cada página. En una migración, además, alguien tiene que leer cada página y escribir su descripción, y eso no lo sustituye ninguna aceleración. Véase [migrar un directorio cada vez](../adopt/migrate-one-directory-at-a-time.md).
 
 ## La creación en bloque en nuestros bundles de proyecto
 
@@ -81,7 +81,7 @@ La creación en bloque no fue rara en los unos 20 bundles que mantenemos para pr
 | Un proyecto nuevo, escrito antes que su código | unos 210 documentos | todos en los primeros 7 días, 84 de ellos en el primer commit en bloque |
 | Un proyecto trasladado desde otros dos repositorios | unos 1000 documentos | una ejecución de un script de un solo uso, en una tarde |
 
-En estos casos no medimos el tiempo de la herramienta, así que no dicen nada sobre la aceleración de esta página. Muestran dónde apareció el siguiente costo. En el primer caso, quien escribía no reconstruyó los índices ni las secciones generadas después de los commits en bloque. Una comprobación en la rama principal falló e impidió integrar un cambio sin relación hasta la reconstrucción, que tocó 83 documentos. En el tercer bundle, los índices y las secciones generadas se quedaron atrás dos veces más adelante y se pusieron al día en commits de 10 y 42 documentos. Sea lo que sea lo que escribe documentos en bloque, una persona, un agente o un comando, tiene que reconstruir los índices en el mismo cambio.
+En estos casos no medimos el tiempo de la herramienta, así que no dicen nada sobre la aceleración de esta página. Muestran dónde apareció el siguiente costo. En el primer caso, quien escribía no reconstruyó los índices ni las secciones generadas después de los commits en bloque. Una comprobación en la rama principal falló e impidió integrar un cambio sin relación hasta la reconstrucción, que tocó 83 documentos. En el tercer bundle, los índices y las secciones generadas se quedaron atrás dos veces más adelante y se pusieron al día en commits de 10 y 42 documentos. Quien escriba documentos en bloque, sea una persona, un agente o un comando, tiene que reconstruir los índices en el mismo cambio.
 
 ## Cómo lo sabemos
 

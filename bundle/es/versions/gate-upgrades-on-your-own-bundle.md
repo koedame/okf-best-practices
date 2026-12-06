@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: "Adoptar una versión nueva de una herramienta solo si funciona con el propio bundle"
-description: "Una herramienta de documentación de la que dependemos a veces publica varias versiones en un día. Un trabajo automatizado instala una versión nueva solo después de que pasen las pruebas de la propia herramienta y de que su checker no informe de errores nuevos sobre nuestro bundle principal, así que un bundle pequeño que quedaba fuera de esa comprobación recibió 106 actualizaciones con un error encima."
+description: "Una herramienta de documentación de la que dependemos a veces publica varias versiones en un día. Un trabajo automatizado instala una versión nueva solo después de que pasen las pruebas de la propia herramienta y de que su checker no informe de errores nuevos sobre nuestro bundle principal, así que un bundle pequeño que quedaba fuera de esa comprobación recibió 106 actualizaciones mientras arrastraba un error."
 tags: [versions, tools, automation]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "8cb44a19aa63c8ed9cadffe752601feaee07ab23639a0561508e7b58
 
 # Adoptar una versión nueva de una herramienta solo si funciona con el propio bundle
 
-Cuando una herramienta que lee y escribe la documentación publica versiones con frecuencia, conviene probar cada versión nueva contra los documentos propios antes de que sustituya a la anterior. Su conjunto de pruebas demuestra que funciona con sus ejemplos. Que funciona con el propio bundle solo lo demuestra el propio bundle.
+Cuando una herramienta que lee y escribe la documentación publica versiones con frecuencia, conviene probar cada versión nueva contra los documentos propios antes de que sustituya a la anterior. Las pruebas de la herramienta demuestran que funciona con sus ejemplos; para saber si funciona con el propio bundle, hay que probarla con él.
 
 ## Qué ocurrió
 
@@ -19,7 +19,7 @@ Nuestra herramienta de trazabilidad lee y escribe el frontmatter de nuestra docu
 
 ## Qué hicimos
 
-Un trabajo programado busca una versión nueva cada 15 minutos y la instala solo si pasa dos barreras. La segunda barrera es más estrecha de lo que decía una versión anterior de esta página: el checker de la versión nueva se ejecuta solo sobre nuestro bundle principal, y detiene la versión solo cuando informa de un error del que no informa la versión instalada. Un error que ya existía pasa.
+Un trabajo programado busca una versión nueva cada 15 minutos y la instala solo si pasa dos barreras. La segunda barrera es más estrecha de lo que decía una versión anterior de esta página: el checker de la versión nueva se ejecuta solo sobre nuestro bundle principal, y detiene la versión solo cuando informa de un error del que no informa la versión instalada. Un error que ya existía no la detiene.
 
 ```text
 every 15 minutes:
@@ -53,7 +53,7 @@ Importan dos detalles:
 
 Esto nos ocurrió de verdad. El trabajo actualizaba los bundles de una parte de nuestro repositorio, pero los bundles guardados en otro sitio no estaban en su lista. Uno de ellos se quedó muchas versiones por detrás antes de que alguien lo notara.
 
-Ahora encontramos los bundles en una sola función, que usan tanto el actualizador como nuestro informe de trazabilidad, de modo que no puedan discrepar sobre qué bundles existen. Cuando sube la versión de la herramienta, el trabajo ejecuta la actualización de la herramienta sobre cada bundle y pone el resultado en el mismo commit.
+Ahora los bundles se buscan en una sola función, compartida por el actualizador y por nuestro informe de trazabilidad, para que los dos no puedan discrepar sobre qué bundles existen. Cuando sube la versión de la herramienta, el trabajo ejecuta la actualización de la herramienta sobre cada bundle y pone el resultado en el mismo commit.
 
 Ver todos los bundles no es lo mismo que comprobar todos los bundles. El paso de actualización llega a todos; la barrera del checker solo llega al bundle principal.
 
@@ -61,8 +61,8 @@ Ver todos los bundles no es lo mismo que comprobar todos los bundles. El paso de
 
 Más tarde examinamos unos 20 bundles de proyecto que están junto al bundle principal y reciben las mismas actualizaciones automáticas.
 
-- **Un error atravesó 106 actualizaciones.** En un bundle pequeño de 8 documentos, una persona corrigió una página a mano y no registró un hash nuevo. Desde entonces, el checker informa de esa página como error. Ejecutamos siete versiones de la herramienta, desde una anterior a la edición hasta la más reciente, sobre la página tal como está, y las siete informan del error, así que está ahí desde el commit que lo introdujo: unos siete días y medio. En ese tiempo, el trabajo instaló 106 versiones. Ninguna se detuvo, porque ninguna añadió el error.
-- **Un error que ya existía es invisible para esta barrera por diseño.** En uno de doce bundles pequeños (de 4 a 11 documentos cada uno), una edición a mano de un registro de seguridad dejó un error del mismo tipo. Seguía ahí más de tres días después, a través de todas las actualizaciones intermedias. Nuestro conjunto de pruebas solo pasa lint sobre el bundle principal, así que tampoco se puso nada más en rojo (véase [Alguien tiene que leer el resultado](../checks/someone-must-read-the-result.md)).
+- **Un error sobrevivió a 106 actualizaciones.** En un bundle pequeño de 8 documentos, una persona corrigió una página a mano y no registró un hash nuevo. Desde entonces, el checker informa de esa página como error. Ejecutamos siete versiones de la herramienta, desde una anterior a la edición hasta la más reciente, sobre la página tal como está, y las siete informan del error, así que está ahí desde el commit que lo introdujo: unos siete días y medio. En ese tiempo, el trabajo instaló 106 versiones. Ninguna se detuvo, porque ninguna añadió el error.
+- **Por diseño, esta barrera no ve un error que ya existía.** En uno de doce bundles pequeños (de 4 a 11 documentos cada uno), una edición a mano de un registro de seguridad dejó un error del mismo tipo. Seguía ahí más de tres días después, a través de todas las actualizaciones intermedias. Nuestro conjunto de pruebas solo pasa lint sobre el bundle principal, así que tampoco se puso nada más en rojo (véase [Alguien tiene que leer el resultado](../checks/someone-must-read-the-result.md)).
 - **Las advertencias de las actualizaciones se resolvieron después, no se usaron como barrera.** Un bundle más reciente, de unos 210 documentos, recibió 109 actualizaciones en nueve días. Una actualización reescribió 133 de sus documentos y cambió la línea de versión y los datos adicionales de los enlaces. Las actualizaciones y los cambios en los documentos ascendentes generaron advertencias de revisión en tandas de docenas, y personas y agentes las leyeron y resolvieron cuando la versión ya estaba instalada. Ninguna ejecución del checker sobre este bundle decidió si una versión entraba.
 
 ### La misma barrera para la especificación
@@ -73,13 +73,13 @@ La misma idea vale cuando se sube `okf_version` en el índice de la raíz del bu
 
 El trabajo cuesta tiempo de CI en cada versión. También puede retener una versión que sí se quiere: si una versión nueva añade una comprobación que falla en una página antigua, no hay actualización hasta que se corrija la página o cambie la herramienta. Alguien tiene que leer el registro cuando dejan de llegar versiones.
 
-Usar como barrera solo los errores nuevos es un compromiso. Evita que un error antiguo bloquee todas las versiones futuras, pero también significa que la barrera no dice nada de los errores que ya existen. Si se acepta ese compromiso, otra cosa tiene que informar de los errores existentes, en cada bundle, donde una persona los vea. Ejecutar el checker de la versión nueva sobre cada bundle, como esta página afirmaba antes que hacíamos, cuesta una ejecución del checker por bundle y por versión, y convierte el error antiguo de cualquier bundle en una parada para todos.
+Usar como barrera solo los errores nuevos es un compromiso. Evita que un error antiguo bloquee todas las versiones futuras, pero también significa que la barrera no dice nada de los errores que ya existen. Si se acepta, hace falta otra cosa que informe de los errores existentes en cada bundle, en un lugar donde una persona los vea. Ejecutar el checker de la versión nueva sobre cada bundle, como esta página afirmaba antes que hacíamos, cuesta una ejecución del checker por bundle y por versión, y convierte el error antiguo de cualquier bundle en una parada para todos.
 
 Si la herramienta publica pocas veces, conviene leer las notas de cada versión y actualizar a mano. Si la herramienta no escribe en los documentos y su checker solo informa, una actualización fallida cuesta poco, y la barrera puede ser más maquinaria de la necesaria.
 
 ## Cómo lo sabemos
 
-La barrera tiene nivel `reasoned`: la diseñamos a partir del ritmo de publicación y del commit con una prueba fallida que vimos en el repositorio de la herramienta, y no hemos contado cuántas versiones retuvo. El caso del bundle que el actualizador dejó atrás tiene nivel `experienced`: ocurrió una vez, y la lista única de bundles es nuestra corrección.
+Nivel de evidencia: `reasoned` para la barrera, que diseñamos a partir del ritmo de publicación y del commit con una prueba fallida que vimos en el repositorio de la herramienta; no hemos contado cuántas versiones retuvo. El caso del bundle que el actualizador dejó atrás tiene nivel `experienced`: ocurrió una vez, y la lista única de bundles es nuestra corrección.
 
 Hay dos partes medidas, una vez cada una, a partir de registros. El ritmo de publicación de arriba es un recuento de los encabezados del registro de cambios de la herramienta. Cómo instalaba las versiones el trabajo sale de los commits que hizo: unas 170 instalaciones, todas el mismo día en que se publicó la versión salvo 4, que fueron al día siguiente. La mayoría de las instalaciones avanzaron una versión. Unas 40 avanzaron de dos a ocho versiones de golpe, y unas 90 de esas versiones nunca se instalaron por sí solas. El trabajo no guarda un registro de cada ejecución, así que no podemos saber cuántos de esos saltos se debieron a la barrera y cuántos a que varias versiones se publicaron dentro de un mismo intervalo de 15 minutos.
 

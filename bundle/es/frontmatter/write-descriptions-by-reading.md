@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "90643d52b127e2f3b520010b1aa42ab28644b9ef7b3fb4359dd0804a
 
 # Escribir cada descripción después de leer la página
 
-Una `description` es una promesa sobre lo que contiene una página. Decidimos no generar descripciones en bloque y escribimos cada una después de leer la página que describe. Es una regla que fijamos antes de migrar. Después contamos lo que habría escrito en su lugar un conversor, e hicimos una pequeña prueba de búsqueda; no hemos demostrado que se engañara a los lectores.
+Una `description` es una promesa sobre lo que contiene una página. Decidimos no generar descripciones en bloque y escribimos cada una después de leer la página que describe. Esa regla la fijamos antes de migrar. Después contamos lo que habría escrito en su lugar un conversor, e hicimos una pequeña prueba de búsqueda; no hemos demostrado que se engañara a los lectores.
 
 ## Por qué hay que leer la página antes de escribir su descripción
 
@@ -21,9 +21,9 @@ En ambas funciones el lector usa la descripción en lugar de abrir la página. S
 
 ## Qué hicimos
 
-Teníamos unas 360 páginas existentes que pasar a OKF. Una conversión en bloque las habría reescrito todas de una pasada y habría rellenado cada `description` de forma mecánica. No lo hicimos. Migramos un directorio cada vez y escribimos cada descripción mientras leíamos la página; véase [migrar un directorio cada vez](../adopt/migrate-one-directory-at-a-time.md). Las reglas de escritura del bundle ahora lo dicen sin rodeos: no generar descripciones en bloque.
+Teníamos unas 360 páginas existentes que pasar a OKF. Una conversión en bloque las habría reescrito todas de una pasada y habría rellenado cada `description` de forma mecánica. No lo hicimos. Migramos los directorios de uno en uno y escribimos cada descripción mientras leíamos la página; véase [migrar un directorio cada vez](../adopt/migrate-one-directory-at-a-time.md). Las reglas de escritura del bundle ahora lo dicen sin rodeos: no generar descripciones en bloque.
 
-El paso a OKF añadió frontmatter y no cambió el texto de ningún cuerpo. Las unas 360 descripciones son todas distintas entre sí, y ninguna es una frase copiada de su página.
+El paso a OKF añadió frontmatter y no cambió el texto de ningún cuerpo. Las descripciones, unas 360, son todas distintas entre sí, y ninguna es una frase copiada de su página.
 
 Lo que exige la regla es leer; da igual quién teclee. Quien escribe, sea una persona o un agente, cumple la regla si abre la página y redacta la frase a partir de lo que dice. Un script que rellena cientos de descripciones a partir de los nombres de archivo, no.
 
@@ -43,7 +43,7 @@ Para la biblioteca de fichas de referencia fuimos un paso más allá y pusimos e
 
 ## Qué habría escrito un conversor
 
-Para cada una de las unas 360 páginas, tomamos lo que un conversor sencillo pondría en `description`: la primera frase de prosa de la página tal como estaba antes del paso a OKF, saltándose encabezados, listas, tablas y código.
+En cada página, unas 360 en total, tomamos lo que un conversor sencillo pondría en `description`: la primera frase de prosa de la página tal como estaba antes del paso a OKF, saltándose encabezados, listas, tablas y código.
 
 | Páginas | Qué era la primera frase |
 |---|---|
@@ -51,20 +51,20 @@ Para cada una de las unas 360 páginas, tomamos lo que un conversor sencillo pon
 | 38 páginas de procedimientos | la misma frase de plantilla, que dice que la página es una sección de una guía mayor |
 | 217 de unas 360 (61 %) | o una línea de estado o una frase compartida con otra página |
 
-Un conversor que sabe saltarse la sección de estado lo hace mejor. Las 38 frases idénticas siguen ahí, y unas pocas páginas empiezan con una remisión a otra página. En los registros de decisión, la primera frase después del estado es entonces el contexto, lo que iba mal. La descripción que necesita el lector dice qué se decidió. En los cinco registros que comparamos a mano, la primera frase daba el contexto y la descripción que escribimos daba la decisión.
+Un conversor que sabe saltarse la sección de estado lo hace mejor, aunque las 38 frases idénticas siguen ahí y unas pocas páginas empiezan remitiendo a otra. En los registros de decisión, la primera frase tras el estado pasa a ser el contexto, es decir, lo que iba mal. Pero lo que el lector necesita leer en la descripción es qué se decidió. En los cinco registros que comparamos a mano, la primera frase daba el contexto y la descripción que escribimos daba la decisión.
 
-También dimos a un LLM lector un índice de 90 de estas páginas y 15 preguntas, cada una escrita a partir del cuerpo de una página como un problema que alguien podría plantear. Respondió a cada pregunta con una página. Tres versiones del índice solo se diferenciaban en la descripción: la que escribimos, la primera frase después del estado o una frase hecha a partir del nombre del archivo. Cada versión se ejecutó tres veces:
+También dimos a un LLM, en el papel de lector, un índice de 90 de estas páginas y 15 preguntas, cada una escrita a partir del cuerpo de una página como un problema que alguien podría plantear. Tenía que responder a cada pregunta con una página. Tres versiones del índice solo se diferenciaban en la descripción: la que escribimos, la primera frase después del estado o una frase hecha a partir del nombre del archivo. Cada versión se ejecutó tres veces:
 
 | Línea de índice | Escrita después de leer | Primera frase | A partir del nombre del archivo |
 |---|---|---|---|
 | Título, ruta y descripción | 45/45 | 45/45 | 45/45 |
 | Ruta y descripción, sin título | 45/45 | 42/45 (93 %) | 41/45 (91 %) |
 
-Con títulos, el lector encontró todas las páginas dijera lo que dijera la descripción: nuestros títulos estaban escritos a mano y eran los que permitían la búsqueda. Sin títulos, las frases del conversor perdieron algunas respuestas. El índice de primeras frases falló la misma pregunta las tres veces. Esa página es una decisión de aislar una máquina que está en casa de otra persona, y su primera frase solo dice por qué se colocó allí la máquina. La prueba es pequeña, las preguntas las escribió alguien que había visto las descripciones y el lector era un modelo, así que las cifras muestran una dirección, no una magnitud.
+Con títulos, el lector encontró todas las páginas dijera lo que dijera la descripción: nuestros títulos estaban escritos a mano y bastaban para encontrarlas. Sin títulos, las frases del conversor perdieron algunas respuestas. El índice de primeras frases falló la misma pregunta las tres veces. Esa página recoge la decisión de aislar una máquina que está en casa de otra persona, y su primera frase solo dice por qué se colocó allí la máquina. La prueba es pequeña, las preguntas las escribió alguien que había visto las descripciones y el lector era un modelo, así que las cifras muestran una dirección, no una magnitud.
 
 ## Qué ocurrió en los bundles donde las descripciones se rellenaron en bloque
 
-La regla se cumplió en el bundle descrito arriba. No se cumplió en unos 20 bundles que mantenemos para proyectos aparte, la mayoría de los cuales los creó un script de una sola pasada. Lo que contamos después:
+La regla se cumplió en el bundle descrito arriba. No se cumplió en unos 20 bundles que mantenemos para otros proyectos; a la mayoría los creó un script de una sola pasada. Esto es lo que contamos después:
 
 | Dónde | Qué se rellenó de forma mecánica | Qué dice |
 |---|---|---|
@@ -74,9 +74,9 @@ La regla se cumplió en el bundle descrito arriba. No se cumplió en unos 20 bun
 
 La descripción raíz es la frase que lee un agente para elegir entre bundles (OKF v0.3 §8.1). Con 16 bundles que la comparten, solo sus títulos los distinguen.
 
-El mismo traslado en bloque generó también los títulos. Cada título era el principio del texto del requisito, cortado a una longitud fija. Unos 200 terminaban a mitad de frase con «…», y en 5 el corte cayó dentro de un enlace de Markdown. Nuestra herramienta reutiliza el título como texto del enlace en el índice y en las secciones generadas de otros documentos, así que esos enlaces quedaron anidados y se rompieron. Cinco líneas del índice de requisitos quedaron en una forma que no se lee como un enlace a la página, y el checker informó de 8 enlaces rotos en las secciones generadas. No comprueba las líneas de índice, así que de esas líneas no informó. En el momento en que contamos, no estaban corregidas.
+El mismo traslado en bloque generó también los títulos. Cada título era el principio del texto del requisito, cortado a una longitud fija. Unos 200 terminaban a mitad de frase con «…», y en 5 el corte cayó dentro de un enlace de Markdown. Nuestra herramienta reutiliza el título como texto del enlace en el índice y en las secciones generadas de otros documentos, así que esos enlaces quedaron anidados y se rompieron. Cinco líneas del índice de requisitos quedaron en una forma que no se lee como un enlace a la página, y el checker informó de 8 enlaces rotos en las secciones generadas. No comprueba las líneas de índice, así que de esas líneas no informó. Cuando hicimos el recuento, seguían sin corregir.
 
-Ese traslado tenía un motivo para hacerse en bloque: los documentos tenían que salir de otro repositorio el mismo día. Su script comprobó que cada línea de las tablas de origen acabara exactamente en un documento, y copió byte a byte los demás documentos, unos 200. No se perdió nada del cuerpo, hasta donde llega esa comprobación. Lo que salió mal fue lo que creó el traslado, no lo que copió: las descripciones, los títulos y unos 840 enlaces relativos que se rompieron al cambiar las rutas. Los enlaces se repararon cinco días después, en un solo commit sobre unos 500 documentos.
+Hubo un motivo para hacer ese traslado en bloque: los documentos tenían que salir de otro repositorio el mismo día. Su script comprobó que cada línea de las tablas de origen acabara exactamente en un documento, y copió byte a byte los demás documentos, unos 200. No se perdió nada del cuerpo, hasta donde llega esa comprobación. Lo que salió mal fue lo que creó el traslado, no lo que copió: las descripciones, los títulos y unos 840 enlaces relativos que se rompieron al cambiar las rutas. Los enlaces se repararon cinco días después, en un solo commit sobre unos 500 documentos.
 
 Una descripción también puede quedar desactualizada en la dirección contraria. Cuando retiramos una wiki que contenía copias de algunas páginas, una edición en bloque reescribió las descripciones de esas páginas para decir que la wiki estaba desactivada y que el bundle era la única copia. El cuerpo de una página seguía indicando al lector que subiera un diagrama nuevo a la wiki, con el comando para hacerlo. La descripción y el cuerpo dicen ahora cosas opuestas. Véase [Los commits que solo cambian el frontmatter ocultan las páginas desactualizadas](frontmatter-only-commits-hide-stale-pages.md).
 
@@ -84,14 +84,14 @@ Una descripción también puede quedar desactualizada en la dirección contraria
 
 Es más lento. Hay que abrir y entender cada página antes de incorporarla al bundle, y una migración grande dura lo que se tarda en leer todas las páginas. No lo cronometramos.
 
-No hemos tenido este caso, pero el mismo razonamiento permite relajar la regla cuando la fuente ya contiene un resumen que alguien escribió y revisó, por ejemplo un esquema cuyas columnas llevan comentarios cuidados. Copiar ese texto es leer en el sentido que importa aquí: una persona respaldaba cada frase. Lo que la regla excluye es una frase que nadie comprobó.
+No hemos tenido este caso, pero el mismo razonamiento permite relajar la regla cuando la fuente ya contiene un resumen que alguien escribió y revisó, por ejemplo un esquema cuyas columnas llevan comentarios cuidados. Copiar ese texto es leer en el sentido que importa aquí: una persona respaldaba cada frase. La regla excluye las frases que nadie comprobó.
 
 ## Cómo lo sabemos
 
 Nivel de evidencia: `reasoned`, para la regla en sí. La fijamos antes de migrar, a partir del uso que la especificación da a `description` (OKF v0.3 §4.1, §8, §8.1).
 
-Estas partes las medimos después. A partir del historial del paso a OKF, contamos las descripciones que escribimos y las comparamos con la primera frase de prosa de cada página tal como estaba antes del paso, en unas 360 páginas, con dos conversores: uno que toma la primera frase tal cual y otro que se salta la sección de estado; cinco registros se compararon a mano. La prueba de búsqueda se ejecutó 18 veces: tres versiones del índice, dos disposiciones, tres ejecuciones de cada una y 15 preguntas en cada ejecución. Otro conjunto de páginas, otros títulos o un lector humano podrían cambiar todas estas cifras.
+Estas partes las medimos después. A partir del historial del paso a OKF, contamos las descripciones que escribimos y las comparamos con la primera frase de prosa de cada página tal como estaba antes del paso, en unas 360 páginas, con dos conversores: uno que toma la primera frase tal cual y otro que se salta la sección de estado. Además comparamos cinco registros a mano. La prueba de búsqueda se ejecutó 18 veces: tres versiones del índice, dos disposiciones, tres ejecuciones de cada una y 15 preguntas en cada ejecución. Otro conjunto de páginas, otros títulos o un lector humano podrían cambiar todas estas cifras.
 
-La afirmación central, que las descripciones que nadie leyó engañan a los lectores lo bastante como para que el índice deje de ser fiable, sigue siendo razonada. Cuando nuestros títulos estaban presentes, las descripciones del conversor no engañaron al lector en nuestra prueba. No tenemos un recuento de lectores reales enviados a la página equivocada. Si se prueba esto con las propias páginas, conviene usar un índice cuyos títulos también sean débiles o generados, y juzgar por la frecuencia con que el índice lleva al lector a la página equivocada, no por lo fluidas que parezcan las frases.
+La afirmación central, que las descripciones que nadie leyó engañan a los lectores lo bastante como para que el índice deje de ser fiable, sigue siendo razonada. Con nuestros títulos en el índice, las descripciones del conversor no engañaron al lector en nuestra prueba. No tenemos un recuento de lectores reales enviados a la página equivocada. Si se prueba esto con las propias páginas, conviene usar un índice cuyos títulos también sean débiles o generados, y juzgar por la frecuencia con que el índice lleva al lector a la página equivocada, no por lo fluidas que parezcan las frases.
 
 En los bundles de proyecto contamos en un momento dado: las descripciones de los índices raíz de los 21 bundles, comparadas como texto; las descripciones de un bundle que siguen el patrón de frase del traslado; los títulos que terminan en «…»; y los enlaces rotos que encontró el checker. Con un analizador de CommonMark confirmamos que una de las 5 líneas de índice no funciona como enlace; las otras cuatro tienen la misma forma y no se analizaron. No contamos lectores engañados por nada de esto.

@@ -11,9 +11,9 @@ x-okfbp-source-sha256: "5f372e6dd1f99551c11b08c45d766b28e2e6738197e2e7b83691533a
 
 # 从模板复制的页面，type 仍是 Template
 
-放在 bundle 里的模板和其他页面一样需要 `type`，最顺手的取值就是 `Template`。结果，从模板复制出来的页面都会带着 `type: Template`，直到有人想起来去改。发现这个漏洞后，我们加了一项检查。在我们的历史中，从来没有哪条记录带着模板的 type 被提交，所以我们说不出这项检查拦下了多少次。
+放在 bundle 里的模板和其他页面一样需要 `type`，最顺手的取值就是 `Template`。结果，从模板复制出来的页面都会带着 `type: Template`，直到有人想起来去改。发现这个漏洞后，我们加了一项检查。在我们的历史中，从来没有人提交过带着模板 type 的记录，所以我们说不出这项检查拦下了多少次。
 
-## 情形
+## 背景
 
 我们的决策记录放在一个目录里，旁边有一个模板文件。按我们的规则，bundle 里每个页面都必须有 `type`，模板也不例外：
 
@@ -40,15 +40,15 @@ description: What was decided, in one sentence
 decisions/0042-cache-invalidation.md: a decision record has type Decision. Copied from the template? Change "type: Template" to "type: Decision"
 ```
 
-这项检查和给模板设定 type 是在同一次变更里加上的，所以从来没有过缺少它的时期。此后新增了约 35 条记录，没有一条带着 `type: Template` 进入仓库，也没有一条还留着模板的注释行。在整个版本历史中搜索 `type: Template`，只能找到模板本身。这项检查在提交前运行，不留日志，所以我们不知道它拦下过写作者多少次。
+给模板设定 type 的那次变更里，就同时加上了这项检查，所以从没有哪段时间缺了它。此后新增了约 35 条记录，没有一条带着 `type: Template` 进入仓库，也没有一条还留着模板的注释行。在整个版本历史中搜索 `type: Template`，只能找到模板本身。这项检查在提交前运行，不留日志，所以我们不知道它拦下过写作者多少次。
 
 模板也在 `type` 那一行用行内注释提醒，写作者编辑 frontmatter 时，目光正好落在那里。YAML 把 `#` 之后的文字当作注释，所以模板解析出来仍是 `type: Template`。
 
-模板里的这条注释也提到了 `status`。提议中的记录需要 `status: draft`，被取代的记录需要 `status: deprecated` 加上 `superseded_by` (OKF v0.3 §5.4)。我们用来给页面添加 frontmatter 的命令为这两种情况提供了选项，写作者不必手工输入这些键。见[三个状态值](../trust/three-status-values.md)和[取代，不要删除](../people/supersede-dont-delete.md)。
+模板里的这条注释也提到了 `status`。提议中的记录需要 `status: draft`，被取代的记录需要 `status: deprecated` 加上 `superseded_by` (OKF v0.3 §5.4)。我们给页面加 frontmatter 用的命令也为这两种情况加了选项，写作者不必手工输入这些键。见[三个状态值](../trust/three-status-values.md)和[取代，不要删除](../people/supersede-dont-delete.md)。
 
 ## 另一种做法
 
-也可以让模板完全不带 `type`。没有非空 `type` 的文件不是概念，读取方会跳过它 (OKF v0.3 §3.2)。这样复制出来的页面也没有 `type`，“type 必填”这项检查不需要任何特殊规则就能发现它。官方验证器也会对这样的文件发出警告 (“不是概念”)；我们在同一份测试副本上删掉 `type` 那一行时看到了这一点。但代价转移到了别处：模板要在“有意不作为概念的 Markdown 文件”清单里占一项，并写明理由 (见[排除要有理由](../adopt/exclusions-need-reasons.md))；模板也不能再向写作者展示完整的 frontmatter 块长什么样。我们选择让模板保持为概念，另加目录规则。
+也可以让模板完全不带 `type`。没有非空 `type` 的文件不是概念，读取方会跳过它 (OKF v0.3 §3.2)。这样复制出来的页面也没有 `type`，“type 必填”这项检查不需要任何特殊规则就能发现它。官方验证器也会对这样的文件发出警告 (“不是概念”)；我们在同一份测试副本上删掉 `type` 那一行时看到了这一点。但代价转移到了别处：模板要在“有意不作为概念的 Markdown 文件”清单里占一项，并写明理由 (见[排除要有理由](../adopt/exclusions-need-reasons.md))；模板也不能再向写作者展示完整的 frontmatter 块长什么样。我们选择让模板继续作为概念，另外加上目录规则。
 
 ## 代价
 
@@ -58,6 +58,6 @@ decisions/0042-cache-invalidation.md: a decision record has type Decision. Copie
 
 证据等级：实测 (`measured`)。我们用一项实验测量了这个漏洞，在决策记录的一份副本上做了一次：从模板复制、带着 `type: Template` 的记录，通过了官方验证器，没有任何发现；我们的检查工具则指出了要改的那一行。如果改为删掉 `type` 那一行，验证器会警告这个文件不是概念，我们的检查工具会说缺少 type。
 
-我们还搜索了一个小团队维护的一个仓库的版本历史。除模板外，从来没有哪个页面带过 `type: Template`；自模板设定 type 以来，新增的记录约有 35 条。这个数字说明没有错误的 type 被提交，但说明不了这项检查防住了多少次，因为检查从一开始就在，而它在提交前的运行没有记录。
+我们还搜索了一个仓库的版本历史，这个仓库由一个小团队维护。除模板外，从来没有哪个页面带过 `type: Template`；模板设定 type 以来，新增的记录约有 35 条。这个数字说明没有人提交过错误的 type，但说明不了这项检查防住了多少次，因为检查从一开始就在，它在提交前运行时也不留记录。
 
 如果你的 bundle 里已经有模板，可以在模板文件以外搜索 `type: Template`，搜到的数量，就是本页所讲的问题在你那里的规模。

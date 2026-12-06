@@ -15,7 +15,7 @@ x-okfbp-source-sha256: "e9e280fbc97c671fd2bf8649331a00dc7de68db20ded0b538eb013d0
 
 ## Qué ocurrió
 
-Mientras se movían servicios de una máquina a otra, se colaron tres errores de configuración seguidos. En cada caso, cierto estado se guardaba en una máquina y el proceso que lo leía se ejecutaba ya en otra, y nadie podía ver ambos lados en un solo lugar: se leyó un registro desactualizado, un marcador no se podía leer desde la máquina nueva, una lista de permitidos no se actualizó.
+Mientras se movían servicios de una máquina a otra, se colaron tres errores de configuración seguidos. En cada caso, cierto estado se guardaba en una máquina y el proceso que lo leía se ejecutaba ya en otra, y nadie podía ver ambos lados en un solo lugar: un proceso leyó un registro desactualizado, un marcador no podía leerse desde la máquina nueva y una lista de permitidos se quedó sin actualizar.
 
 Respondimos con un bundle de registros de diseño que indica dónde se guarda cada parte del estado y quién la lee, más una lista de verificación para los cambios de configuración. Cada elemento de la lista lleva un ejemplo, y cada ejemplo es uno de los fallos reales.
 
@@ -30,7 +30,7 @@ Ahora elegimos el medio para cualquier regla nueva en este orden, y solo bajamos
 3. **Pruebas**.
 4. **Texto**: una regla en un documento.
 
-Elegir el texto exige una nota de una línea que diga por qué no encajaban las opciones anteriores.
+Quien elige el texto tiene que añadir una nota de una línea que explique por qué no encajaba ninguna de las opciones anteriores.
 
 Para el formato OKF en sí, un checker propio se ejecuta en dos lugares:
 
@@ -62,7 +62,7 @@ docs-format:
   fail_on: nonzero_exit
 ```
 
-El texto no desapareció. Pasó a una página corta cuyo propósito es consultarla cuando el checker detiene un cambio: qué significa cada mensaje y cómo escribir la corrección.
+El texto no desapareció. Ahora vive en una página corta, pensada para consultarla cuando el checker detiene un cambio, que explica qué significa cada mensaje y cómo escribir la corrección.
 
 ## Qué cuesta y cuándo no conviene hacerlo
 
@@ -72,10 +72,10 @@ El texto no desapareció. Pasó a una página corta cuyo propósito es consultar
 
 Si el bundle tiene una docena de páginas y un solo autor, una regla escrita y una mirada periódica salen más baratas que un checker.
 
-Conviene anotar qué exige y qué no exige la especificación. Un archivo `.md` sin frontmatter o sin `type` no es un concepto y se omite; no afecta a la conformidad ([OKF v0.3 §3.2, §11](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). «Toda página debe ser un concepto» es una regla propia, no de la especificación. Por eso hace falta un checker propio.
+Conviene tener claro qué exige la especificación y qué no. Un archivo `.md` sin frontmatter o sin `type` no es un concepto y se omite; no afecta a la conformidad ([OKF v0.3 §3.2, §11](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). «Toda página debe ser un concepto» es una regla propia, no de la especificación. Por eso hace falta un checker propio.
 
 ## Cómo lo sabemos
 
 Nos ocurrió: los tres fallos son reales, y también lo es el paso a las comprobaciones automáticas. Desde entonces las comprobaciones han detenido cambios reales; un caso está descrito en [Los cambios sin sello actualizado dejaron la rama principal en rojo durante 2 horas y 39 minutos](unstamped-changes-break-main.md). No contamos los fallos antes y después, y nunca ejecutamos la lista de verificación sola para verla fallar, así que no podemos dar una tasa ni afirmar que el texto habría fallado.
 
-Esta parte se midió: si la comprobación de formato se sostiene una vez implantada. En los diez días posteriores a la migración de la última página antigua, se añadieron unas 200 páginas a nuestros bundles. Dos llegaron en un commit sin frontmatter, y en los dos casos un commit del mismo push, segundos después, lo añadió o eliminó el archivo; ninguna llegó sin `type`, y no queda ninguna sin frontmatter. No podemos compararlo con un periodo en el que solo existiera la regla escrita, porque la regla y la comprobación entraron a la vez. La afirmación central, que una regla escrita no se lee en el momento en que importa, sigue siendo una experiencia vivida. Para ver cómo el checker imprime la línea exacta que debe añadir un agente, véase [Que el checker imprima la línea exacta que hay que añadir](../agents/let-the-checker-write-the-line.md).
+Lo que sí medimos es si la comprobación de formato se mantiene una vez implantada. En los diez días posteriores a la migración de la última página antigua, se añadieron unas 200 páginas a nuestros bundles. Dos llegaron en un commit sin frontmatter, y en los dos casos otro commit del mismo push, segundos después, añadió el frontmatter o eliminó el archivo; ninguna llegó sin `type`, y no queda ninguna sin frontmatter. No podemos compararlo con un periodo en el que solo existiera la regla escrita, porque la regla y la comprobación entraron a la vez. La afirmación central, que una regla escrita no se lee en el momento en que importa, sigue siendo una experiencia vivida. Para ver cómo el checker imprime la línea exacta que debe añadir un agente, véase [Que el checker imprima la línea exacta que hay que añadir](../agents/let-the-checker-write-the-line.md).

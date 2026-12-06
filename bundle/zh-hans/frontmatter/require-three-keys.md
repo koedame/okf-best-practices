@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: 除了 type，还要求 title 和 description
-description: 规范只要求 type，但 index 的每一行由 title 和 description 组成。在自己的 bundle 里把这三个键都设为必需，拒绝缺键的页面，并针对每种出错情形给出不同的提示。
+description: 规范只要求 type，可 index 的每一行要用到 title 和 description。在自己的 bundle 里把这三个键都定为必填，缺键的页面一律拒绝，每种出错情形各给一条不同的提示。
 tags: [frontmatter, index, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "616278e38646a87125271247f1619c91e557efbe2e15099a4e74dc21
 
 # 除了 type，还要求 title 和 description
 
-[规范](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)只要求 `type` 这一个 frontmatter 键。我们要求三个：`type`、`title` 和 `description`，因为我们想要的 index 正是由标题和描述组成的。这是我们自己选定并强制执行的规则，不是测量的结果。
+[规范](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)只要求 `type` 这一个 frontmatter 键。我们要求三个：`type`、`title` 和 `description`，因为我们想看的 index 就是由标题和描述组成的。这条规则是我们自己定下、自己执行的，不是测量得出的结论。
 
 ## 规范的规定
 
@@ -47,7 +47,7 @@ how-to/purge-cache.md: frontmatter is missing description
 
 没有 frontmatter 的页面要补上整个块；有 frontmatter 但缺 `type` 的页面只需补一行；YAML 解析失败的页面要先修语法，因为规范要求 frontmatter 能解析为 YAML 1.2 映射 (OKF v0.3 §4)。如果一律报“frontmatter 无效”，写作者就会找错地方。
 
-我们用五种方式弄坏同一个页面，每种都在一份单独的 bundle 副本上进行，然后分别运行我们的检查工具和官方验证器：
+我们把同一个页面用五种方式弄坏，每种各用一份 bundle 副本，再分别运行我们的检查工具和官方验证器：
 
 | 弄坏的方式 | 官方验证器 | 我们的检查工具 |
 |---|---|---|
@@ -57,13 +57,13 @@ how-to/purge-cache.md: frontmatter is missing description
 | 删掉 `description` | 无 | frontmatter 缺少 description |
 | 删掉 `title` | 无 | frontmatter 缺少 title |
 
-按规范来说，验证器是对的：后两个页面是符合规范的。但它对前两种情形给出同样的提示，而一种要补整个块，另一种只需补一行。检查工具的测试按这几种情形命名，所以测试本身也是这条规则的规范，见[测试名称就是规范](../checks/test-names-as-specification.md)。
+按规范，验证器没有错：后两个页面确实符合规范。可是前两种情形一种要补整个块，一种只需补一行，验证器给的却是同一条提示。检查工具的测试就按这几种情形命名，所以测试同时也是这条规则的规范，见[测试名称就是规范](../checks/test-names-as-specification.md)。
 
 有些 Markdown 文件本来就不是概念，也应该保持这样，例如 `README.md` 和给智能体看的指令文件。规范允许这类文件不带 `type` 留在 bundle 里 (OKF v0.3 §3.2)。我们把它们列进一张排除表，每个文件都写明理由。这样检查工具跳过它们是有意为之，而不是碰巧，见[排除要有理由](../adopt/exclusions-need-reasons.md)。
 
 ## 代价与不适用的场景
 
-主要的代价在描述上。每个页面都需要一句由人读完页面后写下的话。我们迁移约 360 个现有页面时，就是逐页写的，见[每个描述都在读完页面之后再写](write-descriptions-by-reading.md)。
+主要的代价是写描述。每个页面都要有人读完后为它写一句话。我们迁移约 360 个现有页面时，就是一页一页写的，见[读完页面再写描述](write-descriptions-by-reading.md)。
 
 这是给生产者的规则。只用在你写的 bundle 上，不要用在你读的 bundle 上：消费者不得因为缺少某个可选键而拒绝概念 (OKF v0.3 §11)。如果你的工具要读别人的 bundle，缺 `title` 时就退回用文件名，缺 `description` 时就留空。
 
@@ -71,6 +71,6 @@ how-to/purge-cache.md: frontmatter is missing description
 
 ## 证据
 
-证据等级：推论 (`reasoned`)。这条规则是从规范的 index 格式 (OKF v0.3 §8) 推出来的，由一项检查强制执行。我们没有测量要求写描述以后，人或智能体找到页面是否更快。在一次相关的测试中，把页面改成 OKF 的形式，并没有让 LLM 智能体多答对问题，见[结构没有提高准确率](../agents/structure-did-not-raise-accuracy.md)。这条规则带来的，是一份收录了每个页面、每个页面都附有一句描述的 index。
+证据等级：推论 (`reasoned`)。这条规则是从规范的 index 格式 (OKF v0.3 §8) 推出来的，由一项检查强制执行。我们没有测量要求写描述以后，人或智能体找到页面是否更快。在一次相关的测试中，把页面改成 OKF 的形式，并没有让 LLM 智能体多答对问题，见[结构没有提高准确率](../agents/structure-did-not-raise-accuracy.md)。这条规则给我们带来的是这样一份 index：每个页面都在里面，而且各附一句描述。
 
-这一点我们统计过。在我们受检查的 bundle 中，约 1,700 个概念页面全部带有 title 和 description，指向它们的约 1,700 行 index 也全部带有描述。其中 96% 的行与页面的 description 一字不差；另外 4% 在写入 index 时做了缩短或改写，所以即使这个键是必需的，index 的行也可能与页面渐渐对不上。我们没有找到可供对比的、不执行这条规则的大型 bundle：我们用的可追溯性工具也要求这两个键，所以它的页面同样带有这两个键。上面五种失败的提示，来自在副本上的一次运行。
+这一点我们统计过。在我们受检查的 bundle 中，约 1,700 个概念页面全部带有 title 和 description，指向它们的约 1,700 行 index 也全部带有描述。其中 96% 的行与页面的 description 一字不差；另外 4% 在写入 index 时做了缩短或改写，所以即使这个键是必需的，index 的行也可能与页面渐渐对不上。我们没找到不执行这条规则、又能拿来对比的大型 bundle：我们用的可追溯性工具也要求这两个键，所以它的页面同样带有这两个键。上面五种出错情形的提示，是在副本上运行一次得到的。

@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "c4b8565e4cae73eaa385f71d46954dce6cbcce335334b7465ba08e81
 
 # Para las preguntas que la búsqueda ya resuelve, la estructura de OKF no ayudó
 
-Dimos a un agente basado en un modelo de lenguaje grande (LLM) las mismas 24 preguntas sobre los mismos documentos en tres formas. Las tres acertaron 23 de 24. Los documentos con forma OKF tampoco redujeron las llamadas a herramientas ni los tokens. Cuando un agente puede encontrar una respuesta buscando una palabra distintiva, la estructura tiene poco que aportar.
+Dimos a un agente basado en un modelo de lenguaje grande (LLM) las mismas 24 preguntas sobre los mismos documentos en tres formas. Con las tres acertó 23 de 24. Los documentos con forma OKF tampoco redujeron las llamadas a herramientas ni los tokens. Cuando un agente puede encontrar una respuesta buscando una palabra distintiva, la estructura tiene poco que aportar.
 
 Se trata de una sola ejecución de un equipo pequeño, sobre un solo conjunto de documentos. Los números pueden ser distintos en otros casos, y los límites que se indican más abajo importan tanto como el resultado.
 
@@ -53,11 +53,11 @@ La forma OKF fue la que más tokens consumió y las llamadas a herramientas fuer
 
 Cada pregunta nombraba algo distintivo: un script, un ajuste, un archivo. Un agente que busca esa palabra en los archivos llega a la página correcta en uno o dos pasos, sea cual sea la forma de la página. Un índice, un tipo o un enlace ayudan a un agente que no sabe qué palabra buscar, o que necesita una lista. Estas preguntas no necesitaban ninguna de las dos cosas.
 
-Así que este resultado se refiere a un solo tipo de pregunta. No demuestra que la estructura sea inútil. Demuestra que la estructura no ayuda con las preguntas que la búsqueda ya resuelve.
+Así que este resultado se refiere a un solo tipo de pregunta. No demuestra que la estructura sea inútil, sino que no ayuda con las preguntas que la búsqueda ya resuelve.
 
 ## Dónde encaja OKF
 
-OKF justifica su costo en otro tipo de preguntas: «¿qué tenemos sobre esto?», «¿cuáles de estas páginas están vigentes?», «¿quién comprobó esto por última vez y cuándo?». Estas necesitan un índice (OKF v0.3 §8), un `status` (OKF v0.3 §5.4) y registros `verified` (OKF v0.3 §5.2). Nuestra prueba no hizo ninguna de ellas.
+OKF justifica su costo en otro tipo de preguntas: «¿qué tenemos sobre esto?», «¿cuáles de estas páginas están vigentes?», «¿quién comprobó esto por última vez y cuándo?». Para responderlas hacen falta un índice (OKF v0.3 §8), un `status` (OKF v0.3 §5.4) y registros `verified` (OKF v0.3 §5.2). Nuestra prueba no hizo ninguna de ellas.
 
 Tras esta prueba descartamos OKF, pero en menos de una semana lo adoptamos por otras razones: la misma forma en todas las páginas, un índice que muestra lo que existe y la posibilidad de que lo lean herramientas externas de OKF. No lo adoptamos por la exactitud de las respuestas, y dejamos la detección de contenido desactualizado fuera del formato. Esa historia está en [medir antes de adoptar](../adopt/measure-before-you-adopt.md).
 

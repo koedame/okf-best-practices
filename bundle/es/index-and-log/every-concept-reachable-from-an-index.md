@@ -15,11 +15,11 @@ Un lector que empieza en el `index.md` raíz de un bundle solo ve las páginas a
 
 ## Qué deja la especificación a criterio de cada equipo
 
-La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) deja los índices como opcionales. Un `index.md` PUEDE estar en cualquier nivel del bundle, y un productor puede generarlo (OKF v0.3 §8). Un consumidor NO DEBE rechazar un bundle porque falte un `index.md`, y puede construir uno por su cuenta (OKF v0.3 §8, §11). Por tanto, la accesibilidad no es una regla de conformidad. Es una regla que se añade porque los lectores, personas y agentes, empiezan por el índice.
+La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) deja los índices como opcionales. Un `index.md` PUEDE estar en cualquier nivel del bundle, y un productor puede generarlo (OKF v0.3 §8). Un consumidor NO DEBE rechazar un bundle porque falte un `index.md`, y puede construir uno por su cuenta (OKF v0.3 §8, §11). Por tanto, la accesibilidad no es una regla de conformidad, sino una que se añade porque los lectores, personas y agentes, empiezan por el índice.
 
 ## Qué ocurrió
 
-Muchas de nuestras páginas las escriben o las editan agentes de programación. Los errores que seguían apareciendo eran pequeños y mecánicos: una página nueva sin ninguna línea en ningún índice, un `type` fuera de nuestro vocabulario, una ruta relativa escrita desde el directorio equivocado. La regla estaba escrita («añadir la página al índice»). Las reglas escritas no siempre se leen en el momento en que importan, y una línea de índice ausente no rompe nada visible, así que nadie lo notaba hasta que alguien buscaba la página.
+Muchas de nuestras páginas las escriben o las editan agentes de programación. Los errores que seguían apareciendo eran pequeños y mecánicos: una página nueva sin ninguna línea en ningún índice, un `type` fuera de nuestro vocabulario, una ruta relativa escrita desde el directorio equivocado. La regla estaba escrita («añadir la página al índice»), pero las reglas escritas no siempre se leen en el momento en que importan, y una línea de índice ausente no rompe nada visible, así que nadie lo notaba hasta que alguien buscaba la página.
 
 Antes de la comprobación, nuestras guías prácticas no tenían archivo de índice. El punto de entrada era una tabla de referencia en las instrucciones que se cargan siempre. De unas 150 guías prácticas, unas 60 figuraban en esa tabla, y 5 (el 3 %) no figuraban en ningún otro archivo. Esas 5 solo se podían encontrar buscándolas.
 
@@ -54,7 +54,7 @@ La misma comprobación falla ante los demás problemas de índice que vimos:
 - un `index.md` raíz sin `okf_version`, que la especificación dice que los productores DEBERÍAN incluir (OKF v0.3 §8.1)
 - un `index.md` por debajo de la raíz que tiene frontmatter, que la especificación reserva para la raíz (OKF v0.3 §8)
 
-Desde que empezó la comprobación, se han añadido a mano unas 100 páginas a los bundles comprobados, en unos 85 commits. Otro lote de unas 130 páginas generadas llegó en un solo commit; lo contamos aparte.
+Desde que existe la comprobación, hemos añadido a mano unas 100 páginas a los bundles comprobados, en unos 85 commits. Otro lote, de unas 130 páginas generadas, llegó en un solo commit; lo contamos aparte.
 
 - 95 de las páginas añadidas a mano (el 98 %) quedaron enlazadas desde un índice en el mismo commit que las añadió, todas desde el índice más cercano, como pide la comprobación.
 - Las otras 2 quedaron enlazadas en el commit siguiente, menos de un minuto después.
@@ -62,7 +62,7 @@ Desde que empezó la comprobación, se han añadido a mano unas 100 páginas a l
 
 Hoy la comprobación no informa de ninguna página inaccesible en ningún bundle comprobado.
 
-La regla que siguen quienes escriben cuando la comprobación los detiene es una tabla con los mismos mensajes y las mismas correcciones, de modo que la comprobación y el texto nunca discrepan. Véanse [dejar que el checker imprima la línea exacta que hay que añadir](../agents/let-the-checker-write-the-line.md) y [hacer cumplir el formato con comprobaciones, no con una regla escrita](../checks/enforce-with-checks-not-prose.md).
+Cuando la comprobación detiene a quien escribe, la regla que sigue es una tabla con los mismos mensajes y las mismas correcciones, así que la comprobación y el texto nunca discrepan. Véanse [dejar que el checker imprima la línea exacta que hay que añadir](../agents/let-the-checker-write-the-line.md) y [hacer cumplir el formato con comprobaciones, no con una regla escrita](../checks/enforce-with-checks-not-prose.md).
 
 ## Qué cuesta y cuándo no conviene hacerlo
 

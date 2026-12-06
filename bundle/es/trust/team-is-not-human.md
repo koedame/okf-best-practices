@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "48b25b0d4a8310804d0df4063825c2d4164eb8d222706f506afc8c5b
 
 # Un actor team nunca es una revisión humana, así que conviene elegir antes los nombres de actor
 
-Quién firma `generated` y `verified` decide hasta dónde puede llegar el nivel de confianza de una página. Un actor `team:` no nombra a una persona, así que nunca hace que una página esté revisada por una persona. Conviene elegir los nombres de actor con cuidado y antes de que la primera página los lleve.
+Hasta dónde puede llegar el nivel de confianza de una página depende de quién firme `generated` y `verified`. Un actor `team:` no nombra a una persona, así que nunca hace que una página esté revisada por una persona. Conviene elegir los nombres de actor con cuidado y antes de que la primera página los lleve.
 
 ## Qué dice la especificación
 

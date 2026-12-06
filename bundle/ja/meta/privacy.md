@@ -17,7 +17,7 @@ x-okfbp-source-sha256: "7652724d544b391d8d79cf1908ae978c4e96c1ed55f8915fa134161d
 
 ## ホスティング
 
-このサイトは [Cloudflare](https://www.cloudflare.com/) が配信しています。ページを届けるために Cloudflare はリクエストを受け取ります。リクエストには、IP アドレス、ページのアドレス、ブラウザが送るブラウザ自身の情報が含まれます。Cloudflare はこれらのリクエストのアクセスログを保持し、[Cloudflare のプライバシーポリシー](https://www.cloudflare.com/privacypolicy/)に従って扱います。
+このサイトは [Cloudflare](https://www.cloudflare.com/) が配信しています。ページを届けるために Cloudflare はリクエストを受け取ります。リクエストには、IP アドレス、ページのアドレス、ブラウザが自分について送る情報が含まれます。Cloudflare はこれらのリクエストのアクセスログを保持し、[Cloudflare のプライバシーポリシー](https://www.cloudflare.com/privacypolicy/)に従って扱います。
 
 `/mcp` の MCP エンドポイント（プログラムからこのガイドを読むための入口）には、同じく Cloudflare 上で動く小さなプログラムが応答します。1 つのクライアントからの呼び出し回数を制限するため、Cloudflare のレート制限で IP アドレスごとにリクエストを数えます。この回数は Cloudflare が保持し、このガイドの保守者は保持しません。エンドポイントは、問い合わせの内容を保存しません。
 

@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "f70ede3ea56d058cf759aaddd5398a95dcce06429ca9f5d41383f310
 
 # Las personas juzgaron mediante decisiones sobre preguntas abiertas, no mediante revisiones
 
-Cuando contamos los bundles de trazabilidad de unos 20 proyectos, las personas no habían revisado ninguno de sus documentos. Aun así les habían dado forma, decidiendo las preguntas abiertas que planteaban los agentes. Si es así como el criterio humano llega al bundle, conviene diseñar para ello: escribir preguntas que una persona pueda responder, registrar la respuesta donde la herramienta pueda leerla y vigilar la cola de preguntas con tanta atención como la cola de revisiones.
+Cuando contamos los bundles de trazabilidad de unos 20 proyectos, las personas no habían revisado ninguno de sus documentos. Aun así, les habían dado forma al decidir las preguntas abiertas que planteaban los agentes. Si es por ahí por donde el criterio humano llega al bundle, conviene diseñar pensando en ello: escribir preguntas que una persona pueda responder, registrar la respuesta donde la herramienta pueda leerla y vigilar la cola de preguntas con tanta atención como la cola de revisiones.
 
 ## Qué ocurrió
 
@@ -29,13 +29,13 @@ Cuando contamos los bundles de trazabilidad de unos 20 proyectos, las personas n
 
 **Una decisión escrita solo en prosa no contó.** En otro bundle, una pregunta tiene una sección «Decisión» en su cuerpo, pero ningún campo de decisión en su frontmatter. La herramienta sigue contando esa pregunta como abierta.
 
-**La herramienta decía que nada estaba listo, y el trabajo siguió.** En el bundle más grande, todos los documentos eran borradores y ninguno estaba revisado. La pantalla de estado de la herramienta indicaba 0 elementos listos para empezar y 422 en espera. Aun así, el bundle recibió unos 180 commits en 9 días, porque su configuración no bloquea nada. Un comentario en esa configuración dice que dónde bloquear se decidirá más adelante con el responsable.
+**La herramienta decía que nada estaba listo, y el trabajo siguió.** En el bundle más grande, todos los documentos eran borradores y ninguno estaba revisado. La pantalla de estado de la herramienta indicaba 0 elementos listos para empezar y 422 en espera. Aun así, el bundle recibió unos 180 commits en 9 días, porque su configuración no bloquea nada. Un comentario en esa configuración dice que más adelante se decidirá con el responsable dónde bloquear.
 
 ## Qué hicimos
 
-**Repartir los hallazgos de las revisiones de agentes según quién puede decidir.** En el bundle de unos 90 documentos, una ronda de revisión de agentes leyó 389 pares de documentos y planteó 96 hallazgos. Los agentes corrigieron los 44 de nivel de diseño. Los 52 que afectaban a requisitos pasaron, en cambio, a 8 preguntas abiertas para el responsable. Cada registro de revisión dice, en su propio texto, que es una revisión de un agente y que no cuenta como revisión humana. En 12 rondas de este tipo, los registros contienen 537 elementos.
+**Repartir los hallazgos de las revisiones de agentes según quién puede decidir.** En el bundle de unos 90 documentos, una ronda de revisión de agentes leyó 389 pares de documentos y planteó 96 hallazgos. Los agentes corrigieron los 44 de nivel de diseño. Los 52 que afectaban a requisitos, en cambio, se agruparon en 8 preguntas abiertas para el responsable. Cada registro de revisión dice, en su propio texto, que es una revisión de un agente y que no cuenta como revisión humana. En 12 rondas de este tipo, los registros contienen 537 elementos.
 
-**Escribir preguntas que una persona pueda responder rápido.** Cada pregunta nombra las opciones y la recomendada, así que decidir lleva una frase.
+**Escribir preguntas que una persona pueda responder rápido.** Cada pregunta nombra las opciones y cuál se recomienda, así que basta una frase para decidir.
 
 **Registrar la decisión en un campo que la herramienta lee.** Nuestra herramienta de trazabilidad cuenta una pregunta como decidida solo cuando la decisión está en su frontmatter:
 
@@ -51,7 +51,7 @@ x-acme-decided:
 ---
 ```
 
-Cuando el responsable deja la elección a un agente, el bundle de unos 210 documentos escribe al agente como quien decide, para que el registro no afirme que eligió una persona:
+Cuando el responsable deja la elección a un agente, el bundle de unos 210 documentos registra al agente como autor de la decisión, para que el registro no afirme que eligió una persona:
 
 ```yaml
 x-acme-decided:
@@ -59,7 +59,7 @@ x-acme-decided:
   at: "<date-time of the decision>"
 ```
 
-**Todavía sin resolver.** La decisión escrita solo en prosa sigue contándose como abierta. La advertencia de la ráfaga sigue sin respuesta. Las 14 preguntas sin decidir siguen esperando. Las presentamos tal como están.
+**Todavía sin resolver.** La decisión escrita solo en prosa se sigue contando como abierta, nadie ha respondido a la advertencia de la ráfaga y las 14 preguntas sin decidir siguen esperando. Lo contamos tal como está.
 
 ## Qué cuesta y cuándo no conviene hacerlo
 

@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "58f75673f5f24d9eb2df3935f53d895a44b4189d8818311db760ed10
 
 # OKF nos dio una forma uniforme y un índice legible, no mejor detección ni mejores respuestas
 
-Lo que obtuvimos de OKF fue una forma uniforme y un índice que dice qué existe. Lo que no obtuvimos fue una mejor detección de páginas desactualizadas ni respuestas más correctas de un agente LLM. Por página, los costos fueron pequeños; en conjunto, se notaron.
+OKF nos dio una forma uniforme y un índice que dice qué existe. No nos dio una mejor detección de páginas desactualizadas ni respuestas más correctas de un agente LLM. Por página, los costos fueron pequeños; en conjunto, se notaron.
 
 Nivel de evidencia: `experienced`. Le ocurrió a un equipo pequeño con unos 3000 archivos Markdown repartidos en varios [bundles](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md). Algunas partes se midieron, y esas cifras indican qué se midió y sobre qué volumen. Las cifras de otros equipos pueden diferir.
 

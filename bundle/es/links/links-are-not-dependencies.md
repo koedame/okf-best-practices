@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "e4a987dae07c976b6db70cf5eaa77c3bb53dab5fd9063cf44fa84030
 
 # Los enlaces no son dependencias
 
-Un enlace le dice a quien lee adónde ir a continuación. No le dice a una herramienta que la página que enlaza queda desactualizada cuando cambia el destino. Cuando dejamos que el aviso de contenido desactualizado se propagara por los enlaces, estos añadieron unas 14 veces más advertencias que las que teníamos sin ellos, y apenas detectaron nada nuevo.
+Un enlace indica a quien lee adónde ir a continuación, pero no indica a una herramienta que la página de origen se queda desactualizada cuando cambia el destino. Cuando dejamos que el aviso de contenido desactualizado se propagara por los enlaces, estos añadieron unas 14 veces más advertencias que las que teníamos sin ellos, y apenas detectaron nada nuevo.
 
 ## Qué ocurrió
 
@@ -35,9 +35,9 @@ La referencia también tenía ruido. Leímos una muestra aleatoria de 40 adverte
 
 ### Un bundle que hizo lo contrario
 
-Otro bundle de proyecto tomó la decisión contraria, y el costo apareció en forma de advertencias que nadie leyó. Cuando copió un conjunto de documentos de reglas desde otro repositorio, convirtió las menciones entre los documentos copiados en enlaces de dependencia con tipo: unos 280. Su herramienta marca para una nueva comprobación cada enlace que depende de un documento cuando ese documento cambia. Los enlaces se concentraron en unas pocas páginas centrales: hay 107 documentos de los que depende algún otro, y de los más solicitados dependen 12, 10 y 9 documentos.
+En otro bundle de proyecto se tomó la decisión contraria, y el costo fueron advertencias que nadie leyó. Al copiar un conjunto de documentos de reglas desde otro repositorio, las menciones entre los documentos copiados se convirtieron en enlaces de dependencia con tipo: unos 280. Su herramienta marca para una nueva comprobación cada enlace que depende de un documento cuando ese documento cambia. Los enlaces se concentraron en unas pocas páginas centrales: hay 107 documentos de los que depende algún otro, y de los más solicitados dependen 12, 10 y 9 documentos.
 
-En dos días, algunos de esos documentos centrales se corrigieron para que coincidieran con cómo se trabajaba de verdad. Cada corrección marcó sus enlaces descendentes. 36 enlaces quedaron a la espera de una nueva comprobación, la mayoría de tres documentos (11, 7 y 6 enlaces). Cuando contamos, de 6 a 7 días después, no se había mirado ninguno de los 36. El bundle había rebajado estas advertencias a información y no se bloquea con ninguna comprobación, así que nada obligaba a nadie a leerlas. No comprobamos cuántos de los 36 necesitaban una corrección.
+En dos días, algunos de esos documentos centrales se corrigieron para que coincidieran con cómo se trabajaba de verdad. Cada corrección marcó sus enlaces descendentes, y quedaron 36 enlaces a la espera de una nueva comprobación, la mayoría de tres documentos (11, 7 y 6 enlaces). Cuando contamos, de 6 a 7 días después, no se había mirado ninguno de los 36. En ese bundle, estas advertencias se habían rebajado a información y ninguna comprobación bloquea el trabajo, así que nada obligaba a nadie a leerlas. No comprobamos cuántos de los 36 necesitaban una corrección.
 
 ## Qué hicimos
 
@@ -58,7 +58,7 @@ sources:
 The runner takes four jobs at a time. See [How jobs are queued](../concepts/job-queue.md) for the order.
 ```
 
-El enlace a `job-queue.md` sigue siendo un enlace. Solo `runner.yaml` puede dejar desactualizada esta página. Una fuente externa al bundle se escribe como URL completa: un valor que se resuelve fuera de la raíz del bundle es externo, y los consumidores no deben leerlo como un archivo local (OKF v0.3 §6).
+El enlace a `job-queue.md` sigue siendo un simple enlace: lo único que puede dejar desactualizada esta página es `runner.yaml`. Una fuente externa al bundle se escribe como URL completa: un valor que se resuelve fuera de la raíz del bundle es externo, y los consumidores no deben leerlo como un archivo local (OKF v0.3 §6).
 
 El detector sigue la misma división:
 
@@ -84,6 +84,6 @@ Cuando un documento depende realmente de otro, nuestra herramienta de trazabilid
 
 Nivel de evidencia: `measured`, en una sola medición sobre nuestro propio historial: una reproducción de unos 2200 commits a lo largo de unos cinco meses, unas 220 páginas, frente a unos 1400 pares de verdad fundamental. Las páginas seguían OKF v0.2 en aquel momento. El 10 % de precisión sale de leer una muestra de 40 advertencias.
 
-El bundle que convirtió las menciones en dependencias se contó una vez, a partir de sus registros de enlaces y de la salida de su checker, unos 12 días después de crearse. Eso da el número de nuevas comprobaciones abiertas y cuánto tiempo llevaban abiertas, no cuántas eran acertadas.
+El bundle en el que las menciones se convirtieron en dependencias lo contamos una vez, a partir de sus registros de enlaces y de la salida de su checker, unos 12 días después de crearse. Eso da el número de nuevas comprobaciones abiertas y cuánto tiempo llevaban abiertas, no cuántas eran acertadas.
 
 El multiplicador de cada equipo depende de cuántas páginas centrales tenga y de la frecuencia con que cambien. En un bundle sin páginas centrales el aumento puede ser mucho menor. La tendencia debería mantenerse: la propagación transitiva a través de enlaces sin tipo añade advertencias más deprisa que verdaderos positivos.

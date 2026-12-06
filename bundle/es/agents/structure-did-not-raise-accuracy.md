@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "9ce84024ac19058aa689060ec47df69173bf4558c463abb6cb31a1cc
 
 # Dar forma OKF a los documentos no aumentó la exactitud de las respuestas de un agente
 
-Esperábamos que los tipos, los enlaces y un índice ayudaran a un agente LLM a responder preguntas sobre nuestros sistemas. En nuestra prueba no fue así. El agente acertó 23 de 24 preguntas con nuestra documentación tal como estaba, y 23 de 24 con la misma documentación en forma OKF.
+Esperábamos que los tipos, los enlaces y un índice ayudaran a un agente LLM a responder preguntas sobre nuestros sistemas. En nuestra prueba no fue así: el agente acertó 23 de 24 preguntas con nuestra documentación tal como estaba, y 23 de 24 con la misma documentación en forma OKF.
 
 ## Qué ocurrió
 
@@ -48,7 +48,7 @@ Nuestro umbral para considerar que había mejora: la forma OKF debía acertar al
 
 ![Todas las condiciones respondieron correctamente 23 de 24 preguntas; la forma OKF fue la que más tokens usó.](accuracy-by-condition.svg)
 
-La pregunta que falló en todas las condiciones pedía el nombre de un argumento de línea de comandos que ninguna página documentaba. La respuesta estaba solo en el código. La estructura no puede ayudar con un conocimiento que no está escrito.
+La pregunta que falló en todas las condiciones pedía el nombre de un argumento de línea de comandos que ninguna página documentaba. La respuesta estaba solo en el código, y si un conocimiento no está escrito, ninguna estructura ayuda a encontrarlo.
 
 La forma OKF también tuvo un costo que el agente asumía en cada llamada. Uno de sus archivos de índice estaba en las instrucciones que nuestros agentes cargan al comienzo de cada llamada, y el texto cargado en cada llamada pasó de unos 65 KB a unos 90 KB (condición 1: unos 73 KB). Véase [Los índices en el contexto siempre cargado](../index-and-log/indexes-in-always-loaded-context.md).
 
@@ -58,7 +58,7 @@ No adoptamos OKF por la exactitud. Unos días después sí lo adoptamos, por otr
 
 ## Límites de este resultado
 
-Este resultado dice menos que «OKF no ayuda a los agentes». Lo que cubre:
+Este resultado no llega a decir que «OKF no ayuda a los agentes». Lo que cubre es esto:
 
 - **Preguntas que la búsqueda podía resolver.** Cada pregunta pedía un solo hecho, y una palabra distintiva de ella permitía encontrar la respuesta con grep. No se probaron las preguntas en las que la estructura podría importar más, como «¿qué tipos de documentos existen?», ni las que necesitan varias páginas. Véase [OKF y la búsqueda](../compare/okf-and-search.md).
 - **Una ejecución, un modelo, 24 preguntas.** Una diferencia de una o dos preguntas estaría dentro del ruido. La diferencia fue nula, así que la conclusión respecto a nuestro umbral no depende del ruido, pero podría existir un efecto menor.

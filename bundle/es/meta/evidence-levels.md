@@ -21,7 +21,7 @@ Cada práctica y cada trampa de esta guía indica en qué se basa con uno de cua
 | Previsto (`anticipated`) | Previmos el problema y lo evitamos. Como no llegó a producirse, no podemos demostrar cuánto habría costado. | «Esperábamos… así que…» |
 | Razonado (`reasoned`) | Lo deducimos de la especificación o de principios generales. | «La especificación dice… lo que implica…», con números de sección. |
 
-Los niveles van de más a menos respaldo en lo que nos ocurrió de verdad. Razonado no significa que lo que se dice de la especificación sea poco fiable: cada afirmación sobre la [especificación de OKF](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) cita su sección y se puede contrastar con el texto. Solo es un respaldo débil para predecir qué ocurrirá en la práctica.
+Los niveles están ordenados de más a menos respaldo en lo que de verdad nos ocurrió. Razonado no significa que lo que se dice de la especificación sea poco fiable: cada afirmación sobre la [especificación de OKF](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) cita su sección y se puede contrastar con el texto. Solo quiere decir que es un respaldo débil para predecir qué ocurrirá en la práctica.
 
 ## Dónde aparece la etiqueta
 
@@ -56,7 +56,7 @@ Las primeras líneas del cuerpo dicen lo mismo con palabras, para que el nivel n
 
 **Indicar lo que no se midió.** Si una comparación nunca se ejecutó, la página lo dice en lugar de insinuar un resultado. Por ejemplo, la página que compara OKF con la generación aumentada por recuperación sigue en `reasoned`: medimos una parte acotada, un índice frente a la recuperación por palabras clave, y no hemos medido la recuperación por embeddings, así que la página informa de esa parte y nombra lo que falta. Véase [OKF y RAG](../compare/okf-and-rag.md).
 
-**Cambiar la evidencia, no el nivel.** Un nivel solo sube cuando hay evidencia nueva que contar, y la página se reescribe para contarla.
+**Para subir de nivel hace falta evidencia nueva.** Un nivel solo sube cuando hay evidencia nueva que contar, y la página se reescribe para contarla.
 
 ## Páginas relacionadas
 

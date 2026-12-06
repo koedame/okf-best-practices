@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "8c48e9532779ada222de633f94b28b03e145a4415fd95a1a55bca006
 
 # Los números de versión escritos en el texto quedan desactualizados al actualizar
 
-Subir `okf_version` actualiza una sola clave. Las frases de otros lugares que nombran la versión no se actualizan con ella. Hay que encontrarlas en el mismo cambio.
+Al subir `okf_version` cambia una sola clave. Las frases que nombran la versión en otros lugares no cambian con ella, así que hay que buscarlas en el mismo cambio.
 
 ## Qué ocurrió
 
@@ -47,4 +47,4 @@ Para el proceso de actualización en general, véanse [Cuatro cambios importante
 
 Nivel de evidencia: `experienced`. Ocurrió una vez, en un bundle, durante una actualización de la v0.2 a la v0.3.
 
-Una parte sí está medida: lo que encuentra la búsqueda. Ejecutamos una vez la búsqueda de arriba sobre la prosa de todos los bundles que mantenemos, unas 3950 páginas, dejando fuera el frontmatter y los bloques de código. Encontró 30 menciones en 22 páginas. 26 nombraban la versión que declara el bundle. De las 4 que nombraban otra versión, 3 eran afirmaciones sobre el pasado que siguen siendo ciertas, como qué versión consideró una decisión anterior, y 1 era el número de versión de otra herramienta. Ninguna necesitó una edición. Por tanto, una coincidencia que difiere de `okf_version` es una frase que hay que leer, no una frase que se pueda cambiar automáticamente.
+Una parte sí está medida: lo que encuentra la búsqueda. Ejecutamos una vez la búsqueda de arriba sobre la prosa de todos los bundles que mantenemos, unas 3950 páginas, dejando fuera el frontmatter y los bloques de código. Encontró 30 menciones en 22 páginas, y 26 de ellas nombraban la versión que declara el bundle. De las 4 que nombraban otra versión, 3 eran afirmaciones sobre el pasado que siguen siendo ciertas, como qué versión consideró una decisión anterior, y 1 era el número de versión de otra herramienta. Ninguna necesitó una edición. Por tanto, una coincidencia que difiere de `okf_version` es una frase que hay que leer, no una frase que se pueda cambiar automáticamente.

@@ -1,7 +1,7 @@
 ---
 type: Practice
-title: 在已有的 frontmatter 之上添加 OKF 键
-description: 已经有工具在读页面的 frontmatter 时，把 type、title 和 description 加在顶部，已有的键一个也不动。由此产生的验证器提示照样接受，只有某个键与规范定义的键冲突时才改名。
+title: 往已有的 frontmatter 里加上 OKF 键
+description: 如果已经有工具在读页面的 frontmatter，就把 type、title 和 description 加在顶部，已有的键一个也不动。验证器因此报出的提示照单全收；只有某个键和规范定义的键重名时，才给它改名。
 tags: [frontmatter, migration, extensions]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
@@ -9,7 +9,7 @@ x-okfbp-translation-of: /frontmatter/add-keys-without-breaking-existing-ones.md
 x-okfbp-source-sha256: "f9be9a6be40e59a6d17b268e44aabc43662aff5919270b4031aa5f422ab4fb94"
 ---
 
-# 在已有的 frontmatter 之上添加 OKF 键
+# 往已有的 frontmatter 里加上 OKF 键
 
 已经带有 frontmatter 的页面，不必丢掉原有内容也能加入 bundle。我们在约 1,000 个现有页面的顶部加了三个键，其余一概没动，读取这些页面的脚本一行没改，照常工作。这两点我们都测量过：每张卡片都正好多了三行，一行也没少；脚本在改动前后的输出完全相同。
 
@@ -56,18 +56,18 @@ sources:
 
 官方验证器对这些卡片报了两类问题，都不是错误：
 
-- 约 1,000 条提示，针对没有 `x-` 前缀的键，每张卡片一条。规范说，生产者应当把自己的键命名为 `x-<producer>-<name>` (OKF v0.3 §4.1)。而我们的 `id`、`name` 等键在这个 bundle 出现之前就有了。
-- 约 1,500 条警告，针对 `sources`，分布在每一张卡片上。卡片用 `sources` 存放自己的参考资料列表，格式也是自己定的。规范同样定义了 `sources`，并要求每一项都带 `resource` (OKF v0.3 §5.1)。我们的条目把 URL 放在别的键下，所以被验证器标了出来。
+- 没有 `x-` 前缀的键引来约 1,000 条提示，每张卡片一条。规范说，生产者应当把自己的键命名为 `x-<producer>-<name>` (OKF v0.3 §4.1)。而我们的 `id`、`name` 等键在这个 bundle 出现之前就有了。
+- `sources` 引来约 1,500 条警告，每张卡片上都有。卡片用 `sources` 存放自己的参考资料列表，格式也是自己定的。规范同样定义了 `sources`，并要求每一项都带 `resource` (OKF v0.3 §5.1)。我们的条目把 URL 放在别的键下，所以验证器把它们标了出来。
 
 这两类我们都接受了。消费者不得拒绝未知的键 (OKF v0.3 §4.1, §11)，所以任何 OKF 工具仍然能读这些卡片，看不懂的部分跳过即可。改名则需要脚本和每张卡片同步修改，却没有哪个读者能因此受益。
 
-开始之前要先排查的，是第二类问题。把现有的键名和规范定义的键逐一对照：`type`、`title`、`description`、`resource`、`tags` (OKF v0.3 §4.1)，以及 `sources`、`generated`、`verified`、`status`、`stale_after`、`superseded_by` (OKF v0.3 §5)。一旦重名，OKF 消费者就会按 OKF 的含义解读你的值。`sources` 重名只是产生警告，`status` 重名则会改变行为：取值不在 `draft | stable | deprecated` 之内的，会被当作不稳定，从当前的知识中排除出去 (OKF v0.3 §5.4)。
+动手之前，要先排查第二类问题。把现有的键名和规范定义的键逐一对照：`type`、`title`、`description`、`resource`、`tags` (OKF v0.3 §4.1)，以及 `sources`、`generated`、`verified`、`status`、`stale_after`、`superseded_by` (OKF v0.3 §5)。一旦重名，OKF 消费者就会按 OKF 的含义解读你的值。`sources` 重名只是产生警告，`status` 重名则会改变行为：取值不在 `draft | stable | deprecated` 之内的，会被当作不稳定，从当前的知识中排除出去 (OKF v0.3 §5.4)。
 
 ## 代价与不适用的场景
 
-代价是验证器的输出变得嘈杂。一个目录就有约 2,500 条非错误的问题，真正的问题很难看出来。所以要把已知的那些从报告里过滤掉，或者按类别分开看。
+代价是验证器的输出很吵。光一个目录就有约 2,500 条不属于错误的问题，真正的问题很难看出来。所以要把已知的几类从报告里滤掉，或者按类别分开看。
 
-下列情况应当改名，而不是叠加：
+遇到下面的情况，应当改名，而不是叠加：
 
 - 某个现有的键与规范的键重名，而含义不同。
 - 读取这些键的工具很容易改。把工具的数据移进 `x-` 键，bundle 会更干净，见[把工具的数据放在扩展键里](../extensions/keep-tool-data-in-extension-keys.md)；前缀按[尽早选定前缀](../extensions/choose-your-prefix-early.md)的建议一次定好。

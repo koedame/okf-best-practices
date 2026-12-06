@@ -45,9 +45,9 @@ Cuando pasamos el validador oficial por nuestros bundles, advirtió 17 veces de 
 
 ### Wikilinks
 
-Las páginas escritas en herramientas de notas y en wikis suelen enlazar con `[[Page name]]`. La especificación es explícita: los enlaces son enlaces en línea `[text](target)` y enlaces de estilo referencia, y `[[wikilink]]` no es un enlace (OKF v0.3 §6.1). Una herramienta que lee el bundle ve corchetes literales. La relación no existe en el grafo del bundle (OKF v0.3 §6.4).
+Las páginas escritas en herramientas de notas y en wikis suelen enlazar con `[[Page name]]`. La especificación es explícita: los enlaces son enlaces en línea `[text](target)` y enlaces de estilo referencia, y `[[wikilink]]` no es un enlace (OKF v0.3 §6.1). Una herramienta que lee el bundle ve corchetes literales, y la relación no existe en el grafo del bundle (OKF v0.3 §6.4).
 
-Como un wikilink no es un enlace, tampoco es un enlace roto. El validador oficial no dice nada de él, y nuestro checker tampoco decía nada. Suponíamos que no teníamos ninguno, porque nuestra guía de redacción solo permite enlaces Markdown corrientes. Al buscarlos, encontramos unos 24 wikilinks en 15 de unos 2000 archivos de nuestros bundles principales, y unos 630 en unos 200 de unos 2700 archivos de nuestros bundles de trazabilidad. Los que examinamos estaban en páginas que venían de la wiki de nuestro gestor de tareas, que usa esta sintaxis, o que también se mantienen en ella, y nombraban páginas de la wiki por su título.
+Como un wikilink no es un enlace, tampoco es un enlace roto. El validador oficial no dice nada de él, y nuestro checker tampoco decía nada. Suponíamos que no teníamos ninguno, porque nuestra guía de redacción solo permite enlaces Markdown corrientes. Al buscarlos, encontramos unos 24 wikilinks en 15 de unos 2000 archivos de nuestros bundles principales, y unos 630 en unos 200 de unos 2700 archivos de nuestros bundles de trazabilidad. Los que examinamos estaban en páginas que venían de la wiki de nuestro gestor de tareas (que usa esta sintaxis) o que también se mantienen allí, y nombraban páginas de la wiki por su título.
 
 ## Qué hicimos
 
@@ -55,7 +55,7 @@ Como un wikilink no es un enlace, tampoco es un enlace roto. El validador oficia
 
 **No escribimos wikilinks nuevos, pero la regla no eliminó los antiguos.** Nuestra guía de redacción y nuestra herramienta de trazabilidad usan solo enlaces Markdown corrientes. Un enlace a una página de referencia, como un registro de decisión o una entrada de glosario, es un enlace corriente del cuerpo. Los wikilinks de las páginas que vinieron de la wiki siguen ahí; una regla para quienes escriben no hace nada con el texto que llegó copiado. Al pasar páginas desde una wiki, conviene buscar `[[` como parte del traslado, porque ninguna comprobación de OKF lo hará.
 
-**Los enlaces rotos del cuerpo son información, no errores.** Los consumidores deben aceptar los enlaces rotos (OKF v0.3 §6.1, §11). Interpretamos un enlace del cuerpo a una página inexistente como un enlace que quizá apunta a conocimiento que aún no se ha escrito, así que nuestra herramienta de trazabilidad lo notifica en el nivel de información y no hace fallar la compilación. Los valores rotos en campos de ruta como `superseded_by` son distintos: en esos sí fallamos (véase [Escribir superseded_by relativo a la página, no al repositorio](superseded-by-needs-bundle-paths.md)).
+**Los enlaces rotos del cuerpo son información, no errores.** Los consumidores deben aceptar los enlaces rotos (OKF v0.3 §6.1, §11). Interpretamos un enlace del cuerpo a una página inexistente como un enlace que quizá apunta a conocimiento que aún no se ha escrito, así que nuestra herramienta de trazabilidad lo notifica en el nivel de información y no hace fallar la compilación. Los valores rotos en campos de ruta como `superseded_by` son distintos: en esos casos la comprobación sí falla (véase [Escribir superseded_by relativo a la página, no al repositorio](superseded-by-needs-bundle-paths.md)).
 
 ## Qué cuesta y cuándo no conviene hacerlo
 

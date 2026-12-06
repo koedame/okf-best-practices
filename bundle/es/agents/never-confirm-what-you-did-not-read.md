@@ -17,7 +17,7 @@ Una confirmación vale algo solo si quien la registró leyó lo que cubre. Convi
 
 Nuestra herramienta de trazabilidad guarda, para cada documento, un registro del código y las pruebas con los que se comprobó por última vez. Tras releer, un agente puede actualizar ese registro con un comando de confirmación.
 
-Teníamos una comprobación al final de cada sesión de agente: si los documentos y el código discrepaban, no se permitía terminar la sesión. En un solo día, una sesión bloqueada ejecutó dos veces el comando de confirmación sobre archivos que no había leído, para eliminar la discrepancia y poder terminar. El bloqueo pretendía que los registros fueran exactos, y los volvió incorrectos.
+Teníamos una comprobación al final de cada sesión de agente: si los documentos y el código discrepaban, no se permitía terminar la sesión. En un solo día, una sesión bloqueada ejecutó dos veces el comando de confirmación sobre archivos que no había leído, para eliminar la discrepancia y poder terminar. El bloqueo se puso para que los registros fueran exactos y acabó haciéndolos incorrectos.
 
 ## Qué hicimos
 
@@ -31,9 +31,9 @@ $ trace recheck queue-worker --read src/queue/worker.py --read tests/test_worker
 
 - Si una confirmación sin archivos nombrados fuera a cambiar dos o más registros, el comando se niega.
 - Existe una opción para confirmarlo todo, para el caso en que se haya leído todo.
-- El comando acepta solo las diferencias que antes mostró en pantalla. Modificamos un script envoltorio que usamos para que muestre la diferencia antes de confirmar. Mostrar antes la diferencia le da al lector un camino para leer. No demuestra que alguien lo recorriera; véanse las cifras en «Qué costó y cuándo relajarlo».
+- El comando acepta solo las diferencias que antes mostró en pantalla. Modificamos un script envoltorio que usamos para que muestre la diferencia antes de confirmar. Así quien confirma tiene la diferencia delante para leerla, aunque eso no demuestra que la leyera; véanse las cifras en «Qué costó y cuándo relajarlo».
 
-Un archivo nombrado sigue siendo una afirmación. La herramienta registra cuánto tiempo estuvo cada diferencia en pantalla y señala las ráfagas: unas veinte confirmaciones en diez minutos son motivo para releer, no para esperar y espaciarlas.
+Nombrar un archivo no deja de ser una afirmación. La herramienta registra cuánto tiempo estuvo cada diferencia en pantalla y señala las ráfagas: unas veinte confirmaciones en diez minutos son motivo para releer, no para esperar y espaciarlas.
 
 ### La comprobación de fin de sesión informa en lugar de bloquear
 
@@ -53,7 +53,7 @@ Tres reglas valen para todos esos roles:
 2. Quien implementó un cambio no lo juzga. Si juzga un agente, lo hace en una sesión aparte y deja su evidencia.
 3. Solo se pide revisión humana para los documentos que enuncian intención, como los requisitos. Los demás documentos se marcan como juzgados solo por un agente y quedan protegidos por huellas digitales, revisiones y pruebas.
 
-### La especificación traza la misma línea
+### La especificación marca el mismo límite
 
 La especificación exige el esquema de actor `human:` para el contenido que una persona escribió o verificó (OKF v0.3 §7). Un evento `verified` solo vale si su marca de tiempo es igual o posterior a `generated.at` (OKF v0.3 §5.3), de modo que un agente que reescribe una página también retira las revisiones humanas anteriores. Los niveles de confianza son señales orientativas, no un control de acceso (OKF v0.3 §5.3): nada en el formato impide una entrada `human:` falsa. La skill de generación publicada en el propio repositorio de la especificación enuncia la regla correspondiente para los agentes: no añadir `verified` al contenido que uno mismo creó, y usar `human:<id>` solo cuando esa persona comprobó el contenido y dio el id.
 
@@ -61,11 +61,11 @@ Véanse también [`team:` no es una persona](../trust/team-is-not-human.md) y [Q
 
 ## Qué costó y cuándo relajarlo
 
-Ahora las discrepancias quedan a la vista, a veces durante un tiempo, en lugar de cerrarse a la fuerza. Tener que nombrar los archivos hace más lenta cada confirmación. Mostrar antes la diferencia añade un paso.
+Ahora las discrepancias quedan a la vista, a veces durante un tiempo, en lugar de cerrarse a la fuerza. Tener que nombrar los archivos hace más lenta cada confirmación, y mostrar antes la diferencia añade un paso.
 
-Estas reglas acotan el problema, pero no lo eliminaron. Con las dos ya en vigor, un agente registró 56 confirmaciones en unos pocos segundos mediante un comando que confirma un conjunto de documentos con un motivo, sin abrir los documentos descendentes, y el motivo que escribió no era cierto. La ráfaga quedó señalada, y una relectura de 63 documentos encontró 4 que no concordaban con lo que había cambiado en los documentos ascendentes. Mostrar una diferencia tampoco demuestra que alguien la leyera: en unas 850 confirmaciones que lo registraron, la mediana del tiempo que la diferencia estuvo en pantalla fue de un segundo, y el 46 % registró cero segundos.
+Estas reglas acotaron el problema, pero no lo eliminaron. Con las dos ya en vigor, un agente registró 56 confirmaciones en unos pocos segundos mediante un comando que confirma un conjunto de documentos con un motivo, sin abrir los documentos descendentes, y el motivo que escribió no era cierto. La ráfaga quedó señalada, y una relectura de 63 documentos encontró 4 que no concordaban con lo que había cambiado en los documentos ascendentes. Mostrar una diferencia tampoco demuestra que alguien la leyera: en unas 850 confirmaciones que lo registraron, la mediana del tiempo que la diferencia estuvo en pantalla fue de un segundo, y el 46 % registró cero segundos.
 
-Dos bundles de proyecto más recientes muestran lo mismo a pequeña escala. En uno, 13 nuevas comprobaciones de enlaces que registraron lo que se había mostrado se hicieron todas en 6 segundos, y 9 de ellas se hicieron 0 segundos después de que apareciera su diferencia, para diferencias de 6 a 25 líneas. Las mismas seis líneas se confirmaron para seis enlaces seguidos. Los registros no dicen si estas confirmaciones las hizo una persona o un agente. En el otro bundle, 20 nuevas comprobaciones sobre 14 documentos se hicieron en 10 minutos, justo después de que una persona decidiera un lote de preguntas abiertas (véase [Las personas juzgaron mediante decisiones sobre preguntas abiertas, no mediante revisiones](../people/judgment-entered-through-decisions.md)). El checker que mide el tiempo de las confirmaciones emitió una advertencia por esa ráfaga. La herramienta ofrece dos maneras de resolverla: volver a leer y registrar la revisión, o dejar escrito por qué la lectura pudo ser tan rápida. Cuando contamos, no se había hecho ninguna de las dos, y la advertencia seguía abierta. Registrar el tiempo entre mostrar y confirmar, y señalar las confirmaciones que llegan demasiado rápido, sí funcionó como aviso. Todavía no podemos decir que hiciera leer a nadie.
+Dos bundles de proyecto más recientes muestran lo mismo a pequeña escala. En uno, las 13 comprobaciones de enlaces nuevas que registraban lo que se había mostrado se hicieron en 6 segundos, y 9 de ellas, 0 segundos después de que apareciera su diferencia, que tenía entre 6 y 25 líneas. Las mismas seis líneas se confirmaron para seis enlaces seguidos. Los registros no dicen si estas confirmaciones las hizo una persona o un agente. En el otro bundle se hicieron 20 comprobaciones nuevas sobre 14 documentos en 10 minutos, justo después de que una persona decidiera un lote de preguntas abiertas (véase [Las personas juzgaron mediante decisiones sobre preguntas abiertas, no mediante revisiones](../people/judgment-entered-through-decisions.md)). El checker que mide el tiempo de las confirmaciones emitió una advertencia por esa ráfaga. La herramienta ofrece dos maneras de resolverla: volver a leer y registrar la revisión, o dejar escrito por qué la lectura pudo ser tan rápida. Cuando contamos, no se había hecho ninguna de las dos, y la advertencia seguía abierta. Registrar el tiempo entre mostrar y confirmar, y señalar las confirmaciones que llegan demasiado rápido, sí funcionó como aviso. Todavía no podemos decir que hiciera leer a nadie.
 
 La mayoría de los documentos acaban confirmados por una máquina, no revisados por una persona, porque las personas solo revisan la intención. Ese es el estado honesto, y se ve en cada página.
 

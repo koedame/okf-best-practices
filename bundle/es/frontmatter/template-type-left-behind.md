@@ -26,9 +26,9 @@ description: What was decided, in one sentence
 ---
 ```
 
-Quien escribe copia el archivo, rellena el título, la descripción y el cuerpo, y hace el commit. Si no lee el comentario, el registro nuevo dice `type: Template`.
+Quien escribe copia el archivo, rellena el título, la descripción y el cuerpo, y hace el commit. Si no lee el comentario, el registro nuevo se queda con `type: Template`.
 
-Ninguna de las comprobaciones generales lo detecta; lo probamos. La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) acepta cualquier tipo (OKF v0.3 §4.1). Nuestra comprobación del vocabulario también lo deja pasar, porque `Template` está en el vocabulario; la propia plantilla lo necesita. El registro es un concepto válido, pero con el tipo equivocado. Un lector que filtre por `type: Decision` no lo ve, y la línea del índice parece normal.
+Lo probamos, y ninguna de las comprobaciones generales lo detecta. La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) acepta cualquier tipo (OKF v0.3 §4.1). Nuestra comprobación del vocabulario también lo deja pasar, porque `Template` está en el vocabulario; la propia plantilla lo necesita. El registro es un concepto válido, pero con el tipo equivocado. Un lector que filtre por `type: Decision` no lo ve, y la línea del índice parece normal.
 
 En una copia de nuestro bundle, copiamos la plantilla en un registro nuevo, rellenamos solo el título y la descripción, añadimos una línea de índice y ejecutamos el validador oficial: no informó de nada sobre el registro nuevo.
 
@@ -40,7 +40,7 @@ Asociamos el tipo esperado a la ubicación. En el directorio de registros de dec
 decisions/0042-cache-invalidation.md: a decision record has type Decision. Copied from the template? Change "type: Template" to "type: Decision"
 ```
 
-La comprobación se añadió en el mismo cambio que dio su tipo a la plantilla, así que nunca hubo un periodo sin ella. Desde entonces se han añadido unos 35 registros. Ninguno llegó al repositorio con `type: Template`, y ninguno conservaba las líneas de comentario de la plantilla. Al buscar `type: Template` en todo el historial de versiones solo aparece la propia plantilla. La comprobación se ejecuta antes de un commit y no guarda ningún registro de ejecución, así que no sabemos cuántas veces detuvo a quien escribía.
+Añadimos la comprobación en el mismo cambio en que la plantilla recibió su tipo, así que nunca hubo un periodo sin ella. Desde entonces hemos añadido unos 35 registros. Ninguno llegó al repositorio con `type: Template`, y ninguno conservaba las líneas de comentario de la plantilla. Al buscar `type: Template` en todo el historial de versiones solo aparece la propia plantilla. La comprobación se ejecuta antes de un commit y no guarda ningún registro de ejecución, así que no sabemos cuántas veces detuvo a quien escribía.
 
 La plantilla lleva además el recordatorio como comentario en la propia línea de `type`, que es donde mira quien escribe cuando edita el frontmatter. YAML trata el texto posterior a `#` como un comentario, así que la plantilla se sigue interpretando como `type: Template`.
 
@@ -58,6 +58,6 @@ Una regla en el checker, asociada a un directorio. Si los registros de decisión
 
 Nivel de evidencia: `measured`. Medimos el hueco con un experimento, ejecutado una vez sobre una copia de nuestros registros de decisión: un registro copiado de la plantilla con `type: Template` pasa el validador oficial sin ningún hallazgo, y nuestro checker indica la línea que hay que cambiar. Si en cambio se quita la línea de `type`, el validador advierte que el archivo no es un concepto, y nuestro checker dice que falta el tipo.
 
-También buscamos en el historial de versiones de un repositorio que mantiene un equipo pequeño. Ninguna página aparte de la plantilla tuvo nunca `type: Template`, entre los unos 35 registros añadidos desde que la plantilla recibió su tipo. Esa cifra muestra que no se hizo commit de ningún tipo equivocado. No muestra cuántos evitó la comprobación, porque estuvo ahí desde el principio y sus ejecuciones antes de cada commit no se registran.
+También buscamos en el historial de versiones de un repositorio que mantiene un equipo pequeño. Entre los registros añadidos desde que la plantilla recibió su tipo, unos 35, ninguna página aparte de la propia plantilla tuvo nunca `type: Template`. Esa cifra muestra que no se hizo commit de ningún tipo equivocado. No muestra cuántos evitó la comprobación, porque estuvo ahí desde el principio y sus ejecuciones antes de cada commit no se registran.
 
-Si el bundle ya tiene plantillas, conviene buscar `type: Template` fuera de los archivos de plantilla; esa cifra mide justo el problema que describe esta página.
+Si el bundle ya tiene plantillas, conviene buscar `type: Template` fuera de los archivos de plantilla: el número de resultados mide justo el problema que describe esta página.

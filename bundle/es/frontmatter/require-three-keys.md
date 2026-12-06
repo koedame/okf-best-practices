@@ -36,7 +36,7 @@ tags: [security, keys]
 ---
 ```
 
-Un checker que escribimos rechaza toda página que incumpla la regla. Distingue las maneras en que una página puede fallar, porque cada una tiene una solución distinta:
+Escribimos un checker que rechaza toda página que incumpla la regla. Distingue las distintas maneras en que una página puede fallar, porque cada una tiene una solución distinta:
 
 ```text
 how-to/rotate-keys.md: no frontmatter. Add type, title and description between --- lines at the top. type is one of: Overview, Concept, Playbook, Reference, Policy
@@ -45,7 +45,7 @@ how-to/old-notes.md: frontmatter is not a YAML mapping (line 3: mapping values a
 how-to/purge-cache.md: frontmatter is missing description
 ```
 
-Una página sin frontmatter necesita el bloque entero. Una página con frontmatter pero sin `type` necesita una línea. Una página cuyo YAML no se puede interpretar necesita primero una corrección de sintaxis, y la especificación exige que el frontmatter se interprete como un mapeo de YAML 1.2 (OKF v0.3 §4). Un único mensaje genérico de «frontmatter no válido» mandaría a quien escribe a buscar en el lugar equivocado.
+Una página sin frontmatter necesita el bloque entero. Una página con frontmatter pero sin `type` necesita una línea. Una página cuyo YAML no se puede interpretar necesita antes que nada una corrección de sintaxis: la especificación exige que el frontmatter se pueda interpretar como un mapeo de YAML 1.2 (OKF v0.3 §4). Un único mensaje genérico de «frontmatter no válido» mandaría a quien escribe a buscar en el lugar equivocado.
 
 Rompimos una página de cinco maneras, cada una en su propia copia de un bundle, y ejecutamos tanto nuestro checker como el validador oficial:
 
@@ -63,14 +63,14 @@ Algunos archivos Markdown no son conceptos y conviene que sigan sin serlo: un `R
 
 ## Qué cuesta y cuándo no conviene hacerlo
 
-El costo principal son las descripciones. Cada página necesita una frase que alguien haya escrito después de leerla, y cuando migramos unas 360 páginas existentes, escribimos esas frases una página cada vez. Véase [escribir las descripciones después de leer](write-descriptions-by-reading.md).
+El costo principal son las descripciones. Cada página necesita una frase que alguien haya escrito después de leerla, y cuando migramos unas 360 páginas existentes, escribimos esas frases página por página. Véase [escribir las descripciones después de leer](write-descriptions-by-reading.md).
 
-Es una regla para el productor: se aplica a los bundles que se escriben, no a los que se leen: un consumidor NO DEBE rechazar un concepto porque le falte una clave opcional (OKF v0.3 §11). Si una herramienta lee el bundle de otra persona, conviene que recurra al nombre del archivo cuando falta `title` y a una descripción vacía cuando falta `description`.
+La regla es para el productor. Se aplica a los bundles que se escriben, no a los que se leen, porque un consumidor NO DEBE rechazar un concepto porque le falte una clave opcional (OKF v0.3 §11). Una herramienta que lea el bundle de otra persona debería recurrir al nombre del archivo cuando falta `title` y a una descripción vacía cuando falta `description`.
 
-Conviene prescindir de la regla si nadie lee el índice, o si un generador escribe las páginas y sus metadatos a la vez a partir de una fuente que ya contiene un título y un resumen. En ambos casos, las claves adicionales suponen un trabajo que no aprovecha ningún lector.
+Conviene prescindir de la regla si nadie lee el índice, o si un generador escribe las páginas y sus metadatos a la vez a partir de una fuente que ya contiene un título y un resumen. En ambos casos, las claves adicionales dan trabajo sin que nadie las vaya a leer.
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`. Dedujimos la regla del formato de índice de la especificación (OKF v0.3 §8) y la hicimos cumplir con una comprobación. No medimos si exigir descripciones cambió la rapidez con que las personas o los agentes encontraban páginas. En una prueba relacionada, dar a las páginas la forma de OKF no cambió el número de preguntas que un agente LLM respondía correctamente; véase [la estructura no mejoró la exactitud](../agents/structure-did-not-raise-accuracy.md). Lo que nos dio la regla es un índice en el que aparece cada página con una frase que la describe.
+Nivel de evidencia: `reasoned`. Dedujimos la regla del formato de índice de la especificación (OKF v0.3 §8) y la hicimos cumplir con una comprobación. No medimos si exigir descripciones cambió la rapidez con que las personas o los agentes encontraban páginas. En una prueba relacionada, dar a las páginas la forma de OKF no cambió el número de preguntas que un agente LLM respondía correctamente; véase [la estructura no mejoró la exactitud](../agents/structure-did-not-raise-accuracy.md). Lo que sí nos dio la regla fue un índice en el que aparecen todas las páginas, cada una con una frase que la describe.
 
-Esa parte sí la contamos. En nuestros bundles comprobados, las unas 1700 páginas de concepto tienen todas un título y una descripción, y las unas 1700 líneas de índice que llevan a ellas tienen todas una descripción. El 96 % de esas líneas repite palabra por palabra la descripción de la página; el otro 4 % se acortó o se reformuló al escribir la línea, así que, incluso con la clave obligatoria, una línea de índice puede desfasarse respecto a su página. No encontramos ningún bundle grande sin la regla con el que comparar: la herramienta de trazabilidad que usamos también exige las dos claves, así que sus páginas también las tienen. Los cinco mensajes de fallo de arriba proceden de una sola ejecución sobre copias.
+Esa parte sí la contamos. En los bundles que comprobamos hay unas 1700 páginas de concepto y todas tienen título y descripción; también llevan descripción todas las líneas de índice que apuntan a ellas, que son otras 1700 aproximadamente. El 96 % de esas líneas repite palabra por palabra la descripción de la página; el otro 4 % se acortó o se reformuló al escribir la línea, así que, incluso con la clave obligatoria, una línea de índice puede desfasarse respecto a su página. No encontramos ningún bundle grande sin la regla con el que comparar: la herramienta de trazabilidad que usamos también exige las dos claves, así que sus páginas también las tienen. Los cinco mensajes de fallo de arriba proceden de una sola ejecución sobre copias.

@@ -52,7 +52,7 @@ La especificación tiene un lugar donde registrar una comprobación: un evento `
 
 ## Qué costó y cuándo no conviene hacerlo
 
-El libro de registro es estado de la herramienta fuera del bundle. Un consumidor que lea solo el bundle no ve qué páginas se revisaron. Para nosotros fue aceptable, porque el libro solo decide qué lee la evaluación semanal.
+El libro de registro es estado de la herramienta y vive fuera del bundle, así que un consumidor que lea solo el bundle no ve qué páginas se revisaron. Para nosotros fue aceptable, porque el libro solo decide qué lee la evaluación semanal.
 
 Las páginas que nombran un archivo que cambia todo el tiempo vuelven después de cada cambio, haya libro de registro o no. En nuestro recuento, 17 de las 21 entradas creadas entre una y dos semanas antes ya habían caducado porque una dependencia había vuelto a cambiar, así que en la práctica una entrada ahorra alrededor de una semana de repeticiones, no más. Para esas páginas, la evaluación tiene una tercera opción además de «corregir» y «dejar»: reescribir la página para que nombre menos archivos, de modo que deje de depender de algo que no necesita seguir.
 

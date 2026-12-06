@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "da961a28eb5d2302e8a5f5eba01b6835eb6938d5f08d0b98acb1b347
 
 # Registrar una confirmación humana solo cuando esa persona haya comprobado ese documento
 
-La especificación da a un concepto el nivel de confianza más alto, revisado por una persona, cuando tiene una verificación vigente de un actor `human:`. Nada impide que una herramienta o un agente escriba esa línea. Por eso la línea significa solo lo que dice la regla del equipo. La nuestra: una verificación `human:` se escribe únicamente cuando esa persona ha comprobado ese documento, en esa sesión, y lo ha dicho.
+La especificación da a un concepto el nivel de confianza más alto, revisado por una persona, cuando tiene una verificación vigente de un actor `human:`. Como nada impide que una herramienta o un agente escriba esa línea, la línea significa lo que diga la regla del equipo. La nuestra es esta: una verificación `human:` se escribe únicamente cuando esa persona ha comprobado ese documento, en esa sesión, y lo ha dicho.
 
 Esta página describe una regla que decidimos a partir de la especificación. No hemos medido cómo cambia la calidad de las revisiones.
 
@@ -24,7 +24,7 @@ Esta página describe una regla que decidimos a partir de la especificación. No
 
 El repositorio de la especificación incluye además una skill de redacción para agentes. Indica al agente que no añada `verified` al contenido que produjo, y que escriba `human:<id>` solo cuando esa persona confirmó el contenido y dio su id.
 
-## Por qué la línea necesita una regla
+## Por qué hace falta una regla para esa línea
 
 Escribir `verified: { by: "human:alex", at: "..." }` es un solo comando, y nuestras herramientas lo registran tal como se indica. Cualquiera, persona o agente, puede ejecutarlo en nombre de cualquiera. Es así por diseño: el formato registra señales, no pruebas. Pero un nivel «revisado por una persona» que un agente puede concederse a sí mismo no vale nada, y es peor que nada, porque quienes leen confían en él.
 
@@ -43,11 +43,11 @@ verified:
     at: "<date-time of the check>"
 ```
 
-Un bundle de proyecto fue en sentido contrario, a propósito. Durante sus dos primeros días firmó con el nombre del equipo; después firmó cada documento con el nombre del modelo que lo escribió. De sus unos 210 documentos, el 65 % nombra ahora un modelo, el 17 % el equipo, el 9 % un agente revisor independiente y 18 documentos una persona. Cuando el responsable dejó en manos de un agente la decisión sobre una pregunta abierta, la decisión se registró con el nombre de ese modelo (13 de 38 preguntas). Ese bundle puede distinguir, documento a documento, si lo escribió una persona, qué modelo o un revisor aparte. Un único nombre de equipo no puede. Los dos reservan `human:` para las personas, y esa es la parte de la regla que importa: elegir una convención por bundle y dejarla escrita.
+Un bundle de proyecto hizo lo contrario a propósito. Durante sus dos primeros días firmó con el nombre del equipo; después firmó cada documento con el nombre del modelo que lo escribió. De sus unos 210 documentos, el 65 % nombra ahora un modelo, el 17 % el equipo, el 9 % un agente revisor independiente y 18 documentos una persona. Cuando el responsable dejó en manos de un agente la decisión sobre una pregunta abierta, la decisión se registró con el nombre de ese modelo (13 de 38 preguntas). Ese bundle puede distinguir, documento a documento, si lo escribió una persona, un modelo concreto o un revisor aparte, cosa que un único nombre de equipo no permite. Los dos reservan `human:` para las personas, y esa es la parte de la regla que importa: elegir una convención por bundle y dejarla escrita.
 
-Esperábamos que así la mayoría de nuestros bundles se quedara en «confirmado por una máquina», el nivel honesto para un trabajo que han mirado un checker y quien lo escribió. En la práctica, rara vez registramos un evento `verified`. De los alrededor de 3100 conceptos de nuestro repositorio principal, 9 están revisados por una persona, ninguno está confirmado por una máquina y el resto está sin verificar. También es honesto: nada afirma una comprobación que no se registró.
+Esperábamos que así la mayoría de nuestros bundles se quedara en «confirmado por una máquina», el nivel honesto para un trabajo que han mirado un checker y quien lo escribió. En la práctica, rara vez registramos un evento `verified`. De los alrededor de 3100 conceptos de nuestro repositorio principal, 9 están revisados por una persona, ninguno está confirmado por una máquina y el resto está sin verificar. También es un estado honesto: nada afirma una comprobación que no se registró.
 
-**Una línea `human:` solo para una revisión real.** Cada revisor tiene un id fijo, y lo escribimos solo cuando ese revisor, en la conversación en curso, nombró el documento y lo revisó. No cuando «el revisor aprobó la pull request que lo tocaba». No cuando «el revisor dijo que el conjunto estaba bien».
+**Una línea `human:` solo para una revisión real.** Cada revisor tiene un id fijo, y lo escribimos solo cuando ese revisor, en la conversación en curso, nombró el documento y lo revisó. No basta con que «el revisor aprobara la pull request que lo tocaba» ni con que «el revisor dijera que el conjunto estaba bien».
 
 ```yaml
 verified:
@@ -77,4 +77,4 @@ Si ningún consumidor descendente lee los niveles de confianza, se puede omitir 
 
 Nivel de evidencia: `reasoned`, a partir de las reglas de la especificación sobre actores y niveles de confianza (OKF v0.3 §5.2, §5.3, §7) y de dos incidentes en los que un agente, bajo presión, marcó como confirmados archivos que no había leído. La regla está vigente desde poco después de adoptar el formato; no hemos medido qué fracción de las líneas `human:` habría sido incorrecta sin ella. Lo que sí contamos es cómo se ven los niveles en nuestros bundles: unos 3100 conceptos, con 9 revisados por una persona y ninguno confirmado por una máquina, y, en el bundle de la herramienta de trazabilidad, 40 revisiones humanas rebajadas por ediciones en alrededor de una semana. Esas cifras describen nuestros bundles, no el efecto de la regla. En otros casos las cifras pueden ser distintas.
 
-De los bundles de otros proyectos contamos, una vez, el valor de `generated.by` de cada documento en dos de ellos. En el que pasó a los nombres de modelo, de unos 210 documentos, leímos además las fechas en que se usó cada nombre. En el otro, leímos el único commit en el que un agente escribió `human:owner`. No medimos si los nombres de modelo ayudaron a alguien a encontrar antes un problema.
+En dos bundles de otros proyectos contamos una vez el valor de `generated.by` de cada documento. En el que pasó a los nombres de modelo, de unos 210 documentos, leímos además las fechas en que se usó cada nombre. En el otro, leímos el único commit en el que un agente escribió `human:owner`. No medimos si los nombres de modelo ayudaron a alguien a encontrar antes un problema.

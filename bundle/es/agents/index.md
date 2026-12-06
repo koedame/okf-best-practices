@@ -1,6 +1,6 @@
 # Agentes
 
-Qué ocurrió cuando agentes LLM leyeron y escribieron nuestros bundles de OKF: qué no cambió la estructura, y qué comprobaciones, roles y avisos mantuvieron veraces los registros.
+Qué ocurrió cuando agentes LLM leyeron y escribieron nuestros bundles de OKF: lo que la estructura no cambió y las comprobaciones, los roles y los avisos que hicieron que los registros dijeran la verdad.
 
 * [Dar forma OKF a los documentos no aumentó la exactitud de las respuestas de un agente](structure-did-not-raise-accuracy.md) - Con 24 preguntas sobre hechos y tres condiciones de prueba, el mismo agente LLM acertó 23 en todas, y la condición con forma OKF fue la que más tokens usó. Conviene adoptar OKF por tener una forma coherente y un índice legible, no para que las respuestas sean más correctas en preguntas que la búsqueda ya resuelve.
 * [Que el checker imprima la línea exacta que hay que añadir](let-the-checker-write-the-line.md) - Los agentes que escribían páginas OKF olvidaban líneas del índice, usaban nombres de tipo fuera de nuestro vocabulario y escribían rutas relativas desde la base equivocada. Nuestro checker imprime él mismo la línea que falta, de modo que la corrección es una copia y no un juicio.

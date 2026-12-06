@@ -1,6 +1,6 @@
 # Extensiones
 
-Cómo añadir claves de frontmatter propias sin romper a otros consumidores, a otras herramientas ni a las propias páginas más adelante. Conviene leerlas antes de que una herramienta escriba su primera clave `x-`.
+Cómo añadir claves de frontmatter propias sin causar problemas a otros consumidores, a otras herramientas ni, más adelante, a las propias páginas. Conviene leer estas páginas antes de que una herramienta escriba su primera clave `x-`.
 
 * [Renombrar un prefijo de extensión obliga a reescribir todas las páginas y todas las herramientas](choose-your-prefix-early.md) - Pusimos a nuestra primera clave de extensión el nombre de un repositorio y dos días después la renombramos con el de la organización, lo que afectó a 17 páginas, al checker y a sus pruebas. Conviene elegir de una vez el nombre del productor en x-<producer>-<name>, antes de que la primera página lo lleve.
 * [Poner bajo claves x- todo lo que es propio de una herramienta](keep-tool-data-in-extension-keys.md) - Guardar los datos de una herramienta en claves x-<producer>- y usar las claves estándar solo para lo que significan en la especificación. Así cualquier consumidor de OKF puede leer las páginas, y ninguna versión futura de la especificación puede chocar con las claves propias.

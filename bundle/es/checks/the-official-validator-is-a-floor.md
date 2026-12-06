@@ -17,7 +17,7 @@ Conviene ejecutar el validador oficial, corregir lo que encuentre y mantenerlo e
 
 El validador que se distribuye con el repositorio de la especificación comprueba la conformidad tal como la define la especificación, e informa de otros hallazgos como advertencias y notas informativas. La definición de conformidad es deliberadamente mínima. Un bundle es conforme cuando el frontmatter de cada archivo `.md` se analiza como un mapa de YAML y los archivos reservados `index.md` y `log.md` siguen sus secciones ([OKF v0.3 §11](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). En un concepto, solo `type` es obligatorio (§4.1).
 
-Es así por diseño. La especificación deja la mayoría de las decisiones a cada equipo: qué tipos existen, qué claves además de `type` son obligatorias, qué debe decir una descripción, cuándo se considera que una página está desactualizada.
+Es así a propósito. La especificación deja la mayoría de las decisiones a cada equipo: qué tipos existen, qué claves además de `type` son obligatorias, qué debe decir una descripción, cuándo se considera que una página está desactualizada.
 
 ## Qué ejecutamos y qué encontró
 
@@ -71,7 +71,7 @@ Ejecutar el validador oficial exige un entorno de Python con una biblioteca de Y
 
 Si el equipo no añade reglas más allá de la especificación, el validador es toda la comprobación, y con eso basta.
 
-Las reglas propias solo son un suelo donde tienen algo que comprobar. En doce bundles de proyecto pequeños (de 4 a 11 documentos cada uno), el validador oficial encontró conformes todos los bundles, y cada una de nuestras 12 reglas propias tenía 0 documentos a los que aplicarse, porque los bundles solo contenían notas y registros de seguridad. En seis de ellos, las dos comprobaciones siguieron en verde durante 8 días sin confirmar nada ([Cero documentos comprobados no es un «correcto»](zero-subjects-is-not-a-pass.md)). En otro bundle pequeño, una página llevaba un `status` fuera de los tres valores de la especificación (OKF v0.3 §5.4), y nuestro propio checker no informó de nada al respecto.
+Las reglas propias solo garantizan un mínimo allí donde tienen algo que comprobar. En doce bundles de proyecto pequeños (de 4 a 11 documentos cada uno), el validador oficial encontró conformes todos los bundles, y cada una de nuestras 12 reglas propias tenía 0 documentos a los que aplicarse, porque los bundles solo contenían notas y registros de seguridad. En seis de ellos, las dos comprobaciones siguieron en verde durante 8 días sin confirmar nada ([Cero documentos comprobados no es un «correcto»](zero-subjects-is-not-a-pass.md)). En otro bundle pequeño, una página llevaba un `status` fuera de los tres valores de la especificación (OKF v0.3 §5.4), y nuestro propio checker no informó de nada al respecto.
 
 ## Cómo lo sabemos
 

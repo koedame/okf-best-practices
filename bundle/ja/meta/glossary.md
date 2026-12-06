@@ -23,7 +23,7 @@ x-okfbp-source-sha256: "ed651d3006b4718f66c02b3a4298006e44a0b8a420cdd5e3427150ee
 | アセット（asset） | `.md` で終わらないファイル。リンク先やパスフィールドの値に指定できますが、コンセプトではありません。 | OKF v0.3 §3.2 |
 | 予約名（reserved names） | `index.md` と `log.md`。どんな frontmatter を含んでいても、コンセプトにはなりません。 | OKF v0.3 §3.1 |
 | frontmatter | 1 行目が `---` だけの行で始まり、次に `---` だけの行が現れるまでの YAML のブロック。YAML 1.2 のコアスキーマのマッピングとしてパースできなければなりません。 | OKF v0.3 §4 |
-| `type` | 必須の唯一のキー。`Playbook` や `Reference` のような短い文字列です。値を一元的に登録する仕組みはなく、コンシューマーは未知の値を受け入れなければなりません。 | OKF v0.3 §4.1 |
+| `type` | 唯一の必須キー。`Playbook` や `Reference` のような短い文字列です。値を一元的に登録する仕組みはなく、コンシューマーは未知の値を受け入れなければなりません。 | OKF v0.3 §4.1 |
 | `title`、`description`、`resource`、`tags` | 任意の frontmatter のキー。`description` は 1 文です。`resource` は元のアセットの URI です。`tags` は YAML のリストです。 | OKF v0.3 §4.1 |
 | 拡張キー（extension key） | 自分で定義し、`x-<producer>-<name>` と名付けるキー。OKF の今後のバージョンが `x-` で始まるキーを定義することはありません。ファイルを編集するプロデューサーは、自分の知らないキーを消さずに残さなければなりません。 | OKF v0.3 §4.1 |
 | `index.md` | どの階層にも置ける任意のファイルで、ディレクトリの中身を見出しの下に `* [Title](url) - description` の形の行で一覧にします。frontmatter を持つのは、バンドルのルートの `index.md` だけです。 | OKF v0.3 §8 |
@@ -62,4 +62,4 @@ x-okfbp-source-sha256: "ed651d3006b4718f66c02b3a4298006e44a0b8a420cdd5e3427150ee
 | 私たち | このガイドの保守者 | OKF プロジェクト |
 | エビデンスレベル | 各プラクティスと落とし穴に示す、`measured`、`experienced`、`anticipated`、`reasoned` のどれか。[エビデンスレベル](evidence-levels.md)を参照。 | - |
 
-このガイドの保守者と、仕様との関係は、[原文は英語で、翻訳が遅れればそう表示し、仕様と食い違うときは仕様が正しい](how-this-guide-is-maintained.md)にあります。
+このガイドを誰が保守しているか、仕様とどういう関係にあるかは、[正本は英語で、訳が古くなればそう表示し、仕様と食い違えば仕様に従う](how-this-guide-is-maintained.md)に書いています。

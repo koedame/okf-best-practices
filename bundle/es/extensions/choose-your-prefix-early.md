@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "5a1de870e809e283bb20bc6fdf3ca3deebeb905691cfb363650f2110
 
 # Renombrar un prefijo de extensión obliga a reescribir todas las páginas y todas las herramientas
 
-El prefijo de una clave de extensión forma parte de cada página que la lleva y de cada herramienta que la lee. Conviene decidir la parte del productor de `x-<producer>-<name>` antes de que la primera página la use, y darle el nombre de quien produce el bundle, no el del repositorio donde resulta que está.
+El prefijo de una clave de extensión forma parte de cada página que la lleva y de cada herramienta que la lee. Conviene decidir la parte del productor de `x-<producer>-<name>` antes de que la primera página la use, y darle el nombre de quien produce el bundle, no el del repositorio en el que da la casualidad de que está.
 
 ## Qué ocurrió
 
@@ -63,6 +63,6 @@ Un renombrado tiene además un costo más discreto que no llegamos a sufrir: las
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `measured`. El renombrado nos ocurrió una vez, a pequeña escala, y contamos las páginas y los archivos de ese commit: cambiaron 22 archivos. El tamaño que tendría hoy un renombrado es un recuento de los archivos y las líneas que llevan el prefijo de nuestra herramienta de trazabilidad, hecho una vez a partir del control de versiones. El renombrado a medias se ejecutó una vez, en una copia, con el lint de la herramienta antes y después. No llevamos a cabo un renombrado completo con el tamaño actual, así que no tenemos una cifra del tiempo que llevaría.
+Nivel de evidencia: `measured`. El renombrado nos ocurrió una vez, a pequeña escala, y contamos las páginas y los archivos de ese commit: cambiaron 22 archivos. El tamaño que tendría hoy un renombrado sale de contar una vez, en el control de versiones, los archivos y las líneas que llevan el prefijo de nuestra herramienta de trazabilidad. El renombrado a medias lo probamos una vez, en una copia, ejecutando el lint de la herramienta antes y después. No llevamos a cabo un renombrado completo con el tamaño actual, así que no tenemos una cifra del tiempo que llevaría.
 
 Un problema relacionado nos afectó más tarde, cuando la misma clave de hash y la huella digital de otra herramienta acabaron haciendo el mismo trabajo: véase [Dos mecanismos de huella digital acabaron haciendo el mismo trabajo](../staleness/one-fingerprint-mechanism.md). Para saber por qué un actor `team:` nunca cuenta como revisión humana, véase [Un actor team nunca es una revisión humana, así que conviene elegir antes los nombres de actor](../trust/team-is-not-human.md).

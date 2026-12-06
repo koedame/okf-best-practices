@@ -15,7 +15,7 @@ Los nombres de archivo numerados, como `0031-cache-policy.md`, son una convenci�
 
 ## Qué ocurrió
 
-Nuestros registros de decisión se llaman `NNNN-short-title.md` y se citan por número en otras páginas, en mensajes de commit y en conversaciones. Varios escritores añaden registros a la vez: personas y agentes de programación que trabajan en tareas distintas en paralelo. Cada escritor listaba el directorio en su propia copia de trabajo, tomaba el número más alto y añadía uno.
+Nuestros registros de decisión se llaman `NNNN-short-title.md` y se citan por número en otras páginas, en mensajes de commit y en conversaciones. Varios escritores añaden registros a la vez: personas y agentes de programación que trabajan en tareas distintas en paralelo. Cada escritor listaba el directorio en su propia copia de trabajo, tomaba el número más alto y le sumaba uno.
 
 Dos escritores que trabajaban al mismo tiempo veían el mismo número más alto. Como los títulos eran distintos, los archivos tenían nombres distintos, así que las ramas se fusionaron sin conflictos. Encontramos dos registros con el mismo número, uno junto al otro.
 
@@ -28,7 +28,7 @@ Cuando más tarde recorrimos todo el historial de la rama principal, lo mismo ha
 | Registros de decisión | 1 | unos seis meses y medio, hasta que lo encontró la comprobación descrita más abajo |
 | Documentos de trazabilidad, un traslado en bloque | 6 a la vez | renumerados alrededor de un minuto después |
 
-El caso duradero es el que importa: nada informó de él durante meses, hasta que una comprobación lo buscó.
+Lo grave es el caso duradero: durante meses nada informó de él, hasta que una comprobación fue a buscarlo.
 
 [La especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) no tiene motivo para objetar. El ID de un concepto es su ruta en el bundle sin `.md` (OKF v0.3 §2), y dos nombres de archivo distintos son dos conceptos distintos y válidos. La colisión existe solo en nuestra convención, que es la que usa la gente al escribir «véase la decisión 31».
 
@@ -47,7 +47,7 @@ Renumber the one added later to the next free number in the main branch's listin
 Dos detalles importan:
 
 - **El mensaje nombra todos los archivos del grupo.** Falla la rama que se incorpora en segundo lugar, sin importar cuál de los dos archivos haya tocado. La comprobación se ejecuta de nuevo después de reubicar una rama sobre la rama principal (rebase), que es cuando el duplicado se hace visible por primera vez.
-- **La corrección dice dónde buscar el siguiente número.** La causa era tomar el número de un listado local. La corrección indica tomarlo del listado de la rama principal.
+- **La corrección dice dónde buscar el siguiente número.** El problema venía de tomar el número de un listado local, así que la corrección indica tomarlo del listado de la rama principal.
 
 Arreglar el par existente costó poco. Uno de los dos registros solo se citaba en su propio archivo y en el índice, así que renumeramos ese. Si ambos hubieran estado citados, renumerar habría roto enlaces y citas, y habríamos tenido que dejar un concepto obsoleto breve en la ruta antigua, como sugiere la especificación cuando se mueve un concepto (OKF v0.3 §5.4).
 
@@ -57,7 +57,7 @@ Para los documentos de trazabilidad, la herramienta notifica los ID duplicados c
 
 - La comprobación lee todos los directorios numerados en cada ejecución. Es un listado y una expresión regular, así que el costo es pequeño.
 - Quien se incorpora en segundo lugar tiene que renombrar un archivo y corregir las referencias que lista el mensaje.
-- La comprobación detecta la colisión a posteriori. Dos escritores aún pueden elegir el mismo número. Lo que cambia es que el segundo no puede fusionarlo.
+- La comprobación detecta la colisión a posteriori: dos escritores aún pueden elegir el mismo número, pero el segundo ya no puede fusionar su cambio.
 
 Si nadie cita los archivos por número, no hacen falta números secuenciales y este problema no se aplica. Si un solo escritor añade archivos, el listado local es exacto y la colisión no puede ocurrir.
 

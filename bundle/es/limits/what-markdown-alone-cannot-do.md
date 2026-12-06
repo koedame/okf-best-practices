@@ -1,7 +1,7 @@
 ---
 type: Concept
 title: Lo que el cuerpo en Markdown no pudo hacer por sí solo
-description: Seis problemas que la prosa y la estructura de Markdown no pudieron resolver sin frontmatter o sin una comprobación - saber qué existe, una lista de verificación que no puede detener un cambio, enlaces sin tipo, tablas que deben estar completas, dependencias deducidas de rutas y un estado que vive fuera de toda página. En cada uno, qué se intentó, qué faltaba y qué se añadió.
+description: Seis problemas que la prosa y la estructura de Markdown no pudieron resolver sin frontmatter o sin una comprobación - saber qué existe, una lista de verificación que no puede detener un cambio, enlaces sin tipo, tablas que deben estar completas, dependencias deducidas de rutas y un estado que queda fuera de toda página. En cada uno, qué se intentó, qué faltaba y qué se añadió.
 tags: [markdown, limits, checks]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
@@ -13,7 +13,7 @@ x-okfbp-source-sha256: "f7bec11d279d3217d20e076ea57106417857eeae40481f6ec27224e0
 
 Una página bien escrita le dice a un lector atento lo que necesita. No puede decirle a una herramienta de qué tipo es la página, demostrar que una lista está completa ni impedir un cambio que la deje incorrecta. En seis ocasiones, la prosa y la estructura de Markdown no bastaron, y añadimos frontmatter, un índice o una comprobación.
 
-La evidencia es mixta: algunos casos están medidos, otros nos ocurrieron y otros son decisiones de diseño. Cada sección indica cuál es el caso.
+La evidencia es mixta: algunos casos están medidos, otros nos ocurrieron y otros son decisiones de diseño. Cada sección indica de cuál se trata.
 
 ## Saber qué existe
 
@@ -27,7 +27,7 @@ La evidencia es mixta: algunos casos están medidos, otros nos ocurrieron y otro
 
 **Qué ocurrió.** En un solo día de traslado de servicios entre máquinas, se omitieron tres pasos seguidos: un servicio no pudo leer un archivo marcador que escribió otra máquina, un trabajo leyó un registro antiguo que había quedado en la máquina anterior y una lista de permitidos no incluyó una entrada nueva.
 
-**Qué escribimos y qué no pudo hacer.** Escribimos una lista de verificación para los cambios de configuración y convertimos en ejemplo de cada punto uno de esos errores reales. Una lista de verificación solo funciona si alguien la abre en el momento oportuno. Ya habíamos visto que las reglas en prosa quedaban sin leer en el momento equivocado en otras partes de nuestro trabajo, así que no esperábamos que esta fuera distinta.
+**Qué escribimos y qué no pudo hacer.** Escribimos una lista de verificación para los cambios de configuración y convertimos en ejemplo de cada punto uno de esos errores reales. Una lista de verificación solo funciona si alguien la abre en el momento oportuno. En otras partes de nuestro trabajo ya habíamos visto que nadie leía las reglas en prosa justo cuando hacían falta, así que no esperábamos que esta fuera distinta.
 
 **Qué añadimos.** Las páginas de diseño que describen la configuración guardan un hash de cada archivo de configuración que cubren, y la ejecución de las pruebas falla cuando un archivo cambia y su página no. La lista de verificación es ahora el lugar al que se acude cuando la prueba detiene el cambio. Nuestro orden para cualquier regla es: cambiar el diseño para que el error no pueda ocurrir, después una comprobación automática que bloquee el cambio, después una prueba y, al final, la prosa. Evidencia: las omisiones nos ocurrieron; emparejar la lista de verificación con una comprobación fue una decisión, así que no podemos mostrar qué habría detectado la lista por sí sola. Véase [hacer cumplir con comprobaciones, no con prosa](../checks/enforce-with-checks-not-prose.md).
 
@@ -70,11 +70,11 @@ Evidencia: una decisión de diseño. La carencia de Markdown se midió: dimos un
 
 **Qué añadimos.** Ningún hash en el frontmatter: enumerar fuentes y hashes en cada página producía los mismos candidatos que leer el cuerpo, así que no tocamos unas 220 páginas para añadirlos. En su lugar aceptamos las lagunas, enviamos las advertencias a una revisión semanal en lugar de bloquear, e hicimos de «quitar la ruta del cuerpo» una de las correcciones permitidas para una página que se marca con demasiada frecuencia. Evidencia: `measured`, una sola vez, sobre nuestro propio historial. Véase [el contenido desactualizado según el historial](../staleness/staleness-from-history.md).
 
-## Un estado que vive fuera de toda página
+## Un estado que queda fuera de toda página
 
 **Qué probamos.** Una página por servicio, cada una describiendo bien su servicio.
 
-**Qué faltaba.** Los tres pasos omitidos descritos en «Una lista de verificación no puede detener un cambio» tenían una sola raíz: ninguna página decía qué máquina guarda un determinado estado ni quién lo lee. Cada página acertaba sobre su propio servicio. El hecho que cruzaba las páginas no estaba escrito en ningún sitio.
+**Qué faltaba.** Los tres pasos omitidos descritos en «Una lista de verificación no puede detener un cambio» tenían una sola raíz: ninguna página decía qué máquina guarda un determinado estado ni quién lo lee. Cada página acertaba sobre su propio servicio, pero el hecho que abarcaba varias páginas no estaba escrito en ningún sitio.
 
 **Qué añadimos.** Una página que enumera todos los lugares donde se guarda estado y quién lo lee, y un primer punto de la lista de verificación que pide enumerar los archivos que un cambio va a leer o escribir antes de empezar. La página está sujeta a la misma comprobación del hash de configuración, así que no puede quedar desactualizada sin que nadie lo note. Evidencia: nos ocurrió.
 

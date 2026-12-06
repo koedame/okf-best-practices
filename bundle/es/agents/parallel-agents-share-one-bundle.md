@@ -11,11 +11,11 @@ x-okfbp-source-sha256: "77a764264674e47ce118a79b9144a7074e25cbebda480e6e1ea689a4
 
 # Varios agentes en paralelo en una misma copia de trabajo compiten por las mismas huellas digitales
 
-Todo lo que una herramienta escribe en el frontmatter en cada cambio pasa a ser objeto de disputa cuando varios escritores comparten una misma copia de trabajo. Conviene decidir qué documentos llevan ese estado antes de ejecutar agentes en paralelo.
+Cuando varios escritores comparten una copia de trabajo, todo lo que una herramienta escribe en el frontmatter con cada cambio se convierte en algo que se disputan. Conviene decidir qué documentos llevan ese estado antes de ejecutar agentes en paralelo.
 
 ## Qué ocurrió
 
-Nuestra configuración tiene varios escritores a la vez en la misma copia de trabajo: agentes que avanzan por una cola de tareas y una sesión interactiva con una persona. Pueden tocar los mismos archivos y el mismo índice del control de versiones al mismo tiempo.
+En nuestra configuración trabajan a la vez en la misma copia de trabajo varios escritores: agentes que van sacando tareas de una cola y una sesión interactiva con una persona. Pueden tocar los mismos archivos y el mismo índice del control de versiones al mismo tiempo.
 
 Nuestra herramienta de trazabilidad guarda huellas digitales en el frontmatter de cada documento: lo que el documento vio por última vez del código que describe. Cuando el código cambia, la herramienta informa de desfase, y registrar una revisión reescribe la huella digital.
 
@@ -23,7 +23,7 @@ Uno de los planes era cubrir todo el repositorio con documentos de arquitectura 
 
 No evitamos el problema en todas partes. Nuestros documentos de diseño a nivel de sistema también son poco detallados: cada uno describe varios archivos de código y de configuración, registra sus huellas digitales y pide una revisión cuando cambian. En esos documentos sí se produjo la disputa que habíamos previsto. En unas dos semanas, el 59 % de los cambios que recibieron solo reescribía huellas digitales. La mayoría de los commits que los tocaban (el 64 %) tocaban tres o más a la vez, porque una sola edición de un archivo compartido mueve las huellas digitales de todos los documentos que lo describen. Y 26 de cada 100 cambios en uno de estos documentos llegaron menos de una hora después de un cambio en el mismo documento hecho por otra tarea. En los resúmenes de módulo, medidos del mismo modo, la cifra fue de unos 2 de cada 100, y en los registros de decisión, de alrededor de 1.
 
-Un segundo problema, relacionado, sí ocurrió. Nuestros registros de decisión y documentos de diseño tienen nombres de archivo numerados. Las tareas en paralelo elegían el número siguiente listando el directorio en su propio estado de trabajo, de modo que dos tareas con títulos distintos tomaron el mismo número. Dos de nuestros registros de decisión compartieron un número tres veces. En dos de esas ocasiones, la pareja se corrigió en menos de un día; en la otra, siguió así unos seis meses, hasta que se añadió la comprobación que se describe más abajo.
+Un segundo problema, relacionado con este, sí llegó a ocurrir. Nuestros registros de decisión y documentos de diseño tienen nombres de archivo numerados. Las tareas en paralelo elegían el número siguiente listando el directorio en su propio estado de trabajo, de modo que dos tareas con títulos distintos tomaron el mismo número. Tres veces acabaron dos de nuestros registros de decisión con el mismo número. En dos de esas ocasiones, la pareja se corrigió en menos de un día; en la otra, siguió así unos seis meses, hasta que se añadió la comprobación que se describe más abajo.
 
 ## Qué hicimos
 

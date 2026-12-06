@@ -19,7 +19,7 @@ x-okfbp-source-sha256: "7652724d544b391d8d79cf1908ae978c4e96c1ed55f8915fa134161d
 
 本网站托管在 [Cloudflare](https://www.cloudflare.com/) 上。为了传送页面，Cloudflare 会接收你的请求，其中包括你的 IP 地址、所访问的页面地址，以及浏览器自动发送的浏览器信息。Cloudflare 会保存这些请求的访问日志，并按照 [Cloudflare 隐私政策](https://www.cloudflare.com/privacypolicy/)处理。
 
-`/mcp` 上的 MCP 端点供程序读取本指南，请求由同样运行在 Cloudflare 上的一个小程序处理。为了限制单个客户端的调用频率，该程序借助 Cloudflare 的速率限制功能按 IP 地址统计请求次数；计数由 Cloudflare 保存，我们不保存。该端点不会保存请求的内容。
+`/mcp` 上的 MCP 端点供程序读取本指南，负责响应的是一个同样运行在 Cloudflare 上的小程序。为了限制单个客户端的调用频率，它用 Cloudflare 的速率限制功能按 IP 地址统计请求次数；这个计数由 Cloudflare 保存，不由我们保存。端点不会保存你请求了什么。
 
 ## 指向其他网站的链接
 

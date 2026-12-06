@@ -1,17 +1,17 @@
 ---
 type: Pitfall
 title: Aproximadamente una cuarta parte de nuestro registro de cambios decía que no había cambiado nada
-description: Aproximadamente una cuarta parte de las entradas de nuestro registro de cambios de estructura anotaba una renovación de la huella digital sin cambio de contenido, y en aproximadamente una de cada siete no cambió ningún texto de página. Las mismas pocas páginas aparecían una y otra vez. Aparte, 20 líneas estaban por encima del primer encabezado de fecha, donde no miraban ni nuestra comprobación de formato ni el validador oficial. El historial del control de versiones tenía el mismo problema a mayor escala; en unos 20 bundles de proyecto, entre el 58 % y el 96 % de los commits eran actualizaciones automáticas de la herramienta.
+description: Aproximadamente una cuarta parte de las entradas de nuestro registro de cambios de estructura anotaba una renovación de la huella digital sin cambio de contenido, y 20 líneas estaban por encima del primer encabezado de fecha, donde ninguna comprobación miraba. El historial del control de versiones tenía el mismo ruido a mayor escala; en unos 20 bundles de proyecto, entre el 58 % y el 96 % de los commits eran actualizaciones automáticas de la herramienta.
 tags: [log, fingerprints, checks]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/log-noise.md
-x-okfbp-source-sha256: "2c3768f2049cc4c5c1a0c2647f38f1878363bdc0a84ac0ac810dfbaef4d7f32f"
+x-okfbp-source-sha256: "4fbb3be670fef67bc89a681b253df134d11e18586aefc7027f3e00ccf0a1a1e2"
 ---
 
 # Aproximadamente una cuarta parte de nuestro registro de cambios decía que no había cambiado nada
 
-Un registro de cambios sirve cuando cada línea dice que algo cambió. En el nuestro, aproximadamente una de cada cinco entradas decía que una página se había vuelto a comprobar sin que cambiara lo que dice cuando contamos por primera vez, y aproximadamente una cuarta parte cuando volvimos a contar con más cuidado. Los cambios reales seguían ahí, pero quien lee tenía que saltarse el ruido para encontrarlos.
+Un registro de cambios sirve cuando cada línea dice que algo cambió. En el nuestro, según el primer recuento, aproximadamente una de cada cinco entradas decía que una página se había vuelto a comprobar sin que cambiara lo que dice; al volver a contar con más cuidado, la proporción fue de aproximadamente una cuarta parte. Los cambios reales seguían ahí, pero quien lee tenía que saltarse el ruido para encontrarlos.
 
 ## Qué ocurrió
 
@@ -19,7 +19,7 @@ Nuestras páginas de diseño llevan una huella digital de los archivos de config
 
 La huella digital cubría el archivo en bruto, así que cualquier cambio hacía fallar las pruebas, incluido un cambio en un comentario o una línea añadida que no afectaba a lo que dice la página. Cuando tomamos esa decisión, lo esperábamos y juzgamos que volver a leer una página era un costo pequeño. Al decidir no tuvimos en cuenta el registro de cambios: según nuestras reglas, cada renovación era un cambio de estructura, así que cada una recibía una línea en el registro de cambios.
 
-Nuestro primer recuento buscó una sola frase en el registro de cambios y encontró unas 55 de aproximadamente 270 líneas (21 %). Para esta página volvimos a contar. Buscamos en cada entrada todas las frases que habíamos usado para una renovación sin cambio de contenido, y leímos cada coincidencia:
+En el primer recuento buscamos una sola frase en el registro de cambios y encontramos unas 55 de aproximadamente 270 líneas (21 %). Para esta página volvimos a contar. Buscamos en cada entrada todas las frases que habíamos usado para una renovación sin cambio de contenido, y leímos cada coincidencia:
 
 | Entradas del registro de cambios | Número | Proporción |
 |---|---|---|
@@ -47,7 +47,7 @@ Las líneas con ruido tenían este aspecto:
 
 Al leer el registro de cambios con atención, encontramos 17 líneas por encima del primer encabezado de fecha. Cuando volvimos a contar para esta página, eran 20. Cada una se había escrito en un día posterior al del primer encabezado que tenía debajo: quienes escribían seguían añadiendo entradas nuevas al principio del archivo sin abrir un nuevo encabezado de fecha. La primera línea fuera de sitio apareció un día después de ese encabezado, y su número creció en 7 días distintos. La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) exige encabezados de fecha (OKF v0.3 §9), y una entrada fuera de todo encabezado no tiene una fecha en la que un lector pueda confiar.
 
-Nuestra comprobación de formato dio el archivo por bueno. Comprueba que los encabezados sean fechas y que vayan con la más reciente primero. No mira las líneas anteriores al primer encabezado. El validador oficial se comporta igual. Ejecutamos ambos sobre una copia del registro de cambios de tres maneras:
+Nuestra comprobación de formato dio el archivo por bueno. Comprueba que los encabezados sean fechas y que vayan con la más reciente primero, pero no mira las líneas anteriores al primer encabezado. El validador oficial se comporta igual. Ejecutamos ambos sobre una copia del registro de cambios de tres maneras:
 
 | Cambio en la copia | Líneas por encima del primer encabezado | Validador oficial | Nuestro checker |
 |---|---|---|---|
@@ -59,7 +59,7 @@ Ambas comprobaciones detectan encabezados desordenados. Ninguna informa de entra
 
 ## Qué hicimos y qué sigue abierto
 
-Mantuvimos la obligación de volver a leer la página. Renovar sin leerla dejaría sin sentido la huella digital. Más adelante pasamos las páginas de diseño a un único mecanismo de huella digital compartido con nuestras otras herramientas; véase [dos mecanismos de huella digital acabaron haciendo el mismo trabajo](../staleness/one-fingerprint-mechanism.md). Seguimos anotando en el registro de cambios las renovaciones sin cambio de contenido. Esta trampa no está resuelta.
+Mantuvimos la obligación de volver a leer la página, porque renovar la huella digital sin leerla le quitaría todo su sentido. Más adelante pasamos las páginas de diseño a un único mecanismo de huella digital compartido con nuestras otras herramientas; véase [dos mecanismos de huella digital acabaron haciendo el mismo trabajo](../staleness/one-fingerprint-mechanism.md). Seguimos anotando en el registro de cambios las renovaciones sin cambio de contenido. Esta trampa no está resuelta.
 
 Hay dos cambios que lo resolverían. Aún no hemos hecho ninguno, así que conviene tomarlos como no probados:
 
@@ -83,7 +83,7 @@ design/log.md: 20 lines above the first date heading. Move each under a '## YYYY
 
 ## El mismo ruido en el historial del control de versiones
 
-La mayoría de nuestros bundles de proyecto no mantienen un registro de cambios, así que su constancia de los cambios es el historial de commits. Contamos unos 20 de ellos, y el historial tenía el mismo problema que nuestro registro de cambios, a mayor escala.
+La mayoría de nuestros bundles de proyecto no mantienen un registro de cambios, así que lo único que deja constancia de sus cambios es el historial de commits. Contamos unos 20 de ellos, y el historial tenía el mismo problema que nuestro registro de cambios, a mayor escala.
 
 Nuestra herramienta de trazabilidad registra, en un pequeño archivo por bundle, a qué versión de la herramienta se actualizó el bundle por última vez. Un proceso programado toma cada versión nueva de la herramienta en cuanto pasan sus pruebas, ejecuta la actualización en cada bundle y hace commit del resultado. En ocho días, la herramienta pasó por 90 versiones menores en 109 commits de actualización. En la mayoría de los bundles, cada uno de esos commits cambiaba una línea: la versión registrada.
 

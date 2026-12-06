@@ -50,13 +50,13 @@ decision:        not now; recheck when it claims 0.3
 
 ## Qué hicimos
 
-Adoptamos una herramienta: el validador del repositorio de la especificación. Antes de ejecutarlo, leímos todo su código fuente. Depende de un analizador de YAML y de nada más, solo lee archivos, y no accede a la red ni escribe en disco. Lo usamos como punto de partida, junto con nuestro propio checker (véase [Pasar el validador oficial es el punto de partida](../checks/the-official-validator-is-a-floor.md)).
+Adoptamos una herramienta: el validador del repositorio de la especificación. Antes de ejecutarlo, leímos todo su código fuente. Su única dependencia es un analizador de YAML; solo lee archivos, sin acceder a la red ni escribir en disco. Lo usamos como punto de partida, junto con nuestro propio checker (véase [Pasar el validador oficial es el punto de partida](../checks/the-official-validator-is-a-floor.md)).
 
-Por ahora no adoptamos ninguna otra herramienta. En particular para las herramientas de búsqueda y los servidores, comprobaremos la compatibilidad con la v0.3 en el momento en que necesitemos una.
+Por ahora no adoptamos ninguna otra herramienta. Cuando necesitemos una, sobre todo si es una herramienta de búsqueda o un servidor, comprobaremos en ese momento su compatibilidad con la v0.3.
 
 ## Qué cuesta y cuándo importa menos
 
-Las comprobaciones llevan tiempo por herramienta, y puede que hayamos descartado herramientas que habrían funcionado. Si el bundle usa solo `type`, `title` y `description`, sin campos de ruta ni verificaciones, una herramienta de la v0.2 puede leerlo correctamente. Conviene probarla con el propio bundle en lugar de suponerlo.
+Comprobar cada herramienta lleva tiempo, y puede que hayamos descartado algunas que habrían funcionado. Si el bundle usa solo `type`, `title` y `description`, sin campos de ruta ni verificaciones, una herramienta de la v0.2 puede leerlo correctamente. Conviene probarla con el propio bundle en lugar de suponerlo.
 
 ## Cómo lo sabemos
 

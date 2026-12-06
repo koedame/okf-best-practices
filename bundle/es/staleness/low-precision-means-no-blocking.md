@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "07f1bcde8cf8daa2f12c55902d879eee4f3ec52a479b5fa3d6177b4c
 
 # Una advertencia de contenido desactualizado que acierta una de cada diez veces no debe bloquear
 
-Un detector de contenido desactualizado puede encontrar la mayoría de las correcciones reales y aun así equivocarse con la mayoría de las páginas que señala. Cuando medimos el nuestro, aproximadamente una advertencia de cada diez apuntaba a una página que necesitaba corrección. Una comprobación tan débil no puede detener un commit. La pasamos a una revisión semanal.
+Un detector de contenido desactualizado puede encontrar la mayoría de las correcciones reales y aun así equivocarse con la mayoría de las páginas que señala. Cuando medimos el nuestro, aproximadamente una advertencia de cada diez apuntaba a una página que necesitaba corrección. Una comprobación tan débil no puede detener un commit, así que la pasamos a una revisión semanal.
 
 ## Qué ocurrió
 
@@ -19,7 +19,7 @@ Nuestro detector señala una página cuando cambia un archivo nombrado en su cue
 
 - Unos 1900 episodios de advertencia. Un episodio empieza cuando cambia una dependencia y termina cuando la página se edita de nuevo.
 - Unos 88 por semana, que afectaron al menos una vez a unas 140 de unas 220 páginas. Agrupadas por página y semana, eran 22,6 por semana.
-- Tres guías operativas acumularon unos 200, 140 y 90 episodios. Nombran archivos que cambian a menudo.
+- Tres guías operativas acumularon unos 200, 140 y 90 episodios, porque nombran archivos que cambian a menudo.
 
 Si cada una de esas advertencias hubiera detenido un commit, unas 88 veces por semana alguien habría tenido que leer una página y decidir, y casi siempre habría concluido que no hacía falta cambiar nada.
 
@@ -64,4 +64,4 @@ También estimamos la precisión de una segunda manera y probamos al juez con co
 
 ![Las dos estimaciones de precisión quedaron muy por debajo del umbral del 30 % para una comprobación bloqueante: 10 % en una muestra evaluada de 40 advertencias, y 7,1 % para las advertencias seguidas de una corrección en 14 días.](staleness-precision.svg)
 
-Ambos números deben leerse como cotas aproximadas, no como una precisión exacta. Coinciden en la decisión: ninguno se acerca al 30 %. La precisión de cada caso dependerá de cómo se refieran las páginas a los archivos y de con qué frecuencia cambien esos archivos.
+Los dos números son cotas aproximadas, no una precisión exacta, pero llevan a la misma decisión: ninguno se acerca al 30 %. La precisión de cada caso dependerá de cómo se refieran las páginas a los archivos y de con qué frecuencia cambien esos archivos.

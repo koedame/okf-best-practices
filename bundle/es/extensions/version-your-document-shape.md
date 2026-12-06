@@ -17,7 +17,7 @@ Cuando una herramienta define sus propias claves, su forma cambiará: una clave 
 
 La especificación prevé una versión para todo el bundle: el `index.md` de la raíz del bundle PUEDE declarar `okf_version` ([OKF v0.3 §8.1, §12](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). Eso cubre la forma de la propia especificación. No dice nada sobre la forma de las claves `x-` propias, y es un único valor para todo el bundle.
 
-Un único valor por proyecto falla en un caso común. Se actualiza el proyecto y se migran todos los documentos. Mientras tanto, una rama que empezó antes de la actualización añade o edita documentos con la forma antigua. Esa rama se incorpora. El ajuste del proyecto dice «forma nueva», los documentos nuevos dicen «forma antigua», y nada indica cuál es cuál.
+Un único valor por proyecto falla en un caso común. Se actualiza el proyecto y se migran todos los documentos, pero mientras tanto una rama que empezó antes de la actualización añade o edita documentos con la forma antigua, y después se incorpora. El ajuste del proyecto dice «forma nueva», los documentos nuevos dicen «forma antigua», y nada indica cuál es cuál.
 
 ## Qué hicimos
 
@@ -55,16 +55,16 @@ run `acme-trace upgrade` to migrate them
 
 - Una clave más en cada página gestionada. Los lectores que no ejecutan la herramienta ven un número que no pueden interpretar.
 - Cada cambio de forma necesita una migración escrita, y la herramienta tiene que conservar las migraciones antiguas para los documentos que se saltan versiones.
-- El error de «más nuevo que la herramienta» obliga a que todas las personas actualicen la herramienta antes de trabajar con documentos actualizados. Es precisamente el objetivo, pero es un obstáculo.
+- El error de «más nuevo que la herramienta» obliga a que todas las personas actualicen la herramienta antes de trabajar con documentos actualizados. Para eso está, pero no deja de ser un obstáculo.
 
 No conviene añadir una versión por documento si la herramienta nunca cambia la forma de lo que escribe, si los documentos se regeneran siempre desde cero o si solo una rama los escribe. En esos casos basta un ajuste para todo el bundle.
 
-El mismo problema existe un nivel más arriba. La propia especificación es anterior a la 1.0, y una versión menor PUEDE contener cambios importantes (OKF v0.3 §12). Conviene declarar `okf_version` en la raíz del bundle para que un consumidor sepa qué reglas siguen las páginas ([Cuatro cambios importantes en dos actualizaciones](../versions/four-breaking-changes-in-two-upgrades.md)).
+El mismo problema se repite un nivel más arriba. La propia especificación es anterior a la 1.0, y una versión menor PUEDE contener cambios importantes (OKF v0.3 §12). Conviene declarar `okf_version` en la raíz del bundle para que un consumidor sepa qué reglas siguen las páginas ([Cuatro cambios importantes en dos actualizaciones](../versions/four-breaking-changes-in-two-upgrades.md)).
 
 ## Cómo lo sabemos
 
 Nivel de evidencia: `measured`, en copias. El diseño salió de razonar sobre cómo se incorporan las ramas, no de un incidente, y no tenemos un recuento de cuántas veces la comprobación ha detectado un documento antiguo en el uso real. En su lugar, probamos el mecanismo.
 
-En una copia de los documentos de la propia herramienta, guardamos las versiones antiguas de 10 documentos que necesitaban la migración más reciente, ejecutamos `upgrade` y después volvimos a poner las 10 versiones antiguas, como haría la incorporación de una rama antigua. Antes de volver a ponerlas, `upgrade --check` no listaba ninguna. Después las listaba las 10. En una segunda copia, de un bundle totalmente actualizado, cambiamos solo la clave de versión en 10 documentos, quitándola en 5 y poniendo un valor antiguo en otros 5, y dejamos su contenido con la forma nueva. No apareció ninguno en la lista, que es para lo que sirve la comprobación del contenido. Cada prueba se ejecutó una vez. En la primera copia, el proyecto aún tenía dos decisiones de actualización pendientes; no repetimos la prueba con todas las decisiones tomadas.
+En una copia de los documentos de la propia herramienta, guardamos las versiones antiguas de 10 documentos que necesitaban la migración más reciente, ejecutamos `upgrade` y después volvimos a poner las 10 versiones antiguas, como haría la incorporación de una rama antigua. Antes de volver a ponerlas, `upgrade --check` no listaba ninguna; después, listaba las 10. En una segunda copia, de un bundle totalmente actualizado, cambiamos solo la clave de versión en 10 documentos: en 5 la quitamos y en otros 5 pusimos un valor antiguo, sin tocar su contenido, que ya tenía la forma nueva. Ninguno apareció en la lista, y para eso sirve la comprobación del contenido. Cada prueba se ejecutó una vez. En la primera copia, el proyecto aún tenía dos decisiones de actualización pendientes; no repetimos la prueba con todas las decisiones tomadas.
 
 Para nosotros, las versiones mezcladas son el estado normal. En 23 de nuestros 24 bundles de trazabilidad, los documentos llevan entre 2 y 94 valores de versión distintos. El valor registra la versión de la herramienta que escribió el documento por última vez, así que un valor distinto no siempre significa una forma distinta. En los documentos de la propia herramienta, `upgrade --check` listó unos 160 de unos 650 documentos para la migración más reciente.

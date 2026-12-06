@@ -15,7 +15,7 @@ Un índice solo sirve como tabla de consulta si sus líneas contienen las palabr
 
 ## La situación
 
-La mayor sección de nuestro bundle es una biblioteca de unas 1000 fichas de referencia, cada una con una idea reutilizable. Su índice tiene unas 1000 líneas, una por ficha. El título nombra la idea, y el lector a menudo llega, en cambio, con un problema. Quien no conoce el nombre de la idea no puede encontrarla solo por los títulos.
+La mayor sección de nuestro bundle es una biblioteca de unas 1000 fichas de referencia, cada una con una idea reutilizable. Su índice tiene unas 1000 líneas, una por ficha. El título nombra la idea, pero el lector a menudo llega con un problema. Quien no conoce el nombre de la idea no puede encontrarla solo por los títulos.
 
 ## Qué hicimos
 
@@ -42,7 +42,7 @@ En nuestro índice de fichas, todas las líneas (unas 1000) repiten exactamente 
 Nuestras reglas de redacción dicen:
 
 - Una o dos frases. La primera dice qué afirma o qué contiene la página. La segunda, si hace falta, indica dónde se aplica.
-- La línea del índice usa el mismo texto que la `description` del frontmatter. Una frase, dos lugares, sin divergencias.
+- La línea del índice usa el mismo texto que la `description` del frontmatter. Es una sola frase en dos lugares, y no deben divergir.
 
 La especificación describe `description` como una sola frase (OKF v0.3 §4.1). Permitimos una segunda cuando una frase no basta para decir a la vez qué es la página y dónde se aplica. Quien prefiera ceñirse a una sola frase puede usar un punto y coma, que cumple la misma función, como en los ejemplos anteriores.
 
@@ -57,7 +57,7 @@ Probamos la consulta con un agente LLM como lector. Tomamos una de cada diez lí
 
 Aquí las descripciones no marcaron ninguna diferencia. El agente conocía los nombres de las ideas de este campo y pasaba del problema al nombre sin ayuda. Redactamos las preguntas conociendo las respuestas, lo que puede haberlas hecho más fáciles. La prueba llegó a su techo, así que no confirma ni descarta un beneficio para lectores que no conocen los nombres, ni para un índice de 1000 líneas.
 
-Sirve para ver qué existe, no para que un agente responda mejor. En nuestra prueba, las preguntas cuya respuesta se podía hallar buscando una palabra distintiva dieron los mismos resultados con la estructura de OKF y sin ella; véanse [la estructura no mejoró la exactitud](../agents/structure-did-not-raise-accuracy.md) y [en las preguntas a las que la búsqueda ya llega, la estructura de OKF no ayudó](../compare/okf-and-search.md). Lo que aporta un índice que se puede leer como tabla de consulta es que una persona o un agente ve el conjunto entero de una vez y se fija en lo que hay, incluidas cosas que no sabía que debía buscar.
+Un índice así sirve para ver qué existe, no para que un agente responda mejor. En nuestra prueba, las preguntas cuya respuesta se podía hallar buscando una palabra distintiva dieron los mismos resultados con la estructura de OKF y sin ella; véanse [la estructura no mejoró la exactitud](../agents/structure-did-not-raise-accuracy.md) y [en las preguntas a las que la búsqueda ya llega, la estructura de OKF no ayudó](../compare/okf-and-search.md). Un índice que se lee como tabla de consulta permite a una persona o a un agente ver el conjunto entero de una vez y fijarse en lo que hay, incluidas cosas que no sabía que debía buscar.
 
 ## Qué cuesta y cuándo no conviene hacerlo
 

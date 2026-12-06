@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "42944710ce4a34a203a567c3f7dc64390e44eb2fe5d4ebfede7dcadc
 
 # 第一个 bundle：一个目录、一个根 index，加上从第一天起遵守的五条规则
 
-把你已经在维护的目录变成 [bundle](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)：一个根 `index.md`，每个页面三个 frontmatter 键，每个页面在 index 中占一行。同时采用五条规则。其中大部分我们一开始就采用了，后来才补上的那一条，让我们不得不重写了一遍。
+把你已经在维护的目录变成 [bundle](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)：一个根 `index.md`，每个页面三个 frontmatter 键，每个页面在 index 中占一行。同时采用五条规则。其中大部分我们一开始就用上了；只有一条是后来补上的，为此我们不得不重写了一遍。
 
 本页的证据等级是亲历 (`experienced`)。这些步骤和规则来自我们把约 360 个页面和约 1,000 张参考卡片迁移到 OKF v0.3 的过程。我们没有记录从零开始做第一个 bundle 花了多少时间，所以本页不给出时长。
 
@@ -21,7 +21,7 @@ x-okfbp-source-sha256: "42944710ce4a34a203a567c3f7dc64390e44eb2fe5d4ebfede7dcadc
 
 一个目录就是一个 bundle。选一个大家已经在用的目录，例如存放操作指南或决策记录的文件夹。不要移动或重命名文件，因为其他页面、脚本和链接都指向这些路径。只添加 frontmatter 和 index 行，文件布局保持不动。见[一次迁移一个目录](../adopt/migrate-one-directory-at-a-time.md)和[保持路径稳定](../adopt/keep-paths-stable.md)。
 
-如果你的项目是新的，没有可以迁移的目录，这一步就不适用。其余步骤仍然适用，但从零写起的 bundle 很快就会填满还没有任何东西检查的页面。见[从零开始的 bundle 先标为草稿，等代码和测试到位后再打开所有检查](starting-from-nothing.md)。
+如果你的项目是新的，没有可以迁移的目录，这一步就不适用。其余步骤仍然适用，但从零写起的 bundle 很快就会堆满页面，而这时还没有任何检查能覆盖它们。见[从零开始的 bundle 先标为草稿，等代码和测试到位后再打开所有检查](starting-from-nothing.md)。
 
 还没转换的页面可以留在原处。没有 `type` 的 `.md` 文件不是概念，消费者会跳过它 (OKF v0.3 §3.2)。见[混合 bundle 也符合规范](../adopt/mixed-bundles-are-valid.md)。
 
@@ -60,7 +60,7 @@ description: The accounts, shadowing sessions and reading a new support engineer
 ---
 ```
 
-每个 `description` 都要读完页面再写，不要根据文件名来写。没读页面就写的描述，会误导所有读 index 的人。见[读完再写描述](../frontmatter/write-descriptions-by-reading.md)。如果页面已经有供某个工具读取的 frontmatter，就把这三个键加在最前面，原有的键保持不动。见[在已有键之上添加键](../frontmatter/add-keys-without-breaking-existing-ones.md)。
+每个 `description` 都要读完页面再写，不要根据文件名来写。没读页面就写的描述，会误导所有读 index 的人。见[读完再写描述](../frontmatter/write-descriptions-by-reading.md)。如果页面已经有供某个工具读取的 frontmatter，就把这三个键加在最前面，原有的键保持不动。见[往已有的键里加键](../frontmatter/add-keys-without-breaking-existing-ones.md)。
 
 ## 步骤 4：给每个页面写一行 index
 
@@ -76,7 +76,7 @@ description: The accounts, shadowing sessions and reading a new support engineer
 - **Update** Converted the onboarding pages to OKF concepts.
 ```
 
-规范里这一步是可选的，我们自己也只在很窄的范围内用它。我们的设计页面 bundle 写了更新日志。为各个项目单独维护的约 20 个 bundle 从来没有开始写；它们的结构变更只记录在提交信息里，我们也没有找到因此出问题的记录。如果 bundle 的每个读者也都会读它的版本控制历史，你可以跳过这一步，以后再加更新日志。
+规范把这一步定为可选，我们自己也只在很小的范围里用。放设计页面的那个 bundle 有更新日志；各个项目单独维护的约 20 个 bundle 则从来没写过，它们的结构变更只记在提交信息里，我们也没有找到因此出过问题的记录。如果 bundle 的每个读者也都会读它的版本控制历史，你可以跳过这一步，以后再加更新日志。
 
 ## 步骤 6：检查
 
@@ -90,7 +90,7 @@ description: The accounts, shadowing sessions and reading a new support engineer
 4. **现在就定好扩展前缀**。规范要求使用 `x-<producer>-<name>` (OKF v0.3 §4.1)。我们在第一次使用前缀两天后就改了名，这次改名涉及那个 bundle 里的 18 个文件 (17 个页面和它的更新日志)、别处的两份决策记录，以及检查工具和它的测试。见[尽早选定前缀](../extensions/choose-your-prefix-early.md)。
 5. **用检查来强制执行规则，而不是靠书面规定**。在测试中运行检查，变更合并前也运行。书面规定不是每次都有人读。见[用检查来强制执行，而不是靠文字规定](../checks/enforce-with-checks-not-prose.md)。
 
-我们是在迁移已有页面时采用这些规则的。有一个项目 bundle 开始时既没有代码也没有测试，做法就不同：它一开始处于放宽检查的模式，约 22 小时后，等代码和测试结果关联好、检查也不再报告警告，才打开了所有规则。新的 bundle 起初没有多少东西可供某些规则检查；见[从零开始的 bundle 先标为草稿，等代码和测试到位后再打开所有检查](starting-from-nothing.md)。
+我们是在迁移已有页面时采用这些规则的。有一个项目 bundle 开始时既没有代码也没有测试，做法就不同：它一开始处于放宽检查的模式，约 22 小时后，等代码和测试结果关联好、检查也不再报告警告，才打开了所有规则。新 bundle 刚开始时，有些规则几乎没有东西可查；见[从零开始的 bundle 先标为草稿，等代码和测试到位后再打开所有检查](starting-from-nothing.md)。
 
 检查工具的规则文件可以简单到这种程度：
 
@@ -119,4 +119,4 @@ onboarding/escalation.md: not reachable from any index
 
 以下部分我们也测量过：我们按步骤 2 和步骤 3 搭出示例 bundle (一个根 index、两个页面、一份更新日志)，然后运行官方验证器和随规范发布的概念列举脚本。验证器报告 0 个错误、0 个警告，脚本列出了两个页面及其类型。这说明示例符合规范，但不能说明这五条规则就是对的，这一点仍然属于亲历 (`experienced`)。我们没有测量过做第一个 bundle 需要多长时间。
 
-后来我们统计了为各个项目单独维护的约 20 个 bundle。本页有两部分并不是对所有 bundle 都成立。步骤 1 假定有一个目录可以迁移；其中三个项目是新的，没有这样的目录，它们的 bundle 是从零写起的。步骤 5 在所有 bundle 中都被跳过了：这些 bundle 都没有 `log.md`。上面的步骤仍然是我们在主 bundle 中所遵循的。
+后来我们统计了为各个项目单独维护的约 20 个 bundle。本页有两部分并不是对所有 bundle 都成立。步骤 1 假定有一个目录可以迁移；其中三个项目是新的，没有这样的目录，它们的 bundle 是从零写起的。步骤 5 则是所有 bundle 都跳过了：它们都没有 `log.md`。上面的步骤仍是我们在主 bundle 里遵循的做法。

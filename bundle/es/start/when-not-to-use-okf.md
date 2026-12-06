@@ -1,7 +1,7 @@
 ---
 type: Concept
 title: Puede que OKF no haga falta si la búsqueda ya responde, el conjunto es pequeño o nadie lee el índice
-description: Lo que OKF devuelve es una forma con tipos e índice. Si la búsqueda ya encuentra lo que necesitan los lectores, hay pocas páginas o ninguna persona ni agente lee el índice, se asumen los costos sin obtener ese beneficio.
+description: Lo que OKF aporta es una forma con tipos e índice. Si la búsqueda ya encuentra lo que necesitan los lectores, hay pocas páginas o ninguna persona ni agente lee el índice, se asumen los costos sin obtener ese beneficio.
 tags: [adoption, alternatives, costs]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
@@ -31,7 +31,7 @@ Más tarde lo vimos en doce bundles pequeños que mantenemos para proyectos apar
 
 Otro de nuestros bundles de proyecto encaja de lleno en esta página: 18 notas, un registro de decisión y un registro de seguridad, sin enlaces de trazabilidad entre documentos y sin diseños de pruebas. Sus documentos no están vinculados al código, así que las partes de la herramienta que siguen al código y a las pruebas no tienen nada que seguir. El conocimiento del dominio propio del proyecto, unas 430 entradas, se quedó en su repositorio en un formato propio, fuera del bundle. El bundle se convirtió en un lugar para notas.
 
-El informe de salud de la herramienta para ese bundle decía que no había recomendaciones y que la forma parecía sostenible. Nuestro checker no informó de ningún error; su única advertencia era que 40 archivos de prueba no estaban vinculados a ningún diseño de pruebas. Ninguna de estas comprobaciones está hecha para decir «esto no hace falta», y ninguna lo dijo. Si merece la pena mantener un bundle es una cuestión de criterio que una persona tiene que juzgar a partir de para qué se usa el bundle.
+El informe de salud de la herramienta para ese bundle decía que no había recomendaciones y que la forma parecía sostenible. Nuestro checker no informó de ningún error; su única advertencia era que 40 archivos de prueba no estaban vinculados a ningún diseño de pruebas. Ninguna de estas comprobaciones está hecha para decir «esto no hace falta», y ninguna lo dijo. Si merece la pena mantener un bundle es una cuestión de criterio, y tiene que decidirla una persona según el uso que se le da.
 
 ## Nadie lee el índice
 

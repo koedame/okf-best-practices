@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "fce60fba40903693cfa95eb4662cf9610a859ccfe4852df4f4ba7672
 
 # OKF y RAG funcionan en capas distintas
 
-La generación aumentada por recuperación (RAG) es una manera de encontrar texto. OKF es una manera de guardar texto con una forma conocida. Cualquiera de las dos se puede usar sola, y un bundle de OKF se puede dar como entrada a un flujo de RAG.
+La generación aumentada por recuperación (RAG) sirve para encontrar texto; OKF, para guardarlo con una forma conocida. Cualquiera de las dos se puede usar sola, y un bundle de OKF se puede dar como entrada a un flujo de RAG.
 
 **Solo hemos medido una parte acotada de esta comparación:** leer un índice frente a la recuperación por palabras clave, en un bundle de unas 110 páginas, con 15 preguntas. No hemos probado la búsqueda por embeddings. Esa medición se describe más abajo con sus límites; el resto de la página está razonado a partir de la especificación y de lo que se sabe en general sobre cómo funciona RAG.
 
@@ -73,10 +73,10 @@ Hicimos las mismas 15 preguntas sobre esta guía al mismo LLM de dos maneras. En
 | Lista de páginas (3) | 15 de 15 | 0 de 3 | 0 de 3 |
 | Tema no tratado (3) | 15 de 15 | 15 de 15 | 15 de 15 |
 
-Cinco ejecuciones por condición, cada una respondiendo a las 15 preguntas. La fila de listas para la recuperación sale de ejecuciones aparte que solo veían los pasajes recuperados para esa pregunta concreta, una ejecución por pregunta en cada profundidad; el tercer punto de abajo explica por qué.
+Hicimos cinco ejecuciones por condición, y en cada una se respondían las 15 preguntas. La fila de listas para la recuperación sale de ejecuciones aparte que solo veían los pasajes recuperados para esa pregunta concreta, una ejecución por pregunta en cada profundidad; el tercer punto de abajo explica por qué.
 
-- **Los datos sueltos no distinguieron entre las dos.** Todas las condiciones respondieron a todas las preguntas de datos. Estas preguntas eran demasiado fáciles para diferenciar las condiciones; solo muestran que la recuperación no perdió nada en los datos sueltos.
-- **Las listas sí.** En las preguntas de listas, los pasajes que devolvía la búsqueda no contenían casi ninguna de las páginas de la respuesta: ninguna de las 11 páginas esperadas con los 5 primeros, y una con los 10 primeros. Con solo esos pasajes, el agente no dio una lista exacta en ninguna de las 6 ejecuciones. En 2 respondió que la guía no trata el tema, aunque dos páginas lo tratan. En las otras 4 enumeró una página y dijo que la lista podía estar incompleta. El fallo que vimos no fue una lista equivocada dada con seguridad, sino que el lector concluyera «no existe nada» o «no puedo saberlo» a partir de un resultado corto.
+- **Con los datos sueltos no hubo diferencia.** En todas las condiciones se respondieron todas las preguntas de datos. Estas preguntas eran demasiado fáciles para diferenciar las condiciones; solo muestran que la recuperación no perdió nada en los datos sueltos.
+- **Con las listas, sí.** En las preguntas de listas, los pasajes que devolvía la búsqueda no contenían casi ninguna de las páginas de la respuesta: ninguna de las 11 páginas esperadas con los 5 primeros, y una con los 10 primeros. Con solo esos pasajes, el agente no dio una lista exacta en ninguna de las 6 ejecuciones. En 2 respondió que la guía no trata el tema, aunque dos páginas lo tratan. En las otras 4 enumeró una página y dijo que la lista podía estar incompleta. El fallo que vimos no fue una lista equivocada dada con seguridad, sino que el lector concluyera «no existe nada» o «no puedo saberlo» a partir de un resultado corto.
 - **Detectamos un error de diseño.** En las primeras ejecuciones dimos al agente los pasajes de las 15 preguntas en un solo archivo. Entonces respondió bien a las preguntas de listas, usando un `index.md` de sección que la búsqueda había devuelto para otra pregunta. Una recuperación real no entrega pasajes de otras preguntas, así que repetimos las preguntas de listas de una en una. Una página de índice es un buen resultado para una pregunta de lista, cuando la búsqueda da la casualidad de devolverla.
 - **El frontmatter en los pasajes volvió al agente prudente, no exhaustivo.** Cuando cada pasaje mostraba también el `type` y el nivel de evidencia de su página (con los pasajes de todas las preguntas en un solo archivo), el agente dejó de enumerar las páginas cuyo tipo no podía ver. Las respuestas de listas bajaron de 15 de 15 a 11 de 15, y todas las páginas que sí enumeró eran correctas.
 - **Los temas ausentes se resolvieron bien en todos los casos.** Con pasajes cercanos pero ajenos al tema, el agente respondió «no se trata» para los tres temas ausentes en todas las ejecuciones.
@@ -88,7 +88,7 @@ Cinco ejecuciones por condición, cada una respondiendo a las 15 preguntas. La f
 - Preguntas escritas por alguien distinto de quien construyó la prueba, y preguntas de usuarios reales.
 - El costo. Registramos tokens y tiempo, pero cada ejecución incluye una gran carga fija, así que aquí no los comparamos.
 
-Un siguiente experimento justo mantendría las preguntas de listas y de ausencia, y compararía en ellas tres condiciones: leer el índice, la búsqueda por embeddings sobre el mismo bundle y ambas.
+Para ser justo, el siguiente experimento mantendría las preguntas de listas y de ausencia y compararía en ellas tres condiciones: leer el índice, la búsqueda por embeddings sobre el mismo bundle y ambas.
 
 ## Cómo lo sabemos
 

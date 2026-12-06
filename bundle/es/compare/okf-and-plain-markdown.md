@@ -18,8 +18,8 @@ Pasamos a OKF unas 360 páginas existentes de Markdown sin más, directorio a di
 ## En qué es mejor el Markdown sin más
 
 - **Sin carga adicional.** Una página nueva es un archivo nuevo. No hay frontmatter que escribir, ni línea de índice que añadir, ni comprobación que superar.
-- **Todas las herramientas lo leen igual.** Los renderizadores, las wikis, los generadores de sitios y los límites de tamaño esperan que una página empiece por su contenido. El frontmatter es lo primero que se rompe al enviar un archivo a otro sitio (véase [el frontmatter rompe las exportaciones](../adopt/frontmatter-breaks-exports.md)).
-- **Sin cambios de versión.** Markdown no cambia sin previo aviso. OKF todavía no ha llegado a la 1.0, y una versión menor puede contener cambios importantes (OKF v0.3 §12). Véase [cuatro cambios importantes en dos actualizaciones](../versions/four-breaking-changes-in-two-upgrades.md).
+- **Todas las herramientas lo leen igual.** Los renderizadores, las wikis, los generadores de sitios y los límites de tamaño dan por hecho que una página empieza por su contenido. El frontmatter es lo primero que se rompe al enviar un archivo a otro sitio (véase [el frontmatter rompe las exportaciones](../adopt/frontmatter-breaks-exports.md)).
+- **Sin sobresaltos entre versiones.** Markdown no cambia sin previo aviso. OKF todavía no ha llegado a la 1.0, y una versión menor puede contener cambios importantes (OKF v0.3 §12). Véase [cuatro cambios importantes en dos actualizaciones](../versions/four-breaking-changes-in-two-upgrades.md).
 - **La búsqueda funciona igual de bien.** En nuestra prueba, un agente respondió igual de bien a las mismas 24 preguntas sobre páginas sin más y con forma OKF (véase [OKF y la búsqueda](okf-and-search.md)).
 
 Para un puñado de páginas que mantiene una sola persona, estos puntos suelen pesar más.
@@ -47,7 +47,7 @@ El Markdown sin más no tiene ninguna regla que un checker pueda exigir. Con tip
 
 - una página nueva sin frontmatter, o con un `type` fuera de nuestro vocabulario,
 - una página a la que no llega ningún índice,
-- un enlace de índice que apunta a nada.
+- un enlace de índice que no apunta a nada.
 
 Para una página inaccesible imprime la línea que hay que añadir, no solo el problema:
 
@@ -76,4 +76,4 @@ Conviene quedarse con Markdown sin más si nadie va a leer los índices, nadie v
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`, con algunas cifras. El número de páginas, el tiempo que llevó el paso y los recuentos de líneas de los índices están medidos a partir de nuestro historial. Ese mismo día añadimos también frontmatter a unas 1100 páginas de otros directorios, la mayoría fichas de referencia, que no entran en la cifra de «unas 360». Que el checker falla en los casos enumerados arriba lo cubren sus pruebas. Cuántas veces detuvo un cambio real no podemos decirlo: en los dos días de registros de pruebas que conservamos, todos los fallos de las comprobaciones del bundle fueron una huella digital de revisión que había que actualizar, y ninguno fue un frontmatter ausente, un tipo desconocido, una página inaccesible ni un enlace roto. No medimos el tiempo de lectura ni la tasa de hallazgo antes y después.
+Nivel de evidencia: `experienced`, con algunas cifras. El número de páginas, el tiempo que llevó el paso y los recuentos de líneas de los índices están medidos a partir de nuestro historial. Ese mismo día añadimos también frontmatter a unas 1100 páginas de otros directorios, la mayoría fichas de referencia, que no entran en la cifra de «unas 360». Las pruebas del checker cubren que falle en los casos enumerados arriba. Cuántas veces detuvo un cambio real no podemos decirlo: en los dos días de registros de pruebas que conservamos, todos los fallos de las comprobaciones del bundle fueron una huella digital de revisión que había que actualizar, y ninguno fue un frontmatter ausente, un tipo desconocido, una página inaccesible ni un enlace roto. No medimos el tiempo de lectura ni la tasa de hallazgo antes y después.

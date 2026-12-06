@@ -53,7 +53,7 @@ La especificación dice que los consumidores deben aceptar tipos desconocidos, e
 
 Lo que ayuda al lector, como un índice que se puede consultar como una tabla, sale de convenciones que el productor añade y comprueba. El validador oficial no informó de ningún error en nuestros bundles; todos los problemas que habíamos encontrado estaban en nuestras propias convenciones. Esa medición está en [El validador oficial es un mínimo](../checks/the-official-validator-is-a-floor.md).
 
-También probamos directamente esta consecuencia, sobre una copia de nuestros bundles (11 bundles, unos 1700 conceptos). Estropeamos una convención cada vez y ejecutamos el validador oficial y nuestro checker sobre cada copia:
+También probamos directamente esta consecuencia, sobre una copia de nuestros bundles (11 bundles, unos 1700 conceptos). Rompimos las convenciones de una en una y ejecutamos el validador oficial y nuestro checker sobre cada copia:
 
 | Cambio en la copia | Validador oficial: errores | Validador oficial: advertencias nuevas | Nuestro checker: problemas |
 |---|---|---|---|

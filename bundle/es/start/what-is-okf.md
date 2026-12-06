@@ -83,6 +83,6 @@ El texto normativo es `SPEC.md` en el [repositorio de la especificación](https:
 
 OKF no ha llegado a la versión 1.0. Antes de la 1.0, una versión menor puede contener cambios importantes, y cada uno debe figurar en la sección Changes de la especificación (OKF v0.3 §12). La especificación no dice cuándo llegará la 1.0.
 
-Otros sitios resumen OKF, y un resumen puede describir una versión anterior. Conviene comprobar a qué versión se refiere un resumen. Cuando un resumen, incluida esta guía, no coincide con la especificación, prevalece la especificación.
+Hay otros sitios que resumen OKF, y un resumen puede describir una versión anterior, así que conviene comprobar a qué versión se refiere. Cuando un resumen, incluida esta guía, no coincide con la especificación, prevalece la especificación.
 
 Para decidir si OKF encaja con la documentación propia, véase [Beneficios y costos](benefits-and-costs.md). Para probarlo en un directorio, véase [Un primer bundle](your-first-bundle.md). Los términos están definidos en el [glosario](../meta/glossary.md).

@@ -38,9 +38,9 @@ for each document D in the bundle:
 
 Las copias con CRLF tenían que producir los mismos hallazgos y el mismo resultado escrito.
 
-## Qué encontró
+## Qué encontró la prueba
 
-La ida y vuelta encontró tres defectos. Cada uno había superado nuestros propios fixtures.
+La prueba de ida y vuelta encontró tres defectos, y los tres habían superado nuestros propios fixtures.
 
 1. **Las listas y los mapeos anidados salían como texto.** Un valor anidado se escribía como una cadena en la notación propia del lenguaje de programación, no como YAML.
 2. **Los rangos de las claves se adivinaban por el aspecto de las líneas.** La herramienta decidía dónde terminaba el valor de una clave por la sangría y la forma de las líneas. Cuatro formas escritas a mano rompían el frontmatter: un comentario en la columna 0 en medio de una lista, una clave entre comillas, una lista en estilo de flujo que se cerraba en la columna 0 y una cadena entre comillas que continuaba en la columna 0. La corrección fue tomar el rango de cada clave de las posiciones que da el analizador de YAML, no del texto.
@@ -61,7 +61,7 @@ Editar línea a línea exige más código que cargar y volcar. Hace falta la inf
 
 Se puede prescindir de la edición línea a línea si ninguna persona edita nunca el frontmatter que escribe la herramienta y nadie revisa sus diffs: un bundle generado que se reconstruye desde cero en cada ejecución puede volcarse libremente. No se puede prescindir de ella en las páginas que las personas escriben a mano. De ahí vienen las formas extrañas.
 
-No conviene fiarse de que la batería de fixtures pase. Nuestros fixtures los escribieron las mismas personas que escribieron el analizador, así que contenían las formas que el analizador esperaba. Las cuatro formas que lo rompían vinieron de manos ajenas.
+Que la batería de fixtures pase no es motivo para fiarse. Nuestros fixtures los escribieron las mismas personas que escribieron el analizador, así que contenían las formas que el analizador esperaba. Las cuatro formas que lo rompían vinieron de manos ajenas.
 
 ## Cómo lo sabemos
 

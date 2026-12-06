@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "f9be9a6be40e59a6d17b268e44aabc43662aff5919270b4031aa5f42
 
 # Añadir las claves de OKF sobre el frontmatter que ya existe
 
-Las páginas que ya tienen frontmatter pueden incorporarse a un bundle sin perderlo. Añadimos tres claves al principio de unas 1000 páginas existentes y no cambiamos nada más, así que el script que lee esas páginas siguió funcionando sin ningún cambio. Medimos las dos mitades: cada ficha ganó exactamente tres líneas y no perdió ninguna, y el script devolvió una salida idéntica antes y después.
+Las páginas que ya tienen frontmatter pueden incorporarse a un bundle sin perderlo. Añadimos tres claves al principio de unas 1000 páginas existentes y no cambiamos nada más, así que el script que lee esas páginas siguió funcionando sin ningún cambio. Medimos las dos cosas: cada ficha ganó exactamente tres líneas y no perdió ninguna, y el script devolvió una salida idéntica antes y después.
 
 ## Qué ocurrió
 
@@ -50,7 +50,7 @@ sources:
 ---
 ```
 
-Se insertan líneas; no se carga el YAML para volver a escribirlo. Si una biblioteca de YAML vuelve a serializar el bloque, puede reordenar las claves, cambiar las comillas y perder los comentarios. Lo probamos después con las fichas tal como estaban antes de la migración: cargar el bloque de frontmatter de cada una con una biblioteca de YAML habitual de Python y volver a volcarlo con la configuración por defecto cambió los bytes de todas las fichas, sobre todo porque volvía a partir las líneas largas. Con el ajuste de líneas desactivado, siguió cambiando el 36 % de ellas, y las pocas fichas con comentarios los perdieron. La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) dice que un productor que modifica un archivo existente NO DEBERÍA reformatear los valores que no cambió, y DEBE conservar las claves que no conoce (OKF v0.3 §4, §4.1). Véase [conservar lo que no se tocó](../extensions/preserve-what-you-did-not-touch.md).
+Hay que insertar líneas, no cargar el YAML y volver a escribirlo. Una biblioteca de YAML que vuelve a serializar el bloque puede reordenar las claves, cambiar las comillas y perder los comentarios. Más tarde lo probamos con las fichas tal como estaban antes de la migración. Cargamos el bloque de frontmatter de cada una con una biblioteca de YAML habitual de Python y lo volvimos a volcar con la configuración por defecto: cambiaron los bytes de todas las fichas, sobre todo porque se volvían a partir las líneas largas. Con el ajuste de líneas desactivado, siguió cambiando el 36 % de ellas, y las pocas fichas con comentarios los perdieron. La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) dice que un productor que modifica un archivo existente NO DEBERÍA reformatear los valores que no cambió, y DEBE conservar las claves que no conoce (OKF v0.3 §4, §4.1). Véase [conservar lo que no se tocó](../extensions/preserve-what-you-did-not-touch.md).
 
 ## Qué dijo el validador y por qué lo aceptamos
 
@@ -61,11 +61,11 @@ El validador oficial encontró en las fichas dos tipos de hallazgos, y ninguno e
 
 Aceptamos ambos. Los consumidores NO DEBEN rechazar las claves desconocidas (OKF v0.3 §4.1, §11), así que cualquier herramienta de OKF puede seguir leyendo las fichas: simplemente omite lo que no entiende. Renombrar habría exigido cambiar a la vez el script y todas las fichas sin que ningún lector lo aprovechara.
 
-El segundo hallazgo es el que conviene comprobar antes de empezar. Se comparan los nombres de las claves existentes con las claves que define la especificación: `type`, `title`, `description`, `resource`, `tags` (OKF v0.3 §4.1) y `sources`, `generated`, `verified`, `status`, `stale_after`, `superseded_by` (OKF v0.3 §5). Una colisión significa que un consumidor de OKF lee el valor con el significado que le da OKF. En el caso de `sources` eso produjo advertencias. En el de `status` cambiaría el comportamiento: un valor fuera de `draft | stable | deprecated` se trata como no estable y sale del conocimiento vigente (OKF v0.3 §5.4).
+Antes de empezar conviene comprobar la causa del segundo hallazgo. Se comparan los nombres de las claves existentes con las claves que define la especificación: `type`, `title`, `description`, `resource`, `tags` (OKF v0.3 §4.1) y `sources`, `generated`, `verified`, `status`, `stale_after`, `superseded_by` (OKF v0.3 §5). Una colisión significa que un consumidor de OKF lee el valor con el significado que le da OKF. Con `sources`, eso produjo advertencias. Con `status`, cambiaría el comportamiento: un valor fuera de `draft | stable | deprecated` se trata como no estable y sale del conocimiento vigente (OKF v0.3 §5.4).
 
 ## Qué cuesta y cuándo no conviene hacerlo
 
-El costo es un validador ruidoso. Con unos 2500 hallazgos que no son errores en un solo directorio, cuesta ver un problema real, así que conviene filtrar del informe los ya conocidos o leerlo por categorías.
+A cambio, el validador hace mucho ruido. Entre unos 2500 hallazgos que no son errores, todos de un mismo directorio, cuesta ver un problema real, así que conviene filtrar del informe los ya conocidos o leerlo por categorías.
 
 Conviene renombrar en lugar de superponer cuando:
 

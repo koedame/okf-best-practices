@@ -11,23 +11,23 @@ x-okfbp-source-sha256: "3e6808fcf8d9bef0fb7326683101333e07bea09f9d206815828f95c0
 
 # Que el checker imprima la línea exacta que hay que añadir
 
-Cuando un agente se equivoca en la forma de una página OKF, la corrección más fiable es un checker que imprima la línea corregida. Una regla escrita no siempre se lee en el momento en que importa; la salida del checker, en cambio, está delante del agente justo cuando se equivoca.
+Cuando un agente se equivoca en la forma de una página OKF, lo más fiable para corregirlo es un checker que imprima la línea ya corregida. Una regla escrita no siempre se lee en el momento en que hace falta; la salida del checker, en cambio, la tiene el agente delante justo cuando se equivoca.
 
 ## Qué ocurrió
 
-Los agentes escriben muchas de nuestras páginas. Los errores que cometieron con la forma OKF fueron pequeños y repetidos:
+Muchas de nuestras páginas las escriben agentes, y los errores que cometían con la forma OKF eran pequeños y se repetían:
 
-- **Una línea de índice ausente.** La página estaba escrita, pero ningún `index.md` la incluía, así que no había forma de llegar a ella.
-- **Un nombre de tipo fuera de nuestro vocabulario.** La especificación acepta cualquier valor de `type` (OKF v0.3 §4.1). Nosotros mantenemos una lista corta y fija, y los agentes escribían valores que no estaban en ella.
-- **Una ruta relativa desde la base equivocada.** Un campo de ruta escrito desde la raíz del bundle en lugar de desde el directorio de la propia página.
+- **Faltaba la línea en el índice.** La página estaba escrita, pero ningún `index.md` la incluía, así que no había forma de llegar a ella.
+- **El nombre de tipo no estaba en nuestro vocabulario.** La especificación acepta cualquier valor de `type` (OKF v0.3 §4.1). Nosotros mantenemos una lista corta y fija, y los agentes escribían valores que no estaban en ella.
+- **La ruta relativa partía de la base equivocada.** El campo de ruta se escribía desde la raíz del bundle y no desde el directorio de la propia página.
 
 En el tercero es fácil equivocarse. Una ruta que no empieza por `/` se resuelve desde el directorio del archivo que la contiene, y una ruta que empieza por `/` se resuelve desde la raíz del bundle (OKF v0.3 §6). En la v0.2, una ruta sin `/` inicial en un campo de ruta se leía desde la raíz del bundle, así que los ejemplos antiguos enseñan el hábito equivocado (OKF v0.3 §13.1). Antes de que nuestro checker imprimiera la ruta corregida, 10 de los 11 valores de `superseded_by` de nuestros registros de decisión estaban escritos desde la base equivocada, en cuatro trabajos distintos. Después, ninguno de los 16 valores lo estaba.
 
-Las reglas escritas por sí solas no evitaron estos errores: un agente no lee todas las reglas en todas las situaciones.
+Con reglas escritas no bastó para evitar estos errores, porque un agente no lee todas las reglas en todas las situaciones.
 
 ## Qué hicimos
 
-Hicimos que cada comprobación imprima qué hay que escribir, no solo qué está mal.
+Hicimos que cada comprobación imprimiera qué hay que escribir, y no solo qué está mal.
 
 Para una página que no aparece en ningún índice, el checker sube desde la página hacia la raíz del bundle, toma el primer `index.md` que encuentra e imprime la línea que hay que añadir en el formato del índice (OKF v0.3 §8), construida con el `title` y la `description` de la página:
 
@@ -47,7 +47,7 @@ superseded_by: decisions/0042-queue.md points to "decisions/0057-queue.md",
 
 Ante un tipo fuera del vocabulario, falla, enumera los valores permitidos e indica dónde añadir uno nuevo si el tipo nuevo es intencionado.
 
-La breve página de referencia que explica a quien escribe cómo superar estas comprobaciones es una tabla con el mismo contenido que los mensajes del checker. Mantenemos las dos cosas al día a mano: una nota junto a la lista de tipos pide cambiar la tabla en el mismo commit. Nada comprueba que coincidan, así que pueden desfasarse.
+La página de referencia que explica a quien escribe cómo pasar estas comprobaciones es breve: una tabla con el mismo contenido que los mensajes del checker. Mantenemos las dos cosas al día a mano: una nota junto a la lista de tipos pide cambiar la tabla en el mismo commit. Nada comprueba que coincidan, así que pueden desfasarse.
 
 ## Qué costó y cuándo no ayuda
 
@@ -59,4 +59,4 @@ La misma idea se aplica a la comprobación del índice en su conjunto; véase [T
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. Los errores ocurrieron mientras los agentes escribían páginas, y construimos las correcciones impresas como respuesta. Un error se pudo contar antes y después: los `superseded_by` escritos desde la base equivocada pasaron de 10 de 11 valores a ninguno de 16. Los 10 salieron de cuatro trabajos durante una misma migración, y después solo se escribió a mano un valor, así que esto muestra que el error dejó de producirse, no cuánto lo redujo la línea impresa. La comprobación del índice imprimió su línea desde el primer día, así que no hay un periodo anterior con el que comparar. Desde entonces, 4 páginas han llegado a la rama principal sin línea de índice en un bundle que tenía índice, y 3 de ellas se corrigieron en menos de un minuto. Los nombres de tipo fuera del vocabulario nunca llegaron a la rama principal, así que no podemos contarlos. En los dos días de registros de pruebas que conservamos, 29 de los 30 fallos que informó el checker fueron desfases de huella digital, y cada mensaje incluía el comando que había que ejecutar. En otros casos las cifras pueden ser distintas.
+Nivel de evidencia: `experienced`. Los errores aparecieron mientras los agentes escribían páginas, y las correcciones impresas las construimos para responder a ellos. Un error se pudo contar antes y después: los `superseded_by` escritos desde la base equivocada pasaron de 10 de 11 valores a ninguno de 16. Los 10 salieron de cuatro trabajos durante una misma migración, y después solo se escribió a mano un valor, así que esto muestra que el error dejó de producirse, no cuánto lo redujo la línea impresa. La comprobación del índice imprimió su línea desde el primer día, así que no hay un periodo anterior con el que comparar. Desde entonces, 4 páginas han llegado a la rama principal sin línea de índice en un bundle que tenía índice, y 3 de ellas se corrigieron en menos de un minuto. Los nombres de tipo fuera del vocabulario nunca llegaron a la rama principal, así que no podemos contarlos. En los dos días de registros de pruebas que conservamos, 29 de los 30 fallos que informó el checker fueron desfases de huella digital, y cada mensaje incluía el comando que había que ejecutar. En otros casos las cifras pueden ser distintas.

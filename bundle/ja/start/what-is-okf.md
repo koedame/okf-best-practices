@@ -10,7 +10,7 @@ x-okfbp-source-sha256: "50e559eedd9ab8dc7f941a54659028d00cf8d4301d9ec145ebcfd7f6
 
 # OKF は YAML frontmatter つきの Markdown ファイルのディレクトリ
 
-Open Knowledge Format (OKF) は、知識を Markdown ファイルのディレクトリとして保存します。各ファイルは YAML の frontmatter のブロックで始まります。frontmatter に空でない `type` を宣言したファイルがコンセプトです。それ以外の部分は、ほとんどが任意です。
+Open Knowledge Format (OKF) は、知識を Markdown ファイルのディレクトリとして保存します。各ファイルは YAML の frontmatter のブロックで始まります。frontmatter に空でない `type` を宣言したファイルがコンセプトです。ほかの取り決めは、ほとんどが任意です。
 
 このページでは OKF バージョン 0.3 を説明します。規定となるのは [OKF の仕様](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)です。このガイドは非公式で、規定ではありません。
 
@@ -46,7 +46,7 @@ acme-handbook/
 
 ## コンセプトに必要なキーは 1 つ
 
-frontmatter は、1 行目の `---` だけの行で始まり、次の `---` だけの行で終わります。内容は、core スキーマの YAML 1.2 のマッピングとして解析できなければなりません（OKF v0.3 §4）。最低限の要件について、仕様は明確です。"`type` is the only key that is always required. A concept that has only `type` is fully conformant."（OKF v0.3 §4.1）（`type` は常に必須の唯一のキーです。`type` だけを持つコンセプトも完全に適合します）。
+frontmatter は、1 行目の `---` だけの行で始まり、次の `---` だけの行で終わります。内容は、core スキーマの YAML 1.2 のマッピングとして解析できなければなりません（OKF v0.3 §4）。最低限何が要るかは、仕様がはっきり書いています。"`type` is the only key that is always required. A concept that has only `type` is fully conformant."（OKF v0.3 §4.1）（`type` は常に必須の唯一のキーです。`type` だけを持つコンセプトも完全に適合します）。
 
 ```markdown
 ---
@@ -79,10 +79,10 @@ tags: [onboarding, support]
 
 ## 仕様の読み方
 
-規定となる本文は、[仕様のリポジトリ](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)の `SPEC.md` で、ライセンスは Apache-2.0 です。仕様の変更を提案するときは、このリポジトリの Issue から始めます。
+規定となる本文は、[仕様のリポジトリ](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)の `SPEC.md` で、ライセンスは Apache-2.0 です。仕様の変更は、まずこのリポジトリに Issue を立てて提案します。
 
 OKF はまだ 1.0 に達していません。1.0 より前は、マイナーバージョンに破壊的変更が含まれることがあり、その場合は変更を 1 つずつ仕様の Changes の節に載せなければなりません（OKF v0.3 §12）。1.0 がいつ出るかは、仕様に書かれていません。
 
-OKF を要約したサイトはほかにもありますが、古いバージョンの説明のままのことがあります。どのバージョンの要約なのかを確かめてください。このガイドも含め、要約と仕様が食い違うときは、仕様のほうが正しいものとします。
+OKF を要約したサイトはほかにもありますが、古いバージョンのまま説明していることがあります。要約を読むときは、どのバージョンについて書かれたものかを確かめてください。要約と仕様が食い違っていたら、このガイドを含め、正しいのは仕様のほうです。
 
 OKF が自分のドキュメントに合うかを判断するには、[OKF で得たのは統一された形と読めるインデックスで、検出や回答の改善ではなかった](benefits-and-costs.md)を読んでください。1 つのディレクトリで試すには、[最初のバンドルは、1 つのディレクトリ、ルートのインデックス、初日から守る 5 つのルールでできている](your-first-bundle.md)の手順に従ってください。用語は[用語集](../meta/glossary.md)で定義しています。

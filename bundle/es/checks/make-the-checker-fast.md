@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "ecf6475b3303e69fbf4eda7230d2ce51b30e8103571674b86c0cf8c8
 
 # Un checker se ejecuta mucho más a menudo de lo que parece, así que conviene hacerlo rápido
 
-Antes de decidir que el checker es lo bastante rápido, conviene contar con qué frecuencia se ejecuta de verdad. El nuestro se ejecuta en el conjunto de pruebas, antes de cada integración y al final de cada turno de agente que cambia un archivo. Unos segundos por ejecución se fueron sumando. Fue el perfilado, y no las suposiciones, lo que mostró dónde se iba el tiempo: en analizar YAML y en hacer dos veces el mismo trabajo.
+Antes de decidir que el checker es lo bastante rápido, conviene contar con qué frecuencia se ejecuta de verdad. El nuestro se ejecuta en el conjunto de pruebas, antes de cada integración y al final de cada turno de agente que cambia un archivo. Unos segundos por ejecución acabaron sumando mucho. El perfilado, no las suposiciones, mostró dónde se iba el tiempo: en analizar YAML y en hacer dos veces el mismo trabajo.
 
 ## Qué ocurrió
 

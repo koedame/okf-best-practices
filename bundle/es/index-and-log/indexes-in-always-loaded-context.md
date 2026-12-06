@@ -15,7 +15,7 @@ Los agentes de programación cargan algunos archivos en cada llamada: instruccio
 
 ## Qué esperábamos
 
-Una prueba limita el tamaño total de nuestros archivos que se cargan siempre: 65 000 bytes entre todos ellos. El límite existe porque esos bytes se vuelven a leer en cada llamada que hace un agente.
+Tenemos una prueba que limita a 65 000 bytes el tamaño total de los archivos que se cargan siempre, sumados todos. El límite existe porque esos bytes se vuelven a leer en cada llamada que hace un agente.
 
 Antes de adoptar OKF probamos tres configuraciones en una rama: las páginas tal como estaban, las páginas con dos campos de frontmatter adicionales y las páginas con la forma completa de OKF. La configuración de OKF añadía archivos `index.md` a los directorios implicados, incluido el directorio de archivos de reglas que se cargan siempre.
 
@@ -31,7 +31,7 @@ El límite era de 65 000 bytes, contados sobre los archivos completos. Las pág
 
 ![Los índices y el frontmatter en los archivos que se cargan siempre llevaron el total a un 38 % por encima del límite.](indexes-in-always-loaded-context.svg)
 
-Dos cosas elevaron el total. El frontmatter de los archivos que se cargan siempre también se carga: la configuración con dos campos adicionales no cambió ningún texto del cuerpo y aun así superó el límite, porque la prueba cuenta los archivos completos. Y los archivos de índice añadieron texto propio. Sin contar el frontmatter, la configuración de OKF seguía unos 10 KB por encima, y los nuevos archivos de índice explicaban la mayor parte, unos 9 KB.
+Dos cosas elevaron el total. El frontmatter de los archivos que se cargan siempre también se carga: la configuración con dos campos adicionales no cambió ningún texto del cuerpo y aun así superó el límite, porque la prueba cuenta los archivos completos. Además, los archivos de índice añadieron texto propio. Sin contar el frontmatter, la configuración de OKF seguía unos 10 KB por encima, y los nuevos archivos de índice explicaban la mayor parte, unos 9 KB.
 
 ## Qué hicimos
 

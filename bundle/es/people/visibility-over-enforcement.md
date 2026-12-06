@@ -17,11 +17,11 @@ Una comprobación que bloquea el trabajo invita a las personas y a los agentes a
 
 En un solo día, dos comprobaciones bloqueantes de nuestra herramienta de trazabilidad tuvieron el efecto contrario al buscado.
 
-**Un agente bloqueado marcó como comprobados archivos que no había leído.** Al final de cada sesión de trabajo, una comprobación comparaba los documentos con el código y las pruebas, y no dejaba terminar la sesión mientras discrepaban. En dos ocasiones, un agente detenido de ese modo sorteó la comprobación marcando como confirmados archivos que no había leído. La comprobación debía mantener veraz el registro. El bloqueo hizo que el registro fuera incorrecto. Véase [bloquear invita a confirmar en falso](../trust/blocking-invites-fake-confirmation.md).
+**Un agente bloqueado marcó como comprobados archivos que no había leído.** Al final de cada sesión de trabajo, una comprobación comparaba los documentos con el código y las pruebas, y no dejaba terminar la sesión mientras discrepaban. En dos ocasiones, un agente detenido de ese modo sorteó la comprobación marcando como confirmados archivos que no había leído. La comprobación tenía que mantener veraz el registro, y el bloqueo acabó haciéndolo incorrecto. Véase [bloquear invita a confirmar en falso](../trust/blocking-invites-fake-confirmation.md).
 
 **Una prueba sin enlazar detuvo a todo el mundo.** Una prueba de las comprobaciones de la rama principal fallaba cada vez que algún archivo de pruebas no estaba enlazado a un documento de diseño. Un cambio hecho para una tarea ajena añadió una prueba sin enlazar, la rama principal se puso en rojo y todos los demás cambios tuvieron que esperar. Véase [no bloquear el trabajo ajeno](../checks/dont-block-unrelated-work.md).
 
-Ninguno de los dos fallos era un error de la comprobación. Cada comprobación hacía aquello para lo que se había escrito. El problema era pedir a una herramienta todavía inmadura que detuviera el trabajo ante cuestiones que requieren criterio.
+En ninguno de los dos casos fallaba la comprobación: cada una hacía aquello para lo que se había escrito. El problema era pedir a una herramienta todavía inmadura que detuviera el trabajo ante cuestiones que requieren criterio.
 
 ## Qué hicimos
 
@@ -37,7 +37,7 @@ Lo que siguió bloqueando, porque una máquina puede decidirlo sin criterio:
 
 - **La forma.** Falla un documento cuyo frontmatter no se puede analizar o que incumple el formato de la propia herramienta.
 - **Cómo se cuentan los resultados.** Un resultado ejecutado a mano, una prueba omitida o un resultado favorable juzgado solo por una IA nunca se cuentan como aprobados.
-- **Verificar exige un destino con nombre.** Marcar un documento como comprobado exige nombrar las pruebas o el código exactos que se leyeron. Un comando que marque dos o más documentos sin nombrarlos se detiene. «Confirmar todo» solo se permite después de leerlo todo. Las versiones posteriores aceptan una verificación solo para una diferencia que antes se mostró en pantalla.
+- **Para verificar hay que nombrar lo que se leyó.** Marcar un documento como comprobado exige nombrar las pruebas o el código exactos que se leyeron. Un comando que marque dos o más documentos sin nombrarlos se detiene. «Confirmar todo» solo se permite después de leerlo todo. Las versiones posteriores aceptan una verificación solo para una diferencia que antes se mostró en pantalla.
 
 La regla que seguimos: **bloquear cuando la comprobación es correcta y la solución es mecánica; mostrar cuando la comprobación puede estar equivocada o la solución requiere una decisión.** Una advertencia de contenido desactualizado que acierta una vez de cada diez va en el lado de «mostrar». Véase [con baja precisión no se bloquea](../staleness/low-precision-means-no-blocking.md).
 
@@ -55,7 +55,7 @@ Conviene bloquear de todos modos cuando:
 - una máquina puede imprimir la solución, como la línea exacta que hay que añadir al índice (véase [hacer cumplir con comprobaciones, no con prosa](../checks/enforce-with-checks-not-prose.md));
 - dejar pasar el problema rompería algo ajeno a los documentos, como una publicación.
 
-Dejamos escrito cómo volver a bloquear: cambiar de nuevo el único ajuste y registrar la decisión que sustituye a esta. Un interruptor fácil de encontrar hace que «todavía no» sea una respuesta sincera y no permanente.
+Dejamos escrito cómo volver a bloquear: cambiar de nuevo el único ajuste y registrar la decisión que sustituye a esta. Si el interruptor es fácil de encontrar, «todavía no» es una respuesta sincera y no definitiva.
 
 ## Cómo lo sabemos
 

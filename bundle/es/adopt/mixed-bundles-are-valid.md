@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: Las páginas migradas y las no migradas pueden compartir un bundle
-description: Un archivo Markdown sin type no es un concepto y los consumidores lo omiten, así que un bundle a medio migrar sigue siendo conforme. Eso permite migrar poco a poco, pero la lista de excepciones debe vivir en el checker y borrarse cuando termine la migración.
+description: Un archivo Markdown sin type no es un concepto y los consumidores lo omiten, así que un bundle a medio migrar sigue siendo conforme. Eso permite migrar poco a poco, pero la lista de excepciones tiene que estar en el checker y borrarse cuando termine la migración.
 tags: [adoption, migration, conformance]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
@@ -15,7 +15,7 @@ No hace falta terminar una migración para que un directorio sea un bundle. Un a
 
 ## Qué ocurrió
 
-Convertimos cada directorio de documentación en un bundle el primer día, cuando unas 360 de sus páginas aún no tenían frontmatter de OKF. No se rompió nada. La regla de la especificación sobre qué cuenta como concepto es una regla de los consumidores: el archivo debe terminar en `.md`, no ser un nombre reservado y tener frontmatter con un `type` no vacío (OKF v0.3 §3.2). Todo lo demás se omite. Un bundle es conforme cuando el frontmatter de cada archivo `.md` se interpreta como un mapeo de YAML y los archivos reservados cumplen sus reglas (OKF v0.3 §11). Una página sin migrar y sin frontmatter cumple ambas cosas.
+Convertimos cada directorio de documentación en un bundle el primer día, cuando unas 360 de sus páginas aún no tenían frontmatter de OKF. No se rompió nada. La regla con la que la especificación decide qué es un concepto se dirige a los consumidores: el archivo debe terminar en `.md`, no ser un nombre reservado y tener frontmatter con un `type` no vacío (OKF v0.3 §3.2). Todo lo demás se omite. Un bundle es conforme cuando el frontmatter de cada archivo `.md` se interpreta como un mapeo de YAML y los archivos reservados cumplen sus reglas (OKF v0.3 §11). Una página sin migrar y sin frontmatter cumple ambas cosas.
 
 La misma regla explica por qué un `README.md` o un archivo de instrucciones para agentes pueden estar dentro de un bundle sin frontmatter.
 
@@ -60,6 +60,6 @@ Nivel de evidencia: `measured`, sobre una copia de nuestra documentación: 11 bu
 | 50 % | 0 | unas 340 + 1 por página despojada | unos 840 | 1 por página despojada | 0 |
 | 100 % | 0 | unas 340 + 1 por página despojada | 0 | 1 por página despojada | 0 |
 
-Los niveles del 25 % y del 90 % siguieron el mismo patrón, y las tres selecciones aleatorias dieron recuentos idénticos en todos los niveles. Los bundles siguieron siendo conformes en todos los niveles, como establecen OKF v0.3 §3.2 y §11; el script de listado listó menos conceptos; y la lista de pendientes fue lo que evitó que nuestras propias reglas fallaran en cada página sin migrar.
+Los niveles del 25 % y del 90 % siguieron el mismo patrón, y las tres selecciones aleatorias dieron recuentos idénticos en todos los niveles. Los bundles siguieron siendo conformes en todos los niveles, como establecen OKF v0.3 §3.2 y §11. El script de listado listó menos conceptos, y gracias a la lista de pendientes nuestras propias reglas no fallaron en cada página sin migrar.
 
 El resto sale del historial de nuestro archivo de pendientes: unas 360 entradas el día en que decidimos, cero seis días después, unas 1400 páginas incluidas las fichas de referencia, y una línea con patrón. Estas cifras corresponden a nuestros bundles y a una versión de las herramientas oficiales; otro validador puede redactar o contar sus advertencias de otra manera. La migración en sí se describe en [Migrar un directorio cada vez](migrate-one-directory-at-a-time.md).

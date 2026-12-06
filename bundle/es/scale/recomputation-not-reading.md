@@ -58,7 +58,7 @@ Al acotar el recorrido, primero reescribimos el `\d` de un patrón como `[0-9]`.
 
 ## Qué cuesta y cuándo replantearlo
 
-Guardar resultados en caché exige código que sepa cuándo un resultado está desactualizado. Indexar las cachés por contenido, y no por tiempo o por nombre de archivo, lo mantuvo sencillo: si el texto de entrada es el mismo, el resultado es el mismo.
+Guardar resultados en caché exige código que sepa cuándo un resultado está desactualizado. Para que eso siguiera siendo sencillo, indexamos las cachés por contenido y no por tiempo ni por nombre de archivo: si el texto de entrada es el mismo, el resultado es el mismo.
 
 Dejamos escrito cuándo reconsiderar las opciones descartadas, para que nadie las proponga de nuevo sin datos nuevos:
 
@@ -73,4 +73,4 @@ Más tarde, con el bundle en unos 1400 documentos, volvimos a medir el tiempo de
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `measured`, una sola vez, en un bundle de unos 1300 documentos, en una máquina de 16 núcleos con la carga de otros trabajos. Los tiempos de ejecución variaron entre 2,5 y 5,3 segundos para el mismo comando, así que las diferencias pequeñas son ruido. La comparación de corrección usó 200 000 entradas aleatorias. La medición posterior son cinco ejecuciones sobre el mismo bundle con unos 1400 documentos, en una máquina igual de ocupada, sin perfilado. Conviene medir la propia herramienta con un perfilador antes de elegir una solución; la causa puede ser distinta.
+Nivel de evidencia: `measured`, una sola vez, en un bundle de unos 1300 documentos, en una máquina de 16 núcleos con la carga de otros trabajos. Los tiempos de ejecución variaron entre 2,5 y 5,3 segundos para el mismo comando, así que las diferencias pequeñas son ruido. La comparación de corrección usó 200 000 entradas aleatorias. La medición posterior consistió en cinco ejecuciones sobre el mismo bundle con unos 1400 documentos, en una máquina igual de ocupada, sin perfilado. Conviene medir la propia herramienta con un perfilador antes de elegir una solución; la causa puede ser distinta.

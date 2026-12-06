@@ -1,6 +1,6 @@
 ---
 type: Pitfall
-title: 只在另一个系统里有效的链接，指向了 bundle 之外
+title: 只在别的系统里有效的链接，在 bundle 里指向外面
 description: 为 wiki 或问题跟踪系统写的链接，例如 /issues/42，在 OKF 中会从 bundle 根目录开始解析，指向一个不存在的文件。这类引用要写成纯文本，或写成带 scheme 的完整 URL。
 tags: [links, paths, migration]
 x-okfbp-evidence: measured
@@ -9,7 +9,7 @@ x-okfbp-translation-of: /links/links-that-only-work-elsewhere.md
 x-okfbp-source-sha256: "c353c2405ac46278390431cb39ee172a02cc6e4f702e7d34bd6bfa78ede33d8b"
 ---
 
-# 只在另一个系统里有效的链接，指向了 bundle 之外
+# 只在别的系统里有效的链接，在 bundle 里指向外面
 
 有些链接能用，是因为某个 Web 应用替它做了解析，例如问题跟踪系统里的 `/issues/42`。放进 bundle 后，含义就变了：在 OKF 中，开头的 `/` 表示 bundle 根目录，这样的链接指向的是一个不存在的文件。
 
@@ -25,7 +25,7 @@ The retry limit was raised in [#42](/issues/42).
 
 在我们所有 bundle 约 2,000 个 Markdown 文件中，这只是一个页面里的一条警告，很容易被忽略，原因有两个：
 
-- 写下链接的人觉得它没问题，因为他上次看到它时，它在跟踪系统里能正常打开。
+- 写链接的人觉得没问题，因为他上次在跟踪系统里看到时，链接还能正常打开。
 - 失效的链接不算错误。消费者必须接受失效的链接 (OKF v0.3 §6.1、§11)，所以什么都不会报错。智能体顺着链接找不到东西，就接着往下做了。
 
 ## 我们的做法
@@ -52,10 +52,10 @@ The retry limit was raised in [issue 42](https://tracker.example.com/acme/ops/is
 
 完整 URL 保留了点击跳转，但会把主机名带进 bundle。如果 bundle 要公开发布，而这个主机是私有的，就会出问题。
 
-如果 bundle 只在渲染它的那个系统里阅读，这些链接在那里都能用，那条警告就只是噪声。但 bundle 的定义是分发的单元 (OKF v0.3 §2)，所以要预料到它会在别的地方被阅读。
+如果 bundle 只在渲染它的那个系统里阅读，这些链接在那里都能用，那条警告就只是噪声。但按定义，bundle 是分发的单元 (OKF v0.3 §2)，所以要料到有人会在别处读它。
 
 反方向也有陷阱：带 frontmatter 的页面导回 wiki 时会出问题，见 [frontmatter 会破坏导出](../adopt/frontmatter-breaks-exports.md)。
 
 ## 证据
 
-证据等级：实测 (`measured`)，测量对象是一组 bundle。我们在修复之前那一版的仓库上重新运行了官方 v0.3 验证器：在约 2,000 个 Markdown 文件中，有一条关于链接目标在 bundle 之外的警告，来自的就是这个链接。修复之后一条也没有。接着，我们在一个 bundle 的副本上把本页的三种写法逐一加进去：`/issues/42` 链接引来一条警告，纯文本和完整 URL 都没有引来警告。在同样这些文件里对 `](/` 做文本搜索，找到四个候选行，其中一个是真的。这些检查的结果是确定的，各运行了一次。从大型 wiki 迁移过来的 bundle 里这种情况有多常见，我们没有测量过。
+证据等级：实测 (`measured`)，测量对象是一组 bundle。我们在修复之前那一版的仓库上重新运行了官方 v0.3 验证器：在约 2,000 个 Markdown 文件中，只有一条警告说链接目标在 bundle 之外，就是这个链接引起的。修复之后一条也没有。接着，我们在一个 bundle 的副本上把本页的三种写法逐一加进去：`/issues/42` 链接引来一条警告，纯文本和完整 URL 都没有引来警告。在同样这些文件里对 `](/` 做文本搜索，找到四个候选行，其中一个是真的。这些检查的结果是确定的，各运行了一次。从大型 wiki 迁移过来的 bundle 里这种情况有多常见，我们没有测量过。

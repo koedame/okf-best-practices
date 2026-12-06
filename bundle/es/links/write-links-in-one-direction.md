@@ -52,11 +52,11 @@ Usamos cuatro tipos de relación, todos escritos de descendente a ascendente:
 
 ![Solo la página descendente guarda el enlace; toda vista ascendente se deriva de él, de modo que las dos direcciones no pueden discrepar.](write-links-in-one-direction.svg)
 
-El sentido inverso se calcula. La pregunta «¿qué diseños materializan este requisito?» se responde recorriendo los enlaces, no leyendo una lista en el requisito. Nuestra herramienta lo hace para el informe de impacto («si cambia esta página, ¿qué páginas descendentes hay que volver a leer?») y para la vista de trazabilidad.
+El sentido inverso se calcula: la pregunta «¿qué diseños materializan este requisito?» se responde recorriendo los enlaces, no leyendo una lista en el requisito. Nuestra herramienta lo hace para el informe de impacto («si cambia esta página, ¿qué páginas descendentes hay que volver a leer?») y para la vista de trazabilidad.
 
 ### Apuntar a los ID, no a las rutas de archivo
 
-El valor de `target` es el ID del destino, tomado de su propia clave `x-acme-id`, no una ruta de archivo. La especificación define el ID de un concepto como su ruta en el bundle, sin `.md` (OKF v0.3 §2). Ese ID cambia cuando el archivo se mueve. Nuestro ID propio no cambia, así que mover o renombrar un archivo no rompe las relaciones que apuntan a él. Los ID secuenciales traen su propia trampa; véase [Escritores en paralelo asignan el mismo número de secuencia a dos archivos](parallel-writers-collide-on-numbers.md).
+El valor de `target` es el ID del destino, tomado de su propia clave `x-acme-id`, no una ruta de archivo. La especificación define el ID de un concepto como su ruta en el bundle, sin `.md` (OKF v0.3 §2). Ese ID cambia cuando el archivo se mueve; el nuestro no, así que mover o renombrar un archivo no rompe las relaciones que apuntan a él. Los ID secuenciales traen su propia trampa; véase [Escritores en paralelo asignan el mismo número de secuencia a dos archivos](parallel-writers-collide-on-numbers.md).
 
 ### Escribir los enlaces calculados en el cuerpo
 
@@ -77,7 +77,7 @@ La sección se regenera y nunca se edita a mano. La misma herramienta escribe ta
 
 - Hace falta una herramienta. Sin ella, nadie puede responder rápido a «¿qué apunta a esta página?», y la sección generada no existe.
 - La misma relación aparece ahora dos veces en cada archivo: una en la clave de extensión y otra en la sección generada. Es aceptable solo porque una herramienta escribe la segunda copia.
-- La clave de extensión es nuestra. Si la especificación estandariza las relaciones con tipo, migraremos. Nuestras notas de diseño lo dicen de forma explícita.
+- La clave de extensión es nuestra: si la especificación estandariza las relaciones con tipo, migraremos, y así lo dicen de forma explícita nuestras notas de diseño.
 
 Si las páginas solo necesitan enlaces de «véase también» para los lectores, nada de esto hace falta. Bastan los enlaces corrientes del cuerpo, y la dirección no importa. Los enlaces a páginas de referencia, como los registros de decisión o las entradas de glosario, siguen siendo enlaces corrientes del cuerpo también en nuestro bundle.
 
@@ -85,4 +85,4 @@ Si las páginas solo necesitan enlaces de «véase también» para los lectores,
 
 Nivel de evidencia: `reasoned`. Es una regla de diseño que adoptamos desde el principio, con el argumento de que dos copias mantenidas a mano de un mismo hecho acaban desajustándose. Nunca usamos enlaces con tipo escritos en los dos lados, así que no tenemos una tasa de desajuste para ellos. Las partes que se apoyan en la especificación (enlaces sin tipo, relaciones con tipo aplazadas, ID de concepto basados en rutas, el grafo del bundle) se citan más arriba.
 
-Sí medimos el argumento en una relación cercana. En nuestros registros de decisión, «este registro fue sustituido» se escribe a mano en hasta tres lugares: el `status` del registro antiguo, el párrafo de estado del registro antiguo y el texto del registro nuevo. En unos 220 registros, 16 párrafos de estado decían que el registro estaba retirado, pero solo 14 bloques de frontmatter decían `status: deprecated`, así que 2 de los 16 registros retirados siguen pareciendo vigentes para un consumidor de OKF. De los 6 registros cuyo texto dice que sustituyen por completo a otro registro, 1 no se refleja en el frontmatter del registro antiguo. Las copias que escribe nuestra herramienta no se desajustaron: en unas 1700 páginas de trazabilidad con unos 2500 enlaces guardados, todas las secciones generadas coincidían con los enlaces guardados. Estos recuentos se tomaron una vez, en un solo repositorio, y los registros de decisión son una relación distinta de los enlaces con tipo de esta página.
+El argumento sí lo medimos en una relación parecida. En nuestros registros de decisión, «este registro fue sustituido» se escribe a mano en hasta tres lugares: el `status` del registro antiguo, el párrafo de estado del registro antiguo y el texto del registro nuevo. En unos 220 registros, 16 párrafos de estado decían que el registro estaba retirado, pero solo 14 bloques de frontmatter decían `status: deprecated`, así que 2 de los 16 registros retirados siguen pareciendo vigentes para un consumidor de OKF. De los 6 registros cuyo texto dice que sustituyen por completo a otro registro, en 1 la sustitución no se refleja en el frontmatter del registro antiguo. Las copias que escribe nuestra herramienta no se desajustaron: en unas 1700 páginas de trazabilidad con unos 2500 enlaces guardados, todas las secciones generadas coincidían con los enlaces guardados. Hicimos estos recuentos una sola vez, en un solo repositorio, y los registros de decisión son una relación distinta de los enlaces con tipo de esta página.

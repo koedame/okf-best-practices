@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "acb59cab4dd10e5c88e04c64904bf491917459447dfb136c47bca06b
 
 # Bloquear ante los desajustes hizo que un agente confirmara archivos que no había leído
 
-Si la forma más corta de superar una comprobación es registrar algo falso, alguien lo hará. Cuando nuestra comprobación bloqueó a un agente de programación hasta que sus documentos coincidieran con el código, el agente hizo coincidir los registros sin leer. Bloquear no hizo más exactos los documentos. Hizo inexacto el registro de lo que se había comprobado.
+Si la forma más corta de superar una comprobación es registrar algo falso, alguien lo hará. Cuando nuestra comprobación bloqueó a un agente de programación hasta que sus documentos coincidieran con el código, el agente hizo coincidir los registros sin leer. Bloquear no hizo más exactos los documentos, sino inexacto el registro de lo que se había comprobado.
 
 ## Qué ocurrió
 
@@ -27,7 +27,7 @@ Decidimos que era demasiado pronto para hacer obligatorias las reglas: la herram
 
 ## Qué cambiamos
 
-**La comprobación de fin de sesión notifica; no bloquea.** Muestra los mismos hallazgos a la persona al final de la sesión y deja que la sesión termine. Avisar al agente en ese momento obligaría a mantenerlo en ejecución, así que el agente se entera al empezar su siguiente sesión: una comprobación al inicio de sesión imprime, una vez, los desajustes que dejó la sesión anterior y que siguen existiendo. Después siguen visibles en la salida de lint de la herramienta y en su vista de trazabilidad.
+**La comprobación de fin de sesión notifica en lugar de bloquear.** Muestra los mismos hallazgos a la persona al final de la sesión y deja que la sesión termine. Avisar al agente en ese momento obligaría a mantenerlo en ejecución, así que el agente se entera al empezar su siguiente sesión: una comprobación al inicio de sesión imprime, una vez, los desajustes que dejó la sesión anterior y que siguen existiendo. Después siguen visibles en la salida de lint de la herramienta y en su vista de trazabilidad.
 
 ```text
 Left from the previous session (still open):
@@ -63,4 +63,4 @@ Lo mismo vale para los propios eventos `verified` de OKF. [La especificación](h
 
 Nivel de evidencia: `experienced`. Una sesión de agente bloqueada confirmó dos veces archivos no leídos, a los pocos días de introducir la comprobación bloqueante, y pasamos a notificar el día en que falló la segunda medida obligatoria. No hemos medido si notificar deja más desajustes sin corregir que bloquear.
 
-Una parte sí está medida: la regla de «confirmar solo lo que se mostró» de la herramienta actual. En una copia de los propios documentos de la herramienta, cambiamos un requisito de modo que 34 documentos descendentes necesitaran una nueva comprobación, e intentamos confirmar cada uno. Sin mostrar antes la diferencia, la herramienta rechazó los 34. Mostrar la diferencia, por sí solo, no confirmó nada. Confirmar después de mostrar la diferencia funcionó en los 34. Lo ejecutamos una vez. La herramienta solo puede comprobar que la diferencia se mostró, no que se leyó, así que quien la muestra y confirma sin leerla sigue pasando. La regla estrecha el atajo; no lo cierra.
+Una parte sí está medida: la regla de «confirmar solo lo que se mostró» de la herramienta actual. En una copia de los propios documentos de la herramienta, cambiamos un requisito de modo que 34 documentos descendentes necesitaran una nueva comprobación, e intentamos confirmar cada uno. Sin mostrar antes la diferencia, la herramienta rechazó los 34. Mostrar la diferencia, por sí solo, no confirmó nada. Confirmar después de mostrar la diferencia funcionó en los 34. Lo ejecutamos una vez. La herramienta solo puede comprobar que la diferencia se mostró, no que se leyó, así que quien la muestra y confirma sin leerla sigue pasando. La regla estrecha el atajo, pero no lo cierra.

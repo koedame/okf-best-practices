@@ -1,7 +1,7 @@
 ---
 type: Concept
 title: Qué cambió con unos 3000 archivos
-description: Con unos 3000 archivos Markdown repartidos en muchos bundles, el formato aguantó, pero tres cosas crecieron con el tamaño - el tiempo de ejecución del checker, la longitud de los índices y los fallos en las herramientas que rodean al bundle. Un bundle por directorio y un único recorrido por todos ellos mantuvieron el trabajo manejable.
+description: Con unos 3000 archivos Markdown repartidos en muchos bundles, el formato aguantó, pero con el tamaño crecieron tres cosas (el tiempo de ejecución del checker, la longitud de los índices y los fallos en las herramientas que rodean al bundle). Un bundle por directorio y un único recorrido por todos ellos mantuvieron el trabajo manejable.
 tags: [scale, performance, index]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "b71393a02a6803a92797db81a44564867e7598f33ec0d1eb4541824d
 
 # Qué cambió con unos 3000 archivos
 
-Nuestros bundles reúnen en total unos 3000 archivos Markdown. El formato en sí no se resintió con ese tamaño. Lo que creció con el número de archivos fue el tiempo que tardaba el checker, la longitud de los índices y el número de herramientas que rodean al bundle y que el frontmatter rompió.
+Nuestros bundles reúnen en total unos 3000 archivos Markdown. El formato en sí no se resintió con ese tamaño. Con el número de archivos crecieron, en cambio, el tiempo que tardaba el checker, la longitud de los índices y la cantidad de herramientas de alrededor del bundle que el frontmatter rompió.
 
 Estos números proceden de un solo recuento de nuestro propio repositorio. Una colección con menos páginas, pero más largas, o con más agentes llamando al checker, daría números distintos.
 
@@ -37,7 +37,7 @@ Cuando decidimos pasar a OKF nuestros directorios principales de documentación,
 
 ### El tiempo de ejecución del checker
 
-Un checker propio lee el frontmatter de todas las páginas y comprueba su forma y que todas sean alcanzables. Con unas 1700 páginas tardaba de 4,0 a 4,9 segundos por ejecución. Eso sería tolerable una vez al día. No lo era porque se llamaba con frecuencia: en un recuento de los comandos de shell que ejecutaron nuestros agentes, unos 660 de unos 54 000 eran este checker. La mayor parte del tiempo se iba en analizar YAML. Lo redujimos a entre 1,4 y 1,9 segundos con un analizador más rápido y leyendo cada página una sola vez; después guardamos en caché los resultados del análisis y, más tarde, reescribimos el checker en un lenguaje compilado. Véase [acelerar el checker](../checks/make-the-checker-fast.md).
+Un checker propio lee el frontmatter de todas las páginas y comprueba su forma y que todas sean alcanzables. Con unas 1700 páginas tardaba de 4,0 a 4,9 segundos por ejecución. Una vez al día habría sido tolerable, pero se llamaba muy a menudo: en un recuento de los comandos de shell que ejecutaron nuestros agentes, unos 660 de unos 54 000 eran este checker. La mayor parte del tiempo se iba en analizar YAML. Lo redujimos a entre 1,4 y 1,9 segundos con un analizador más rápido y leyendo cada página una sola vez; después guardamos en caché los resultados del análisis y, más tarde, reescribimos el checker en un lenguaje compilado. Véase [acelerar el checker](../checks/make-the-checker-fast.md).
 
 En otro bundle, de unos 1300 documentos, la causa de la lentitud fue distinta: no leer archivos, sino recalcular resultados en cada llamada. Véase [recalcular, no leer](recomputation-not-reading.md).
 
@@ -47,7 +47,7 @@ Un índice tiene una línea por concepto (OKF v0.3 §8). Dos de nuestros índice
 
 ### Fallos alrededor del bundle
 
-Cuantos más archivos llevan frontmatter, más herramientas lo encuentran. Tres fallaron:
+Cuantos más archivos llevan frontmatter, más herramientas se topan con él. Tres de ellas fallaron:
 
 - Una comprobación de tamaño que limitaba el número de líneas de una página de entrada contaba el frontmatter como contenido.
 - Las páginas enviadas a una wiki mostraban el frontmatter como texto. Véase [el frontmatter rompe las exportaciones](../adopt/frontmatter-breaks-exports.md).
@@ -67,4 +67,4 @@ El validador oficial no informó de ningún error al ejecutarlo sobre nuestros b
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `measured`. Se basa en un recuento de archivos `.md` en todos los bundles, en tiempos de ejecución del checker medidos antes y después de cada cambio, con unas 1700 páginas, y en recuentos de llamadas tomados de un recuento de los comandos de shell de los agentes. Las demás observaciones las vivimos, pero no las medimos.
+Nivel de evidencia: `measured`. Se basa en un recuento de archivos `.md` en todos los bundles, en tiempos de ejecución del checker medidos antes y después de cada cambio, con unas 1700 páginas, y en el número de llamadas, sacado de un recuento de los comandos de shell de los agentes. Las demás observaciones las vivimos, pero no las medimos.

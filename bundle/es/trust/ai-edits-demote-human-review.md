@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "2d5d8d7d10a651d1420d830b55de285804db22714a037187f0c72435
 
 # Cuando un agente reescribe una página, la revisión humana pasa a ser historial
 
-Una revisión humana cubre el texto que la persona leyó. Cuando un agente cambia el significado de ese texto, la revisión deja de aplicarse, y así lo establece OKF v0.3: la página vuelve a quedar sin verificar. No conviene buscar un modo de sortearlo. Conviene construir el proceso sobre esa regla.
+Una revisión humana cubre el texto que la persona leyó. Cuando un agente cambia el significado de ese texto, la revisión deja de aplicarse, y así lo establece OKF v0.3: la página vuelve a quedar sin verificar. En lugar de buscar un modo de sortear esa regla, conviene construir el proceso sobre ella.
 
 ## Qué dice la especificación
 
@@ -32,7 +32,7 @@ verified:
 # tier: unverified
 ```
 
-La entrada `verified` sigue ahí. Es historial. Nada la borra y nada la tiene en cuenta.
+La entrada `verified` sigue ahí, pero como historial: nada la borra y nada la tiene en cuenta.
 
 ## Qué ocurrió
 
@@ -68,13 +68,13 @@ Reviews dropped by this change (please review again):
 
 **Nadie registra una revisión por otra persona.** `human:<id>` se escribe solo cuando esa persona revisó esa página, la nombró y dijo que la había revisado. Los agentes nunca lo escriben. Quien implementó algo tampoco lo juzga: un agente que comprueba el trabajo de otro lo hace en una sesión aparte y conserva la evidencia.
 
-**La revisión humana cubre solo la capa de intención.** Dejamos de pedir a una persona que revise todos los documentos. La configuración de nuestro proyecto nombra los tipos de documento que necesitan revisión humana, y los bundles nuevos con los perfiles de arranque más ligeros nombran solo necesidades y requisitos. Los diseños, los diseños de pruebas y el resto se etiquetan como juzgados solo por agentes. Los protegen las huellas digitales, la nueva comprobación de los enlaces y las pruebas. La pantalla de estado cuenta las revisiones solo dentro de ese ámbito y muestra los demás documentos como «fuera de la revisión humana», no como «sin revisar». Acotar reduce la carga. No hace que nadie revise: en los bundles descritos arriba, el ámbito acotado se quedó en cero. No añadimos un nivel de confianza: fuera del ámbito, una página sin revisión humana sigue sin verificar según las reglas de la especificación.
+**La revisión humana cubre solo la capa de intención.** Dejamos de pedir a una persona que revise todos los documentos. La configuración de nuestro proyecto nombra los tipos de documento que necesitan revisión humana, y los bundles nuevos con los perfiles de arranque más ligeros nombran solo necesidades y requisitos. Los diseños, los diseños de pruebas y el resto se etiquetan como juzgados solo por agentes. Los protegen las huellas digitales, la nueva comprobación de los enlaces y las pruebas. La pantalla de estado cuenta las revisiones solo dentro de ese ámbito y muestra los demás documentos como «fuera de la revisión humana», no como «sin revisar». Acotar reduce la carga, pero no hace que nadie revise: en los bundles descritos arriba, el ámbito acotado se quedó en cero. No añadimos un nivel de confianza: fuera del ámbito, una página sin revisión humana sigue sin verificar según las reglas de la especificación.
 
 **Las ediciones que conservan el significado conservan la revisión.** Una errata, una corrección de formato, un enlace reparado o un término sustituido por su equivalente del glosario se registra con un sello trivial que deja `generated.at` como está, como permite la especificación (OKF v0.3 §5.2). El informe de diferencias de la herramienta lista todos los documentos cuyo contenido cambió mientras se conservaba su revisión, de modo que un revisor puede comprobar la afirmación de «solo una errata». Abusar de esto es otra trampa; véase [Un sello trivial sobre un cambio real lo oculta al nivel de confianza y a la comprobación permanente](trivial-stamps-hide-real-changes.md).
 
 ## Qué cuesta y cuándo no conviene hacerlo
 
-- Las personas vuelven a revisar páginas que ya habían aprobado, cada vez que un agente cambia su significado. Acotar el ámbito es lo que mantiene esa carga lo bastante pequeña para poder atenderla.
+- Las personas vuelven a revisar páginas que ya habían aprobado, cada vez que un agente cambia su significado. Con el ámbito acotado, esa carga se mantiene lo bastante pequeña para poder atenderla.
 - Fuera del ámbito, ninguna persona ha leído la página. Si los diseños necesitan una aprobación humana, por ejemplo por motivos regulatorios, no se puede acotar el ámbito y hacen falta más revisores.
 - Si las personas escriben la mayoría de las páginas y los agentes las editan rara vez, la regla casi no se dispara, y el informe y el ámbito son más proceso del necesario.
 - Si en el proyecto nadie revisa documentos, esta práctica no tiene sobre qué actuar. Conviene decidir primero por dónde entrará el criterio humano. En la mayoría de los bundles que contamos entró mediante decisiones sobre preguntas abiertas.

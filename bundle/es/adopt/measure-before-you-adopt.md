@@ -11,11 +11,11 @@ x-okfbp-source-sha256: "a969c122a85f7e2aae1573e535844ca940b8cb0eecd076ef58f7da53
 
 # Decidir qué se espera de OKF y después medirlo
 
-Conviene anotar qué se espera que mejore OKF antes de adoptarlo, y comprobar esa expectativa con los propios documentos. Nuestra prueba descartó los motivos con los que empezamos, pero los costos que sacó a la luz son los que hicieron viable adoptarlo después.
+Antes de adoptar OKF, conviene anotar qué se espera que mejore y comprobarlo con los propios documentos. Nuestra prueba echó por tierra los motivos con los que empezamos, pero, gracias a los costos que sacó a la luz, adoptarlo más tarde resultó viable.
 
 ## Qué ocurrió
 
-Teníamos un directorio de documentación y un conjunto de archivos de reglas para un agente de programación, unas 220 páginas en total. Se quedaban desactualizadas continuamente a medida que cambiaban los scripts y la configuración que describían. Esperábamos dos cosas de OKF: que su estructura nos ayudara a detectar páginas desactualizadas, y que un agente respondiera con más exactitud a preguntas sobre nuestro sistema a partir de un bundle con tipos e índice.
+Teníamos un directorio de documentación y un conjunto de archivos de reglas para un agente de programación, unas 220 páginas en total. Cada vez que cambiaban los scripts o la configuración que describían, las páginas se quedaban desactualizadas. Esperábamos dos cosas de OKF: que su estructura nos ayudara a detectar páginas desactualizadas, y que un agente respondiera con más exactitud a preguntas sobre nuestro sistema a partir de un bundle con tipos e índice.
 
 La especificación estaba entonces en la v0.2. Comparamos tres versiones del mismo repositorio y fijamos los umbrales antes de la ejecución: al menos 10 puntos más de recuperación (recall) en la detección de contenido desactualizado, o al menos 3 respuestas correctas más.
 
@@ -55,17 +55,17 @@ No se alcanzó ninguno de los dos umbrales. Anotamos tres costos de la adopción
 
 ## Por qué lo adoptamos cinco días después
 
-El día anterior a la reversión habíamos convertido en bundle una especificación de diseño. Trabajar con ella cambió lo que esperábamos. Los nuevos motivos no eran la detección ni la exactitud:
+El día anterior a la reversión habíamos convertido en bundle una especificación de diseño, y al trabajar con ella cambiaron nuestras expectativas. Los nuevos motivos ya no tenían que ver con la detección ni con la exactitud:
 
 - Todos los directorios tienen la misma forma: frontmatter con `type`, `title` y `description`.
 - El `index.md` del bundle muestra qué existe, cada entrada con una descripción de una frase.
-- Las herramientas que han escrito otras personas pueden leer el bundle sin código a medida.
+- Las herramientas escritas por otras personas pueden leer el bundle sin código a medida.
 
-Solo sustituimos la decisión de «no adoptar». El resto de la decisión anterior se mantuvo: el contenido desactualizado se sigue detectando a partir del historial de versiones, fuera de OKF (véase [El contenido desactualizado según el historial](../staleness/staleness-from-history.md)), y las advertencias siguen sin bloquear a nadie.
+De la decisión anterior solo sustituimos el «no adoptar»; lo demás se mantuvo: el contenido desactualizado se sigue detectando a partir del historial de versiones, fuera de OKF (véase [El contenido desactualizado según el historial](../staleness/staleness-from-history.md)), y las advertencias siguen sin bloquear a nadie.
 
 ![Separar los motivos nos permitió descartar OKF por la detección y la exactitud, y luego adoptarlo por su forma, con cada costo medido atendido.](measure-before-you-adopt.svg)
 
-Cada costo recibió un remedio:
+A cada costo le pusimos un remedio:
 
 | Costo | Remedio |
 |---|---|
@@ -75,9 +75,9 @@ Cada costo recibió un remedio:
 
 ## Qué costó y cuándo no conviene hacerlo
 
-El experimento necesitó un entorno de reproducción y un script que aplicaba cada condición y la deshacía después. Tras deshacerla, el árbol era idéntico byte a byte, así que la prueba no dejaba rastro. Conviene incorporar esa reversibilidad; permite probar en el repositorio real en lugar de en una copia que con el tiempo diverge.
+El experimento necesitó un entorno de reproducción y un script que aplicaba cada condición y la deshacía después. Tras deshacerla, el árbol quedaba idéntico byte a byte, así que la prueba no dejaba rastro. Conviene prever esa reversibilidad desde el principio: así se puede probar en el repositorio real y no en una copia que con el tiempo se va apartando de él.
 
-Medir compensa cuando la expectativa se puede cuantificar: detección, exactitud de las respuestas, tokens. Medir no zanja un motivo como «un índice legible». Eso no lo medimos, y esta página no da ninguna cifra al respecto. Si el motivo principal es la exactitud de las respuestas a preguntas que una búsqueda de texto ya alcanza, nuestro resultado sugiere que la estructura no ayudará; véase [La estructura no mejoró la exactitud](../agents/structure-did-not-raise-accuracy.md).
+Medir compensa cuando la expectativa se puede contar: detección, exactitud de las respuestas, tokens. Un motivo como «un índice legible» no se zanja midiendo. Nosotros no lo medimos, y esta página no da ninguna cifra sobre él. Si el motivo principal es la exactitud de las respuestas a preguntas que una búsqueda de texto ya alcanza, nuestro resultado sugiere que la estructura no ayudará; véase [La estructura no mejoró la exactitud](../agents/structure-did-not-raise-accuracy.md).
 
 ## Cómo lo sabemos
 

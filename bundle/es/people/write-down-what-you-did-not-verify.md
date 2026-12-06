@@ -13,7 +13,7 @@ x-okfbp-source-sha256: "08f3ecf80004446896f9854bd86ef81effc46006ca1ba5678d6d2e72
 
 Todo registro de decisión descansa en supuestos: que las condiciones de un servicio permiten el uso, que un costo se mantiene por debajo de un límite, que una biblioteca hace lo que dice su documentación. Quien lee no puede saber cuáles de esos supuestos comprobó quien escribió el registro y cuáles solo esperaba. Añadimos a nuestra plantilla de registro de decisión una sección que enumera cada supuesto con una de dos respuestas, y un checker que rechaza un elemento que no tenga ninguna.
 
-Esta es una práctica que decidimos y hacemos cumplir con una comprobación. Es reciente: en su primera semana se usó en seis registros, y en uno de ellos un supuesto comprobado resultó falso y el diseño cambió. No hemos medido si mejora las decisiones.
+La práctica la decidimos nosotros y la hacemos cumplir con una comprobación. Es reciente: en su primera semana se usó en seis registros, y en uno de ellos un supuesto comprobado resultó falso y el diseño cambió. No hemos medido si mejora las decisiones.
 
 ## El problema que aborda
 
@@ -66,7 +66,7 @@ Los registros de decisión escritos antes de que existiera la sección quedan ex
 
 - **Tiempo de redacción.** Cada elemento ocupa dos o tres líneas, y pensar en los elementos es el verdadero trabajo.
 - **Presión por rellenar.** Una sección obligatoria puede llenarse de preocupaciones triviales. El checker ve la forma, no la importancia; sigue haciendo falta que un revisor la lea.
-- **El checker no exige la sección.** La comprueba cuando existe. De los 8 registros de decisión que escribimos en la primera semana después de añadirla, 3 no tienen ninguna sección.
+- **El checker no exige la sección.** Solo la comprueba cuando existe. De los 8 registros de decisión que escribimos en la primera semana después de añadirla, 3 no tienen ninguna sección.
 - **No hace que el registro sea cierto.** «How we checked» es el relato de quien escribe. Hace visibles las afirmaciones y más fáciles de cuestionar; no las demuestra.
 
 Conviene omitirla en los registros que no deciden nada arriesgado, como las convenciones de nombres. Conviene usarla siempre que una decisión dependa de un hecho externo: un precio, un límite, una licencia, el comportamiento de un servicio.

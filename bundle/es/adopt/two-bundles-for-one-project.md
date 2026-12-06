@@ -6,16 +6,16 @@ tags: [adoption, scope, identifiers]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/two-bundles-for-one-project.md
-x-okfbp-source-sha256: "0c8377d7ebd53c66fbca81ec5f52c3ac3fa8ef528b6261552f8d7528420c0b4c"
+x-okfbp-source-sha256: "e89940e27f9b53afc7a99330f06fc0618e99ea4008775a585198792a0c321336"
 ---
 
 # Un segundo bundle para el mismo proyecto se distancia del primero si no se decide cómo se relacionan
 
-Algunos proyectos acaban con dos bundles: uno que es el contenido propio del proyecto y otro añadido más tarde para seguir su desarrollo. Si nadie decide cómo se relacionan, no se enlazan entre sí, los lectores no saben cuál está al día y los ID de uno se toman por ID del otro. Al añadir el segundo conviene decidir tres cosas: qué contiene cada uno, si se apuntan el uno al otro y cómo, y en qué se diferencian sus ID.
+Algunos proyectos acaban con dos bundles: uno con el contenido propio del proyecto y otro, añadido más tarde, para seguir su desarrollo. Si nadie decide cómo se relacionan, no se enlazan entre sí, los lectores no saben cuál está al día y los ID de uno se toman por ID del otro. Al añadir el segundo conviene decidir tres cosas: qué contiene cada uno, si se apuntan el uno al otro y cómo, y en qué se diferencian sus ID.
 
 ## Qué ocurrió
 
-De los unos 20 bundles de proyecto que usan una misma herramienta de trazabilidad, cinco proyectos tenían un segundo conjunto de documentos junto a su bundle de desarrollo. Aparecía de tres formas.
+De los unos 20 bundles de proyecto que usan una misma herramienta de trazabilidad, cinco proyectos tenían un segundo conjunto de documentos junto a su bundle de desarrollo. Tres lo tenían en alguna de las formas que se describen a continuación; los otros dos se tratan al final de esta sección.
 
 **El producto es en sí un bundle de OKF.** El repositorio público de un proyecto es un bundle: 75 archivos con un registro de cambios y algunos documentos que llevan `verified`. Cuando pasó a OKF v0.3, el registro de cambios anotó qué cambios importantes le afectaban y qué informó el validador. El bundle privado de desarrollo del proyecto, creado más tarde en una tanda, tiene 4 documentos, ningún registro de cambios y ningún `verified`, y su único cambio hecho por una persona fue una línea de una nota legal. Hay 0 enlaces entre los dos, y ninguno menciona al otro. La configuración del bundle de desarrollo dice que no se coloca nada en el repositorio, lo cual es cierto para los documentos de la herramienta pero no dice nada del bundle que es el propio repositorio.
 
@@ -31,7 +31,7 @@ De los unos 20 bundles de proyecto que usan una misma herramienta de trazabilida
 ## Qué cuesta y cómo evitarlo
 
 - **Dos lugares que parecen completos cada uno.** Quien encuentra un bundle no tiene ninguna señal de que exista el otro.
-- **Una comprobación en la que se deja de confiar.** Una comprobación que salta 35 veces con ejemplos enseña a ignorarla, y una comprobación desactivada no detecta nada.
+- **Una comprobación en la que se deja de confiar.** Si una comprobación salta 35 veces por culpa de unos ejemplos, la gente aprende a ignorarla, y una comprobación desactivada no detecta nada.
 - **Una cobertura que se detiene en el límite del repositorio.** Las pruebas de un lado no se pueden ligar a los diseños del otro.
 
 Para evitarlo:

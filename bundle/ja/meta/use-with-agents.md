@@ -10,7 +10,7 @@ x-okfbp-source-sha256: "bd8f955d75fb904e0e44aa62e01b17e6a8c2dadc8e25a833bb4a2271
 
 # エージェントからこのガイドを使う
 
-エージェントがこのガイドを読む方法は 4 つあります。MCP サーバー、インストールしたスキル、プレーンな Markdown ファイル、言語ごとのアーカイブです。どれも Web ページと同じテキストを返します。上から順に見て、エージェントが対応している最初のものを選んでください。
+エージェントがこのガイドを読む方法は 4 つあります。MCP サーバー、インストールしたスキル、プレーンな Markdown ファイル、言語ごとのアーカイブです。どれで読んでも、Web ページと同じテキストが得られます。上から順に見て、エージェントが対応している最初のものを選んでください。
 
 | やりたいこと | 使うもの |
 |---|---|
@@ -19,11 +19,11 @@ x-okfbp-source-sha256: "bd8f955d75fb904e0e44aa62e01b17e6a8c2dadc8e25a833bb4a2271
 | 準備なしで、ページを 1 ファイルずつ読む | `llms.txt` と `.md` のアドレス |
 | ガイド全体をオフラインで、または自分の検索インデックスで使う | 自分の言語のアーカイブ |
 
-このガイドは非公式です。規範となるのは [OKF の仕様](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)で、両者が食い違うときは仕様が優先されます。
+このガイドは非公式です。正式な定めは [OKF の仕様](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)にあり、両者が食い違うときは仕様が優先されます。
 
 ## MCP エンドポイントにつなぐ
 
-エンドポイントは `https://okf-best-practices.koeda.me/mcp` です。Streamable HTTP トランスポートを使い、サインインは不要で、セッションを保持せず、読み取りだけを行います。
+エンドポイントは `https://okf-best-practices.koeda.me/mcp` です。トランスポートは Streamable HTTP です。サインインは要らず、セッションを持たない読み取り専用のエンドポイントです。
 
 Claude Code では次のとおりです。
 
@@ -67,7 +67,7 @@ curl -s https://okf-best-practices.koeda.me/mcp \
 
 ## スキルをインストールする
 
-`okf-best-practices` スキルは、OKF のバンドルを作成・変換・修正・チェックする方法をエージェントに伝えます。伝える内容は、どのバージョンのルールが当てはまるか、どのキーを必須にするか、インデックスとログをどう書くか、何をチェックするか、何をしてはいけないかです。[Agent Skills](https://agentskills.io/) の形式を使っているので、この形式を読めるエージェントならどれでも使えます。対象は OKF v0.3 です。スキルのテキストは Apache-2.0 で公開しています。
+`okf-best-practices` スキルには、エージェントが OKF のバンドルを作成・変換・修正・チェックするときの手順を書いてあります。具体的には、どのバージョンのルールが当てはまるか、どのキーを必須にするか、インデックスとログをどう書くか、何をチェックするか、何をしてはいけないかです。[Agent Skills](https://agentskills.io/) の形式を使っているので、この形式を読めるエージェントならどれでも使えます。対象は OKF v0.3 です。スキルのテキストは Apache-2.0 で公開しています。
 
 Claude Code のプラグインとして入れるなら、セッションの中で次のように入力します。
 
@@ -97,7 +97,7 @@ MCP では、skills 拡張に対応したクライアントが `skills/list` で
 
 ## Markdown を直接読む
 
-- [`/llms.txt`](https://okf-best-practices.koeda.me/llms.txt) は、英語のすべてのページを 1 行の説明つきで一覧にし、各ページの Markdown と各言語のアーカイブにリンクしています。
+- [`/llms.txt`](https://okf-best-practices.koeda.me/llms.txt) には、英語のすべてのページが 1 行の説明つきで並び、各ページの Markdown と各言語のアーカイブへのリンクがあります。
 - どのページも、末尾のスラッシュを `.md` に替えた同じアドレスで、Markdown としても読めます。このページなら `https://okf-best-practices.koeda.me/meta/use-with-agents.md` です。
 - 各ページの frontmatter は、このバンドルの OKF の frontmatter そのものです。そのため、エージェントにはチェッカーと同じ `type`、`description`、`tags` が見えます。
 

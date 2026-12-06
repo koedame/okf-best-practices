@@ -15,7 +15,7 @@ Una decisión nueva no borra la anterior. Las personas y los agentes seguirán e
 
 ## Qué ocurrió
 
-Tenemos unos 220 registros de decisión. De ellos, 14 están marcados ahora como obsoletos, y otros 6 dicen en una línea que solo se sustituyó una parte de ellos. Dos casos de las mismas pocas semanas muestran las dos formas.
+Tenemos unos 220 registros de decisión. De ellos, 14 están marcados ahora como obsoletos, y otros 6 dicen en una línea que solo se sustituyó una parte de ellos. Dos casos ocurridos en unas pocas semanas ilustran las dos formas.
 
 **Una sustitución parcial.** Un registro anterior contenía seis decisiones. La primera era «no pasar nuestros documentos a OKF». En menos de una semana, un registro nuevo revirtió esa única decisión, y las otras cinco, sobre cómo se detecta el contenido desactualizado, siguieron vigentes. Eliminar el registro anterior, o marcarlo entero como obsoleto, habría ocultado cinco decisiones vigentes.
 
@@ -41,7 +41,7 @@ superseded_by: 0058-warn-at-session-end.md
 
 ### Registro sustituido en parte: indicar qué sigue vigente
 
-`status` describe un concepto entero, así que no puede decir «la decisión 1 está sustituida, las decisiones 2 a 6 siguen vigentes». No marcamos el registro antiguo como obsoleto. Escribimos una línea al principio de su sección de estado y actualizamos su `description` para que el índice también lo diga:
+`status` describe un concepto entero, así que no puede decir «la decisión 1 está sustituida, las decisiones 2 a 6 siguen vigentes». Por eso no marcamos el registro antiguo como obsoleto: escribimos una línea al principio de su sección de estado y actualizamos su `description` para que el índice también lo diga:
 
 ```markdown
 ## Status
@@ -56,7 +56,7 @@ El registro nuevo nombra, en su propia sección de estado, exactamente qué deci
 
 La misma idea vale para cualquier concepto, no solo para las decisiones. Al mover o eliminar un concepto, la especificación indica dejar un concepto obsoleto breve en la ruta antigua (OKF v0.3 §5.4), de modo que los enlaces que apuntan allí sigan llegando a un lugar que explica lo ocurrido.
 
-Los registros de pruebas siguen la misma idea. En un proyecto con un dispositivo físico, una corrección pretendía que el dispositivo fuera más fácil de encontrar en la red, y la prueba de antes y después en el dispositivo no mostró ninguna mejora. La ejecución se registró como fallida y se conservó. Se dejó escrita la causa, se retiró la corrección y la ejecución superada de la versión siguiente se registró junto a la fallida. Quien lea los registros de pruebas ve qué se intentó, por qué falló y qué lo sustituyó. Véase [Registrar quién preparó, ejecutó y juzgó cada prueba en un dispositivo físico](../trust/record-who-judged-a-physical-test.md).
+Los registros de pruebas siguen la misma idea. En un proyecto con un dispositivo físico, una corrección pretendía que el dispositivo fuera más fácil de encontrar en la red, y la prueba de antes y después en el dispositivo no mostró ninguna mejora. La ejecución quedó registrada como fallida y se conservó; se anotó la causa, se retiró la corrección y la ejecución superada de la versión siguiente se registró junto a la fallida. Quien lea los registros de pruebas ve qué se intentó, por qué falló y qué lo sustituyó. Véase [Registrar quién preparó, ejecutó y juzgó cada prueba en un dispositivo físico](../trust/record-who-judged-a-physical-test.md).
 
 ## Por qué no eliminar
 

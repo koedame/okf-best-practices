@@ -27,7 +27,7 @@ x-okfbp-source-sha256: "ed651d3006b4718f66c02b3a4298006e44a0b8a420cdd5e3427150ee
 | `title`、`description`、`resource`、`tags` | 可选的 frontmatter 键。`description` 是一句话，`resource` 是底层资源的 URI，`tags` 是 YAML 列表。 | OKF v0.3 §4.1 |
 | 扩展键 (extension key) | 自己定义的键，命名为 `x-<producer>-<name>`。OKF 今后的版本不会定义 `x-` 开头的键；编辑文件的生产者必须保留自己不认识的键。 | OKF v0.3 §4.1 |
 | `index.md` | 可选文件，任何层级都可以有。在标题下用 `* [Title](url) - description` 形式的行列出目录的内容。只有 bundle 根目录的 index 带 frontmatter。 | OKF v0.3 §8 |
-| bundle 根目录 index 的 frontmatter | 可选的 `okf_version`、`title`、`description` 和 `license`。有了 `description`，智能体可以在众多 bundle 中做出选择。 | OKF v0.3 §8.1 |
+| bundle 根目录 index 的 frontmatter | 可选的 `okf_version`、`title`、`description` 和 `license`。有了 `description`，智能体就能在众多 bundle 中挑选。 | OKF v0.3 §8.1 |
 | `okf_version` | bundle 在根目录 index 中用带引号的字符串声明的 OKF 版本。遇到未知版本时，消费者应尽力读取。 | OKF v0.3 §8.1、§12 |
 | `log.md` | 可选的更新日志。使用 `## YYYY-MM-DD` 标题，最新的在前；条目用文字写，没有 frontmatter。 | OKF v0.3 §9 |
 | 链接 (link) | 行内式或引用式的 Markdown 链接。"A link asserts an untyped, directed relationship."(链接表示一种无类型、有方向的关系。) `[[wikilink]]` 不算链接。消费者必须接受损坏的链接。 | OKF v0.3 §2、§6.1 |
@@ -41,14 +41,14 @@ x-okfbp-source-sha256: "ed651d3006b4718f66c02b3a4298006e44a0b8a420cdd5e3427150ee
 | 信任层级 | 只根据当前有效的事件计算：unverified (没有事件)、machine-confirmed (只有非 `human:` 的执行者)、human-reviewed (至少有一个 `human:` 执行者)。"Trust tiers are advisory signals, not access control."(信任层级只是参考信号，不是访问控制。) | OKF v0.3 §5.3 |
 | trust fields | 不是规范定义的术语。本指南用它统称可选的来源和生命周期键：`sources`、`generated`、`verified`、`status`、`stale_after`。 | OKF v0.3 §5 |
 | `status` | `draft`、`stable` 或 `deprecated`。省略时视为 `stable`。未知的值不能当作 stable 处理。 | OKF v0.3 §5.4 |
-| `superseded_by` | 指向取代本概念的概念的路径。只在 `status` 为 `deprecated` 时有意义。 | OKF v0.3 §5.4 |
+| `superseded_by` | 一个路径，指向取代本概念的那个概念。只在 `status` 为 `deprecated` 时有意义。 | OKF v0.3 §5.4 |
 | `stale_after` | 一个绝对时间。到了这个时间及以后，内容即为过时："a person or a process must check the content again. It does not mean that the content is false."(必须由人或某个流程重新检查内容。这并不表示内容有误。) 无法解析的值不得视为未过时。 | OKF v0.3 §5.5 |
 | 执行者 (actor) | 生成或验证内容的一方：智能体写作 `<producer>/<version>`，其他写作 `<scheme>:<id>`，scheme 有 `human:`、`team:` 和 `process:`。由人编写或检查的内容必须用 `human:`。`team:` 永远达不到 human-reviewed。 | OKF v0.3 §7 |
 | Attested Computation | 一种概念类型，内容是一项计算，必须带 `runtime`。缺少 `runtime` 和 `attester` 时，消费者不得把值显示为已证明。 | OKF v0.3 §10 |
-| 符合性 (conformance) | 每个 `.md` 文件的 frontmatter 都能解析为 YAML 映射，并且 `index.md` 和 `log.md` 都遵守各自的章节时，bundle 即为符合规范。 | OKF v0.3 §11 |
+| 符合性 (conformance) | 只要每个 `.md` 文件的 frontmatter 都能解析为 YAML 映射，并且 `index.md` 和 `log.md` 都遵守各自的章节，bundle 就符合规范。 | OKF v0.3 §11 |
 | 版本策略 (version policy) | 版本号形如 `<major>.<minor>`。1.0 之前，次版本可能包含不兼容变更，每一项都列在 Changes 一节。从 1.0 起，次版本只增加向后兼容的变更。 | OKF v0.3 §12 |
 | `references/` | 约定俗成但并非必需的目录，用来存放外部资料的副本、运行说明和代码约定。 | OKF v0.3 §6.3 |
-| MUST、SHOULD、MAY | 规范使用了这些词，本指南按通常的含义理解，即要求、建议和允许。当前 v0.3 的文本里没有对它们的定义。 | OKF v0.3 (全文) |
+| MUST、SHOULD、MAY | 规范使用了这些词，本指南按通常的含义理解，即要求、建议和允许。当前 v0.3 的文本里没有一句话定义它们。 | OKF v0.3 (全文) |
 
 ## 本指南只按一种含义使用的词
 

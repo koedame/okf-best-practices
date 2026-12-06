@@ -74,11 +74,11 @@ Reprodujimos unos 150 días de historial, unos 2200 commits. Las respuestas corr
 
 Había unos 1400 pares de ese tipo. La recuperación es la proporción de pares para los que el detector tenía una advertencia abierta sobre D en el momento en que cambió S. Fue del 54,2 %.
 
-Muchos de los fallos eran páginas editadas en el mismo commit que el cambio de S. Esa edición mueve la referencia al contenido nuevo de S, así que el historial por sí solo no puede predecir la corrección posterior. A estos pares los llamamos reinicios de la referencia. Dejarlos fuera conservó unos 850 pares, y la recuperación sobre ellos fue del 89,1 %.
+Muchos de los fallos eran páginas editadas en el mismo commit que el cambio de S. Esa edición mueve la referencia al contenido nuevo de S, así que el historial por sí solo no puede predecir la corrección posterior. A estos pares los llamamos reinicios de la referencia. Sin ellos quedaron unos 850 pares, y sobre esos la recuperación fue del 89,1 %.
 
 ![El historial por sí solo señaló el 54,2 % de las correcciones reales, y el 89,1 % una vez apartadas las ediciones de página en el mismo commit; seguir los enlaces entre páginas añadió solo 2,6 puntos.](staleness-recall.svg)
 
-Una variante que también seguía los enlaces entre páginas llegó al 56,8 %, una mejora de 2,6 puntos, a cambio de generar unas 14 veces más advertencias. La descartamos.
+Una variante que también seguía los enlaces entre páginas llegó al 56,8 %, una mejora de 2,6 puntos, pero generaba unas 14 veces más advertencias, así que la descartamos.
 
 Lo que los números no dicen:
 

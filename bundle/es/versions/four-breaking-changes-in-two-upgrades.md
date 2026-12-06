@@ -42,7 +42,7 @@ De la v0.2 a la v0.3 (OKF v0.3 §13.1):
    superseded_by: /guides/deploy-v2.md    # both versions: a leading / means the bundle root
    ```
 
-4. **El nivel de confianza procede solo de las verificaciones vigentes.** Un evento `verified` cuenta solo si su hora es igual o posterior a `generated.at` (OKF v0.3 §5.3). Una página editada después de una revisión humana deja de figurar como revisada por una persona. No hay alternativa.
+4. **El nivel de confianza procede solo de las verificaciones vigentes.** Un evento `verified` cuenta solo si su hora es igual o posterior a `generated.at` (OKF v0.3 §5.3). Una página editada después de una revisión humana deja de figurar como revisada por una persona. Para este cambio no hay alternativa de compatibilidad.
 
 La v0.3 también añadió `superseded_by`, `title`, `description` y `license` en el índice de la raíz del bundle, y reglas para las claves de extensión `x-` (OKF v0.3 §13.3). Aclaró varias reglas sin romperlas, entre ellas el formato de la marca de tiempo y cómo se resuelven los enlaces y las rutas (OKF v0.3 §13.2).
 

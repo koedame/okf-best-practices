@@ -13,7 +13,7 @@ x-okfbp-source-sha256: "6612b841d564ab84d625b4c5b48fac0f75ab71938c8608cfd3bffcf8
 
 Pasar páginas a OKF implica un commit que añade frontmatter a cada página. Si el contenido desactualizado se detecta a partir del historial de git, ese commit parece una edición reciente y oculta las páginas que más importa ver. Lo previmos antes de migrar y por eso cambiamos primero el detector. Después reprodujimos la migración con el fechado antiguo para ver qué habría hecho.
 
-## Qué habría ocurrido, reproducido
+## Qué habría ocurrido, reconstruido sobre el historial
 
 Usamos un detector de contenido desactualizado que lee el historial de git. Mira los archivos de los que habla una página y, si uno de ellos cambió después de la última edición de la página, la página pasa a ser candidata a revisión. «Última edición» significaba el commit más reciente que tocó la página.
 
@@ -29,7 +29,7 @@ Después de la migración lo comprobamos. Ejecutamos el código del propio detec
 | Dos días después | unas 160 | unas 155 | 7 |
 | Diez días después | unas 190 | unas 190 | 2 |
 
-La regla antigua nunca produjo una candidata que la nueva no detectara. La mayoría de las páginas eliminadas volvieron en pocos días: cuando un archivo que describe la página volvía a cambiar, era más reciente que el commit de migración. Pero una página que volvía quedaba fechada a partir del commit de migración, así que el detector solo mostraba los cambios posteriores a él. El día de la migración, otras 48 candidatas tenían esa fecha posterior, y en 35 de ellas se habrían listado menos archivos cambiados. Diez días después, 33 candidatas seguían teniendo la fecha posterior.
+La regla antigua nunca produjo una candidata que la nueva no detectara. La mayoría de las páginas eliminadas volvieron en pocos días: en cuanto cambiaba de nuevo alguno de los archivos que describe la página, ese cambio era posterior al commit de migración. Pero una página que volvía quedaba fechada a partir del commit de migración, así que el detector solo mostraba los cambios posteriores a él. El día de la migración, otras 48 candidatas tenían esa fecha posterior, y en 35 de ellas se habrían listado menos archivos cambiados. Diez días después, 33 candidatas seguían teniendo la fecha posterior.
 
 ![Fechar por el último cambio del cuerpo mantiene en la lista a la página desactualizada tras la migración.](frontmatter-only-commits-hide-stale-pages.svg)
 
@@ -68,6 +68,6 @@ La misma trampa vuelve cada vez que se hace un cambio masivo de metadatos: añad
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `measured`. Lo medimos a posteriori. Hicimos el cambio antes de que empezara la migración, así que la regla antigua nunca se ejecutó sobre las páginas migradas. En su lugar reprodujimos el historial: el código del detector, sin más cambio que la regla de fechado, evaluado al final de cada día de la migración y en momentos posteriores, sobre unas 240 a 290 páginas de instrucciones y de reglas de un repositorio que mantiene un equipo pequeño. El cálculo es determinista, así que lo ejecutamos una vez por cada momento. No juzgamos si las páginas eliminadas necesitaban de verdad un arreglo; la mayoría de las candidatas de este tipo de detector no lo necesitan.
+Nivel de evidencia: `measured`. Lo medimos a posteriori. Hicimos el cambio antes de que empezara la migración, así que la regla antigua nunca se ejecutó sobre las páginas migradas. En su lugar reprodujimos el historial: evaluamos el código del detector, sin más cambio que la regla de fechado, al final de cada día de la migración y en momentos posteriores, sobre entre unas 240 y 290 páginas de instrucciones y de reglas de un repositorio que mantiene un equipo pequeño. El cálculo es determinista, así que lo ejecutamos una vez por cada momento. No juzgamos si las páginas eliminadas necesitaban de verdad un arreglo; la mayoría de las candidatas de este tipo de detector no lo necesitan.
 
 Antes de la migración habíamos medido una cosa. Al comparar el fechado antiguo y el nuevo en la rama principal de entonces, en 4 de las unas 150 páginas que seguía el detector la referencia retrocedió a un commit más antiguo. En cada caso, el commit más reciente había añadido una sola clave de metadatos a un conjunto de archivos de reglas y nada más. Es decir, los commits que solo tocaban metadatos ya desplazaban las fechas, a pequeña escala, antes de que empezara cualquier migración a OKF. En la reproducción, no cambiaron la lista de candidatas en ese momento. Las cifras de otros equipos dependerán de la frecuencia con que toquen metadatos y de cuántas páginas migren a la vez.

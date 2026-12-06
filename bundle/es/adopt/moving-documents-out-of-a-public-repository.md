@@ -15,12 +15,12 @@ Cuando unos documentos internos tienen que salir de un repositorio público de c
 
 ## Qué ocurrió
 
-Dos proyectos, de los unos 20 bundles de proyecto que examinamos, decidieron que sus repositorios públicos de código contendrían solo lo que necesitan quienes usan el código. Los requisitos, los registros de decisión, las reglas de desarrollo, los procedimientos de operación y los documentos de diseño vivirían en un bundle privado.
+Entre los unos 20 bundles de proyecto que examinamos, dos proyectos decidieron que en sus repositorios públicos de código quedaría solo lo que necesitan quienes usan el código. Los requisitos, los registros de decisión, las reglas de desarrollo, los procedimientos de operación y los documentos de diseño pasarían a un bundle privado.
 
 - **Un proyecto** copió unos 100 registros de decisión y 30 reglas de desarrollo, y más tarde unos 140 documentos en total pasaron a ser propios del bundle.
 - **El bundle más grande** (unos 1400 documentos hoy) recibió en una noche unos 1000 documentos de dos repositorios de código.
 
-En los dos casos, el repositorio público borró los documentos el mismo día de la importación. Durante un tiempo cada documento existió dos veces, y no estaba decidido qué copia mandaba.
+En los dos casos, los documentos se borraron del repositorio público el mismo día de la importación. Durante un tiempo, cada documento existió dos veces sin que estuviera decidido qué copia mandaba.
 
 ## Qué hicimos
 
@@ -46,7 +46,7 @@ x-acme-source-hash: "sha256:3f9a1c0e7b2d4a65"
 
 En el proyecto más pequeño, el cambio hizo desaparecer 136 advertencias de «el origen cambió», porque sus orígenes ya no existían, y el veredicto de publicación fue el mismo antes y después.
 
-**Lo que sigue siendo público se vigila, no se copia.** Los documentos dirigidos a los usuarios, como el README y los avisos de privacidad, se quedaron en el repositorio público. Cada uno recibió en el bundle un pequeño documento de referencia externa que informa cuando el archivo público cambia: 5 lugares en el proyecto más pequeño y 7 en el más grande. Siguen funcionando. El bundle más grande tiene hoy 3 de esas advertencias abiertas, y el proyecto más pequeño volvió a leer los archivos cambiados dos veces en la primera semana.
+**Lo que sigue siendo público se vigila, no se copia.** Los documentos dirigidos a los usuarios, como el README y los avisos de privacidad, se quedaron en el repositorio público. Para cada uno se creó en el bundle un pequeño documento de referencia externa que avisa cuando el archivo público cambia: 5 lugares en el proyecto más pequeño y 7 en el más grande. Siguen funcionando. El bundle más grande tiene hoy 3 de esas advertencias abiertas, y el proyecto más pequeño volvió a leer los archivos cambiados dos veces en la primera semana.
 
 ## Lo que aún apunta al lugar antiguo
 

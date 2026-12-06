@@ -11,18 +11,18 @@ x-okfbp-source-sha256: "662deccae78ac18949f2050d1a38525fc96c8f727d9329c96a723a59
 
 # 相比纯 Markdown，OKF 换来类型、index 和检查
 
-OKF 不取代 Markdown。概念就是一个 Markdown 文件，带有声明了 `type` 的 YAML frontmatter (OKF v0.3 §3.2、§4.1)。相比纯 Markdown，你得到的是每个页面的类型、每个目录的 index，以及让机器检查这两者的能力。代价是每个页面在 index 里占一行，外加一个要运行的检查工具。
+OKF 并不取代 Markdown。一个概念就是一个 Markdown 文件，只是多了 YAML frontmatter，并在里面声明 `type` (OKF v0.3 §3.2、§4.1)。相比纯 Markdown，你多得到的是：每个页面都有类型，每个目录都有 index，而且这两点都能交给机器检查。代价是每个页面要在 index 里占一行，还得运行一个检查工具。
 
 我们把约 360 个现有的纯 Markdown 页面按目录分批迁移到了 OKF，此后新页面都用 OKF 写。
 
 ## 纯 Markdown 更好的地方
 
 - **没有额外负担**。新页面就是一个新文件，不用写 frontmatter，不用加 index 行，也不用通过检查。
-- **所有工具读起来都一样**。渲染器、wiki、站点生成器和大小限制，都默认页面以正文开头。把文件发到别处时，最先出问题的就是 frontmatter (参见 [frontmatter 会破坏导出](../adopt/frontmatter-breaks-exports.md))。
+- **所有工具读起来都一样**。渲染器、wiki、站点生成器和大小限制，都默认页面一开头就是正文。把文件发到别处时，最先出问题的就是 frontmatter (参见 [frontmatter 会破坏导出](../adopt/frontmatter-breaks-exports.md))。
 - **没有版本变动**。Markdown 的写法不会变。OKF 还没到 1.0，次版本可能包含不兼容变更 (OKF v0.3 §12)。参见[两次升级里的四处不兼容变更](../versions/four-breaking-changes-in-two-upgrades.md)。
 - **搜索效果一样**。在我们的测试中，无论页面是纯 Markdown 还是 OKF 形态，智能体回答同样 24 个问题的结果都相同 (参见 [OKF 与搜索](okf-and-search.md))。
 
-如果页面不多、只有一个人维护，这几点通常更重要。
+如果只有几个页面、由一个人维护，通常是这几点占上风。
 
 ## OKF 增加了什么
 
@@ -43,7 +43,7 @@ OKF 不取代 Markdown。概念就是一个 Markdown 文件，带有声明了 `t
 
 ### 可以由机器检查的规则
 
-纯 Markdown 没有可供检查工具执行的规则。有了类型和 index，就有了好几条。我们写的检查工具在测试套件里运行，也在变更合入前运行，遇到以下情况会失败：
+纯 Markdown 里没有哪条规则能让检查工具拿来约束你。有了类型和 index，就有了好几条。我们写的检查工具在测试套件里运行，也在变更合入前运行，遇到以下情况会失败：
 
 - 新页面没有 frontmatter，或者 `type` 不在我们的词表里，
 - 页面无法从任何 index 到达，
@@ -66,13 +66,13 @@ docs/runbooks/rotate-signing-key.md: not reachable from any index.
 ## 代价
 
 - **每个页面都要一直占一行 index**。每增删一个页面，都要改一个 index。我们有两个文档 index，迁移完成时分别约有 180 行和 220 行，十天后涨到约 225 行和 230 行；另一个列出约 1,000 张参考卡片的 index 约有 1,000 行。参见 [index 会增长](../index-and-log/indexes-grow.md)。
-- **检查工具要运行，还要保持快速**。页面达到约 1,700 个时，我们最早的检查工具每次运行要 4.0 到 4.9 秒。参见[让检查工具变快](../checks/make-the-checker-fast.md)。
-- **与周边工具的衔接会出问题**。一个入口页面的大小检查在加上 frontmatter 后失败了，因为它把 frontmatter 也算了进去。发到 wiki 的页面本会把 frontmatter 显示成正文文字，所以我们先改了发送工具。两处修改都在 bundle 周边的工具里，而不在 bundle 里 (参见 [OKF 与 wiki](okf-and-a-wiki.md))。
+- **要运行检查工具，还得让它保持够快**。页面达到约 1,700 个时，我们最早的检查工具每次运行要 4.0 到 4.9 秒。参见[让检查工具变快](../checks/make-the-checker-fast.md)。
+- **与周边工具的衔接会出问题**。有个入口页面加上 frontmatter 后，它的大小检查失败了，因为检查把 frontmatter 也算了进去。发往 wiki 的页面原本会把 frontmatter 当成正文显示出来，所以我们先改了发送工具。两处修改都在 bundle 周边的工具里，不在 bundle 本身 (参见 [OKF 与 wiki](okf-and-a-wiki.md))。
 - **对搜索本来就能找到答案的问题，答案准确率没有提高**。
 
 ## 何时继续用纯 Markdown
 
-如果没人会读 index、没人会运行检查工具，或者页面少到看一眼目录列表就知道有什么，就继续用纯 Markdown。如果你希望“每个页面都要列进 index 并写摘要”这样的规则由测试来保证，而不是靠人记住，再迁移到 OKF。
+如果没人会读 index、没人会运行检查工具，或者页面少到看一眼目录列表就知道有什么，就继续用纯 Markdown。如果你希望“每个页面都要列进 index 并写摘要”这样的规则靠测试来保证，而不是靠人记着，那就迁移到 OKF。
 
 ## 证据
 

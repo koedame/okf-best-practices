@@ -38,7 +38,7 @@ Lo probamos con unos cinco meses de historial (unos 2200 commits). Añadir `sour
 
 Por eso no añadimos campos de confianza a esas páginas.
 
-Pocos días después tuvimos el problema contrario en otro lugar. Mientras se movían servicios entre máquinas, en cada uno de tres cambios se pasó por alto un ajuste o un registro que otro componente leía, porque nada mostraba en un solo sitio qué estado vivía dónde y quién lo leía. Aquí sí compensaba asumir el costo de un enlace estricto y obligatorio entre la página y el archivo.
+Pocos días después tuvimos el problema contrario en otro lugar. Mientras se movían servicios entre máquinas, en cada uno de tres cambios se pasó por alto un ajuste o un registro que otro componente leía, porque nada mostraba en un solo sitio dónde estaba cada estado y quién lo leía. Aquí sí compensaba asumir el costo de un enlace estricto y obligatorio entre la página y el archivo.
 
 ## Qué hicimos
 
@@ -59,7 +59,7 @@ verified:
 ---
 ```
 
-Dos reglas lo hacen funcionar:
+Funciona gracias a dos reglas:
 
 - **Todo archivo de configuración de una lista fija de 11 debe aparecer en los `sources` de alguna página.** Un archivo estructural nuevo sin página hace fallar la prueba.
 - **Cuando cambia un archivo de la lista y el hash de su página no coincide, falla la batería completa de pruebas.** La corrección consiste en volver a leer la página, corregirla, registrarla con nuestro comando de sellado y añadir una línea a `log.md`.
@@ -78,6 +78,6 @@ Poner los campos en todas partes tiene además un costo que llega más tarde: cu
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `measured`, en una sola ocasión: una reproducción de unos 2200 commits a lo largo de unos cinco meses, unas 215 páginas y una muestra aleatoria de 40 advertencias. Las páginas seguían OKF v0.2 en aquel momento. Las reglas del bundle de diseño tienen nivel `experienced`: están en vigor desde entonces, y la prueba falla cuando cambia un archivo de la lista. El bundle de proyecto con fuentes muertas se contó una vez, resolviendo cada valor de `resource` que contiene, unos 12 días después de crearse. Un segundo bundle de proyecto, más grande, muestra el mismo patrón: unos 800 de sus documentos llevan `sources`, y unas 640 de esas fuentes apuntan a archivos que se eliminaron de otro repositorio; lo que todavía detecta cambios son sus enlaces con tipo y siete entradas que vigilan documentos que siguen guardados en otro sitio.
+Nivel de evidencia: `measured`, en una sola ocasión: una reproducción de unos 2200 commits a lo largo de unos cinco meses, unas 215 páginas y una muestra aleatoria de 40 advertencias. Las páginas seguían OKF v0.2 en aquel momento. Las reglas del bundle de diseño tienen nivel `experienced`: están en vigor desde entonces, y la prueba falla cuando cambia un archivo de la lista. El bundle de proyecto con fuentes muertas se contó una vez, resolviendo cada valor de `resource` que contiene, unos 12 días después de crearse. Un segundo bundle de proyecto, más grande, muestra el mismo patrón: unos 800 de sus documentos llevan `sources`, y unas 640 de esas fuentes apuntan a archivos que se eliminaron de otro repositorio; los cambios los siguen detectando sus enlaces con tipo y siete entradas que vigilan documentos que siguen guardados en otro sitio.
 
 Los resultados de cada equipo dependerán de cuántas de sus páginas repiten el contenido de archivos que cambian a menudo.

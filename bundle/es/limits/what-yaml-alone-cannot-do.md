@@ -11,9 +11,9 @@ x-okfbp-source-sha256: "6cfead39e22536eeb6bd088a95968ed578eac6bde89800015529a8e5
 
 # Lo que el frontmatter no pudo hacer por sí solo
 
-El frontmatter es un buen lugar para guardar datos sobre una página. Es un mal lugar para guardar cualquier cosa que deba calcularse, comprobarse o leerse con una herramienta que no conoce las claves propias. En cinco ocasiones intentamos resolver un problema solo con YAML y tuvimos que añadir una herramienta o poner además la información en el cuerpo.
+El frontmatter es un buen lugar para guardar datos sobre una página, pero no para guardar nada que deba calcularse, comprobarse o leerse con una herramienta que no conoce las claves propias. En cinco ocasiones intentamos resolver un problema solo con YAML y tuvimos que añadir una herramienta o poner además la información en el cuerpo.
 
-La evidencia es mixta. Algunos casos están medidos, otros nos ocurrieron y dos son decisiones de diseño. Cada sección indica cuál es el caso.
+La evidencia es mixta: algunos casos están medidos, otros nos ocurrieron y dos son decisiones de diseño. Cada sección indica de cuál se trata.
 
 ## Hashes de contenido: la especificación no tiene un campo para ellos
 
@@ -32,7 +32,7 @@ x-acme-sha256:
 ---
 ```
 
-**Qué faltaba.** YAML puede contener un hash. No puede compararlo. Nada en el frontmatter detecta que el archivo cambió. Las demás herramientas de OKF tratan la entrada de `sources` como una referencia a material externo e ignoran la clave de extensión, como permite la especificación (OKF v0.3 §4.1).
+**Qué faltaba.** YAML puede contener un hash, pero no compararlo: nada en el frontmatter detecta que el archivo cambió. Las demás herramientas de OKF tratan la entrada de `sources` como una referencia a material externo e ignoran la clave de extensión, como permite la especificación (OKF v0.3 §4.1).
 
 **Qué añadimos.** Un checker que escribimos lee la clave de extensión, calcula el hash de los archivos y hace fallar la ejecución de las pruebas cuando no coinciden. Más tarde encontramos una segunda herramienta que hacía el mismo trabajo con sus propias huellas digitales y fusionamos las dos (véase [un único mecanismo de huella digital](../staleness/one-fingerprint-mechanism.md)). La clave siguió siendo una clave de extensión. Evidencia: una decisión de diseño, no un resultado medido.
 
@@ -66,7 +66,7 @@ title: Off switch   # duplicate key: which one wins depends on the parser
 
 **Qué añadimos.** La implementación rápida rechaza toda entrada que no pueda garantizar que lee igual, no imprime nada y devuelve la página a la implementación original. Cuando el frontmatter de una página no es un mapa YAML, el checker lo informa como un hallazgo en lugar de fallar. Evidencia: nos ocurrió.
 
-Más tarde medimos hasta qué punto discrepan los analizadores. Dimos 15 bloques de frontmatter pequeños a cinco bibliotecas de YAML en cuatro lenguajes (una de ellas con dos backends), más un lector de un subconjunto de YAML. Entre los lectores de YAML completo, 10 de los 15 bloques se leyeron de forma distinta en al menos un lector. `Off`, `yes`, `NO` y `on` se convirtieron en booleanos en 2 de las 5 bibliotecas, las más usadas en Python y en Ruby, y en cadenas en las otras 3. `1.10` y un `0.3` sin comillas se convirtieron en números en todas. `0012` se leyó como 10, como 12 o como la cadena `"0012"`, y `12:30` como 750, como 45000 o como una cadena. Tres lectores se quedaron con la última de dos claves duplicadas sin avisar; tres rechazaron el bloque. Solo el bloque con los valores entre comillas se leyó igual en todos. Después leímos el frontmatter de nuestras propias páginas, unas 3100, con un analizador de 1.1 y otro de 1.2: ninguna página se leyó de forma distinta. Las comillas y nuestro checker habían mantenido fuera estos casos, pero nada en el propio YAML lo hace.
+Más tarde medimos hasta qué punto discrepan los analizadores. Dimos 15 bloques de frontmatter pequeños a cinco bibliotecas de YAML en cuatro lenguajes (una de ellas con dos backends), más un lector de un subconjunto de YAML. Entre los lectores de YAML completo, 10 de los 15 bloques se leyeron de forma distinta en al menos un lector. `Off`, `yes`, `NO` y `on` se convirtieron en booleanos en 2 de las 5 bibliotecas, las más usadas en Python y en Ruby, y en cadenas en las otras 3. `1.10` y un `0.3` sin comillas se convirtieron en números en todas. `0012` se leyó como 10, como 12 o como la cadena `"0012"`, y `12:30` como 750, como 45000 o como una cadena. Tres lectores se quedaron con la última de dos claves duplicadas sin avisar; tres rechazaron el bloque. Solo el bloque con los valores entre comillas se leyó igual en todos. Después leímos el frontmatter de nuestras propias páginas, unas 3100, con un analizador de 1.1 y otro de 1.2: ninguna página se leyó de forma distinta. Las comillas y nuestro checker habían dejado fuera estos casos; el propio YAML no lo impide.
 
 ## El análisis sintáctico era la mayor parte del costo
 
@@ -96,4 +96,4 @@ continues here"         # quoted string continuing at the left edge
 
 ## Qué tienen en común
 
-El frontmatter enuncia hechos. No calcula, no compara ni hace que otra herramienta entienda las claves propias. Cuando un dato debe comprobarse, hay que añadir un checker. Cuando un dato debe verlo una herramienta que no conoce las claves propias, hay que ponerlo donde la especificación pone la estructura: en los enlaces del cuerpo y en los campos de ruta con nombre. La página complementaria es [lo que el cuerpo en Markdown no pudo hacer por sí solo](what-markdown-alone-cannot-do.md).
+El frontmatter enuncia hechos, pero no calcula, no compara ni hace que otra herramienta entienda las claves propias. Cuando un dato debe comprobarse, hay que añadir un checker. Cuando un dato debe verlo una herramienta que no conoce las claves propias, hay que ponerlo donde la especificación pone la estructura: en los enlaces del cuerpo y en los campos de ruta con nombre. La página complementaria es [lo que el cuerpo en Markdown no pudo hacer por sí solo](what-markdown-alone-cannot-do.md).

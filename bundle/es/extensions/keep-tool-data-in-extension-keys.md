@@ -25,7 +25,7 @@ Una clave sin `x-` no tiene la primera garantía. Si hoy se inventa `owner:` o `
 
 ## Qué hicimos
 
-Nuestra herramienta de trazabilidad escribe mucho frontmatter: enlaces entre documentos con un tipo de relación, la huella digital de cada documento enlazado en el momento de su última comprobación, las rutas de código que describe un documento y la versión de la forma de documento de la herramienta. Su interfaz lista unas pocas decenas de claves. Todas empiezan por el prefijo de la herramienta. Aparte de eso, solo añade un comentario marcador en el cuerpo.
+Nuestra herramienta de trazabilidad escribe mucho frontmatter: enlaces entre documentos con un tipo de relación, la huella digital de cada documento enlazado en el momento de su última comprobación, las rutas de código que describe un documento y la versión de la forma de documento de la herramienta. Su interfaz lista unas pocas decenas de claves, y todas empiezan por el prefijo de la herramienta. Aparte de eso, solo añade un comentario marcador en el cuerpo.
 
 De las claves estándar, escribe solo cuatro, y solo con su significado en la especificación: `generated`, `verified`, `status` y `superseded_by` (§5.2, §5.4).
 
@@ -56,7 +56,7 @@ Esa división no está en la especificación. Existe para que un revisor pueda s
 
 ## Un contraste en el mismo repositorio
 
-No todas nuestras páginas siguen esto. Una biblioteca de unas 1000 fichas de referencia usa claves simples como `id` y `name`, escritas antes de que adoptáramos OKF y leídas por un script propio. El validador oficial notifica un hallazgo informativo por ficha, unos 1000 en total, que abarcan unos 7300 usos de claves simples. Las dejamos, porque reescribir el frontmatter de las fichas no valía el riesgo para el script que las lee ([Añadir las claves de OKF sobre el frontmatter que ya existe](../frontmatter/add-keys-without-breaking-existing-ones.md)). Son OKF válido. Son también exactamente las claves con las que podría chocar una versión futura.
+No todas nuestras páginas siguen esta regla. Una biblioteca de unas 1000 fichas de referencia usa claves simples como `id` y `name`, escritas antes de que adoptáramos OKF y leídas por un script propio. El validador oficial notifica un hallazgo informativo por ficha, unos 1000 en total, que abarcan unos 7300 usos de claves simples. Las dejamos, porque reescribir el frontmatter de las fichas no valía el riesgo para el script que las lee ([Añadir las claves de OKF sobre el frontmatter que ya existe](../frontmatter/add-keys-without-breaking-existing-ones.md)). Son OKF válido, pero también son justo las claves con las que podría chocar una versión futura.
 
 ## Qué cuesta y cuándo no conviene hacerlo
 
@@ -70,6 +70,6 @@ Si ya hay frontmatter con claves simples que leen otros scripts, no hace falta r
 
 ## Cómo lo sabemos
 
-Es un argumento a partir de la especificación, no una medición. Diseñamos nuestra herramienta así desde el principio, así que no tenemos un «antes» con el que comparar. El riesgo de colisión es algo que la especificación descarta para las claves `x-`; no hemos visto ocurrir una colisión con una clave simple. El número de claves sale de la lista de nuestra interfaz.
+Es un argumento a partir de la especificación, no una medición. Diseñamos nuestra herramienta así desde el principio, así que no tenemos un «antes» con el que comparar. La especificación descarta el riesgo de colisión para las claves `x-`; no hemos visto ocurrir una colisión con una clave simple. El número de claves sale de la lista de nuestra interfaz.
 
 Las cifras de las fichas de referencia están medidas: ejecutamos una vez el validador oficial sobre todos los bundles que mantenemos. Los bundles que escribe nuestra herramienta, unas 3400 páginas, no produjeron ningún hallazgo por claves simples. Las fichas produjeron un hallazgo cada una, unos 1000, por unos 7300 usos de 8 nombres de clave simples. Ninguno de esos nombres es una clave de primer nivel que la especificación defina hoy, aunque uno, `id`, ya se usa dentro de las entradas de `sources` (OKF v0.3 §5.1). Eso muestra el estado de nuestros bundles, no la afirmación central, que trata de lo que puede hacer una versión futura.

@@ -19,9 +19,9 @@ Durante la semana de la migración surgieron tres problemas, cada uno en una her
 
 **Una exportación a una wiki mostraba el frontmatter.** Algunas páginas se publicaban también en una wiki mediante un script que enviaba el archivo Markdown tal cual. Después de añadir `type`, `title` y `description`, la página de la wiki empezaba con una línea horizontal seguida de las líneas del frontmatter como texto visible. El `---` de apertura se mostraba como una línea. Cuando más tarde pasamos todas las páginas por tres bibliotecas de Markdown muy usadas, las tres hicieron lo mismo, y en alrededor del 40 % de las páginas además convirtieron las claves del frontmatter en un encabezado (véase «Cómo lo sabemos»). El script también releía la página tras enviarla para confirmar la subida, y esa comprobación pasó a comparar la wiki con el archivo con frontmatter, así que comprobaba lo que no debía.
 
-**Un límite de tamaño contaba el frontmatter.** Una comprobación mantenía una página de entrada por debajo de un número máximo de líneas. El nuevo frontmatter hizo que la página superara el límite, aunque el cuerpo no había cambiado. La migración añadió 5 líneas a una página típica que antes no tenía frontmatter, y 3 líneas a una página que ya tenía algo, sin cambiar ni una línea del cuerpo.
+**Un límite de tamaño contaba el frontmatter.** Una comprobación mantenía una página de entrada por debajo de un número máximo de líneas. Con el nuevo frontmatter, la página superó el límite aunque el cuerpo seguía igual. La migración añadió 5 líneas a una página típica que antes no tenía frontmatter, y 3 líneas a una página que ya tenía algo, sin cambiar ni una línea del cuerpo.
 
-**Cambiaron las entradas con hash.** Un conjunto de textos de tareas de un benchmark estaba fijado por un hash de los bytes del archivo, de modo que una versión dada del benchmark usaba siempre exactamente la misma entrada. Añadir frontmatter habría producido hashes nuevos y una entrada distinta sin que nadie hubiera decidido cambiar el benchmark. Esto surgió durante la migración, y esos archivos se quedaron sin frontmatter; véase [Las exclusiones necesitan motivos](exclusions-need-reasons.md).
+**Cambiaron las entradas con hash.** Un conjunto de textos de tareas de un benchmark estaba fijado por un hash de los bytes del archivo, de modo que una versión dada del benchmark usaba siempre exactamente la misma entrada. Añadir frontmatter habría producido hashes nuevos y una entrada distinta sin que nadie hubiera decidido cambiar el benchmark. Lo vimos durante la migración y dejamos esos archivos sin frontmatter; véase [Las exclusiones necesitan motivos](exclusions-need-reasons.md).
 
 ## Qué hicimos
 
@@ -43,7 +43,7 @@ def without_frontmatter(text):
 
 La comprobación que relee lo subido compara la wiki con el texto sin frontmatter, que es justo lo que se envió.
 
-**Contar el cuerpo.** Los límites de tamaño de las páginas cuentan las líneas posteriores al frontmatter. Un límite existe para mantener corta la parte legible; el frontmatter no forma parte de lo que lee una persona.
+**Contar el cuerpo.** Los límites de tamaño de las páginas cuentan las líneas posteriores al frontmatter. El límite está para que la parte legible siga siendo corta, y el frontmatter no es lo que lee una persona.
 
 **Mantener fuera las entradas con hash.** Los archivos cuyos bytes están fijados se quedan sin frontmatter, anotados en la tabla de exclusiones con su motivo.
 
@@ -63,7 +63,7 @@ Si las páginas nunca salen del repositorio y nada las cuenta ni calcula su hash
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `measured`. El efecto en el renderizado y las líneas añadidas se midieron; los tres incidentes de arriba se anotaron a medida que ocurrían.
+Nivel de evidencia: `measured`. Medimos el efecto en el renderizado y las líneas añadidas; los tres incidentes de arriba los anotamos según iban ocurriendo.
 
 - **Renderizado.** Pasamos todas nuestras páginas de concepto, unas 1700, sin cambios, por tres bibliotecas de Markdown de uso general que no tratan el frontmatter. En las tres, todas las páginas (100 %) empezaban con una línea horizontal y mostraban las claves del frontmatter como texto visible. En unas 670 páginas (40 %), el `---` de cierre convertía la línea anterior en un encabezado de segundo nivel, de modo que el lector veía las claves como un título. Tras quitar el frontmatter con la función de arriba, el texto del frontmatter desapareció de todas las páginas salvo una, cuyo cuerpo trata precisamente del frontmatter y cita un ejemplo.
 - **Tamaño.** En esas páginas, hoy el frontmatter ocupa una mediana de 20 líneas, el 42 % de las líneas del archivo, porque muchas páginas llevan también claves de otras herramientas. En los commits de la migración, unas 1400 páginas ganaron 3 líneas (las que ya tenían frontmatter) o, por lo general, 5 líneas (las que no tenían), no se borró ninguna línea del cuerpo y no se renombró ningún archivo. Cualquier límite contado en líneas o en bytes se mueve en esa cantidad sin ningún cambio que un lector pueda ver.

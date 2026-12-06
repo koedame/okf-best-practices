@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "90ef33b35df942b113f48c2455ab7d9cb77244809a7a62929e61f971
 
 # Una wiki es más fácil de editar; un bundle de OKF, más fácil de revisar y comprobar
 
-Una wiki pone el conocimiento detrás de un editor en el navegador. Un bundle de OKF lo pone en archivos, normalmente en un repositorio git. La wiki es más fácil de modificar para la mayoría de las personas. El bundle es más fácil de revisar, de comprobar con una máquina y de leer para un agente. Mantenemos algunas páginas en ambos sitios, y pasar páginas de un sistema al otro exigió dos arreglos y sacó a la luz un error en un enlace.
+Una wiki guarda el conocimiento detrás de un editor en el navegador; un bundle de OKF lo guarda en archivos, normalmente dentro de un repositorio git. Para la mayoría de las personas, la wiki es más fácil de modificar, y el bundle, más fácil de revisar, de comprobar con una máquina y de leer para un agente. Mantenemos algunas páginas en ambos sitios, y pasar páginas de un sistema al otro exigió dos arreglos y sacó a la luz un error en un enlace.
 
 ## En qué es mejor una wiki
 

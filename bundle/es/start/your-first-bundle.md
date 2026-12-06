@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "42944710ce4a34a203a567c3f7dc64390e44eb2fe5d4ebfede7dcadc
 
 # Un primer bundle es un directorio, un índice en la raíz y cinco reglas desde el primer día
 
-Un directorio que ya se mantiene se convierte en [bundle](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md): un `index.md` en la raíz, tres claves de frontmatter en cada página y una línea de índice por página. A la vez se adoptan cinco reglas. Empezamos con casi todas, y la única que añadimos tarde nos obligó a reescribir páginas y código.
+Se toma un directorio que ya se mantiene y se convierte en [bundle](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) con un `index.md` en la raíz, tres claves de frontmatter en cada página y una línea de índice por página, y a la vez se adoptan cinco reglas. Empezamos con casi todas, y la única que añadimos tarde nos obligó a reescribir páginas y código.
 
 Nivel de evidencia: `experienced`. Los pasos y las reglas salen de migrar unas 360 páginas y unas 1000 fichas de referencia a OKF v0.3. No cronometramos un primer bundle desde cero, así que esta página no da ninguna duración.
 
@@ -19,7 +19,7 @@ Nivel de evidencia: `experienced`. Los pasos y las reglas salen de migrar unas 3
 
 ## Paso 1: elegir un directorio y conservar sus rutas
 
-Un directorio se convierte en un bundle. Conviene elegir uno que la gente ya use, como un directorio de guías prácticas o de registros de diseño. No hay que mover ni renombrar archivos: otras páginas, scripts y enlaces apuntan a esas rutas. Se añaden el frontmatter y las líneas de índice, y la disposición de los archivos se deja como está. Véase [Migrar un directorio cada vez](../adopt/migrate-one-directory-at-a-time.md) y [Mantener estables las rutas](../adopt/keep-paths-stable.md).
+Cada bundle sale de un solo directorio, y conviene elegir uno que la gente ya use, como un directorio de guías prácticas o de registros de diseño. No hay que mover ni renombrar archivos: otras páginas, scripts y enlaces apuntan a esas rutas. Se añaden el frontmatter y las líneas de índice, y la disposición de los archivos se deja como está. Véase [Migrar un directorio cada vez](../adopt/migrate-one-directory-at-a-time.md) y [Mantener estables las rutas](../adopt/keep-paths-stable.md).
 
 Si el proyecto es nuevo y no hay ningún directorio que mover, este paso no se aplica. Los demás pasos sí, pero un bundle escrito desde cero se llena enseguida de páginas que todavía no comprueba nada. Véase [Empezar un bundle desde cero como borrador marcado y activar todas las comprobaciones cuando lleguen el código y las pruebas](starting-from-nothing.md).
 
@@ -109,13 +109,13 @@ onboarding/escalation.md: not reachable from any index
   * [Escalating a ticket](escalation.md) - When and how support staff hand a ticket to the on-call engineer.
 ```
 
-## Qué cuesta y cuándo no seguir
+## Qué cuesta y cuándo quedarse aquí
 
 Cada página que se añade cuesta una línea de índice, y el checker es código que hay que mantener. Si el directorio tiene una docena de páginas y la búsqueda ya las encuentra, conviene leer [Cuándo no usar OKF](when-not-to-use-okf.md) antes de seguir.
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. Las reglas 1, 3 y 5 formaron parte de nuestra decisión de adoptar OKF y se aplicaron durante toda la migración. La comprobación del índice imprime la línea que hay que añadir porque los agentes que escribían páginas olvidaban las entradas del índice y escribían mal las rutas. La regla 4 es la que nos costó cara: cambiamos el nombre de nuestro prefijo de extensión cuando ya estaba en uso. Contado a partir del commit, el cambio modificó unas 35 líneas en 22 archivos: 17 páginas del bundle, el registro de cambios del bundle, dos registros de decisión que la nombraban y dos archivos de código.
+Nivel de evidencia: `experienced`. Las reglas 1, 3 y 5 formaron parte de nuestra decisión de adoptar OKF y se aplicaron durante toda la migración. La comprobación del índice imprime la línea que hay que añadir porque los agentes que escribían páginas olvidaban las entradas del índice y escribían mal las rutas. La regla 4 es la que nos costó cara: cambiamos el nombre de nuestro prefijo de extensión cuando ya estaba en uso. Contado a partir del commit, el cambio modificó unas 35 líneas en 22 archivos: 17 páginas del bundle, el registro de cambios del bundle, dos registros de decisión que lo nombraban y dos archivos de código.
 
 Esta parte también la medimos: construimos el bundle de ejemplo de los pasos 2 y 3 (un índice raíz, dos páginas y un registro de cambios) y ejecutamos el validador oficial y el script de listado de conceptos publicados con la especificación. El validador informó de 0 errores y 0 advertencias, y el script listó las dos páginas con sus tipos. Eso muestra que los ejemplos son conformes; no muestra que las cinco reglas sean las adecuadas, lo que sigue siendo `experienced`. No hemos medido cuánto tarda un primer bundle.
 

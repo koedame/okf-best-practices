@@ -17,7 +17,7 @@ x-okfbp-source-sha256: "bbcd3c73e690184ddded519b93e4355faf3260eef64bb4ad4d8ac4c1
 
 [La especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) define que `status` toma uno de los valores `draft`, `stable` o `deprecated`, y un `status` ausente significa `stable`. Un valor desconocido no es stable: los consumidores dejan la página fuera cuando se limitan al conocimiento vigente. `superseded_by` es una sola ruta y solo tiene significado cuando el estado es `deprecated`. Cuando se mueve o se elimina un concepto, debería quedar un concepto obsoleto breve en la ruta antigua (OKF v0.3 §5.4). La especificación incluye «unknown `status` is not stable» entre las aclaraciones de v0.3 (OKF v0.3 §13.2).
 
-Por tanto, un equipo que inventa `status: proposed` o `status: in-review` no ha añadido un estado. Ha ocultado esas páginas a cualquier consumidor que filtre por conocimiento vigente.
+Por tanto, un equipo que inventa `status: proposed` o `status: in-review` no ha añadido un estado, sino que ha ocultado esas páginas a cualquier consumidor que filtre por conocimiento vigente.
 
 ## Qué hicimos
 
@@ -37,7 +37,7 @@ x-acme-awaiting-review: true
 
 La página sigue visible para todos los consumidores de OKF como borrador, y nuestras propias herramientas pueden encontrar las propuestas por la clave de extensión.
 
-**Flexibles con draft, estrictos con stable.** Nuestra herramienta de trazabilidad comprueba cada documento frente a las reglas del proyecto (secciones obligatorias, enlaces a documentos ascendentes, cobertura de pruebas). Para un documento `draft`, una infracción de regla es una advertencia, incluso cuando la regla es de nivel error. Aparece en las listas pero no detiene la compilación. Cuando una persona revisa el documento y registra la revisión, la herramienta lo pasa a `stable`, y desde entonces las mismas infracciones son errores.
+**Flexibles con draft, estrictos con stable.** Nuestra herramienta de trazabilidad comprueba cada documento frente a las reglas del proyecto (secciones obligatorias, enlaces a documentos ascendentes, cobertura de pruebas). Para un documento `draft`, una infracción de regla es una advertencia, incluso cuando la regla es de nivel error. Aparece en las listas, pero no detiene la compilación. Cuando una persona revisa el documento y registra la revisión, la herramienta lo pasa a `stable`, y desde entonces las mismas infracciones son errores.
 
 En nuestros bundles, la flexibilidad todavía no ha tenido efecto. En una copia, pasamos a `stable` las unas 2100 páginas en borrador de 21 bundles y volvimos a ejecutar el checker. Los errores se quedaron en 2 y las advertencias subieron de unas 80 a unas 150: todas las reglas de nivel error ya se cumplían, así que ningún error se había quedado retenido como advertencia. El mecanismo en sí funciona como se describe. Cuando subimos todas las reglas a nivel error en cinco bundles, las páginas tal como estaban (casi todas en borrador) no dieron ningún error, y esas mismas páginas en `stable` dieron unos 190.
 
@@ -56,10 +56,10 @@ En nuestros bundles, la flexibilidad todavía no ha tenido efecto. En una copia,
 ## Qué cuesta y cuándo no conviene hacerlo
 
 - Los tres valores no pueden expresar «en revisión», «aprobado por el área legal» ni «bloqueado». Esos van en claves de extensión, que los consumidores de OKF genéricos ignoran.
-- Las páginas draft pueden acumular advertencias que nadie lee. El rigor llega solo con la revisión, así que un bundle en el que nadie revisa se queda flexible para siempre. Lo hemos visto ocurrir. El más grande de nuestros bundles de proyecto, de unos 1400 documentos, mantuvo todos los documentos en `draft` durante sus primeros 9 días y unos 180 commits: 0 en stable. Otro, de unos 210 documentos, tenía 0 en stable a los 12 días. En los dos, la parte estricta de esta práctica nunca llegó a activarse.
+- Las páginas draft pueden acumular advertencias que nadie lee. El rigor llega solo con la revisión, así que un bundle en el que nadie revisa se queda flexible para siempre. Lo hemos visto. El más grande de nuestros bundles de proyecto, de unos 1400 documentos, mantuvo todos los documentos en `draft` durante sus primeros 9 días y unos 180 commits: 0 en stable. Otro, de unos 210 documentos, tenía 0 en stable a los 12 días. En los dos, la parte estricta de esta práctica nunca llegó a activarse.
 - Como un `status` ausente significa `stable` (OKF v0.3 §5.4), una página escrita sin estado ya está sujeta a todas las reglas. Si una herramienta genera páginas, conviene que escriba `status: draft` de forma explícita.
 
-Si no se ejecutan reglas sobre las páginas, la diferencia de rigor entre draft y stable no importa. La primera regla sí: no inventar valores de status.
+Si no se ejecutan reglas sobre las páginas, la diferencia de rigor entre draft y stable no importa. La primera regla, en cambio, sí importa: no inventar valores de status.
 
 ## Cómo lo sabemos
 

@@ -6,7 +6,7 @@ tags: [checks, coverage, small-bundles]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/zero-subjects-is-not-a-pass.md
-x-okfbp-source-sha256: "76190105c950a4ad579d1ac40dac4d4ed6cad825c6a545411ecf1dc5a117d7df"
+x-okfbp-source-sha256: "679f63f980f858d73273bda742e3c6c14dc65f130e37c272b7523c8bfef369fd"
 ---
 
 # Una regla sin nada que comprobar informa de cero errores, y eso no es un «correcto»
@@ -19,7 +19,7 @@ Esta página se basa en mediciones sobre la salida del checker y el historial de
 
 Doce de nuestros bundles de proyecto son pequeños: de 4 a 11 documentos cada uno, sobre todo notas y registros de seguridad. Todos los preparó el mismo script la misma noche, y cada configuración declara el conjunto completo de tipos de documento para requisitos, diseño y diseño de pruebas, y 12 reglas sobre ellos, como «cada requisito deriva de una necesidad» y «cada requisito tiene una prueba de sistema».
 
-Ninguno de los doce bundles tiene un documento de esos tipos. Así que cada regla se aplicaba a nada:
+Ninguno de los doce bundles tiene un documento de esos tipos. Así que ninguna regla tenía a qué aplicarse:
 
 ```text
 $ acme-trace status
@@ -35,7 +35,7 @@ findings: 0 error, 0 warn
 - **El primer hallazgo vino de la herramienta, no de los documentos.** El primer resultado no vacío en esos seis bundles apareció cuando una versión nueva de la herramienta añadió una regla que lista los archivos de pruebas no enlazados a ningún diseño de pruebas. No había cambiado nada ni en los bundles ni en el código.
 - **La regla nueva tenía sus propios puntos ciegos.** En cinco de los seis bundles de la segunda mitad de los doce, informó del 100 % de los archivos de pruebas como no enlazados, lo cual era cierto, puesto que no hay diseños de pruebas. En el sexto no informó de nada, porque las comprobaciones de ese proyecto son scripts cuyos nombres de archivo la regla no trata como pruebas. En uno de los cinco, uno de los archivos contados era una prueba de ejemplo generada por la plantilla de proyecto del framework de la aplicación, que nadie del proyecto escribió.
 - **Un tipo declarado fuera de toda regla queda fuera de la comprobación.** Un bundle pequeño añadió un tipo para procedimientos de operación y pasó a él dos documentos de guía práctica. Ninguna de las 12 reglas cubre ese tipo, así que los dos documentos están en el bundle sin comprobar.
-- **Un informe de salud elogió un bundle sin nada que comprobar.** Un bundle pequeño tiene 18 notas, ningún enlace y ningún diseño de pruebas. El informe de salud de la herramienta encontró cero elementos en cada etapa e imprimió «No advice: the shape looks sustainable». Nada en la salida distingue un bundle sostenible de uno que quizá ni siquiera necesite la herramienta.
+- **Un informe de salud elogió un bundle sin nada que comprobar.** Un bundle que no está entre los doce tiene 18 notas, ningún enlace y ningún diseño de pruebas. El informe de salud de la herramienta encontró cero elementos en cada etapa e imprimió «No advice: the shape looks sustainable». Nada en la salida distingue un bundle sostenible de uno que quizá ni siquiera necesite la herramienta.
 
 Lo mismo ocurre fuera de un bundle. Después de que un proyecto más grande sacara de su repositorio público sus páginas de guía práctica para desarrolladores, una prueba de ese repositorio que comprobaba los comandos de instalación de esas páginas se quedó sin páginas que leer. Siguió pasando con 0 documentos comprobados. El equipo lo descubrió desde el bundle que recibió las páginas, confirmó que otras dos pruebas seguían cubriendo la misma propiedad y quitó esa prueba de la lista de condiciones del diseño.
 
@@ -67,4 +67,4 @@ Una regla con 0 documentos que comprobar no es en sí un error del programa. Es 
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `measured`, una vez, en doce bundles pequeños: el validador oficial, nuestro checker y el informe de estado ejecutados sobre cada uno, y el historial de cada bundle para las fechas. Los recuentos de archivos de pruebas salen de la advertencia del checker en cada bundle. El tipo de procedimientos y el informe de salud son bundles únicos. La prueba del repositorio público es un caso, tomado de un registro de diseño y su commit. No hemos contado con qué frecuencia alguien abrió estos informes, así que no podemos decir si un resultado en verde llegó a confundir a alguien. Véase también [Pasar el validador oficial es el punto de partida](the-official-validator-is-a-floor.md).
+Nivel de evidencia: `measured`, una vez, en doce bundles pequeños: el validador oficial, nuestro checker y el informe de estado ejecutados sobre cada uno, y el historial de cada bundle para las fechas. Los recuentos de archivos de pruebas salen de la advertencia del checker en cada bundle. El tipo de procedimientos y el informe de salud salen de un solo bundle cada uno. La prueba del repositorio público es un caso, tomado de un registro de diseño y su commit. No hemos contado con qué frecuencia alguien abrió estos informes, así que no podemos decir si un resultado en verde llegó a confundir a alguien. Véase también [Pasar el validador oficial es el punto de partida](the-official-validator-is-a-floor.md).

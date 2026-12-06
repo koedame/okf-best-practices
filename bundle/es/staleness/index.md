@@ -1,6 +1,6 @@
 # Contenido desactualizado
 
-Cómo detectamos las páginas que se han quedado atrás respecto a lo que describen, qué precisión tuvo esa detección y con qué fuerza debe advertir cada tipo de documento.
+Cómo detectamos las páginas que se han quedado atrás respecto a lo que describen, qué precisión tuvo esa detección y con qué insistencia conviene avisar según el tipo de documento.
 
 * [El contenido desactualizado se puede detectar con el historial, sin hashes en el frontmatter](staleness-from-history.md) - Al reproducir unos cinco meses de commits, un detector que usaba solo el historial del control de versiones y las rutas de archivo escritas en cada página señaló el 54,2 % de las correcciones reales, y el 89,1 % una vez apartadas las páginas editadas en el mismo commit que su dependencia. Conviene guardar hashes en el frontmatter solo cuando una página debe comprobarse lejos de su historial.
 * [Una advertencia de contenido desactualizado que acierta una de cada diez veces no debe bloquear](low-precision-means-no-blocking.md) - Solo 4 de 40 advertencias de contenido desactualizado de la muestra señalaban una página que había quedado incorrecta o incompleta. Dejamos de bloquear commits por ellas y las enviamos a una evaluación semanal que lee como máximo 20 páginas.

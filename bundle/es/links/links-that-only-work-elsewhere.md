@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "c353c2405ac46278390431cb39ee172a02cc6e4f702e7d34bd6bfa78
 
 # Los enlaces que solo funcionan dentro de otro sistema apuntan fuera del bundle
 
-Un enlace que funciona porque lo resuelve una aplicación web, como `/issues/42` dentro de un gestor de incidencias, significa otra cosa en un bundle. En OKF, una `/` inicial indica la raíz del bundle. El enlace apunta a un archivo que no existe.
+Un enlace que funciona porque lo resuelve una aplicación web, como `/issues/42` dentro de un gestor de incidencias, significa otra cosa en un bundle. En OKF, una `/` inicial indica la raíz del bundle, así que el enlace apunta a un archivo que no existe.
 
 ## Qué ocurrió
 

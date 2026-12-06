@@ -6,7 +6,7 @@ tags: [people, warnings, issue-tracker, automation]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/warnings-as-tickets.md
-x-okfbp-source-sha256: "57d8a2f652d79583d9bc165baff179333a00949dfe7c861aa77e1664eeec3fe6"
+x-okfbp-source-sha256: "6d5924408990d463694dcd8d999cd2d1b7e41d78fb34920b860628e194428e57"
 ---
 
 # Las advertencias que se registran automáticamente como incidencias llegan en el momento equivocado
@@ -25,7 +25,7 @@ Registraba incidencias en tres situaciones en las que nadie las quería:
 2. **Mientras se tomaba una decisión.** Una persona y un agente cambiaban requisitos juntos en una conversación. Los documentos estaban deliberadamente desajustados respecto del código hasta que la decisión se asentara.
 3. **Muchas a la vez para un mismo proyecto, y el mismo tipo una y otra vez.** El trabajo registraba una incidencia por cada tipo de advertencia, así que una sola ejecución podía registrar hasta cinco incidencias para un proyecto, y un proyecto llegó a tener hasta nueve abiertas a la vez. Un mismo tipo de advertencia de un mismo proyecto se registró nueve veces en unos cinco días: después de cada corrección llegaba una incidencia nueva en cuanto el siguiente cambio provocaba otro desfase.
 
-En los tres casos, la advertencia era correcta (dos incidencias se debieron a un error de la propia herramienta), pero la incidencia no servía de nada. Una advertencia describe el estado de los archivos; una incidencia pide a una persona que actúe. No son lo mismo en todo momento.
+En los tres casos, la advertencia era correcta (dos incidencias se debieron a un error de la propia herramienta), pero la incidencia no servía de nada. Una advertencia describe el estado de los archivos y una incidencia pide a una persona que actúe, y no en todo momento lo uno equivale a lo otro.
 
 ## Qué contamos
 
@@ -39,7 +39,7 @@ También comprobamos si el bundle del proyecto había recibido un commit en los 
 | En otros momentos | 36 | 10 |
 | Total | 50 | 21 (42 %) |
 
-Las incidencias registradas mientras se modificaba el bundle ya no tenían objeto, en su mayoría, cuando alguien las abría. Nunca vimos dos incidencias abiertas por el mismo tipo de advertencia en el mismo proyecto; la repetición se daba entre tipos distintos y a lo largo del tiempo. Aplicada a esas mismas 50 incidencias, la regla de una incidencia por proyecto cada siete días que se describe más abajo habría registrado 5, antes de contar ninguna suspensión por actividad.
+La mayoría de las incidencias registradas mientras se modificaba el bundle ya no tenían objeto cuando alguien las abría. Nunca vimos dos incidencias abiertas por el mismo tipo de advertencia en el mismo proyecto; la repetición se daba entre tipos distintos y a lo largo del tiempo. Aplicada a esas mismas 50 incidencias, la regla de una incidencia por proyecto cada siete días que se describe más abajo habría registrado 5, antes de contar ninguna suspensión por actividad.
 
 ## Qué hicimos
 
@@ -66,6 +66,7 @@ skip_this_run(project) if any of:
 El proceso registra incidencias solo para las advertencias. Los errores, que son más graves, nunca se convierten en incidencias. En nuestro bundle principal eso no era un problema, porque allí el conjunto de pruebas ejecuta el checker y un error pone la compilación en rojo. El proceso cubre también bundles de proyecto que ninguna prueba comprueba, y allí nada recogía los errores.
 
 En un bundle de proyecto pequeño, una edición a mano de un registro de seguridad se integró sin un hash nuevo, y desde entonces el checker la informa como error. Más de tres días después no había producido ninguna incidencia ni ninguna prueba fallida. En otro bundle pequeño, un error del mismo tipo llevaba ahí unos siete días y medio.
+
 Si un proceso convierte los hallazgos del checker en incidencias, conviene decidir qué pasa con los errores en cada lugar donde se ejecuta, no solo en el bundle donde las pruebas ya los detectan. Véase [Alguien tiene que leer el resultado](../checks/someone-must-read-the-result.md).
 
 ## Qué cuesta y cuándo no registrar nada
@@ -80,4 +81,4 @@ Conviene plantearse no registrar incidencias por las advertencias. Si las advert
 
 Nivel de evidencia: `measured`. Contamos 50 incidencias de advertencias de un gestor de incidencias, en cinco proyectos durante unos cinco días, y clasificamos cada una según el comentario con el que se cerró. Leímos todos los comentarios y corregimos dos que nuestro primer patrón había puesto en el grupo equivocado. Las incidencias registradas durante la discusión de una decisión, la segunda situación descrita arriba, no se pueden distinguir en los registros, así que esa parte es `experienced`. No medimos cuánto tiempo costaron las incidencias no deseadas ni cómo funcionan las reglas ahora. En otros casos las cifras pueden ser distintas.
 
-Los errores que se colaron se encontraron más tarde, una vez, ejecutando el checker sobre los bundles de proyecto y reproduciendo los commits que cambiaron sus documentos. Que el proceso omite los errores sale de leer su código, que selecciona los hallazgos cuya gravedad es de advertencia. No abrimos el gestor de incidencias para confirmar que no se registró ninguna; los commits y los bundles no mencionan ninguna.
+Los errores que se colaron los encontramos más tarde, en una sola pasada, al ejecutar el checker sobre los bundles de proyecto y reproducir los commits que cambiaron sus documentos. Que el proceso omite los errores lo sabemos por su código, que selecciona los hallazgos cuya gravedad es de advertencia. No abrimos el gestor de incidencias para confirmar que no se registró ninguna; los commits y los bundles no mencionan ninguna.

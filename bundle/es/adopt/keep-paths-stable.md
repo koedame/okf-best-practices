@@ -21,7 +21,7 @@ Una migración es un momento tentador para ordenar: agrupar las páginas en una 
 
 ## Qué hicimos
 
-Dejamos cada archivo donde estaba, con su nombre antiguo. Migrar una página solo cambiaba sus primeras líneas, además de una línea en el índice de su bundle:
+Dejamos cada archivo donde estaba, con su nombre antiguo. Al migrar una página solo cambiaban sus primeras líneas y una línea del índice de su bundle:
 
 ```diff
 +---
@@ -45,7 +45,7 @@ El cuerpo no cambió. Todos los enlaces existentes, las rutas de los scripts y l
 ## Qué costó y cuándo no conviene hacerlo
 
 - **Los nombres antiguos se quedan.** Los nombres anteriores a OKF conservan sus prefijos y sus incoherencias. La jerarquía de directorios sigue siendo la que ya existía, no la que se diseñaría hoy.
-- **Mover después cuesta más por página.** Si más adelante se mueve un concepto, la especificación pide dejar un concepto obsoleto breve en la ruta antigua con `status: deprecated` y `superseded_by` apuntando al nuevo (OKF v0.3 §5.4). Eso supone un concepto obsoleto breve por cada página movida, que se mantiene de forma indefinida.
+- **Mover después cuesta más por página.** Si más adelante se mueve un concepto, la especificación pide dejar un concepto obsoleto breve en la ruta antigua con `status: deprecated` y `superseded_by` apuntando al nuevo (OKF v0.3 §5.4). Eso supone un concepto obsoleto breve por cada página movida, y hay que mantenerlo indefinidamente.
 
 Solo conviene reestructurar durante la migración si hay pocas referencias entrantes y se pueden encontrar todas, o si de todos modos se va a reestructurar por otro motivo. En ese caso se hace en un cambio aparte del frontmatter, para que quien revise vea qué commits mueven archivos y cuáles añaden metadatos, y se dejan conceptos obsoletos breves en las rutas antiguas. En [superseded_by necesita rutas del bundle](../links/superseded-by-needs-bundle-paths.md) se explica cómo escribir `superseded_by` para que las herramientas puedan seguirlo.
 

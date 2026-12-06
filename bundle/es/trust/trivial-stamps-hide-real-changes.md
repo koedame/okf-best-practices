@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "f4b134cfe4ee00407dc0039228edbebcd65e2c90e85f172ec9290364
 
 # Un sello trivial sobre un cambio real lo oculta al nivel de confianza y a la comprobación permanente
 
-Una edición «trivial» es la que no cambia el significado: una errata, el formato, un enlace reparado. Registrar una edición como trivial conserva la revisión de la página y sus enlaces descendentes tal como estaban. Es justo lo que conviene para una errata y justo lo que no conviene para un cambio de significado. Ante la duda, no conviene marcarla como trivial.
+Una edición «trivial» es la que no cambia el significado: una errata, el formato, un enlace reparado. Registrar una edición como trivial conserva la revisión de la página y sus enlaces descendentes tal como estaban. Para una errata es exactamente lo que se busca, y para un cambio de significado, exactamente lo contrario. Ante la duda, mejor no marcarla como trivial.
 
 ## Qué dice la especificación
 
@@ -25,11 +25,11 @@ Nuestra herramienta de trazabilidad registra las ediciones con un comando de sel
 
 La herramienta tiene también un sello trivial, para erratas, formato y reparaciones de enlaces, que deja `generated.at` como está. Hacía poco que lo habíamos ampliado para cubrir la sustitución de una palabra por su equivalente del glosario, siempre que el significado no cambie en absoluto. Pero incluso un sello trivial cambiaba la huella digital de la página, así que todos los enlaces descendentes seguían pidiendo volver a comprobarse. Cada reformulación producía una oleada de comprobaciones que alguien tenía que confirmar enlace por enlace, aunque quien escribió ya había registrado que no cambiaba nada en el significado.
 
-Por eso cambiamos el sello trivial: ahora también adelanta los enlaces descendentes que estaban al día. Siguen confirmados y no informan de nada.
+Por eso cambiamos el sello trivial: ahora también adelanta los enlaces descendentes que estaban al día, que así siguen confirmados y no informan de nada.
 
 El efecto fue el que queríamos. En una pasada por los documentos de la propia herramienta, 13 se reformularon y se sellaron como triviales, y 27 enlaces descendentes que estaban confirmados siguieron confirmados. En una pasada mayor sobre el mismo conjunto, los títulos, las descripciones y los párrafos iniciales de unos 100 documentos se reescribieron según una nueva regla de redacción y se sellaron como triviales, y se conservaron sus revisiones humanas.
 
-El costo es la trampa que trata esta página. La detección se redujo a propósito. Una edición que cambia el significado pero se sella como trivial ya no llega a los lugares que la gente mira después: la revisión humana sigue vigente, y la comprobación permanente de la herramienta nunca pide a los documentos descendentes que vuelvan a leerla. Solo el informe de diferencias de ese cambio concreto lo sigue mostrando.
+Ese costo es la trampa de la que trata esta página: la detección se redujo a propósito. Una edición que cambia el significado pero se sella como trivial ya no llega a los lugares que la gente mira después: la revisión humana sigue vigente, y la comprobación permanente de la herramienta nunca pide a los documentos descendentes que vuelvan a leerla. Solo el informe de diferencias de ese cambio concreto lo sigue mostrando.
 
 Lo probamos en una copia de los propios documentos de la herramienta. Tomamos los 15 documentos que tenían una revisión humana vigente y le hicimos a cada uno una edición que invertía su significado: una frase añadida que decía que el requisito no se aplica. Registramos cada edición una vez con un sello normal y otra con un sello trivial, restaurando la copia entre una y otra.
 
