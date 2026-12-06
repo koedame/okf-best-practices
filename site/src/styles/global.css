@@ -1,36 +1,368 @@
 @import "tailwindcss";
 @import "basecoat-css";
 
-@layer base {
-  html { scroll-padding-top: 1rem; }
-  body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans CJK SC", "Noto Sans CJK KR", sans-serif; }
-  :lang(ja) { line-break: strict; }
+/*
+ * Design tokens. Light: a pale blue-white page, deep navy text, one vivid blue for links and actions.
+ * Dark: the same navy family turned down, with a lighter blue. Code blocks stay dark in both.
+ * The fonts are served from this site (see THIRD-PARTY-NOTICES.txt); CJK text uses the reader's system fonts.
+ */
+:root {
+  --radius: 0.5rem;
+  --background: #f5f8fc;
+  --foreground: #0d1b34;
+  --card: #ffffff;
+  --card-foreground: #0d1b34;
+  --popover: #ffffff;
+  --popover-foreground: #0d1b34;
+  --primary: #1d5bf0;
+  --primary-foreground: #ffffff;
+  --secondary: #e7eef9;
+  --secondary-foreground: #0d1b34;
+  --muted: #ebf0f8;
+  --muted-foreground: #4b5a75;
+  --accent: #e3ecfb;
+  --accent-foreground: #0d1b34;
+  --border: #d6dfec;
+  --input: #c9d4e5;
+  --ring: #1d5bf0;
+  --sidebar: #f5f8fc;
+  --sidebar-foreground: #0d1b34;
+  --sidebar-border: #d6dfec;
+
+  --link: #1a50d6;
+  --header: rgb(245 248 252 / 0.88);
+  --meter-off: #c5d1e4;
+  --paper: #f8fafc;
+  --code-bg: #0d1a33;
+  --code-fg: #dce6f6;
+  --code-border: #0d1a33;
+  --tok-comment: #8a9cbc;
+  --tok-key: #8fb8ff;
+  --tok-string: #a6e3bf;
+  --tok-number: #f5c27a;
+  --tok-keyword: #c9a8ff;
+  --tok-title: #7fd3e8;
+  --tok-punct: #b3c1da;
 }
 
-/* Reading text. Kept deliberately plain; the visual design comes later. */
+.dark {
+  --background: #0a1222;
+  --foreground: #e4ebf7;
+  --card: #0f1a30;
+  --card-foreground: #e4ebf7;
+  --popover: #0f1a30;
+  --popover-foreground: #e4ebf7;
+  --primary: #7aa5ff;
+  --primary-foreground: #07101f;
+  --secondary: #17243d;
+  --secondary-foreground: #e4ebf7;
+  --muted: #121e36;
+  --muted-foreground: #a0b1cd;
+  --accent: #19294a;
+  --accent-foreground: #e4ebf7;
+  --border: #22324f;
+  --input: #2c3e62;
+  --ring: #7aa5ff;
+  --sidebar: #0a1222;
+  --sidebar-foreground: #e4ebf7;
+  --sidebar-border: #22324f;
+
+  --link: #8db2ff;
+  --header: rgb(10 18 34 / 0.88);
+  --meter-off: #2c3d60;
+  --paper: #f8fafc;
+  --code-bg: #060d1c;
+  --code-fg: #dce6f6;
+  --code-border: #22324f;
+}
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+  /* Latin comes from Inter; the characters it lacks fall through to the system fonts of each script. */
+  :lang(ja) { font-family: "Inter Variable", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", Meiryo, sans-serif; line-break: strict; }
+  :lang(zh-Hans) { font-family: "Inter Variable", "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+  :lang(ko) { font-family: "Inter Variable", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif; word-break: keep-all; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  ::selection { background: color-mix(in srgb, var(--primary) 25%, transparent); }
+}
+
 @layer components {
   .skip-link {
-    @apply absolute left-4 top-2 z-50 -translate-y-16 rounded-md bg-background px-3 py-2 text-sm font-medium text-foreground shadow ring-1 ring-border focus:translate-y-0;
+    @apply absolute left-4 top-2 z-[60] -translate-y-20 rounded-md bg-background px-3 py-2 text-sm font-medium text-foreground shadow ring-1 ring-border focus:translate-y-0;
   }
 
-  .prose { @apply max-w-[46rem] text-base leading-7; }
-  .prose > * + * { @apply mt-4; }
-  .prose h1 { @apply text-3xl font-semibold leading-tight tracking-tight; }
-  .prose h2 { @apply mt-10 border-b pb-2 text-2xl font-semibold leading-snug; }
-  .prose h3 { @apply mt-8 text-xl font-semibold; }
-  .prose h4 { @apply mt-6 text-base font-semibold; }
-  .prose a { @apply font-medium underline underline-offset-4 hover:text-primary/80; }
-  .prose ul { @apply list-disc pl-6; }
-  .prose ol { @apply list-decimal pl-6; }
-  .prose li + li { @apply mt-1; }
-  .prose blockquote { @apply border-l-4 pl-4 text-muted-foreground; }
-  .prose code { @apply rounded bg-muted px-1.5 py-0.5 font-mono text-[0.9em]; }
-  .prose pre { @apply overflow-x-auto rounded-lg border bg-muted p-4 text-sm leading-6; }
-  .prose pre code { @apply bg-transparent p-0; }
-  .prose table { @apply block w-full max-w-full overflow-x-auto text-sm; }
-  .prose th, .prose td { @apply border px-3 py-2 text-left align-top; }
-  .prose img { @apply h-auto max-w-full; }
-  .prose hr { @apply my-8; }
+  .font-display { font-family: var(--font-display); }
+  :lang(ja) .font-display, :lang(zh-Hans) .font-display, :lang(ko) .font-display { font-family: inherit; }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--header);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { @apply inline-flex items-center gap-2.5 rounded-md text-[0.95rem] font-semibold tracking-tight; font-family: var(--font-display); }
+  .brand svg { flex: none; }
+  .brand .mark { fill: #0d1b34; }
+  .dark .brand .mark { fill: #1f3a70; }
+
+  .lang-menu { position: relative; }
+  .lang-menu > summary { list-style: none; }
+  .lang-menu > summary::-webkit-details-marker { display: none; }
+  .lang-menu > summary .chevron { transition: transform 0.12s; }
+  .lang-menu[open] > summary .chevron { transform: rotate(180deg); }
+  .lang-menu .lang-list {
+    @apply absolute right-0 top-[calc(100%+0.375rem)] z-50 min-w-48 rounded-lg border bg-popover p-1 text-sm text-popover-foreground shadow-lg;
+  }
+  .lang-menu .lang-list a { @apply flex items-baseline justify-between gap-4 rounded-md px-3 py-2 hover:bg-accent; }
+  .lang-menu .lang-list a[aria-current] { @apply bg-accent font-semibold; }
+  .lang-menu .lang-list .hint { @apply text-xs font-normal text-muted-foreground; }
+
+  .theme-toggle .icon-moon { display: none; }
+  .dark .theme-toggle .icon-sun { display: none; }
+  .dark .theme-toggle .icon-moon { display: block; }
+
+  /* ---------- Contents (left) ---------- */
+  .site-nav { font-size: 0.875rem; }
+  .site-nav .nav-head { display: none; }
+  .site-nav section + section { @apply mt-6; }
+  .site-nav h2 { @apply mb-1.5 px-2.5 text-[0.8125rem] font-semibold text-muted-foreground; }
+  .site-nav a { @apply block rounded-md px-2.5 py-1.5 leading-snug text-foreground/85 hover:bg-accent hover:text-foreground; }
+  .site-nav .section-link[data-open] { @apply font-semibold text-foreground; }
+  .site-nav ul ul { @apply my-1 ml-2.5 space-y-px border-l pl-2; }
+  .site-nav ul ul a { @apply py-1 text-[0.8125rem] text-muted-foreground hover:text-foreground; }
+  .site-nav a[aria-current="page"] {
+    @apply bg-accent font-semibold text-foreground;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 35%, transparent);
+  }
+  .site-nav .nav-extra { @apply mt-6 border-t pt-4; }
+
+  /* Wide screens: the contents sit in a sticky column. The popover attribute only matters on narrow screens. */
+  @media (min-width: 64rem) {
+    .site-nav[popover] {
+      display: block;
+      position: sticky;
+      inset: auto;
+      top: 3.5rem;
+      width: auto;
+      height: calc(100dvh - 3.5rem);
+      max-height: none;
+      margin: 0;
+      padding: 2rem 0.75rem 3rem 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+    }
+  }
+  /* Narrow screens: the same list slides in from the left as a popover over the page. */
+  @media (max-width: 63.999rem) {
+    .site-nav[popover] {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: min(21rem, 88vw);
+      height: 100dvh;
+      max-height: none;
+      margin: 0;
+      padding: 0 0.75rem 2rem;
+      border: 0;
+      border-right: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      transform: translateX(-100%);
+      transition: transform 0.2s ease, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+    }
+    .site-nav[popover]:popover-open { transform: none; }
+    @starting-style { .site-nav[popover]:popover-open { transform: translateX(-100%); } }
+    .site-nav[popover]::backdrop { background: rgb(4 10 22 / 0.45); }
+    .site-nav .nav-head {
+      @apply sticky top-0 z-10 -mx-3 mb-3 flex items-center justify-between border-b bg-background px-3 py-2;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-nav[popover] { transition: none; }
+  }
+
+  /* ---------- On this page (right) ---------- */
+  .page-toc { font-size: 0.8125rem; }
+  .page-toc h2 { @apply mb-2 text-[0.8125rem] font-semibold; }
+  .page-toc a { @apply block py-1 leading-snug text-muted-foreground hover:text-foreground; }
+  .page-toc li[data-depth="3"] a { @apply pl-3; }
+  .page-toc-inline { @apply mb-8 rounded-lg border bg-card text-sm lg:block xl:hidden; }
+  .page-toc-inline > summary { @apply flex cursor-pointer list-none items-center justify-between px-4 py-3 font-semibold; }
+  .page-toc-inline > summary::after { content: ""; @apply size-2 -translate-y-0.5 rotate-45 border-b-2 border-r-2 border-current transition-transform; }
+  .page-toc-inline[open] > summary::after { @apply translate-y-0.5 -rotate-135; }
+  .page-toc-inline > summary::-webkit-details-marker { display: none; }
+  .page-toc-inline > ul { @apply border-t px-4 py-2; }
+
+  /* ---------- Page heading and facts ---------- */
+  .breadcrumb ol { @apply flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground; }
+  .breadcrumb li + li::before { content: "/"; @apply mr-1.5 text-border; }
+  .breadcrumb a { @apply hover:text-foreground hover:underline underline-offset-4; }
+
+  .page-title {
+    @apply text-[1.875rem] font-bold leading-[1.15] tracking-[-0.012em] text-balance sm:text-[2.375rem] sm:tracking-[-0.02em];
+    font-family: var(--font-display);
+  }
+  :lang(ja) .page-title, :lang(zh-Hans) .page-title, :lang(ko) .page-title { font-family: inherit; letter-spacing: 0; line-height: 1.3; }
+
+  .page-facts { @apply mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground; }
+  .page-facts .fact { @apply inline-flex items-center gap-1.5; }
+  .page-facts a { @apply underline-offset-4 hover:text-foreground hover:underline; }
+
+  .evidence { @apply inline-flex items-center gap-2 rounded-md border px-2 py-0.5 text-xs font-medium text-foreground; }
+  .meter { display: inline-flex; align-items: flex-end; gap: 2px; height: 0.75rem; }
+  .meter > span { width: 3px; border-radius: 1px; background: var(--meter-off); }
+  .meter > span:nth-child(1) { height: 40%; }
+  .meter > span:nth-child(2) { height: 60%; }
+  .meter > span:nth-child(3) { height: 80%; }
+  .meter > span:nth-child(4) { height: 100%; }
+  [data-level="reasoned"] .meter > span:nth-child(-n + 1),
+  [data-level="anticipated"] .meter > span:nth-child(-n + 2),
+  [data-level="experienced"] .meter > span:nth-child(-n + 3),
+  [data-level="measured"] .meter > span { background: var(--primary); }
+
+  .notice { @apply mt-6 rounded-lg border bg-card px-4 py-3 text-sm; }
+  .notice strong { @apply font-semibold; }
+  .notice a { @apply font-medium text-[var(--link)] underline underline-offset-4; }
+
+  /* ---------- Reading text ---------- */
+  .prose { @apply max-w-[44rem] text-[1.0625rem] leading-[1.75]; overflow-wrap: break-word; }
+  :lang(ja) .prose, :lang(zh-Hans) .prose, :lang(ko) .prose { font-size: 1rem; line-height: 1.85; }
+  .prose > * + * { @apply mt-5; }
+  .prose h2 {
+    @apply mt-12 text-[1.4rem] font-bold leading-snug tracking-[-0.01em];
+    font-family: var(--font-display);
+  }
+  .prose h3 { @apply mt-9 text-[1.15rem] font-semibold leading-snug; font-family: var(--font-display); }
+  .prose h4 { @apply mt-7 text-base font-semibold; }
+  :lang(ja) .prose :is(h2, h3), :lang(zh-Hans) .prose :is(h2, h3), :lang(ko) .prose :is(h2, h3) { font-family: inherit; letter-spacing: 0; }
+  .prose h2 + *, .prose h3 + *, .prose h4 + * { @apply mt-3; }
+  .prose a { @apply font-medium text-[var(--link)] underline decoration-1 underline-offset-[0.2em] hover:decoration-2; }
+  .prose strong { @apply font-semibold; }
+  .prose ul { @apply list-disc pl-6 marker:text-muted-foreground; }
+  .prose ol { @apply list-decimal pl-6 marker:text-muted-foreground; }
+  .prose li + li { @apply mt-1.5; }
+  .prose blockquote { @apply rounded-lg bg-muted px-5 py-3 text-muted-foreground; }
+  .prose hr { @apply my-10 border-border; }
+  .prose :not(pre) > code {
+    @apply rounded-[0.3rem] bg-muted px-[0.35em] py-[0.1em] font-mono text-[0.86em];
+    overflow-wrap: anywhere;
+  }
+  .prose pre {
+    @apply overflow-x-auto rounded-lg border px-5 py-4 font-mono text-[0.8125rem] leading-[1.7];
+    background: var(--code-bg);
+    color: var(--code-fg);
+    border-color: var(--code-border);
+    scrollbar-width: thin;
+    tab-size: 2;
+  }
+  .prose pre code { font-family: inherit; }
+
+  .prose .table-wrap { @apply max-w-full overflow-x-auto rounded-lg border; scrollbar-width: thin; }
+  .prose table { @apply w-full border-collapse text-[0.9375rem] leading-normal; }
+  .prose thead { @apply bg-muted; }
+  .prose th { @apply px-3.5 py-2.5 text-left align-bottom font-semibold; }
+  .prose td { @apply border-t px-3.5 py-2.5 align-top; }
+  .prose th + th, .prose td + td { @apply border-l; }
+  .prose :is(th, td) code { overflow-wrap: anywhere; }
+
+  /*
+   * Figures carry their own light ground, so they read the same in both themes; the frame matches that ground.
+   * On a narrow screen a figure keeps a readable width and scrolls sideways inside its frame.
+   */
+  .prose .figure { @apply my-8 overflow-x-auto rounded-lg border p-1.5; background: var(--paper); scrollbar-width: thin; }
+  .prose .figure a { @apply block; }
+  .prose .figure img { @apply mx-auto block h-auto w-full min-w-[36rem]; color-scheme: light; }
+  @media (min-width: 48rem) { .prose .figure img { @apply min-w-0; } }
+
+  /* Lists of pages in a section's index. */
+  .prose ul:has(> li.entry) { @apply list-none divide-y rounded-lg border bg-card p-0; }
+  .prose li.entry { @apply m-0 grid gap-1 px-5 py-4; }
+  .prose li.entry .entry-title { @apply text-[1.0625rem] font-semibold leading-snug no-underline hover:underline; }
+  .prose li.entry .entry-description { @apply text-[0.9375rem] leading-relaxed text-muted-foreground; }
+  .prose li.entry .entry-meta { @apply mt-1.5 flex flex-wrap items-center gap-2; }
+
+  /* ---------- Previous / next ---------- */
+  .pager { @apply mt-14 grid gap-3 border-t pt-8 sm:grid-cols-2; }
+  .pager a { @apply grid gap-1 rounded-lg border bg-card px-4 py-3 transition-colors hover:border-[var(--primary)]; }
+  .pager a[rel="next"] { @apply sm:col-start-2 sm:text-right; }
+  .pager .label { @apply text-xs text-muted-foreground; }
+  .pager .title { @apply font-semibold leading-snug; }
+
+  /* ---------- Home ---------- */
+  .hero-title {
+    @apply text-[2.5rem] font-extrabold leading-[1.02] tracking-[-0.025em] sm:text-[3.75rem] sm:tracking-[-0.035em];
+    font-family: var(--font-display);
+  }
+  :lang(ja) .hero-title, :lang(zh-Hans) .hero-title, :lang(ko) .hero-title { font-family: inherit; letter-spacing: -0.01em; line-height: 1.15; }
+
+  .evidence-card {
+    @apply rounded-xl border p-6 sm:p-7;
+    background: var(--code-bg);
+    border-color: var(--code-border);
+    color: var(--code-fg);
+  }
+  .dark .evidence-card { background: var(--card); }
+  .evidence-card h2 { @apply text-lg font-bold leading-snug; font-family: var(--font-display); color: #ffffff; }
+  :lang(ja) .evidence-card h2, :lang(zh-Hans) .evidence-card h2, :lang(ko) .evidence-card h2 { font-family: inherit; }
+  .evidence-card dl { @apply mt-5 grid gap-4; }
+  .evidence-card dt { @apply flex items-center gap-2.5 font-semibold text-white; }
+  .evidence-card dd { @apply mt-1 pl-[1.625rem] text-sm leading-relaxed text-[#b9c7de]; }
+  .evidence-card .meter > span { background: #33476d; }
+  .evidence-card [data-level="reasoned"] .meter > span:nth-child(-n + 1),
+  .evidence-card [data-level="anticipated"] .meter > span:nth-child(-n + 2),
+  .evidence-card [data-level="experienced"] .meter > span:nth-child(-n + 3),
+  .evidence-card [data-level="measured"] .meter > span { background: #7aa5ff; }
+  .evidence-card a { @apply mt-6 inline-block text-sm font-medium text-[#a9c4ff] underline underline-offset-4 hover:text-white; }
+
+  .section-list { @apply grid gap-x-12 sm:grid-cols-2; }
+  /* Each item is ruled above and below; the -1px pulls stacked items onto one shared line in either column. */
+  .section-list > li { @apply -mt-px border-y; }
+  .section-list a { @apply grid h-full content-start gap-1.5 py-5; }
+  .section-list a:hover .name { @apply text-[var(--link)] underline decoration-1 underline-offset-4; }
+  .section-list code { @apply rounded-[0.3rem] bg-muted px-[0.3em] font-mono text-[0.88em]; }
+  .section-list .name { @apply text-[1.0625rem] font-semibold leading-snug; font-family: var(--font-display); }
+  :lang(ja) .section-list .name, :lang(zh-Hans) .section-list .name, :lang(ko) .section-list .name { font-family: inherit; }
+  .section-list .description { @apply text-sm leading-relaxed text-muted-foreground; }
+  .section-list .count { @apply mt-1 text-xs font-medium text-muted-foreground; }
+
+  /* ---------- Footer ---------- */
+  .site-footer a { @apply underline-offset-4 hover:text-foreground hover:underline; }
 }
 
-.toc a[aria-current="page"] { @apply font-semibold text-foreground; }
+/* Code highlighting: class names from highlight.js, colours from the tokens above. */
+@layer components {
+  .hljs-comment, .hljs-quote, .hljs-meta { color: var(--tok-comment); }
+  .hljs-attr, .hljs-attribute, .hljs-name, .hljs-property, .hljs-selector-tag { color: var(--tok-key); }
+  .hljs-string, .hljs-regexp, .hljs-addition, .hljs-symbol, .hljs-template-variable { color: var(--tok-string); }
+  .hljs-number, .hljs-literal, .hljs-bullet, .hljs-variable { color: var(--tok-number); }
+  .hljs-keyword, .hljs-built_in, .hljs-type, .hljs-doctag, .hljs-selector-class { color: var(--tok-keyword); }
+  .hljs-title, .hljs-section, .hljs-function { color: var(--tok-title); }
+  .hljs-punctuation, .hljs-operator, .hljs-tag { color: var(--tok-punct); }
+  .hljs-deletion { color: #ffadad; }
+  .hljs-emphasis { font-style: italic; }
+  .hljs-strong { font-weight: 700; }
+}

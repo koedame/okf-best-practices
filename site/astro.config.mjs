@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import { satteri } from '@astrojs/markdown-satteri';
 import { bundleLinks } from './plugins/bundle-links.mjs';
+import { contentShape } from './plugins/content.mjs';
 import { SITE_URL } from './site.config.mjs';
 
 export default defineConfig({
@@ -13,9 +14,10 @@ export default defineConfig({
     inlineStylesheets: 'never',
   },
   markdown: {
-    // The highlighter writes inline style attributes, which the Content-Security-Policy blocks.
+    // The built-in highlighter writes inline style attributes, which the Content-Security-Policy blocks.
+    // Code is highlighted by contentShape with class names instead, and styled in global.css.
     syntaxHighlight: false,
-    processor: satteri({ mdastPlugins: [bundleLinks] }),
+    processor: satteri({ mdastPlugins: [bundleLinks], hastPlugins: [contentShape] }),
   },
   vite: {
     plugins: [tailwindcss()],

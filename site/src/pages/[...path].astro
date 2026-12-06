@@ -2,10 +2,11 @@
 import { render } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 import Base from '../layouts/Base.astro';
-import { getLogPage, getNav, getPages } from '../lib/bundle';
+import Evidence from '../components/Evidence.astro';
+import { getNav, getPage, getPageContext, getPages } from '../lib/bundle';
 import { DEFAULT_LANGUAGE, LANGUAGES } from '../../site.config.mjs';
 import { absoluteUrl, pageUrl } from '../lib/urls.js';
-import { evidenceLabel, typeLabel, ui } from '../i18n.js';
+import { EVIDENCE_LEVELS, evidenceLabel, evidenceMeaning, format, formatDate, pageCount, typeLabel, ui } from '../i18n.js';
 
 export const getStaticPaths = (async () => {
   const pages = await getPages();
@@ -15,15 +16,27 @@ export const getStaticPaths = (async () => {
   }));
 }) satisfies GetStaticPaths;
 
-const { page } = Astro.props;
-const { Content } = await render(page.entry);
-const t = ui(page.lang);
-const nav = await getNav(page.lang);
-const log = page.path === 'log' ? undefined : await getLogPage(page.lang);
-const home = (await getPages()).find((p) => p.lang === page.lang && p.path === 'index');
-const siteName = home?.entry.data.title as string;
+// Index descriptions are written in Markdown; the only markup they use is inline code.
+const inline = (value: string) => value.split(/`([^`]+)`/).map((text, i) => ({ text, code: i % 2 === 1 }));
+// In the index a description follows a colon ("[Page](page.md): what it covers"); on its own line it starts a sentence.
+const sentence = (value: string) => value.replace(/^\p{Ll}/u, (c) => c.toLocaleUpperCase(page.lang));
 
-const languageLinks = LANGUAGES.map((l) => ({ ...l, href: pageUrl(l.dir, page.path) }));
+const SPEC_URL = 'https://github.com/open-knowledge-format/open-knowledge-format';
+
+const { page } = Astro.props;
+const { Content, headings } = await render(page.entry);
+const t = ui(page.lang);
+const isHome = page.path === 'index';
+const nav = await getNav(page.lang);
+const context = await getPageContext(page.lang, page.url);
+const siteName = (await getPage(page.lang, 'index'))!.entry.data.title as string;
+
+const footerPages = (await Promise.all(['meta/privacy', 'meta/third-party-notices', 'log'].map((path) => getPage(page.lang, path))))
+  .filter((p) => p !== undefined)
+  .map((p) => ({ url: p!.url, text: p!.shortTitle }));
+
+const translatedLangs = new Set(page.translatedLangs);
+const languageLinks = LANGUAGES.map((l) => ({ ...l, href: pageUrl(l.dir, page.path), translated: translatedLangs.has(l.dir) }));
 const alternates = page.untranslated
   ? []
   : [
@@ -34,43 +47,157 @@ const alternates = page.untranslated
       { hreflang: 'x-default', href: absoluteUrl(pageUrl(DEFAULT_LANGUAGE, page.path)) },
     ];
 const englishUrl = pageUrl(DEFAULT_LANGUAGE, page.path);
+const contentLang = LANGUAGES.find((l) => l.dir === page.contentLang)?.htmlLang;
+
+// The home page has its own <title>: the site name says what the site is, the tagline what it is about.
+const title = isHome ? `${siteName} — ${t.homeTagline}` : page.title;
+
+// Home: where to begin reading, and the sections with how many pages each holds.
+const firstPage = nav.flatMap((g) => g.items)[0];
+const evidencePage = await getPage(page.lang, 'meta/evidence-levels');
+
+// Article: "On this page" lists the second- and third-level headings when there are at least two.
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const showToc = !isHome && toc.filter((h) => h.depth === 2).length >= 2;
+const showBreadcrumb = !isHome && context.section && context.section.url !== page.url;
 ---
 <Base
   lang={page.lang}
-  title={page.title}
+  title={title}
   description={page.description}
   canonical={page.canonicalUrl}
   homeUrl={pageUrl(page.lang, 'index')}
   siteName={siteName}
   alternates={alternates}
   markdownHref={page.markdownUrl}
-  ogType={page.path === 'index' ? 'website' : 'article'}
-  nav={nav}
+  ogType={isHome ? 'website' : 'article'}
+  nav={isHome ? [] : nav}
   currentUrl={page.url}
   languageLinks={languageLinks}
-  logUrl={log?.url}
-  logTitle={log?.shortTitle}
+  footerPages={footerPages}
   noindex={page.untranslated}
 >
-  {(page.type || page.evidence) && (
-    <p class="mb-4 flex flex-wrap gap-2">
-      {page.type && <span class="badge" data-variant="secondary">{typeLabel(page.lang, page.type)}</span>}
-      {page.evidence && <span class="badge" data-variant="outline">{evidenceLabel(page.lang, page.evidence)}</span>}
-    </p>
-  )}
-  {page.stale && (
-    <div class="alert mb-6" role="note">
-      <h2>{t.staleTitle}</h2>
-      <section><p>{t.staleBody} <a href={englishUrl} hreflang="en">{t.readEnglish}</a></p></section>
+  {isHome ? (
+    <>
+      <section class="grid gap-10 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-center lg:gap-16 lg:pt-14">
+        <div>
+          <h1 class="hero-title">{siteName}</h1>
+          <p class="mt-6 max-w-[34rem] text-xl font-medium leading-snug sm:text-[1.375rem]">{t.heroSubtitle}</p>
+          <p class="mt-4 max-w-[36rem] leading-relaxed text-muted-foreground">{t.heroAbout}</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            {firstPage && <a class="btn" data-size="lg" href={firstPage.url}>{t.startReading}</a>}
+            <a class="btn" data-variant="outline" data-size="lg" href={SPEC_URL}>{t.readSpec}</a>
+          </div>
+        </div>
+        <aside class="evidence-card" aria-labelledby="evidence-heading">
+          <h2 id="evidence-heading">{t.evidenceHeading}</h2>
+          <dl>
+            {EVIDENCE_LEVELS.map((level) => (
+              <div data-level={level}>
+                <dt><span class="meter" aria-hidden="true"><span></span><span></span><span></span><span></span></span>{evidenceLabel(page.lang, level)}</dt>
+                <dd>{evidenceMeaning(page.lang, level)}</dd>
+              </div>
+            ))}
+          </dl>
+          {evidencePage && <a href={evidencePage.url}>{t.evidenceMore}</a>}
+        </aside>
+      </section>
+
+      <section class="mt-20 sm:mt-24" aria-labelledby="sections-heading">
+        <h2 id="sections-heading" class="font-display text-2xl font-bold tracking-tight">{t.sections}</h2>
+        {nav.map((group) => (
+          <div class="mt-6">
+            {group.heading && <h3 class="mb-3 text-sm font-semibold text-muted-foreground">{group.heading}</h3>}
+            <ul class="section-list">
+              {group.items.map((item) => (
+                <li>
+                  <a href={item.url}>
+                    <span class="name">{inline(item.text).map((p) => (p.code ? <code>{p.text}</code> : p.text))}</span>
+                    {item.description && <span class="description">{inline(sentence(item.description)).map((p) => (p.code ? <code>{p.text}</code> : p.text))}</span>}
+                    {item.children.length > 0 && <span class="count">{pageCount(page.lang, item.children.length)}</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+    </>
+  ) : (
+    <div class:list={[showToc && 'xl:grid xl:grid-cols-[minmax(0,44rem)_13.5rem] xl:justify-between xl:gap-12']}>
+      <div class="min-w-0 max-w-[44rem]">
+        {showBreadcrumb && (
+          <nav aria-label={t.breadcrumb} class="breadcrumb mb-4">
+            <ol>
+              <li><a href={pageUrl(page.lang, 'index')}>{siteName}</a></li>
+              <li><a href={context.section!.url}>{context.section!.text}</a></li>
+            </ol>
+          </nav>
+        )}
+        <h1 class="page-title" lang={contentLang}>{page.shortTitle}</h1>
+        <div class="page-facts">
+          {page.type && <span class="badge" data-variant="secondary">{typeLabel(page.lang, page.type)}</span>}
+          {page.evidence && <Evidence lang={page.lang} level={page.evidence} />}
+          {page.updated && <span class="fact"><time datetime={page.updated}>{format(t.updated, { date: formatDate(page.lang, page.updated) })}</time></span>}
+          {page.okfVersion && <span class="fact"><abbr title={format(t.okfVersionTitle, { version: page.okfVersion })}>{format(t.okfVersion, { version: page.okfVersion })}</abbr></span>}
+          <a class="fact" href={page.markdownUrl} type="text/markdown" aria-label={t.markdownVersion}>
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+            {t.markdownShort}
+          </a>
+        </div>
+
+        {page.stale && (
+          <div class="notice" role="note">
+            <p><strong>{t.staleTitle}</strong> {t.staleBody} <a href={englishUrl} hreflang="en">{t.readEnglish}</a></p>
+          </div>
+        )}
+        {page.untranslated && (
+          <div class="notice" role="note">
+            <p><strong>{t.untranslatedTitle}</strong> {t.untranslatedBody}</p>
+          </div>
+        )}
+
+        {showToc && (
+          <details class="page-toc page-toc-inline mt-8">
+            <summary>{t.onThisPage}</summary>
+            <ul>
+              {toc.map((h) => <li data-depth={h.depth}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+            </ul>
+          </details>
+        )}
+
+        <article class="prose mt-8" lang={contentLang}>
+          <Content />
+        </article>
+
+        {(context.previous || context.next) && (
+          <nav class="pager" aria-label={t.pagesNav}>
+            {context.previous && (
+              <a href={context.previous.url} rel="prev">
+                <span class="label">{t.previous}</span>
+                <span class="title">{context.previous.text}</span>
+              </a>
+            )}
+            {context.next && (
+              <a href={context.next.url} rel="next">
+                <span class="label">{t.next}</span>
+                <span class="title">{context.next.text}</span>
+              </a>
+            )}
+          </nav>
+        )}
+      </div>
+
+      {showToc && (
+        <aside class="hidden xl:block">
+          <nav aria-label={t.onThisPage} class="page-toc sticky top-24">
+            <h2>{t.onThisPage}</h2>
+            <ul>
+              {toc.map((h) => <li data-depth={h.depth}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+            </ul>
+          </nav>
+        </aside>
+      )}
     </div>
   )}
-  {page.untranslated && (
-    <div class="alert mb-6" role="note">
-      <h2>{t.untranslatedTitle}</h2>
-      <section><p>{t.untranslatedBody}</p></section>
-    </div>
-  )}
-  <article class="prose" lang={LANGUAGES.find((l) => l.dir === page.contentLang)?.htmlLang}>
-    <Content />
-  </article>
 </Base>

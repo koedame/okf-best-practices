@@ -1,9 +1,12 @@
 ---
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
 import '../styles/global.css';
-import { LANGUAGES, SOURCE_REPO_URL } from '../../site.config.mjs';
+import { LANGUAGES, SECURITY_REPORT_URL, SOURCE_REPO_URL } from '../../site.config.mjs';
 import { absoluteUrl } from '../lib/urls.js';
 import { ui } from '../i18n.js';
-import type { NavGroup } from '../lib/bundle';
+import type { NavGroup, NavItem } from '../lib/bundle';
 
 interface Props {
   /** Interface language: a directory name under bundle/. */
@@ -17,22 +20,27 @@ interface Props {
   alternates?: Array<{ hreflang: string; href: string }>;
   markdownHref?: string;
   ogType?: 'website' | 'article';
+  /** The table of contents. Without it the page uses the full width and has no contents column. */
   nav?: NavGroup[];
   currentUrl?: string;
-  languageLinks?: Array<{ dir: string; htmlLang: string; name: string; href: string }>;
-  logUrl?: string;
-  logTitle?: string;
+  /** One link per language. `translated` is false when that language shows this page in English. */
+  languageLinks?: Array<{ dir: string; htmlLang: string; name: string; href: string; translated?: boolean }>;
+  /** Pages linked from the footer (log, privacy, third-party notices), when the bundle has them. */
+  footerPages?: Array<{ url: string; text: string }>;
   noindex?: boolean;
 }
 
 const {
   lang, title, description, canonical, homeUrl, siteName, alternates = [], markdownHref, ogType = 'website',
-  nav = [], currentUrl, languageLinks = [], logUrl, logTitle, noindex = false,
+  nav = [], currentUrl, languageLinks = [], footerPages = [], noindex = false,
 } = Astro.props;
 const t = ui(lang);
 const language = LANGUAGES.find((l) => l.dir === lang) ?? LANGUAGES[0];
 const htmlLang = language.htmlLang;
 const ogImage = absoluteUrl('/og.png');
+const hasNav = nav.length > 0;
+// Only the section the reader is in is expanded; the others stay one line each.
+const isOpen = (item: NavItem) => item.url === currentUrl || item.children.some((c) => c.url === currentUrl);
 ---
 <!doctype html>
 <html lang={htmlLang}>
@@ -46,6 +54,10 @@ const ogImage = absoluteUrl('/og.png');
     {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     {markdownHref && <link rel="alternate" type="text/markdown" href={absoluteUrl(markdownHref)} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f5f8fc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a1222" media="(prefers-color-scheme: dark)" />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
@@ -61,49 +73,70 @@ const ogImage = absoluteUrl('/og.png');
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <script is:inline src="/theme.js"></script>
+    <script is:inline src="/site.js" defer></script>
   </head>
-  <body class="flex min-h-screen flex-col bg-background text-foreground">
+  <body class="flex min-h-screen flex-col bg-background text-foreground antialiased">
     <a class="skip-link" href="#main">{t.skipToContent}</a>
-    <header class="border-b">
-      <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-        <a href={homeUrl} class="text-lg font-semibold tracking-tight">{siteName}</a>
-        <nav aria-label={t.language} class="ml-auto">
-          <ul class="flex flex-wrap items-center gap-x-1 text-sm">
-            {languageLinks.map((l) => (
-              <li>
-                <a
-                  href={l.href}
-                  lang={l.htmlLang}
-                  hreflang={l.htmlLang}
-                  aria-current={l.dir === lang ? 'true' : undefined}
-                  class:list={['inline-block rounded-md px-2 py-1 hover:bg-accent', l.dir === lang && 'font-semibold underline underline-offset-4']}
-                >{l.name}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div class="flex items-center gap-1">
-          <a href={SOURCE_REPO_URL} class="btn" data-variant="ghost" data-size="sm">{t.github}</a>
-          <button type="button" class="btn" data-variant="ghost" data-size="icon" data-theme-toggle aria-label={t.theme} aria-pressed="false">
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <header class="site-header">
+      <div class="mx-auto flex h-14 w-full max-w-[88rem] items-center gap-1 px-3 sm:px-5">
+        {hasNav && (
+          <button type="button" class="btn lg:hidden" data-variant="ghost" data-size="icon" popovertarget="site-nav" aria-label={t.openContents}>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+          </button>
+        )}
+        <a href={homeUrl} class="brand min-w-0 px-1 py-1">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 32 32"><rect class="mark" width="32" height="32" rx="8"/><rect x="7.5" y="17" width="3" height="7" rx="1" fill="#7aa5ff"/><rect x="12.5" y="14" width="3" height="10" rx="1" fill="#7aa5ff"/><rect x="17.5" y="11" width="3" height="13" rx="1" fill="#7aa5ff"/><rect x="22.5" y="8" width="3" height="16" rx="1" fill="#3a5585"/></svg>
+          <span class="truncate">{siteName}</span>
+        </a>
+        <div class="ml-auto flex items-center gap-0.5">
+          <details class="lang-menu">
+            <summary class="btn" data-variant="ghost" data-size="sm">
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+              <span class="sr-only">{t.language}: </span><span class="sr-only sm:not-sr-only">{language.name}</span>
+              <svg class="chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <nav aria-label={t.language} class="lang-list">
+              <ul>
+                {languageLinks.map((l) => (
+                  <li>
+                    <a href={l.href} lang={l.htmlLang} hreflang={l.htmlLang} aria-current={l.dir === lang ? 'true' : undefined}>
+                      <span>{l.name}</span>
+                      {l.translated === false && <span class="hint" lang={htmlLang}>{t.englishOnly}</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </details>
+          <a href={SOURCE_REPO_URL} class="btn hidden sm:inline-flex" data-variant="ghost" data-size="sm">{t.github}</a>
+          <button type="button" class="btn theme-toggle" data-variant="ghost" data-size="icon" data-theme-toggle aria-label={t.theme} aria-pressed="false">
+            <svg class="icon-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="icon-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
           </button>
         </div>
       </div>
     </header>
-    <div class:list={['mx-auto grid w-full max-w-6xl flex-1 gap-8 px-4 py-8', nav.length > 0 && 'lg:grid-cols-[15rem_minmax(0,1fr)]']}>
-      {nav.length > 0 && (
-        <nav aria-label={t.contents} class="toc text-sm">
+
+    <div class:list={['mx-auto w-full max-w-[88rem] flex-1 px-4 sm:px-6', hasNav && 'lg:grid lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-10 xl:gap-14']}>
+      {hasNav && (
+        <nav id="site-nav" popover aria-label={t.contents} class="site-nav">
+          <div class="nav-head">
+            <span class="font-semibold">{t.contents}</span>
+            <button type="button" class="btn" data-variant="ghost" data-size="icon" popovertarget="site-nav" popovertargetaction="hide" aria-label={t.close}>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
           {nav.map((group) => (
-            <section class="mb-5">
-              {group.heading && <h2 class="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{group.heading}</h2>}
-              <ul class="space-y-1">
+            <section>
+              {group.heading && <h2>{group.heading}</h2>}
+              <ul class="space-y-px">
                 {group.items.map((item) => (
                   <li>
-                    <a href={item.url} aria-current={item.url === currentUrl ? 'page' : undefined} class="block rounded-md px-2 py-1 hover:bg-accent">{item.text}</a>
-                    {item.children.length > 0 && (
-                      <ul class="ml-3 mt-1 space-y-1 border-l pl-2">
+                    <a href={item.url} class="section-link" data-open={item.children.length > 0 && isOpen(item) ? '' : undefined} aria-current={item.url === currentUrl ? 'page' : undefined}>{item.text}</a>
+                    {item.children.length > 0 && isOpen(item) && (
+                      <ul>
                         {item.children.map((child) => (
-                          <li><a href={child.url} aria-current={child.url === currentUrl ? 'page' : undefined} class="block rounded-md px-2 py-1 hover:bg-accent">{child.text}</a></li>
+                          <li><a href={child.url} aria-current={child.url === currentUrl ? 'page' : undefined}>{child.text}</a></li>
                         ))}
                       </ul>
                     )}
@@ -112,17 +145,28 @@ const ogImage = absoluteUrl('/og.png');
               </ul>
             </section>
           ))}
+          <div class="nav-extra sm:hidden">
+            <a href={SOURCE_REPO_URL}>{t.github}</a>
+          </div>
         </nav>
       )}
-      <main id="main" tabindex="-1" class="min-w-0">
+      <main id="main" tabindex="-1" class="min-w-0 pb-20 pt-8 lg:pt-10">
         <slot />
       </main>
     </div>
-    <footer class="border-t">
-      <div class="mx-auto w-full max-w-6xl space-y-2 px-4 py-6 text-sm text-muted-foreground">
-        <p>{t.footerUnofficial}</p>
-        <p>{t.footerLicense}</p>
-        {logUrl && <p><a class="underline underline-offset-4" href={logUrl}>{logTitle}</a></p>}
+
+    <footer class="site-footer border-t">
+      <div class="mx-auto grid w-full max-w-[88rem] gap-6 px-4 py-10 text-sm text-muted-foreground sm:px-6 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12">
+        <div class="max-w-xl space-y-2">
+          <p class="font-semibold text-foreground">{siteName}</p>
+          <p>{t.footerUnofficial}</p>
+          <p>{t.footerLicense}</p>
+        </div>
+        <ul class="grid content-start gap-2 md:text-right">
+          <li><a href={SOURCE_REPO_URL}>{t.footerSource}</a></li>
+          <li><a href={SECURITY_REPORT_URL}>{t.footerSecurity}</a></li>
+          {footerPages.map((p) => <li><a href={p.url}>{p.text}</a></li>)}
+        </ul>
       </div>
     </footer>
   </body>

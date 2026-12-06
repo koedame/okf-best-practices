@@ -93,7 +93,10 @@ in [i18n/README.md](./i18n/README.md).
 
 ## Working on the site
 
-Requires Node.js 22.12 or newer. Nothing is loaded from outside the site: no CDN, no web fonts, no analytics.
+Requires Node.js 22.12 or newer. Nothing is loaded from outside the site: no CDN, no third-party fonts, no analytics.
+The typefaces (Inter, Plus Jakarta Sans, JetBrains Mono) come from npm and are served from the site itself; the build
+writes their licences and those of the other bundled code to `/THIRD-PARTY-NOTICES.txt`. Code blocks are highlighted
+at build time, so the pages ship no highlighting script and no inline styles.
 
 ```sh
 cd site
@@ -105,6 +108,9 @@ npx playwright install chromium    # once
 npm run test:pages                 # opens every built page in Chromium (needs a build first)
 npm run screenshots                # writes site/screenshots
 ```
+
+The social card `site/public/og.png` and the PNG icons are drawn from `site/og/og.html` and `site/public/favicon.svg`.
+After changing either, run `node scripts/make-og.mjs` (needs the Chromium from Playwright) and commit the images.
 
 `npm run test:pages` serves `dist/` with the rules from `site/public/_headers` and checks every page for console
 errors, Content-Security-Policy violations, requests to other hosts, the head elements, unique titles and

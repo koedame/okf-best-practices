@@ -1,0 +1,7 @@
+---
+import { evidenceLabel } from '../i18n.js';
+
+interface Props { lang: string; level: string; }
+const { lang, level } = Astro.props;
+---
+<span class="evidence" data-level={level}><span class="meter" aria-hidden="true"><span></span><span></span><span></span><span></span></span>{evidenceLabel(lang, level)}</span>

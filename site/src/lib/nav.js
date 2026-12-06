@@ -1,7 +1,8 @@
 /**
  * Reads the table of contents out of an index.md body: `##` headings become groups, list items that
- * contain a link become entries. Anything else in the file is ignored.
- * Returns [{ heading: string | null, items: [{ text, target }] }].
+ * contain a link become entries. Text after the link, past a separating colon or dash, is the entry's description.
+ * Anything else in the file is ignored.
+ * Returns [{ heading: string | null, items: [{ text, target, description? }] }].
  */
 export function parseIndex(markdown) {
   const groups = [];
@@ -16,13 +17,15 @@ export function parseIndex(markdown) {
       groups.push(current);
       continue;
     }
-    const item = /^\s*[-*+]\s+\[([^\]]+)\]\(([^)\s]+)\)/.exec(line);
+    const item = /^\s*[-*+]\s+\[([^\]]+)\]\(([^)\s]+)\)(?:\s*[:\u2013\u2014-]\s*(.+?))?\s*$/.exec(line);
     if (item) {
       if (!current) {
         current = { heading: null, items: [] };
         groups.push(current);
       }
-      current.items.push({ text: item[1], target: item[2] });
+      const entry = { text: item[1], target: item[2] };
+      if (item[3]) entry.description = item[3];
+      current.items.push(entry);
     }
   }
   return groups.filter((g) => g.items.length > 0);
