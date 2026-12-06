@@ -257,7 +257,8 @@ test.describe('the whole site', () => {
     for (const home of ['/', '/ja/', '/zh-hans/', '/es/', '/ko/']) {
       await page.goto(home);
       const intro = await page.locator('main > section').first().innerText();
-      expect(intro.split('Open Knowledge Format (OKF)').length - 1, home).toBe(1);
+      // Korean sets the parenthesis against the preceding word, so the space is optional.
+      expect((intro.match(/Open Knowledge Format ?\(OKF\)/g) ?? []).length, home).toBe(1);
     }
   });
 
