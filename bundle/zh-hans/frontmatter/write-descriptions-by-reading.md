@@ -6,14 +6,14 @@ tags: [frontmatter, description, migration]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/write-descriptions-by-reading.md
-x-okfbp-source-sha256: "7bf726aa65011ca81ead2a6daf854a25fa15f4146f1f1baba6408c112b6b946a"
+x-okfbp-source-sha256: "f58033bb5fe7ea368bfc913d655917f42b9191f06851daccf3239b96c8931ea2"
 ---
 
 # 每个描述都在读完页面之后再写
 
 `description` 是在向读者保证页面里有什么。我们决定不批量生成描述，而是每读完一个页面，再写它的描述。这是迁移之前定下的规则。迁移之后，我们统计了转换工具本会写出什么，还做了一个小规模的查找测试；读者是否真的被误导过，我们没有证明。
 
-## 为什么要先读后写
+## 为什么要先读完页面，再写它的描述
 
 [规范](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)让 `description` 承担两项职责。在概念里，它是一句话的摘要 (OKF v0.3 §4.1)。在 index 里，每一行应当包含它 (OKF v0.3 §8)；在 bundle 根目录，它就是规范所说的那句话："an agent that has access to many bundles can read … to select a bundle" (OKF v0.3 §8.1)，即能访问许多 bundle 的智能体靠读它来选择 bundle。
 

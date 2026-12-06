@@ -6,7 +6,7 @@ tags: [checks, testing, documentation]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/test-names-as-specification.md
-x-okfbp-source-sha256: "fe2d5a228149d71c1988cb868a2f282a66776462e7904fbc4c4e720facceea03"
+x-okfbp-source-sha256: "b3f9b53e6552df529372f9f25a1f40fa9943d942861dc80e6f815fc4b9f3d776"
 ---
 
 # 检查工具的测试一律命名为“当 X 时，Y”，测试名就是规范
@@ -65,7 +65,7 @@ test_when_a_page_has_frontmatter_but_no_type_report_no_type_not_no_frontmatter P
 实际带来的好处：
 
 - **按测试名评审**。检查工具的一次改动会显示新增或修改了哪些测试名。评审者先读这些，就知道哪些行为变了。
-- **决定写在执行它的地方**。“坏掉的辅助工具不算通过”本身就是一个测试名。它不会与代码脱节：行为一变，失败的就是代码本身。
+- **决定写在执行它的地方**。“坏掉的辅助工具不算通过”本身就是一个测试名。它不会与代码脱节：行为一变，带着这个名字的测试就会失败。
 - **上手的入口**。新来的贡献者，或者被要求修改某条规则的智能体，花一分钟读完这些测试名，就能找到离要改的行为最近的那个测试。
 
 ## 代价与不适用的场景

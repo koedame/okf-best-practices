@@ -6,7 +6,7 @@ tags: [index, checks, agents]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/every-concept-reachable-from-an-index.md
-x-okfbp-source-sha256: "495c090dfb2b8b335a9cb797eb69e339f1ccb2df5337d14fb60863a6c540aada"
+x-okfbp-source-sha256: "1192b8c5ed849a3d86253e557fd009dcdf48c5b567a66334f9a47abc5d574883"
 ---
 
 # Comprobar que cada concepto sea accesible desde un índice e imprimir la línea que falta
@@ -58,7 +58,7 @@ Desde que empezó la comprobación, se han añadido a mano unas 100 páginas a l
 
 - 95 de las páginas añadidas a mano (el 98 %) quedaron enlazadas desde un índice en el mismo commit que las añadió, todas desde el índice más cercano, como pide la comprobación.
 - Las otras 2 quedaron enlazadas en el commit siguiente, menos de un minuto después.
-- 66 de las líneas de índice (el 68 %) eran exactamente la línea que imprime la comprobación. En las otras 29, quien escribía había acortado o reformulado la descripción (18), el título (1) o ambos (10). Esas líneas también pasan, porque la comprobación pide un enlace, no el texto impreso.
+- 66 de esas 95 líneas de índice (el 69 %) eran exactamente la línea que imprime la comprobación. En las otras 29, quien escribía había acortado o reformulado la descripción (18), el título (1) o ambos (10). Esas líneas también pasan, porque la comprobación pide un enlace, no el texto impreso.
 
 Hoy la comprobación no informa de ninguna página inaccesible en ningún bundle comprobado.
 

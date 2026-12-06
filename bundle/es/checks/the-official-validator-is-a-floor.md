@@ -6,7 +6,7 @@ tags: [checks, validation, conformance]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/the-official-validator-is-a-floor.md
-x-okfbp-source-sha256: "22baa2a35f3d01647d3c4a235cd868fb55c51d8a91413e9035724df0df3495d6"
+x-okfbp-source-sha256: "ce53d2af0819dd676f50527a744be698ce8a782738e5f7b227966b2404d1ecc6"
 ---
 
 # Pasar el validador oficial es el punto de partida
@@ -58,7 +58,7 @@ docs-house-rules:          # the rules your team added
 
 Los incidentes que nos costaron tiempo estaban todos en reglas que la especificación no tiene:
 
-- Las páginas que describían archivos de configuración quedaron sin sellar y la rama principal estuvo en rojo unas 2,5 horas ([Los cambios sin sello actualizado dejaron la rama principal en rojo durante 2,5 horas](unstamped-changes-break-main.md)).
+- Las páginas que describían archivos de configuración quedaron sin sellar y la rama principal estuvo en rojo 2 horas y 39 minutos ([Los cambios sin sello actualizado dejaron la rama principal en rojo durante 2 horas y 39 minutos](unstamped-changes-break-main.md)).
 - Una regla que exigía que cada prueba estuviera enlazada a un diseño detuvo trabajo que no tenía nada que ver ([Una prueba sin enlazar no debe frenar el trabajo de todos](dont-block-unrelated-work.md)).
 - Nuestra herramienta que reescribe el frontmatter rompió cuatro formas de YAML escritas a mano. Solo una prueba de ida y vuelta sobre bundles reales lo dejó al descubierto; la conformidad de la entrada no dice nada sobre lo que una herramienta hará con ella ([Conservar lo que no se tocó](../extensions/preserve-what-you-did-not-touch.md)).
 - Un `type` copiado de una plantilla se quedó como `Template` ([El tipo de la plantilla que se queda atrás](../frontmatter/template-type-left-behind.md)).

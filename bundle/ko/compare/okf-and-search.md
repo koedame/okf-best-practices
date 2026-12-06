@@ -6,7 +6,7 @@ tags: [search, agents, measurement, comparison]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-search.md
-x-okfbp-source-sha256: "2d9d074614ed3a89a3e85e8df679a596e45b98e3a69ec1a05cc8efff13357152"
+x-okfbp-source-sha256: "c4b8565e4cae73eaa385f71d46954dce6cbcce335334b7465ba08e81e5374945"
 ---
 
 # 검색으로 이미 답을 찾을 수 있는 질문에는 OKF 구조가 도움이 되지 않았습니다
@@ -49,7 +49,7 @@ OKF 형태는 당시 기준으로 삼던 [명세](https://github.com/open-knowle
 
 OKF 형태는 토큰을 가장 많이 썼고 도구 호출은 조건 1과 같았습니다. 에이전트가 더 빨라지지도, 비용이 줄지도 않았습니다.
 
-## 구조가 할 일이 없었던 이유
+## 이 질문들에 구조가 도움이 되지 않은 이유
 
 모든 질문이 스크립트, 설정, 파일처럼 눈에 띄는 대상을 이름으로 언급했습니다. 그 이름으로 파일을 검색하는 에이전트는 페이지의 형태와 상관없이 한두 단계 만에 맞는 페이지를 찾습니다. 인덱스, 타입, 링크가 도움이 되는 것은 무슨 단어로 검색해야 할지 모르는 에이전트나 목록이 필요한 에이전트입니다. 이 질문들은 어느 쪽에도 해당하지 않았습니다.
 

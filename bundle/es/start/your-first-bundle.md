@@ -6,7 +6,7 @@ tags: [getting-started, bundle, index]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/your-first-bundle.md
-x-okfbp-source-sha256: "6175b14548099a0e675aaa50453df74760253fddfbab7625dbfd2b781f253655"
+x-okfbp-source-sha256: "a06b6409becc8a11cef029b04686f424f24a02967795921e818482fe1d41a1cc"
 ---
 
 # Un primer bundle es un directorio, un índice en la raíz y cinco reglas desde el primer día
@@ -83,7 +83,7 @@ Se ejecuta el validador que se publica en el repositorio de la especificación y
 1. **Exigir `type`, `title` y `description`.** La especificación exige solo `type` (OKF v0.3 §4.1). Sin las otras dos, el índice no tiene nada que mostrar. Véase [Exigir tres claves](../frontmatter/require-three-keys.md).
 2. **Fijar el vocabulario de tipos en una tabla pequeña.** Los tipos no se registran de forma central (OKF v0.3 §4.1), así que los decide cada productor. La tabla y el checker se cambian en el mismo cambio. Las páginas copiadas de una plantilla pueden quedarse con el tipo de la plantilla, así que también hay que comprobarlo. Véase [Fijar el vocabulario de tipos](../frontmatter/fix-the-type-vocabulary.md) y [El tipo de la plantilla que se queda atrás](../frontmatter/template-type-left-behind.md).
 3. **Todo concepto es accesible desde un índice, y la comprobación imprime la línea que falta.** Véase [Todo concepto accesible desde un índice](../index-and-log/every-concept-reachable-from-an-index.md).
-4. **Elegir ya el prefijo de extensión.** La especificación pide `x-<producer>-<name>` (OKF v0.3 §4.1). Cambiamos el nuestro dos días después de usarlo por primera vez, y el cambio afectó a 17 archivos de ese bundle (16 páginas y su registro de cambios), a dos registros de decisión de otro lugar y al checker y su prueba. Véase [Elegir el prefijo pronto](../extensions/choose-your-prefix-early.md).
+4. **Elegir ya el prefijo de extensión.** La especificación pide `x-<producer>-<name>` (OKF v0.3 §4.1). Cambiamos el nuestro dos días después de usarlo por primera vez, y el cambio afectó a 18 archivos de ese bundle (17 páginas y su registro de cambios), a dos registros de decisión de otro lugar y al checker y su prueba. Véase [Elegir el prefijo pronto](../extensions/choose-your-prefix-early.md).
 5. **Hacer cumplir las reglas con una comprobación, no con una regla escrita.** Se ejecuta en las pruebas y antes de que los cambios se fusionen. Una regla escrita no se lee cada vez. Véase [Hacer cumplir con comprobaciones, no con prosa](../checks/enforce-with-checks-not-prose.md).
 
 Un archivo de reglas para un checker puede ser así de pequeño:
@@ -109,6 +109,6 @@ Cada página que se añade cuesta una línea de índice, y el checker es código
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. Las reglas 1, 3 y 5 formaron parte de nuestra decisión de adoptar OKF y se aplicaron durante toda la migración. La comprobación del índice imprime la línea que hay que añadir porque los agentes que escribían páginas olvidaban las entradas del índice y escribían mal las rutas. La regla 4 es la que nos costó cara: cambiamos el nombre de nuestro prefijo de extensión cuando ya estaba en uso. Contado a partir del commit, el cambio modificó unas 35 líneas en 22 archivos: 16 páginas que llevaban la clave, el registro de cambios del bundle, dos registros de decisión que la nombraban y dos archivos de código.
+Nivel de evidencia: `experienced`. Las reglas 1, 3 y 5 formaron parte de nuestra decisión de adoptar OKF y se aplicaron durante toda la migración. La comprobación del índice imprime la línea que hay que añadir porque los agentes que escribían páginas olvidaban las entradas del índice y escribían mal las rutas. La regla 4 es la que nos costó cara: cambiamos el nombre de nuestro prefijo de extensión cuando ya estaba en uso. Contado a partir del commit, el cambio modificó unas 35 líneas en 22 archivos: 17 páginas del bundle, el registro de cambios del bundle, dos registros de decisión que la nombraban y dos archivos de código.
 
 Esta parte también la medimos: construimos el bundle de ejemplo de los pasos 2 y 3 (un índice raíz, dos páginas y un registro de cambios) y ejecutamos el validador oficial y el script de listado de conceptos publicados con la especificación. El validador informó de 0 errores y 0 advertencias, y el script listó las dos páginas con sus tipos. Eso muestra que los ejemplos son conformes; no muestra que las cinco reglas sean las adecuadas, lo que sigue siendo `experienced`. No hemos medido cuánto tarda un primer bundle.

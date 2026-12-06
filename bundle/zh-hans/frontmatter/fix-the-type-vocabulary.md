@@ -6,7 +6,7 @@ tags: [frontmatter, type, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/fix-the-type-vocabulary.md
-x-okfbp-source-sha256: "5e8e317cced6baa08180cecba80aa7cb354820b37d50d36260742dda5319f7d8"
+x-okfbp-source-sha256: "d152717ee6d51b31a6bc3614352276364f87ad6a324cac892e92d890cbd5e8fc"
 ---
 
 # 用一张小表固定 type 的取值
@@ -58,7 +58,7 @@ type 也会停用。有一组设计页面转到另一个工具管理之后，它
 
 ## 代价与不适用的场景
 
-代价是新增页面种类时多了一道门槛。出现一种新页面时，要先做一个简短的决定，再同时改三处，页面才能合并。这道门槛正是目的所在：它逼人回答“这真是一种新的页面，还是换了个名字的 Playbook？”
+代价是每出现一种新页面，就多一道门槛：要先做一个简短的决定，再同时改三处，页面才能合并。这道门槛正是目的所在：它逼人回答“这真是一种新的页面，还是换了个名字的 Playbook？”
 
 这种限制只放在生产者一侧。读取别人 bundle 的工具，必须接受从没见过的 type (OKF v0.3 §4.1, §11)。
 

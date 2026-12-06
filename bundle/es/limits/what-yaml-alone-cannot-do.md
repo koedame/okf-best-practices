@@ -6,14 +6,14 @@ tags: [frontmatter, yaml, limits, tooling]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-yaml-alone-cannot-do.md
-x-okfbp-source-sha256: "f17f5b31d210790ae8cddc9966921eddc5ef7fa49c9a55d4edf382e660398453"
+x-okfbp-source-sha256: "6cfead39e22536eeb6bd088a95968ed578eac6bde89800015529a8e5198f8e81"
 ---
 
 # Lo que el frontmatter no pudo hacer por sí solo
 
 El frontmatter es un buen lugar para guardar datos sobre una página. Es un mal lugar para guardar cualquier cosa que deba calcularse, comprobarse o leerse con una herramienta que no conoce las claves propias. En cinco ocasiones intentamos resolver un problema solo con YAML y tuvimos que añadir una herramienta o poner además la información en el cuerpo.
 
-La evidencia es mixta. Algunos casos están medidos, otros nos ocurrieron y uno es una decisión de diseño. Cada sección indica cuál es el caso.
+La evidencia es mixta. Algunos casos están medidos, otros nos ocurrieron y dos son decisiones de diseño. Cada sección indica cuál es el caso.
 
 ## Hashes de contenido: la especificación no tiene un campo para ellos
 

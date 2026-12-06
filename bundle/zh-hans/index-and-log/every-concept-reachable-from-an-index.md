@@ -6,7 +6,7 @@ tags: [index, checks, agents]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/every-concept-reachable-from-an-index.md
-x-okfbp-source-sha256: "495c090dfb2b8b335a9cb797eb69e339f1ccb2df5337d14fb60863a6c540aada"
+x-okfbp-source-sha256: "1192b8c5ed849a3d86253e557fd009dcdf48c5b567a66334f9a47abc5d574883"
 ---
 
 # 检查每个概念能否从 index 到达，并打印缺失的那一行
@@ -58,7 +58,7 @@ bundle 较大时，“最近的 index”很重要。卡片应该放进卡片的 
 
 - 手工新增的页面中，有 95 个 (98%) 在新增它们的同一次提交里就从某个 index 链接了过去，而且全都像检查要求的那样，链接自最近的 index。
 - 另外 2 个由下一次提交补上了链接，间隔不到一分钟。
-- 66 行 index (68%) 与检查打印出的那一行完全相同。其余 29 行里，写作者缩短或改写了 description (18 行)、title (1 行)，或两者都改了 (10 行)。这些行照样能通过，因为检查要求的是有链接，而不是照抄打印出来的措辞。
+- 这 95 行 index 中有 66 行 (69%) 与检查打印出的那一行完全相同。其余 29 行里，写作者缩短或改写了 description (18 行)、title (1 行)，或两者都改了 (10 行)。这些行照样能通过，因为检查要求的是有链接，而不是照抄打印出来的措辞。
 
 目前，这项检查在所有受检查的 bundle 里都没有报告无法到达的页面。
 

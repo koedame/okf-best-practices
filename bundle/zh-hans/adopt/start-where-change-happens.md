@@ -6,7 +6,7 @@ tags: [adoption, scope, traceability]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/start-where-change-happens.md
-x-okfbp-source-sha256: "3e2ac5fa91f250700e97b2d93c0ae623ab2db60686dc49bfd21d7b6f1d66b8c2"
+x-okfbp-source-sha256: "0604e9de8589c32a62d5a412664aa436e3a87ca4cf3ab68d43d2e91476628b8a"
 ---
 
 # 先给正在变化的代码写文档，其余只做粗粒度覆盖
@@ -49,7 +49,7 @@ x-acme-covers: [src/reminders/, src/queue/sender.py]
 | 方案 | 否决的理由 |
 |---|---|
 | 全部用粗粒度文档覆盖，每次变更都评审 | 文档能保持最新，但约一半的任务都要承担评审的开销 |
-| 只为约 170 个核心文件写文档 | 其余约 550 个文件仍然不知道归谁负责 |
+| 只为约 170 个核心文件写文档 | 没有任何记录说明其余约 550 个文件由哪份文档覆盖 |
 
 ## 代价与不适用的场景
 

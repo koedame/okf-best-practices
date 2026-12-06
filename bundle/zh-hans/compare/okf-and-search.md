@@ -6,7 +6,7 @@ tags: [search, agents, measurement, comparison]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-search.md
-x-okfbp-source-sha256: "2d9d074614ed3a89a3e85e8df679a596e45b98e3a69ec1a05cc8efff13357152"
+x-okfbp-source-sha256: "c4b8565e4cae73eaa385f71d46954dce6cbcce335334b7465ba08e81e5374945"
 ---
 
 # 对于搜索本来就能找到答案的问题，OKF 的结构没有帮助
@@ -49,7 +49,7 @@ OKF 形态遵循[规范](https://github.com/open-knowledge-format/open-knowledge
 
 OKF 形态用的词元最多，工具调用次数和条件 1 一样。它没有让智能体更快，也没有更省。
 
-## 结构为什么无事可做
+## 结构为什么对这些问题没有帮助
 
 每个问题都点出了某个有辨识度的对象：一个脚本、一项设置、一个文件。智能体在文件里搜索这个词，不管页面是什么形态，一两步就能找到正确的页面。index、类型和链接帮的是不知道该搜什么词、或者需要一份列表的智能体。这些问题两种情况都不涉及。
 

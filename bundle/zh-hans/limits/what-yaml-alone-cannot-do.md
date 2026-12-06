@@ -6,14 +6,14 @@ tags: [frontmatter, yaml, limits, tooling]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-yaml-alone-cannot-do.md
-x-okfbp-source-sha256: "f17f5b31d210790ae8cddc9966921eddc5ef7fa49c9a55d4edf382e660398453"
+x-okfbp-source-sha256: "6cfead39e22536eeb6bd088a95968ed578eac6bde89800015529a8e5198f8e81"
 ---
 
 # 仅靠 frontmatter 做不到的事
 
 frontmatter 适合存放关于页面的事实，但不适合存放需要计算、需要检查，或者要让不认识你的键的工具读取的内容。有五次，我们想只靠 YAML 解决问题，结果不得不加一个工具，或者把信息同时写进正文。
 
-各条的证据强度不一：有的是实测 (`measured`)，有的是亲历 (`experienced`)，还有一条是设计决定。每一节都会注明属于哪一种。
+各条的证据强度不一：有的是实测 (`measured`)，有的是亲历 (`experienced`)，还有两条是设计决定。每一节都会注明属于哪一种。
 
 ## 内容哈希：规范里没有对应的字段
 

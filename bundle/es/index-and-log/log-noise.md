@@ -1,15 +1,15 @@
 ---
 type: Pitfall
-title: Una quinta parte de nuestro registro de cambios decía que no había cambiado nada
+title: Aproximadamente una cuarta parte de nuestro registro de cambios decía que no había cambiado nada
 description: Aproximadamente una cuarta parte de las entradas de nuestro registro de cambios de estructura anotaba una renovación de la huella digital sin cambio de contenido, y en aproximadamente una de cada siete no cambió ningún texto de página. Las mismas pocas páginas aparecían una y otra vez. Aparte, 20 líneas estaban por encima del primer encabezado de fecha, donde no miraban ni nuestra comprobación de formato ni el validador oficial.
 tags: [log, fingerprints, checks]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/log-noise.md
-x-okfbp-source-sha256: "9a26d95aee79522483563686770d5de2a5eeeee5069ccf40ee05e8fa1df5a3fc"
+x-okfbp-source-sha256: "3774382e48db891d22465009ad16e0696feca434a4f16dbd4b487001012047c8"
 ---
 
-# Una quinta parte de nuestro registro de cambios decía que no había cambiado nada
+# Aproximadamente una cuarta parte de nuestro registro de cambios decía que no había cambiado nada
 
 Un registro de cambios sirve cuando cada línea dice que algo cambió. En el nuestro, aproximadamente una de cada cinco entradas decía que una página se había vuelto a comprobar sin que cambiara lo que dice cuando contamos por primera vez, y aproximadamente una cuarta parte cuando volvimos a contar con más cuidado. Los cambios reales seguían ahí, pero quien lee tenía que saltarse el ruido para encontrarlos.
 
@@ -83,7 +83,7 @@ design/log.md: 20 lines above the first date heading. Move each under a '## YYYY
 
 ## Cuándo vigilar este problema
 
-Cualquier regla que obligue a escribir una línea de registro de cambios por un evento mecánico llenará el registro de cambios con ese evento. Si se combinan huellas digitales con un registro de cambios, conviene decidir de antemano qué eventos cuentan como un cambio de significado. Una marca que dice «solo trivial» tiene su propio riesgo cuando se usa en un cambio real; véase [un sello trivial sobre un cambio real lo oculta a todo lo que depende de él](../trust/trivial-stamps-hide-real-changes.md).
+Cualquier regla que obligue a escribir una línea de registro de cambios por un evento mecánico llenará el registro de cambios con ese evento. Si se combinan huellas digitales con un registro de cambios, conviene decidir de antemano qué eventos cuentan como un cambio de significado. Una marca que dice «solo trivial» tiene su propio riesgo cuando se usa en un cambio real; véase [un sello trivial sobre un cambio real lo oculta al nivel de confianza y a la comprobación permanente](../trust/trivial-stamps-hide-real-changes.md).
 
 ## Cómo lo sabemos
 

@@ -52,9 +52,9 @@ decisions/0007-use-a-queue.md
 
 **Batches by directory.** We split the backlog into batches of about 30 to 60 pages, each one directory or a slice of one, and ran each batch as a separate task. In every batch an LLM agent read the pages one at a time and wrote each description from what the page said. The about 1,000 reference cards went in 8 batches of about 125. The batches were low-priority work that ran only on spare capacity, so they did not compete with other tasks.
 
-![The backlog waited five days for spare capacity, then emptied in about 2.5 hours.](migrate-one-directory-at-a-time.svg)
+![The backlog waited five days for spare capacity, then emptied in about 2 hours 20 minutes.](migrate-one-directory-at-a-time.svg)
 
-The backlog barely moved for five days, then emptied in about two and a half hours once spare capacity appeared. The 1,000 cards finished the same day, their 8 batches landing within about 20 minutes of each other. The whole migration took six days from the decision. We kept file names and locations as they were (see [Keep paths stable](keep-paths-stable.md)).
+The backlog barely moved for five days, then emptied in about 2 hours 20 minutes once spare capacity appeared. The 1,000 cards finished the same day, their 8 batches landing within about 20 minutes of each other. The whole migration took six days from the decision. We kept file names and locations as they were (see [Keep paths stable](keep-paths-stable.md)).
 
 When the backlog reached zero we deleted the file and the code that read it, so no new page can be parked there.
 

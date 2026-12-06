@@ -1,15 +1,15 @@
 ---
 type: Practice
-title: "Ejecutar una comprobación solo donde suele acertar"
+title: "Ejecutar una comprobación solo donde la página y el archivo están estrechamente ligados"
 description: "Aplicada a todas las páginas, una comprobación de contenido desactualizado acertaba, según una muestra, en una de cada diez advertencias. Mantuvimos el mismo mecanismo, pero lo limitamos a 11 archivos de configuración y a las 17 páginas de diseño que los describen. Allí, alrededor de uno de cada tres sellos vino acompañado de una edición de la página, unas cinco veces la tasa sobre todas las páginas."
 tags: [checks, staleness, scope]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/scope-checks-narrowly.md
-x-okfbp-source-sha256: "8d4517bfbad602a1174eb5049977937e3a2bafca70d219fddea8c7f958de4971"
+x-okfbp-source-sha256: "7a977a0384f23112b1c53536c9c913c92f29558635df419756f0bbee4a02e33e"
 ---
 
-# Ejecutar una comprobación solo donde suele acertar
+# Ejecutar una comprobación solo donde la página y el archivo están estrechamente ligados
 
 Antes de que una comprobación pase a bloquear, conviene averiguar con qué frecuencia acierta cuando advierte. Si en todo el bundle la mayoría de las advertencias son erróneas, no hay que ajustar el umbral, sino acotar dónde se aplica. Teníamos una comprobación de contenido desactualizado que, aplicada a todas las páginas, acertaba en una de cada diez advertencias. Mantuvimos el mecanismo y lo ejecutamos solo sobre un conjunto pequeño de páginas cuya relación con sus archivos de origen es directa.
 
@@ -71,4 +71,4 @@ No conviene acotar una comprobación que ya suele acertar. Si la muestra indica 
 
 Nivel de evidencia: `measured`. La cifra de una de cada diez procede de una medición: una reproducción de cinco meses sobre unas 220 páginas, una muestra aleatoria de 40 advertencias. Los documentos propios serán distintos; conviene tomar una muestra de las propias advertencias antes de decidir. El alcance acotado lo medimos más tarde, a partir del historial de commits de unas dos semanas y media: unos 370 commits que tocaron las páginas de diseño. Contamos cada sello, es decir, cada vez que cambió el hash registrado en una página para uno de sus archivos de configuración: unos 890 en total. Un sello es el momento en que la comprobación acotada hizo que alguien leyera la página. En el 34 % de ellos, el mismo commit cambió también el texto de la página, y en el 41 %, el texto había cambiado en algún momento desde el sello anterior. Sobre todas las páginas, la cifra comparable era la cota inferior del 7 % de más arriba, así que la comprobación acotada va seguida de una edición unas cinco veces más a menudo.
 
-Es mejor, pero no «suele acertar» en el sentido de «suele llevar a una edición»: la mayoría de los sellos siguen terminando con la página sin cambios. Lo que no pudimos medir es si la lectura hacía falta, que es lo que de verdad pide la comprobación acotada; nadie juzgó a mano una muestra de sellos. Los recuentos de ediciones incluyen ediciones hechas por otros motivos, y el alcance cambió un poco durante el periodo. Para saber dónde merece la pena escribir `sources` y otros campos de confianza, véase [Campos de confianza donde compensan](../trust/trust-fields-where-they-pay.md).
+Es mejor, pero no pasa de la mitad: la mayoría de los sellos siguen terminando con la página sin cambios. Lo que no pudimos medir es si la lectura hacía falta, que es lo que de verdad pide la comprobación acotada; nadie juzgó a mano una muestra de sellos. Los recuentos de ediciones incluyen ediciones hechas por otros motivos, y el alcance cambió un poco durante el periodo. Para saber dónde merece la pena escribir `sources` y otros campos de confianza, véase [Campos de confianza donde compensan](../trust/trust-fields-where-they-pay.md).

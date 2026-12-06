@@ -6,7 +6,7 @@ tags: [agents, concurrency, fingerprints]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/parallel-agents-share-one-bundle.md
-x-okfbp-source-sha256: "487dbbfe38807ec28091b54cec33ff905aae806540da90ad3f242d971fb86b90"
+x-okfbp-source-sha256: "77a764264674e47ce118a79b9144a7074e25cbebda480e6e1ea689a46b7ae042"
 ---
 
 # 1 つの作業コピーでエージェントを並行して動かすと、同じフィンガープリントを取り合う
@@ -52,7 +52,7 @@ duplicate number 0042: decisions/0042-queue-retries.md, decisions/0042-cache-key
 
 ほとんどのコードは粗いドキュメントでしかカバーしていないので、そこでのドリフトは起きた時点では報告されません。これは承知のうえのトレードオフです。
 
-再確認を忘れると、時間を失います。あるとき、影響するフィンガープリントを記録し直さないまま 2 つの変更が入り、再確認が追いつくまで約 2 時間半、main ブランチが赤いままでした。リベースのあとのチェックは、そのあとで足したものです。
+再確認を忘れると、時間を失います。あるとき、影響するフィンガープリントを記録し直さないまま 2 つの変更が入り、再確認が追いつくまで 2 時間 39 分、main ブランチが赤いままでした。リベースのあとのチェックは、そのあとで足したものです。
 
 衝突のあとで番号を振り直すと、ファイル名が変わり、古い名前へのリンクはすべて、同じコミットで直す必要があります。
 

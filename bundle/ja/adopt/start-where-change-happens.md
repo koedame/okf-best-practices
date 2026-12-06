@@ -6,7 +6,7 @@ tags: [adoption, scope, traceability]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/start-where-change-happens.md
-x-okfbp-source-sha256: "3e2ac5fa91f250700e97b2d93c0ae623ab2db60686dc49bfd21d7b6f1d66b8c2"
+x-okfbp-source-sha256: "0604e9de8589c32a62d5a412664aa436e3a87ca4cf3ab68d43d2e91476628b8a"
 ---
 
 # コードが変わっている所から文書化し、残りは粗い概要でカバーする
@@ -49,7 +49,7 @@ x-acme-covers: [src/reminders/, src/queue/sender.py]
 | 案 | 採らなかった理由 |
 |---|---|
 | すべてを粗くカバーし、変更のたびにレビューする | 文書は最新に保てるが、タスクの約半分にレビューの手間がかかる |
-| 中心となる約 170 ファイルだけを文書化する | 残りの約 550 ファイルは、どの機能に属するのか不明なままになる |
+| 中心となる約 170 ファイルだけを文書化する | 残りの約 550 ファイルについて、どのドキュメントが扱うのかがどこにも記録されない |
 
 ## コストと、向かない場合
 

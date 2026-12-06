@@ -6,7 +6,7 @@ tags: [versions, breaking-changes, adoption]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/four-breaking-changes-in-two-upgrades.md
-x-okfbp-source-sha256: "cc04993888bd1baa551b56c0454a7300ca2ef315aee081f3df85c30e6978b3f2"
+x-okfbp-source-sha256: "a17f01cb85c1045942a10b8d0c2585c221c986a99c4ed84802451a1dd0c2d0e2"
 ---
 
 # Cuatro cambios importantes en dos actualizaciones
@@ -55,7 +55,7 @@ Algunos de nuestros bundles estaban escritos para la v0.2, y los pasamos a la v0
 - **Fijamos la versión.** El `index.md` de la raíz de cada bundle declara `okf_version: "0.3"`, y nuestro checker falla si el valor es otro. Subirla es un cambio deliberado.
 - **Limitamos a tres claves el frontmatter escrito a mano.** Las páginas que las personas y los agentes escriben a mano llevan `type`, `title` y `description`. Ninguno de los cuatro cambios importantes las tocó, así que esas páginas no necesitaron ninguna edición al cambiar la versión. Las páginas que escribe nuestra herramienta de trazabilidad llevan además `generated` y `sources`, así que los cambios sí podían alcanzarlas.
 - **Releímos el vocabulario en cada actualización.** Cuando sube la versión, revisamos nuestra lista de tipos y las claves obligatorias frente al texto nuevo.
-- **Registramos el commit, no solo el número de versión.** El día en que la v0.3 perdió su etiqueta de borrador, también se eliminó del texto la frase que define palabras clave como MUST y SHOULD. La especificación dice que, una vez publicada una versión, un cambio en su texto normativo exige una versión nueva (OKF v0.3 §12). No se aclaró si esa edición cuenta como tal. Registrar el commit que se leyó permite responder esa pregunta más adelante.
+- **Registramos el commit, no solo el número de versión.** El día en que la v0.3 perdió su etiqueta de borrador, también se eliminó del texto la frase que define palabras clave como MUST y SHOULD. La especificación dice que, una vez publicada una versión, un cambio en su texto normativo exige una versión nueva (OKF v0.3 §12). La especificación no aclaraba si esa edición cuenta como un cambio en el texto normativo. Registrar el commit que se leyó permite responder esa pregunta más adelante.
 
 ```yaml
 # bundle-root index.md

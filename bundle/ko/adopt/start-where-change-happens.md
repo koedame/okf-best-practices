@@ -6,7 +6,7 @@ tags: [adoption, scope, traceability]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/start-where-change-happens.md
-x-okfbp-source-sha256: "3e2ac5fa91f250700e97b2d93c0ae623ab2db60686dc49bfd21d7b6f1d66b8c2"
+x-okfbp-source-sha256: "0604e9de8589c32a62d5a412664aa436e3a87ca4cf3ab68d43d2e91476628b8a"
 ---
 
 # 변화가 일어나는 곳을 먼저 자세히 문서화하고, 나머지는 개략적으로 다룹니다
@@ -49,7 +49,7 @@ x-acme-covers: [src/reminders/, src/queue/sender.py]
 | 방안 | 기각한 이유 |
 |---|---|
 | 전부를 개략적으로 다루고 변경마다 검토 | 문서는 최신으로 유지되지만, 전체 작업의 약 절반에 검토 비용이 듭니다 |
-| 핵심 파일 약 170개만 문서화 | 나머지 약 550개 파일은 담당자를 끝내 알 수 없습니다 |
+| 핵심 파일 약 170개만 문서화 | 나머지 약 550개 파일을 어느 문서가 다루는지 아무 데도 기록되지 않습니다 |
 
 ## 비용과 적용하지 말아야 할 경우
 

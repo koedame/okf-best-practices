@@ -6,7 +6,7 @@ tags: [agents, concurrency, fingerprints]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/parallel-agents-share-one-bundle.md
-x-okfbp-source-sha256: "487dbbfe38807ec28091b54cec33ff905aae806540da90ad3f242d971fb86b90"
+x-okfbp-source-sha256: "77a764264674e47ce118a79b9144a7074e25cbebda480e6e1ea689a46b7ae042"
 ---
 
 # 多个智能体并行使用同一份工作副本时，会争抢同一批指纹
@@ -52,7 +52,7 @@ duplicate number 0042: decisions/0042-queue-retries.md, decisions/0042-cache-key
 
 大部分代码只由粗粒度文档覆盖，所以那里发生漂移时不会当场报告。这是有意的取舍。
 
-漏掉一次复查要付出时间。有一次，两项变更合入时都没有重新记录受影响的指纹，主分支因此红了约两个半小时，直到复查跟上。变基后的检查就是在那之后加上的。
+漏掉一次复查要付出时间。有一次，两项变更合入时都没有重新记录受影响的指纹，主分支因此红了 2 小时 39 分钟，直到复查跟上。变基后的检查就是在那之后加上的。
 
 撞号后重新编号会改变文件名，所有指向旧文件名的链接都必须在同一次提交里改掉。
 

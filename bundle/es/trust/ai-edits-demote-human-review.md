@@ -1,12 +1,12 @@
 ---
 type: Practice
 title: Cuando un agente reescribe una página, la revisión humana pasa a ser historial
-description: Con OKF v0.3, una revisión anterior al último cambio significativo deja de contar, así que cada reescritura de un agente deja una página sin verificar. Mantuvimos esa regla, hicimos que cada agente liste las revisiones que descartó y limitamos la revisión humana a los requisitos después de que solo 9 de unos 300 documentos conservaran una revisión vigente.
+description: Con OKF v0.3, una revisión anterior al último cambio significativo deja de contar, así que cada reescritura de un agente deja una página sin verificar. Mantuvimos esa regla, hicimos que cada agente liste las revisiones que descartó y limitamos la revisión humana a las necesidades y los requisitos después de que solo 9 de unos 300 documentos conservaran una revisión vigente.
 tags: [trust, review, agents]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/ai-edits-demote-human-review.md
-x-okfbp-source-sha256: "cd474d0f03d22ec8b56964ac36cb274fdbf592e3e95717871cd6410eb69a144c"
+x-okfbp-source-sha256: "18657b2429d43935f9ea78818ef073e1f4389d5afb8f239171df61670dad32bd"
 ---
 
 # Cuando un agente reescribe una página, la revisión humana pasa a ser historial
@@ -40,7 +40,7 @@ Nuestros documentos de trazabilidad (necesidades, requisitos, diseños, diseños
 
 Por tanto, cada edición de un agente dejaba sin efecto la revisión humana de la página que tocaba. En un bundle de unos 300 documentos, 9 tenían una revisión humana vigente. La pantalla de estado informaba de unos 290 documentos sin revisar. Esa cifra era cierta e inútil: no decía a nadie por dónde empezar, y nunca bajaría mientras los agentes siguieran editando.
 
-Más tarde reprodujimos el historial de versiones de los propios documentos de la herramienta para contarlo. En unas dos semanas, 36 documentos tuvieron en algún momento una revisión humana vigente. Las revisiones pasaron al historial 40 veces, en 27 de esos documentos. Una persona volvió a revisar 20 veces, todas en una misma sesión de revisión. Una sola pasada de redacción, que sustituyó términos por sus nombres del glosario, descartó 19 revisiones en un solo commit. Los 21 descartes posteriores a esa sesión de revisión no se han vuelto a revisar. Hoy, unos 650 documentos llevan 15 revisiones humanas vigentes.
+Más tarde reprodujimos el historial de versiones de los propios documentos de la herramienta para contarlo. En unas dos semanas, 36 documentos tuvieron en algún momento una revisión humana vigente. Las revisiones pasaron al historial 40 veces, en 27 de esos documentos. Una persona volvió a revisar 20 veces, todas en un mismo día. Una sola pasada de redacción, que sustituyó términos por sus nombres del glosario, descartó 17 revisiones en un solo commit, y otras 2 cayeron ese mismo día. Los 21 descartes posteriores a ese día no se han vuelto a revisar. Hoy, unos 650 documentos llevan 15 revisiones humanas vigentes.
 
 Había además un riesgo más discreto. El comando de verificación humana de la herramienta registra el actor que se le dé, y cualquiera puede ejecutarlo. Nada en la herramienta impide que un agente escriba por sí mismo `human:docs-lead` para que una página vuelva a parecer revisada.
 
@@ -62,7 +62,7 @@ Reviews dropped by this change (please review again):
 
 **La revisión humana cubre solo la capa de intención.** Dejamos de pedir a una persona que revise todos los documentos. La configuración de nuestro proyecto nombra los tipos de documento que necesitan revisión humana, y los bundles nuevos con los perfiles de arranque más ligeros nombran solo necesidades y requisitos. Los diseños, los diseños de pruebas y el resto se etiquetan como juzgados solo por agentes. Los protegen las huellas digitales, la nueva comprobación de los enlaces y las pruebas. La pantalla de estado cuenta las revisiones solo dentro de ese ámbito y muestra los demás documentos como «fuera de la revisión humana», no como «sin revisar». No añadimos un nivel de confianza: fuera del ámbito, una página sin revisión humana sigue sin verificar según las reglas de la especificación.
 
-**Las ediciones que conservan el significado conservan la revisión.** Una errata, una corrección de formato, un enlace reparado o un término sustituido por su equivalente del glosario se registra con un sello trivial que deja `generated.at` como está, como permite la especificación (OKF v0.3 §5.2). El informe de diferencias de la herramienta lista todos los documentos cuyo contenido cambió mientras se conservaba su revisión, de modo que un revisor puede comprobar la afirmación de «solo una errata». Abusar de esto es otra trampa; véase [Un sello trivial sobre un cambio real lo oculta a todo lo que depende de él](trivial-stamps-hide-real-changes.md).
+**Las ediciones que conservan el significado conservan la revisión.** Una errata, una corrección de formato, un enlace reparado o un término sustituido por su equivalente del glosario se registra con un sello trivial que deja `generated.at` como está, como permite la especificación (OKF v0.3 §5.2). El informe de diferencias de la herramienta lista todos los documentos cuyo contenido cambió mientras se conservaba su revisión, de modo que un revisor puede comprobar la afirmación de «solo una errata». Abusar de esto es otra trampa; véase [Un sello trivial sobre un cambio real lo oculta al nivel de confianza y a la comprobación permanente](trivial-stamps-hide-real-changes.md).
 
 ## Qué cuesta y cuándo no conviene hacerlo
 

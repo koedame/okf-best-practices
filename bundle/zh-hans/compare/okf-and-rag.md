@@ -6,7 +6,7 @@ tags: [rag, retrieval, agents, comparison]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-rag.md
-x-okfbp-source-sha256: "c911ed88e7104bb2499e171d3a04a515893b3266cce2dc0811beaf18ce0f8c85"
+x-okfbp-source-sha256: "fce60fba40903693cfa95eb4662cf9610a859ccfe4852df4f4ba7672cfb0102b"
 ---
 
 # OKF 与 RAG 处在不同的层
@@ -59,7 +59,7 @@ OKF bundle 可以作为 RAG 的输入：把每个概念的正文分块，再把�
 
 - **只用 RAG**：文档不会重新整理，问题是开放式的，或者没人会维护 index。
 - **只用 OKF**：集合小到智能体读 index 就能打开正确的页面，而且比起模糊匹配，你更看重评审、归属，以及清楚有哪些内容。
-- **两者并用**：集合很大，同时还需要按 status、type 或 trust 过滤。用 bundle 构建 RAG 索引，并把 bundle 留作人们评审和修正的那一份。
+- **两者并用**：集合很大，同时还需要按 status、type 或 trust 过滤。用 bundle 构建 RAG 索引；修正改在 bundle 里，由人在那里评审，而不是改在索引里。
 - **两者都不用**：在纯文件上做关键词搜索，已经能找到大家要的东西。参见[何时不该使用 OKF](../start/when-not-to-use-okf.md)。
 
 ## 测量内容：读 index 与关键词检索

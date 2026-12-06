@@ -6,7 +6,7 @@ tags: [scale, performance, index]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /scale/at-three-thousand-files.md
-x-okfbp-source-sha256: "9271e06f90b98f39dcd4822c2ef2edcf5f8b35605bb4f17c5c6dd3a3b8334a08"
+x-okfbp-source-sha256: "b71393a02a6803a92797db81a44564867e7598f33ec0d1eb4541824d96989c95"
 ---
 
 # Qué cambió con unos 3000 archivos
@@ -63,7 +63,7 @@ Cuantos más archivos llevan frontmatter, más herramientas lo encuentran. Tres 
 
 ## Qué no cambió
 
-El validador de referencia no informó de ningún error al ejecutarlo sobre nuestros bundles. El tamaño nos costó tiempo de ejecución y trabajo de mantenimiento; no hizo que las páginas dejaran de ser conformes.
+El validador oficial no informó de ningún error al ejecutarlo sobre nuestros bundles. El tamaño nos costó tiempo de ejecución y trabajo de mantenimiento; no hizo que las páginas dejaran de ser conformes.
 
 ## Cómo lo sabemos
 

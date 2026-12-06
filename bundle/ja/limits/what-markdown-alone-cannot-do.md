@@ -6,7 +6,7 @@ tags: [markdown, limits, checks]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-markdown-alone-cannot-do.md
-x-okfbp-source-sha256: "63b7de12cd10ce16130692a42b81ce2dbaa831b567c4ca537f4cdded2694811d"
+x-okfbp-source-sha256: "f7bec11d279d3217d20e076ea57106417857eeae40481f6ec27224e0ec813005"
 ---
 
 # Markdown の本文だけではできなかったこと
@@ -45,7 +45,7 @@ x-okfbp-source-sha256: "63b7de12cd10ce16130692a42b81ce2dbaa831b567c4ca537f4cdded
 
 **足りなかったこと**: Markdown には、「この表のセルはすべて埋めること」と指定する手段がありません。空のセルも `-` も `?` も、普通の内容として描画されます。
 
-**足したもの**: 表の前の行に置くマーカーコメントです。トレーサビリティツールのリンターは、マーカーの付いた表についてだけ空のセルを報告します。出力するのは、マーカーの行番号、空のセルの数、最初の 5 つの行名と列名です。マーカーのない表と、コードブロックの中の表は無視します。
+**足したもの**: 表の前の行に置くマーカーコメントです。トレーサビリティツールのリンターは、マーカーの付いた表についてだけ空のセルを報告します。出力するのは、マーカーの行番号、空のセルの数、空のセルのうち最初の 5 つの行名と列名です。マーカーのない表と、コードブロックの中の表は無視します。
 
 ```markdown
 <!-- acme-require-all-cells -->

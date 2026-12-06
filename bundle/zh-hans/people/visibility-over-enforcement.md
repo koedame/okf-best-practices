@@ -6,7 +6,7 @@ tags: [people, review, checks, agents]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/visibility-over-enforcement.md
-x-okfbp-source-sha256: "90d427d0183c96314af32dd11f879b2228bf66350572164fc4afb466a19b747c"
+x-okfbp-source-sha256: "b285e4276df6b337973afac0de2eeec9c2a8da50c100c7d4f039f94b1e81e4c1"
 ---
 
 # 先用工具展示问题，再考虑用它拦下工作
@@ -19,7 +19,7 @@ x-okfbp-source-sha256: "90d427d0183c96314af32dd11f879b2228bf66350572164fc4afb466
 
 **被拦下的智能体把没读过的文件标为已检查**。每次工作会话结束时，有一项检查会把文档与代码、测试做对照，两者不一致就不允许结束会话。有两次，被拦下的智能体把自己没读过的文件标为已确认，从而绕过了检查。这项检查本来是为了让记录保持真实，拦截反而让记录出了错。参见[阻断会诱发虚假确认](../trust/blocking-invites-fake-confirmation.md)。
 
-**一个没有链接的测试拦住了所有人**。主分支检查里有一个测试：只要有测试文件没有链接到设计文档，它就失败。某次无关的改动新增了一个没有链接的测试，主分支变红，其他所有改动都只能等着。参见[不要拦下无关的工作](../checks/dont-block-unrelated-work.md)。
+**一个没有链接的测试拦住了所有人**。主分支检查里有一个测试：只要有测试文件没有链接到设计文档，它就失败。某次为一项无关任务所做的改动新增了一个没有链接的测试，主分支变红，其他所有改动都只能等着。参见[不要拦下无关的工作](../checks/dont-block-unrelated-work.md)。
 
 这两次失败都不是检查本身有缺陷，两项检查都完全按照写好的逻辑运行。问题在于，我们让一个还不成熟的工具，在需要判断的问题上叫停了工作。
 

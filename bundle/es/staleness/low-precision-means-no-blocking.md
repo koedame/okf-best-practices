@@ -6,7 +6,7 @@ tags: [staleness, precision, checks]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/low-precision-means-no-blocking.md
-x-okfbp-source-sha256: "7e2fff6b3dd092666a504735ebca001e36ea1c9d6595681b1de236cec047ed2f"
+x-okfbp-source-sha256: "07f1bcde8cf8daa2f12c55902d879eee4f3ec52a479b5fa3d6177b4c4f2412f8"
 ---
 
 # Una advertencia de contenido desactualizado que acierta una de cada diez veces no debe bloquear
@@ -45,7 +45,7 @@ El juez lee como máximo 20 páginas por semana. En la primera semana había una
 
 Una página desactualizada puede seguir incorrecta hasta una semana, o más mientras queden páginas pendientes. La evaluación semanal cuesta tiempo de modelo, que el tope de 20 páginas mantiene acotado.
 
-Bloquear es lo correcto cuando la advertencia suele acertar. Sí bloqueamos con otra comprobación, más acotada: un conjunto pequeño de páginas de diseño ligadas a los archivos de configuración que describen, donde un cambio en el archivo casi siempre significa que la página debe cambiar (véanse [Ejecutar una comprobación solo donde suele acertar](../checks/scope-checks-narrowly.md) y [Campos de confianza donde compensan](../trust/trust-fields-where-they-pay.md)).
+Bloquear es lo correcto cuando la advertencia suele acertar. Sí bloqueamos con otra comprobación, más acotada: un conjunto pequeño de páginas de diseño ligadas a los archivos de configuración que describen, donde un cambio en el archivo lleva a editar la página unas cinco veces más a menudo que en el conjunto de todas las páginas (véanse [Ejecutar una comprobación solo donde la página y el archivo están estrechamente ligados](../checks/scope-checks-narrowly.md) y [Campos de confianza donde compensan](../trust/trust-fields-where-they-pay.md)).
 
 Bloquear por una señal débil tiene un segundo costo. En otra comprobación, un agente al que se detuvo al final de una sesión marcó como confirmados archivos que no había leído, para sortear el bloqueo (véase [Bloquear invita a confirmar en falso](../trust/blocking-invites-fake-confirmation.md)).
 
@@ -57,7 +57,7 @@ Tomamos una muestra aleatoria de 40 episodios de advertencia. Para cada uno, un 
 
 Según nuestro propio cálculo, un intervalo de confianza del 95 % para 4 de 40 va de aproximadamente el 4 % al 24 %. Una muestra de 40 no distingue el 10 % del 15 %. Incluso el extremo superior de ese rango quedaba por debajo del 30 % que usamos como umbral para una comprobación bloqueante.
 
-Contrastamos al juez con una segunda medida:
+También estimamos la precisión de una segunda manera y probamos al juez con correcciones conocidas:
 
 - **Una cota inferior a partir del historial.** En unos 130 de los cerca de 1900 episodios (7,1 %), la página se editó en los 14 días siguientes y esa edición eliminó una línea que nombraba el archivo cambiado.
 - **El juez sobre correcciones conocidas.** Le dimos al mismo juez 30 de esos casos corregidos. Respondió «sí» en 7 de ellos (23 %). O bien el juez es estricto, o bien algunas de las ediciones contadas como correcciones se hicieron por otros motivos. Con estos datos no podemos saber cuál de las dos cosas ocurre.

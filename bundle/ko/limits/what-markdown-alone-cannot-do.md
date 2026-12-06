@@ -6,7 +6,7 @@ tags: [markdown, limits, checks]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-markdown-alone-cannot-do.md
-x-okfbp-source-sha256: "63b7de12cd10ce16130692a42b81ce2dbaa831b567c4ca537f4cdded2694811d"
+x-okfbp-source-sha256: "f7bec11d279d3217d20e076ea57106417857eeae40481f6ec27224e0ec813005"
 ---
 
 # Markdown 본문만으로는 할 수 없었던 일
@@ -45,7 +45,7 @@ x-okfbp-source-sha256: "63b7de12cd10ce16130692a42b81ce2dbaa831b567c4ca537f4cdded
 
 **부족했던 것**. Markdown에는 "이 표의 모든 칸을 채워야 한다"고 말할 방법이 없습니다. 빈 칸, `-`, `?`는 모두 평범한 내용으로 렌더링됩니다.
 
-**더한 것**. 표 바로 앞 줄에 마커 주석을 둡니다. 추적성 도구의 린터는 마커가 붙은 표에서만 빈 칸을 보고합니다. 보고에는 마커의 줄 번호, 빈 칸의 수, 앞에서부터 다섯 칸까지의 행 이름과 열 이름이 들어 있습니다. 마커가 없는 표와 코드 블록 안의 표는 무시합니다.
+**더한 것**. 표 바로 앞 줄에 마커 주석을 둡니다. 추적성 도구의 린터는 마커가 붙은 표에서만 빈 칸을 보고합니다. 보고에는 마커의 줄 번호, 빈 칸의 수, 앞에서부터 빈 칸 다섯 개의 행 이름과 열 이름이 들어 있습니다. 마커가 없는 표와 코드 블록 안의 표는 무시합니다.
 
 ```markdown
 <!-- acme-require-all-cells -->

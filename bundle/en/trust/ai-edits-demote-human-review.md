@@ -38,7 +38,7 @@ Our traceability documents (needs, requirements, designs, test designs) are most
 
 Every agent edit therefore cleared the human review of the page it touched. In one bundle of about 300 documents, 9 had a current human review. The status screen reported about 290 documents as unreviewed. That number was true and useless: it did not tell anyone where to start, and it would never go down while agents kept editing.
 
-Later we replayed the version history of the tool's own documents to count this. Over about two weeks, 36 documents had a current human review at some point. Reviews fell to history 40 times, on 27 of those documents. A person reviewed again 20 times, all on one day. A single rewording pass, which replaced terms with their glossary names, dropped 17 reviews in one commit. The 21 drops after that day have not been reviewed again. Today about 650 documents carry 15 current human reviews.
+Later we replayed the version history of the tool's own documents to count this. Over about two weeks, 36 documents had a current human review at some point. Reviews fell to history 40 times, on 27 of those documents. A person reviewed again 20 times, all on one day. A single rewording pass, which replaced terms with their glossary names, dropped 17 reviews in one commit, and 2 more fell the same day. The 21 drops after that day have not been reviewed again. Today about 650 documents carry 15 current human reviews.
 
 There was also a quieter risk. The tool's human verify command records whatever actor it is given, and anyone can run it. Nothing in the tool stops an agent from writing `human:docs-lead` itself to make a page look reviewed again.
 

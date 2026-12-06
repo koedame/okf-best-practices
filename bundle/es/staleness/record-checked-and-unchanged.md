@@ -6,7 +6,7 @@ tags: [staleness, ledger, review]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/record-checked-and-unchanged.md
-x-okfbp-source-sha256: "b4ac6b08970f5eac90f7712b93fa7314531fc567aa72f2fb6f617346ca049b41"
+x-okfbp-source-sha256: "45075d63ab6b062d16f3822060b5e4be697cf8ae8003013c36c04c450aaec00c"
 ---
 
 # Registrar las páginas que se revisaron y se dejaron sin cambios
@@ -15,9 +15,9 @@ Cuando un revisor decide que una página señalada sigue siendo correcta, el det
 
 ## Qué ocurrió
 
-Lo previmos antes de que pudiera costarnos algo. Nuestro detector de contenido desactualizado señala una página cuando cambia un archivo nombrado en su cuerpo después de la última edición de la página (véase [El contenido desactualizado se puede detectar con el historial, sin hashes en el frontmatter](staleness-from-history.md)). Una evaluación semanal lee las páginas señaladas y responde «sí, hay que corregirla» o «no, sigue siendo correcta» (véase [Una advertencia de contenido desactualizado que acierta una de cada diez veces no debe bloquear](low-precision-means-no-blocking.md)).
+El libro de registro formó parte de la evaluación semanal desde su primera semana, así que nunca funcionamos sin él. Nuestro detector de contenido desactualizado señala una página cuando cambia un archivo nombrado en su cuerpo después de la última edición de la página (véase [El contenido desactualizado se puede detectar con el historial, sin hashes en el frontmatter](staleness-from-history.md)). Una evaluación semanal lee las páginas señaladas y responde «sí, hay que corregirla» o «no, sigue siendo correcta» (véase [Una advertencia de contenido desactualizado que acierta una de cada diez veces no debe bloquear](low-precision-means-no-blocking.md)).
 
-Aproximadamente nueve de cada diez advertencias acaban en «no». Un «no» no cambia nada de lo que mira el detector: la página no se edita, así que su referencia no se mueve. Sin un registro, cada «no» se volvería a preguntar la semana siguiente, y el presupuesto semanal de 20 páginas se iría en páginas ya despejadas. Cuando lo contamos más tarde, 13 de las 19 páginas despejadas tres días antes habrían vuelto a ser candidatas sin el libro de registro; las otras 6 ya habían cambiado.
+Aproximadamente nueve de cada diez advertencias acaban en «no». Un «no» no cambia nada de lo que mira el detector: la página no se edita, así que su referencia no se mueve. Sin un registro, cada «no» se volvería a preguntar la semana siguiente, y el presupuesto semanal de 20 páginas se iría en páginas ya despejadas. Cuando lo contamos más tarde, 13 de las 19 páginas despejadas tres días antes habrían vuelto a ser candidatas sin el libro de registro. De las otras 6, 5 ya habían cambiado y 1 no se habría señalado de todos modos.
 
 ## Qué hicimos
 

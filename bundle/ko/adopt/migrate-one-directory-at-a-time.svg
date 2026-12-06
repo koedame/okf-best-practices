@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 428" role="img" aria-labelledby="t d">
 <title id="t">마이그레이션하지 않은 페이지 수</title>
-<desc id="d">약 360개 페이지의 백로그는 여유 용량을 기다리는 닷새 동안 거의 줄지 않다가, 6일째에 약 2.5시간 만에 비었습니다.</desc>
+<desc id="d">약 360개 페이지의 백로그는 여유 용량을 기다리는 닷새 동안 거의 줄지 않다가, 6일째에 약 2시간 20분 만에 비었습니다.</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
 .ti{font-size:16px;font-weight:600}
@@ -38,5 +38,5 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text class="m" x="570" y="174">첫 배치</text>
 <text class="b" x="572.32" y="346">0</text>
 <text class="m" x="272" y="138.1" text-anchor="middle">여유 용량을 기다린 닷새</text>
-<text x="538" y="276" text-anchor="end">약 2.5시간 만에 비움</text>
+<text x="538" y="276" text-anchor="end">약 2시간 20분 만에 비움</text>
 </svg>

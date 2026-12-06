@@ -1,15 +1,15 @@
 ---
 type: Pitfall
-title: Un sello trivial sobre un cambio real lo oculta a todo lo que depende de él
+title: Un sello trivial sobre un cambio real lo oculta al nivel de confianza y a la comprobación permanente
 description: "OKF permite que una edición sin significado deje generated.at como está, y nuestra herramienta va más allá: mantiene confirmados los enlaces descendentes tras un sello trivial. Usado sobre una edición que cambia el significado, ese sello conserva la revisión humana anterior y no provoca ninguna nueva comprobación en las páginas descendentes; solo el informe de diferencias de ese cambio lo sigue mostrando. Conviene usarlo solo cuando no ha cambiado nada en lo que se apoya un lector, y auditar lo que se selló así."
 tags: [trust, review, traceability]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/trivial-stamps-hide-real-changes.md
-x-okfbp-source-sha256: "3957de2951fdc7a3afc154c11c0469dc946c3bd9c4a4952123d926051d2c7283"
+x-okfbp-source-sha256: "f4b134cfe4ee00407dc0039228edbebcd65e2c90e85f172ec929036462203dc3"
 ---
 
-# Un sello trivial sobre un cambio real lo oculta a todo lo que depende de él
+# Un sello trivial sobre un cambio real lo oculta al nivel de confianza y a la comprobación permanente
 
 Una edición «trivial» es la que no cambia el significado: una errata, el formato, un enlace reparado. Registrar una edición como trivial conserva la revisión de la página y sus enlaces descendentes tal como estaban. Es justo lo que conviene para una errata y justo lo que no conviene para un cambio de significado. Ante la duda, no conviene marcarla como trivial.
 

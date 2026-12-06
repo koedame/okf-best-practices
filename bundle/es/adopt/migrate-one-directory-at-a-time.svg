@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 428" role="img" aria-labelledby="t d">
 <title id="t">Páginas pendientes de migrar</title>
-<desc id="d">La lista de unas 360 páginas pendientes apenas se movió durante cinco días mientras esperaba capacidad sobrante, y luego se vació en unas 2,5 horas el día 6.</desc>
+<desc id="d">La lista de unas 360 páginas pendientes apenas se movió durante cinco días mientras esperaba capacidad sobrante, y luego se vació en unas 2 horas y 20 minutos el día 6.</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
 .ti{font-size:16px;font-weight:600}
@@ -38,5 +38,5 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text class="m" x="570" y="174">primera tanda</text>
 <text class="b" x="572.32" y="346">0</text>
 <text class="m" x="272" y="138.1" text-anchor="middle">Cinco días esperando capacidad sobrante</text>
-<text x="538" y="276" text-anchor="end">Vaciada en ≈2,5 horas</text>
+<text x="538" y="276" text-anchor="end">Vaciada en ≈2 h 20 min</text>
 </svg>

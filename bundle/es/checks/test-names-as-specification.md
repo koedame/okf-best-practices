@@ -6,7 +6,7 @@ tags: [checks, testing, documentation]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/test-names-as-specification.md
-x-okfbp-source-sha256: "fe2d5a228149d71c1988cb868a2f282a66776462e7904fbc4c4e720facceea03"
+x-okfbp-source-sha256: "b3f9b53e6552df529372f9f25a1f40fa9943d942861dc80e6f815fc4b9f3d776"
 ---
 
 # Nombrar cada prueba del checker «cuando X, Y» convierte los nombres en la especificación
@@ -65,7 +65,7 @@ test_when_a_page_has_frontmatter_but_no_type_report_no_type_not_no_frontmatter P
 Lo que esto nos da en la práctica:
 
 - **Revisión por nombres.** Un cambio en el checker muestra qué nombres de prueba se añadieron o cambiaron. Quien revisa los lee primero y sabe qué comportamiento cambió.
-- **Decisiones registradas donde se hacen cumplir.** «Una herramienta auxiliar rota no cuenta como un resultado correcto» es un nombre de prueba. No puede desviarse del código, porque es el código el que falla si cambia.
+- **Decisiones registradas donde se hacen cumplir.** «Una herramienta auxiliar rota no cuenta como un resultado correcto» es un nombre de prueba. No puede desviarse del código: si el comportamiento cambia, falla la prueba que lleva ese nombre.
 - **Un punto de partida.** Una persona nueva, o un agente al que se le pide cambiar una regla, puede leer los nombres en un minuto y encontrar la prueba más cercana al comportamiento que va a cambiar.
 
 ## Qué cuesta y cuándo no conviene hacerlo

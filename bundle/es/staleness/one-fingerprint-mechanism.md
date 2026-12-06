@@ -1,12 +1,12 @@
 ---
 type: Pitfall
 title: "Dos mecanismos de huella digital acabaron haciendo el mismo trabajo"
-description: "Nuestras páginas de diseño llevaban un hash de los archivos de configuración que describían, y la herramienta de trazabilidad que adoptamos después guardaba su propia huella digital del código con el mismo propósito. En pocos días teníamos dos formas de decir «esta página está atrasada», así que pasamos las páginas a la herramienta y nos quedamos con una."
+description: "Nuestras páginas de diseño llevaban un hash de los archivos de configuración que describían, y la herramienta de trazabilidad que adoptamos unos tres días después guardaba su propia huella digital del código con el mismo propósito. Eso nos dio dos formas de decir «esta página está atrasada», así que en menos de una hora pasamos 16 de las 17 páginas a la herramienta."
 tags: [staleness, fingerprints, extensions]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/one-fingerprint-mechanism.md
-x-okfbp-source-sha256: "59c483f445865e1e271f6c2bc422a2e3dc3456a8e59554f060c621bc19667b8a"
+x-okfbp-source-sha256: "eaa21149df3b769447bee2625ce988fc742b8bb2be5aef03880c7d0cba442612"
 ---
 
 # Dos mecanismos de huella digital acabaron haciendo el mismo trabajo

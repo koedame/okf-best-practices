@@ -6,14 +6,14 @@ tags: [frontmatter, description, migration]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/write-descriptions-by-reading.md
-x-okfbp-source-sha256: "7bf726aa65011ca81ead2a6daf854a25fa15f4146f1f1baba6408c112b6b946a"
+x-okfbp-source-sha256: "f58033bb5fe7ea368bfc913d655917f42b9191f06851daccf3239b96c8931ea2"
 ---
 
 # 설명은 페이지를 읽은 뒤에 씁니다
 
 `description`은 페이지에 무엇이 들어 있는지에 대한 약속입니다. 설명을 한꺼번에 생성하지 않기로 하고, 각 설명은 해당 페이지를 읽은 뒤에 썼습니다. 이 규칙은 마이그레이션하기 전에 정한 것입니다. 나중에 변환기였다면 대신 무엇을 썼을지 집계하고, 작은 조회 시험을 돌렸습니다. 독자가 실제로 잘못 이끌렸다는 것은 보이지 못했습니다.
 
-## 설명은 왜 읽은 뒤에 써야 하는가
+## 설명을 쓰기 전에 왜 페이지를 읽어야 하는가
 
 [명세](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)는 `description`에 두 가지 역할을 줍니다. 개념에서는 한 문장짜리 요약입니다(OKF v0.3 §4.1). 인덱스에서는 각 줄에 포함하는 것이 좋고(SHOULD, OKF v0.3 §8), 번들 루트에서는 "an agent that has access to many bundles can read … to select a bundle"(번들 여러 개에 접근할 수 있는 에이전트가 이를 읽고 번들을 고를 수 있는) 문장입니다(OKF v0.3 §8.1).
 

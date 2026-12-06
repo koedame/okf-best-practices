@@ -6,7 +6,7 @@ tags: [rag, retrieval, agents, comparison]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-rag.md
-x-okfbp-source-sha256: "c911ed88e7104bb2499e171d3a04a515893b3266cce2dc0811beaf18ce0f8c85"
+x-okfbp-source-sha256: "fce60fba40903693cfa95eb4662cf9610a859ccfe4852df4f4ba7672cfb0102b"
 ---
 
 # OKF y RAG funcionan en capas distintas
@@ -59,7 +59,7 @@ Ese resultado dice que la estructura de OKF no mejora las respuestas a preguntas
 
 - **Usar solo RAG** cuando los documentos no se van a reestructurar, cuando las preguntas son abiertas o cuando nadie va a mantener un índice.
 - **Usar solo OKF** cuando la colección es lo bastante pequeña como para que un agente pueda leer el índice y abrir las páginas correctas, y cuando importan más la revisión, la responsabilidad sobre cada página y saber qué existe que la coincidencia aproximada.
-- **Usar ambos** cuando la colección es grande y además hace falta filtrar por estado, tipo o confianza. El índice de RAG se construye a partir del bundle, y el bundle sigue siendo la copia que las personas revisan y corrigen.
+- **Usar ambos** cuando la colección es grande y además hace falta filtrar por estado, tipo o confianza. El índice de RAG se construye a partir del bundle, y las correcciones se hacen en el bundle, donde las personas las revisan, no en el índice.
 - **No usar ninguno** cuando la búsqueda por palabras clave sobre archivos sin más ya encuentra lo que la gente necesita. Véase [cuándo no usar OKF](../start/when-not-to-use-okf.md).
 
 ## Qué medimos: un índice frente a la recuperación por palabras clave

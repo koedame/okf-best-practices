@@ -6,7 +6,7 @@ tags: [decisions, status, lifecycle, people]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/supersede-dont-delete.md
-x-okfbp-source-sha256: "6f6feaf8ea4b32a1311ee5b1ac54bc99163565a037525533ec35706582d9315f"
+x-okfbp-source-sha256: "4e85e60d3d8b71b891229a7ba3ef92dde0d70288253ff155fd2f70a682563dad"
 ---
 
 # 决策被取代时，保留旧记录并标记
@@ -37,7 +37,7 @@ superseded_by: 0058-warn-at-session-end.md
 ---
 ```
 
-`superseded_by` 是路径字段。不以 `/` 开头的路径，相对于所在文件的目录解析；以 `/` 开头的路径，相对于 bundle 根目录解析 (OKF v0.3 §6、§6.2)。请写成相对于旧记录的路径。我们起初写的是相对于仓库根目录的路径，两种形式都不符合；参考验证器对其中十个给出了警告，还有一个指向不存在的文件。参见 [superseded_by 需要 bundle 内的路径](../links/superseded-by-needs-bundle-paths.md)。
+`superseded_by` 是路径字段。不以 `/` 开头的路径，相对于所在文件的目录解析；以 `/` 开头的路径，相对于 bundle 根目录解析 (OKF v0.3 §6、§6.2)。请写成相对于旧记录的路径。我们起初写的是相对于仓库根目录的路径，两种形式都不符合；官方验证器对其中十个给出了警告，还有一个指向不存在的文件。参见 [superseded_by 需要 bundle 内的路径](../links/superseded-by-needs-bundle-paths.md)。
 
 ### 记录的一部分被取代：写明哪些仍然有效
 
@@ -71,4 +71,4 @@ Accepted. Decision 1 (do not move documents to OKF) is replaced by
 
 ## 证据
 
-证据等级：亲历 (`experienced`)，附有计数。两种形式我们都用过。在约 220 份决策记录中，14 份标为 `status: deprecated`，其中 12 份的 `superseded_by` 能解析到存在的文件；没有一份被删除过。上面的引用数，是删除会弄断的引用数量，不是我们实际看到的断裂。`superseded_by` 的路径错误，是用规范的参考验证器检查我们的 bundle 时发现的：它对十份记录给出了警告，其中一份指向不存在的文件。读者打开旧记录后会不会接着去看新记录，我们没有测量。你的数字可能不同。
+证据等级：亲历 (`experienced`)，附有计数。两种形式我们都用过。在约 220 份决策记录中，14 份标为 `status: deprecated`，其中 12 份的 `superseded_by` 能解析到存在的文件；没有一份被删除过。上面的引用数，是删除会弄断的引用数量，不是我们实际看到的断裂。`superseded_by` 的路径错误，是用规范的官方验证器检查我们的 bundle 时发现的：它对十份记录给出了警告，其中一份指向不存在的文件。读者打开旧记录后会不会接着去看新记录，我们没有测量。你的数字可能不同。

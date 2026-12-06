@@ -6,7 +6,7 @@ tags: [frontmatter, type, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/fix-the-type-vocabulary.md
-x-okfbp-source-sha256: "5e8e317cced6baa08180cecba80aa7cb354820b37d50d36260742dda5319f7d8"
+x-okfbp-source-sha256: "d152717ee6d51b31a6bc3614352276364f87ad6a324cac892e92d890cbd5e8fc"
 ---
 
 # 타입 어휘를 작은 표 하나로 정합니다
@@ -58,7 +58,7 @@ practices/retry-budgets.md: type `Best Practice` is not in the vocabulary (Overv
 
 ## 비용과 적용하지 말아야 할 경우
 
-비용은 새로운 종류의 페이지를 들일 때 생기는 마찰입니다. 새로운 종류의 페이지를 병합하려면 먼저 짧게 결정을 내리고 세 곳을 고쳐야 합니다. 이 마찰은 의도한 것입니다. "이것은 새로운 종류인가, 이름만 다른 Playbook인가?"를 따져 보게 하기 때문입니다.
+비용은 새로운 종류의 페이지가 나올 때마다 생기는 마찰입니다. 그 페이지를 병합하려면 먼저 짧게 결정을 내리고 세 곳을 고쳐야 합니다. 이 마찰은 의도한 것입니다. "이것은 새로운 종류인가, 이름만 다른 Playbook인가?"를 따져 보게 하기 때문입니다.
 
 제한은 생산자 쪽에만 두세요. 다른 사람의 번들을 읽는 도구는 본 적 없는 타입도 받아들여야 합니다(OKF v0.3 §4.1, §11).
 

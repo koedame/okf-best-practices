@@ -6,7 +6,7 @@ tags: [staleness, history, sources]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/staleness-from-history.md
-x-okfbp-source-sha256: "9bb43a7ee58fe98f99615ddf2bc495ec860aef4fef43837f3fb38f52860e5275"
+x-okfbp-source-sha256: "4b3d2bf3cdf51da8c2ab3ed172f7574cba7918c2782c6c9a5188e2098b96f207"
 ---
 
 # El contenido desactualizado se puede detectar con el historial, sin hashes en el frontmatter
@@ -74,7 +74,7 @@ Reprodujimos unos 150 días de historial, unos 2200 commits. Las respuestas corr
 
 Había unos 1400 pares de ese tipo. La recuperación es la proporción de pares para los que el detector tenía una advertencia abierta sobre D en el momento en que cambió S. Fue del 54,2 %.
 
-Muchos de los fallos eran páginas editadas en el mismo commit que el cambio de S. Esa edición mueve la referencia al contenido nuevo de S, así que el historial por sí solo no puede predecir la corrección posterior. A eso nos referimos con «excluir los reinicios de la referencia». Dejarlos fuera conservó unos 850 pares, y la recuperación sobre ellos fue del 89,1 %.
+Muchos de los fallos eran páginas editadas en el mismo commit que el cambio de S. Esa edición mueve la referencia al contenido nuevo de S, así que el historial por sí solo no puede predecir la corrección posterior. A estos pares los llamamos reinicios de la referencia. Dejarlos fuera conservó unos 850 pares, y la recuperación sobre ellos fue del 89,1 %.
 
 ![El historial por sí solo señaló el 54,2 % de las correcciones reales, y el 89,1 % una vez apartadas las ediciones de página en el mismo commit; seguir los enlaces entre páginas añadió solo 2,6 puntos.](staleness-recall.svg)
 

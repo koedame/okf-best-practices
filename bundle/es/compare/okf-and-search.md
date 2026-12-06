@@ -6,7 +6,7 @@ tags: [search, agents, measurement, comparison]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-search.md
-x-okfbp-source-sha256: "2d9d074614ed3a89a3e85e8df679a596e45b98e3a69ec1a05cc8efff13357152"
+x-okfbp-source-sha256: "c4b8565e4cae73eaa385f71d46954dce6cbcce335334b7465ba08e81e5374945"
 ---
 
 # Para las preguntas que la búsqueda ya resuelve, la estructura de OKF no ayudó
@@ -49,7 +49,7 @@ La misma pregunta falló en las tres condiciones. Su respuesta, el nombre de un 
 
 La forma OKF fue la que más tokens consumió y las llamadas a herramientas fueron tantas como en la condición 1. No hizo que el agente fuera más rápido ni más barato.
 
-## Por qué la estructura no tenía nada que aportar
+## Por qué la estructura no ayudó con estas preguntas
 
 Cada pregunta nombraba algo distintivo: un script, un ajuste, un archivo. Un agente que busca esa palabra en los archivos llega a la página correcta en uno o dos pasos, sea cual sea la forma de la página. Un índice, un tipo o un enlace ayudan a un agente que no sabe qué palabra buscar, o que necesita una lista. Estas preguntas no necesitaban ninguna de las dos cosas.
 

@@ -6,7 +6,7 @@ tags: [adoption, scope, traceability]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/start-where-change-happens.md
-x-okfbp-source-sha256: "3e2ac5fa91f250700e97b2d93c0ae623ab2db60686dc49bfd21d7b6f1d66b8c2"
+x-okfbp-source-sha256: "0604e9de8589c32a62d5a412664aa436e3a87ca4cf3ab68d43d2e91476628b8a"
 ---
 
 # Documentar primero donde cambia el código y cubrir el resto a grandes rasgos
@@ -49,7 +49,7 @@ También consideramos y descartamos:
 | Opción | Por qué no |
 |---|---|
 | Cubrir todo a grandes rasgos y revisar en cada cambio | Los documentos se mantienen actualizados, pero alrededor de la mitad de todas las tareas carga con una revisión |
-| Documentar solo los cerca de 170 archivos centrales | Se sigue sin saber a quién pertenecen los cerca de 550 archivos restantes |
+| Documentar solo los cerca de 170 archivos centrales | Nada registra qué documento cubre los cerca de 550 archivos restantes |
 
 ## Qué costó y cuándo no conviene hacerlo
 

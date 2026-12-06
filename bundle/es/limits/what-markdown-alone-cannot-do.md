@@ -6,7 +6,7 @@ tags: [markdown, limits, checks]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-markdown-alone-cannot-do.md
-x-okfbp-source-sha256: "63b7de12cd10ce16130692a42b81ce2dbaa831b567c4ca537f4cdded2694811d"
+x-okfbp-source-sha256: "f7bec11d279d3217d20e076ea57106417857eeae40481f6ec27224e0ec813005"
 ---
 
 # Lo que el cuerpo en Markdown no pudo hacer por sí solo
@@ -45,7 +45,7 @@ La evidencia es mixta: algunos casos están medidos, otros nos ocurrieron y otro
 
 **Qué faltaba.** Markdown no tiene forma de decir «cada celda de esta tabla debe estar llena». Una celda vacía, un `-` y un `?` se muestran igual, como contenido ordinario.
 
-**Qué añadimos.** Un comentario marcador en la línea anterior a la tabla. El linter de nuestra herramienta de trazabilidad informa de las celdas vacías solo en las tablas marcadas, con el número de línea de la marca, el número de celdas vacías y los nombres de fila y de columna de las cinco primeras. Las tablas sin la marca y las que están dentro de bloques de código se ignoran.
+**Qué añadimos.** Un comentario marcador en la línea anterior a la tabla. El linter de nuestra herramienta de trazabilidad informa de las celdas vacías solo en las tablas marcadas, con el número de línea de la marca, el número de celdas vacías y los nombres de fila y de columna de las cinco primeras celdas vacías. Las tablas sin la marca y las que están dentro de bloques de código se ignoran.
 
 ```markdown
 <!-- acme-require-all-cells -->

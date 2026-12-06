@@ -6,7 +6,7 @@ tags: [scale, performance, index]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /scale/at-three-thousand-files.md
-x-okfbp-source-sha256: "9271e06f90b98f39dcd4822c2ef2edcf5f8b35605bb4f17c5c6dd3a3b8334a08"
+x-okfbp-source-sha256: "b71393a02a6803a92797db81a44564867e7598f33ec0d1eb4541824d96989c95"
 ---
 
 # 约 3,000 个文件时的变化
@@ -63,7 +63,7 @@ index 为每个概念写一行 (OKF v0.3 §8)。我们有两个 index 超过 220
 
 ## 没有变的部分
 
-我们对所有 bundle 运行参考验证器，没有报告任何错误。规模增长让我们多花了运行时间和维护工作，但没有让页面变得不符合规范。
+我们对所有 bundle 运行官方验证器，没有报告任何错误。规模增长让我们多花了运行时间和维护工作，但没有让页面变得不符合规范。
 
 ## 证据
 

@@ -6,7 +6,7 @@ tags: [checks, testing, documentation]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/test-names-as-specification.md
-x-okfbp-source-sha256: "fe2d5a228149d71c1988cb868a2f282a66776462e7904fbc4c4e720facceea03"
+x-okfbp-source-sha256: "b3f9b53e6552df529372f9f25a1f40fa9943d942861dc80e6f815fc4b9f3d776"
 ---
 
 # 검사 도구의 테스트 이름을 "X일 때 Y"로 지으면 이름이 곧 명세가 됩니다
@@ -65,7 +65,7 @@ test_when_a_page_has_frontmatter_but_no_type_report_no_type_not_no_frontmatter P
 실제로 얻은 이점은 다음과 같습니다.
 
 - **이름으로 검토할 수 있습니다**. 검사 도구를 바꾸면 어떤 테스트 이름이 추가되거나 바뀌었는지가 드러납니다. 검토자는 그 이름부터 읽고 어떤 동작이 바뀌었는지 압니다.
-- **결정이 강제되는 곳에 기록됩니다**. "고장 난 보조 도구는 통과로 치지 않는다"가 테스트 이름입니다. 이 동작이 바뀌면 실패하는 것이 바로 그 테스트 코드이므로, 이름이 코드와 어긋날 수 없습니다.
+- **결정이 강제되는 곳에 기록됩니다**. "고장 난 보조 도구는 통과로 치지 않는다"가 테스트 이름입니다. 이 이름은 코드와 어긋날 수 없습니다. 동작이 바뀌면 바로 이 이름을 단 테스트가 실패하기 때문입니다.
 - **어디서 시작할지 알 수 있습니다**. 새 기여자나 규칙 변경을 요청받은 에이전트는 이름을 1분 안에 훑어보고, 바꾸려는 동작에 가장 가까운 테스트를 찾을 수 있습니다.
 
 ## 비용과 적용하지 말아야 할 경우

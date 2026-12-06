@@ -6,7 +6,7 @@ tags: [versions, breaking-changes, adoption]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/four-breaking-changes-in-two-upgrades.md
-x-okfbp-source-sha256: "cc04993888bd1baa551b56c0454a7300ca2ef315aee081f3df85c30e6978b3f2"
+x-okfbp-source-sha256: "a17f01cb85c1045942a10b8d0c2585c221c986a99c4ed84802451a1dd0c2d0e2"
 ---
 
 # 업그레이드 두 번에 호환성이 손상되는 변경 네 건
@@ -55,7 +55,7 @@ v0.3에서는 `superseded_by`, `title`, `description`, 번들 루트 인덱스�
 - **버전을 고정했습니다**. 각 번들의 루트 `index.md`가 `okf_version: "0.3"`을 선언하고, 값이 다르면 검사 도구가 실패합니다. 값을 올리려면 의도적으로 변경해야 합니다.
 - **손으로 쓰는 frontmatter를 키 세 개로 한정했습니다**. 사람과 에이전트가 손으로 쓰는 페이지에는 `type`, `title`, `description`만 둡니다. 호환성이 손상된 네 가지 변경 중 어느 것도 이 키들과 관계가 없었으므로, 버전이 바뀔 때 그런 페이지는 수정할 필요가 없었습니다. 추적성 도구가 쓰는 페이지에는 `generated`와 `sources`도 있으므로, 변경이 그 페이지들에 미칠 수 있었습니다.
 - **업그레이드할 때마다 어휘를 다시 읽습니다**. 버전이 올라가면 새 텍스트와 대조해 타입 목록과 필수 키를 검토합니다.
-- **버전 번호뿐 아니라 커밋도 기록합니다**. v0.3에서 초안 표시가 빠진 날, MUST와 SHOULD 같은 키워드를 정의하는 문장도 텍스트에서 빠졌습니다. 명세에 따르면, 버전이 릴리스된 뒤에 규범적 텍스트를 바꾸려면 새 버전이 필요합니다(OKF v0.3 §12). 이 수정이 거기에 해당하는지는 설명이 없었습니다. 읽은 커밋을 기록해 두면 나중에 이 질문에 답할 수 있습니다.
+- **버전 번호뿐 아니라 커밋도 기록합니다**. v0.3에서 초안 표시가 빠진 날, MUST와 SHOULD 같은 키워드를 정의하는 문장도 텍스트에서 빠졌습니다. 명세에 따르면, 버전이 릴리스된 뒤에 규범적 텍스트를 바꾸려면 새 버전이 필요합니다(OKF v0.3 §12). 이 수정이 규범적 텍스트의 변경에 해당하는지는 명세에 나와 있지 않았습니다. 읽은 커밋을 기록해 두면 나중에 이 질문에 답할 수 있습니다.
 
 ```yaml
 # bundle-root index.md

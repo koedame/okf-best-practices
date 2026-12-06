@@ -6,7 +6,7 @@ tags: [scale, performance, index]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /scale/at-three-thousand-files.md
-x-okfbp-source-sha256: "9271e06f90b98f39dcd4822c2ef2edcf5f8b35605bb4f17c5c6dd3a3b8334a08"
+x-okfbp-source-sha256: "b71393a02a6803a92797db81a44564867e7598f33ec0d1eb4541824d96989c95"
 ---
 
 # 파일이 약 3,000개일 때 달라진 것
@@ -63,7 +63,7 @@ frontmatter가 있는 파일이 많아질수록, frontmatter를 만나는 도구
 
 ## 달라지지 않은 것
 
-모든 번들에 참조 유효성 검사 도구를 돌렸을 때 오류는 보고되지 않았습니다. 규모가 커지면서 실행 시간과 유지보수 작업은 늘었지만, 페이지가 명세에 적합하지 않게 되지는 않았습니다.
+모든 번들에 공식 유효성 검사 도구를 돌렸을 때 오류는 보고되지 않았습니다. 규모가 커지면서 실행 시간과 유지보수 작업은 늘었지만, 페이지가 명세에 적합하지 않게 되지는 않았습니다.
 
 ## 근거
 

@@ -6,14 +6,14 @@ tags: [frontmatter, yaml, limits, tooling]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-yaml-alone-cannot-do.md
-x-okfbp-source-sha256: "f17f5b31d210790ae8cddc9966921eddc5ef7fa49c9a55d4edf382e660398453"
+x-okfbp-source-sha256: "6cfead39e22536eeb6bd088a95968ed578eac6bde89800015529a8e5198f8e81"
 ---
 
 # frontmatter だけではできなかったこと
 
 frontmatter は、ページについての事実を置くのに向いた場所です。計算やチェックが要るもの、キーを知らないツールに読ませたいものを置くのには向きません。YAML だけで解こうとした問題が 5 つあり、どれもツールを足すか、同じ情報を本文にも置くことになりました。
 
-根拠の種類は節ごとに違います。測定したもの、実際に起きたこと、設計判断が 1 つあり、どれに当たるかを各節に書いています。
+根拠の種類は節ごとに違います。測定したもの、実際に起きたことのほかに、設計判断が 2 つあります。どれに当たるかは各節に書いています。
 
 ## 内容のハッシュ: 仕様にはそのためのフィールドがない
 

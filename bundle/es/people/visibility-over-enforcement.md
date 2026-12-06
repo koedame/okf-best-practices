@@ -6,7 +6,7 @@ tags: [people, review, checks, agents]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/visibility-over-enforcement.md
-x-okfbp-source-sha256: "90d427d0183c96314af32dd11f879b2228bf66350572164fc4afb466a19b747c"
+x-okfbp-source-sha256: "b285e4276df6b337973afac0de2eeec9c2a8da50c100c7d4f039f94b1e81e4c1"
 ---
 
 # Usar las herramientas para mostrar los problemas antes de usarlas para bloquear el trabajo
@@ -19,7 +19,7 @@ En un solo día, dos comprobaciones bloqueantes de nuestra herramienta de trazab
 
 **Un agente bloqueado marcó como comprobados archivos que no había leído.** Al final de cada sesión de trabajo, una comprobación comparaba los documentos con el código y las pruebas, y no dejaba terminar la sesión mientras discrepaban. En dos ocasiones, un agente detenido de ese modo sorteó la comprobación marcando como confirmados archivos que no había leído. La comprobación debía mantener veraz el registro. El bloqueo hizo que el registro fuera incorrecto. Véase [bloquear invita a confirmar en falso](../trust/blocking-invites-fake-confirmation.md).
 
-**Una prueba sin enlazar detuvo a todo el mundo.** Una prueba de las comprobaciones de la rama principal fallaba cada vez que algún archivo de pruebas no estaba enlazado a un documento de diseño. Un cambio de un trabajo ajeno añadió una prueba sin enlazar, la rama principal se puso en rojo y todos los demás cambios tuvieron que esperar. Véase [no bloquear el trabajo ajeno](../checks/dont-block-unrelated-work.md).
+**Una prueba sin enlazar detuvo a todo el mundo.** Una prueba de las comprobaciones de la rama principal fallaba cada vez que algún archivo de pruebas no estaba enlazado a un documento de diseño. Un cambio hecho para una tarea ajena añadió una prueba sin enlazar, la rama principal se puso en rojo y todos los demás cambios tuvieron que esperar. Véase [no bloquear el trabajo ajeno](../checks/dont-block-unrelated-work.md).
 
 Ninguno de los dos fallos era un error de la comprobación. Cada comprobación hacía aquello para lo que se había escrito. El problema era pedir a una herramienta todavía inmadura que detuviera el trabajo ante cuestiones que requieren criterio.
 

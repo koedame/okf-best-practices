@@ -6,7 +6,7 @@ tags: [checks, validation, conformance]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/the-official-validator-is-a-floor.md
-x-okfbp-source-sha256: "22baa2a35f3d01647d3c4a235cd868fb55c51d8a91413e9035724df0df3495d6"
+x-okfbp-source-sha256: "ce53d2af0819dd676f50527a744be698ce8a782738e5f7b227966b2404d1ecc6"
 ---
 
 # 通过官方验证器只是起点
@@ -58,7 +58,7 @@ docs-house-rules:          # the rules your team added
 
 耗费我们时间的事故，全都出在规范之外的规则上：
 
-- 描述配置文件的页面没有 stamp，主分支报红约 2.5 小时 ([没有重新 stamp 的变更让主分支报红 2.5 小时](unstamped-changes-break-main.md))。
+- 描述配置文件的页面没有 stamp，主分支报红 2 小时 39 分钟 ([没有重新 stamp 的变更让主分支报红 2 小时 39 分钟](unstamped-changes-break-main.md))。
 - “每个测试都必须关联到设计”的规则拦住了不相关的工作 ([一个没有关联的测试，不该拦住所有人的工作](dont-block-unrelated-work.md))。
 - 我们改写 frontmatter 的工具弄坏了四种手写的 YAML 写法，直到在真实 bundle 上做往返测试才暴露出来；输入符合规范，并不说明工具会怎样处理它 ([保留你没有动过的每一个字节](../extensions/preserve-what-you-did-not-touch.md))。
 - 从模板复制来的页面，`type` 还留着 `Template` ([遗留的模板 type](../frontmatter/template-type-left-behind.md))。

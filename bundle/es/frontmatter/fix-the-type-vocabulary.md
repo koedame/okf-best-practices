@@ -6,7 +6,7 @@ tags: [frontmatter, type, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/fix-the-type-vocabulary.md
-x-okfbp-source-sha256: "5e8e317cced6baa08180cecba80aa7cb354820b37d50d36260742dda5319f7d8"
+x-okfbp-source-sha256: "d152717ee6d51b31a6bc3614352276364f87ad6a324cac892e92d890cbd5e8fc"
 ---
 
 # Fijar el vocabulario de tipos en una tabla pequeña
@@ -58,7 +58,7 @@ Más adelante incorporamos una herramienta de trazabilidad que tiene sus propios
 
 ## Qué cuesta y cuándo no conviene hacerlo
 
-El costo es la fricción en el borde. Un tipo nuevo de página exige una decisión breve y un cambio en tres lugares antes de que la página pueda integrarse. Esa fricción es precisamente lo que se busca: obliga a preguntarse «¿es un tipo nuevo o un Playbook con otro nombre?».
+El costo es una fricción cada vez que aparece un tipo nuevo de página. Exige una decisión breve y un cambio en tres lugares antes de que la página pueda integrarse. Esa fricción es precisamente lo que se busca: obliga a preguntarse «¿es un tipo nuevo o un Playbook con otro nombre?».
 
 La restricción se aplica solo del lado del productor. Una herramienta que lee bundles ajenos debe aceptar tipos que nunca ha visto (OKF v0.3 §4.1, §11).
 

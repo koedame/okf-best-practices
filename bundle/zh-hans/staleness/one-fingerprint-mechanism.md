@@ -1,12 +1,12 @@
 ---
 type: Pitfall
 title: "两套指纹机制最后做的是同一件事"
-description: "我们的设计页面里存着所描述配置文件的哈希，而后来引入的可追溯性工具为同一目的又保存了自己的代码指纹。几天之内，“这个页面落后了”就有了两种说法，于是我们把页面迁进该工具，只留一套。"
+description: "我们的设计页面里存着所描述配置文件的哈希，而约三天后引入的可追溯性工具为同一目的又保存了自己的代码指纹。这样，“这个页面落后了”就有了两种说法，于是我们在一小时之内把 17 个页面中的 16 个迁进了该工具。"
 tags: [staleness, fingerprints, extensions]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/one-fingerprint-mechanism.md
-x-okfbp-source-sha256: "59c483f445865e1e271f6c2bc422a2e3dc3456a8e59554f060c621bc19667b8a"
+x-okfbp-source-sha256: "eaa21149df3b769447bee2625ce988fc742b8bb2be5aef03880c7d0cba442612"
 ---
 
 # 两套指纹机制最后做的是同一件事

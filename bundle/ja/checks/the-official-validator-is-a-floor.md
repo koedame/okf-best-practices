@@ -6,7 +6,7 @@ tags: [checks, validation, conformance]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/the-official-validator-is-a-floor.md
-x-okfbp-source-sha256: "22baa2a35f3d01647d3c4a235cd868fb55c51d8a91413e9035724df0df3495d6"
+x-okfbp-source-sha256: "ce53d2af0819dd676f50527a744be698ce8a782738e5f7b227966b2404d1ecc6"
 ---
 
 # 公式バリデーターに通るのは出発点
@@ -58,7 +58,7 @@ docs-house-rules:          # the rules your team added
 
 時間を取られた出来事は、どれも仕様にないルールの中で起きました。
 
-- 設定ファイルを説明するページのスタンプが更新されず、main ブランチが約 2.5 時間赤いままだった（[スタンプのない変更が main を壊す](unstamped-changes-break-main.md)）。
+- 設定ファイルを説明するページのスタンプが更新されず、main ブランチが 2 時間 39 分赤いままだった（[スタンプのない変更が main を壊す](unstamped-changes-break-main.md)）。
 - すべてのテストを設計にリンクするというルールが、無関係な作業を止めた（[無関係な作業を止めない](dont-block-unrelated-work.md)）。
 - frontmatter を書き換える自作のツールが、手書きの YAML の 4 つの書き方を壊した。実際のバンドルで読み書きを往復させるテストをして、初めて分かった。入力が適合していても、ツールがその入力をどう扱うかについては何も分からない（[触っていないバイトはすべて保つ](../extensions/preserve-what-you-did-not-touch.md)）。
 - テンプレートからコピーした `type` が `Template` のまま残っていた（[テンプレートの type の置き忘れ](../frontmatter/template-type-left-behind.md)）。

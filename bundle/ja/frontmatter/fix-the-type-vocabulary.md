@@ -6,7 +6,7 @@ tags: [frontmatter, type, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/fix-the-type-vocabulary.md
-x-okfbp-source-sha256: "5e8e317cced6baa08180cecba80aa7cb354820b37d50d36260742dda5319f7d8"
+x-okfbp-source-sha256: "d152717ee6d51b31a6bc3614352276364f87ad6a324cac892e92d890cbd5e8fc"
 ---
 
 # type の語彙を小さな表 1 つに固定する
@@ -58,7 +58,7 @@ type を足すときは、表、書き方のルールの行、その type に依
 
 ## コストと、向かない場合
 
-コストは、語彙の外に出ようとするときの手間です。新しい種類のページをマージするには、その前に短い判断と 3 か所の変更が要ります。この手間は意図したものです。「これは本当に新しい種類か、名前が違うだけの Playbook か」を考えるきっかけになるからです。
+コストは、新しい種類のページが現れるたびにかかる手間です。そのページをマージする前に、短い判断と 3 か所の変更が要ります。この手間は意図したものです。「これは本当に新しい種類か、名前が違うだけの Playbook か」を考えるきっかけになるからです。
 
 この制限はプロデューサー側にだけ設けてください。ほかの人のバンドルを読むツールは、見たことのない type を受け入れなければなりません（OKF v0.3 §4.1, §11）。
 

@@ -6,14 +6,14 @@ tags: [frontmatter, yaml, limits, tooling]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-yaml-alone-cannot-do.md
-x-okfbp-source-sha256: "f17f5b31d210790ae8cddc9966921eddc5ef7fa49c9a55d4edf382e660398453"
+x-okfbp-source-sha256: "6cfead39e22536eeb6bd088a95968ed578eac6bde89800015529a8e5198f8e81"
 ---
 
 # frontmatter만으로는 할 수 없었던 일
 
 frontmatter는 페이지에 관한 사실을 저장하기에 좋은 곳입니다. 하지만 계산하거나 검사해야 하는 것, 직접 정한 키를 모르는 도구가 읽어야 하는 것을 두기에는 맞지 않습니다. YAML만으로 문제를 풀려 한 일이 다섯 번 있었고, 그때마다 도구를 더하거나 같은 정보를 본문에도 적어야 했습니다.
 
-근거 수준은 항목마다 다릅니다. 아래 항목 중 측정한 것도 있고, 직접 겪은 것도 있고, 설계 결정인 것도 하나 있습니다. 각 절에 어느 쪽인지 적었습니다.
+근거 수준은 항목마다 다릅니다. 아래 항목 중 측정한 것도 있고, 직접 겪은 것도 있고, 설계 결정인 것도 두 개 있습니다. 각 절에 어느 쪽인지 적었습니다.
 
 ## 콘텐츠 해시: 명세에는 해시 필드가 없습니다
 

@@ -1,15 +1,15 @@
 ---
 type: Comparison
-title: OKF 与 wiki 的取舍：易于编辑，还是评审与纯文件
+title: wiki 更容易编辑，OKF bundle 更容易评审和检查
 description: 对不用 git 的人来说，wiki 更容易编辑和搜索。OKF bundle 提供 diff、合入前的评审、持续集成 (CI) 中的检查，以及智能体不需要 wiki API 就能读的页面。如果要把 bundle 的页面发到 wiki，先去掉 frontmatter，并改写只在别的系统里才有效的链接。
 tags: [wiki, review, agents, comparison]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-a-wiki.md
-x-okfbp-source-sha256: "693759f78aa6fe49aebfe270d2c5e5abacf0914c014b06d72f241f08c92dcef1"
+x-okfbp-source-sha256: "90ef33b35df942b113f48c2455ab7d9cb77244809a7a62929e61f971d1eee7cd"
 ---
 
-# OKF 与 wiki 的取舍：易于编辑，还是评审与纯文件
+# wiki 更容易编辑，OKF bundle 更容易评审和检查
 
 wiki 把知识放在浏览器编辑器后面，OKF bundle 把知识放在文件里，通常是 git 仓库。对大多数人来说，wiki 更容易修改；bundle 则更方便评审、机器检查和智能体读取。我们有些页面两边都放，在两个系统之间搬运页面时，做了两处修正，还发现了一处链接错误。
 
@@ -51,7 +51,7 @@ send(page):
 
 ### 只在另一个系统里有效的链接
 
-这个问题不是 wiki 造成的，但属于同一类跨系统的问题。有一个 bundle 页面带着从议题跟踪系统复制来的链接 `[#42](/issues/42)`。在跟踪系统里渲染时，`/issues/42` 会打开那个议题。而在 bundle 里，以 `/` 开头的路径从 bundle 根目录解析 (OKF v0.3 §6)，所以这个链接指向一个不存在的文件 `issues/42`。规范的参考验证器把它报告为目标不在 bundle 内的链接。
+这个问题不是 wiki 造成的，但属于同一类跨系统的问题。有一个 bundle 页面带着从议题跟踪系统复制来的链接 `[#42](/issues/42)`。在跟踪系统里渲染时，`/issues/42` 会打开那个议题。而在 bundle 里，以 `/` 开头的路径从 bundle 根目录解析 (OKF v0.3 §6)，所以这个链接指向一个不存在的文件 `issues/42`。规范的官方验证器把它报告为目标不在 bundle 内的链接。
 
 我们的做法：把这个引用写成纯文本 (`#42`)；如果跟踪系统之外的读者需要打开它，就写成完整的 URL。消费者必须接受损坏的链接 (OKF v0.3 §6.1)，所以读取时不会报错；但对跟踪系统之外的每个读者来说，这个链接都是错的。参见[只在别处有效的链接](../links/links-that-only-work-elsewhere.md)。
 
@@ -67,4 +67,4 @@ send(page):
 
 ## 证据
 
-证据等级：亲历 (`experienced`)，部分为预判 (`anticipated`)。大小检查失败和损坏的链接是我们实际遇到的；损坏的链接是对我们的 bundle 运行规范的参考验证器时发现的，同类警告只有这一条。frontmatter 显示在 wiki 上的问题没有发生：我们的历史记录显示，两个发送工具都是在它们所发送的页面加上 frontmatter 之前改好的；在我们能读取的 36 个 wiki 页面的约 1,300 个修订版本中，也没有发现 frontmatter。我们发送的页面大多在一个我们的权限读不到的 wiki 上，对这些页面，我们掌握的是各项改动的先后顺序，而不是 wiki 自己的历史记录。我们没有测量两种系统下的编辑速度或贡献者人数。
+证据等级：亲历 (`experienced`)，部分为预判 (`anticipated`)。大小检查失败和损坏的链接是我们实际遇到的；损坏的链接是对我们的 bundle 运行规范的官方验证器时发现的，同类警告只有这一条。frontmatter 显示在 wiki 上的问题没有发生：我们的历史记录显示，两个发送工具都是在它们所发送的页面加上 frontmatter 之前改好的；在同几周内编辑过的 36 个 wiki 页面的约 1,300 个修订版本中，也没有发现 frontmatter。这 36 个是我们能读取的几个 wiki 上最近编辑过的页面，并不是我们发送的那 35 个页面：我们发送的页面大多在一个我们的权限读不到的 wiki 上，对这些页面，我们掌握的是各项改动的先后顺序，而不是 wiki 自己的历史记录。我们没有测量两种系统下的编辑速度或贡献者人数。

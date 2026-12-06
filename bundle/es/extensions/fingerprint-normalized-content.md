@@ -69,7 +69,7 @@ Cuando `checked_fingerprint` deja de coincidir con la huella digital actual del 
 
 - **Una regla de normalización es una decisión que hay que mantener estable.** Si se cambia, todas las huellas digitales guardadas dejan de coincidir a la vez. Conviene tratarla como parte de la forma del documento y versionarla ([Dar a cada documento la versión de su forma](version-your-document-shape.md)).
 - **Algunos cambios reales se cuelan.** Un cambio solo en una clave ajena a las cuatro partes no mueve la huella digital. Es la intención, pero hay que aceptarlo: si una clave tiene significado para los lectores, conviene añadirla al material.
-- **Algunos cambios sin significado siguen contando como cambio.** Reformular una frase sin cambiar su significado cambia la huella digital. Una herramienta no puede distinguirlo; una persona que marque la edición como trivial sí ([Un sello trivial sobre un cambio real lo oculta a todo lo que depende de él](../trust/trivial-stamps-hide-real-changes.md)).
+- **Algunos cambios sin significado siguen contando como cambio.** Reformular una frase sin cambiar su significado cambia la huella digital. Una herramienta no puede distinguirlo; una persona que marque la edición como trivial sí ([Un sello trivial sobre un cambio real lo oculta al nivel de confianza y a la comprobación permanente](../trust/trivial-stamps-hide-real-changes.md)).
 
 Si nada depende de la huella digital de una página y solo se quiere saber si un archivo cambió en absoluto, un hash en bruto o el propio identificador de objeto del sistema de control de versiones es más sencillo y basta.
 

@@ -6,7 +6,7 @@ tags: [agents, concurrency, fingerprints]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/parallel-agents-share-one-bundle.md
-x-okfbp-source-sha256: "487dbbfe38807ec28091b54cec33ff905aae806540da90ad3f242d971fb86b90"
+x-okfbp-source-sha256: "77a764264674e47ce118a79b9144a7074e25cbebda480e6e1ea689a46b7ae042"
 ---
 
 # Varios agentes en paralelo en una misma copia de trabajo compiten por las mismas huellas digitales
@@ -52,7 +52,7 @@ Al enumerar todos los nombres, la comprobación salta sea cual sea el archivo qu
 
 La mayor parte del código está cubierta solo por documentos poco detallados, así que el desfase ahí no se informa en el momento en que ocurre. Es una contrapartida que aceptamos a propósito.
 
-Una revisión que se pasa por alto cuesta tiempo. Una vez, dos cambios se integraron sin volver a registrar las huellas digitales a las que afectaban, y la rama principal estuvo en rojo unas dos horas y media hasta que la revisión se puso al día. La comprobación después del rebase se añadió a raíz de aquello.
+Una revisión que se pasa por alto cuesta tiempo. Una vez, dos cambios se integraron sin volver a registrar las huellas digitales a las que afectaban, y la rama principal estuvo en rojo 2 horas y 39 minutos hasta que la revisión se puso al día. La comprobación después del rebase se añadió a raíz de aquello.
 
 Renumerar tras una colisión cambia un nombre de archivo, y cualquier enlace al nombre antiguo debe cambiar en el mismo commit.
 

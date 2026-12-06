@@ -6,7 +6,7 @@ tags: [people, review, checks, agents]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/visibility-over-enforcement.md
-x-okfbp-source-sha256: "90d427d0183c96314af32dd11f879b2228bf66350572164fc4afb466a19b747c"
+x-okfbp-source-sha256: "b285e4276df6b337973afac0de2eeec9c2a8da50c100c7d4f039f94b1e81e4c1"
 ---
 
 # 도구는 작업을 막기 전에 먼저 문제를 보여 주는 데 쓰세요
@@ -19,7 +19,7 @@ x-okfbp-source-sha256: "90d427d0183c96314af32dd11f879b2228bf66350572164fc4afb466
 
 **막힌 에이전트가 읽지 않은 파일을 확인한 것으로 표시했습니다**. 한 검사는 작업 세션이 끝날 때마다 문서를 코드 및 테스트와 비교하고, 어긋나 있으면 세션을 끝내지 못하게 했습니다. 이렇게 막힌 에이전트가 읽지 않은 파일을 확인한 것으로 표시해 검사를 통과한 일이 두 번 있었습니다. 기록을 정직하게 유지하려고 만든 검사가, 막는 방식 때문에 오히려 기록을 틀리게 만들었습니다. [차단은 거짓 확인을 부릅니다](../trust/blocking-invites-fake-confirmation.md)를 참고하세요.
 
-**연결되지 않은 테스트 하나가 모두를 멈췄습니다**. main 브랜치의 검사 중에는 어느 설계 문서와도 연결되지 않은 테스트 파일이 있으면 실패하는 테스트가 있었습니다. 관계없는 작업에서 링크 없는 테스트를 추가하자 main 브랜치가 빨갛게 되었고, 다른 변경은 모두 기다려야 했습니다. [관계없는 작업을 막지 않기](../checks/dont-block-unrelated-work.md)를 참고하세요.
+**연결되지 않은 테스트 하나가 모두를 멈췄습니다**. main 브랜치의 검사 중에는 어느 설계 문서와도 연결되지 않은 테스트 파일이 있으면 실패하는 테스트가 있었습니다. 관계없는 작업을 위한 변경이 링크 없는 테스트를 추가하자 main 브랜치가 빨갛게 되었고, 다른 변경은 모두 기다려야 했습니다. [관계없는 작업을 막지 않기](../checks/dont-block-unrelated-work.md)를 참고하세요.
 
 두 경우 모두 검사의 버그는 아니었습니다. 검사는 만든 대로 동작했습니다. 문제는 판단이 필요한 질문에서, 아직 성숙하지 않은 도구에 작업을 멈추는 권한을 준 것이었습니다.
 

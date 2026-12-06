@@ -6,7 +6,7 @@ tags: [agents, concurrency, fingerprints]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/parallel-agents-share-one-bundle.md
-x-okfbp-source-sha256: "487dbbfe38807ec28091b54cec33ff905aae806540da90ad3f242d971fb86b90"
+x-okfbp-source-sha256: "77a764264674e47ce118a79b9144a7074e25cbebda480e6e1ea689a46b7ae042"
 ---
 
 # 한 작업 사본에서 병렬로 일하는 에이전트는 같은 핑거프린트를 두고 다툽니다
@@ -52,7 +52,7 @@ duplicate number 0042: decisions/0042-queue-retries.md, decisions/0042-cache-key
 
 코드 대부분은 개략적인 문서로만 덮여 있으므로, 그 부분의 드리프트는 일어나는 순간에는 보고되지 않습니다. 알고서 선택한 절충입니다.
 
-재확인을 놓치면 시간이 듭니다. 한번은 변경 두 개가 영향을 준 핑거프린트를 다시 기록하지 않은 채 들어갔고, 재확인이 따라잡을 때까지 main 브랜치가 약 2.5시간 동안 실패 상태였습니다. 리베이스 뒤의 검사는 그 일 이후에 추가했습니다.
+재확인을 놓치면 시간이 듭니다. 한번은 변경 두 개가 영향을 준 핑거프린트를 다시 기록하지 않은 채 들어갔고, 재확인이 따라잡을 때까지 main 브랜치가 2시간 39분 동안 실패 상태였습니다. 리베이스 뒤의 검사는 그 일 이후에 추가했습니다.
 
 충돌 뒤에 번호를 다시 매기면 파일 이름이 바뀌므로, 예전 이름을 가리키는 링크도 같은 커밋에서 고쳐야 합니다.
 

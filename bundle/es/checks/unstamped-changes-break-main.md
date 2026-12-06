@@ -1,17 +1,17 @@
 ---
 type: Pitfall
-title: "Los cambios sin sello actualizado dejaron la rama principal en rojo durante 2,5 horas"
-description: "Dos commits cambiaron un archivo de configuración sin volver a registrar el hash en las páginas que lo describen, y todas las ejecuciones completas de las pruebas fallaron durante unas 2,5 horas. La comprobación de contenido desactualizado debe ejecutarse después del rebase, en el paso que hace push a la rama principal, y detenerse solo ante las líneas que se refieren a archivos que ese cambio tocó."
+title: "Los cambios sin sello actualizado dejaron la rama principal en rojo durante 2 horas y 39 minutos"
+description: "Dos commits cambiaron un archivo de configuración sin volver a registrar el hash en las páginas que lo describen, y todas las ejecuciones completas de las pruebas fallaron durante 2 horas y 39 minutos. La comprobación de contenido desactualizado debe ejecutarse después del rebase, en el paso que hace push a la rama principal, y detenerse solo ante las líneas que se refieren a archivos que ese cambio tocó."
 tags: [checks, ci, staleness, incident]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/unstamped-changes-break-main.md
-x-okfbp-source-sha256: "50ecf7ecddf8f87c0cb04d1981cb7359ed8e7d4eff8cf888c0cd81f75d845224"
+x-okfbp-source-sha256: "c651652eec0b6745ecd36734b2344d531bf347f34d5690f4c4a6db22f409b26d"
 ---
 
-# Los cambios sin sello actualizado dejaron la rama principal en rojo durante 2,5 horas
+# Los cambios sin sello actualizado dejaron la rama principal en rojo durante 2 horas y 39 minutos
 
-Si una comprobación compara una página con el hash de un archivo que describe, el hash debe registrarse de nuevo cada vez que el archivo cambia, y debe ser correcto en el commit que de verdad se integra, después de cualquier rebase. La nuestra se comprobaba en el conjunto de pruebas, pero no en el paso que hace push a la rama principal. Se colaron dos commits y todas las ejecuciones completas de las pruebas fallaron durante unas 2,5 horas.
+Si una comprobación compara una página con el hash de un archivo que describe, el hash debe registrarse de nuevo cada vez que el archivo cambia, y debe ser correcto en el commit que de verdad se integra, después de cualquier rebase. La nuestra se comprobaba en el conjunto de pruebas, pero no en el paso que hace push a la rama principal. Se colaron dos commits y todas las ejecuciones completas de las pruebas fallaron durante 2 horas y 39 minutos.
 
 ## Qué ocurrió
 
@@ -19,10 +19,10 @@ Nuestro bundle de registros de diseño describe la configuración del sistema. C
 
 Un agente que trabajaba en una tarea actualizó páginas de diseño para un cambio que estaba haciendo. Después hizo dos commits más que cambiaban solo un archivo de configuración. Ninguno de los dos selló las páginas que describen ese archivo. El informe de cierre del agente decía que había actualizado y sellado las páginas de diseño, lo cual era cierto para el commit anterior pero no para los dos commits que solo tocaban configuración.
 
-![Dos commits sin sellar mantuvieron en rojo todas las ejecuciones completas de las pruebas durante unas 2,5 horas; el rojo terminó por casualidad, y la corrección movió la comprobación al paso que hace push.](unstamped-changes-break-main.svg)
+![Dos commits sin sellar mantuvieron en rojo todas las ejecuciones completas de las pruebas durante 2 horas y 39 minutos; el rojo terminó por casualidad, y la corrección movió la comprobación al paso que hace push.](unstamped-changes-break-main.svg)
 
 - **Qué falló:** una prueba, la que compara las páginas de diseño con los archivos de configuración que describen. Nombraba cada página que había quedado atrasada.
-- **Durante cuánto tiempo:** unas 2,5 horas, desde el primer commit sin sellar hasta el siguiente commit que registró hashes nuevos.
+- **Durante cuánto tiempo:** 2 horas y 39 minutos, desde el primer commit sin sellar hasta el siguiente commit que registró hashes nuevos.
 - **Qué detuvo:** durante esa ventana, todas las ejecuciones completas de las pruebas fallaron en esta única prueba. El resto del trabajo que ejecutaba el conjunto de pruebas completo tuvo que parar y averiguar si el fallo era propio o ya estaba allí.
 - **Qué no rompió:** el sistema en funcionamiento. El cambio de configuración funcionaba; solo faltaba constancia de que las páginas se habían revisado a la luz de ese cambio.
 
@@ -73,4 +73,4 @@ Un push directo a la rama principal no pasa por la herramienta de integración, 
 
 Ocurrió así, y las horas salen del historial de commits. No medimos cuánto tiempo perdió el resto del trabajo durante la ventana en rojo; solo sabemos que todas las ejecuciones completas fallaron en ella y que el resto del trabajo tuvo que parar a investigar.
 
-Esta parte se midió reproduciendo la rama principal commit a commit durante todo el periodo en que se usó el esquema de hashes, unos 430 commits en 2,7 días, y recalculando en cada commit todos los hashes registrados, como hace la prueba. La ventana de este caso duró 2 horas y 39 minutos, y unos 17 commits llegaron a la rama principal mientras estaba en rojo. No fue la única: la rama principal estuvo en rojo 15 veces en esos 2,7 días. Once de ellas duraron menos de 20 segundos, porque un commit posterior del mismo push selló las páginas. Cuatro duraron un minuto o más: esta, y tres de entre 2 y 11 minutos. Una de las largas fue anterior a la comprobación de integración, y las tres cortas, posteriores, así que la comprobación no acabó con las ventanas en rojo, pero ninguna posterior duró más de unos 11 minutos. El historial no muestra por qué camino llegaron esos tres cambios a la rama principal. Los registros de pruebas de aquel periodo ya no existen, así que no pudimos contar las ejecuciones completas fallidas. Para el enfoque general de detener con una máquina en lugar de con una lista de verificación, véase [Hacer cumplir el formato con comprobaciones, no con una regla escrita](enforce-with-checks-not-prose.md).
+Esta parte se midió reproduciendo la rama principal commit a commit durante todo el periodo en que se usó el esquema de hashes, unos 430 commits en 2,7 días, y recalculando en cada commit todos los hashes registrados, como hace la prueba. La ventana de este caso duró 2 horas y 39 minutos, y unos 17 commits llegaron a la rama principal mientras estaba en rojo. No fue la única: la rama principal estuvo en rojo 15 veces en esos 2,7 días. Once de ellas duraron menos de 20 segundos, porque un commit posterior del mismo push selló las páginas. Cuatro duraron un minuto o más: esta, y tres de 1,8; 5,6 y 10,5 minutos. Esta fue anterior a la comprobación de integración, y las otras tres, posteriores, así que la comprobación no acabó con las ventanas en rojo, pero ninguna posterior duró más de unos 11 minutos. El historial no muestra por qué camino llegaron esos tres cambios a la rama principal. Los registros de pruebas de aquel periodo ya no existen, así que no pudimos contar las ejecuciones completas fallidas. Para el enfoque general de detener con una máquina en lugar de con una lista de verificación, véase [Hacer cumplir el formato con comprobaciones, no con una regla escrita](enforce-with-checks-not-prose.md).

@@ -6,7 +6,7 @@ tags: [adoption, migration, descriptions]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/migrate-one-directory-at-a-time.md
-x-okfbp-source-sha256: "36a109711d38e68bc7fc2bb5f267a80256306f22cb9db74613cdd50c751e2dd5"
+x-okfbp-source-sha256: "0c4698dc02edb7e66f3ebc758837babc4d3f10a6320e3010abe73a77b8955e64"
 ---
 
 # Migrar un directorio cada vez, leyendo cada página
@@ -54,9 +54,9 @@ decisions/0007-use-a-queue.md
 
 **Tandas por directorio.** Dividimos la lista de pendientes en tandas de unas 30 a 60 páginas, cada una de un directorio o de una parte de uno, y ejecutamos cada tanda como una tarea aparte. En cada tanda, un agente LLM leía las páginas de una en una y escribía cada descripción a partir de lo que decía la página. Las 1000 fichas de referencia entraron en 8 tandas de unas 125. Las tandas eran trabajo de baja prioridad que se ejecutaba solo con capacidad sobrante, de modo que no competían con otras tareas.
 
-![La lista de pendientes esperó cinco días a que hubiera capacidad sobrante y luego se vació en unas 2,5 horas.](migrate-one-directory-at-a-time.svg)
+![La lista de pendientes esperó cinco días a que hubiera capacidad sobrante y luego se vació en unas 2 horas y 20 minutos.](migrate-one-directory-at-a-time.svg)
 
-La lista de pendientes apenas se movió durante cinco días y luego se vació en unas dos horas y media, cuando apareció capacidad sobrante. Las 1000 fichas terminaron el mismo día, con sus 8 tandas completadas con unos 20 minutos de diferencia entre sí. La migración entera duró seis días desde la decisión. Mantuvimos los nombres y las ubicaciones de los archivos como estaban (véase [Mantener estables las rutas](keep-paths-stable.md)).
+La lista de pendientes apenas se movió durante cinco días y luego se vació en unas 2 horas y 20 minutos, cuando apareció capacidad sobrante. Las 1000 fichas terminaron el mismo día, con sus 8 tandas completadas con unos 20 minutos de diferencia entre sí. La migración entera duró seis días desde la decisión. Mantuvimos los nombres y las ubicaciones de los archivos como estaban (véase [Mantener estables las rutas](keep-paths-stable.md)).
 
 Cuando la lista de pendientes llegó a cero, borramos el archivo y el código que lo leía, para que ninguna página nueva pudiera aparcarse ahí.
 
@@ -66,8 +66,8 @@ Cuando la lista de pendientes llegó a cero, borramos el archivo y el código qu
 - **Los índices crecen una línea por página.** Dos de nuestros índices pasaron de 200 líneas. Véase [Los índices crecen](../index-and-log/indexes-grow.md).
 - **La lista de pendientes es una excepción temporal.** Solo es segura si se borra cuando queda vacía.
 
-Si hay unas pocas docenas de páginas, se puede prescindir de la lista de pendientes y de las tandas y convertirlas de una sentada, leyendo igualmente cada página. Si las descripciones pueden copiarse de un campo existente que alguien ya escribió a mano, como una línea de resumen, una pasada con un script pierde menos calidad, pero conviene comprobar antes una muestra. Las razones para leer cada página se explican en [Escribir las descripciones después de leer](../frontmatter/write-descriptions-by-reading.md).
+Si hay unas pocas docenas de páginas, se puede prescindir de la lista de pendientes y de las tandas y convertirlas de una sentada, leyendo igualmente cada página. Si las descripciones pueden copiarse de un campo existente que alguien ya escribió a mano, como una línea de resumen, una pasada con un script que lo copie tiene menos probabilidades de escribir una descripción errónea, pero conviene comprobar antes una muestra. Las razones para leer cada página se explican en [Escribir las descripciones después de leer](../frontmatter/write-descriptions-by-reading.md).
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`; no se midió como experimento. Las cifras de páginas salen del historial del archivo de pendientes: unas 360 líneas el día en que decidimos, cero seis días después. Esta parte la contamos a partir del historial: la lista de pendientes tenía unas 360 líneas el día en que decidimos y unas 360 cinco días después. Las ocho tandas de páginas, de 28 a 61 páginas cada una, se confirmaron en commits en unas 2 horas y 20 minutos de una misma tarde, contadas desde la primera hasta la última, y las ocho tandas de fichas, de unas 125, en unos 20 minutos. Los commits de la migración no renombraron ningún archivo ni borraron ninguna línea del cuerpo. No comparamos con una conversión con script, así que no podemos decir cuántas descripciones generadas habrían sido erróneas. Se podrían comparar las descripciones escritas leyendo y las generadas con script sobre una muestra de páginas, pero no lo hemos hecho, así que la afirmación central sigue siendo `experienced`.
+Nivel de evidencia: `experienced`; no se midió como experimento. Las cifras de páginas salen del historial del archivo de pendientes: unas 360 líneas el día en que decidimos, todavía unas 360 cinco días después y cero seis días después. Las ocho tandas de páginas, de 28 a 61 páginas cada una, se confirmaron en commits en unas 2 horas y 20 minutos de una misma tarde, contadas desde la primera hasta la última, y las ocho tandas de fichas, de unas 125, en unos 20 minutos. Los commits de la migración no renombraron ningún archivo ni borraron ninguna línea del cuerpo. No comparamos con una conversión con script, así que no podemos decir cuántas descripciones generadas habrían sido erróneas. Se podrían comparar las descripciones escritas leyendo y las generadas con script sobre una muestra de páginas, pero no lo hemos hecho, así que la afirmación central sigue siendo `experienced`.

@@ -6,7 +6,7 @@ tags: [extensions, links, interoperability]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/generic-tools-ignore-your-extensions.md
-x-okfbp-source-sha256: "385b7b4940c7503a9e89c91dda9fd6742e81f5d1643f3e48bc05b0e70a4aec86"
+x-okfbp-source-sha256: "eef7f8b72846a5b425acc8cb2b7dc3e7960f90e918498f326f68e1c4ca0ea047"
 ---
 
 # Las herramientas genéricas ignoran las claves de extensión
@@ -41,7 +41,7 @@ x-acme-relations:
 
 Un visor genérico que lea este bundle dibuja `DES-0007` sin ninguna conexión. Un agente que solo sigue los enlaces de una página a otra nunca llega a los requisitos. Un agente que puede buscar quizá los encuentre, porque los ID aparecen también en las páginas de requisitos, pero necesita un paso más para llegar. La información está en el archivo y solo nuestra propia herramienta la lee como una relación.
 
-Un validador tampoco ayuda. Cuando pusimos en una clave de extensión la ruta de una página que no existe, el validador de referencia no dijo nada. El mismo destino roto escrito como enlace del cuerpo sí se notificó.
+Un validador tampoco ayuda. Cuando pusimos en una clave de extensión la ruta de una página que no existe, el validador oficial no dijo nada. El mismo destino roto escrito como enlace del cuerpo sí se notificó.
 
 ## Qué hicimos: generar los enlaces en el cuerpo
 
@@ -75,7 +75,7 @@ El mismo razonamiento vale para otros datos guardados en claves de extensión. U
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `measured`. El argumento parte de las definiciones que da la especificación de enlace, campo de ruta y grafo del bundle (OKF v0.3 §2, §4.1, §6.2, §6.4). Después lo medimos en dos bundles de prueba pequeños. En el primero, las relaciones de una página de diseño con otras tres páginas se guardaban solo en claves de extensión, una vez como ID y otra como rutas relativas. El segundo era igual, más un bloque generado de enlaces en el cuerpo. Pasamos ocho herramientas por ambos: el constructor de grafos del visor de referencia, el validador de referencia, el escáner de referencia y el modelo de documento de referencia del repositorio de la especificación, y cuatro analizadores de Markdown habituales, en JavaScript y Python. Cada herramienta es determinista, así que ejecutamos cada una una sola vez.
+Nivel de evidencia: `measured`. El argumento parte de las definiciones que da la especificación de enlace, campo de ruta y grafo del bundle (OKF v0.3 §2, §4.1, §6.2, §6.4). Después lo medimos en dos bundles de prueba pequeños. En el primero, las relaciones de una página de diseño con otras tres páginas se guardaban solo en claves de extensión, una vez como ID y otra como rutas relativas. El segundo era igual, más un bloque generado de enlaces en el cuerpo. Pasamos ocho herramientas por ambos: el constructor de grafos del visor de referencia, el validador oficial, el escáner de referencia y el modelo de documento de referencia del repositorio de la especificación, y cuatro analizadores de Markdown habituales, en JavaScript y Python. Cada herramienta es determinista, así que ejecutamos cada una una sola vez.
 
 - Las cinco herramientas que producen enlaces o conexiones de grafo encontraron 0 de 3 relaciones en el primer bundle y 3 de 3 en el segundo.
 - El validador ignoró una ruta rota dentro de la clave de extensión y notificó un enlace roto en el cuerpo.

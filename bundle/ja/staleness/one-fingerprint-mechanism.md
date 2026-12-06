@@ -1,12 +1,12 @@
 ---
 type: Pitfall
 title: 同じ仕事をするフィンガープリントの仕組みが 2 つになった
-description: 設計ページには、説明対象の設定ファイルのハッシュを記録していました。その後に導入したトレーサビリティツールも、同じ目的でコードのフィンガープリントを独自に記録します。数日のうちに「このページは遅れている」と判定する方法が 2 つできたので、ページをツールに移して 1 つにしました。
+description: 設計ページには、説明対象の設定ファイルのハッシュを記録していました。その約 3 日後に導入したトレーサビリティツールも、同じ目的でコードのフィンガープリントを独自に記録します。これで「このページは遅れている」と判定する方法が 2 つになったので、1 時間以内に 17 ページのうち 16 ページをツールに移しました。
 tags: [staleness, fingerprints, extensions]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/one-fingerprint-mechanism.md
-x-okfbp-source-sha256: "59c483f445865e1e271f6c2bc422a2e3dc3456a8e59554f060c621bc19667b8a"
+x-okfbp-source-sha256: "eaa21149df3b769447bee2625ce988fc742b8bb2be5aef03880c7d0cba442612"
 ---
 
 # 同じ仕事をするフィンガープリントの仕組みが 2 つになった

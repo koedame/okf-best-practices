@@ -6,7 +6,7 @@ tags: [rag, retrieval, agents, comparison]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-rag.md
-x-okfbp-source-sha256: "c911ed88e7104bb2499e171d3a04a515893b3266cce2dc0811beaf18ce0f8c85"
+x-okfbp-source-sha256: "fce60fba40903693cfa95eb4662cf9610a859ccfe4852df4f4ba7672cfb0102b"
 ---
 
 # OKF와 RAG는 서로 다른 계층에서 동작합니다
@@ -59,7 +59,7 @@ OKF 번들은 RAG의 입력이 될 수 있습니다. 각 개념의 본문을 청
 
 - **RAG만 쓰세요**. 문서의 구조를 바꾸지 않을 때, 질문의 형태가 정해져 있지 않을 때, 인덱스를 관리할 사람이 없을 때입니다.
 - **OKF만 쓰세요**. 컬렉션이 작아서 에이전트가 인덱스를 읽고 알맞은 페이지를 열 수 있고, 모호한 매칭보다 검토, 누가 관리하는지, 어떤 지식이 있는지 아는 것을 더 중시할 때입니다.
-- **둘 다 쓰세요**. 컬렉션이 크고 status, 타입, trust로도 걸러야 할 때입니다. 번들에서 RAG 인덱스를 만들고, 번들은 사람이 검토하고 고치는 쪽으로 남겨 두세요.
+- **둘 다 쓰세요**. 컬렉션이 크고 status, 타입, trust로도 걸러야 할 때입니다. 번들에서 RAG 인덱스를 만들고, 수정은 인덱스가 아니라 사람이 검토하는 번들에서 하세요.
 - **둘 다 쓰지 마세요**. 일반 파일을 키워드로 검색해서 이미 필요한 것을 찾을 수 있을 때입니다. [OKF를 쓰지 않아도 되는 경우](../start/when-not-to-use-okf.md)를 참고하세요.
 
 ## 측정한 것: 인덱스와 키워드 검색

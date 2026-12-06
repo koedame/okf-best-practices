@@ -6,7 +6,7 @@ tags: [staleness, history, sources]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/staleness-from-history.md
-x-okfbp-source-sha256: "9bb43a7ee58fe98f99615ddf2bc495ec860aef4fef43837f3fb38f52860e5275"
+x-okfbp-source-sha256: "4b3d2bf3cdf51da8c2ab3ed172f7574cba7918c2782c6c9a5188e2098b96f207"
 ---
 
 # 可以用版本历史检测过时，不必在 frontmatter 里存哈希
@@ -74,7 +74,7 @@ sources:
 
 这样的配对约有 1,400 个。召回率指的是：在 S 变化的时刻，检测器已经对 D 发出了未关闭警告的配对所占的比例。结果是 54.2%。
 
-漏报中有很多是页面与 S 的修改在同一次提交中编辑的情况。这次编辑会把基线移到 S 的新内容上，所以单靠历史无法预测之后的修复。“排除基线重置”指的就是这些配对。排除后剩下约 850 个配对，在这些配对上召回率是 89.1%。
+漏报中有很多是页面与 S 的修改在同一次提交中编辑的情况。这次编辑会把基线移到 S 的新内容上，所以单靠历史无法预测之后的修复。我们把这些配对称为基线重置。排除后剩下约 850 个配对，在这些配对上召回率是 89.1%。
 
 ![仅靠历史就标记出了 54.2% 的真实修复，排除在同一次提交中编辑页面的情况后是 89.1%；沿页面之间的链接追踪只多出 2.6 个百分点。](staleness-recall.svg)
 

@@ -6,7 +6,7 @@ tags: [trust, verification, people, agents]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/what-human-confirmation-means.md
-x-okfbp-source-sha256: "8b64c1408941b1bab0fd10f7d75b02fd3ec342c12cc599acf3abe0b0f6354938"
+x-okfbp-source-sha256: "9d2ad358e4907a3fa8d6c579e25c12a7491ae3dbb860910c19dad9a2f36d4fef"
 ---
 
 # Registrar una confirmación humana solo cuando esa persona haya comprobado ese documento
@@ -43,7 +43,7 @@ verified:
     at: "<date-time of the check>"
 ```
 
-Esperábamos que así la mayoría de nuestros bundles se quedara en «confirmado por una máquina», el nivel honesto para un trabajo que han mirado un checker y quien lo escribió. En la práctica, rara vez registramos un evento `verified`. De los alrededor de 3000 conceptos de nuestro repositorio principal, 9 están revisados por una persona, ninguno está confirmado por una máquina y el resto está sin verificar. También es honesto: nada afirma una comprobación que no se registró.
+Esperábamos que así la mayoría de nuestros bundles se quedara en «confirmado por una máquina», el nivel honesto para un trabajo que han mirado un checker y quien lo escribió. En la práctica, rara vez registramos un evento `verified`. De los alrededor de 3100 conceptos de nuestro repositorio principal, 9 están revisados por una persona, ninguno está confirmado por una máquina y el resto está sin verificar. También es honesto: nada afirma una comprobación que no se registró.
 
 **Una línea `human:` solo para una revisión real.** Cada revisor tiene un id fijo, y lo escribimos solo cuando ese revisor, en la conversación en curso, nombró el documento y lo revisó. No cuando «el revisor aprobó la pull request que lo tocaba». No cuando «el revisor dijo que el conjunto estaba bien».
 
@@ -55,9 +55,9 @@ verified:
     at: "<date-time of the review>"   # alex read this document and said so
 ```
 
-Nuestra primera confirmación humana fue la de un revisor que leyó los requisitos y las especificaciones de la propia herramienta de trazabilidad, unos 20 documentos, y lo registró. Abarcó 22 documentos en una sola sesión. Sigue siendo una declaración propia: el formato la registra, y solo el revisor sabe que ocurrió.
+Nuestra primera confirmación humana fue la de un revisor que leyó los requisitos y las especificaciones de la propia herramienta de trazabilidad y lo registró. Abarcó 22 documentos en una sola sesión. Sigue siendo una declaración propia: el formato la registra, y solo el revisor sabe que ocurrió.
 
-**Las ediciones rebajan la revisión, y lo comunicamos.** Cuando un agente reescribe un cuerpo y adelanta `generated.at`, toda verificación humana anterior deja de estar vigente (OKF v0.3 §5.3). Es lo que se busca, y ocurre a menudo. En el bundle de la herramienta de trazabilidad, las revisiones humanas pasaron al historial 40 veces en alrededor de una semana, cada vez después de que cambiara el cuerpo. Un solo cambio de nombre de un término para ajustarlo al glosario, una o dos líneas por archivo, rebajó de golpe 17 documentos revisados, y después se volvieron a revisar 18 documentos. Nuestro informe de fin de trabajo enumera, por id, cada documento cuya revisión humana pasó al historial, para que un revisor pueda mirarlo de nuevo. Véase [las ediciones de la IA rebajan la revisión humana](../trust/ai-edits-demote-human-review.md).
+**Las ediciones rebajan la revisión, y lo comunicamos.** Cuando un agente reescribe un cuerpo y adelanta `generated.at`, toda verificación humana anterior deja de estar vigente (OKF v0.3 §5.3). Es lo que se busca, y ocurre a menudo. En el bundle de la herramienta de trazabilidad, las revisiones humanas pasaron al historial 40 veces en alrededor de una semana, cada vez después de que cambiara el cuerpo. Un solo cambio de nombre de un término para ajustarlo al glosario, una o dos líneas por archivo, rebajó de golpe 17 documentos revisados, y un revisor volvió a revisar los 17 ese mismo día. Nuestro informe de fin de trabajo enumera, por id, cada documento cuya revisión humana pasó al historial, para que un revisor pueda mirarlo de nuevo. Véase [las ediciones de la IA rebajan la revisión humana](../trust/ai-edits-demote-human-review.md).
 
 **La verificación nombra lo que se leyó.** Marcar un documento como comprobado frente a pruebas o código exige nombrar los archivos que se leyeron. Un comando que marque dos o más documentos sin nombrarlos se detiene.
 
@@ -71,4 +71,4 @@ Si ningún consumidor descendente lee los niveles de confianza, se puede omitir 
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`, a partir de las reglas de la especificación sobre actores y niveles de confianza (OKF v0.3 §5.2, §5.3, §7) y de dos incidentes en los que un agente, bajo presión, marcó como confirmados archivos que no había leído. La regla está vigente desde poco después de adoptar el formato; no hemos medido qué fracción de las líneas `human:` habría sido incorrecta sin ella. Lo que sí contamos es cómo se ven los niveles en nuestros bundles: unos 3000 conceptos, con 9 revisados por una persona y ninguno confirmado por una máquina, y, en el bundle de la herramienta de trazabilidad, 40 revisiones humanas rebajadas por ediciones en alrededor de una semana. Esas cifras describen nuestros bundles, no el efecto de la regla. En otros casos las cifras pueden ser distintas.
+Nivel de evidencia: `reasoned`, a partir de las reglas de la especificación sobre actores y niveles de confianza (OKF v0.3 §5.2, §5.3, §7) y de dos incidentes en los que un agente, bajo presión, marcó como confirmados archivos que no había leído. La regla está vigente desde poco después de adoptar el formato; no hemos medido qué fracción de las líneas `human:` habría sido incorrecta sin ella. Lo que sí contamos es cómo se ven los niveles en nuestros bundles: unos 3100 conceptos, con 9 revisados por una persona y ninguno confirmado por una máquina, y, en el bundle de la herramienta de trazabilidad, 40 revisiones humanas rebajadas por ediciones en alrededor de una semana. Esas cifras describen nuestros bundles, no el efecto de la regla. En otros casos las cifras pueden ser distintas.

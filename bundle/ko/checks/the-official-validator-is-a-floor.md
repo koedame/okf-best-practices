@@ -6,7 +6,7 @@ tags: [checks, validation, conformance]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/the-official-validator-is-a-floor.md
-x-okfbp-source-sha256: "22baa2a35f3d01647d3c4a235cd868fb55c51d8a91413e9035724df0df3495d6"
+x-okfbp-source-sha256: "ce53d2af0819dd676f50527a744be698ce8a782738e5f7b227966b2404d1ecc6"
 ---
 
 # 공식 유효성 검사 도구를 통과하는 것은 출발점입니다
@@ -58,7 +58,7 @@ docs-house-rules:          # the rules your team added
 
 시간을 잡아먹은 사건은 모두 명세에 없는 규칙에서 일어났습니다.
 
-- 설정 파일을 설명하는 페이지에 스탬프를 찍지 않아 main 브랜치가 약 2.5시간 동안 실패 상태였습니다([스탬프를 새로 찍지 않은 변경은 main을 깨뜨립니다](unstamped-changes-break-main.md)).
+- 설정 파일을 설명하는 페이지에 스탬프를 찍지 않아 main 브랜치가 2시간 39분 동안 실패 상태였습니다([스탬프를 새로 찍지 않은 변경은 main을 깨뜨립니다](unstamped-changes-break-main.md)).
 - 모든 테스트가 설계에 연결되어야 한다는 규칙이 관계없는 작업을 멈췄습니다([관계없는 작업을 막지 않기](dont-block-unrelated-work.md)).
 - frontmatter를 다시 쓰는 자체 도구가 손으로 쓴 YAML 형태 네 가지를 망가뜨렸습니다. 이 문제는 실제 번들로 한 왕복 테스트에서만 드러났습니다. 입력이 적합하다고 해서, 도구가 그 입력을 어떻게 바꿔 놓을지까지 알 수 있는 것은 아닙니다([건드리지 않은 바이트는 그대로 두기](../extensions/preserve-what-you-did-not-touch.md)).
 - 템플릿에서 복사한 `type`이 `Template`으로 남았습니다([템플릿의 type이 그대로 남은 경우](../frontmatter/template-type-left-behind.md)).

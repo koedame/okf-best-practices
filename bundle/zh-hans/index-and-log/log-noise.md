@@ -1,15 +1,15 @@
 ---
 type: Pitfall
-title: 我们的更新日志里，五分之一的行记录的是“没有变化”
+title: 我们的更新日志里，约四分之一的行记录的是“没有变化”
 description: 结构更新日志里约四分之一的条目记录的是内容并无变化的指纹刷新，约每七个条目就有一个根本没有改动任何页面文字。反复出现的总是那几个页面。另外，第一个日期标题之上还有 20 行，我们的格式检查和官方验证器都没有检查到那里。
 tags: [log, fingerprints, checks]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/log-noise.md
-x-okfbp-source-sha256: "9a26d95aee79522483563686770d5de2a5eeeee5069ccf40ee05e8fa1df5a3fc"
+x-okfbp-source-sha256: "3774382e48db891d22465009ad16e0696feca434a4f16dbd4b487001012047c8"
 ---
 
-# 我们的更新日志里，五分之一的行记录的是“没有变化”
+# 我们的更新日志里，约四分之一的行记录的是“没有变化”
 
 更新日志有用，是因为每一行都说明有东西变了。我们的更新日志里，第一次统计时约每五个条目就有一个只说某个页面重新确认过、页面内容并无变化；后来更仔细地重新统计，比例约为四分之一。真正的变更还在里面，但读者得先跳过这些噪声才能找到。
 
@@ -83,7 +83,7 @@ design/log.md: 20 lines above the first date heading. Move each under a '## YYYY
 
 ## 需要留意的场景
 
-只要规则要求机械性的事件也写一行更新日志，更新日志就会被这类事件填满。如果你同时使用指纹和更新日志，要事先决定哪些事件算含义上的变更。“只是琐碎改动”这类标记，用在真正的变更上时也有风险；参见[真实变更用了 trivial stamp，下游就全都看不到](../trust/trivial-stamps-hide-real-changes.md)。
+只要规则要求机械性的事件也写一行更新日志，更新日志就会被这类事件填满。如果你同时使用指纹和更新日志，要事先决定哪些事件算含义上的变更。“只是琐碎改动”这类标记，用在真正的变更上时也有风险；参见[真实变更用了 trivial stamp，信任层级和常规检查就都看不到它](../trust/trivial-stamps-hide-real-changes.md)。
 
 ## 证据
 

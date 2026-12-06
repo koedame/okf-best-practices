@@ -6,7 +6,7 @@ tags: [frontmatter, description, migration]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/write-descriptions-by-reading.md
-x-okfbp-source-sha256: "7bf726aa65011ca81ead2a6daf854a25fa15f4146f1f1baba6408c112b6b946a"
+x-okfbp-source-sha256: "f58033bb5fe7ea368bfc913d655917f42b9191f06851daccf3239b96c8931ea2"
 ---
 
 # Escribir cada descripción después de leer la página

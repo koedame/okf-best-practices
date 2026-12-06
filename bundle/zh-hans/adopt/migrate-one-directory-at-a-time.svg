@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 428" role="img" aria-labelledby="t d">
 <title id="t">尚待迁移的页面</title>
-<desc id="d">约 360 个页面的待迁移清单，在等待空闲资源的五天里几乎没有变化，到第 6 天用约 2.5 小时清空。</desc>
+<desc id="d">约 360 个页面的待迁移清单，在等待空闲资源的五天里几乎没有变化，到第 6 天用约 2 小时 20 分钟清空。</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
 .ti{font-size:16px;font-weight:600}
@@ -38,5 +38,5 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text class="m" x="570" y="174">第一批</text>
 <text class="b" x="572.32" y="346">0</text>
 <text class="m" x="272" y="138.1" text-anchor="middle">等了五天空闲资源</text>
-<text x="538" y="276" text-anchor="end">约 2.5 小时内清空</text>
+<text x="538" y="276" text-anchor="end">约 2 小时 20 分钟清空</text>
 </svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 428" role="img" aria-labelledby="t d">
 <title id="t">移行が残っているページ</title>
-<desc id="d">約 360 ページのバックログは、空きを待つ 5 日間ほとんど動かず、6 日目に約 2.5 時間で空になりました。</desc>
+<desc id="d">約 360 ページのバックログは、空きを待つ 5 日間ほとんど動かず、6 日目に約 2 時間 20 分で空になりました。</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
 .ti{font-size:16px;font-weight:600}
@@ -38,5 +38,5 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text class="m" x="570" y="174">最初のバッチ</text>
 <text class="b" x="572.32" y="346">0</text>
 <text class="m" x="272" y="138.1" text-anchor="middle">空きを待った 5 日間</text>
-<text x="538" y="276" text-anchor="end">約 2.5 時間で空に</text>
+<text x="538" y="276" text-anchor="end">約 2 時間 20 分で空に</text>
 </svg>

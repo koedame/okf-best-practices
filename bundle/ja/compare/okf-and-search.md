@@ -6,7 +6,7 @@ tags: [search, agents, measurement, comparison]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-search.md
-x-okfbp-source-sha256: "2d9d074614ed3a89a3e85e8df679a596e45b98e3a69ec1a05cc8efff13357152"
+x-okfbp-source-sha256: "c4b8565e4cae73eaa385f71d46954dce6cbcce335334b7465ba08e81e5374945"
 ---
 
 # 検索で答えが見つかる質問では、OKF の構造は役に立たなかった
@@ -49,7 +49,7 @@ OKF の形は、当時使っていた[仕様](https://github.com/open-knowledge-
 
 OKF の形はトークンを最も多く使い、ツール呼び出しは条件 1 と同じ回数でした。エージェントは速くも安くもなりませんでした。
 
-## 構造に出番がなかった理由
+## 構造がこれらの質問の役に立たなかった理由
 
 どの質問にも、スクリプト、設定、ファイルなど、特徴的な名前が含まれていました。その語でファイルを検索すれば、ページの形に関係なく、エージェントは 1〜2 手で正しいページにたどり着きます。インデックス、type、リンクが役立つのは、どの語で検索すればよいかわからないときや、一覧が要るときです。今回の質問は、そのどちらでもありませんでした。
 

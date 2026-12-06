@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 428" role="img" aria-labelledby="t d">
 <title id="t">Pages left to migrate</title>
-<desc id="d">The backlog of about 360 pages barely moved for five days while it waited for spare capacity, then emptied in about 2.5 hours on day 6.</desc>
+<desc id="d">The backlog of about 360 pages barely moved for five days while it waited for spare capacity, then emptied in about 2 hours 20 minutes on day 6.</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
 .ti{font-size:16px;font-weight:600}
@@ -38,5 +38,5 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text class="m" x="570" y="174">first batch</text>
 <text class="b" x="572.32" y="346">0</text>
 <text class="m" x="272" y="138.1" text-anchor="middle">Waiting five days for spare capacity</text>
-<text x="538" y="276" text-anchor="end">Emptied in ≈2.5 hours</text>
+<text x="538" y="276" text-anchor="end">Emptied in ≈2 h 20 min</text>
 </svg>

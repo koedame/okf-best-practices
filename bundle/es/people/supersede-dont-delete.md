@@ -6,7 +6,7 @@ tags: [decisions, status, lifecycle, people]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/supersede-dont-delete.md
-x-okfbp-source-sha256: "6f6feaf8ea4b32a1311ee5b1ac54bc99163565a037525533ec35706582d9315f"
+x-okfbp-source-sha256: "4e85e60d3d8b71b891229a7ba3ef92dde0d70288253ff155fd2f70a682563dad"
 ---
 
 # Cuando se sustituye una decisión, conservar el registro antiguo y marcarlo
@@ -37,7 +37,7 @@ superseded_by: 0058-warn-at-session-end.md
 ---
 ```
 
-`superseded_by` es un campo de ruta. Una ruta sin `/` inicial se resuelve desde el directorio del archivo que la contiene; una con `/` inicial se resuelve desde la raíz del bundle (OKF v0.3 §6, §6.2). Conviene escribirla relativa al registro antiguo. Primero escribimos estas rutas desde la raíz del repositorio, que no es ninguna de las dos formas; el validador de referencia avisó en diez de ellas, y una apuntaba a un archivo que no existía. Véase [superseded_by necesita rutas del bundle](../links/superseded-by-needs-bundle-paths.md).
+`superseded_by` es un campo de ruta. Una ruta sin `/` inicial se resuelve desde el directorio del archivo que la contiene; una con `/` inicial se resuelve desde la raíz del bundle (OKF v0.3 §6, §6.2). Conviene escribirla relativa al registro antiguo. Primero escribimos estas rutas desde la raíz del repositorio, que no es ninguna de las dos formas; el validador oficial avisó en diez de ellas, y una apuntaba a un archivo que no existía. Véase [superseded_by necesita rutas del bundle](../links/superseded-by-needs-bundle-paths.md).
 
 ### Registro sustituido en parte: indicar qué sigue vigente
 
@@ -71,4 +71,4 @@ La misma idea vale para cualquier concepto, no solo para las decisiones. Al move
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`, con recuentos. Usamos las dos formas. Tenemos unos 220 registros de decisión: 14 están marcados con `status: deprecated`, 12 de ellos con un `superseded_by` que se resuelve a un archivo existente, y nunca se ha eliminado ninguno. Las cifras de citas de más arriba indican cuántas referencias habría roto una eliminación, no roturas que viéramos. Encontramos el error de ruta en `superseded_by` al ejecutar el validador de referencia de la especificación sobre nuestros bundles: avisó en diez registros, y uno apuntaba a un archivo que no existía. No medimos si quien llega a un registro antiguo pasa después al nuevo. En otros casos las cifras pueden ser distintas.
+Nivel de evidencia: `experienced`, con recuentos. Usamos las dos formas. Tenemos unos 220 registros de decisión: 14 están marcados con `status: deprecated`, 12 de ellos con un `superseded_by` que se resuelve a un archivo existente, y nunca se ha eliminado ninguno. Las cifras de citas de más arriba indican cuántas referencias habría roto una eliminación, no roturas que viéramos. Encontramos el error de ruta en `superseded_by` al ejecutar el validador oficial de la especificación sobre nuestros bundles: avisó en diez registros, y uno apuntaba a un archivo que no existía. No medimos si quien llega a un registro antiguo pasa después al nuevo. En otros casos las cifras pueden ser distintas.
