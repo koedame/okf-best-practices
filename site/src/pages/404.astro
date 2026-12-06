@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { LANGUAGES } from '../../site.config.mjs';
+import { absoluteUrl, pageUrl } from '../lib/urls.js';
+import { ui } from '../i18n.js';
+
+const t = ui('en');
+---
+<Base
+  lang="en"
+  title={`${t.notFoundTitle} · OKF Best Practice`}
+  description={t.notFoundDescription}
+  canonical={absoluteUrl('/404.html')}
+  homeUrl="/"
+  siteName="OKF Best Practice"
+  languageLinks={LANGUAGES.map((l) => ({ ...l, href: pageUrl(l.dir, 'index') }))}
+  noindex={true}
+>
+  <div class="prose">
+    <h1>{t.notFoundTitle}</h1>
+    <p>{t.notFoundBody}</p>
+    <p><a href="/">{t.notFoundHome}</a></p>
+  </div>
+</Base>

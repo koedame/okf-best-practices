@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@import "basecoat-css";
+
+@layer base {
+  html { scroll-padding-top: 1rem; }
+  body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans CJK SC", "Noto Sans CJK KR", sans-serif; }
+  :lang(ja) { line-break: strict; }
+}
+
+/* Reading text. Kept deliberately plain; the visual design comes later. */
+@layer components {
+  .skip-link {
+    @apply absolute left-4 top-2 z-50 -translate-y-16 rounded-md bg-background px-3 py-2 text-sm font-medium text-foreground shadow ring-1 ring-border focus:translate-y-0;
+  }
+
+  .prose { @apply max-w-[46rem] text-base leading-7; }
+  .prose > * + * { @apply mt-4; }
+  .prose h1 { @apply text-3xl font-semibold leading-tight tracking-tight; }
+  .prose h2 { @apply mt-10 border-b pb-2 text-2xl font-semibold leading-snug; }
+  .prose h3 { @apply mt-8 text-xl font-semibold; }
+  .prose h4 { @apply mt-6 text-base font-semibold; }
+  .prose a { @apply font-medium underline underline-offset-4 hover:text-primary/80; }
+  .prose ul { @apply list-disc pl-6; }
+  .prose ol { @apply list-decimal pl-6; }
+  .prose li + li { @apply mt-1; }
+  .prose blockquote { @apply border-l-4 pl-4 text-muted-foreground; }
+  .prose code { @apply rounded bg-muted px-1.5 py-0.5 font-mono text-[0.9em]; }
+  .prose pre { @apply overflow-x-auto rounded-lg border bg-muted p-4 text-sm leading-6; }
+  .prose pre code { @apply bg-transparent p-0; }
+  .prose table { @apply block w-full max-w-full overflow-x-auto text-sm; }
+  .prose th, .prose td { @apply border px-3 py-2 text-left align-top; }
+  .prose img { @apply h-auto max-w-full; }
+  .prose hr { @apply my-8; }
+}
+
+.toc a[aria-current="page"] { @apply font-semibold text-foreground; }
