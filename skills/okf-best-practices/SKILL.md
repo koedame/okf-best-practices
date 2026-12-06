@@ -31,6 +31,8 @@ OKF is not at 1.0, and a minor version may break the one before it (§12). Rules
 3. Before you raise `okf_version`, search the page text for sentences that name the old version, and fix them in the
    same change.
 
+Read more: [version numbers in prose](https://okf-best-practices.koeda.me/versions/version-mentions-in-prose/), [breaking changes between versions](https://okf-best-practices.koeda.me/versions/four-breaking-changes-in-two-upgrades/), [tools that lag the specification](https://okf-best-practices.koeda.me/versions/tools-lag-the-spec/).
+
 ## 2. Decide whether OKF fits
 
 OKF gives every page a type and gives every directory a list of its pages. That pays off when people or agents read
@@ -47,8 +49,7 @@ the index to find out what exists. Say so to the user, and suggest plain Markdow
 OKF does not need to cover everything. A `.md` file without `type` is not a concept and consumers skip it (§3.2), so
 one directory can be a bundle while the rest of a repository stays as it is.
 
-The guide explains each case in detail; start from its [introduction](https://okf-best-practices.koeda.me/start/what-is-okf/)
-or its [full page list](https://okf-best-practices.koeda.me/llms.txt).
+Read more: [when not to use OKF](https://okf-best-practices.koeda.me/start/when-not-to-use-okf/), [OKF and search](https://okf-best-practices.koeda.me/compare/okf-and-search/), [frontmatter breaks exports](https://okf-best-practices.koeda.me/adopt/frontmatter-breaks-exports/), [what stays outside](https://okf-best-practices.koeda.me/adopt/decide-what-stays-outside/), [mixed bundles are valid](https://okf-best-practices.koeda.me/adopt/mixed-bundles-are-valid/).
 
 ## 3. Create a bundle
 
@@ -77,6 +78,8 @@ Follow these steps in order. Templates for every file are in [references/templat
 
 Convert in batches you actually read. A scripted pass over hundreds of files fills descriptions nobody checked.
 
+Read more: [your first bundle](https://okf-best-practices.koeda.me/start/your-first-bundle/), [keep paths stable](https://okf-best-practices.koeda.me/adopt/keep-paths-stable/), [the type vocabulary](https://okf-best-practices.koeda.me/frontmatter/fix-the-type-vocabulary/), [three required keys](https://okf-best-practices.koeda.me/frontmatter/require-three-keys/), [choose a prefix early](https://okf-best-practices.koeda.me/extensions/choose-your-prefix-early/), [existing frontmatter](https://okf-best-practices.koeda.me/frontmatter/add-keys-without-breaking-existing-ones/), [descriptions by reading](https://okf-best-practices.koeda.me/frontmatter/write-descriptions-by-reading/), [indexes grow](https://okf-best-practices.koeda.me/index-and-log/indexes-grow/), [the log in the same change](https://okf-best-practices.koeda.me/index-and-log/write-the-log-in-the-same-change/), [one directory at a time](https://okf-best-practices.koeda.me/adopt/migrate-one-directory-at-a-time/).
+
 ## 4. Edit or fix a bundle
 
 - **Preserve what you did not change.** Keep unknown keys (§4.1), do not reorder or re-serialize values you did not
@@ -94,6 +97,8 @@ Convert in batches you actually read. A scripted pass over hundreds of files fil
 - **Retire, do not delete.** Set `status: deprecated` and, when there is a successor, `superseded_by` (§5.4).
 - **Footnotes** with a label are read as pointers into `sources` (§4.2, §5.1). Give every cited source an `id` that
   matches its footnote label.
+
+Read more: [preserve what you did not touch](https://okf-best-practices.koeda.me/extensions/preserve-what-you-did-not-touch/), [links that only work elsewhere](https://okf-best-practices.koeda.me/links/links-that-only-work-elsewhere/), [links are not dependencies](https://okf-best-practices.koeda.me/links/links-are-not-dependencies/), [superseded_by paths](https://okf-best-practices.koeda.me/links/superseded-by-needs-bundle-paths/), [three status values](https://okf-best-practices.koeda.me/trust/three-status-values/), [supersede, do not delete](https://okf-best-practices.koeda.me/people/supersede-dont-delete/), [footnotes and wikilinks](https://okf-best-practices.koeda.me/links/footnotes-and-wikilinks/).
 
 ## 5. Check the bundle
 
@@ -116,6 +121,8 @@ When you set up checks for a team, run them in the test suite and again before c
 checker that cannot run (missing tool, unreadable file) fail, not pass. Block only on findings that are almost always
 right, and list the rest.
 
+Read more: [the validator is a floor](https://okf-best-practices.koeda.me/checks/the-official-validator-is-a-floor/), [reachable from an index](https://okf-best-practices.koeda.me/index-and-log/every-concept-reachable-from-an-index/), [let the checker write the line](https://okf-best-practices.koeda.me/agents/let-the-checker-write-the-line/), [fail closed](https://okf-best-practices.koeda.me/checks/checkers-must-fail-closed/), [scope checks narrowly](https://okf-best-practices.koeda.me/checks/scope-checks-narrowly/), [low precision must not block](https://okf-best-practices.koeda.me/staleness/low-precision-means-no-blocking/).
+
 ## 6. Trust and staleness fields
 
 All of these are optional (§5). Add them where something will read them, not on every page.
@@ -126,6 +133,8 @@ All of these are optional (§5). Add them where something will read them, not on
   (§5.3), so every rewrite drops the page back to unverified until someone checks it again.
 - `stale_after` is a fixed date-time after which the page must be checked again (§5.5). Set it only when a real review
   date exists.
+
+Read more: [trust fields where they pay](https://okf-best-practices.koeda.me/trust/trust-fields-where-they-pay/), [agent edits demote human review](https://okf-best-practices.koeda.me/trust/ai-edits-demote-human-review/), [a team is not a human](https://okf-best-practices.koeda.me/trust/team-is-not-human/), [stale_after or history](https://okf-best-practices.koeda.me/trust/stale-after-or-history/).
 
 ## 7. Never do these
 
@@ -138,6 +147,8 @@ All of these are optional (§5). Add them where something will read them, not on
 5. Never delete or rename keys you do not recognize, and never rewrite frontmatter lines you did not mean to change.
 6. Never move or rename a concept file without leaving a deprecated page with `superseded_by` at the old path.
 7. Never add frontmatter to files that another tool reads in a fixed shape without asking.
+
+Read more: [never confirm what you did not read](https://okf-best-practices.koeda.me/agents/never-confirm-what-you-did-not-read/), [what human confirmation means](https://okf-best-practices.koeda.me/people/what-human-confirmation-means/), [blocking invites fake confirmation](https://okf-best-practices.koeda.me/trust/blocking-invites-fake-confirmation/).
 
 ## More
 

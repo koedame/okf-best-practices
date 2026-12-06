@@ -15,12 +15,49 @@ normative source; where this guide and the specification disagree, the specifica
 | Path | Contents |
 |---|---|
 | `bundle/` | The guide itself, kept as an OKF bundle (Markdown with YAML frontmatter). `bundle/en/` is the source; `ja`, `zh-hans`, `es` and `ko` are translations that mirror its paths. |
-| `site/` | The static website ([Astro](https://astro.build) with [Basecoat UI](https://basecoatui.com)). It reads `bundle/` in place and builds one page per Markdown file in each language, plus the Markdown sources, `llms.txt`, `sitemap.xml`, `robots.txt`, `/.well-known/security.txt` and archives of each language. |
+| `site/` | The website: static pages plus a small Worker (`site/worker/`) that answers `/mcp`. The static part is built with [Astro](https://astro.build) and [Basecoat UI](https://basecoatui.com). It reads `bundle/` in place and builds one page per Markdown file in each language, plus the Markdown sources, `llms.txt`, `sitemap.xml`, `robots.txt`, `/.well-known/security.txt` and archives of each language. |
+| `skills/` | The `okf-best-practices` agent skill ([Agent Skills](https://agentskills.io/) format): steps for creating, converting, fixing and checking an OKF bundle, with the v0.3 rules, templates and checks under `references/`. |
+| `.claude-plugin/` | The plugin and marketplace manifests that let Claude Code install the skill from this repository. |
 | `i18n/` | The glossary of the words each translation uses (`terms.yaml`) and the [guide for translators](./i18n/README.md). |
-| `tools/` | `check-bundle` validates the bundle and checks translations against the glossary; `stamp-translation` records which English version a translation was written against. |
+| `tools/` | `check-bundle` validates the bundle and checks translations against the glossary; `stamp-translation` records which English version a translation was written against; `check-skill` checks the skill and the plugin manifests. |
 | `.github/` | Workflows (bundle checks, dependency audit, CodeQL) and Dependabot settings. |
 
 More will be listed here as it lands.
+
+## Use the guide from an agent
+
+The page [Use this guide from an agent](https://okf-best-practices.koeda.me/meta/use-with-agents/) has the details
+and more configuration examples.
+
+**MCP.** `https://okf-best-practices.koeda.me/mcp` is a read-only MCP server (Streamable HTTP, no sign-in, no
+session) with the tools `search`, `get_page` and `list_pages`, every page as a resource, and the skill through the MCP
+skills extension.
+
+```sh
+claude mcp add --transport http okf-best-practices https://okf-best-practices.koeda.me/mcp
+```
+
+**Skill as a Claude Code plugin.**
+
+```sh
+claude plugin marketplace add koedame/okf-best-practices
+claude plugin install okf-best-practices@okf-best-practices
+```
+
+Inside a session, the same is `/plugin marketplace add koedame/okf-best-practices` followed by
+`/plugin install okf-best-practices@okf-best-practices`.
+
+**Skill by hand.** Copy `skills/okf-best-practices/` to where your agent reads skills, for Claude Code
+`~/.claude/skills/` or `.claude/skills/` in a project:
+
+```sh
+git clone --depth 1 https://github.com/koedame/okf-best-practices.git
+mkdir -p ~/.claude/skills
+cp -R okf-best-practices/skills/okf-best-practices ~/.claude/skills/
+```
+
+The guide is also available as [`llms.txt`](https://okf-best-practices.koeda.me/llms.txt), as Markdown at every page's
+address with `.md` instead of the trailing slash, and as one `.tar.gz` archive per language.
 
 ## Issues and pull requests
 
@@ -43,6 +80,10 @@ npm test              # tests of the checks themselves
 there are errors. A translation whose English original has changed, and an English page with no translation, are
 warnings; add `--strict-translations` to make them errors, or `--json` for machine-readable output.
 
+`./check-skill` checks the skill under `skills/` and the manifests in `.claude-plugin/`: the `SKILL.md` frontmatter,
+relative links and heading anchors, links to guide pages (each must have a page in `bundle/en/`), files that no link
+reaches, and that neither manifest sets `version` (so every commit reaches users as an update).
+
 After you update a translation to match the English page, record that with
 `./stamp-translation ../bundle/ja/start/what-is-okf.md`. It rewrites only the `x-okfbp-source-sha256` line.
 
@@ -58,7 +99,8 @@ Requires Node.js 22.12 or newer. Nothing is loaded from outside the site: no CDN
 cd site
 npm ci
 npm run build                      # writes site/dist
-npm test                           # unit tests of the URL and table-of-contents helpers
+npm test                           # unit tests of the URL helpers and the MCP Worker
+npm run test:mcp                   # runs the Worker in wrangler dev and calls it with the official MCP client (needs a build first)
 npx playwright install chromium    # once
 npm run test:pages                 # opens every built page in Chromium (needs a build first)
 npm run screenshots                # writes site/screenshots
@@ -68,6 +110,23 @@ npm run screenshots                # writes site/screenshots
 errors, Content-Security-Policy violations, requests to other hosts, the head elements, unique titles and
 descriptions, reciprocal `hreflang` links, working internal links, a real 404 status, keyboard access and
 axe-core (WCAG 2.2 AA) in both light and dark themes.
+
+### The MCP endpoint
+
+`site/wrangler.jsonc` sends only `/mcp` to the Worker (`assets.run_worker_first`); every other address is a static
+file. The Worker reads the page data and skill files that the build writes to `dist/mcp-data/` and `dist/skills/`,
+always under fixed paths, never paths taken from a request. It has no runtime dependencies.
+
+| File | Role |
+|---|---|
+| `site/worker/index.js` | HTTP: Origin check, CORS, method, size limit, rate limit, content types, security headers |
+| `site/worker/protocol.js` | JSON-RPC and both protocol revisions (2026-07-28 and 2025) |
+| `site/worker/catalog.js` | Tools, resources and skills, with input validation |
+| `site/worker/headers.js` | The security headers, the same as the `/*` rule in `site/public/_headers` (a unit test keeps them equal) |
+
+Cross-origin requests are allowed from any `https` page and from local development pages without credentials,
+because the endpoint serves only public text and uses no cookies; plain `http` origins on public hosts are refused.
+The size limit and the rate limit are set in `site/wrangler.jsonc`.
 
 The production address is set in one place, `site/site.config.mjs`, together with the list of languages.
 URLs: English pages have no prefix (`/start/what-is-okf/`), the other languages live under `/<language>/`.

@@ -25,3 +25,7 @@
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Data the MCP endpoint reads; not pages for search engines.
+/mcp-data/*
+  X-Robots-Tag: noindex
