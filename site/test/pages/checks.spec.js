@@ -76,6 +76,21 @@ test.describe('every page', () => {
       expect(head.main).toBe(1);
     });
 
+    test(`when ${url} is shown at phone width, nothing makes the page scroll sideways`, async ({ browser }) => {
+      const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      const page = await context.newPage();
+      await page.goto(url, { waitUntil: 'networkidle' });
+      const wide = await page.evaluate(() => ({
+        page: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        // Boxes that may scroll inside themselves (tables, code, figures) must still fit the column.
+        boxes: [...document.querySelectorAll('main .table-wrap, main pre, main figure')]
+          .filter((el) => el.getBoundingClientRect().right > document.documentElement.clientWidth + 1)
+          .map((el) => el.outerHTML.slice(0, 80)),
+      }));
+      expect(wide).toEqual({ page: 0, boxes: [] });
+      await context.close();
+    });
+
     for (const scheme of ['light', 'dark']) {
       test(`when ${url} is shown in the ${scheme} theme, axe finds no WCAG 2.2 AA violation`, async ({ page }) => {
         await page.emulateMedia({ colorScheme: scheme });
@@ -153,13 +168,14 @@ test.describe('the whole site', () => {
   test('when the files meant for machines are requested, they exist with the right type', async ({ request }) => {
     const expectations = [
       ['/robots.txt', /text\/plain/, /Content-Signal: search=yes, ai-input=yes, ai-train=yes[\s\S]*Allow: \/[\s\S]*Sitemap: https:\/\/okf-best-practices\.koeda\.me\/sitemap\.xml/],
-      ['/llms.txt', /text\/plain/, /^# OKF Best Practice\n\n> /],
+      ['/llms.txt', /text\/plain/, /^# OKF Best Practices\n\n> /],
       ['/sitemap.xml', /xml/, /<urlset/],
       ['/.well-known/security.txt', /text\/plain/, /Contact: https:\/\/github\.com\/koedame\/okf-best-practices\/security\/advisories\/new[\s\S]*Expires: 2027-11-30T00:00:00\.000Z/],
       ['/start/what-is-okf.md', /text\/markdown; charset=utf-8/, /^---\ntype: Overview\n/],
       ['/ja/start/what-is-okf.md', /text\/markdown/, /x-okfbp-translation-of: \/start\/what-is-okf\.md/],
       ['/index.md', /text\/markdown/, /okf_version: "0\.3"/],
       ['/bundle/okf-best-practices-en.tar.gz', /gzip/, null],
+      ['/THIRD-PARTY-NOTICES.txt', /text\/plain/, /Inter[\s\S]*SIL Open Font License[\s\S]*Basecoat[\s\S]*MIT License/],
     ];
     for (const [path, type, body] of expectations) {
       const response = await request.get(path);
@@ -183,12 +199,16 @@ test.describe('the whole site', () => {
   test('when only the keyboard is used, the language links, the contents and the theme button can be reached', async ({ page }) => {
     await page.goto('/start/what-is-okf/');
     const reached = new Set();
-    for (let i = 0; i < 20; i += 1) {
+    for (let i = 0; i < 25; i += 1) {
       await page.keyboard.press('Tab');
-      reached.add(await page.evaluate(() => {
+      const focused = await page.evaluate(() => {
         const el = document.activeElement;
+        if (el.matches('.lang-menu > summary')) return el.parentElement.open ? 'menu open' : 'menu closed';
         return el.matches('[data-theme-toggle]') ? 'theme' : `${el.tagName} ${el.getAttribute('hreflang') ?? ''} ${el.closest('nav')?.getAttribute('aria-label') ?? ''} ${el.textContent.trim()}`;
-      }));
+      });
+      reached.add(focused);
+      // The language links sit in a menu; Enter on its button opens it.
+      if (focused === 'menu closed') await page.keyboard.press('Enter');
     }
     const all = [...reached].join('\n');
     expect(all).toContain('theme');
@@ -196,9 +216,47 @@ test.describe('the whole site', () => {
     expect(all).toMatch(/A\s+Contents What is OKF\?/);
     // Pressing Enter on a language link switches language.
     await page.goto('/start/what-is-okf/');
+    await page.locator('.lang-menu > summary').click();
     await page.locator('a[hreflang=ja]').focus();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/ja\/start\/what-is-okf\/$/);
+  });
+
+  test('when the language menu is open, Escape or a click elsewhere closes it', async ({ page }) => {
+    await page.goto('/start/what-is-okf/');
+    const menu = page.locator('details.lang-menu');
+    await menu.locator('summary').click();
+    await expect(menu).toHaveAttribute('open', '');
+    await page.keyboard.press('Escape');
+    await expect(menu).not.toHaveAttribute('open', '');
+    await menu.locator('summary').click();
+    await page.locator('main h1').click();
+    await expect(menu).not.toHaveAttribute('open', '');
+  });
+
+  test('when the contents button is pressed on a phone, the contents open over the page and close again', async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const page = await context.newPage();
+    await page.goto('/start/what-is-okf/');
+    const contents = page.locator('#site-nav');
+    await expect(contents).toBeHidden();
+    await page.getByRole('button', { name: 'Open the contents' }).click();
+    await expect(contents).toBeVisible();
+    await expect(contents.getByRole('link', { name: 'What is OKF?' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(contents).toBeHidden();
+    await page.getByRole('button', { name: 'Open the contents' }).click();
+    await contents.getByRole('button', { name: 'Close' }).click();
+    await expect(contents).toBeHidden();
+    await context.close();
+  });
+
+  test('when a home page is opened, it names the Open Knowledge Format (OKF) once in its introduction', async ({ page }) => {
+    for (const home of ['/', '/ja/', '/zh-hans/', '/es/', '/ko/']) {
+      await page.goto(home);
+      const intro = await page.locator('main > section').first().innerText();
+      expect(intro.split('Open Knowledge Format (OKF)').length - 1, home).toBe(1);
+    }
   });
 
   test('when the theme button is pressed, the theme changes and is kept on the next page', async ({ page }) => {
@@ -217,13 +275,14 @@ test.describe('the whole site', () => {
     await page.goto('/ja/start/what-is-okf/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
     await expect(page.locator('article')).toHaveAttribute('lang', 'ja');
+    await page.locator('.lang-menu > summary').click();
     await expect(page.locator('nav[aria-label="言語"]')).toBeVisible();
   });
 
   test('when a link in a page points at another bundle page, it leads to the page URL of the same language', async ({ page }) => {
-    await page.goto('/ja/');
-    await expect(page.locator('article a[href="/ja/start/what-is-okf/"]')).toHaveCount(1);
-    await page.goto('/');
-    await expect(page.locator('article a[href="/start/what-is-okf/"]')).toHaveCount(1);
+    await page.goto('/ja/meta/');
+    await expect(page.locator('article a[href="/ja/meta/privacy/"]')).toHaveCount(1);
+    await page.goto('/meta/');
+    await expect(page.locator('article a[href="/meta/privacy/"]')).toHaveCount(1);
   });
 });

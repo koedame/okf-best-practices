@@ -73,8 +73,16 @@ Intro text with [a link](/ignored.md).
 
   test('when the index has headings and link items, they become groups of entries', () => {
     assert.deepEqual(parseIndex(index), [
-      { heading: 'Start here', items: [{ text: 'What is OKF?', target: '/start/what-is-okf.md' }] },
+      { heading: 'Start here', items: [{ text: 'What is OKF?', target: '/start/what-is-okf.md', description: 'an introduction.' }] },
       { heading: 'Practices', items: [{ text: 'Keep keys small', target: '/practices/keep-required-keys-small.md' }] },
+    ]);
+  });
+
+  test('when an entry has text after the link, the text past the colon or dash is its description', () => {
+    assert.deepEqual(parseIndex('- [A](a.md) - First page.\n* [B](b.md): Second page.\n- [C](c.md) \u2014 Third.\n')[0].items, [
+      { text: 'A', target: 'a.md', description: 'First page.' },
+      { text: 'B', target: 'b.md', description: 'Second page.' },
+      { text: 'C', target: 'c.md', description: 'Third.' },
     ]);
   });
 
