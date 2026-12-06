@@ -6,7 +6,7 @@ tags: [checks, rules, migration]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/dont-apply-new-rules-retroactively.md
-x-okfbp-source-sha256: "a48bcd878d742ee9d185f90701800a04cd4a0525422712f99b040e311013d8f9"
+x-okfbp-source-sha256: "22cf905d69755f7900a8216fd859341b97fd3ea702c26051579fc78cb4aeb9cb"
 ---
 
 # Aplicar una regla nueva a las páginas nuevas, no a todas las que ya existen
@@ -74,4 +74,4 @@ Conviene aplicar una regla con efecto retroactivo cuando las páginas antiguas s
 
 Es una decisión de diseño, razonada a partir de lo que habría exigido una regla retroactiva. No probamos la versión retroactiva ni medimos el resultado.
 
-Lo que sigue lo medimos en el historial de commits. Cuando entró la regla había unos 210 registros de decisión y ninguno tenía la sección, así que una regla retroactiva los habría hecho fallar todos en su primera ejecución. Una semana después había unos 220 registros; 6 tenían la sección, todos pasaron la comprobación, y 3 de los 8 registros escritos después de la regla no tenían la sección, así que nunca se comprobaron. La afirmación central, que una regla que hace fallar todas las páginas antiguas se convierte en un proyecto de limpieza o acaba desactivada, sigue siendo razonada. La sección en sí, y por qué merece la pena, se explican en [Escribir lo que no se verificó](../people/write-down-what-you-did-not-verify.md). El mismo enfoque ante el contenido antiguo durante la adopción está en [Los bundles mixtos son válidos](../adopt/mixed-bundles-are-valid.md).
+Lo que sigue lo medimos en el historial de commits. Cuando entró la regla había unos 210 registros de decisión y ninguno tenía la sección, así que una regla retroactiva los habría hecho fallar todos en su primera ejecución. Una semana después había unos 220 registros; 6 tenían la sección (5 de los 8 nuevos y 1 registro anterior), todos pasaron la comprobación, y 3 de los 8 registros escritos después de la regla no tenían la sección, así que nunca se comprobaron. La afirmación central, que una regla que hace fallar todas las páginas antiguas se convierte en un proyecto de limpieza o acaba desactivada, sigue siendo razonada. La sección en sí, y por qué merece la pena, se explican en [Escribir lo que no se verificó](../people/write-down-what-you-did-not-verify.md). El mismo enfoque ante el contenido antiguo durante la adopción está en [Los bundles mixtos son válidos](../adopt/mixed-bundles-are-valid.md).

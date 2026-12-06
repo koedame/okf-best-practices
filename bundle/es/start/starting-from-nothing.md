@@ -6,12 +6,12 @@ tags: [adoption, checks, drafting]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/starting-from-nothing.md
-x-okfbp-source-sha256: "ddf90fdc0b3945853ac3092a57246ba6467167caa8b431b0835c35f7f3707323"
+x-okfbp-source-sha256: "969382f96a8f5391ec9587e67c4dbc0ab898efde812d82fc6c61a60b345910bb"
 ---
 
 # Empezar un bundle desde cero como borrador marcado y activar todas las comprobaciones cuando lleguen el código y las pruebas
 
-[Un primer bundle](your-first-bundle.md) parte de un directorio que ya se mantiene. Un proyecto nuevo no tiene ese directorio. Tres de nuestros bundles de proyecto se escribieron desde cero, antes que el primer código o a la vez que este. Se llenaron en minutos o en días, sus comprobaciones todavía no tenían con qué contrastar, y tanto los índices como el código avanzaron más deprisa que los documentos.
+[Un primer bundle](your-first-bundle.md) parte de un directorio que ya se mantiene. Un proyecto nuevo no tiene ese directorio. Tres de nuestros bundles de proyecto se escribieron desde cero, antes que el primer código o a la vez que este. Se llenaron en minutos o en días, sus comprobaciones todavía no tenían con qué contrastar, y los índices se quedaron por detrás de los documentos mientras el código se adelantaba a ellos.
 
 ## Qué ocurrió
 

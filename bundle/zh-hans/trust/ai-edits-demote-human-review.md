@@ -1,12 +1,12 @@
 ---
 type: Practice
 title: 智能体重写页面后，人工评审就成了历史
-description: 在 OKF v0.3 中，早于最近一次实质性变更的评审不再算数，所以智能体每重写一次，页面就退回 unverified。我们保留了这条规则，要求每个智能体列出被它作废的评审，并把人工评审的范围收窄到需要和需求。但在约 20 个其他项目的 bundle 中，本来就没有评审可以作废；即使在收窄后的范围内，需要和需求也是 18 到 22 份中 0 份经过评审。
+description: 在 OKF v0.3 中，早于最近一次实质性变更的评审不再算数，所以智能体每重写一次，页面就退回 unverified。我们保留了这条规则，要求每个智能体列出被它作废的评审，并把人工评审的范围收窄到需要和需求。但在约 20 个其他项目的 bundle 中，本来就没有评审可以作废；在采用这一收窄范围的 3 个 bundle 中，每个 bundle 的 18 到 22 份需要和需求都没有一份经过评审。
 tags: [trust, review, agents]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/ai-edits-demote-human-review.md
-x-okfbp-source-sha256: "2d5d8d7d10a651d1420d830b55de285804db22714a037187f0c72435ec7321bc"
+x-okfbp-source-sha256: "69f9150c171d2f1dec3d5eef067e5a50b4e4c2f8585a1e8dcf7b518526b8ea31"
 ---
 
 # 智能体重写页面后，人工评审就成了历史

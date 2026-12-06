@@ -6,12 +6,12 @@ tags: [adoption, checks, drafting]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/starting-from-nothing.md
-x-okfbp-source-sha256: "ddf90fdc0b3945853ac3092a57246ba6467167caa8b431b0835c35f7f3707323"
+x-okfbp-source-sha256: "969382f96a8f5391ec9587e67c4dbc0ab898efde812d82fc6c61a60b345910bb"
 ---
 
 # 从零开始的 bundle 先标为草稿，等代码和测试到位后再打开所有检查
 
-[第一个 bundle](your-first-bundle.md) 从一个你已经在维护的目录开始。新项目没有这样的目录。我们有三个项目 bundle 是从零写起的，动笔在第一批代码之前，或者和代码同时。它们几分钟到几天就填满了，检查却还没有东西可以对照；index 和代码的变化也都比文档快。
+[第一个 bundle](your-first-bundle.md) 从一个你已经在维护的目录开始。新项目没有这样的目录。我们有三个项目 bundle 是从零写起的，动笔在第一批代码之前，或者和代码同时。它们几分钟到几天就填满了，检查却还没有东西可以对照；index 跟不上文档，而代码又跑到了文档前面。
 
 ## 经过
 
