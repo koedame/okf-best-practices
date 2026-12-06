@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { builtPages } from './pages.js';
+import { builtPages, pageFacts, representativePages } from './pages.js';
 
 const PAGES = builtPages();
 const ORIGIN = 'http://127.0.0.1:4173';
@@ -21,7 +21,9 @@ async function open(page, url) {
       window.__csp.push(`${event.violatedDirective} ${event.blockedURI}`);
     });
   });
-  const response = await page.goto(url, { waitUntil: 'networkidle' });
+  const response = await page.goto(url, { waitUntil: 'load' });
+  // Fonts are fetched once the text is laid out, which can be after the load event.
+  await page.evaluate(() => document.fonts.ready);
   problems.csp = await page.evaluate(() => window.__csp);
   return { response, problems };
 }
@@ -31,15 +33,13 @@ test.describe('every page', () => {
     expect(PAGES.length).toBeGreaterThan(10);
   });
 
+  // Each page is opened once: the load, the head and the phone width are checked on the same page.
   for (const url of PAGES) {
-    test(`when ${url} is opened, it loads without console errors, CSP violations or outside requests`, async ({ page }) => {
+    test(`when ${url} is opened, it loads cleanly, has the head elements a page needs and does not scroll sideways at phone width`, async ({ page }) => {
       const { response, problems } = await open(page, url);
       expect(response.status()).toBe(200);
       expect(problems).toEqual({ console: [], csp: [], external: [] });
-    });
 
-    test(`when ${url} is opened, it has the head elements a page needs`, async ({ page }) => {
-      await open(page, url);
       const head = await page.evaluate(() => {
         const meta = (selector) => document.querySelector(selector)?.getAttribute('content');
         const link = (selector) => document.querySelector(selector)?.getAttribute('href');
@@ -74,12 +74,8 @@ test.describe('every page', () => {
       expect(head.markdown).toMatch(/\.md$/);
       expect(head.h1).toBe(1);
       expect(head.main).toBe(1);
-    });
 
-    test(`when ${url} is shown at phone width, nothing makes the page scroll sideways`, async ({ browser }) => {
-      const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
-      const page = await context.newPage();
-      await page.goto(url, { waitUntil: 'networkidle' });
+      await page.setViewportSize({ width: 390, height: 844 });
       const wide = await page.evaluate(() => ({
         page: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         // Boxes that may scroll inside themselves (tables, code, figures) must still fit the column.
@@ -88,9 +84,14 @@ test.describe('every page', () => {
           .map((el) => el.outerHTML.slice(0, 80)),
       }));
       expect(wide).toEqual({ page: 0, boxes: [] });
-      await context.close();
     });
+  }
+});
 
+// The accessibility check draws the whole page and takes seconds, so it runs on the pages that together show every
+// part any page is built from (see representativePages), in both themes.
+test.describe('pages that show every part', () => {
+  for (const url of representativePages()) {
     for (const scheme of ['light', 'dark']) {
       test(`when ${url} is shown in the ${scheme} theme, axe finds no WCAG 2.2 AA violation`, async ({ page }) => {
         await page.emulateMedia({ colorScheme: scheme });
@@ -104,21 +105,19 @@ test.describe('every page', () => {
 });
 
 test.describe('the whole site', () => {
-  test('when all pages are compared, titles and descriptions are unique and hreflang alternates point back at each other', async ({ page }) => {
-    const seen = [];
-    for (const url of PAGES) {
-      await page.goto(url);
-      seen.push(await page.evaluate(() => ({
-        url: location.pathname,
-        title: document.title,
-        description: document.querySelector('meta[name=description]').content,
-        canonical: document.querySelector('link[rel=canonical]').href,
-        alternates: [...document.querySelectorAll('link[rel=alternate][hreflang]')].map((l) => [l.hreflang, new URL(l.href).pathname]),
-      })));
-    }
+  // These compare pages with each other, so they read the built HTML files instead of opening each page.
+  const FACTS = PAGES.map(pageFacts);
+
+  test('when all pages are compared, titles and descriptions are unique within a language and hreflang alternates point back at each other', () => {
+    const seen = FACTS;
+    // A word can be the same in two languages ("Frontmatter"), and an untranslated page repeats the English one,
+    // so titles and descriptions are compared among the translated pages of one language.
     const duplicates = (key) => {
       const counts = new Map();
-      for (const p of seen) counts.set(p[key], [...(counts.get(p[key]) ?? []), p.url]);
+      for (const p of seen.filter((page) => !page.untranslated)) {
+        const id = `${p.language}: ${p[key]}`;
+        counts.set(id, [...(counts.get(id) ?? []), p.url]);
+      }
       return [...counts].filter(([, urls]) => urls.length > 1).map(([value, urls]) => `${key} "${value}" on ${urls.join(', ')}`);
     };
     expect([...duplicates('title'), ...duplicates('description')]).toEqual([]);
@@ -141,13 +140,13 @@ test.describe('the whole site', () => {
     expect(broken).toEqual([]);
   });
 
-  test('when every internal link on every page is followed, none is a 404', async ({ page, request }) => {
+  test('when every internal link on every page is followed, none is a 404', async ({ request }) => {
     const links = new Set();
-    for (const url of PAGES) {
-      await page.goto(url);
-      const hrefs = await page.evaluate(() => [...document.querySelectorAll('a[href]')]
-        .map((a) => a.href).filter((href) => href.startsWith(location.origin)));
-      hrefs.forEach((href) => links.add(href.split('#')[0]));
+    for (const p of FACTS) {
+      for (const href of p.links) {
+        const target = new URL(href, `${ORIGIN}${p.url}`);
+        if (target.origin === ORIGIN) links.add(target.pathname);
+      }
     }
     const failures = [];
     for (const link of links) {
@@ -198,6 +197,7 @@ test.describe('the whole site', () => {
 
   test('when only the keyboard is used, the language links, the contents and the theme button can be reached', async ({ page }) => {
     await page.goto('/start/what-is-okf/');
+    const current = (await page.locator('#site-nav a[aria-current=page]').textContent()).trim();
     const reached = new Set();
     for (let i = 0; i < 25; i += 1) {
       await page.keyboard.press('Tab');
@@ -213,7 +213,8 @@ test.describe('the whole site', () => {
     const all = [...reached].join('\n');
     expect(all).toContain('theme');
     for (const lang of HTML_LANGS) expect(all).toContain(`A ${lang} Language`);
-    expect(all).toMatch(/A\s+Contents What is OKF\?/);
+    // The contents are reached too, down to the link of the page being read.
+    expect(all).toContain(`A  Contents ${current}`);
     // Pressing Enter on a language link switches language.
     await page.goto('/start/what-is-okf/');
     await page.locator('.lang-menu > summary').click();
@@ -242,7 +243,8 @@ test.describe('the whole site', () => {
     await expect(contents).toBeHidden();
     await page.getByRole('button', { name: 'Open the contents' }).click();
     await expect(contents).toBeVisible();
-    await expect(contents.getByRole('link', { name: 'What is OKF?' })).toBeVisible();
+    // The link of the page being read is shown, inside its open section.
+    await expect(contents.locator('a[aria-current=page]')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(contents).toBeHidden();
     await page.getByRole('button', { name: 'Open the contents' }).click();

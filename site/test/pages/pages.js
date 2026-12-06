@@ -30,3 +30,74 @@ export function longestArticle() {
   const articles = builtPages().filter((url) => url !== '/' && ENGLISH.test(url) && !htmlOf(url).includes('class="entry"'));
   return articles.sort((a, b) => htmlOf(b).length - htmlOf(a).length)[0] ?? null;
 }
+
+const LANGUAGE_PREFIX = /^\/(ja|zh-hans|es|ko)\//;
+const languageOf = (url) => LANGUAGE_PREFIX.exec(url)?.[1] ?? 'en';
+const unescape = (value) => value.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+
+/**
+ * What the built HTML of a page says about itself, read from the file without a browser: enough for the checks
+ * that compare pages with each other and follow every link.
+ */
+export function pageFacts(url) {
+  const html = htmlOf(url);
+  // Attribute values may hold ">" (Astro escapes only quotes and ampersands), so values are matched up to the quote.
+  return {
+    url,
+    title: unescape(/<title>([^<]*)<\/title>/.exec(html)?.[1] ?? ''),
+    description: unescape(/<meta name="description" content="([^"]*)"/.exec(html)?.[1] ?? ''),
+    canonical: /<link rel="canonical" href="([^"]*)"/.exec(html)?.[1],
+    language: languageOf(url),
+    // A page a language shows in English until it is translated; it is not indexed and repeats the English title.
+    untranslated: /<meta name="robots" content="noindex"/.test(html),
+    alternates: [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], new URL(m[2]).pathname]),
+    links: [...html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map((m) => unescape(m[1])),
+  };
+}
+
+/**
+ * What a page is made of, as far as its look goes: its kind, its badges and the boxes in its body.
+ * Two pages with the same features are drawn from the same parts.
+ */
+function features(url) {
+  const html = htmlOf(url);
+  const found = new Set();
+  if (url === '/' || /^\/[a-z-]+\/$/.test(url) && LANGUAGE_PREFIX.test(url)) found.add('home');
+  if (/\/log\/$/.test(url)) found.add('log');
+  for (const [name, pattern] of [
+    ['entries', /class="entry"/], ['table', /class="table-wrap"/], ['figure', /class="figure"/], ['notice', /class="notice"/],
+    ['contents', /class="page-toc /], ['breadcrumb', /class="breadcrumb/], ['blockquote', /<blockquote/], ['footnotes', /data-footnotes/],
+  ]) if (pattern.test(html)) found.add(name);
+  for (const m of html.matchAll(/class="badge" data-variant="secondary">([^<]+)</g)) found.add(`type ${m[1]}`);
+  for (const m of html.matchAll(/class="evidence" data-level="([a-z]+)"/g)) found.add(`evidence ${m[1]}`);
+  for (const m of html.matchAll(/class="language-([\w-]+)/g)) found.add(`code ${m[1]}`);
+  return found;
+}
+
+/**
+ * The fewest pages that, together, show every feature any page of the same language has: the home page, the log,
+ * an index, each page type and evidence level, tables, figures, notices, each highlighted code language. Checks that
+ * look at the drawn page (accessibility in both themes) run on these, since other pages are built from the same parts.
+ */
+export function representativePages() {
+  const byLanguage = new Map();
+  for (const url of builtPages()) byLanguage.set(languageOf(url), [...(byLanguage.get(languageOf(url)) ?? []), url]);
+  const chosen = [];
+  for (const urls of byLanguage.values()) {
+    const left = new Map(urls.map((url) => [url, features(url)]));
+    const missing = new Set([...left.values()].flatMap((f) => [...f]));
+    while (missing.size > 0) {
+      // The page that shows the most features not yet covered; ties go to the first URL, so the choice is stable.
+      let best = null;
+      let bestCount = 0;
+      for (const [url, f] of left) {
+        const count = [...f].filter((x) => missing.has(x)).length;
+        if (count > bestCount) [best, bestCount] = [url, count];
+      }
+      chosen.push(best);
+      for (const x of left.get(best)) missing.delete(x);
+      left.delete(best);
+    }
+  }
+  return chosen.sort();
+}
