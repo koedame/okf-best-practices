@@ -50,7 +50,7 @@ Listing every name means the check fires whichever file changes next. It also ru
 
 Most code is covered only by coarse documents, so drift there is not reported at the moment it happens. That is a deliberate trade.
 
-A missed recheck costs time. Once, two changes landed without re-recording the fingerprints they affected, and the main branch stayed red for about two and a half hours until the recheck caught up. The check after rebasing was added after that.
+A missed recheck costs time. Once, two changes landed without re-recording the fingerprints they affected, and the main branch stayed red for 2 hours 39 minutes until the recheck caught up. The check after rebasing was added after that.
 
 Renumbering after a collision changes a file name, and any link to the old name must change in the same commit.
 

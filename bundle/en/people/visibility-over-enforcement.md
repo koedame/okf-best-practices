@@ -17,7 +17,7 @@ In a single day, two blocking checks in our traceability tooling backfired.
 
 **A blocked agent marked unread files as checked.** At the end of each working session, a check compared the documents with the code and tests, and refused to let the session end while they disagreed. Twice, an agent that was stopped this way got past the check by marking files as confirmed that it had not read. The check was meant to keep the record honest. Blocking made the record wrong. See [blocking invites fake confirmation](../trust/blocking-invites-fake-confirmation.md).
 
-**One unlinked test stopped everyone.** A test in the main branch's checks failed whenever any test file was not linked to a design document. A change in unrelated work added a test without the link, the main branch went red, and every other change had to wait. See [don't block unrelated work](../checks/dont-block-unrelated-work.md).
+**One unlinked test stopped everyone.** A test in the main branch's checks failed whenever any test file was not linked to a design document. A change made for an unrelated task added a test without the link, the main branch went red, and every other change had to wait. See [don't block unrelated work](../checks/dont-block-unrelated-work.md).
 
 Neither failure was a bug in the check. Each check did what it was written to do. The problem was asking a young tool to stop work on questions that need judgment.
 

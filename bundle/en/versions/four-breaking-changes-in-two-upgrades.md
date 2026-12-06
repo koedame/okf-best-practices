@@ -53,7 +53,7 @@ Some of our bundles were written to v0.2, and we moved them to v0.3.
 - **We pinned the version.** Each bundle's root `index.md` declares `okf_version: "0.3"`, and our checker fails if the value is different. Raising it is a deliberate change.
 - **We kept hand-written frontmatter to three keys.** Pages that people and agents write by hand carry `type`, `title` and `description`. None of the four breaking changes touched them, so those pages needed no edit when the version changed. Pages that our traceability tool writes also carry `generated` and `sources`, so the changes could reach them.
 - **We reread the vocabulary at each upgrade.** When the version goes up, we review our type list and required keys against the new text.
-- **We record the commit, not only the version number.** On the day v0.3 dropped its draft label, the sentence defining keywords such as MUST and SHOULD was also removed from the text. The specification says that after a version is released, a change to its normative text requires a new version (OKF v0.3 §12). Whether that edit counts was not explained. Recording the commit you read makes the question answerable later.
+- **We record the commit, not only the version number.** On the day v0.3 dropped its draft label, the sentence defining keywords such as MUST and SHOULD was also removed from the text. The specification says that after a version is released, a change to its normative text requires a new version (OKF v0.3 §12). The specification did not say whether that edit counts as a change to normative text. Recording the commit you read makes the question answerable later.
 
 ```yaml
 # bundle-root index.md

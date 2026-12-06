@@ -56,7 +56,7 @@ docs-house-rules:          # the rules your team added
 
 The incidents that cost us time were all in rules the specification does not have:
 
-- Pages describing configuration files went unstamped and the main branch stayed red for about 2.5 hours ([Unstamped changes break main](unstamped-changes-break-main.md)).
+- Pages describing configuration files went unstamped and the main branch stayed red for 2 hours 39 minutes ([Unstamped changes break main](unstamped-changes-break-main.md)).
 - A rule that every test must be linked to a design stopped unrelated work ([Don't block unrelated work](dont-block-unrelated-work.md)).
 - Our tool that rewrites frontmatter broke four hand-written YAML forms. Only a round-trip test on real bundles exposed it; the conformance of the input says nothing about what a tool will do to it ([Keep every byte you did not touch](../extensions/preserve-what-you-did-not-touch.md)).
 - A `type` copied from a template was left as `Template` ([Template type left behind](../frontmatter/template-type-left-behind.md)).

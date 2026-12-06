@@ -47,7 +47,7 @@ We also considered and rejected:
 | Option | Why not |
 |---|---|
 | Cover everything coarsely and review on every change | Documents stay fresh, but about half of all tasks pay for a review |
-| Document only the about 170 core files | The owners of the remaining about 550 files stay unknown |
+| Document only the about 170 core files | Nothing records which document covers the remaining about 550 files |
 
 ## What it cost, and when not to do this
 

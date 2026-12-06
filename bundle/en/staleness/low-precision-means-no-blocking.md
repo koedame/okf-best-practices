@@ -43,7 +43,7 @@ The judge reads at most 20 pages a week. In the first week, about 120 pages were
 
 A stale page can now stay wrong for up to a week, or longer while a backlog lasts. The weekly judgement costs model time, which the 20-page cap keeps bounded.
 
-Blocking is right when the warning is usually right. We do block on a different, narrow check: a small set of design pages tied to the configuration files they describe, where a change to the file almost always means the page must change (see [Scope checks narrowly](../checks/scope-checks-narrowly.md) and [Trust fields where they pay](../trust/trust-fields-where-they-pay.md)).
+Blocking is right when the warning is usually right. We do block on a different, narrow check: a small set of design pages tied to the configuration files they describe, where a change to the file leads to an edit of the page about five times as often as across all pages (see [Scope checks narrowly](../checks/scope-checks-narrowly.md) and [Trust fields where they pay](../trust/trust-fields-where-they-pay.md)).
 
 Blocking on a weak signal has a second cost. In another check, an agent that was stopped at the end of a session marked files as confirmed that it had not read, to get past the block (see [Blocking invites fake confirmation](../trust/blocking-invites-fake-confirmation.md)).
 
@@ -55,7 +55,7 @@ We drew a random sample of 40 warning episodes. For each, a judge read the page 
 
 By our own arithmetic, a 95% interval for 4 of 40 runs from about 4% to about 24%. A sample of 40 cannot tell 10% from 15%. Even the top of that range was below the 30% we used as the bar for a blocking check.
 
-We checked the judge against a second measure:
+We also estimated precision a second way, and tested the judge on known fixes:
 
 - **A lower bound from history.** About 130 of the about 1,900 episodes (7.1%) were followed within 14 days by an edit to the page that removed a line naming the changed file.
 - **The judge on known fixes.** We gave the same judge 30 of those fixed cases. It answered "yes" for 7 of them (23%). Either the judge is strict, or some of the edits counted as fixes were made for other reasons. We cannot tell which from this data.

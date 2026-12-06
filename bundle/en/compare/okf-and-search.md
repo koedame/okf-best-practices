@@ -47,7 +47,7 @@ The same question failed in all three conditions. Its answer, the name of a comm
 
 The OKF shape used the most tokens and as many tool calls as condition 1. It did not make the agent faster or cheaper.
 
-## Why structure had nothing to do
+## Why structure did not help these questions
 
 Each question named something distinctive: a script, a setting, a file. An agent that searches the files for that word lands on the right page in a step or two, whatever the shape of the page. An index, a type, or a link helps an agent that does not know which word to search for, or that needs a list. These questions needed neither.
 

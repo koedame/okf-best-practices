@@ -43,7 +43,7 @@ The evidence is mixed: some items are measured, some happened to us, and some ar
 
 **What was missing.** Markdown has no way to say "every cell of this table must be filled". An empty cell, a `-` and a `?` all render as ordinary content.
 
-**What we added.** A marker comment on the line before the table. The linter of our traceability tool reports empty cells in marked tables only, with the marker's line number, the count of empty cells, and the row and column names of the first five. Tables without the marker, and tables inside code blocks, are ignored.
+**What we added.** A marker comment on the line before the table. The linter of our traceability tool reports empty cells in marked tables only, with the marker's line number, the count of empty cells, and the row and column names of the first five empty cells. Tables without the marker, and tables inside code blocks, are ignored.
 
 ```markdown
 <!-- acme-require-all-cells -->

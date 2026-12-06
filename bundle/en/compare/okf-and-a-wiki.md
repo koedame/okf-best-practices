@@ -1,13 +1,13 @@
 ---
 type: Comparison
-title: OKF and a wiki trade easy editing for review and plain files
+title: A wiki is easier to edit, an OKF bundle easier to review and check
 description: A wiki is easier to edit and search for people who do not use git. An OKF bundle gives you diffs, review before a change lands, checks in CI, and pages an agent reads without a wiki API. If you send bundle pages to a wiki, strip the frontmatter and rewrite links that only work inside another system.
 tags: [wiki, review, agents, comparison]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 ---
 
-# OKF and a wiki trade easy editing for review and plain files
+# A wiki is easier to edit, an OKF bundle easier to review and check
 
 A wiki puts knowledge behind a browser editor. An OKF bundle puts it in files, usually in a git repository. The wiki is easier for most people to change. The bundle is easier to review, to check by machine, and for an agent to read. We keep some pages in both, and moving pages between the two systems needed two fixes and caught one link mistake.
 
@@ -49,7 +49,7 @@ The size check now ignores frontmatter. See [frontmatter breaks exports](../adop
 
 ### A link that only worked inside another system
 
-This one was not caused by the wiki, but it is the same kind of crossing. One bundle page carried a link copied from our issue tracker, `[#42](/issues/42)`. Rendered inside the tracker, `/issues/42` opens the issue. In a bundle, a path that starts with `/` resolves from the bundle root (OKF v0.3 §6), so the link pointed to a file `issues/42` that does not exist. The specification's reference validator reported it as a link whose target is not in the bundle.
+This one was not caused by the wiki, but it is the same kind of crossing. One bundle page carried a link copied from our issue tracker, `[#42](/issues/42)`. Rendered inside the tracker, `/issues/42` opens the issue. In a bundle, a path that starts with `/` resolves from the bundle root (OKF v0.3 §6), so the link pointed to a file `issues/42` that does not exist. The specification's official validator reported it as a link whose target is not in the bundle.
 
 What we did: write the reference as plain text (`#42`), or as a full URL if readers outside the tracker need to open it. Consumers must accept broken links (OKF v0.3 §6.1), so nothing fails at read time; the link is wrong for every reader outside the tracker. See [links that only work elsewhere](../links/links-that-only-work-elsewhere.md).
 
@@ -65,4 +65,4 @@ If you need a wiki for readers and a bundle for review and agents, pick one as t
 
 ## How we know
 
-Experienced, and partly anticipated. The failing size check and the broken link happened to us; the link was found by running the specification's reference validator over our bundles, and it was the only warning of its kind. The frontmatter showing on the wiki did not happen: our history shows both sending tools were changed before the pages they send got frontmatter, and we found no frontmatter in about 1,300 revisions of the 36 wiki pages we could read. Most of the pages we send are on a wiki our access could not read, so for those we have the order of the changes and not the wiki's own history. We did not measure editing speed or the number of contributors under either system.
+Experienced, and partly anticipated. The failing size check and the broken link happened to us; the link was found by running the specification's official validator over our bundles, and it was the only warning of its kind. The frontmatter showing on the wiki did not happen: our history shows both sending tools were changed before the pages they send got frontmatter, and we found no frontmatter in about 1,300 revisions of 36 wiki pages edited in the same weeks. Those 36 are the recently edited pages on the wikis we could read, not the 35 pages we send: most of the pages we send are on a wiki our access could not read, so for those we have the order of the changes and not the wiki's own history. We did not measure editing speed or the number of contributors under either system.

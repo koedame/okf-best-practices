@@ -1,5 +1,6 @@
 # Log
 
+- 2026-12-06: Aligned the titles, descriptions and numbers that still disagreed with the measurements, within a page and between pages.
 - 2026-12-06: Measured the pages that were not yet `measured`: 26 pages moved up to `measured` and 2 to `experienced`, and the claims the numbers did not support were corrected.
 - 2026-12-06: Added the privacy and third-party notices pages under meta/.
 - 2026-12-06: Added a page on using the guide from an agent: the MCP endpoint, the skill and the Markdown downloads.

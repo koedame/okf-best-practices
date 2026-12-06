@@ -11,7 +11,7 @@ x-okfbp-okf-version: "0.3"
 
 A `description` is a promise about what a page contains. We decided not to generate descriptions in bulk, and wrote each one after reading the page it describes. This is a rule we set before migrating. Afterwards we counted what a converter would have written instead, and ran a small lookup test; we have not shown that readers were misled.
 
-## Why a description has to be read before it is written
+## Why the page has to be read before its description is written
 
 The [specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) gives `description` two jobs. In a concept, it is a one-sentence summary (OKF v0.3 §4.1). In an index, each line SHOULD include it (OKF v0.3 §8), and at the bundle root it is the sentence "an agent that has access to many bundles can read … to select a bundle" (OKF v0.3 §8.1).
 

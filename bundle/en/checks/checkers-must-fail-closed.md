@@ -46,13 +46,13 @@ land():
         stop(exit=1)
 ```
 
-Each case has a test, named for the behavior: "when the traceability tool does not run, report it instead of treating the pages as caught up", and the same for an unknown output shape and a disabled rule.
+Three of these cases have a test, named for the behavior: "when the traceability tool does not run, report it instead of treating the pages as caught up", and the same for an unknown output shape and a disabled rule.
 
 ## A smaller version of the same mistake
 
 The checker's `stamp` command takes page paths as arguments. Someone typed `stamp --help`, and the command tried to open a page named `--help` and crashed. Nothing was harmed, but an argument the command did not understand had been taken as data.
 
-The fix: `-h` and `--help` print usage and exit 0. An unknown command, or the wrong number of arguments, prints usage to standard error and exits 2. Unknown input is reported, not guessed at.
+The fix: `-h` and `--help` print usage and exit 0. An unknown command, or the wrong number of arguments, prints usage to standard error and exits 2. The aim was that unknown input is reported, not guessed at.
 
 The fix is narrower than it sounds. When we tried it later, `stamp --some-unknown-flag` was still read as a page name. It did not pass: the command said no such page exists and exited 1. But the flag was again taken as data, which is the mistake the fix was meant to remove.
 
@@ -67,4 +67,4 @@ Fail closed where a false "pass" is costly and the checker sits on a path that p
 
 This is a design rule, reasoned from the specification's handling of uninterpretable values and from what a silent pass would cost. We made the rule when we moved our design pages onto the traceability tool's fingerprints; we did not first see a silent pass happen. The `--help` crash did happen. The behavior is pinned by tests whose names state it; see [Test names as specification](test-names-as-specification.md).
 
-This part was measured: whether our checker actually fails closed. On a throwaway copy of the repository we broke the delegation one way at a time and ran the check three times for each: the traceability tool cannot start, it crashes, it prints something that is not JSON, it prints JSON of an unknown shape, a finding is missing fields, the drift rule is switched off, and its configuration file does not parse. In all 21 runs the check printed the "delegated check is broken" line and exited nonzero; none passed. When the traceability tool's configuration file was deleted outright, the check did not say "broken", but it still failed, because the configuration files lost their pages and each was reported as undescribed. The central claim, that a silent pass costs more than a blocked merge, remains reasoned.
+This part was measured: whether our checker actually fails closed. On a throwaway copy of the repository we broke the delegation one way at a time and ran the check three times for each: the traceability tool cannot start, it crashes, it prints something that is not JSON, it prints JSON of an unknown shape, a finding is missing fields, the drift rule is switched off, and its configuration file does not parse. In all 21 runs the check printed the "delegated check is broken" line and exited nonzero; none passed. When the traceability tool's configuration file was deleted outright, the check did not say "broken", but it still failed: without that file the check could no longer see which page describes each configuration file, so it reported 9 configuration files as described by no page. The central claim, that a silent pass costs more than a blocked merge, remains reasoned.

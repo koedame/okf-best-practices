@@ -56,7 +56,7 @@ Since the check began, about 100 pages have been added to the checked bundles by
 
 - 95 of the hand-added pages (98%) were linked from an index in the same commit that added them, all from the nearest index, as the check asks.
 - The other 2 were linked by the next commit, less than a minute later.
-- 66 of the index lines (68%) were exactly the line the check prints. In the other 29, the writer had shortened or reworded the description (18), the title (1), or both (10). Those lines still pass, since the check asks for a link, not for the printed wording.
+- 66 of those 95 index lines (69%) were exactly the line the check prints. In the other 29, the writer had shortened or reworded the description (18), the title (1), or both (10). Those lines still pass, since the check asks for a link, not for the printed wording.
 
 Today the check reports no unreachable page in any checked bundle.
 

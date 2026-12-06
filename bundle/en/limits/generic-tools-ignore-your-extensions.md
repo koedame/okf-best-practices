@@ -39,7 +39,7 @@ x-acme-relations:
 
 A generic viewer reading this bundle draws `DES-0007` with no edges. An agent that only follows links from page to page never reaches the requirements. An agent that can search may still find them, because the IDs appear on the requirement pages too, but it needs an extra step to get there. The information is in the file, and only our own tool reads it as a relationship.
 
-A validator does not help either. When we put a path to a page that does not exist into an extension key, the reference validator said nothing. The same broken target written as a body link was reported.
+A validator does not help either. When we put a path to a page that does not exist into an extension key, the official validator said nothing. The same broken target written as a body link was reported.
 
 ## What we did: generate the links into the body
 
@@ -73,7 +73,7 @@ The same reasoning applies to other data you keep in extension keys. A hash in `
 
 ## How we know
 
-The argument starts from the specification's definitions of links, path fields and the bundle graph (OKF v0.3 §2, §4.1, §6.2, §6.4). We then measured it on two small test bundles. In the first, a design page's relationships to three other pages were kept only in extension keys, once as IDs and once as relative paths. The second was the same, plus a generated block of body links. We ran eight tools over both: the graph builder of the reference viewer, the reference validator, the reference scanner and the reference document model from the specification's repository, and four common Markdown parsers, in JavaScript and Python. Each tool is deterministic, so we ran each once.
+The argument starts from the specification's definitions of links, path fields and the bundle graph (OKF v0.3 §2, §4.1, §6.2, §6.4). We then measured it on two small test bundles. In the first, a design page's relationships to three other pages were kept only in extension keys, once as IDs and once as relative paths. The second was the same, plus a generated block of body links. We ran eight tools over both: the graph builder of the reference viewer, the official validator, the reference scanner and the reference document model from the specification's repository, and four common Markdown parsers, in JavaScript and Python. Each tool is deterministic, so we ran each once.
 
 - The five tools that produce links or graph edges found 0 of 3 relationships in the first bundle and 3 of 3 in the second.
 - The validator ignored a broken path inside the extension key and reported a broken body link.

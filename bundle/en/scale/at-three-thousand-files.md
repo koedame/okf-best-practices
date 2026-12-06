@@ -61,7 +61,7 @@ The more files carry frontmatter, the more tools meet it. Three broke for us:
 
 ## What did not change
 
-The reference validator reported no errors when we ran it across our bundles. Size cost us run time and maintenance work; it did not make pages nonconforming.
+The official validator reported no errors when we ran it across our bundles. Size cost us run time and maintenance work; it did not make pages nonconforming.
 
 ## How we know
 

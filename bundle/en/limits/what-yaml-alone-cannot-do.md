@@ -11,7 +11,7 @@ x-okfbp-okf-version: "0.3"
 
 Frontmatter is a good place to store facts about a page. It is a poor place to store anything that must be computed, checked, or read by a tool that does not know your keys. Five times, we tried to solve a problem in YAML alone and had to add a tool or put the information in the body as well.
 
-The evidence is mixed. Some items below are measured, some happened to us, and one is a design decision. Each section says which.
+The evidence is mixed. Some items below are measured, some happened to us, and two are design decisions. Each section says which.
 
 ## Content hashes: the specification has no field for them
 
@@ -94,4 +94,4 @@ continues here"         # quoted string continuing at the left edge
 
 ## What these have in common
 
-Frontmatter states facts. It does not compute, compare, or make another tool understand your keys. When a fact must be checked, add a checker. When a fact must be seen by tools that do not know your keys, put it where the specification puts structure: in body links and named path fields. The companion page is [what Markdown alone could not do](what-markdown-alone-cannot-do.md).
+Frontmatter states facts. It does not compute, compare, or make another tool understand your keys. When a fact must be checked, add a checker. When a fact must be seen by tools that do not know your keys, put it where the specification puts structure: in body links and named path fields. The companion page is [what the Markdown body alone could not do](what-markdown-alone-cannot-do.md).

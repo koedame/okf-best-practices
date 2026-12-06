@@ -63,7 +63,7 @@ test_when_a_page_has_frontmatter_but_no_type_report_no_type_not_no_frontmatter P
 What this gives us in practice:
 
 - **Review by name.** A change to the checker shows which test names were added or changed. A reviewer reads those first and knows which behavior moved.
-- **Decisions recorded where they are enforced.** "A broken helper tool does not count as passing" is a test name. It cannot drift from the code, because it is the code that fails if it changes.
+- **Decisions recorded where they are enforced.** "A broken helper tool does not count as passing" is a test name. It cannot drift from the code: if the behavior changes, the test with that name fails.
 - **A place to start.** A new contributor, or an agent asked to change a rule, can read the names in a minute and find the test nearest to the behavior they are changing.
 
 ## What it costs, and when not to do it

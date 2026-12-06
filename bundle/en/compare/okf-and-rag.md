@@ -57,7 +57,7 @@ That result says OKF structure does not improve answers to questions that keywor
 
 - **Use RAG alone** when your documents will not be restructured, when the questions are open-ended, or when nobody will maintain an index.
 - **Use OKF alone** when the collection is small enough that an agent can read the index and open the right pages, and when you care about review, ownership, and knowing what exists more than about fuzzy matching.
-- **Use both** when the collection is large and you also need to filter by status, type or trust. Build the RAG index from the bundle, and keep the bundle as the copy people review and correct.
+- **Use both** when the collection is large and you also need to filter by status, type or trust. Build the RAG index from the bundle, and make corrections in the bundle, where people review them, not in the index.
 - **Use neither** when keyword search over plain files already finds what people need. See [when not to use OKF](../start/when-not-to-use-okf.md).
 
 ## What we measured: an index against keyword retrieval

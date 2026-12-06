@@ -13,9 +13,9 @@ When a reviewer decides a flagged page is still correct, the detector does not k
 
 ## What happened
 
-We expected this before it could cost us. Our staleness detector flags a page when a file named in its body changes after the page's last edit (see [Staleness can come from history instead of hashes in frontmatter](staleness-from-history.md)). A weekly judgement reads the flagged pages and answers "yes, fix it" or "no, it is still correct" (see [A staleness warning that is right one time in ten must not block](low-precision-means-no-blocking.md)).
+The ledger was part of the weekly judgement from its first week, so we never ran without it. Our staleness detector flags a page when a file named in its body changes after the page's last edit (see [Staleness can come from history instead of hashes in frontmatter](staleness-from-history.md)). A weekly judgement reads the flagged pages and answers "yes, fix it" or "no, it is still correct" (see [A staleness warning that is right one time in ten must not block](low-precision-means-no-blocking.md)).
 
-About nine warnings in ten end in "no". A "no" changes nothing the detector looks at: the page is not edited, so its baseline does not move. Without a record, every "no" would be asked again the next week, and the 20-page weekly budget would go to pages already cleared. When we counted later, 13 of the 19 pages cleared three days earlier would have been candidates again without the ledger; the other 6 had already changed.
+About nine warnings in ten end in "no". A "no" changes nothing the detector looks at: the page is not edited, so its baseline does not move. Without a record, every "no" would be asked again the next week, and the 20-page weekly budget would go to pages already cleared. When we counted later, 13 of the 19 pages cleared three days earlier would have been candidates again without the ledger. Of the other 6, 5 had already changed and 1 would not have been flagged anyway.
 
 ## What we did
 

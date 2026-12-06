@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: When an agent rewrites a page, the human review becomes history
-description: Under OKF v0.3, a review older than the last meaningful change no longer counts, so every agent rewrite drops a page back to unverified. We kept that rule, made every agent list the reviews it dropped, and narrowed human review to requirements after 9 of about 300 documents were left with a current review.
+description: Under OKF v0.3, a review older than the last meaningful change no longer counts, so every agent rewrite drops a page back to unverified. We kept that rule, made every agent list the reviews it dropped, and narrowed human review to needs and requirements after 9 of about 300 documents were left with a current review.
 tags: [trust, review, agents]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
@@ -38,7 +38,7 @@ Our traceability documents (needs, requirements, designs, test designs) are most
 
 Every agent edit therefore cleared the human review of the page it touched. In one bundle of about 300 documents, 9 had a current human review. The status screen reported about 290 documents as unreviewed. That number was true and useless: it did not tell anyone where to start, and it would never go down while agents kept editing.
 
-Later we replayed the version history of the tool's own documents to count this. Over about two weeks, 36 documents had a current human review at some point. Reviews fell to history 40 times, on 27 of those documents. A person reviewed again 20 times, all in one review session. A single rewording pass, which replaced terms with their glossary names, dropped 19 reviews in one commit. The 21 drops after that review session have not been reviewed again. Today about 650 documents carry 15 current human reviews.
+Later we replayed the version history of the tool's own documents to count this. Over about two weeks, 36 documents had a current human review at some point. Reviews fell to history 40 times, on 27 of those documents. A person reviewed again 20 times, all on one day. A single rewording pass, which replaced terms with their glossary names, dropped 17 reviews in one commit. The 21 drops after that day have not been reviewed again. Today about 650 documents carry 15 current human reviews.
 
 There was also a quieter risk. The tool's human verify command records whatever actor it is given, and anyone can run it. Nothing in the tool stops an agent from writing `human:docs-lead` itself to make a page look reviewed again.
 
@@ -60,7 +60,7 @@ Reviews dropped by this change (please review again):
 
 **Human review covers the intent layer only.** We stopped asking a person to review every document. Our project configuration names the document types that need human review, and new bundles on the lighter starting profiles name needs and requirements only. Designs, test designs and the rest are labeled as judged by agents only. They are protected by fingerprints, link re-checks and tests instead. The status screen counts reviews only inside that range and shows other documents as "outside human review", not "unreviewed". We did not add a trust tier: outside the range, a page without a human review is still unverified by the specification's rules.
 
-**Meaning-preserving edits keep the review.** A typo, a formatting fix, a repaired link or a term swapped for its glossary equivalent is recorded with a trivial stamp that leaves `generated.at` alone, as the specification allows (OKF v0.3 §5.2). The tool's diff report lists every document whose content changed while its review was kept, so a reviewer can check the "only a typo" claim. Misusing this is its own trap; see [A trivial stamp on a real change hides it from everything downstream](trivial-stamps-hide-real-changes.md).
+**Meaning-preserving edits keep the review.** A typo, a formatting fix, a repaired link or a term swapped for its glossary equivalent is recorded with a trivial stamp that leaves `generated.at` alone, as the specification allows (OKF v0.3 §5.2). The tool's diff report lists every document whose content changed while its review was kept, so a reviewer can check the "only a typo" claim. Misusing this is its own trap; see [A trivial stamp on a real change hides it from the trust tier and the standing check](trivial-stamps-hide-real-changes.md).
 
 ## What it costs, and when not to do it
 

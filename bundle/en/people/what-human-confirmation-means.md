@@ -41,7 +41,7 @@ verified:
     at: "<date-time of the check>"
 ```
 
-We expected this to keep most of our bundles at machine-confirmed, the honest tier for work that a checker and an author have looked at. In practice we rarely record a `verified` event at all. Of about 3,000 concepts in our main repository, 9 are human-reviewed, none is machine-confirmed, and the rest are unverified. That is honest too: nothing claims a check that was not recorded.
+We expected this to keep most of our bundles at machine-confirmed, the honest tier for work that a checker and an author have looked at. In practice we rarely record a `verified` event at all. Of about 3,100 concepts in our main repository, 9 are human-reviewed, none is machine-confirmed, and the rest are unverified. That is honest too: nothing claims a check that was not recorded.
 
 **A `human:` line only for a real look.** Each reviewer has one fixed id, and we write it only when that reviewer, in the current conversation, named the document and reviewed it. Not "the reviewer approved the pull request that touched it". Not "the reviewer said the whole set looked fine".
 
@@ -53,9 +53,9 @@ verified:
     at: "<date-time of the review>"   # alex read this document and said so
 ```
 
-Our first human confirmation was a reviewer reading the traceability tool's own requirements and specifications, about 20 documents, and recording that. It covered 22 documents in one sitting. It is still a self-declaration: the format records it, and only the reviewer knows it happened.
+Our first human confirmation was a reviewer reading the traceability tool's own requirements and specifications and recording that. It covered 22 documents in one sitting. It is still a self-declaration: the format records it, and only the reviewer knows it happened.
 
-**Edits demote the review, and we report it.** When an agent rewrites a body and moves `generated.at` forward, every earlier human verification stops being current (OKF v0.3 §5.3). That is the point, and it happens often. In the traceability tool's bundle, human reviews fell into history 40 times in about a week, each after the body changed. One rename of a term to match the glossary, a line or two per file, demoted 17 reviewed documents at once, and 18 documents were reviewed again afterwards. Our end-of-work report lists, by id, every document whose human review fell into history, so a reviewer can look at it again. See [AI edits demote human review](../trust/ai-edits-demote-human-review.md).
+**Edits demote the review, and we report it.** When an agent rewrites a body and moves `generated.at` forward, every earlier human verification stops being current (OKF v0.3 §5.3). That is the point, and it happens often. In the traceability tool's bundle, human reviews fell into history 40 times in about a week, each after the body changed. One rename of a term to match the glossary, a line or two per file, demoted 17 reviewed documents at once, and a reviewer reviewed all 17 again the same day. Our end-of-work report lists, by id, every document whose human review fell into history, so a reviewer can look at it again. See [AI edits demote human review](../trust/ai-edits-demote-human-review.md).
 
 **Confirmation names what was read.** Marking a document as checked against tests or code requires naming the files that were read. If one command would mark two or more documents without naming them, it stops.
 
@@ -69,4 +69,4 @@ If nobody downstream reads trust tiers, you can skip `verified` entirely; every 
 
 ## How we know
 
-Reasoned, from the specification's rules for actors and trust tiers (OKF v0.3 §5.2, §5.3, §7) and from two incidents in which an agent marked unread files as confirmed under pressure. The rule has been in place since shortly after we adopted the format; we have not measured what fraction of `human:` lines would have been wrong without it. What we did count is how the tiers look in our bundles: about 3,000 concepts with 9 human-reviewed and none machine-confirmed, and, in the traceability tool's bundle, 40 human reviews demoted by edits in about a week. Those counts describe our bundles, not the effect of the rule. Your numbers may differ.
+Reasoned, from the specification's rules for actors and trust tiers (OKF v0.3 §5.2, §5.3, §7) and from two incidents in which an agent marked unread files as confirmed under pressure. The rule has been in place since shortly after we adopted the format; we have not measured what fraction of `human:` lines would have been wrong without it. What we did count is how the tiers look in our bundles: about 3,100 concepts with 9 human-reviewed and none machine-confirmed, and, in the traceability tool's bundle, 40 human reviews demoted by edits in about a week. Those counts describe our bundles, not the effect of the rule. Your numbers may differ.

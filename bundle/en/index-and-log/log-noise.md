@@ -1,13 +1,13 @@
 ---
 type: Pitfall
-title: A fifth of our log said nothing changed
+title: About a quarter of our log said nothing changed
 description: About a quarter of the entries in our structural log recorded a fingerprint refresh with no change in content, and in about one in seven no page text changed at all. The same few pages appeared again and again. Separately, 20 lines sat above the first date heading, where neither our format check nor the official validator looked.
 tags: [log, fingerprints, checks]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# A fifth of our log said nothing changed
+# About a quarter of our log said nothing changed
 
 A log is useful when each line says something changed. In ours, about one in five entries said a page was re-confirmed with no change in what it says when we first counted, and about a quarter when we counted again more carefully. The real changes were still there, but a reader had to skip the noise to find them.
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" role="img" aria-labelledby="t d">
 <title id="t">How long the main branch stayed red</title>
-<desc id="d">Two unstamped commits kept every full test run red for about 2.5 hours. The red ended by chance, when an unrelated change stamped the pages, and the fix moved the check to the step that pushes.</desc>
+<desc id="d">Two unstamped commits kept every full test run red for 2 hours 39 minutes. The red ended by chance, when an unrelated change stamped the pages, and the fix moved the check to the step that pushes.</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
 .h{font-size:16px;font-weight:600}
@@ -15,7 +15,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text x="60" y="96">a configuration file</text>
 <line x1="60" y1="106" x2="60" y2="124" stroke="#475569" stroke-width="1.5"/>
 
-<!-- red window: 0 to about 2.5 h -->
+<!-- red window: 0 to 2 h 39 min -->
 <rect x="60" y="124" width="440" height="56" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
 <text class="v" x="280" y="147" text-anchor="middle">Main branch red:</text>
 <text x="280" y="167" text-anchor="middle">every full test run fails</text>
@@ -27,7 +27,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <line x1="60" y1="190" x2="60" y2="202" stroke="#475569" stroke-width="1"/>
 <line x1="500" y1="190" x2="500" y2="202" stroke="#475569" stroke-width="1"/>
 <text class="s" x="60" y="220" text-anchor="middle">0 h</text>
-<text class="v" x="500" y="220" text-anchor="middle">≈2.5 h</text>
+<text class="v" x="500" y="220" text-anchor="middle">2 h 39 min</text>
 
 <!-- end event -->
 <text x="500" y="248" text-anchor="middle">An unrelated change stamps the pages,</text>

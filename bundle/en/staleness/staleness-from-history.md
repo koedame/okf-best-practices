@@ -72,7 +72,7 @@ We replayed about 150 days of history, about 2,200 commits. The correct answers 
 
 There were about 1,400 such pairs. Recall is the share of pairs for which the detector had a warning open on D at the moment S changed. It was 54.2%.
 
-Many of the misses were pages edited in the same commit as the change to S. That edit moves the baseline to the new content of S, so history alone cannot predict the later fix. These pairs are what "excluding baseline resets" means. Leaving them out kept about 850 pairs, and recall on those was 89.1%.
+Many of the misses were pages edited in the same commit as the change to S. That edit moves the baseline to the new content of S, so history alone cannot predict the later fix. We call these pairs baseline resets. Leaving them out kept about 850 pairs, and recall on those was 89.1%.
 
 ![History alone flagged 54.2% of real fixes, and 89.1% once same-commit page edits were set aside; following links between pages added only 2.6 points.](staleness-recall.svg)
 

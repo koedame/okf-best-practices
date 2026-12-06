@@ -35,7 +35,7 @@ superseded_by: 0058-warn-at-session-end.md
 ---
 ```
 
-`superseded_by` is a path field. A path without a leading `/` resolves from the directory of the file that contains it; a leading `/` resolves from the bundle root (OKF v0.3 §6, §6.2). Write it relative to the old record. We first wrote these paths from the repository root, which is neither form; the reference validator warned on ten of them, and one pointed to a file that did not exist. See [superseded_by needs bundle paths](../links/superseded-by-needs-bundle-paths.md).
+`superseded_by` is a path field. A path without a leading `/` resolves from the directory of the file that contains it; a leading `/` resolves from the bundle root (OKF v0.3 §6, §6.2). Write it relative to the old record. We first wrote these paths from the repository root, which is neither form; the official validator warned on ten of them, and one pointed to a file that did not exist. See [superseded_by needs bundle paths](../links/superseded-by-needs-bundle-paths.md).
 
 ### Part of a record replaced: say what still stands
 
@@ -69,4 +69,4 @@ The same idea applies to any concept, not only decisions. When you move or delet
 
 ## How we know
 
-Experienced, with counts. We have used both forms. Among our roughly 220 decision records, 14 are marked `status: deprecated`, 12 of them with a `superseded_by` that resolves to an existing file, and none has ever been deleted. The citation counts above are how many references a deletion would have broken, not breakage we saw. The path mistake in `superseded_by` was found by running the specification's reference validator over our bundles: it warned on ten records, and one pointed to a file that did not exist. We did not measure whether readers who reach an old record go on to the new one. Your numbers may differ.
+Experienced, with counts. We have used both forms. Among our roughly 220 decision records, 14 are marked `status: deprecated`, 12 of them with a `superseded_by` that resolves to an existing file, and none has ever been deleted. The citation counts above are how many references a deletion would have broken, not breakage we saw. The path mistake in `superseded_by` was found by running the specification's official validator over our bundles: it warned on ten records, and one pointed to a file that did not exist. We did not measure whether readers who reach an old record go on to the new one. Your numbers may differ.

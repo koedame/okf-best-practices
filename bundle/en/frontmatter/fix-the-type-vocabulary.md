@@ -56,7 +56,7 @@ Later we brought in a traceability tool that has its own fixed type names, such 
 
 ## What it costs, and when not to do it
 
-The cost is friction at the edge. A new kind of page means a short decision and a three-place change before the page can merge. That friction is the point: it forces the question "is this a new kind, or a Playbook with a different name?"
+The cost is friction each time a new kind of page appears. It needs a short decision and a three-place change before the page can merge. That friction is the point: it forces the question "is this a new kind, or a Playbook with a different name?"
 
 Keep the restriction on the producer side only. A tool that reads other people's bundles must accept types it has never seen (OKF v0.3 §4.1, §11).
 

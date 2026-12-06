@@ -1,13 +1,13 @@
 ---
 type: Pitfall
-title: Two fingerprint mechanisms ended up doing one job
-description: Our design pages carried a hash of the configuration files they described, and the traceability tool we adopted next kept its own code fingerprint for the same purpose. Within days we had two ways to say "this page is behind", so we moved the pages into the tool and kept one.
+title: Two fingerprint mechanisms ended up doing the same job
+description: Our design pages carried a hash of the configuration files they described, and the traceability tool we adopted about three days later kept its own code fingerprint for the same purpose. That gave us two ways to say "this page is behind", so within the hour we moved 16 of the 17 pages into the tool.
 tags: [staleness, fingerprints, extensions]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 ---
 
-# Two fingerprint mechanisms ended up doing one job
+# Two fingerprint mechanisms ended up doing the same job
 
 If two mechanisms in your repository both answer "is this document behind what it describes?", you will maintain both, stamp both, and explain both. Pick one before the second one spreads.
 

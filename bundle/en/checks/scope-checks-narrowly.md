@@ -1,13 +1,13 @@
 ---
 type: Practice
-title: Run a check only where it is usually right
+title: Run a check only where page and file are tightly linked
 description: A staleness check across all pages was right about one warning in ten when we sampled it. We kept the same mechanism but pointed it at 11 configuration files and the 17 design pages that describe them. There, about one stamp in three came with an edit to the page, about five times the rate across all pages.
 tags: [checks, staleness, scope]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Run a check only where it is usually right
+# Run a check only where page and file are tightly linked
 
 Before you make a check blocking, find out how often its warnings are right. If most are wrong across the whole bundle, do not tune the threshold; shrink the target. We had a staleness check that was right about one warning in ten across all pages. We kept the mechanism and ran it only on a small set of pages whose relationship to their source files is direct.
 
@@ -69,4 +69,4 @@ Do not narrow a check that is already usually right. If your sample says most wa
 
 The one-in-ten figure is measured: a five-month replay over about 220 pages, one random sample of 40 warnings. Your documents will differ; sample your own warnings before deciding. We measured the narrowed scope later, from the commit history of about two and a half weeks, about 370 commits that touched the design pages. We counted every stamp, meaning every time a page's recorded hash for one of its configuration files changed, about 890 in all. A stamp is the moment the scoped check made someone read the page. In 34% of them the same commit also changed the page's text, and in 41% the text had changed at some point since the previous stamp. Across all pages, the comparable figure was the 7% lower bound above, so the narrowed check is followed by an edit about five times as often.
 
-That is better, but it is not "usually" in the sense of "usually leads to an edit": most stamps still end with the page unchanged. What we could not measure is whether the reading was needed, which is what the scoped check actually asks for; nobody judged a sample of stamps by hand. The edit counts include edits made for other reasons, and the scope changed a little during the period. For where `sources` and other trust fields are worth writing at all, see [Trust fields where they pay](../trust/trust-fields-where-they-pay.md).
+That is better, but it is not a majority: most stamps still end with the page unchanged. What we could not measure is whether the reading was needed, which is what the scoped check actually asks for; nobody judged a sample of stamps by hand. The edit counts include edits made for other reasons, and the scope changed a little during the period. For where `sources` and other trust fields are worth writing at all, see [Trust fields where they pay](../trust/trust-fields-where-they-pay.md).
