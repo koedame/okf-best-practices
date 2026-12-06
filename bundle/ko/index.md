@@ -4,13 +4,15 @@ title: OKF Best Practices
 description: "실제로 도입해 보고 정리한 Open Knowledge Format(OKF) 모범 사례입니다. 무엇이 효과가 있었고 무엇이 실패했는지, 비용은 얼마나 들었는지, 그 근거는 무엇인지를 다룹니다."
 license: CC-BY-4.0
 x-okfbp-translation-of: /index.md
-x-okfbp-source-sha256: "7e79c9b9af9126fef9cecdf278dff63ddac393ddc3e1d729b78ff228d6ec823a"
+x-okfbp-source-sha256: "e1e95ec1abb878d22402c509a35a18da2e58816668850310beaf96efeb20d78c"
 ---
 # OKF 모범 사례
 
 실제로 도입해 보고 정리한 Open Knowledge Format(OKF) 모범 사례입니다. 무엇이 효과가 있었고 무엇이 실패했는지, 비용은 얼마나 들었는지, 그 근거는 무엇인지를 다룹니다.
 
 이 가이드는 커뮤니티가 관리하는 비공식 가이드입니다. 기준은 OKF 명세이며, 이 가이드와 명세가 다르면 명세를 따릅니다.
+
+발행 주체는 개발 커뮤니티 Koedame입니다. 우리는 도구로 문서를 추적하고 검색할 수 있도록 OKF를 도입했고, 다른 팀이 OKF를 쓰면서 얻은 지식이 우리에게도 돌아오기를 기대하며 배운 것을 공개합니다.
 
 이 가이드의 실천 방법에서는 정답이 하나뿐인 검사는 도구가, 읽기와 초안 작성은 LLM 에이전트가, 결정과 검토는 사람이 맡고, 셋 모두 같은 파일을 다룹니다. [사람, LLM 에이전트, 도구는 각자 확실하게 해내는 일을 맡고, 셋 모두 같은 파일을 읽습니다](/start/people-agents-and-tools-share-one-file.md)를 참고하세요.
 

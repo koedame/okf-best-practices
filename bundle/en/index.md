@@ -11,6 +11,8 @@ Field-tested practices for the Open Knowledge Format (OKF): what worked, what fa
 This is an unofficial, community-maintained guide. The OKF specification is the normative source; where this guide
 and the specification disagree, the specification wins.
 
+Koedame, a developer community, publishes it. We adopted OKF so that tools could trace and search our documents, and we publish what we learned in the hope that what other teams learn from using OKF comes back to us too.
+
 The practices give tools the checks that have one right answer, give LLM agents the reading and drafting, and leave decisions and reviews to people, all on the same files. See [People, LLM agents and tools each get the work they do reliably, and all three read the same file](/start/people-agents-and-tools-share-one-file.md).
 
 ## Start here

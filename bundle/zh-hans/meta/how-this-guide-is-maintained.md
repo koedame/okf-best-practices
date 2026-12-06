@@ -5,12 +5,18 @@ description: 这份非官方指南是用英文编写的 OKF v0.3 bundle，另有
 tags: [meta, translation, license]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/how-this-guide-is-maintained.md
-x-okfbp-source-sha256: "56c336b79de2ca1cccb3b5787977b2da350cbc4df27b96e5d07a58494c92cde7"
+x-okfbp-source-sha256: "74b941aa14f7e8f3b9270860ae3aa2f3170bf009c188c9227335efea1986b82a"
 ---
 
 # 以英文为原文，译文落后时会注明，与规范冲突时以规范为准
 
 本指南先用英文写成，再译成四种语言。英文页面在翻译之后改过的话，译文页面会告诉你。本指南是非官方的：与 OKF 规范不一致时，以规范为准。
+
+## 谁在发布这份指南，为什么发布
+
+本指南由开发者社区 Koedame 发布。我们采用 OKF，是为了让工具能够追溯和检索我们的文档。在此之前，我们曾把所有内容都放在 YAML 里，用自己定的格式和自己写的检查来管理。后来我们发现，想做的事用 OKF 就能做到，于是改用了 OKF。
+
+我们公开自己的经验，还有另一个原因。用 OKF 的团队多了，把成功和失败记下来的团队也会多起来。我们希望这些来自世界各地案例的经验，也能回到我们这里。
 
 ## 这是一份非官方指南
 

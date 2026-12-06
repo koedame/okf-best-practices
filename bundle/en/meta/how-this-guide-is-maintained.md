@@ -10,6 +10,12 @@ x-okfbp-okf-version: "0.3"
 
 This guide is written in English and translated into four languages. A translated page tells you when the English page has changed since it was translated. The guide is unofficial: where it disagrees with the OKF specification, the specification is right.
 
+## Who publishes it, and why
+
+The guide is published by Koedame, a developer community. We adopted OKF so that tools could trace and search our documents. Before OKF we kept everything in YAML, in a format of our own with our own checks. We then found that OKF could do what we wanted, and we moved to it.
+
+We publish what we learn for a second reason. If more teams use OKF, more of them will write down what worked and what failed. We hope that knowledge, drawn from cases around the world, comes back to us as well.
+
 ## This is an unofficial guide
 
 The guide has no connection with the maintainers of the [OKF specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md). It does not speak for them. When a page says what the specification requires, it cites the section, and you can check the claim against the text. If a page and the specification disagree, the specification is right and the page is wrong.

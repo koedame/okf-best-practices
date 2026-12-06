@@ -4,7 +4,7 @@ title: OKF Best Practices
 description: "Prácticas del Open Knowledge Format (OKF) probadas en el trabajo real: qué funcionó, qué falló, cuánto costó y cómo se sabe."
 license: CC-BY-4.0
 x-okfbp-translation-of: /index.md
-x-okfbp-source-sha256: "7e79c9b9af9126fef9cecdf278dff63ddac393ddc3e1d729b78ff228d6ec823a"
+x-okfbp-source-sha256: "e1e95ec1abb878d22402c509a35a18da2e58816668850310beaf96efeb20d78c"
 ---
 # OKF Best Practices
 
@@ -12,6 +12,8 @@ Prácticas del Open Knowledge Format (OKF) probadas en el trabajo real: qué fun
 
 Esta guía no es oficial: la mantiene la comunidad. La fuente normativa es la especificación de OKF, y si esta guía
 la contradice en algo, vale lo que dice la especificación.
+
+La publica Koedame, una comunidad de desarrolladores. Adoptamos OKF para que las herramientas pudieran rastrear nuestros documentos y buscar en ellos, y publicamos lo aprendido con la esperanza de que lo que otros equipos aprendan usando OKF nos llegue también a nosotros.
 
 Con estas prácticas, las herramientas se encargan de las comprobaciones que tienen una sola respuesta correcta, los agentes LLM leen y redactan borradores, y las personas deciden y revisan, todos sobre los mismos archivos. Véase [Personas, agentes LLM y herramientas se reparten el trabajo según lo que cada uno hace con fiabilidad, y los tres leen el mismo archivo](/start/people-agents-and-tools-share-one-file.md).
 

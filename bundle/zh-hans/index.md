@@ -4,13 +4,15 @@ title: OKF Best Practices
 description: "Open Knowledge Format (OKF) 的实战经验：哪些做法有效，哪些失败了，原因是什么。"
 license: CC-BY-4.0
 x-okfbp-translation-of: /index.md
-x-okfbp-source-sha256: "7e79c9b9af9126fef9cecdf278dff63ddac393ddc3e1d729b78ff228d6ec823a"
+x-okfbp-source-sha256: "e1e95ec1abb878d22402c509a35a18da2e58816668850310beaf96efeb20d78c"
 ---
 # OKF Best Practices
 
 Open Knowledge Format (OKF) 的实战经验：哪些做法有效，哪些失败了，原因是什么。
 
 这是一份由社区维护的非官方指南。具有规范效力的是 OKF 规范；本指南与规范不一致时，以规范为准。
+
+发布者是开发者社区 Koedame。我们采用 OKF，是为了让工具能够追溯和检索我们的文档；公开自己的经验，是希望其他团队使用 OKF 得到的经验也能回到我们这里。
 
 按本指南的做法，答案唯一的检查交给工具，阅读和起草交给 LLM 智能体，决策和评审留给人；三方处理的是同一批文件。参见 [人、LLM 智能体和工具各做自己能可靠完成的事，三者读同一个文件](/start/people-agents-and-tools-share-one-file.md)。
 

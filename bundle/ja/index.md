@@ -4,13 +4,15 @@ title: OKF Best Practices
 description: "Open Knowledge Format (OKF) を実際に使って確かめたやり方です。うまくいったこと、失敗したこと、かかったコスト、そしてその根拠を書いています。"
 license: CC-BY-4.0
 x-okfbp-translation-of: /index.md
-x-okfbp-source-sha256: "4f49edde3503dc82e4dfe2d80fdc2fe18749424b7e2e672ad307409a4655f151"
+x-okfbp-source-sha256: "e1e95ec1abb878d22402c509a35a18da2e58816668850310beaf96efeb20d78c"
 ---
 # OKF ベストプラクティス
 
 Open Knowledge Format (OKF) を実際に使って確かめたやり方です。うまくいったこと、失敗したこと、かかったコスト、そしてその根拠を書いています。
 
 コミュニティが保守する非公式のガイドです。正式な定めは OKF の仕様にあり、このガイドと仕様が食い違うときは仕様が優先されます。
+
+発行しているのは開発コミュニティ Koedame です。私たちは、文書をツールでたどり、検索できるようにするために OKF を採用しました。学んだことを公開しているのは、ほかのチームが OKF を使って得た知見が私たちにも返ってくることを期待しているからです。
 
 このガイドのプラクティスでは、答えが 1 つに決まるチェックはツールに、読むことと下書きは LLM エージェントに任せ、判断とレビューは人が行います。3 者とも同じファイルを扱います。[人、LLM エージェント、ツールはそれぞれ確実にできる仕事を受け持ち、3 者とも同じファイルを読む](/start/people-agents-and-tools-share-one-file.md)を参照してください。
 

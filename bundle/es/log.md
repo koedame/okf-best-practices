@@ -1,5 +1,6 @@
 # Registro de cambios
 
+- 2026-12-07: Se indicó quién publica la guía, por qué adoptamos OKF y por qué publicamos lo aprendido.
 - 2026-12-06: Se corrigieron cifras y frases que se contradecían dentro de cinco de las páginas nuevas, y se acortaron dos descripciones.
 - 2026-12-06: Se incorporó lo observado en unos 20 bundles de proyecto más: hay 10 páginas nuevas, y unas 25 páginas existentes indican ahora dónde una práctica no funcionó o no se siguió.
 - 2026-12-06: Se ajustaron los títulos, las descripciones y las cifras que aún no coincidían con las mediciones, dentro de cada página y entre páginas.

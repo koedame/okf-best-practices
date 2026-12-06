@@ -5,12 +5,18 @@ description: Esta guía no oficial es un bundle de OKF v0.3 escrito en inglés y
 tags: [meta, translation, license]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/how-this-guide-is-maintained.md
-x-okfbp-source-sha256: "56c336b79de2ca1cccb3b5787977b2da350cbc4df27b96e5d07a58494c92cde7"
+x-okfbp-source-sha256: "74b941aa14f7e8f3b9270860ae3aa2f3170bf009c188c9227335efea1986b82a"
 ---
 
 # El inglés es la fuente, las traducciones indican cuándo se quedan atrás y la especificación prevalece en cualquier discrepancia
 
 Esta guía se escribe en inglés y se traduce a cuatro idiomas. Una página traducida indica cuándo la página en inglés ha cambiado desde que se tradujo. La guía no es oficial: cuando discrepa de la especificación de OKF, prevalece la especificación.
+
+## Quién la publica y por qué
+
+Publica esta guía Koedame, una comunidad de desarrolladores. Adoptamos OKF para que las herramientas pudieran rastrear nuestros documentos y buscar en ellos. Antes lo gestionábamos todo en YAML, con un formato propio y comprobaciones propias. Después vimos que OKF permitía hacer lo que queríamos, y pasamos a OKF.
+
+Publicamos lo que aprendemos por una segunda razón. Si más equipos usan OKF, más equipos dejarán escrito qué funcionó y qué falló. Esperamos que ese conocimiento, nacido de casos de todo el mundo, nos llegue también a nosotros.
 
 ## La guía no es oficial
 

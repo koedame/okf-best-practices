@@ -1,5 +1,6 @@
 # Log
 
+- 2026-12-07: Stated who publishes the guide, why we adopted OKF, and why we publish what we learned.
 - 2026-12-06: Corrected counts and wording that disagreed inside five of the new pages, and shortened two descriptions.
 - 2026-12-06: Added what about 20 other project bundles showed: 10 new pages, and about 25 existing pages now say where a practice did not hold or was not followed.
 - 2026-12-06: Aligned the titles, descriptions and numbers that still disagreed with the measurements, within a page and between pages.
