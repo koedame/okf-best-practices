@@ -4,7 +4,7 @@ title: 개인정보
 description: 이 웹사이트가 사용자에 대해 기록하는 것(사이트 자체는 아무것도 기록하지 않습니다)과, 페이지를 제공할 때 호스팅 업체가 처리하는 것.
 tags: [privacy, policy]
 x-okfbp-translation-of: /meta/privacy.md
-x-okfbp-source-sha256: "cbc13af3c6c27332ba7ac692cc9c6182dcdec0b05d1e96ca0322f0918f7cb377"
+x-okfbp-source-sha256: "7652724d544b391d8d79cf1908ae978c4e96c1ed55f8915fa134161d23f30527"
 ---
 # 개인정보
 
@@ -18,6 +18,8 @@ x-okfbp-source-sha256: "cbc13af3c6c27332ba7ac692cc9c6182dcdec0b05d1e96ca0322f091
 ## 호스팅
 
 이 사이트는 [Cloudflare](https://www.cloudflare.com/)가 제공합니다. 페이지를 전달하기 위해 Cloudflare는 요청을 받으며, 여기에는 IP 주소, 페이지 주소, 브라우저가 보내는 브라우저 정보가 포함됩니다. Cloudflare는 이 요청들의 접속 로그를 보관하고 [Cloudflare 개인정보 처리방침](https://www.cloudflare.com/privacypolicy/)에 따라 처리합니다.
+
+프로그램이 이 가이드를 읽을 때 쓰는 `/mcp`의 MCP 엔드포인트는 역시 Cloudflare에서 실행되는 작은 프로그램이 응답합니다. 한 클라이언트의 호출 횟수를 제한하기 위해 Cloudflare의 속도 제한 기능으로 IP 주소별 요청 수를 셉니다. 이 횟수는 Cloudflare가 보관하며 저희는 보관하지 않습니다. 엔드포인트는 요청한 내용을 저장하지 않습니다.
 
 ## 다른 사이트로의 링크
 

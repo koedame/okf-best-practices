@@ -4,7 +4,7 @@ title: プライバシー
 description: このサイトがあなたについて記録するもの（サイト自身は何も記録しません）と、ページを配信するときにホスティング事業者が扱うもの。
 tags: [privacy, policy]
 x-okfbp-translation-of: /meta/privacy.md
-x-okfbp-source-sha256: "cbc13af3c6c27332ba7ac692cc9c6182dcdec0b05d1e96ca0322f0918f7cb377"
+x-okfbp-source-sha256: "7652724d544b391d8d79cf1908ae978c4e96c1ed55f8915fa134161d23f30527"
 ---
 # プライバシー
 
@@ -18,6 +18,8 @@ x-okfbp-source-sha256: "cbc13af3c6c27332ba7ac692cc9c6182dcdec0b05d1e96ca0322f091
 ## ホスティング
 
 このサイトは [Cloudflare](https://www.cloudflare.com/) が配信しています。ページを届けるために、Cloudflare はリクエストを受け取ります。そこには IP アドレス、ページのアドレス、ブラウザが送るブラウザの情報が含まれます。Cloudflare はこれらのリクエストのアクセスログを保持し、[Cloudflare のプライバシーポリシー](https://www.cloudflare.com/privacypolicy/)に従って扱います。
+
+`/mcp` の MCP エンドポイント（プログラムからこのガイドを読むための入口）には、同じく Cloudflare 上で動く小さなプログラムが応答します。1 つのクライアントからの呼び出し回数を制限するため、Cloudflare のレート制限で IP アドレスごとにリクエストを数えます。この回数は Cloudflare が保持し、私たちは保持しません。エンドポイントは、問い合わせの内容を保存しません。
 
 ## ほかのサイトへのリンク
 

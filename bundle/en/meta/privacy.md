@@ -17,6 +17,8 @@ This website does not track you.
 
 The site is served by [Cloudflare](https://www.cloudflare.com/). To deliver a page, Cloudflare receives the request, including your IP address, the address of the page, and the browser information your browser sends. Cloudflare keeps access logs of these requests and handles them under the [Cloudflare privacy policy](https://www.cloudflare.com/privacypolicy/).
 
+The MCP endpoint at `/mcp`, which programs can use to read the guide, is answered by a small program that also runs on Cloudflare. To limit how often one client can call it, it counts requests per IP address with Cloudflare's rate limiting; that count is held by Cloudflare, not by us. The endpoint does not store what you ask for.
+
 ## Links to other sites
 
 Pages link to other sites, such as the OKF specification and the source repository on GitHub. Those sites have their own privacy policies, which apply once you follow a link.
