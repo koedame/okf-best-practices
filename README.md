@@ -3,9 +3,9 @@
 Field-tested practices for the [Open Knowledge Format (OKF)](https://github.com/open-knowledge-format/open-knowledge-format):
 what worked, what failed, and why.
 
-> **Status: early work in progress.** The guide, the website and the agent skill are being written in this repository.
+Read the guide at **<https://okf-best-practices.koeda.me>**, in English, Japanese, Simplified Chinese, Spanish and Korean.
 
-This is an unofficial, community-maintained guide. It is not affiliated with or endorsed by the maintainers of the
+This is an unofficial guide, maintained by the Koedame developer community. It is not affiliated with or endorsed by the maintainers of the
 OKF specification. The specification itself lives in the
 [open-knowledge-format](https://github.com/open-knowledge-format/open-knowledge-format) repository and is the
 normative source; where this guide and the specification disagree, the specification wins.
@@ -61,8 +61,8 @@ address with `.md` instead of the trailing slash, and as one `.tar.gz` archive p
 
 ## Issues and pull requests
 
-This repository does not take issues or pull requests; both are turned off. The guide records what one team
-measured and experienced, so every claim has to trace back to that team's own evidence.
+This repository does not take issues or pull requests; both are turned off. The guide records what the Koedame
+developer community measured and experienced, so every claim has to trace back to its own evidence.
 Security problems are the exception: report them privately as described in [SECURITY.md](./SECURITY.md).
 
 ## Working on the bundle
