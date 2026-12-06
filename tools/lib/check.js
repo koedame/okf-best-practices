@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { parseFrontmatter } from './frontmatter.js';
 import { extractLinks, resolveLink } from './links.js';
+import { validateTerms, checkTermsInFile } from './terms.js';
 
 export const SOURCE_LANGUAGE = 'en';
 export const TYPES = ['Overview', 'Concept', 'Practice', 'Pitfall', 'Comparison', 'Playbook', 'Reference', 'Policy'];
@@ -14,9 +15,10 @@ export const sha256 = (buffer) => createHash('sha256').update(buffer).digest('he
 
 /**
  * Checks every language directory under `root` (the `bundle/` directory).
+ * `terms` is a glossary from loadTerms() ({ label, data } or { label, error }); without it, words are not checked.
  * Returns { findings: [{ severity, code, path, message }], summary: { errors, warnings } }.
  */
-export function checkBundle(root, { strictTranslations = false } = {}) {
+export function checkBundle(root, { strictTranslations = false, terms } = {}) {
   const findings = [];
   const add = (severity, code, path, message) => findings.push({ severity, code, path, message });
   const translationSeverity = strictTranslations ? 'error' : 'warning';
@@ -34,6 +36,7 @@ export function checkBundle(root, { strictTranslations = false } = {}) {
     checkBundleFiles(lang, bundle, add, source);
     if (lang !== SOURCE_LANGUAGE) checkTranslations(lang, bundle, source, add, translationSeverity);
   }
+  if (terms) checkTerms(bundles, terms, add);
   return finish(findings);
 }
 
@@ -167,6 +170,27 @@ function checkLinks(lang, bundle, conceptPaths, add, source) {
     const isConcept = conceptPaths.includes(rel);
     if ((isConcept || kindOf(rel) === 'index') && !reachable.has(rel)) {
       add('error', 'orphan', `${lang}/${rel}`, `Nothing links to this ${isConcept ? 'concept' : 'index'}; add a link to it from an index.md${isConcept ? '' : ' that is itself reachable from the root index.md'}.`);
+    }
+  }
+}
+
+function checkTerms(bundles, glossary, add) {
+  if (glossary.error) {
+    add('error', 'bad-terms', glossary.label, `The glossary is not valid YAML (${glossary.error}).`);
+    return;
+  }
+  const problems = validateTerms(glossary.data);
+  for (const problem of problems) add('error', 'bad-terms', glossary.label, problem);
+  if (problems.length) return;
+
+  for (const [lang, bundle] of bundles) {
+    if (lang === SOURCE_LANGUAGE) continue;
+    if (!(lang in glossary.data.languages)) {
+      add('error', 'terms-missing-language', lang, `${glossary.label} has no entries for "${lang}"; add the language and its words before adding translations.`);
+      continue;
+    }
+    for (const [rel, { buffer, frontmatter }] of bundle.files) {
+      for (const r of checkTermsInFile(buffer.toString('utf8'), frontmatter, lang, glossary)) add(r.severity, r.code, `${lang}/${rel}`, r.message);
     }
   }
 }

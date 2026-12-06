@@ -1,0 +1,2139 @@
+# Glossary of the words each translation of the guide uses.
+# How to read, use and change this file: README.md in this directory.
+# Every entry cites pages where practitioners in that language use the word. A term without a source keeps
+# its English form and says so in its note.
+version: 1
+
+languages:
+  ja:
+    name: Japanese
+    matching: japanese
+    style:
+      - rule: "Write body text in one register, the polite desu-masu style, and keep headings as noun phrases or plain-form fragments without a final full stop; never mix registers inside a document."
+        source: https://www.jtf.jp/pdf/jtf_style_guide.pdf
+      - rule: "Do not use honorific or humble verb forms (such as -ite itadaku) in technical documentation; the Microsoft guide says to avoid them except in supplier-to-customer material, and a software guide is not that."
+        source: https://download.microsoft.com/download/bb82f407-78f4-4df4-accd-d63ceaadd24a/jpn-jpn-StyleGuide.pdf
+      - rule: "Put a half-width space between Japanese text and half-width letters or digits (Markdown ファイル, 3 つ), as the Microsoft guide says. The JTF guide writes them without a space; we follow Microsoft because the guide sits beside vendor developer documentation. Do not add a space next to full-width punctuation."
+        source: https://download.microsoft.com/download/bb82f407-78f4-4df4-accd-d63ceaadd24a/jpn-jpn-StyleGuide.pdf
+      - rule: "Use full-width punctuation for running text: the ideographic comma and full stop, never the Latin comma or period inside Japanese sentences. Both guides agree. Keep Latin punctuation only inside code, URLs and quoted English."
+        source: https://www.jtf.jp/pdf/jtf_style_guide.pdf
+      - rule: "Use full-width parentheses and brackets around explanatory asides in Japanese prose (JTF); Microsoft instead keeps half-width parentheses for access keys, trademark marks and a gloss of an untranslated UI term. We follow JTF for prose and keep half-width parentheses only inside code, formulas and quoted English."
+        source: https://www.jtf.jp/pdf/jtf_style_guide.pdf
+      - rule: "For katakana loanwords, add the long vowel mark when the English word ends in -er, -or or -ar (ユーザー, エラー, コンピューター); for other words add it only when the katakana is shorter than four characters, so ディレクトリ and リポジトリ have none. Pick one spelling per word and use it throughout, since JTF notes that usage fluctuates."
+        source: https://download.microsoft.com/download/bb82f407-78f4-4df4-accd-d63ceaadd24a/jpn-jpn-StyleGuide.pdf
+  zh-hans:
+    name: Simplified Chinese
+    matching: chinese
+    style:
+      - rule: "Write in a clear, friendly, concise, semi-formal register; rewrite sentences so they read naturally in Chinese instead of following the English word order."
+        source: https://download.microsoft.com/download/1/5/9/159cb91c-b61b-4385-97ca-80ccc7ff1fa0/zho-chn-StyleGuide.pdf
+      - rule: "Put one half-width space between Chinese text and Latin letters, and between Chinese text and digits (for example 在 LeanCloud 上, 花了 5000 元); degree and percent signs take no space."
+        source: https://github.com/sparanoid/chinese-copywriting-guidelines
+      - rule: "Use full-width punctuation in Chinese sentences, and do not put a space between a full-width punctuation mark and the characters next to it."
+        source: https://github.com/sparanoid/chinese-copywriting-guidelines
+      - rule: "A complete English sentence or a special name quoted inside Chinese text keeps its own half-width punctuation."
+        source: https://github.com/sparanoid/chinese-copywriting-guidelines
+      - rule: "In documentation (as opposed to software UI), commas, full stops, enumeration commas, colons, semicolons, question marks, exclamation marks and quotation marks are full-width; brackets, slashes and hyphens stay half-width."
+        source: https://download.microsoft.com/download/1/5/9/159cb91c-b61b-4385-97ca-80ccc7ff1fa0/zho-chn-StyleGuide.pdf
+  es:
+    name: Spanish
+    matching: word
+    style:
+      - rule: "Avoid mixing tú and usted: where the text would address the reader, prefer impersonal forms or infinitives (Elegir una cuenta, Es posible que...) so classic and modern voice never clash."
+        source: https://download.microsoft.com/download/4/3/1/431d9836-40dc-4f2b-aafc-def5c7b5d0f3/spa-neu-StyleGuide.pdf
+      - rule: "If a plural second person cannot be avoided, use ustedes, never vosotros, and prefer rewording so neither appears."
+        source: https://download.microsoft.com/download/4/3/1/431d9836-40dc-4f2b-aafc-def5c7b5d0f3/spa-neu-StyleGuide.pdf
+      - rule: "Keep grammar region-neutral: prefer lo over le for the direct object (no leismo) and the -ra subjunctive (cantara) over -se, which is less common in parts of Latin America."
+        source: https://download.microsoft.com/download/4/3/1/431d9836-40dc-4f2b-aafc-def5c7b5d0f3/spa-neu-StyleGuide.pdf
+      - rule: "Headings, captions and table titles use sentence case: capital only on the first word and on proper nouns or interface terms that need it (not English-style Title Case)."
+        source: https://download.microsoft.com/download/4/3/1/431d9836-40dc-4f2b-aafc-def5c7b5d0f3/spa-neu-StyleGuide.pdf
+      - rule: "Acronyms and untranslated English words take no plural -s; the preceding determiner shows number (los LLM, unos CD), and gender follows usage."
+        source: https://download.microsoft.com/download/4/3/1/431d9836-40dc-4f2b-aafc-def5c7b5d0f3/spa-neu-StyleGuide.pdf
+      - rule: "Introduce a not-widely-known acronym once with the Spanish full name followed by the acronym in parentheses, then use the acronym alone."
+        source: https://download.microsoft.com/download/4/3/1/431d9836-40dc-4f2b-aafc-def5c7b5d0f3/spa-neu-StyleGuide.pdf
+  ko:
+    name: Korean
+    matching: korean
+    style:
+      - rule: "Write running text in the polite formal declarative style (the ~합니다 / ~하세요 ending) and end such sentences with a period, even when the English sentence ended with a colon."
+        source: https://download.microsoft.com/download/5/b/6/5b62389f-4e3b-4c77-bc18-94efba2fa7bb/kor-kor-StyleGuide.pdf
+      - rule: "Do not mechanically copy English sentence structure: rewrite so it reads naturally in Korean, prefer everyday words, and omit pronouns such as 'you' when the meaning stays clear."
+        source: https://download.microsoft.com/download/5/b/6/5b62389f-4e3b-4c77-bc18-94efba2fa7bb/kor-kor-StyleGuide.pdf
+      - rule: "Spacing of compound technical nouns: the National Institute of Korean Language rule says specialist terms are spaced word by word in principle but may be closed up; Microsoft says two words that form one compound are written without a space. Pick one form per term and use it everywhere (see variants in the term entries)."
+        source: https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=&qna_seq=311759&pageIndex=1
+      - rule: "Avoid long or unintuitive compound nouns; a compound should stay understandable at a glance, so split or rephrase when a chain of nouns gets hard to read."
+        source: https://download.microsoft.com/download/5/b/6/5b62389f-4e3b-4c77-bc18-94efba2fa7bb/kor-kor-StyleGuide.pdf
+      - rule: "When a particle follows a variable or placeholder whose last sound is unknown, the Microsoft guide uses the paired forms 은(는), 이(가), 을(를); for fixed words choose the particle by the last sound of the word as normal."
+        source: https://download.microsoft.com/download/5/b/6/5b62389f-4e3b-4c77-bc18-94efba2fa7bb/kor-kor-StyleGuide.pdf
+      - rule: "Punctuation marks follow the National Institute of Korean Language's 2014 revised punctuation guide (21 marks, from the period to the ellipsis); transliterations of foreign words follow the Institute's loanword orthography, and English terms left untranslated are read the English way."
+        source: https://www.korean.go.kr/front/etcData/etcDataView.do?etc_seq=431
+
+terms:
+  - en: "bundle"
+    meaning: "A self-contained directory tree of OKF files distributed as a unit."
+    ja:
+      use: "バンドル"
+      avoid: ["束"]
+      allow: ["束ね"]
+      sources:
+        - https://platform.claude.com/docs/ja/agents-and-tools/agent-skills/overview
+      note: "束 reads as unnatural to Japanese developers. Anthropic's Japanese docs use バンドル for a set of files shipped together (追加の資料をバンドルできます)."
+    zh-hans:
+      use: "bundle"
+      variants: ["捆绑包"]
+      sources:
+        - https://webpack.docschina.org/concepts/
+      note: "webpack's Chinese docs keep bundle in English inside Chinese sentences (输出它所创建的 bundle). 包 is avoided because it is the usual word for package. 捆绑包 (seen for app bundles) is listed as a variant to keep one word. 包 is not listed: Chinese is matched without word boundaries, and 包 is part of 包含, 包括 and 软件包."
+    es:
+      use: "bundle"
+      avoid: ["paquete", "paquetes"]
+      sources:
+        - https://git-scm.com/book/es/v2/Herramientas-de-Git-Agrupaciones
+      note: "Masculine (el bundle). The Git Book es renders the git concept as 'agrupación' but keeps `bundle` in the command; 'paquete' collides with package, so the English word is kept for this directory-tree unit."
+    ko:
+      use: "번들"
+      sources:
+        - https://platform.claude.com/docs/ko/agents-and-tools/agent-skills/overview
+      note: "Anthropic's Korean docs say '번들' for files shipped together ('번들된 파일'). Not translated word for word (not 묶음)."
+  - en: "bundle root"
+    meaning: "The top directory of a bundle; paths starting with / resolve from here."
+    ja:
+      use: "バンドルのルート"
+      sources:
+        - https://learn.microsoft.com/ja-jp/windows/win32/fileio/naming-a-file
+      note: "Composed from バンドル plus ルート, as in Microsoft's ルート ディレクトリ; the whole phrase is not attested, so no new word is coined."
+    zh-hans:
+      use: "bundle 根目录"
+      sources:
+        - https://webpack.docschina.org/concepts/
+        - https://learn.microsoft.com/zh-cn/windows/win32/fileio/naming-a-file
+      note: "Composed from attested parts, not found as one phrase: bundle (webpack Chinese docs) plus 根目录 (Microsoft Learn Win32 naming page)."
+    es:
+      use: "raíz del bundle"
+      sources:
+        - https://docs.python.org/es/3/library/pathlib.html
+      note: "'raíz' is the word for root in the Python es docs; compound with the kept word bundle."
+    ko:
+      use: "번들 루트"
+      sources:
+        - https://platform.claude.com/docs/ko/agents-and-tools/agent-skills/overview
+      note: "번들 is verified; '루트' (root) was not seen in a fetched Korean page, but it is the standard loanword; '루트 디렉터리' is the usual pairing."
+  - en: "concept"
+    meaning: "One Markdown file whose frontmatter declares a non-empty type."
+    ja:
+      use: "コンセプト"
+      sources:
+        - https://kubernetes.io/ja/docs/concepts/
+      note: "The official Kubernetes Japanese docs title their Concepts section コンセプト. 概念 is avoided because it reads as the abstract idea, not as a unit of content."
+    zh-hans:
+      use: "概念"
+      sources:
+        - https://kubernetes.io/zh-cn/docs/concepts/
+      note: "Kubernetes's Chinese docs use 概念 for its Concepts section; the ordinary word, used here for one Markdown concept file."
+    es:
+      use: "concepto"
+      sources:
+        - https://learn.microsoft.com/es-es/azure/search/retrieval-augmented-generation-overview
+      note: "Ordinary word; the cited page uses 'conceptos' (not the OKF sense, only the word)."
+    ko:
+      use: "개념"
+      avoid: ["컨셉"]
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/event-hubs/event-hubs-features
+      note: "Microsoft uses '개념' for concept ('핵심 개념'). '컨셉' means a creative idea or design brief, not a unit of knowledge."
+  - en: "concept ID"
+    meaning: "The path of a concept's file inside the bundle without the .md suffix."
+    ja:
+      use: "コンセプトID"
+      sources:
+        - https://kubernetes.io/ja/docs/concepts/
+      note: "コンセプト plus ID with no space, following the JTF rule."
+    zh-hans:
+      use: "概念 ID"
+      sources:
+        - https://kubernetes.io/zh-cn/docs/concepts/
+      note: "Composed from 概念 (Kubernetes Chinese docs) plus ID; not found as one phrase."
+    es:
+      use: "ID de concepto"
+      variants: ["id. de concepto"]
+      sources:
+        - https://learn.microsoft.com/es-es/contribute/content/metadata
+      note: "Microsoft Learn writes 'id.' in running text; 'ID' is the neutral form practitioners use. Compound of sourced words."
+    ko:
+      use: "개념 ID"
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/event-hubs/event-hubs-features
+      note: "ID stays in Latin letters."
+  - en: "asset"
+    meaning: "A file in a bundle that does not end in .md (image, data file)."
+    ja:
+      use: "アセット"
+      sources:
+        - https://docs.astro.build/ja/guides/images/
+      note: "Astro's Japanese docs say 画像アセット. 資産 means property or financial assets and is avoided."
+    zh-hans:
+      use: "静态资源"
+      sources:
+        - https://cn.vite.dev/guide/assets
+      note: "Vite's Chinese docs translate assets (images, fonts, data files) as 静态资源. 资产 means a financial or business asset."
+    es:
+      use: "asset"
+      sources:
+        - https://docs.astro.build/es/guides/images/
+      note: "Astro es uses 'activos' and also 'assets' in the same page. 'recurso' is avoided because the OKF key `resource` is a path field, so the words would collide."
+    ko:
+      use: "자산"
+      variants: ["에셋"]
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/well-architected/architect-role/architecture-decision-record
+        - https://learn.microsoft.com/ko-kr/azure/machine-learning/how-to-monitor-model-performance
+      note: "Microsoft says '문서 및 자산 리포지토리' and '데이터 자산'. '에셋' is common in game and web circles; choose one and do not mix."
+  - en: "reserved name"
+    meaning: "index.md and log.md, which are never concepts."
+    ja:
+      use: "予約名"
+      sources:
+        - https://learn.microsoft.com/ja-jp/windows/win32/fileio/naming-a-file
+      note: "Microsoft Learn writes 次の予約名は使わないでください for names such as CON and NUL."
+    zh-hans:
+      use: "保留名称"
+      sources:
+        - https://learn.microsoft.com/zh-cn/windows/win32/fileio/naming-a-file
+      note: "Microsoft Learn's Win32 page uses 保留名称 for names that may not be used for files (CON, PRN and others)."
+    es:
+      use: "nombre reservado"
+      sources:
+        - https://platform.claude.com/docs/es/agents-and-tools/agent-skills/overview
+      note: "The cited page says 'palabras reservadas' for reserved words in names; 'nombre reservado' combines it with name."
+    ko:
+      use: "예약된 이름"
+      sources:
+        - https://platform.claude.com/docs/ko/agents-and-tools/agent-skills/overview
+      note: "Partly verified: the Korean Claude docs say '예약어를 포함할 수 없음' for reserved words in a name field. '예약된 이름' follows the same 예약 stem; 예약어 itself means a language keyword."
+  - en: "frontmatter"
+    meaning: "The YAML block between --- lines at the top of a Markdown file."
+    ja:
+      use: "frontmatter"
+      variants: ["フロントマター", "フロント マター", "front matter"]
+      sources:
+        - https://jekyllrb-ja.github.io/docs/front-matter/
+        - https://vitepress.dev/ja/guide/frontmatter
+      note: "Kept in English as the specification writes it (one word); Jekyll's Japanese docs keep the English word in running text. VitePress and Astro write フロントマター, so it is listed as a variant to keep one spelling."
+    zh-hans:
+      use: "frontmatter"
+      variants: ["front matter", "前置事项"]
+      sources:
+        - https://vitepress.dev/zh/guide/frontmatter
+        - https://platform.claude.com/docs/zh-CN/agents-and-tools/agent-skills/overview
+      note: "Chinese docs keep the English word, written as one word, inside Chinese text."
+    es:
+      use: "frontmatter"
+      variants: ["front matter"]
+      sources:
+        - https://docs.github.com/es/contributing/writing-for-github-docs/using-yaml-frontmatter
+        - https://platform.claude.com/docs/es/agents-and-tools/agent-skills/overview
+      note: "Kept in English; masculine in Claude Docs es (el frontmatter YAML). GitHub Docs es also has 'texto preliminar de YAML' but practitioners write frontmatter."
+    ko:
+      use: "frontmatter"
+      avoid: ["머리말"]
+      variants: ["프런트매터", "프런트 매터", "프론트매터", "프론트 매터", "front matter"]
+      sources:
+        - https://docs.astro.build/ko/guides/markdown-content/
+        - https://docusaurus.io/ko/docs/markdown-features
+        - https://platform.claude.com/docs/ko/agents-and-tools/agent-skills/overview
+        - https://vitepress.dev/ko/guide/frontmatter
+      note: "Kept in English, as the specification writes it, in every language of the guide. Korean docs also write 프런트매터 (Astro, Docusaurus), listed as a variant to keep one spelling; 머리말 (Jekyll Korean) reads as a preface. 전문 is not listed because it also means expertise (전문가)."
+  - en: "key"
+    meaning: "A name in the frontmatter mapping, such as type or title (the key names themselves stay in English)."
+    ja:
+      use: "キー"
+      sources:
+        - https://docs.python.org/ja/3/glossary.html
+        - https://kubernetes.io/ja/docs/concepts/overview/working-with-objects/labels/
+      note: "Python's glossary and Kubernetes both write キー. Anthropic's docs call frontmatter entries フィールド, but we keep キー for the name and use フィールド only in 'path field'."
+    zh-hans:
+      use: "键"
+      sources:
+        - https://docs.python.org/zh-cn/3/tutorial/datastructures.html
+      note: "键 for a key of a key-value mapping; key names themselves stay in English."
+    es:
+      use: "clave"
+      sources:
+        - https://docs.python.org/es/3/glossary.html
+      note: "Python es docs: 'clave de un diccionario'."
+    ko:
+      use: "키"
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/event-hubs/event-hubs-features
+      note: "Microsoft Learn uses '키' ('파티션 키'). The TypeScript docs say 프로퍼티 for object properties, but the YAML mapping key here is 키."
+  - en: "value"
+    meaning: "What a frontmatter key is set to."
+    ja:
+      use: "値"
+      avoid: ["バリュー"]
+      sources:
+        - https://docs.python.org/ja/3/glossary.html
+        - https://kubernetes.io/ja/docs/concepts/overview/working-with-objects/labels/
+      note: "Kubernetes mixes バリュー and 値; the kanji form is the one used in running text."
+    zh-hans:
+      use: "值"
+      sources:
+        - https://docs.python.org/zh-cn/3/tutorial/datastructures.html
+    es:
+      use: "valor"
+      sources:
+        - https://learn.microsoft.com/es-es/contribute/content/metadata
+      note: "Microsoft Learn metadata table uses 'Valor' for attribute values."
+    ko:
+      use: "값"
+      sources:
+        - https://www.typescriptlang.org/ko/docs/handbook/2/basic-types.html
+        - https://kubernetes.io/ko/docs/concepts/overview/working-with-objects/
+  - en: "type"
+    meaning: "The kind of a concept, given by the required type key (values such as Practice stay in English)."
+    ja:
+      use: "種類"
+      variants: ["タイプ"]
+      sources:
+        - https://docs.github.com/ja/issues/tracking-your-work-with-issues/using-issues/managing-issue-types-in-an-organization
+      note: "GitHub's Japanese docs say 問題の種類 for an item's type and keep タイプ only in the page title. 型 is avoided because it means data type."
+    zh-hans:
+      use: "类型"
+      sources:
+        - https://learn.microsoft.com/zh-cn/azure/devops/boards/queries/link-type-reference
+      note: "Type values such as Practice stay in English."
+    es:
+      use: "tipo"
+      sources:
+        - https://learn.microsoft.com/es-es/dotnet/core/compatibility/
+      note: "Common word; the cited page uses 'tipo' throughout. The key name `type` stays English."
+    ko:
+      use: "타입"
+      sources:
+        - https://www.typescriptlang.org/ko/docs/handbook/2/basic-types.html
+      note: "Korean developer docs (TypeScript handbook) write 타입. Microsoft prefers 형식/유형, which are also fine but should not be mixed in."
+  - en: "extension key"
+    meaning: "A frontmatter key a producer defines, named x-<producer>-<name>."
+    ja:
+      use: "拡張キー"
+      sources:
+        - https://kubernetes.io/ja/docs/concepts/overview/working-with-objects/labels/
+      note: "Composed from 拡張 and キー; the phrase itself is not attested in the sources."
+    zh-hans:
+      use: "扩展键"
+      sources:
+        - https://developer.mozilla.org/zh-CN/docs/Mozilla/Add-ons/WebExtensions
+        - https://docs.python.org/zh-cn/3/tutorial/datastructures.html
+      note: "Composed from attested parts, not found as one phrase: 扩展 (MDN zh-CN, 扩展或者说是附加组件) plus 键 (Python docs). The key name x-<producer>-<name> stays in English."
+    es:
+      use: "clave de extensión"
+      sources:
+        - https://docs.python.org/es/3/glossary.html
+      note: "Compound of sourced 'clave'; the whole phrase is not attested as such."
+    ko:
+      use: "확장 키"
+      sources:
+        - https://kubernetes.io/ko/docs/reference/glossary/?all=true
+        - https://learn.microsoft.com/ko-kr/azure/event-hubs/event-hubs-features
+      note: "Combines 확장 (extension, Kubernetes glossary) and 키."
+  - en: "index"
+    meaning: "An index.md file that lists what a directory holds, with a link and a description per entry."
+    ja:
+      use: "インデックス"
+      sources:
+        - https://learn.microsoft.com/ja-jp/azure/search/retrieval-augmented-generation-overview
+      note: "Microsoft Learn uses インデックス for an index; the guide's index.md is a listing page, so say インデックスページ when clarity needs it."
+    zh-hans:
+      use: "index"
+      sources:
+        - https://learn.microsoft.com/zh-cn/azure/search/retrieval-augmented-generation-overview
+      note: "Kept in English (usually written as index.md) because 索引 already means a search index in Chinese technical docs, as on the cited page; a native reviewer should decide whether to add 目录页."
+    es:
+      use: "índice"
+      sources:
+        - https://learn.microsoft.com/es-es/azure/ai-foundry/concepts/retrieval-augmented-generation
+      note: "The cited page uses 'índice' for a structure that organizes content for lookup."
+    ko:
+      use: "인덱스"
+      variants: ["색인"]
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/search/retrieval-augmented-generation-overview
+      note: "Used for index.md as a file name and as the concept. 색인 is the dictionary-style word and reads bookish in tooling docs."
+  - en: "log"
+    meaning: "A log.md file: a dated change log of the bundle, newest first."
+    ja:
+      use: "ログ"
+      sources:
+        - https://learn.microsoft.com/ja-jp/azure/well-architected/architect-role/architecture-decision-record
+      note: "Microsoft's ADR page calls an append-only record the ログ. 記録 is too generic and also translates 'record'."
+    zh-hans:
+      use: "更新日志"
+      sources:
+        - https://keepachangelog.com/zh-CN/1.1.0/
+      note: "Keep a Changelog's Chinese edition renders a dated, newest-first change log as 更新日志. For a plain log elsewhere, 日志 alone is fine."
+    es:
+      use: "registro de cambios"
+      avoid: ["bitácora"]
+      sources:
+        - https://keepachangelog.com/es-ES/1.1.0/
+      note: "Keep a Changelog es: 'Un registro de cambios'. 'bitácora' is region-specific; plain 'registro' alone is ambiguous with registry."
+    ko:
+      use: "로그"
+      sources:
+        - https://kubernetes.io/ko/docs/reference/glossary/?all=true
+        - https://learn.microsoft.com/ko-kr/azure/well-architected/architect-role/architecture-decision-record
+      note: "For log.md as a dated change log, '변경 로그' is fine in prose."
+  - en: "link"
+    meaning: "A Markdown link; an untyped, directed relationship between two documents."
+    ja:
+      use: "リンク"
+      sources:
+        - https://learn.microsoft.com/ja-jp/azure/well-architected/architect-role/architecture-decision-record
+        - https://docs.astro.build/ja/guides/markdown-content/
+      note: "Plain loanword used everywhere."
+    zh-hans:
+      use: "链接"
+      sources:
+        - https://docs.github.com/zh/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax
+        - https://learn.microsoft.com/zh-cn/azure/devops/boards/queries/link-type-reference
+    es:
+      use: "enlace"
+      variants: ["vínculo", "hipervínculo"]
+      sources:
+        - https://developer.mozilla.org/es/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax
+      note: "MDN es uses 'enlace' (GitHub Docs es too); Microsoft Learn also uses 'vínculo'. Pick enlace and do not mix."
+    ko:
+      use: "링크"
+      sources:
+        - https://docs.astro.build/ko/guides/markdown-content/
+        - https://docusaurus.io/ko/docs/markdown-features
+  - en: "broken link"
+    meaning: "A link whose target does not exist."
+    ja:
+      use: "リンク切れ"
+      avoid: ["壊れたリンク"]
+      sources:
+        - https://ja.wikipedia.org/wiki/リンク切れ
+      note: "Wikipedia ja has an article titled リンク切れ and notes デッドリンク is also used; we pick the native word. Only Wikipedia was found for this term."
+    zh-hans:
+      use: "损坏的链接"
+      sources:
+        - https://learn.microsoft.com/zh-cn/troubleshoot/microsoft-365-apps/excel/external-links-calculated-open-workbook-earlier-version-excel
+      note: "Microsoft Learn zh-cn says 还原或删除任何损坏的链接. 失效链接 and 死链 were not found in a fetched primary source."
+    es:
+      use: "enlace roto"
+      variants: ["vínculo roto"]
+      sources:
+        - https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Status/404
+      note: "MDN es 404 page: 'vínculos rotos' (also 'vínculos muertos'). Paired with 'enlace' (chosen for link), the form is 'enlace roto'; do not mix with 'vínculo roto'."
+    ko:
+      use: "끊어진 링크"
+      variants: ["깨진 링크"]
+      sources:
+        - https://learn.microsoft.com/ko-kr/entra/identity/app-proxy/application-proxy-page-links-broken-problem
+      note: "Microsoft Learn ko-kr titles its troubleshooting page about broken links in an app with 끊어진 링크. 깨진 링크 is common in Korean SEO writing but was not seen on a fetched primary page, so it is listed only as a looser variant."
+  - en: "wikilink"
+    meaning: "The [[Page]] link syntax of wiki tools, which OKF does not treat as a link."
+    ja:
+      use: "ウィキリンク"
+      sources:
+        - https://ja.wikipedia.org/wiki/ウィキリンク
+      note: "Wikipedia ja defines ウィキリンク (also 内部リンク) as the link syntax between wiki pages. Only Wikipedia was found for this term."
+    zh-hans:
+      use: "wikilink"
+      sources: []
+      note: "Searched again; no Chinese primary source names the [[Page]] syntax, so the English word is kept and the [[ ]] syntax should be shown."
+    es:
+      use: "wikilink"
+      avoid: ["enlace interno"]
+      sources:
+        - https://es.wikipedia.org/wiki/Ayuda:Enlaces
+      note: "Spanish Wikipedia calls the [[Page]] syntax 'enlaces internos', but that also means any link inside a bundle, so the English tool name is kept (masculine, el wikilink)."
+    ko:
+      use: "wikilink"
+      sources: []
+      note: "Could not be verified; the Korean Wikipedia help page tried returned 404. Candidate: 위키링크 (the 위키 part is verified at https://ko.wikipedia.org/wiki/위키)."
+  - en: "path field"
+    meaning: "A frontmatter key whose value is a path, such as resource or superseded_by."
+    ja:
+      use: "パスフィールド"
+      sources:
+        - https://platform.claude.com/docs/ja/agents-and-tools/agent-skills/overview
+        - https://learn.microsoft.com/ja-jp/windows/win32/fileio/naming-a-file
+      note: "Composed from パス and フィールド; Anthropic's Japanese docs call frontmatter entries フィールド. The phrase itself is not attested."
+    zh-hans:
+      use: "路径字段"
+      sources:
+        - https://learn.microsoft.com/zh-cn/windows/win32/fileio/naming-a-file
+        - https://docs.github.com/zh/graphql/guides/introduction-to-graphql
+      note: "Composed from attested parts, not found as one phrase: 路径 (Microsoft Learn Win32 page) plus 字段 (GitHub Docs zh, 字段是一种可从对象检索的数据单元)."
+    es:
+      use: "campo de ruta"
+      sources:
+        - https://docs.python.org/es/3/library/pathlib.html
+        - https://learn.microsoft.com/es-es/contribute/content/metadata
+      note: "Compound of sourced 'ruta' (Python es) and 'campo' (Microsoft Learn metadata table)."
+    ko:
+      use: "경로 필드"
+      sources:
+        - https://docs.python.org/ko/3/library/pathlib.html
+        - https://platform.claude.com/docs/ko/agents-and-tools/agent-skills/overview
+      note: "경로 from the Python docs, 필드 from the Korean Claude docs ('필수 필드')."
+  - en: "bundle graph"
+    meaning: "The links to concepts inside a bundle plus the edges from path fields."
+    ja:
+      use: "バンドルグラフ"
+      sources:
+        - https://cloud.google.com/blog/ja/products/ai-machine-learning/ai-machine-learningenterprise-knowledge-graph-walkthrough?hl=ja
+      note: "Composed from バンドル and グラフ (as in ナレッジグラフ); the phrase itself is not attested."
+    zh-hans:
+      use: "bundle graph"
+      sources: []
+      note: "Could not be verified; guide-specific term."
+    es:
+      use: "grafo del bundle"
+      sources:
+        - https://es.wikipedia.org/wiki/Grafo_de_conocimiento
+      note: "'grafo' is the Spanish word for graph; compound with the kept word bundle."
+    ko:
+      use: "번들 그래프"
+      sources:
+        - https://platform.claude.com/docs/ko/agents-and-tools/agent-skills/overview
+        - https://ko.wikipedia.org/wiki/지식_그래프
+      note: "Composite of two verified words; 그래프 as in 지식 그래프."
+  - en: "producer"
+    meaning: "Whoever writes a bundle, human or tool."
+    ja:
+      use: "プロデューサー"
+      sources:
+        - https://learn.microsoft.com/ja-jp/azure/event-hubs/event-hubs-about
+      note: "Microsoft Learn writes プロデューサー and コンシューマー for the writing and reading sides; the long vowel follows the -er rule."
+    zh-hans:
+      use: "生产者"
+      variants: ["生成者"]
+      sources:
+        - https://rocketmq.apache.org/zh/docs/introduction/02concepts/
+        - https://learn.microsoft.com/zh-cn/azure/event-hubs/event-hubs-features
+      note: "Apache RocketMQ's Chinese docs say 生产者; Microsoft's Event Hubs page says 生成者, which is a variant to avoid mixing."
+    es:
+      use: "productor"
+      sources:
+        - https://es.wikipedia.org/wiki/Problema_productor-consumidor
+      note: "Spanish Wikipedia (last resort): 'notifica al productor'. Plural: productores."
+    ko:
+      use: "생산자"
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/event-hubs/event-hubs-features
+      note: "Microsoft pairs 생산자 with 소비자. Kafka-style 프로듀서/컨슈머 also circulates; keep one pair."
+  - en: "consumer"
+    meaning: "Whoever reads a bundle, human or tool."
+    ja:
+      use: "コンシューマー"
+      sources:
+        - https://learn.microsoft.com/ja-jp/azure/event-hubs/event-hubs-about
+      note: "Pair of プロデューサー."
+    zh-hans:
+      use: "消费者"
+      sources:
+        - https://rocketmq.apache.org/zh/docs/introduction/02concepts/
+        - https://learn.microsoft.com/zh-cn/azure/event-hubs/event-hubs-features
+      note: "RocketMQ's Chinese docs and Microsoft's Event Hubs table say 消费者; Microsoft's running text also says 使用者, a variant to avoid mixing."
+    es:
+      use: "consumidor"
+      sources:
+        - https://es.wikipedia.org/wiki/Problema_productor-consumidor
+      note: "Spanish Wikipedia (last resort): 'Cuando el consumidor toma un producto'. Plural: consumidores."
+    ko:
+      use: "소비자"
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/event-hubs/event-hubs-features
+  - en: "source"
+    meaning: "Where content came from, listed under the sources key and cited from the text."
+    ja:
+      use: "出典"
+      sources:
+        - https://ja.wikipedia.org/wiki/Wikipedia:出典を明記する
+      note: "出典 is the word for a cited source. ソース reads as source code. Only Wikipedia was found for this meaning."
+    zh-hans:
+      use: "来源"
+      sources:
+        - https://learn.microsoft.com/zh-cn/azure/search/retrieval-augmented-generation-overview
+      note: "The cited page uses 来源 for where cited content comes from (引文跟踪显示来源). The sources key itself stays in English."
+    es:
+      use: "fuente"
+      sources:
+        - https://aws.amazon.com/es/what-is/retrieval-augmented-generation/
+        - https://learn.microsoft.com/es-es/azure/search/retrieval-augmented-generation-overview
+      note: "AWS es: 'fuentes de conocimiento'; Microsoft Learn es-es uses both 'fuentes' and 'orígenes'. Choose fuente for citations of where content came from."
+    ko:
+      use: "출처"
+      sources:
+        - https://platform.claude.com/docs/ko/agents-and-tools/agent-skills/overview
+      note: "'신뢰할 수 있는 출처' in the Korean Claude docs. 소스 reads as source code, so avoid it for cited provenance."
+  - en: "actor"
+    meaning: "Who generated or verified content, written as human:<id>, team:<id>, process:<id> or <producer>/<version>."
+    ja:
+      use: "アクター"
+      sources:
+        - https://ja.wikipedia.org/wiki/ユースケース
+      note: "Wikipedia ja uses アクター for the person or thing acting on a system. Only Wikipedia was found."
+    zh-hans:
+      use: "执行者"
+      sources:
+        - https://zh.wikipedia.org/wiki/用例
+      note: "Low confidence: Chinese Wikipedia (last resort) says 执行者 for a use-case actor. Microsoft's 参与者 is the Contributor role and 执行组件 is Service Fabric's actor model, so neither fits."
+    es:
+      use: "actor"
+      sources:
+        - https://es.wikipedia.org/wiki/Actor_(UML)
+      note: "Spanish Wikipedia (last resort) uses 'actor' for a role played by a user or system. Same form as English."
+    ko:
+      use: "행위자"
+      variants: ["액터"]
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/devops/organizations/audit/azure-devops-auditing?view=azure-devops
+      note: "Azure DevOps audit log column 'Actor' is 행위자 ('감사 이벤트를 트리거한 개인'), i.e. the party that performed an action. Fits the OKF sense of who made a change."
+  - en: "trust tier"
+    meaning: "unverified, machine-confirmed or human-reviewed, computed from current verification events."
+    ja:
+      use: "信頼レベル"
+      avoid: ["信頼階層"]
+      sources:
+        - https://learn.microsoft.com/ja-jp/azure/event-hubs/event-hubs-about
+      note: "Microsoft Learn renders 'tier' as レベル (価格レベル for pricing tier). 信頼レベル is composed from that; the phrase itself is not attested."
+    zh-hans:
+      use: "trust tier"
+      sources: []
+      note: "Could not be verified; guide-specific term. The three values (unverified, machine-confirmed, human-reviewed) stay in English."
+    es:
+      use: "nivel de confianza"
+      sources:
+        - https://learn.microsoft.com/es-es/azure/well-architected/architect-role/architecture-decision-record
+      note: "The cited page says 'nivel de confianza de la decisión'; 'nivel' is the word for tier."
+    ko:
+      use: "trust tier"
+      sources: []
+      note: "Not confirmed. Microsoft renders tier as 계층 ('가격 책정 계층') and the fetched segmentation page says 신뢰 경계 for trust boundary, but no fixed 'trust tier' compound exists. Candidates: 신뢰 계층, 신뢰 수준. Decide with a reviewer."
+  - en: "conformance"
+    meaning: "Meeting the specification's requirements; a bundle conforms when its frontmatter parses and index.md and log.md follow their rules."
+    ja:
+      use: "適合"
+      sources:
+        - https://waic.jp/docs/WCAG21/
+      note: "The Japanese translation of WCAG defines 適合 as meeting all requirements of a standard, guideline or specification."
+    zh-hans:
+      use: "符合性"
+      sources:
+        - https://www.w3.org/2025/10/legacy-cn-website/glossary-sc.html
+      note: "The W3C Chinese glossary lists 符合性 for conformance (一致性 is the Traditional Chinese entry and an older Simplified form); pick one and do not mix."
+    es:
+      use: "conformidad"
+      sources:
+        - https://www.w3.org/Style/css21-updates/css2.1_spa.pdf
+      note: "W3C Spanish translation of CSS 2.1 has a section titled '3.2 Conformidad'."
+    ko:
+      use: "적합성"
+      sources:
+        - https://ko.htmlspecs.com/WCAG22/
+      note: "Korean W3C-style translations use 적합성 ('적합성 요구 사항'). Unofficial translation site."
+  - en: "specification"
+    meaning: "The OKF specification text at a stated version; the normative source."
+    ja:
+      use: "仕様"
+      sources:
+        - https://semver.org/lang/ja/
+        - https://waic.jp/docs/WCAG21/
+      note: "Write 仕様 for the specification as a whole (the specification says, 仕様では) and 仕様書 only for the document itself; SemVer and WCAG Japanese editions use both."
+    zh-hans:
+      use: "规范"
+      avoid: ["规格"]
+      sources:
+        - https://www.w3.org/2025/10/legacy-cn-website/glossary-sc.html
+        - https://semver.org/lang/zh-CN/
+      note: "规格 means size or grade of a product, a false friend of the Japanese 仕様."
+    es:
+      use: "especificación"
+      sources:
+        - https://developer.mozilla.org/es/docs/Web/HTTP/Caching
+      note: "MDN es: 'En la especificación HTTP Caching'."
+    ko:
+      use: "명세"
+      variants: ["명세서", "사양", "스펙"]
+      sources:
+        - https://developer.mozilla.org/ko/docs/Web/HTML/Reference/Elements/Heading_Elements
+        - https://kubernetes.io/ko/docs/concepts/overview/working-with-objects/
+      note: "MDN's section heading is 명세; Kubernetes says '스테이트풀셋 명세'. 사양 suggests hardware specs and 스펙 is colloquial."
+  - en: "normative"
+    meaning: "Binding as a requirement, as opposed to informative."
+    ja:
+      use: "規定"
+      avoid: ["規範的"]
+      sources:
+        - https://waic.jp/docs/WCAG21/
+      note: "WCAG's Japanese translation says 規定 for what is required for conformance and 参考情報 for informative; write 規定のセクション, not an adjective form."
+    zh-hans:
+      use: "规范的"
+      variants: ["规范性"]
+      sources:
+        - https://www.w3.org/2025/10/legacy-cn-website/glossary-sc.html
+      note: "The W3C glossary lists 规范的 for normative (Simplified) and 規範性的 (Traditional); pick one form and do not mix."
+    es:
+      use: "normativo"
+      sources:
+        - https://www.w3.org/Style/css21-updates/css2.1_spa.pdf
+      note: "W3C Spanish translation of CSS 2.1: 'Esta sección es informativa, no normativa.' Agrees in gender with the noun."
+    ko:
+      use: "규범적"
+      sources:
+        - https://ko.htmlspecs.com/WCAG22/
+      note: "The opposite 비규범적 is used for informative material."
+  - en: "breaking change"
+    meaning: "A change in a new version that makes previously valid input invalid or read differently."
+    ja:
+      use: "破壊的変更"
+      avoid: ["重大な変更"]
+      sources:
+        - https://learn.microsoft.com/ja-jp/dotnet/core/porting/breaking-changes
+        - https://semver.org/lang/ja/
+      note: "Microsoft Learn writes 互換性に影響を与える変更 (破壊的変更とも呼ばれます) and uses it in headings. 重大な変更 is its title wording but means 'serious change'."
+    zh-hans:
+      use: "不兼容变更"
+      variants: ["破坏性变更", "重大变更", "重大变动"]
+      sources:
+        - https://semver.org/lang/zh-CN/
+        - https://keepachangelog.com/zh-CN/1.1.0/
+      note: "SemVer's Chinese text says 不兼容的修改; Keep a Changelog says 重大变动. Pick one form and use it everywhere."
+    es:
+      use: "cambio importante"
+      variants: ["cambio disruptivo", "cambio rupturista"]
+      sources:
+        - https://learn.microsoft.com/es-es/dotnet/core/compatibility/
+      note: "Microsoft Learn es-es uses 'cambios importantes' and also 'cambio disruptivo'; Keep a Changelog es says 'cambio sin compatibilidad hacia atrás'. Pick cambio importante and use it consistently."
+    ko:
+      use: "호환성이 손상되는 변경"
+      variants: ["호환성을 깨는 변경", "호환성을 깨뜨리는 변경", "브레이킹 체인지"]
+      sources:
+        - https://learn.microsoft.com/ko-kr/dotnet/standard/library-guidance/breaking-changes
+      note: "Microsoft's .NET docs use 호환성이 손상되는 변경 as the main term; 호환성을 깨뜨리는 변경 and 브레이킹 체인지 also appear on the same page. Pick one."
+  - en: "deprecated"
+    meaning: "The status value for a concept that is kept but should no longer be used."
+    ja:
+      use: "非推奨"
+      avoid: ["廃止予定"]
+      sources:
+        - https://docs.python.org/ja/3/glossary.html
+        - https://semver.org/lang/ja/
+      note: "Python's glossary writes ソフト非推奨. 廃止予定 also appears in SemVer but says the removal is scheduled, which the status does not."
+    zh-hans:
+      use: "已弃用"
+      variants: ["废弃", "已废弃"]
+      sources:
+        - https://platform.claude.com/docs/zh-CN/about-claude/model-deprecations
+        - https://keepachangelog.com/zh-CN/1.1.0/
+        - https://semver.org/lang/zh-CN/
+      note: "弃用 is the word in Anthropic's model docs, Keep a Changelog and SemVer. The status value itself stays deprecated in English."
+    es:
+      use: "obsoleto"
+      variants: ["desaprobado"]
+      sources:
+        - https://docs.python.org/es/3/library/warnings.html
+        - https://keepachangelog.com/es-ES/1.1.0/
+      note: "Python es and Keep a Changelog es both use 'obsoleto/a' for deprecated. The status value `deprecated` itself stays English."
+    ko:
+      use: "더 이상 사용되지 않는"
+      sources:
+        - https://learn.microsoft.com/ko-kr/dotnet/standard/library-guidance/breaking-changes
+        - https://developer.mozilla.org/ko/docs/Web/HTML/Reference/Elements/Heading_Elements
+      note: "Both Microsoft ('더 이상 사용되지 않는 API') and MDN ('더 이상 쓰이지 않는') spell it out. The status value deprecated stays English in YAML."
+  - en: "supersede"
+    meaning: "To replace an earlier document while keeping it, pointing to the new one (superseded_by)."
+    ja:
+      use: "置き換える"
+      sources:
+        - https://learn.microsoft.com/ja-jp/azure/well-architected/architect-role/architecture-decision-record
+      note: "Microsoft's ADR page uses the status 置き換え済み and says a new record 元のレコードに代わる. The superseded_by key itself stays in English."
+    zh-hans:
+      use: "取代"
+      sources:
+        - https://learn.microsoft.com/zh-cn/azure/well-architected/architect-role/architecture-decision-record
+      note: "Microsoft's ADR page says a new record 取代 the original and the two are linked. The superseded_by key stays in English."
+    es:
+      use: "sustituir"
+      sources:
+        - https://learn.microsoft.com/es-es/azure/well-architected/architect-role/architecture-decision-record
+      note: "The cited page: 'un nuevo registro que sustituya al original' and status 'Reemplazado'. Pick sustituir and keep it consistent; the key `superseded_by` stays English."
+    ko:
+      use: "대체"
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/well-architected/architect-role/architecture-decision-record
+      note: "Microsoft's ADR page says '대체됨' for the superseded status and '원본을 대체하는 새 레코드'."
+  - en: "draft"
+    meaning: "The status value for content that is not finished."
+    ja:
+      use: "ドラフト"
+      sources:
+        - https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests
+      note: "GitHub's Japanese docs use ドラフト in headings and 下書き in running text; for the status value use ドラフト."
+    zh-hans:
+      use: "草稿"
+      sources:
+        - https://docs.github.com/zh/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests
+      note: "GitHub Docs zh says 草稿拉取请求 for a draft pull request. The status value draft stays in English."
+    es:
+      use: "borrador"
+      sources:
+        - https://docs.github.com/es/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests
+      note: "GitHub Docs es: 'borrador de solicitud de incorporación de cambios'. The status value `draft` stays English."
+    ko:
+      use: "초안"
+      sources:
+        - https://docs.github.com/ko/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests
+  - en: "stale"
+    meaning: "Possibly out of date: someone must check the content again (not the same as false)."
+    ja:
+      use: "陳腐化した"
+      sources:
+        - https://future-architect.github.io/articles/20231101a/
+      note: "A Japanese engineering blog says 設計ドキュメントは陳腐化します about documents going out of date. Not an official docs source."
+    zh-hans:
+      use: "过时"
+      variants: ["过期"]
+      sources:
+        - https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/Caching
+      note: "MDN zh-CN uses 过时 for a stale response. 过期 means expired by a clock and also appears in MDN, but here the point is that the content may be out of date."
+    es:
+      use: "desactualizado"
+      sources:
+        - https://es.wikipedia.org/wiki/Plantilla:Desactualizado
+      note: "Spanish Wikipedia marks out-of-date pages as desactualizada; inflect for gender and number. \"obsoleto\" is kept for deprecated. Only Wikipedia was found for content (MDN es keeps stale in English for HTTP caches)."
+    ko:
+      use: "오래된"
+      variants: ["부실"]
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/architecture/patterns/cache-aside
+      note: "The Cache-Aside page says '오래된 항목' (stale item) and also '부실 데이터' / '쓰기 후 부실'. 부실 also means poor quality in everyday Korean and reads oddly for documents, so 오래된 is preferred. MDN's caching page uses 실효/유효, which is cache-specific."
+  - en: "staleness"
+    meaning: "The state of being stale; also the detection of stale pages."
+    ja:
+      use: "陳腐化"
+      sources:
+        - https://future-architect.github.io/articles/20231101a/
+      note: "Same source as stale; also covers the detection of stale pages (陳腐化の検出)."
+    zh-hans:
+      use: "过时"
+      sources:
+        - https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/Caching
+      note: "For the detection of stale pages write 过时检测."
+    es:
+      use: "desactualizado"
+      sources:
+        - https://es.wikipedia.org/wiki/Plantilla:Desactualizado
+      note: "No Spanish noun is fixed; write contenido desactualizado or páginas desactualizadas rather than an English noun."
+    ko:
+      use: "staleness"
+      sources: []
+      note: "No standalone noun was confirmed on a fetched page. Microsoft's Cache-Aside page uses 부실 as a noun ('쓰기 후 부실'), but it is poor in everyday Korean. Candidates: 오래됨, 오래된 정도. Rephrase with 오래된 (stale) or keep English; decide with a reviewer."
+  - en: "dependency"
+    meaning: "A file or page whose change can make another page stale."
+    ja:
+      use: "依存関係"
+      sources:
+        - https://semver.org/lang/ja/
+      note: "SemVer's Japanese edition uses both 依存性 and 依存関係; 依存関係 is the common one for a thing that depends on another. Kubernetes uses 従属, which is avoided."
+    zh-hans:
+      use: "依赖"
+      sources:
+        - https://platform.claude.com/docs/zh-CN/agents-and-tools/agent-skills/overview
+      note: "The cited page writes 外部依赖 for things whose change affects another item."
+    es:
+      use: "dependencia"
+      sources:
+        - https://platform.claude.com/docs/es/agents-and-tools/agent-skills/overview
+      note: "Cited page: 'Solo dependencias preconfiguradas'."
+    ko:
+      use: "의존성"
+      variants: ["종속성"]
+      sources:
+        - https://platform.claude.com/docs/ko/agents-and-tools/agent-skills/overview
+        - https://learn.microsoft.com/ko-kr/dotnet/standard/library-guidance/breaking-changes
+      note: "Anthropic's Korean docs use 의존성; Microsoft uses 종속성 ('NuGet 종속성') and GitHub uses '종속성 그래프'. Developers commonly say 의존성; choose one."
+  - en: "evidence level"
+    meaning: "How strong the footing of a practice or pitfall is: measured, experienced, anticipated or reasoned."
+    ja:
+      use: "エビデンスレベル"
+      sources:
+        - https://ja.wikipedia.org/wiki/エビデンスレベル
+      note: "Established term from evidence-based medicine, which Wikipedia ja uses for how strong the footing of a claim is. Only Wikipedia was found."
+    zh-hans:
+      use: "evidence level"
+      sources: []
+      note: "Guide-specific scale; no Chinese primary source verified (证据等级 is the medical term but was not fetched)."
+    es:
+      use: "evidence level"
+      sources: []
+      note: "Kept in English: the evidence level names are frontmatter values, so the term is used with them in English."
+    ko:
+      use: "evidence level"
+      sources: []
+      note: "Could not be verified (the Wikipedia page for evidence-based medicine was not found). Candidate: 근거 수준."
+  - en: "measured"
+    meaning: "Evidence level: we ran it and counted."
+    ja:
+      use: "measured"
+      sources: []
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+    zh-hans:
+      use: "measured"
+      sources: []
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+    es:
+      use: "measured"
+      sources: []
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+    ko:
+      use: "measured"
+      sources: []
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+  - en: "experienced"
+    meaning: "Evidence level: it happened to us, uncounted."
+    ja:
+      use: "experienced"
+      sources: []
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+    zh-hans:
+      use: "experienced"
+      sources: []
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+    es:
+      use: "experienced"
+      sources: []
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+    ko:
+      use: "experienced"
+      sources: []
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+  - en: "anticipated"
+    meaning: "Evidence level: we saw it coming and avoided it."
+    ja:
+      use: "anticipated"
+      sources: []
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+    zh-hans:
+      use: "anticipated"
+      sources: []
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+    es:
+      use: "anticipated"
+      sources: []
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+    ko:
+      use: "anticipated"
+      sources: []
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+  - en: "reasoned"
+    meaning: "Evidence level: an argument from the specification or from first principles."
+    ja:
+      use: "reasoned"
+      sources: []
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+    zh-hans:
+      use: "reasoned"
+      sources: []
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+    es:
+      use: "reasoned"
+      sources: []
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+    ko:
+      use: "reasoned"
+      sources: []
+      note: "An evidence level is a frontmatter value (x-okfbp-evidence) and stays in English, in backticks, in every language; say what the level means in running text."
+  - en: "practice"
+    meaning: "A page that recommends a way of working (type value Practice stays in English)."
+    ja:
+      use: "プラクティス"
+      sources:
+        - https://learn.microsoft.com/ja-jp/viva/goals/viva-goals-healthy-okr-program/goal-setting-pitfalls
+      note: "Taken from ベスト プラクティス; used on its own for the page kind Practice."
+    zh-hans:
+      use: "实践"
+      sources:
+        - https://learn.microsoft.com/zh-cn/devops/operate/safe-deployment-practices
+      note: "The Microsoft Learn page uses both 实践 (DevOps 实践) and 做法 (安全部署做法); 实践 matches 最佳实践, which is used elsewhere in this glossary. The type value Practice stays in English."
+    es:
+      use: "práctica"
+      sources:
+        - https://platform.claude.com/docs/es/agents-and-tools/agent-skills/overview
+      note: "Cited page uses 'mejores prácticas'. The type value Practice stays English."
+    ko:
+      use: "practice"
+      sources: []
+      note: "Not settled. Microsoft's Korean page renders 'Patterns & Practices' as 'Azure 패턴 및 관행' on the AI agent patterns page but as 'Azure 패턴 및 실행' in the same page's author list, so it is inconsistent. 모범 사례 is verified only for best practice. Candidates: 관행, 프랙티스, 실천 방법."
+  - en: "pitfall"
+    meaning: "A page that describes a trap and how to avoid it (type value Pitfall stays in English)."
+    ja:
+      use: "落とし穴"
+      sources:
+        - https://learn.microsoft.com/ja-jp/viva/goals/viva-goals-healthy-okr-program/goal-setting-pitfalls
+      note: "Microsoft Learn headings read 落とし穴: ... followed by ベスト プラクティス: ..., the same pairing as this guide."
+    zh-hans:
+      use: "陷阱"
+      sources:
+        - https://learn.microsoft.com/zh-cn/viva/goals/viva-goals-healthy-okr-program/goal-setting-pitfalls
+      note: "Microsoft Learn zh-cn uses 陷阱 for a common mistake to avoid. The type value Pitfall stays in English."
+    es:
+      use: "pitfall"
+      sources: []
+      note: "Second pass searched MDN es, Microsoft Learn es-es and Wikipedia es without finding a verified term. Candidates (unverified): 'error común', 'trampa'. The type value Pitfall stays English."
+    ko:
+      use: "함정"
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/architecture/ai-ml/guide/ai-agent-design-patterns
+      note: "Microsoft Azure Architecture Center heading '일반적인 함정 및 안티패턴' (Common pitfalls and antipatterns), followed by '일반적인 실수'."
+  - en: "playbook"
+    meaning: "A step-by-step procedure page (type value Playbook stays in English)."
+    ja:
+      use: "プレイブック"
+      sources:
+        - https://learn.microsoft.com/ja-jp/azure/sentinel/automate-responses-with-playbooks
+      note: "Microsoft Learn writes プレイブック for an automated step-by-step response procedure."
+    zh-hans:
+      use: "playbook"
+      sources:
+        - https://learn.microsoft.com/zh-cn/azure/developer/ansible/vm-configure
+      note: "Microsoft Learn zh-cn keeps playbook in English (Ansible playbook 示例). No fetched page confirmed 操作手册 or 剧本. The type value Playbook stays in English."
+    es:
+      use: "playbook"
+      variants: ["cuaderno de estrategias"]
+      sources:
+        - https://learn.microsoft.com/es-es/security/operations/incident-response-planning
+      note: "Microsoft Learn es-es uses both 'Cuaderno de estrategias' and the English 'playbooks' in the same page; practitioners write playbook. The type value Playbook stays English."
+    ko:
+      use: "플레이북"
+      sources:
+        - https://ko.wikipedia.org/wiki/Ansible
+      note: "Korean Wikipedia's Ansible article uses 플레이북 in running text; the loanword is what practitioners write."
+  - en: "best practice"
+    meaning: "A recommended way of doing something; also the guide's name."
+    ja:
+      use: "ベストプラクティス"
+      variants: ["ベスト プラクティス"]
+      sources:
+        - https://platform.claude.com/docs/ja/agents-and-tools/agent-skills/overview
+        - https://learn.microsoft.com/ja-jp/viva/goals/viva-goals-healthy-okr-program/goal-setting-pitfalls
+      note: "Anthropic writes it without a space; Microsoft inserts a space. We follow the no-space form."
+    zh-hans:
+      use: "最佳实践"
+      variants: ["最佳做法"]
+      sources:
+        - https://platform.claude.com/docs/zh-CN/agents-and-tools/agent-skills/overview
+        - https://platform.claude.com/docs/zh-CN/about-claude/model-deprecations
+      note: "Anthropic's Chinese docs say 最佳实践; Microsoft Learn says 最佳做法. Use 最佳实践 and do not mix."
+    es:
+      use: "mejores prácticas"
+      avoid: ["procedimientos recomendados"]
+      sources:
+        - https://platform.claude.com/docs/es/agents-and-tools/agent-skills/overview
+        - https://learn.microsoft.com/es-es/azure/devops/repos/get-started/what-is-repos?view=azure-devops
+      note: "Claude Docs es uses 'mejores prácticas'; Microsoft Learn uses 'procedimientos recomendados', which is Microsoft house style and avoided here."
+    ko:
+      use: "모범 사례"
+      sources:
+        - https://platform.claude.com/docs/ko/agents-and-tools/agent-skills/overview
+      note: "Used as 'Skill 작성 모범 사례' in the Korean Claude docs."
+  - en: "traceability"
+    meaning: "Being able to follow links from a requirement to its design, tests and code, and back."
+    ja:
+      use: "トレーサビリティ"
+      avoid: ["追跡可能性"]
+      sources:
+        - https://learn.microsoft.com/ja-jp/dynamics365/mixed-reality/guides/gxp-guidance/purpose-of-validation-and-traceability
+      note: "Microsoft Learn links requirements, specifications and tests through a トレーサビリティ マトリックス; 追跡可能性 appears in other Microsoft pages but is less common."
+    zh-hans:
+      use: "可追溯性"
+      sources:
+        - https://zh.wikipedia.org/wiki/需求可追蹤性
+      note: "Wikipedia (Simplified form) uses 可追溯性 for requirements traceability; Microsoft's variant 可跟踪性 is not recommended."
+    es:
+      use: "trazabilidad"
+      sources:
+        - https://es.wikipedia.org/wiki/Trazabilidad
+      note: "Spanish Wikipedia (last resort) uses trazabilidad for traceability in general; it does not cover the requirements-engineering sense specifically."
+    ko:
+      use: "추적성"
+      sources:
+        - https://ko.wikipedia.org/wiki/추적성
+      note: "Requirements traceability is 요구사항 추적성 on the same page."
+  - en: "embedding"
+    meaning: "A vector that represents text, used for semantic search."
+    ja:
+      use: "埋め込み"
+      variants: ["エンベディング"]
+      sources:
+        - https://aws.amazon.com/jp/what-is/embeddings-in-machine-learning/
+        - https://aws.amazon.com/jp/what-is/retrieval-augmented-generation/
+      note: "AWS's Japanese pages use 埋め込み and 埋め込みモデル; エンベディング did not appear in them."
+    zh-hans:
+      use: "嵌入"
+      sources:
+        - https://aws.amazon.com/cn/what-is/retrieval-augmented-generation/
+        - https://learn.microsoft.com/zh-cn/azure/search/retrieval-augmented-generation-overview
+      note: "AWS and Microsoft both write 嵌入 (embedding) for the vector representation."
+    es:
+      use: "embedding"
+      variants: ["incrustación", "inserción"]
+      sources:
+        - https://learn.microsoft.com/es-es/azure/ai-foundry/concepts/retrieval-augmented-generation
+        - https://aws.amazon.com/es/what-is/embeddings-in-machine-learning/
+      note: "Masculine, plural embeddings (Microsoft Foundry es: 'los embeddings'). AWS es and Microsoft Search es write 'incrustaciones'; Microsoft Foundry also writes 'Inserciones', which reads as insertion and is avoided."
+    ko:
+      use: "임베딩"
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/search/retrieval-augmented-generation-overview
+        - https://aws.amazon.com/ko/what-is/retrieval-augmented-generation/
+  - en: "retrieval"
+    meaning: "Finding and fetching the passages relevant to a question."
+    ja:
+      use: "検索"
+      variants: ["リトリーバル"]
+      sources:
+        - https://aws.amazon.com/jp/what-is/retrieval-augmented-generation/
+        - https://learn.microsoft.com/ja-jp/azure/search/retrieval-augmented-generation-overview
+      note: "AWS expands RAG as 検索拡張生成, so the R is 検索. Microsoft also writes 取得 or リトリーバル for the fetching step; use 取得 only for the verb 'fetch'."
+    zh-hans:
+      use: "检索"
+      sources:
+        - https://aws.amazon.com/cn/what-is/retrieval-augmented-generation/
+        - https://learn.microsoft.com/zh-cn/azure/search/retrieval-augmented-generation-overview
+    es:
+      use: "recuperación"
+      sources:
+        - https://aws.amazon.com/es/what-is/retrieval-augmented-generation/
+        - https://learn.microsoft.com/es-es/azure/search/retrieval-augmented-generation-overview
+      note: "Both pages use 'recuperación'. Note it also translates 'recall' in Microsoft ML docs."
+    ko:
+      use: "검색"
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/search/retrieval-augmented-generation-overview
+        - https://aws.amazon.com/ko/what-is/retrieval-augmented-generation/
+      note: "Microsoft and AWS write '정보 검색' for the retrieval step of RAG and 검색 증강 생성 for the pattern; there is no separate loanword."
+  - en: "RAG"
+    meaning: "Retrieval-augmented generation: a model answers from retrieved passages."
+    ja:
+      use: "RAG"
+      sources:
+        - https://aws.amazon.com/jp/what-is/retrieval-augmented-generation/
+        - https://learn.microsoft.com/ja-jp/azure/search/retrieval-augmented-generation-overview
+      note: "Kept in English; AWS writes RAG (検索拡張生成) and Microsoft writes RAG alone. Give 検索拡張生成 once at first use."
+    zh-hans:
+      use: "RAG"
+      sources:
+        - https://learn.microsoft.com/zh-cn/azure/search/retrieval-augmented-generation-overview
+        - https://aws.amazon.com/cn/what-is/retrieval-augmented-generation/
+      note: "Keep the abbreviation; on first use write 检索增强生成（RAG）, the form both pages use."
+    es:
+      use: "RAG"
+      sources:
+        - https://learn.microsoft.com/es-es/azure/search/retrieval-augmented-generation-overview
+        - https://aws.amazon.com/es/what-is/retrieval-augmented-generation/
+      note: "Acronym kept. Expand at first use as 'generación aumentada por recuperación (RAG)' (AWS and Microsoft; Microsoft Foundry also writes 'de recuperación')."
+    ko:
+      use: "RAG"
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/search/retrieval-augmented-generation-overview
+        - https://aws.amazon.com/ko/what-is/retrieval-augmented-generation/
+      note: "Kept in English. Give the long form once: 검색 증강 생성(RAG) (AWS); Microsoft's page writes 검색 보강 생성."
+  - en: "knowledge graph"
+    meaning: "A graph of entities and typed relations."
+    ja:
+      use: "ナレッジグラフ"
+      variants: ["知識グラフ"]
+      sources:
+        - https://cloud.google.com/blog/ja/products/ai-machine-learning/ai-machine-learningenterprise-knowledge-graph-walkthrough?hl=ja
+      note: "Google Cloud's Japanese blog writes ナレッジグラフ and エンティティ."
+    zh-hans:
+      use: "知识图谱"
+      sources:
+        - https://aws.amazon.com/cn/what-is/knowledge-graph/
+    es:
+      use: "grafo de conocimiento"
+      sources:
+        - https://es.wikipedia.org/wiki/Grafo_de_conocimiento
+      note: "Only Spanish Wikipedia (last resort) was verified; the AWS page was not found."
+    ko:
+      use: "지식 그래프"
+      sources:
+        - https://ko.wikipedia.org/wiki/지식_그래프
+  - en: "knowledge base"
+    meaning: "A collection of documents a team relies on for answers."
+    ja:
+      use: "ナレッジベース"
+      variants: ["ナレッジ ベース", "知識ベース"]
+      sources:
+        - https://aws.amazon.com/jp/what-is/retrieval-augmented-generation/
+        - https://learn.microsoft.com/ja-jp/azure/search/retrieval-augmented-generation-overview
+      note: "AWS writes ナレッジベース (and once 知識ベース); Microsoft writes ナレッジ ベース with a space. We use the no-space form."
+    zh-hans:
+      use: "知识库"
+      sources:
+        - https://learn.microsoft.com/zh-cn/azure/search/retrieval-augmented-generation-overview
+        - https://aws.amazon.com/cn/what-is/retrieval-augmented-generation/
+    es:
+      use: "base de conocimiento"
+      variants: ["base de conocimientos"]
+      sources:
+        - https://learn.microsoft.com/es-es/azure/search/retrieval-augmented-generation-overview
+        - https://aws.amazon.com/es/what-is/retrieval-augmented-generation/
+      note: "Microsoft Learn: 'base de conocimiento'; AWS: 'base de conocimientos'. Pick the singular form and keep it consistent."
+    ko:
+      use: "지식 베이스"
+      variants: ["지식베이스", "기술 자료", "지식 기반"]
+      sources:
+        - https://ko.wikipedia.org/wiki/지식_베이스
+        - https://learn.microsoft.com/ko-kr/azure/search/retrieval-augmented-generation-overview
+      note: "Microsoft's machine-translated pages mix 기술 자료 (which reads as technical documents) and 지식 베이스; AWS writes 지식 기반 (knowledge-based). Use the transliteration."
+  - en: "wiki"
+    meaning: "A web-based collaborative documentation tool."
+    ja:
+      use: "Wiki"
+      variants: ["ウィキ"]
+      sources:
+        - https://docs.github.com/ja/communities/documenting-your-project-with-wikis/about-wikis
+      note: "GitHub's Japanese docs mix ウィキ in titles and Wiki in text (Wiki と呼ばれるドキュメント); kept as Wiki for consistency with Markdown and YAML."
+    zh-hans:
+      use: "wiki"
+      variants: ["维基"]
+      sources:
+        - https://zh.wikipedia.org/wiki/Wiki
+      note: "Chinese Wikipedia says the term is often translated 维基, and its page is titled Wiki in Latin letters; keep the Latin word in lowercase."
+    es:
+      use: "wiki"
+      sources:
+        - https://docs.github.com/es/communities/documenting-your-project-with-wikis/about-wikis
+      note: "Feminine: la wiki, las wikis (GitHub Docs es)."
+    ko:
+      use: "위키"
+      sources:
+        - https://ko.wikipedia.org/wiki/위키
+        - https://docs.github.com/ko/get-started/learning-about-github/github-glossary
+  - en: "lint"
+    meaning: "Automatic checking of source or documents for style and suspicious constructs."
+    ja:
+      use: "リント"
+      sources:
+        - https://typescriptbook.jp/tutorials/eslint
+      note: "The Japanese TypeScript book says リントする(lint) and calls the tool リンター. This is a community source, not an official one."
+    zh-hans:
+      use: "lint"
+      sources:
+        - https://learn.microsoft.com/zh-cn/azure/azure-resource-manager/bicep/linter
+      note: "Microsoft's Chinese page keeps Linter and the lint command in English inside Chinese text. A Chinese gloss, if wanted, is 代码检查."
+    es:
+      use: "lint"
+      variants: ["linting"]
+      sources:
+        - https://developer.mozilla.org/es/docs/Learn_web_development/Extensions/Server-side/Express_Nodejs/development_environment
+      note: "MDN es uses 'linters' (masculine: el linter) and 'hacer LINT'. Use 'hacer lint' for the activity and 'el linter' for the tool."
+    ko:
+      use: "린트"
+      sources:
+        - https://ko.wikipedia.org/wiki/린트_(소프트웨어)
+      note: "The tool is 린터; Wikipedia defines both."
+  - en: "checker"
+    meaning: "A tool that checks a bundle and reports problems."
+    ja:
+      use: "チェッカー"
+      sources:
+        - https://www.jtf.jp/jp/style_guide/jtfstylechecker.html
+      note: "JTF names its own tool JTF日本語スタイルチェッカー."
+    zh-hans:
+      use: "检查工具"
+      sources:
+        - https://learn.microsoft.com/zh-cn/azure/azure-resource-manager/bicep/linter
+      note: "The cited page says 代码检查工具 for a tool that checks files and reports errors and warnings."
+    es:
+      use: "checker"
+      sources: []
+      note: "Second pass found no verified Spanish noun. Candidates (unverified): 'verificador', 'comprobador'; Microsoft Learn es uses the verb 'comprobar'."
+    ko:
+      use: "검사 도구"
+      sources:
+        - https://ko.wikipedia.org/wiki/린트_(소프트웨어)
+        - https://learn.microsoft.com/ko-kr/azure/devops/pipelines/get-started/what-is-azure-pipelines
+      note: "Composite: 검사 ('유효성 검사' on Microsoft) plus 도구 ('정적 프로그램 분석 도구' on Wikipedia). No fixed single word for 'checker' was found."
+  - en: "validator"
+    meaning: "A tool that tests input against a format's rules (for example the official OKF validator)."
+    ja:
+      use: "バリデーター"
+      sources:
+        - https://developer.mozilla.org/ja/docs/Glossary
+      note: "MDN's Japanese glossary lists Validator (バリデーター); the long vowel follows the -or rule."
+    zh-hans:
+      use: "验证器"
+      variants: ["校验器"]
+      sources:
+        - https://www.w3.org/2025/10/legacy-cn-website/glossary-sc.html
+      note: "W3C's Chinese glossary lists 验证器 for validator; do not mix with 校验器."
+    es:
+      use: "validador"
+      sources:
+        - https://learn.microsoft.com/es-es/azure/devops/pipelines/get-started/what-is-azure-pipelines?view=azure-devops
+      note: "The cited page uses the verb 'validar' ('compilar y validar automáticamente'); the noun 'validador' was not seen."
+    ko:
+      use: "유효성 검사 도구"
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/devops/pipelines/get-started/what-is-azure-pipelines
+      note: "Microsoft's Korean term for validation is 유효성 검사. The compound with 도구 is composed, not seen as one word."
+  - en: "warning"
+    meaning: "A finding that is reported but does not fail the check."
+    ja:
+      use: "警告"
+      sources:
+        - https://typescriptbook.jp/tutorials/eslint
+      note: "A linter reports found problems as 警告."
+    zh-hans:
+      use: "警告"
+      sources:
+        - https://learn.microsoft.com/zh-cn/azure/azure-resource-manager/bicep/linter
+    es:
+      use: "advertencia"
+      sources:
+        - https://learn.microsoft.com/es-es/dotnet/core/compatibility/
+      note: "Cited page: 'el compilador emite una advertencia'."
+    ko:
+      use: "경고"
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/devops/pipelines/get-started/what-is-azure-pipelines
+        - https://learn.microsoft.com/ko-kr/dotnet/standard/library-guidance/breaking-changes
+  - en: "error"
+    meaning: "A finding that fails the check."
+    ja:
+      use: "エラー"
+      sources:
+        - https://typescriptbook.jp/tutorials/eslint
+      note: "Long vowel mark kept, per the Microsoft -or rule."
+    zh-hans:
+      use: "错误"
+      sources:
+        - https://learn.microsoft.com/zh-cn/azure/azure-resource-manager/bicep/linter
+    es:
+      use: "error"
+      sources:
+        - https://learn.microsoft.com/es-es/dotnet/core/compatibility/
+      note: "Same word in Spanish ('mensaje de error' on the cited page)."
+    ko:
+      use: "오류"
+      variants: ["에러"]
+      sources:
+        - https://www.typescriptlang.org/ko/docs/handbook/2/basic-types.html
+        - https://learn.microsoft.com/ko-kr/dotnet/standard/library-guidance/breaking-changes
+      note: "The TypeScript handbook uses 오류 consistently and never 에러."
+  - en: "false positive"
+    meaning: "A warning raised for something that is not a problem."
+    ja:
+      use: "誤検知"
+      variants: ["偽陽性"]
+      sources:
+        - https://docs.aws.amazon.com/ja_jp/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html
+        - https://learn.microsoft.com/ja-jp/azure/ai-services/language-service/custom-text-classification/concepts/evaluation-metrics
+      note: "AWS writes 誤検知が発生した場合は; Microsoft uses both 誤検知 and 偽陽性. 誤検知 fits a checker that warns wrongly."
+    zh-hans:
+      use: "误报"
+      sources:
+        - https://learn.microsoft.com/zh-cn/azure/azure-resource-manager/bicep/linter
+      note: "误报 is the word in checker and linter docs; 假阳性 or 假正例 belong to statistics and ML texts."
+    es:
+      use: "falso positivo"
+      sources:
+        - https://learn.microsoft.com/es-es/azure/machine-learning/component-reference/evaluate-model?view=azureml-api-2
+      note: "Cited page: 'falsos positivos en el eje x'."
+    ko:
+      use: "오탐"
+      variants: ["거짓 양성"]
+      sources:
+        - https://www.checkpoint.com/kr/cyber-hub/cyber-security/what-is-a-false-positive-rate-in-cybersecurity/
+        - https://ko.wikipedia.org/wiki/거짓_양성과_거짓_음성
+      note: "오탐 is what security and tooling practitioners write; 거짓 양성 (Wikipedia) is the statistics wording. Pick one and keep it."
+  - en: "precision"
+    meaning: "The share of raised warnings that were real problems."
+    ja:
+      use: "適合率"
+      sources:
+        - https://atmarkit.itmedia.co.jp/ait/articles/2209/29/news048.html
+      note: "適合率 is the usual Japanese term; Microsoft Learn says 精度, which collides with accuracy. The @IT page was readable only in part, so confidence is moderate."
+    zh-hans:
+      use: "精确率"
+      sources:
+        - https://zh.wikipedia.org/zh-hans/精确率与召回率
+        - https://learn.microsoft.com/zh-cn/dotnet/machine-learning/resources/glossary
+      note: "准确率 means accuracy (a different metric). Microsoft's ML.NET glossary writes 精度; do not mix. 准确率 is accuracy, a different measure that the guide also uses."
+    es:
+      use: "precisión"
+      sources:
+        - https://learn.microsoft.com/es-es/azure/machine-learning/component-reference/evaluate-model?view=azureml-api-2
+      note: "Cited page defines Precisión as true results over all positive results; it also uses 'precisión' for accuracy in the same article, so gloss if needed."
+    ko:
+      use: "정밀도"
+      sources:
+        - https://ko.wikipedia.org/wiki/정밀도와_재현율
+      note: "Wikipedia: '정밀도(precision)는 검색된 문서들 중 관련 있는 문서들의 비율'. Not 정확도, which is accuracy."
+  - en: "recall"
+    meaning: "The share of real problems that raised a warning."
+    ja:
+      use: "再現率"
+      avoid: ["リコール"]
+      sources:
+        - https://learn.microsoft.com/ja-jp/azure/ai-services/language-service/custom-text-classification/concepts/evaluation-metrics
+        - https://atmarkit.itmedia.co.jp/ait/articles/2209/29/news048.html
+      note: "Microsoft's page writes リコール in one place and 再現率 elsewhere; 再現率 is the established form."
+    zh-hans:
+      use: "召回率"
+      sources:
+        - https://zh.wikipedia.org/zh-hans/精确率与召回率
+        - https://learn.microsoft.com/zh-cn/dotnet/machine-learning/resources/glossary
+    es:
+      use: "recuperación"
+      variants: ["exhaustividad"]
+      sources:
+        - https://learn.microsoft.com/es-es/azure/machine-learning/component-reference/evaluate-model?view=azureml-api-2
+      note: "Microsoft Learn es: 'Recuperación = TP/(TP+FN)'. It collides with 'recuperación' for retrieval in this guide, so write 'recuperación (recall)' at first use. 'exhaustividad' is another common word but was not verified."
+    ko:
+      use: "재현율"
+      avoid: ["회수율"]
+      sources:
+        - https://platform.claude.com/docs/ko/build-with-claude/context-windows
+        - https://ko.wikipedia.org/wiki/정밀도와_재현율
+      note: "The Korean Claude docs say '정확도와 재현율'. Microsoft's Azure Search page uses 재현/회수 loosely, so 회수율 is avoided."
+  - en: "baseline"
+    meaning: "The reference measurement other conditions are compared with."
+    ja:
+      use: "ベースライン"
+      sources:
+        - https://learn.microsoft.com/ja-jp/azure/event-hubs/event-hubs-about
+      note: "Microsoft Learn writes セキュリティ ベースライン; the word is the same loanword."
+    zh-hans:
+      use: "基线"
+      sources:
+        - https://learn.microsoft.com/zh-cn/azure/azure-local/manage/drift-detection
+      note: "Microsoft uses 基线 for the reference state something is compared with. Google's Chinese ML glossary (not reachable) may use 基准."
+    es:
+      use: "referencia"
+      sources:
+        - https://learn.microsoft.com/es-es/azure/machine-learning/how-to-monitor-model-performance?view=azureml-api-2
+      note: "Cited page uses 'recurso de datos de referencia' for the baseline dataset; write 'medición de referencia' for a baseline measurement."
+    ko:
+      use: "기준선"
+      variants: ["베이스라인"]
+      sources:
+        - https://learn.microsoft.com/ko-kr/javascript/api/@azure/arm-monitor/timeseriesbaseline?view=azure-node-latest
+      note: "Microsoft Learn ko-kr renders TimeSeriesBaseline (a reference level for comparing metrics) with 기준선. 베이스라인 is the common loanword; do not mix the two."
+  - en: "ground truth"
+    meaning: "The set of correct answers a measurement is scored against."
+    ja:
+      use: "ground truth"
+      sources: []
+      note: "Could not be verified in a fetched Japanese source. Candidates for the translator to confirm: 正解データ or グラウンドトゥルース."
+    zh-hans:
+      use: "基准真相"
+      avoid: ["地面实况"]
+      sources:
+        - https://zh.wikipedia.org/wiki/地面实况
+      note: "Chinese Wikipedia gives 基准真相 as the main term and 地面实况 (a remote-sensing sense) as an alias. Hesitation: practitioners also say 标准答案, not verified."
+    es:
+      use: "verdad fundamental"
+      avoid: ["verdad del suelo"]
+      variants: ["verdad básica"]
+      sources:
+        - https://learn.microsoft.com/es-es/azure/machine-learning/how-to-monitor-model-performance?view=azureml-api-2
+      note: "The cited page uses 'verdad fundamental', but also 'verdad básica' and 'verdad del suelo' (a literal translation to avoid)."
+    ko:
+      use: "정답"
+      sources:
+        - https://ko.wikipedia.org/wiki/정밀도와_재현율
+      note: "Only partly verified: the Wikipedia confusion matrix has the row label '실제 정답'. '정답 데이터' and 그라운드 트루스 are other candidates; give '정답(ground truth)' at first use."
+  - en: "drift"
+    meaning: "Documents and the things they describe gradually moving apart."
+    ja:
+      use: "ドリフト"
+      sources:
+        - https://docs.aws.amazon.com/ja_jp/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html
+      note: "AWS defines ドリフト as the actual state moving away from the intended one, the same meaning as here."
+    zh-hans:
+      use: "漂移"
+      sources:
+        - https://cloud.tencent.com/developer/article/2493673
+        - https://learn.microsoft.com/zh-cn/azure/azure-local/manage/drift-detection
+      note: "Tencent Cloud says 配置漂移 and Microsoft's drift page uses both 偏移 and 漂移 (and 偏差 for deviation). Use 漂移 consistently."
+    es:
+      use: "desfase"
+      sources:
+        - https://learn.microsoft.com/es-es/azure/machine-learning/how-to-monitor-model-performance?view=azureml-api-2
+      note: "Cited page: 'desfase de datos', 'desfase de predicción'."
+    ko:
+      use: "드리프트"
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/machine-learning/how-to-monitor-model-performance
+      note: "Microsoft writes 데이터 드리프트 and 예측 드리프트."
+  - en: "source of truth"
+    meaning: "The one place whose content wins when copies disagree."
+    ja:
+      use: "信頼できる唯一の情報源"
+      sources:
+        - https://learn.microsoft.com/ja-jp/azure/well-architected/architect-role/architecture-decision-record
+      note: "Microsoft's wording is the 'single source of truth' form; shorten to 正本 only if the translator can show it in a source."
+    zh-hans:
+      use: "单一事实来源"
+      sources:
+        - https://learn.microsoft.com/zh-cn/azure/well-architected/architect-role/architecture-decision-record
+      note: "Microsoft's ADR page writes 单一事实来源. 真实来源 appears elsewhere at Microsoft; stay with one form."
+    es:
+      use: "fuente de verdad"
+      variants: ["única fuente de verdad"]
+      sources:
+        - https://learn.microsoft.com/es-es/azure/well-architected/architect-role/architecture-decision-record
+      note: "Cited page: 'una única fuente de verdad'."
+    ko:
+      use: "단일 진실 공급원"
+      variants: ["단일 진실 소스"]
+      sources:
+        - https://ko.wikipedia.org/wiki/단일_진실_공급원
+        - https://learn.microsoft.com/ko-kr/azure/well-architected/architect-role/architecture-decision-record
+      note: "Wikipedia's term; Microsoft's ADR page writes 단일 진실 소스. Choose one."
+  - en: "migration"
+    meaning: "Moving existing documentation into OKF, or from one version to another."
+    ja:
+      use: "移行"
+      variants: ["マイグレーション"]
+      sources:
+        - https://aws.amazon.com/jp/cloud-migration/
+        - https://learn.microsoft.com/ja-jp/dotnet/core/porting/breaking-changes
+      note: "AWS and Microsoft write 移行. マイグレーション is mostly a database-schema word and would mislead here."
+    zh-hans:
+      use: "迁移"
+      sources:
+        - https://platform.claude.com/docs/zh-CN/about-claude/model-deprecations
+    es:
+      use: "migración"
+      sources:
+        - https://learn.microsoft.com/es-es/azure/ai-foundry/concepts/retrieval-augmented-generation
+      note: "The cited page uses the verb 'migrar' ('considere la posibilidad de migrar'); the noun was not seen."
+    ko:
+      use: "마이그레이션"
+      sources:
+        - https://learn.microsoft.com/ko-kr/dotnet/standard/library-guidance/breaking-changes
+  - en: "agent"
+    meaning: "An AI agent: an LLM-based program that reads and edits files with tools."
+    ja:
+      use: "エージェント"
+      sources:
+        - https://platform.claude.com/docs/ja/agents-and-tools/agent-skills/overview
+        - https://learn.microsoft.com/ja-jp/azure/search/retrieval-augmented-generation-overview
+      note: "Both Anthropic and Microsoft write エージェント; use AI エージェント at first mention if needed."
+    zh-hans:
+      use: "智能体"
+      variants: ["代理"]
+      sources:
+        - https://platform.claude.com/docs/zh-CN/build-with-claude/context-windows
+        - https://platform.claude.com/docs/zh-CN/agents-and-tools/agent-skills/overview
+      note: "Anthropic's docs use 智能体 for an AI agent; Microsoft's RAG page mixes 代理 and 智能体, and 代理 also means a proxy."
+    es:
+      use: "agente"
+      sources:
+        - https://learn.microsoft.com/es-es/azure/search/retrieval-augmented-generation-overview
+      note: "Cited page: 'agente de IA', 'los agentes'."
+    ko:
+      use: "에이전트"
+      avoid: ["대리인"]
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/search/retrieval-augmented-generation-overview
+        - https://aws.amazon.com/ko/what-is/retrieval-augmented-generation/
+        - https://platform.claude.com/docs/ko/build-with-claude/context-windows
+  - en: "agent skill"
+    meaning: "A packaged set of instructions an agent loads for a task (SKILL.md)."
+    ja:
+      use: "Agent Skills"
+      sources:
+        - https://platform.claude.com/docs/ja/agents-and-tools/agent-skills/overview
+      note: "Anthropic's Japanese docs keep Agent Skills in English as a product name and write the short form as Skills. Kept in English; use スキル only after the English name is introduced."
+    zh-hans:
+      use: "Agent Skill"
+      sources:
+        - https://platform.claude.com/docs/zh-CN/agents-and-tools/agent-skills/overview
+      note: "Anthropic's Chinese docs keep Agent Skills and Skill in English."
+    es:
+      use: "agent skill"
+      sources:
+        - https://platform.claude.com/docs/es/agents-and-tools/agent-skills/overview
+      note: "Claude Docs es keeps 'Agent Skills' and 'Skills' in English, feminine (una Skill). Write 'skill' in running text."
+    ko:
+      use: "Agent Skills"
+      sources:
+        - https://platform.claude.com/docs/ko/agents-and-tools/agent-skills/overview
+      note: "The Korean Claude docs keep the product name 'Agent Skills' in English and call one item a 스킬 ('사용자 정의 Skills', 'SKILL.md')."
+  - en: "LLM"
+    meaning: "Large language model."
+    ja:
+      use: "LLM"
+      sources:
+        - https://aws.amazon.com/jp/what-is/large-language-model/
+        - https://learn.microsoft.com/ja-jp/azure/search/retrieval-augmented-generation-overview
+      note: "Kept in English; AWS writes 大規模言語モデル (LLM) once and then LLM. Give 大規模言語モデル at first use."
+    zh-hans:
+      use: "大语言模型"
+      variants: ["大型语言模型"]
+      sources:
+        - https://aws.amazon.com/cn/what-is/retrieval-augmented-generation/
+        - https://learn.microsoft.com/zh-cn/azure/search/retrieval-augmented-generation-overview
+      note: "AWS writes 大语言模型（LLM）; Microsoft's RAG page uses the bare abbreviation LLM. After the first use the abbreviation LLM is fine."
+    es:
+      use: "LLM"
+      sources:
+        - https://aws.amazon.com/es/what-is/retrieval-augmented-generation/
+        - https://learn.microsoft.com/es-es/azure/ai-foundry/concepts/retrieval-augmented-generation
+      note: "Expand at first use as 'modelo de lenguaje grande (LLM)' (Microsoft) or 'de gran tamaño' (AWS); pick the Microsoft form. Plural invariable: los LLM."
+    ko:
+      use: "LLM"
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/search/retrieval-augmented-generation-overview
+        - https://ko.wikipedia.org/wiki/대규모_언어_모델
+      note: "Kept in English. Long form once: 대규모 언어 모델(LLM)."
+  - en: "token"
+    meaning: "The unit an LLM counts input and output in."
+    ja:
+      use: "トークン"
+      sources:
+        - https://docs.python.org/ja/3/glossary.html
+        - https://platform.claude.com/docs/ja/build-with-claude/context-windows
+      note: "Plain loanword; Anthropic's docs count it in トークン."
+    zh-hans:
+      use: "词元"
+      avoid: ["标记词"]
+      variants: ["令牌"]
+      sources:
+        - https://whsj.wuhan.gov.cn/sjkp/202604/t20260421_2755792.shtml
+        - https://docs.python.org/zh-cn/3/glossary.html
+        - https://learn.microsoft.com/zh-cn/azure/search/retrieval-augmented-generation-overview
+        - https://platform.claude.com/docs/zh-CN/build-with-claude/context-windows
+      note: "In March 2026 the national terminology committee recommended 词元 for token in AI (trial use); Python docs also use 词元. Microsoft and Anthropic docs still say 令牌, which also means an authentication token."
+    es:
+      use: "token"
+      sources:
+        - https://aws.amazon.com/es/what-is/large-language-model/
+        - https://learn.microsoft.com/es-es/azure/search/retrieval-augmented-generation-overview
+      note: "Masculine, plural tokens."
+    ko:
+      use: "토큰"
+      sources:
+        - https://docs.python.org/ko/3/glossary.html
+        - https://platform.claude.com/docs/ko/build-with-claude/context-windows
+  - en: "context window"
+    meaning: "The amount of text an LLM can take in at once."
+    ja:
+      use: "コンテキストウィンドウ"
+      sources:
+        - https://platform.claude.com/docs/ja/build-with-claude/context-windows
+      note: "Anthropic's Japanese docs write コンテキストウィンドウ, no spaces."
+    zh-hans:
+      use: "上下文窗口"
+      sources:
+        - https://platform.claude.com/docs/zh-CN/build-with-claude/context-windows
+    es:
+      use: "ventana de contexto"
+      sources:
+        - https://platform.claude.com/docs/es/agents-and-tools/agent-skills/overview
+      note: "Cited page: '“context window” (ventana de contexto)'."
+    ko:
+      use: "컨텍스트 윈도우"
+      variants: ["컨텍스트 창", "콘텍스트 윈도우"]
+      sources:
+        - https://platform.claude.com/docs/ko/build-with-claude/context-windows
+      note: "Anthropic's Korean docs use 컨텍스트 윈도우; Microsoft writes 컨텍스트 창 and Wikipedia 콘텍스트 윈도우."
+  - en: "repository"
+    meaning: "A version-controlled project, usually a git repository."
+    ja:
+      use: "リポジトリ"
+      variants: ["リポジトリー"]
+      sources:
+        - https://git-scm.com/book/ja/v2/Git-のブランチ機能-ブランチとは
+        - https://docs.github.com/ja/get-started/using-git/about-git
+      note: "Git's book, GitHub and Microsoft write リポジトリ; MDN writes リポジトリー but follow the Microsoft rule (five katakana, so no mark)."
+    zh-hans:
+      use: "仓库"
+      variants: ["存储库", "版本库"]
+      sources:
+        - https://git-scm.com/book/zh/v2/Git-内部原理-Git-对象
+        - https://platform.claude.com/docs/zh-CN/agents-and-tools/agent-skills/overview
+        - https://docs.github.com/zh/get-started/using-git/about-git
+      note: "The Git book and Anthropic docs say 仓库; GitHub Docs says 存储库. Use 仓库 consistently."
+    es:
+      use: "repositorio"
+      sources:
+        - https://docs.github.com/es/get-started/using-git/about-git
+        - https://git-scm.com/book/es/v2/Inicio---Sobre-el-Control-de-Versiones-Acerca-del-Control-de-Versiones
+    ko:
+      use: "리포지토리"
+      variants: ["저장소", "레포지토리", "리포지터리"]
+      sources:
+        - https://docs.github.com/ko/get-started/learning-about-github/github-glossary
+        - https://learn.microsoft.com/ko-kr/azure/devops/pipelines/get-started/what-is-azure-pipelines
+      note: "GitHub and Microsoft write 리포지토리; the Git book and Claude docs write 저장소. Choose one; this list picks 리포지토리 for consistency with GitHub's UI."
+  - en: "commit"
+    meaning: "A recorded change in version control (noun and verb)."
+    ja:
+      use: "コミット"
+      sources:
+        - https://git-scm.com/book/ja/v2/Git-のブランチ機能-ブランチとは
+        - https://docs.github.com/ja/get-started/using-git/about-git
+      note: "Used as noun and as コミットする for the verb."
+    zh-hans:
+      use: "提交"
+      sources:
+        - https://git-scm.com/book/zh/v2/Git-基础-打标签
+        - https://git-scm.com/book/zh/v2/自定义-Git-Git-钩子
+      note: "Same word for noun and verb."
+    es:
+      use: "commit"
+      variants: ["confirmación"]
+      sources:
+        - https://git-scm.com/book/es/v2/Fundamentos-de-Git-Etiquetado
+        - https://docs.github.com/es/get-started/using-git/about-git
+      note: "Masculine (el commit, hacer un commit). GitHub Docs es and the Git Book translate as 'confirmación'/'confirmar' but the Git Book also writes _commit_ in prose; practitioners say commit. Do not mix with confirmación."
+    ko:
+      use: "커밋"
+      sources:
+        - https://git-scm.com/book/ko/v2
+        - https://docs.github.com/ko/get-started/learning-about-github/github-glossary
+      note: "Noun and verb: 커밋하다."
+  - en: "version control"
+    meaning: "Tracking changes to files over time, for example with git."
+    ja:
+      use: "バージョン管理"
+      sources:
+        - https://learn.microsoft.com/ja-jp/azure/devops/repos/git/gitworkflow
+        - https://docs.github.com/ja/get-started/using-git/about-git
+      note: "Written バージョン管理 by Microsoft and GitHub; the Microsoft page sometimes inserts a space, which we do not."
+    zh-hans:
+      use: "版本控制"
+      sources:
+        - https://git-scm.com/book/zh/v2/起步-关于版本控制
+        - https://docs.github.com/zh/get-started/using-git/about-git
+    es:
+      use: "control de versiones"
+      sources:
+        - https://git-scm.com/book/es/v2/Inicio---Sobre-el-Control-de-Versiones-Acerca-del-Control-de-Versiones
+        - https://docs.github.com/es/get-started/using-git/about-git
+    ko:
+      use: "버전 관리"
+      variants: ["버전 제어"]
+      sources:
+        - https://git-scm.com/book/ko/v2
+        - https://ko.wikipedia.org/wiki/버전_관리
+      note: "Git book and Wikipedia write 버전 관리; Microsoft writes 버전 제어."
+  - en: "directory"
+    meaning: "A folder in a file system."
+    ja:
+      use: "ディレクトリ"
+      variants: ["ディレクトリー"]
+      sources:
+        - https://git-scm.com/book/ja/v2/Git-のブランチ機能-ブランチとは
+        - https://docs.python.org/ja/3/glossary.html
+      note: "The guide means the file-system directory that git tracks; フォルダー is the OS file-manager word."
+    zh-hans:
+      use: "目录"
+      sources:
+        - https://git-scm.com/book/zh/v2/Git-内部原理-Git-对象
+    es:
+      use: "directorio"
+      sources:
+        - https://docs.python.org/es/3/library/pathlib.html
+        - https://git-scm.com/book/es/v2/Inicio---Sobre-el-Control-de-Versiones-Acerca-del-Control-de-Versiones
+      note: "Python es docs and the Git Book say 'directorio'; Astro es mixes in 'carpeta'. Keep one word."
+    ko:
+      use: "디렉터리"
+      variants: ["디렉토리"]
+      sources:
+        - https://docs.python.org/ko/3/glossary.html
+        - https://docs.github.com/ko/get-started/learning-about-github/github-glossary
+        - https://platform.claude.com/docs/ko/agents-and-tools/agent-skills/overview
+      note: "All fetched official pages spell 디렉터리 (standard loanword spelling); 디렉토리 is the common misspelling."
+  - en: "path"
+    meaning: "The location of a file, such as /start/what-is-okf.md."
+    ja:
+      use: "パス"
+      sources:
+        - https://learn.microsoft.com/ja-jp/windows/win32/fileio/naming-a-file
+        - https://docs.python.org/ja/3/glossary.html
+      note: "Plain loanword."
+    zh-hans:
+      use: "路径"
+      sources:
+        - https://cn.vite.dev/guide/assets
+    es:
+      use: "ruta"
+      sources:
+        - https://docs.python.org/es/3/library/pathlib.html
+        - https://docs.python.org/es/3/glossary.html
+    ko:
+      use: "경로"
+      sources:
+        - https://docs.python.org/ko/3/library/pathlib.html
+        - https://kubernetes.io/ko/docs/reference/glossary/?all=true
+  - en: "relative path"
+    meaning: "A path resolved from the directory of the file that contains it."
+    ja:
+      use: "相対パス"
+      sources:
+        - https://docs.astro.build/ja/guides/images/
+        - https://learn.microsoft.com/ja-jp/windows/win32/fileio/naming-a-file
+      note: "Astro and Microsoft both write 相対パス."
+    zh-hans:
+      use: "相对路径"
+      sources:
+        - https://cn.vite.dev/guide/assets
+        - https://docs.github.com/zh/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax
+      note: "Vite says 相对路径; GitHub Docs says 相对链接 for links relative to the current file."
+    es:
+      use: "ruta relativa"
+      sources:
+        - https://docs.python.org/es/3/library/pathlib.html
+        - https://docs.astro.build/es/guides/images/
+    ko:
+      use: "상대 경로"
+      sources:
+        - https://docs.python.org/ko/3/library/pathlib.html
+      note: "Partly verified: the Python page writes '경로에 상대적인지' and '절대적인' for relative/absolute in prose; 상대 경로 is the fixed compound."
+  - en: "tag"
+    meaning: "A label in the tags list of a concept."
+    ja:
+      use: "タグ"
+      sources:
+        - https://git-scm.com/book/ja/v2/Git-の基本-タグ
+      note: "Git's book uses タグ for both lightweight and annotated tags."
+    zh-hans:
+      use: "标签"
+      sources:
+        - https://git-scm.com/book/zh/v2/Git-基础-打标签
+      note: "标签 is also Kubernetes's word for label; here it is the tags list."
+    es:
+      use: "etiqueta"
+      sources:
+        - https://git-scm.com/book/es/v2/Fundamentos-de-Git-Etiquetado
+      note: "Git Book es: 'etiquetar puntos específicos del historial'. Same word as 'label' in Kubernetes; fine here."
+    ko:
+      use: "태그"
+      sources:
+        - https://kubernetes.io/ko/docs/reference/glossary/?all=true
+        - https://git-scm.com/book/ko/v2
+  - en: "heading"
+    meaning: "A Markdown heading line (#, ##)."
+    ja:
+      use: "見出し"
+      sources:
+        - https://docs.astro.build/ja/guides/markdown-content/
+      note: "Astro's Japanese docs write 見出しID."
+    zh-hans:
+      use: "标题"
+      sources:
+        - https://docs.github.com/zh/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax
+    es:
+      use: "encabezado"
+      sources:
+        - https://developer.mozilla.org/es/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax
+      note: "MDN es: 'encabezado de nivel superior'."
+    ko:
+      use: "제목"
+      variants: ["헤딩"]
+      sources:
+        - https://developer.mozilla.org/ko/docs/Web/HTML/Reference/Elements/Heading_Elements
+        - https://docs.astro.build/ko/guides/markdown-content/
+      note: "MDN and Astro write 제목 for headings ('제목 단계'). When the title key could be confused, write '제목 줄' or '헤딩'."
+  - en: "body"
+    meaning: "The Markdown text after the frontmatter."
+    ja:
+      use: "本文"
+      avoid: ["ボディ"]
+      sources:
+        - https://platform.claude.com/docs/ja/agents-and-tools/agent-skills/overview
+      note: "Anthropic's docs say SKILL.mdの本文 for the text after the frontmatter."
+    zh-hans:
+      use: "正文"
+      sources:
+        - https://learn.microsoft.com/zh-cn/azure/event-hubs/event-hubs-features
+        - https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/Messages
+      note: "Microsoft Learn writes 事件的正文; MDN zh-CN writes 消息主体 for an HTTP message body. 正文 is the natural word for document text, so use it and do not mix with 主体."
+    es:
+      use: "cuerpo"
+      sources:
+        - https://platform.claude.com/docs/es/agents-and-tools/agent-skills/overview
+      note: "Cited page: 'El cuerpo principal de SKILL.md'."
+    ko:
+      use: "본문"
+      sources:
+        - https://platform.claude.com/docs/ko/agents-and-tools/agent-skills/overview
+        - https://learn.microsoft.com/ko-kr/azure/event-hubs/event-hubs-features
+  - en: "decision record"
+    meaning: "A document that records a decision, its context and its consequences (for example an ADR)."
+    ja:
+      use: "決定レコード"
+      variants: ["決定記録"]
+      sources:
+        - https://learn.microsoft.com/ja-jp/azure/well-architected/architect-role/architecture-decision-record
+      note: "Microsoft's title is アーキテクチャ決定レコード (ADR). 決定記録 is common in blogs but was not confirmed in a fetched source; ADR stays in Latin letters."
+    zh-hans:
+      use: "决策记录"
+      sources:
+        - https://learn.microsoft.com/zh-cn/azure/well-architected/architect-role/architecture-decision-record
+      note: "Microsoft writes 体系结构决策记录（ADR）; ADR stays as the abbreviation."
+    es:
+      use: "registro de decisión"
+      variants: ["registro de decisiones"]
+      sources:
+        - https://learn.microsoft.com/es-es/azure/well-architected/architect-role/architecture-decision-record
+      note: "Cited page: 'registro de decisión de arquitectura (ADR)'. Keep ADR as the abbreviation."
+    ko:
+      use: "의사 결정 기록"
+      variants: ["의사 결정 레코드", "의사결정 기록"]
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/well-architected/architect-role/architecture-decision-record
+      note: "Microsoft names ADR '아키텍처 의사 결정 레코드' in the title and uses '의사 결정 기록' in the text."
+  - en: "template"
+    meaning: "A starter file copied to create a new document."
+    ja:
+      use: "テンプレート"
+      sources:
+        - https://learn.microsoft.com/ja-jp/azure/well-architected/architect-role/architecture-decision-record
+        - https://platform.claude.com/docs/ja/agents-and-tools/agent-skills/overview
+      note: "Long vowel mark follows the -ate rule that Microsoft and Anthropic both show."
+    zh-hans:
+      use: "模板"
+      sources:
+        - https://learn.microsoft.com/zh-cn/azure/well-architected/architect-role/architecture-decision-record
+        - https://platform.claude.com/docs/zh-CN/agents-and-tools/agent-skills/overview
+    es:
+      use: "plantilla"
+      sources:
+        - https://learn.microsoft.com/es-es/azure/well-architected/architect-role/architecture-decision-record
+      note: "Cited page: 'Diseñe una plantilla de registro'."
+    ko:
+      use: "템플릿"
+      sources:
+        - https://kubernetes.io/ko/docs/concepts/overview/working-with-objects/
+        - https://learn.microsoft.com/ko-kr/azure/well-architected/architect-role/architecture-decision-record
+  - en: "hash"
+    meaning: "A fixed-length digest of content, such as SHA-256."
+    ja:
+      use: "ハッシュ"
+      sources:
+        - https://developer.mozilla.org/ja/docs/Glossary/Hash
+        - https://git-scm.com/book/ja/v2/Git-のブランチ機能-ブランチとは
+      note: "MDN calls it ダイジェスト or simply ハッシュ. Git's book also says チェックサム for the SHA-1 value, which names a different use."
+    zh-hans:
+      use: "哈希"
+      variants: ["散列"]
+      sources:
+        - https://git-scm.com/book/zh/v2/Git-内部原理-Git-对象
+        - https://docs.python.org/zh-cn/3/glossary.html
+        - https://developer.mozilla.org/zh-CN/docs/Glossary/Hash
+      note: "The Git book and Python docs use 哈希; MDN zh-CN uses 散列. Do not mix."
+    es:
+      use: "hash"
+      sources:
+        - https://docs.python.org/es/3/library/hashlib.html
+      note: "Masculine (el hash, valor hash). Python es uses 'resumen' only for digest, which is a different word here."
+    ko:
+      use: "해시"
+      sources:
+        - https://ko.wikipedia.org/wiki/해시_함수
+      note: "Wikipedia: '해시 값' for the digest, 해시 for short."
+  - en: "fingerprint"
+    meaning: "A hash of normalized content used to tell whether the meaning changed."
+    ja:
+      use: "フィンガープリント"
+      sources:
+        - https://developer.mozilla.org/ja/docs/Glossary/Fingerprinting
+      note: "MDN's Japanese glossary writes フィンガープリント."
+    zh-hans:
+      use: "指纹"
+      sources:
+        - https://docs.github.com/zh/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints
+      note: "GitHub Docs zh uses 指纹 for a short digest used to recognise a key; the guide's content fingerprint is the same idea, so the word is borrowed rather than found for this exact sense."
+    es:
+      use: "huella digital"
+      variants: ["huella dactilar"]
+      sources:
+        - https://docs.github.com/es/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints
+      note: "GitHub Docs es title says 'huellas digitales', body 'huellas dactilares', for key fingerprints (a hash). Pick huella digital and do not mix."
+    ko:
+      use: "핑거프린트"
+      sources:
+        - https://developer.mozilla.org/ko/docs/Glossary
+      note: "Partly verified: MDN's glossary uses the loanword 핑거프린팅 (fingerprinting). 지문 means a biometric fingerprint and is not used for a digest (Wikipedia's hash article does not use it either)."
+  - en: "CI"
+    meaning: "Continuous integration: checks that run automatically on each change."
+    ja:
+      use: "CI"
+      sources:
+        - https://learn.microsoft.com/ja-jp/devops/develop/what-is-continuous-integration
+        - https://developer.mozilla.org/ja/docs/Glossary
+      note: "Kept in English; Microsoft writes 継続的インテグレーション (CI) once and then CI. Give 継続的インテグレーション at first use."
+    zh-hans:
+      use: "CI"
+      sources:
+        - https://docs.github.com/zh/actions/get-started/understanding-github-actions
+      note: "GitHub Docs writes 持续集成 (CI); use that on first mention, CI afterwards."
+    es:
+      use: "CI"
+      sources:
+        - https://learn.microsoft.com/es-es/azure/devops/pipelines/get-started/what-is-azure-pipelines?view=azure-devops
+      note: "Expand at first use as 'integración continua (CI)'; cited page: 'usan CI para automatizar'."
+    ko:
+      use: "CI"
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/devops/pipelines/get-started/what-is-azure-pipelines
+        - https://docs.github.com/ko/get-started/learning-about-github/github-glossary
+      note: "Kept in English ('CI 프로세스'). Long form once: 지속적 통합 (Microsoft) or 연속 통합 (GitHub)."
+  - en: "review"
+    meaning: "A person reading a change or a document to check it (noun and verb)."
+    ja:
+      use: "レビュー"
+      sources:
+        - https://docs.github.com/ja/get-started/using-git/about-git
+      note: "GitHub writes コード レビュー; used as noun and as レビューする."
+    zh-hans:
+      use: "评审"
+      sources:
+        - https://docs.github.com/zh/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+      note: "GitHub Docs uses 评审 for the noun and verb; the person is 审阅者."
+    es:
+      use: "revisión"
+      sources:
+        - https://learn.microsoft.com/es-es/azure/devops/repos/get-started/what-is-repos?view=azure-devops
+      note: "Cited page: 'Revisión del código con solicitudes de incorporación de cambios'. Verb: revisar."
+    ko:
+      use: "검토"
+      variants: ["리뷰"]
+      sources:
+        - https://docs.github.com/ko/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests
+        - https://docs.github.com/ko/get-started/learning-about-github/github-glossary
+      note: "GitHub Korean uses 검토 and 검토자. 리뷰 (especially 코드 리뷰) is what many developers say but was not verified on a fetched page."
+  - en: "prefix"
+    meaning: "The fixed start of a name, such as x-okfbp- in extension keys."
+    ja:
+      use: "プレフィックス"
+      variants: ["接頭辞"]
+      sources:
+        - https://kubernetes.io/ja/docs/concepts/overview/working-with-objects/labels/
+        - https://learn.microsoft.com/ja-jp/windows/win32/fileio/naming-a-file
+      note: "Kubernetes and Microsoft both write プレフィックス."
+    zh-hans:
+      use: "前缀"
+      sources:
+        - https://semver.org/lang/zh-CN/
+    es:
+      use: "prefijo"
+      sources:
+        - https://kubernetes.io/es/docs/concepts/overview/working-with-objects/labels/
+      note: "Kubernetes es docs: 'El prefijo es opcional.' (label key syntax)."
+    ko:
+      use: "접두사"
+      sources:
+        - https://developer.mozilla.org/ko/docs/Glossary
+      note: "MDN: 공급업체 접두사 (Vendor Prefix)."
+  - en: "hook"
+    meaning: "A script run automatically at a point in a workflow, such as a git pre-commit hook."
+    ja:
+      use: "フック"
+      sources:
+        - https://git-scm.com/book/ja/v2/Git-のカスタマイズ-Git-フック
+        - https://kubernetes.io/ja/docs/reference/glossary/?all=true
+      note: "Git's book writes pre-commit フック."
+    zh-hans:
+      use: "钩子"
+      variants: ["挂钩"]
+      sources:
+        - https://git-scm.com/book/zh/v2/自定义-Git-Git-钩子
+      note: "The Git book says Git 钩子; 挂钩 is a literal alternative that was not found in the sources."
+    es:
+      use: "hook"
+      avoid: ["gancho"]
+      sources:
+        - https://git-scm.com/book/es/v2/Personalizaci%C3%B3n-de-Git-Puntos-de-enganche-en-Git
+      note: "Masculine (el hook). Git Book es: 'puntos de enganche (hooks)'; Python es says 'gancho'. Practitioners write hook; avoid the literal translations."
+    ko:
+      use: "훅"
+      variants: ["후크"]
+      sources:
+        - https://docs.python.org/ko/3/glossary.html
+        - https://kubernetes.io/ko/docs/concepts/overview/working-with-objects/
+      note: "Python and Kubernetes write 훅; GitHub's glossary writes 후크. Choose 훅."
+  - en: "Markdown"
+    meaning: "The lightweight markup language OKF files are written in."
+    ja:
+      use: "Markdown"
+      sources:
+        - https://vitepress.dev/ja/guide/frontmatter
+        - https://docs.astro.build/ja/guides/markdown-content/
+      note: "Kept in English; written as Markdownファイル with no space."
+    zh-hans:
+      use: "Markdown"
+      sources:
+        - https://zh.wikipedia.org/wiki/Markdown
+        - https://vitepress.dev/zh/guide/frontmatter
+    es:
+      use: "Markdown"
+      sources:
+        - https://platform.claude.com/docs/es/agents-and-tools/agent-skills/overview
+      note: "Not translated ('Archivos Markdown adicionales')."
+    ko:
+      use: "Markdown"
+      variants: ["마크다운"]
+      sources:
+        - https://docs.github.com/ko/get-started/learning-about-github/github-glossary
+        - https://docs.astro.build/ko/guides/markdown-content/
+        - https://docusaurus.io/ko/docs/markdown-features
+      note: "GitHub and Astro keep Markdown in Latin letters; VitePress and the Claude docs write 마크다운. Keep the English form."
+  - en: "YAML"
+    meaning: "The data serialization language used for frontmatter."
+    ja:
+      use: "YAML"
+      sources:
+        - https://vitepress.dev/ja/guide/frontmatter
+        - https://platform.claude.com/docs/ja/agents-and-tools/agent-skills/overview
+      note: "Kept in English; written as YAMLフロントマター with no space."
+    zh-hans:
+      use: "YAML"
+      sources:
+        - https://zh.wikipedia.org/wiki/YAML
+        - https://vitepress.dev/zh/guide/frontmatter
+    es:
+      use: "YAML"
+      sources:
+        - https://platform.claude.com/docs/es/agents-and-tools/agent-skills/overview
+      note: "Not translated ('frontmatter YAML')."
+    ko:
+      use: "YAML"
+      sources:
+        - https://vitepress.dev/ko/guide/frontmatter
+        - https://docs.astro.build/ko/guides/markdown-content/
+  - en: "export"
+    meaning: "Writing documents out to another tool or format."
+    ja:
+      use: "エクスポート"
+      sources:
+        - https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/export
+      note: "MDN's Japanese page says 値をエクスポートする; the long vowel mark is kept."
+    zh-hans:
+      use: "导出"
+      sources:
+        - https://platform.claude.com/docs/zh-CN/about-claude/model-deprecations
+      note: "The cited page uses 导出 for the Export button that writes data out as CSV."
+    es:
+      use: "exportar"
+      sources:
+        - https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Statements/export
+      note: "MDN es: 'para exportar funciones, objetos o tipos de dato primitivos del módulo'. Noun: exportación."
+    ko:
+      use: "내보내기"
+      sources:
+        - https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Statements/export
+      note: "MDN: '내보내기에는 두 종류...'. For the verb: 내보내다 (e.g. '다른 도구로 내보냅니다')."

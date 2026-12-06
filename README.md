@@ -16,7 +16,8 @@ normative source; where this guide and the specification disagree, the specifica
 |---|---|
 | `bundle/` | The guide itself, kept as an OKF bundle (Markdown with YAML frontmatter). `bundle/en/` is the source; `ja`, `zh-hans`, `es` and `ko` are translations that mirror its paths. |
 | `site/` | The static website ([Astro](https://astro.build) with [Basecoat UI](https://basecoatui.com)). It reads `bundle/` in place and builds one page per Markdown file in each language, plus the Markdown sources, `llms.txt`, `sitemap.xml`, `robots.txt`, `/.well-known/security.txt` and archives of each language. |
-| `tools/` | `check-bundle` validates the bundle; `stamp-translation` records which English version a translation was written against. |
+| `i18n/` | The glossary of the words each translation uses (`terms.yaml`) and the [guide for translators](./i18n/README.md). |
+| `tools/` | `check-bundle` validates the bundle and checks translations against the glossary; `stamp-translation` records which English version a translation was written against. |
 | `.github/` | Workflows (bundle checks, dependency audit, CodeQL) and Dependabot settings. |
 
 More will be listed here as it lands.
@@ -44,6 +45,10 @@ warnings; add `--strict-translations` to make them errors, or `--json` for machi
 
 After you update a translation to match the English page, record that with
 `./stamp-translation ../bundle/ja/start/what-is-okf.md`. It rewrites only the `x-okfbp-source-sha256` line.
+
+Translations are also checked against `i18n/terms.yaml`: a word the glossary tells that language to avoid is an
+error, another spelling of a glossary word is a warning. How to translate, and how to add a term or a language, is
+in [i18n/README.md](./i18n/README.md).
 
 ## Working on the site
 

@@ -3,12 +3,14 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { checkBundle } from '../lib/check.js';
+import { loadTerms } from '../lib/terms.js';
 import {
   validBundle, translatedBundle, translationOf, writeBundle, codes, sha256, PRACTICE, ROOT_INDEX,
 } from './helpers.js';
 
 const CLI = fileURLToPath(new URL('../check-bundle', import.meta.url));
 const REAL_BUNDLE = fileURLToPath(new URL('../../bundle', import.meta.url));
+const REAL_TERMS = fileURLToPath(new URL('../../i18n/terms.yaml', import.meta.url));
 
 const check = (files, options) => checkBundle(writeBundle(files), options);
 
@@ -21,8 +23,8 @@ describe('a bundle that follows every rule', () => {
     assert.deepEqual(codes(check(translatedBundle())), []);
   });
 
-  test('when the repository bundle is checked, it reports no errors', () => {
-    const result = checkBundle(REAL_BUNDLE);
+  test('when the repository bundle is checked against the repository glossary, it reports no errors', () => {
+    const result = checkBundle(REAL_BUNDLE, { terms: loadTerms(REAL_TERMS, 'i18n/terms.yaml') });
     assert.deepEqual(result.findings.filter((f) => f.severity === 'error'), []);
   });
 });

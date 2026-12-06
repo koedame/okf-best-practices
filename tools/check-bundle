@@ -3,31 +3,52 @@ import { existsSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkBundle } from './lib/check.js';
+import { loadTerms } from './lib/terms.js';
 
-const USAGE = `Usage: check-bundle [--json] [--strict-translations] [<bundle dir>]
+const USAGE = `Usage: check-bundle [--json] [--strict-translations] [--terms <glossary>] [<bundle dir>]
 
 Checks every language directory under the bundle directory (default: ../bundle).
+Translations are also checked against the glossary (default: ../i18n/terms.yaml):
+a word it lists under "avoid" is an error, a spelling it lists under "variants" is a warning.
 Prints one line per finding: <severity> <code> <path>: <message>
 Exit status: 0 = no errors, 1 = errors found, 2 = bad usage.
 Stale or missing translations are warnings unless --strict-translations is given.`;
 
+const DEFAULT_TERMS = fileURLToPath(new URL('../i18n/terms.yaml', import.meta.url));
+const usage = (message) => {
+  console.error(message ? `${message}\n${USAGE}` : USAGE);
+  process.exit(message ? 2 : 0);
+};
+
+const flags = new Set();
+const positional = [];
+let termsFile = null;
 const args = process.argv.slice(2);
-const flags = new Set(args.filter((a) => a.startsWith('--')));
-const known = new Set(['--json', '--strict-translations', '--help']);
-const positional = args.filter((a) => !a.startsWith('--'));
-const unknown = [...flags].filter((f) => !known.has(f));
-if (flags.has('--help') || unknown.length || positional.length > 1) {
-  console.error(unknown.length ? `Unknown option: ${unknown.join(', ')}\n${USAGE}` : USAGE);
-  process.exit(flags.has('--help') ? 0 : 2);
+for (let i = 0; i < args.length; i += 1) {
+  const arg = args[i];
+  if (arg === '--terms') {
+    termsFile = args[++i];
+    if (!termsFile) usage('--terms needs a file.');
+  } else if (['--json', '--strict-translations'].includes(arg)) flags.add(arg);
+  else if (arg === '--help') usage();
+  else if (arg.startsWith('--')) usage(`Unknown option: ${arg}`);
+  else positional.push(arg);
 }
+if (positional.length > 1) usage('Give at most one bundle directory.');
 
 const root = resolve(positional[0] ?? fileURLToPath(new URL('../bundle', import.meta.url)));
 if (!existsSync(root) || !statSync(root).isDirectory()) {
   console.error(`Not a directory: ${root}`);
   process.exit(2);
 }
+const termsPath = resolve(termsFile ?? DEFAULT_TERMS);
+if (!existsSync(termsPath)) {
+  console.error(`Glossary not found: ${termsPath}`);
+  process.exit(2);
+}
+const terms = loadTerms(termsPath, termsFile ?? 'i18n/terms.yaml');
 
-const result = checkBundle(root, { strictTranslations: flags.has('--strict-translations') });
+const result = checkBundle(root, { strictTranslations: flags.has('--strict-translations'), terms });
 const { errors, warnings } = result.summary;
 
 if (flags.has('--json')) {
