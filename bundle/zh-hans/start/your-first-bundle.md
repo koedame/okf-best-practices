@@ -13,7 +13,7 @@ x-okfbp-source-sha256: "4ac560c619731453d1b6f51451b6391593231d638be297ac1018fe34
 
 把一个你已经在维护的目录变成 [bundle](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)：一个根 `index.md`，每个页面三个 frontmatter 键，每个页面在 index 中占一行。同时采用五条规则。我们一开始就采用了其中大部分，而后来才补上的那一条，让我们付出了一次重写的代价。
 
-本页的 evidence level 是 `experienced`。这些步骤和规则来自我们把约 360 个页面和约 1,000 张参考卡片迁移到 OKF v0.3 的过程。我们没有为从零开始的第一个 bundle 计过时，所以本页不给出时长。
+本页的证据等级是 `experienced`。这些步骤和规则来自我们把约 360 个页面和约 1,000 张参考卡片迁移到 OKF v0.3 的过程。我们没有为从零开始的第一个 bundle 计过时，所以本页不给出时长。
 
 ![第一个 bundle 是一个带根 index 的目录，每个页面三个键、在 index 中一行，由验证器和你自己的检查工具检查。](first-bundle-steps.svg)
 
@@ -64,9 +64,9 @@ description: The accounts, shadowing sessions and reading a new support engineer
 
 每个条目是 `* [Title](url) - description`，并且应当带上该概念的 `description` (OKF v0.3 §8)。较低层的 `index.md` 文件没有 frontmatter (OKF v0.3 §8)。把较大的一组页面拆成它自己的低层 index，不要让根 index 无限增长。见 [index 会增长](../index-and-log/indexes-grow.md)。
 
-## 步骤 5：开始写 log
+## 步骤 5：开始写更新日志
 
-`log.md` 使用带日期的标题，最新的在前，没有 frontmatter (OKF v0.3 §9)。在改变 bundle 结构的同一次变更里，写下一行。见[在同一次变更中写 log](../index-and-log/write-the-log-in-the-same-change.md)。
+`log.md` 使用带日期的标题，最新的在前，没有 frontmatter (OKF v0.3 §9)。在改变 bundle 结构的同一次变更里，写下一行。见[在同一次变更中写更新日志](../index-and-log/write-the-log-in-the-same-change.md)。
 
 ```markdown
 ## YYYY-MM-DD
@@ -76,15 +76,15 @@ description: The accounts, shadowing sessions and reading a new support engineer
 
 ## 步骤 6：检查
 
-运行规范仓库中发布的验证器，然后运行你自己规则的检查。验证器确认符合性，但它不知道你的规则。见[官方验证器是底线](../checks/the-official-validator-is-a-floor.md)。
+运行规范仓库中发布的验证器，然后运行你自己规则的检查。验证器确认符合性，但它不知道你的规则。见[通过官方验证器只是起点](../checks/the-official-validator-is-a-floor.md)。
 
 ## 第一天就采用的五条规则
 
-1. **要求有 `type`、`title` 和 `description`。** 规范只要求 `type` (OKF v0.3 §4.1)。没有另外两个，index 就没有可展示的内容。见[要求三个键](../frontmatter/require-three-keys.md)。
-2. **把 type 词表固定在一张小表里。** type 没有中央注册 (OKF v0.3 §4.1)，所以由你来决定。修改这张表和检查工具要在同一次变更里完成。从模板复制的页面可能保留模板的 type，所以要检查这一点。见[固定 type 词表](../frontmatter/fix-the-type-vocabulary.md)和[遗留的模板 type](../frontmatter/template-type-left-behind.md)。
-3. **每个概念都能从某个 index 到达，并且检查会打印出缺少的那一行。** 见[每个概念都能从 index 到达](../index-and-log/every-concept-reachable-from-an-index.md)。
-4. **现在就选定你的扩展前缀。** 规范要求使用 `x-<producer>-<name>` (OKF v0.3 §4.1)。我们后来给自己的前缀改了名，为此重写了 17 个页面和读取它们的代码。见[尽早选定前缀](../extensions/choose-your-prefix-early.md)。
-5. **用检查来强制执行规则，而不是靠一条书面规定。** 在测试中运行它，也在变更合并之前运行它。书面规定不会每次都被读到。见[用检查来强制执行，而不是靠文字规定](../checks/enforce-with-checks-not-prose.md)。
+1. **要求有 `type`、`title` 和 `description`**。规范只要求 `type` (OKF v0.3 §4.1)。没有另外两个，index 就没有可展示的内容。见[要求三个键](../frontmatter/require-three-keys.md)。
+2. **把 type 词表固定在一张小表里**。type 没有中央注册 (OKF v0.3 §4.1)，所以由你来决定。修改这张表和检查工具要在同一次变更里完成。从模板复制的页面可能保留模板的 type，所以要检查这一点。见[固定 type 词表](../frontmatter/fix-the-type-vocabulary.md)和[遗留的模板 type](../frontmatter/template-type-left-behind.md)。
+3. **每个概念都能从某个 index 到达，并且检查会打印出缺少的那一行**。见[每个概念都能从 index 到达](../index-and-log/every-concept-reachable-from-an-index.md)。
+4. **现在就选定你的扩展前缀**。规范要求使用 `x-<producer>-<name>` (OKF v0.3 §4.1)。我们后来给自己的前缀改了名，为此重写了 17 个页面和读取它们的代码。见[尽早选定前缀](../extensions/choose-your-prefix-early.md)。
+5. **用检查来强制执行规则，而不是靠一条书面规定**。在测试中运行它，也在变更合并之前运行它。书面规定不会每次都被读到。见[用检查来强制执行，而不是靠文字规定](../checks/enforce-with-checks-not-prose.md)。
 
 检查工具的规则文件可以小到这样：
 
@@ -109,4 +109,4 @@ onboarding/escalation.md: not reachable from any index
 
 ## 我们怎么知道
 
-本页的 evidence level 是 `experienced`。规则 1、3 和 5 是我们决定采用 OKF 时的一部分，并贯穿了整个迁移过程。index 检查会打印要添加的那一行，因为编写页面的智能体忘了写 index 条目，还把路径写错了。规则 4 是我们实际付过代价的一条：我们在前缀已经投入使用之后才给它改名，这次改名涉及 17 个页面和读取它们的代码。我们没有测量过第一个 bundle 需要多长时间。
+本页的证据等级是 `experienced`。规则 1、3 和 5 是我们决定采用 OKF 时的一部分，并贯穿了整个迁移过程。index 检查会打印要添加的那一行，因为编写页面的智能体忘了写 index 条目，还把路径写错了。规则 4 是我们实际付过代价的一条：我们在前缀已经投入使用之后才给它改名，这次改名涉及 17 个页面和读取它们的代码。我们没有测量过第一个 bundle 需要多长时间。

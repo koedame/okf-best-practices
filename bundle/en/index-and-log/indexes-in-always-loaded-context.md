@@ -3,7 +3,7 @@ type: Pitfall
 title: Keep indexes out of always-loaded context
 description: Files an agent loads on every call are paid for on every call. In a trial, putting those files into OKF shape with indexes raised them from about 65 KB to about 90 KB, past our 65 KB limit, so we kept them outside the bundle and put no index there.
 tags: [index, agents, context]
-x-okfbp-evidence: anticipated
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -61,4 +61,4 @@ A long index in a bundle has a related cost when an agent opens it often: see [i
 
 ## How we know
 
-This is anticipated. We measured the sizes once, on a trial branch, by summing the bytes of the always-loaded files under each setup. We never ran the OKF setup in daily use, because we excluded the directory before adopting the format. We did not measure the effect of the extra text on the agent's answers or cost per task; the limit itself is the only yardstick we applied.
+Measured, once, on a trial branch, by summing the bytes of the always-loaded files under each setup. We never ran the OKF setup in daily use, because we excluded the directory before adopting the format. We did not measure the effect of the extra text on the agent's answers or cost per task; the limit itself is the only yardstick we applied.

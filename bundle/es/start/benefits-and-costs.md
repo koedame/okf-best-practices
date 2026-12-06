@@ -1,7 +1,7 @@
 ---
 type: Concept
 title: OKF nos dio una forma única y un índice legible, no mejor detección ni mejores respuestas
-description: Pasar nuestra documentación a OKF dio a cada página una misma forma y permitió usar el índice como tabla de consulta. No mejoró la detección de contenido desactualizado ni la precisión de las respuestas de un LLM en nuestras pruebas, y costó una línea de índice por página, un checker y una migración página por página.
+description: Pasar nuestra documentación a OKF dio a cada página una misma forma y permitió usar el índice como tabla de consulta. No mejoró la detección de contenido desactualizado ni la exactitud de las respuestas de un LLM en nuestras pruebas, y costó una línea de índice por página, un checker y una migración página por página.
 tags: [adoption, costs, evidence]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "f6ccd38f5aa7d949225438b68c01cc913b9383d9ffa909aad9e88c56
 
 # OKF nos dio una forma única y un índice legible, no mejor detección ni mejores respuestas
 
-Lo que obtuvimos de OKF fue una forma uniforme y un índice que dice qué existe. Lo que no obtuvimos fue una mejor detección de páginas desactualizadas ni respuestas más correctas de un agente LLM. Los costes fueron pequeños por página y reales en conjunto.
+Lo que obtuvimos de OKF fue una forma uniforme y un índice que dice qué existe. Lo que no obtuvimos fue una mejor detección de páginas desactualizadas ni respuestas más correctas de un agente LLM. Los costos fueron pequeños por página y reales en conjunto.
 
 Esto es `experienced`: le ocurrió a un equipo pequeño con unos 3000 archivos Markdown repartidos en varios [bundles](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md). Algunas partes se midieron, y esas cifras se dan con lo que se contó y con qué tamaño. Las cifras de otros equipos pueden diferir.
 
@@ -28,7 +28,7 @@ Primero medimos si pasar a la forma de OKF (tipos, enlaces y archivos de índice
 ## Qué no ganamos
 
 - **Detección de páginas desactualizadas.** Añadir hashes de las fuentes al frontmatter de unas 220 páginas produjo los mismos candidatos que ya nos daba el historial de git. Véase [El contenido desactualizado según el historial](../staleness/staleness-from-history.md). Tratar los enlaces entre páginas como dependencias multiplicó las advertencias unas 14 veces y subió la recuperación (recall) 2,6 puntos, del 54,2 % al 56,8 %. Véase [Los enlaces no son dependencias](../links/links-are-not-dependencies.md).
-- **Precisión de las respuestas.** Hicimos 24 preguntas a un agente LLM sobre tres versiones de la documentación: tal como estaba, con hashes de las fuentes añadidos y en forma de OKF. Las tres versiones obtuvieron 23 de 24. Las llamadas a herramientas fueron 16, 20 y 20, y los tokens fueron unos 117 000, 111 000 y 122 000, de modo que la forma de OKF fue la que más usó. Fue una sola ejecución, y cada pregunta pedía un dato que una palabra distintiva podía encontrar con grep. Véase [Poner los documentos en forma de OKF no mejoró la precisión del agente](../agents/structure-did-not-raise-accuracy.md) y [OKF y la búsqueda](../compare/okf-and-search.md).
+- **Exactitud de las respuestas.** Hicimos 24 preguntas a un agente LLM sobre tres versiones de la documentación: tal como estaba, con hashes de las fuentes añadidos y en forma de OKF. Las tres versiones obtuvieron 23 de 24. Las llamadas a herramientas fueron 16, 20 y 20, y los tokens fueron unos 117 000, 111 000 y 122 000, de modo que la forma de OKF fue la que más usó. Fue una sola ejecución, y cada pregunta pedía un dato que una palabra distintiva podía encontrar con grep. Véase [La estructura no mejoró la exactitud](../agents/structure-did-not-raise-accuracy.md) y [OKF y la búsqueda](../compare/okf-and-search.md).
 
 ## Qué costó
 
@@ -42,8 +42,8 @@ Primero medimos si pasar a la forma de OKF (tipos, enlaces y archivos de índice
 | | Lo que observamos |
 |---|---|
 | Ganancia | Una forma única para cada página; un índice que funciona como tabla de consulta; archivos que las herramientas ajenas pueden leer |
-| Sin ganancia | Mejor detección de páginas desactualizadas; mejor precisión de las respuestas del LLM; menos tokens |
-| Coste | Una línea de índice por página; un checker que hay que mantener; una migración página por página; efectos secundarios en las exportaciones; una especificación que todavía cambia |
+| Sin ganancia | Mejor detección de páginas desactualizadas; mejor exactitud de las respuestas del LLM; menos tokens |
+| Costo | Una línea de índice por página; un checker que hay que mantener; una migración página por página; efectos secundarios en las exportaciones; una especificación que todavía cambia |
 
 ## Cuándo compensa el intercambio
 

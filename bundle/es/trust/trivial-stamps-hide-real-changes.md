@@ -29,7 +29,7 @@ Por eso cambiamos el sello trivial: ahora también adelanta los enlaces descende
 
 El efecto fue el que queríamos. En una pasada por los documentos de la propia herramienta, 13 se reformularon y se sellaron como triviales, y 27 enlaces descendentes que estaban confirmados siguieron confirmados. En una pasada mayor sobre el mismo conjunto, los títulos, las descripciones y los párrafos iniciales de unos 100 documentos se reescribieron según una nueva regla de redacción y se sellaron como triviales, y se conservaron sus revisiones humanas.
 
-El costo es el problema que trata esta página. La detección se hizo más estrecha a propósito. Una edición que cambia el significado pero se sella como trivial ahora no llega a nadie: la revisión humana sigue vigente, y los documentos descendentes que dependen de ella nunca reciben la petición de volver a leerla.
+El costo es la trampa que trata esta página. La detección se hizo más estrecha a propósito. Una edición que cambia el significado pero se sella como trivial ahora no llega a nadie: la revisión humana sigue vigente, y los documentos descendentes que dependen de ella nunca reciben la petición de volver a leerla.
 
 ## Qué hicimos
 
@@ -55,4 +55,4 @@ Un revisor puede leer estas diferencias y comprobar cada afirmación de «solo c
 
 ## Cómo lo sabemos
 
-`anticipated`. La tarea de volver a comprobar tras cada reformulación nos ocurrió y es lo que condujo al cambio. Las cifras anteriores (13 documentos y 27 enlaces, unos 100 documentos) salen de los registros de la propia herramienta de esas pasadas. El abuso que se describe aquí es el riesgo que aceptamos a cambio, y construimos la auditoría para él. No tenemos un recuento de cambios de significado que se colaran por un sello trivial.
+`anticipated`. Las comprobaciones repetidas tras cada reformulación las sufrimos nosotros, y son lo que condujo al cambio. Las cifras anteriores (13 documentos y 27 enlaces, unos 100 documentos) salen de los registros de la propia herramienta de esas pasadas. El abuso que se describe aquí es el riesgo que aceptamos a cambio, y construimos la auditoría para él. No tenemos un recuento de cambios de significado que se colaran por un sello trivial.

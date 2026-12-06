@@ -51,6 +51,8 @@ languages:
         source: https://download.microsoft.com/download/4/3/1/431d9836-40dc-4f2b-aafc-def5c7b5d0f3/spa-neu-StyleGuide.pdf
       - rule: "Introduce a not-widely-known acronym once with the Spanish full name followed by the acronym in parentheses, then use the acronym alone."
         source: https://download.microsoft.com/download/4/3/1/431d9836-40dc-4f2b-aafc-def5c7b5d0f3/spa-neu-StyleGuide.pdf
+      - rule: "Numbers: decimal comma (54,2), a space before the percent sign (54,2 %), no separator in four-digit numbers (2458), and a non-breaking space every three digits from five digits up (12 000); never a point or comma between thousands. The Academies' Ortografía also accepts the decimal point and prefers it for unification; this guide keeps the comma so that every page reads the same."
+        source: https://www.wikilengua.org/index.php/N%C3%BAmero
   ko:
     name: Korean
     matching: korean
@@ -398,10 +400,10 @@ terms:
         - https://learn.microsoft.com/zh-cn/azure/devops/boards/queries/link-type-reference
     es:
       use: "enlace"
-      variants: ["vínculo", "hipervínculo"]
+      variants: ["hipervínculo"]
       sources:
         - https://developer.mozilla.org/es/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax
-      note: "MDN es uses 'enlace' (GitHub Docs es too); Microsoft Learn also uses 'vínculo'. Pick enlace and do not mix."
+      note: "MDN es uses 'enlace' (GitHub Docs es too); Microsoft Learn also uses 'vínculo'. Pick enlace and do not mix. 'vínculo' is not listed as a variant because it is also the ordinary word for a tie or relation (a page tied to a source), and flagging it pushed translators into awkward rewordings."
     ko:
       use: "링크"
       sources:
@@ -602,9 +604,11 @@ terms:
         - https://learn.microsoft.com/ja-jp/azure/event-hubs/event-hubs-about
       note: "Microsoft Learn renders 'tier' as レベル (価格レベル for pricing tier). 信頼レベル is composed from that; the phrase itself is not attested."
     zh-hans:
-      use: "trust tier"
-      sources: []
-      note: "Could not be verified; guide-specific term. The three values (unverified, machine-confirmed, human-reviewed) stay in English."
+      use: "信任层级"
+      variants: ["trust tier"]
+      sources:
+        - https://learn.microsoft.com/zh-cn/azure/storage/blobs/access-tiers-overview
+      note: "Composed, not attested as one phrase: Microsoft Learn renders tier as 层级 or 层 (访问层级, 在线层级). The English 'trust tier' reads awkwardly inside Chinese sentences. The three values (unverified, machine-confirmed, human-reviewed) stay in English."
     es:
       use: "nivel de confianza"
       sources:
@@ -672,11 +676,11 @@ terms:
         - https://waic.jp/docs/WCAG21/
       note: "WCAG's Japanese translation says 規定 for what is required for conformance and 参考情報 for informative; write 規定のセクション, not an adjective form."
     zh-hans:
-      use: "规范的"
-      variants: ["规范性"]
+      use: "规范性"
       sources:
+        - https://www.w3.org/Translations/WCAG21-zh/
         - https://www.w3.org/2025/10/legacy-cn-website/glossary-sc.html
-      note: "The W3C glossary lists 规范的 for normative (Simplified) and 規範性的 (Traditional); pick one form and do not mix."
+      note: "The WCAG 2.1 Chinese translation heads its glossary entry 规范性 and says 主要内容是规范性的. 规范的 is not listed as a variant: it is also the possessive 'the specification's' (规范的文本), and next to 规范 it reads 规范是规范的. Rephrasing as 具有规范效力 is fine."
     es:
       use: "normativo"
       sources:
@@ -865,13 +869,17 @@ terms:
         - https://ja.wikipedia.org/wiki/エビデンスレベル
       note: "Established term from evidence-based medicine, which Wikipedia ja uses for how strong the footing of a claim is. Only Wikipedia was found."
     zh-hans:
-      use: "evidence level"
-      sources: []
-      note: "Guide-specific scale; no Chinese primary source verified (证据等级 is the medical term but was not fetched)."
+      use: "证据等级"
+      variants: ["evidence level"]
+      sources:
+        - https://zh.wikipedia.org/zh-cn/循证医学
+      note: "Established term from evidence-based medicine; the Chinese Wikipedia article says 证据等级 for how strong the footing of a finding is (only Wikipedia was fetched). The level names (measured, experienced, ...) stay in English: 证据等级是 `measured`."
     es:
-      use: "evidence level"
-      sources: []
-      note: "Kept in English: the evidence level names are frontmatter values, so the term is used with them in English."
+      use: "nivel de evidencia"
+      variants: ["evidence level", "evidence levels"]
+      sources:
+        - https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/CHL-RH-54-01-GUIDELINE-2015-esp-GUIA-PARA-EL-ESTUDIO-Y-TRATAMIENTO-DE-LA-INFERTILIDAD-2015.pdf
+      note: "Spanish-language guidelines grade findings by 'niveles de evidencia' (the cited Chilean ministry guideline first sets the levels of evidence, then the grade of a recommendation). Only the level names (measured, experienced...) are frontmatter values and stay in English, in backticks: nivel de evidencia `measured`."
     ko:
       use: "evidence level"
       sources: []
@@ -1197,6 +1205,7 @@ terms:
     ja:
       use: "Wiki"
       variants: ["ウィキ"]
+      allow: ["ウィキリンク"]
       sources:
         - https://docs.github.com/ja/communities/documenting-your-project-with-wikis/about-wikis
       note: "GitHub's Japanese docs mix ウィキ in titles and Wiki in text (Wiki と呼ばれるドキュメント); kept as Wiki for consistency with Markdown and YAML."
@@ -1254,7 +1263,7 @@ terms:
     es:
       use: "checker"
       sources: []
-      note: "Second pass found no verified Spanish noun. Candidates (unverified): 'verificador', 'comprobador'; Microsoft Learn es uses the verb 'comprobar'."
+      note: "Second pass found no verified Spanish noun. Candidates (unverified): 'verificador', 'comprobador'; Microsoft Learn es uses the verb 'comprobar'. The Python documentation in Spanish (docs.python.org/es/3/library/typing.html) also keeps 'type checkers' in English in running text, so the English noun stays. Masculine, no plural -s: el checker, los checker."
     ko:
       use: "검사 도구"
       sources:
@@ -1430,9 +1439,11 @@ terms:
   - en: "ground truth"
     meaning: "The set of correct answers a measurement is scored against."
     ja:
-      use: "ground truth"
-      sources: []
-      note: "Could not be verified in a fetched Japanese source. Candidates for the translator to confirm: 正解データ or グラウンドトゥルース."
+      use: "正解データ"
+      variants: ["グラウンドトゥルース"]
+      sources:
+        - https://e-words.jp/w/%E3%82%B0%E3%83%A9%E3%82%A6%E3%83%B3%E3%83%89%E3%83%88%E3%82%A5%E3%83%AB%E3%83%BC%E3%82%B9.html
+      note: "e-Words defines グラウンドトゥルース as the 正解 data used to train and score a model, and its text uses 正解データ. Japanese practitioners write 正解データ in prose; the katakana form is listed as a variant."
     zh-hans:
       use: "基准真相"
       avoid: ["地面实况"]
@@ -1693,11 +1704,10 @@ terms:
       note: "Same word for noun and verb."
     es:
       use: "commit"
-      variants: ["confirmación"]
       sources:
         - https://git-scm.com/book/es/v2/Fundamentos-de-Git-Etiquetado
         - https://docs.github.com/es/get-started/using-git/about-git
-      note: "Masculine (el commit, hacer un commit). GitHub Docs es and the Git Book translate as 'confirmación'/'confirmar' but the Git Book also writes _commit_ in prose; practitioners say commit. Do not mix with confirmación."
+      note: "Masculine (el commit, hacer un commit). GitHub Docs es and the Git Book translate as 'confirmación'/'confirmar' but the Git Book also writes _commit_ in prose; practitioners say commit, so write commit for the Git object. 'confirmación' is not listed as a variant: it is the ordinary Spanish word for confirmation (human confirmation, a person confirming a page), and flagging it made translators replace it with less natural words."
     ko:
       use: "커밋"
       sources:
@@ -2073,7 +2083,7 @@ terms:
       sources:
         - https://vitepress.dev/ja/guide/frontmatter
         - https://docs.astro.build/ja/guides/markdown-content/
-      note: "Kept in English; written as Markdownファイル with no space."
+      note: "Kept in English. The cited docs write Markdownファイル with no space, but this guide's style puts a half-width space between Japanese and Latin text: Markdown ファイル."
     zh-hans:
       use: "Markdown"
       sources:
@@ -2099,7 +2109,7 @@ terms:
       sources:
         - https://vitepress.dev/ja/guide/frontmatter
         - https://platform.claude.com/docs/ja/agents-and-tools/agent-skills/overview
-      note: "Kept in English; written as YAMLフロントマター with no space."
+      note: "Kept in English. The cited docs write YAMLフロントマター with no space; this guide's style puts a half-width space between Japanese and Latin text (YAML の frontmatter)."
     zh-hans:
       use: "YAML"
       sources:
@@ -2137,3 +2147,362 @@ terms:
       sources:
         - https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Statements/export
       note: "MDN: '내보내기에는 두 종류...'. For the verb: 내보내다 (e.g. '다른 도구로 내보냅니다')."
+  - en: "cost"
+    meaning: "What adopting or keeping a practice takes: time, lines, code or attention."
+    ja:
+      use: "cost"
+      note: "Not yet verified for this language; the English term is kept."
+    zh-hans:
+      use: "代价"
+      sources:
+        - https://docs.python.org/zh-cn/3/library/functools.html
+      note: "The Python zh-cn docs say 以……为代价 for what a choice gives up. Headings use 代价，以及何时不要这样做. 成本 is also natural for an amount (成本很低) and is not flagged."
+    es:
+      use: "costo"
+      variants: ["coste", "costes"]
+      sources:
+        - https://learn.microsoft.com/es-mx/azure/cost-management-billing/costs/quick-acm-cost-analysis
+      note: "Microsoft Learn es (Análisis de costos) writes costo/costos; it is the form used across Latin America and is also accepted in Spain, while coste is mostly peninsular. Keeps the region-neutral voice."
+    ko:
+      use: "cost"
+      note: "Not yet verified for this language; the English term is kept."
+  - en: "test"
+    meaning: "An automated check in code that runs a piece of software and fails when it does not behave as expected; a test suite is a set of them."
+    ja:
+      use: "test"
+      note: "Not yet verified for this language; the English term is kept."
+    zh-hans:
+      use: "测试"
+      sources:
+        - https://docs.python.org/zh-cn/3/library/unittest.html
+      note: "The Python zh-cn unittest page writes 测试, 单元测试 and 测试套件 (test suite)."
+    es:
+      use: "prueba"
+      variants: ["test", "tests"]
+      sources:
+        - https://docs.python.org/es/3/library/unittest.html
+        - https://learn.microsoft.com/es-es/dotnet/core/testing/
+      note: "Feminine (la prueba). The Python es docs and Microsoft Learn es write prueba, pruebas unitarias, conjunto de pruebas (test suite) and ejecutor de pruebas (test runner); prueba de extremo a extremo for end-to-end. The English test is listed as a variant so one word is used."
+    ko:
+      use: "test"
+      note: "Not yet verified for this language; the English term is kept."
+  - en: "downstream"
+    meaning: "Of a document or component that depends on another one; a change upstream asks the downstream side to be checked again."
+    ja:
+      use: "downstream"
+      note: "Not yet verified for this language; the English term is kept."
+    zh-hans:
+      use: "下游"
+      sources:
+        - https://learn.microsoft.com/zh-cn/azure/devops/pipelines/process/pipeline-triggers
+      note: "Microsoft Learn zh-cn: 当上游组件（例如库）发生更改时，必须重新生成和重新验证下游依赖项."
+    es:
+      use: "descendente"
+      sources:
+        - https://learn.microsoft.com/es-es/azure/cosmos-db/nosql/migrate-hbase-to-cosmos-db
+        - https://learn.microsoft.com/es-es/azure/databricks/jobs/monitor
+      note: "Microsoft Learn writes 'dependencias ascendentes y descendentes' and 'tablas ascendentes y descendentes' for components that depend on one another. Used as an adjective: los documentos descendentes, una página descendente."
+    ko:
+      use: "다운스트림"
+      variants: ["하류"]
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/devops/pipelines/process/pipeline-triggers
+      note: "Microsoft Learn writes 업스트림 구성 요소 ... 다운스트림 종속성 for components that depend on one another. The literal 하류 was used in early translations and is listed as a variant so one word is used."
+  - en: "upstream"
+    meaning: "Of a document or component that others depend on; the side a downstream link points to."
+    ja:
+      use: "upstream"
+      note: "Not yet verified for this language; the English term is kept."
+    zh-hans:
+      use: "上游"
+      sources:
+        - https://learn.microsoft.com/zh-cn/azure/devops/pipelines/process/pipeline-triggers
+      note: "Paired with 下游 on the same Microsoft Learn page (上游组件 ... 下游依赖项)."
+    es:
+      use: "ascendente"
+      sources:
+        - https://learn.microsoft.com/es-es/azure/devops/pipelines/process/pipeline-triggers
+        - https://learn.microsoft.com/es-es/azure/cosmos-db/nosql/migrate-hbase-to-cosmos-db
+      note: "Microsoft Learn writes 'cuando cambia un componente ascendente' and 'dependencias ascendentes y descendentes'. Paired with 'descendente' (see that entry)."
+    ko:
+      use: "업스트림"
+      variants: ["상류"]
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/devops/pipelines/process/pipeline-triggers
+      note: "Paired with 다운스트림 (see that entry). The literal 상류 is listed as a variant."
+  - en: "how-to page"
+    meaning: "A page that gives the steps for one task, as opposed to a decision record, a reference or an overview."
+    ja:
+      use: "ハウツーのページ"
+      sources:
+        - https://thinkit.co.jp/article/38111
+      note: "Japanese writing on documentation types calls a how-to guide ハウツーガイド; this guide writes ハウツーのページ for one page. The type value How-to stays in English."
+    zh-hans:
+      use: "操作指南页面"
+      sources:
+        - https://learn.microsoft.com/zh-cn/azure/azure-functions/
+      note: "Microsoft Learn zh-cn labels its How-to guides 操作指南, beside 概述, 概念, 快速入门, 教程 and 参考. 操作指南 alone is fine for a set of them; the type value How-to stays in English."
+    es:
+      use: "how-to page"
+      note: "Not yet verified for this language; the English term is kept."
+    ko:
+      use: "방법 가이드"
+      variants: ["사용법 페이지", "방법 안내 페이지"]
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/azure-functions/
+      note: "Microsoft Learn ko labels its How-to guides 방법 가이드, beside 개요, 개념, 빠른 시작, 자습서 and 참조. Write 방법 가이드 for one page or a set of them; the type value How-to stays in English."
+  - en: "stamp"
+    meaning: "To record, with a tool command, that a page was edited or re-read: the tool stores the current fingerprint and, for a substantive edit, moves generated.at. A trivial stamp keeps generated.at."
+    ja:
+      use: "stamp"
+      note: "Not yet verified for this language; the English term is kept."
+    zh-hans:
+      use: "stamp"
+      variants: ["戳记"]
+      sources:
+        - https://docs.python.org/zh-cn/3/library/datetime.html
+        - https://docs.python.org/zh-tw/3/library/datetime.html
+      note: "Kept in English, as the name of the tool command. 戳记 reads as Taiwan usage: the zh-tw Python page writes 時間戳記, while the zh-cn page writes only 时间戳 and never 戳记. No mainland source names this action."
+    es:
+      use: "stamp"
+      note: "Not yet verified for this language; the English term is kept."
+    ko:
+      use: "stamp"
+      note: "Not yet verified for this language; the English term is kept."
+  - en: "type vocabulary"
+    meaning: "The fixed list of type values a team allows in its bundle."
+    ja:
+      use: "type vocabulary"
+      note: "Not yet verified for this language; the English term is kept."
+    zh-hans:
+      use: "type 词表"
+      variants: ["type 词汇表", "类型词汇表"]
+      sources:
+        - https://zh.wikipedia.org/wiki/受控词表
+      note: "Chinese Wikipedia names a controlled vocabulary 受控词表, so 词表 is the established word for a fixed list of allowed terms. type stays in English because it is the frontmatter key."
+    es:
+      use: "type vocabulary"
+      note: "Not yet verified for this language; the English term is kept."
+    ko:
+      use: "type vocabulary"
+      note: "Not yet verified for this language; the English term is kept."
+  - en: "pull request"
+    meaning: "A proposal on a code host to merge a set of changes into a branch, reviewed before it is merged."
+    ja:
+      use: "プルリクエスト"
+      sources:
+        - https://backlog.com/ja/enterprise-help/userguide/userguide1969/
+      note: "Written in katakana in Japanese tool documentation. Practitioners also say PR."
+    zh-hans:
+      use: "拉取请求"
+      sources:
+        - https://docs.github.com/zh/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests
+      note: "GitHub Docs zh: 拉取请求是将代码更改合并到项目中的建议. Practitioners also say PR."
+    es:
+      use: "pull request"
+      note: "Not yet verified for this language; the English term is kept."
+    ko:
+      use: "pull request"
+      note: "Not yet verified for this language; the English term is kept."
+  - en: "rebase"
+    meaning: "To replay a branch's commits on top of another commit, as git rebase does."
+    ja:
+      use: "rebase"
+      note: "Not yet verified for this language; the English term is kept."
+    zh-hans:
+      use: "变基"
+      sources:
+        - https://git-scm.com/book/zh/v2/Git-分支-变基
+      note: "The Chinese Git book: 在 Git 中，这种操作就叫做 变基（rebase）. The command itself stays in English in code."
+    es:
+      use: "rebase"
+      note: "Not yet verified for this language; the English term is kept."
+    ko:
+      use: "rebase"
+      note: "Not yet verified for this language; the English term is kept."
+  - en: "main branch"
+    meaning: "The branch that changes are merged into and released from."
+    ja:
+      use: "main branch"
+      note: "Not yet verified for this language; the English term is kept."
+    zh-hans:
+      use: "主分支"
+      sources:
+        - https://git-scm.com/book/zh/v2/Git-分支-变基
+      note: "The Chinese Git book writes 将 client 中的修改合并到主分支并发布. The branch name main stays in English in code."
+    es:
+      use: "main branch"
+      note: "Not yet verified for this language; the English term is kept."
+    ko:
+      use: "main branch"
+      note: "Not yet verified for this language; the English term is kept."
+  - en: "test suite"
+    meaning: "The whole set of automated tests that a project runs together."
+    ja:
+      use: "テストスイート"
+      sources:
+        - https://docs.python.org/ja/3/library/unittest.html
+      note: "The Japanese Python docs say テストスイート (test suite) for a collection of test cases."
+    zh-hans:
+      use: "测试套件"
+      sources:
+        - https://docs.python.org/zh-cn/3/library/unittest.html
+        - https://learn.microsoft.com/zh-cn/dotnet/core/testing/unit-testing-best-practices
+      note: "Python's unittest docs and Microsoft Learn zh-cn both say 测试套件."
+    es:
+      use: "test suite"
+      note: "Not yet verified for this language; the English term is kept."
+    ko:
+      use: "test suite"
+      note: "Not yet verified for this language; the English term is kept."
+  - en: "tool call"
+    meaning: "One request from a language model to run a tool, such as reading a file or running a command."
+    ja:
+      use: "ツール呼び出し"
+      sources:
+        - https://platform.claude.com/docs/ja/agents-and-tools/tool-use/overview
+      note: "The Japanese tool-use documentation of a model provider says ツール呼び出し (並列ツール呼び出し)."
+    zh-hans:
+      use: "工具调用"
+      sources:
+        - https://platform.claude.com/docs/zh-CN/agents-and-tools/tool-use/overview
+      note: "The Chinese tool-use documentation of a model provider says 工具调用 (并行工具调用)."
+    es:
+      use: "tool call"
+      note: "Not yet verified for this language; the English term is kept."
+    ko:
+      use: "tool call"
+      note: "Not yet verified for this language; the English term is kept."
+  - en: "issue"
+    meaning: "One item in an issue tracker: a bug, a task or a request, with its own number and discussion."
+    ja:
+      use: "課題"
+      variants: ["イシュー"]
+      sources:
+        - https://backlog.com/ja/enterprise-help/userguide/userguide1969/
+      note: "Japanese issue-tracking tools call an issue 課題. GitHub's own Japanese UI keeps Issue as a product term; this guide speaks of trackers in general and writes 課題."
+    zh-hans:
+      use: "issue"
+      note: "Not yet verified for this language; the English term is kept."
+    es:
+      use: "issue"
+      note: "Not yet verified for this language; the English term is kept."
+    ko:
+      use: "issue"
+      note: "Not yet verified for this language; the English term is kept."
+  - en: "issue tracker"
+    meaning: "A tool where a team files, assigns and closes issues."
+    ja:
+      use: "課題追跡ツール"
+      variants: ["課題管理ツール", "イシュートラッカー"]
+      sources:
+        - https://www.jetbrains.com/ja-jp/lp/tracking-tools-review-2019/
+      note: "Japanese survey material from a tool vendor writes 課題追跡ツール for issue trackers."
+    zh-hans:
+      use: "issue tracker"
+      note: "Not yet verified for this language; the English term is kept."
+    es:
+      use: "issue tracker"
+      note: "Not yet verified for this language; the English term is kept."
+    ko:
+      use: "issue tracker"
+      note: "Not yet verified for this language; the English term is kept."
+  - en: "traceability tool"
+    meaning: "A tool that links requirements, designs, tests and code, and reports where those links are missing or out of date."
+    ja:
+      use: "トレーサビリティツール"
+      variants: ["トレーサビリティのツール"]
+      sources:
+        - https://www.canon-its.co.jp/solution/industry/cross-industry/alm/reqtify
+      note: "Japanese product material writes トレーサビリティツール as one compound."
+    zh-hans:
+      use: "traceability tool"
+      note: "Not yet verified for this language; the English term is kept."
+    es:
+      use: "traceability tool"
+      note: "Not yet verified for this language; the English term is kept."
+    ko:
+      use: "traceability tool"
+      note: "Not yet verified for this language; the English term is kept."
+  - en: "ledger"
+    meaning: "An append-only record of events, kept so that later readers can see what happened and when."
+    ja:
+      use: "台帳"
+      sources:
+        - https://learn.microsoft.com/ja-jp/sql/relational-databases/security/ledger/ledger-overview
+      note: "Microsoft Learn ja renders the ledger feature as 台帳."
+    zh-hans:
+      use: "ledger"
+      note: "Not yet verified for this language; the English term is kept."
+    es:
+      use: "ledger"
+      note: "Not yet verified for this language; the English term is kept."
+    ko:
+      use: "ledger"
+      note: "Not yet verified for this language; the English term is kept."
+  - en: "linter"
+    meaning: "A tool that performs lint checks."
+    ja:
+      use: "リンター"
+      sources:
+        - https://typescriptbook.jp/tutorials/eslint
+      note: "The Japanese TypeScript book calls the tool リンター (see the lint entry). Long-vowel mark kept, as in ユーザー."
+    zh-hans:
+      use: "linter"
+      note: "Not yet verified for this language; the English term is kept."
+    es:
+      use: "linter"
+      note: "Not yet verified for this language; the English term is kept."
+    ko:
+      use: "linter"
+      note: "Not yet verified for this language; the English term is kept."
+  - en: "harness"
+    meaning: "The program around a language model that runs the agent loop: it gives the model its tools, runs them, and feeds the results back."
+    ja:
+      use: "harness"
+      note: "Not yet verified for this language; the English term is kept."
+    zh-hans:
+      use: "harness"
+      note: "Not yet verified for this language; the English term is kept."
+    es:
+      use: "harness"
+      note: "Not yet verified for this language; the English term is kept."
+    ko:
+      use: "하네스"
+      variants: ["하니스"]
+      sources:
+        - https://learn.microsoft.com/ko-kr/agent-framework/get-started/harness
+      note: "Microsoft Learn ko (Agent Framework) writes 하네스 for the agent harness. The spelling 하니스 appeared in early translations and is listed as a variant so one spelling is used."
+  - en: "percentage point"
+    meaning: "The arithmetic difference between two percentages, as in 54.2% to 56.8% being 2.6 points."
+    ja:
+      use: "percentage point"
+      note: "Not yet verified for this language; the English term is kept."
+    zh-hans:
+      use: "percentage point"
+      note: "Not yet verified for this language; the English term is kept."
+    es:
+      use: "percentage point"
+      note: "Not yet verified for this language; the English term is kept."
+    ko:
+      use: "%p"
+      variants: ["포인트"]
+      sources:
+        - https://ko.wikipedia.org/wiki/퍼센트포인트
+      note: "Korean writes the unit as %p after the number (2.6%p). A bare 포인트 is listed as a variant; the matcher does not flag it inside longer words such as 엔드포인트."
+  - en: "round trip"
+    meaning: "Reading data and writing it back unchanged, used as a test that a tool does not alter what it did not mean to change."
+    ja:
+      use: "round trip"
+      note: "Not yet verified for this language; the English term is kept."
+    zh-hans:
+      use: "round trip"
+      note: "Not yet verified for this language; the English term is kept."
+    es:
+      use: "round trip"
+      note: "Not yet verified for this language; the English term is kept."
+    ko:
+      use: "왕복"
+      sources:
+        - https://learn.microsoft.com/ko-kr/dotnet/standard/base-types/standard-date-and-time-format-strings
+      note: "Microsoft Learn ko names the round-trip format specifier 왕복 (왕복(\"O\", \"o\") 형식 지정자). Write 왕복 테스트 for a round-trip test and 왕복시키다 for the verb."

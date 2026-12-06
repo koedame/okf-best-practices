@@ -26,7 +26,7 @@ La especificación fija la forma de los archivos y lo que un consumidor debe tol
 - **Una clave obligatoria.** `type` es la única clave siempre obligatoria (OKF v0.3 §4.1).
 - **Resolución de rutas.** Las rutas con `/` se resuelven desde la raíz del bundle y las demás, desde el directorio del archivo (OKF v0.3 §6).
 - **Valores de estado.** `draft`, `stable` o `deprecated`; un valor desconocido no se trata como estable (OKF v0.3 §5.4).
-- **Niveles de confianza.** Se calculan solo a partir de eventos `verified` vigentes: sin verificar, confirmado por máquina o revisado por una persona (OKF v0.3 §5.3). Un actor `team:` nunca llega al nivel de revisado por una persona (OKF v0.3 §7).
+- **Niveles de confianza.** Se calculan solo a partir de eventos `verified` vigentes: sin verificar, confirmado por una máquina o revisado por una persona (OKF v0.3 §5.3). Un actor `team:` nunca llega al nivel de revisado por una persona (OKF v0.3 §7).
 - **Encabezados del registro de cambios.** `## YYYY-MM-DD`, con el más reciente primero (OKF v0.3 §9).
 - **Tolerancia.** Los consumidores no deben rechazar un bundle por campos opcionales ausentes, tipos desconocidos, claves de extensión desconocidas, enlaces rotos o la falta de un `index.md` (OKF v0.3 §11).
 
@@ -36,15 +36,15 @@ La especificación fija la forma de los archivos y lo que un consumidor debe tol
 
 | Pregunta | Lo que dice la especificación | Dónde lo trata esta guía |
 |---|---|---|
-| ¿Qué nombres de `type` existen? | No hay un registro central; los consumidores deben aceptar tipos desconocidos (OKF v0.3 §4.1) | [Fijar el vocabulario de tipos](../frontmatter/fix-the-type-vocabulary.md), [Tipo de la plantilla que se queda atrás](../frontmatter/template-type-left-behind.md) |
+| ¿Qué nombres de `type` existen? | No hay un registro central; los consumidores deben aceptar tipos desconocidos (OKF v0.3 §4.1) | [Fijar el vocabulario de tipos](../frontmatter/fix-the-type-vocabulary.md), [El tipo de la plantilla que se queda atrás](../frontmatter/template-type-left-behind.md) |
 | ¿Qué claves, además de `type`, son obligatorias? | `title`, `description`, `resource` y `tags` son opcionales (OKF v0.3 §4.1) | [Exigir tres claves](../frontmatter/require-three-keys.md) |
 | ¿Debe cada concepto aparecer en un índice? | `index.md` es opcional en todos los niveles (OKF v0.3 §8), y la falta de uno no debe provocar rechazo (OKF v0.3 §11) | [Todo concepto accesible desde un índice](../index-and-log/every-concept-reachable-from-an-index.md) |
 | ¿Cuándo una página está desactualizada? | `stale_after` es un instante absoluto opcional (OKF v0.3 §5.5). Ninguna de las claves de §4.1 o §5 contiene un hash del contenido | [El contenido desactualizado según el historial](../staleness/staleness-from-history.md), [stale_after o historial](../trust/stale-after-or-history.md) |
-| ¿Qué tipo de relación es un enlace? | Los enlaces no tienen tipo (OKF v0.3 §2); los tipos de relación se consideraron y se aplazaron (OKF v0.3 §12.2) | [Escribir los enlaces en una sola dirección](../links/write-links-in-one-direction.md), [Las herramientas genéricas ignoran las extensiones](../limits/generic-tools-ignore-your-extensions.md) |
+| ¿Qué tipo de relación es un enlace? | Los enlaces no tienen tipo (OKF v0.3 §2); los tipos de relación se consideraron y se aplazaron (OKF v0.3 §12.2) | [Escribir los enlaces en una sola dirección](../links/write-links-in-one-direction.md), [Las herramientas genéricas ignoran las claves de extensión](../limits/generic-tools-ignore-your-extensions.md) |
 | ¿Cuál es el prefijo de extensión? | Los productores deberían nombrar las claves `x-<producer>-<name>` (OKF v0.3 §4.1); el nombre del productor lo elige cada uno | [Elegir el prefijo pronto](../extensions/choose-your-prefix-early.md) |
-| ¿Quién cuenta como revisor humano? | `human:` debe usarse para el contenido que una persona escribió o comprobó (OKF v0.3 §7); los niveles de confianza son orientativos, no un control de acceso (OKF v0.3 §5.3) | [team: no es una persona](../trust/team-is-not-human.md), [Qué significa la verificación humana](../people/what-human-confirmation-means.md) |
+| ¿Quién cuenta como revisor humano? | `human:` debe usarse para el contenido que una persona escribió o comprobó (OKF v0.3 §7); los niveles de confianza son orientativos, no un control de acceso (OKF v0.3 §5.3) | [team: no es una persona](../trust/team-is-not-human.md), [Qué significa la confirmación humana](../people/what-human-confirmation-means.md) |
 | ¿Qué archivos `.md` quedan fuera? | Los archivos sin `type` se omiten y no afectan a la conformidad (OKF v0.3 §3.2) | [Decidir qué queda fuera](../adopt/decide-what-stays-outside.md), [Las exclusiones necesitan motivos](../adopt/exclusions-need-reasons.md) |
-| ¿Qué campos de confianza rellenar? | Todo §5 es opcional | [Campos de confianza donde rinden](../trust/trust-fields-where-they-pay.md) |
+| ¿Qué campos de confianza rellenar? | Todo §5 es opcional | [Campos de confianza donde compensan](../trust/trust-fields-where-they-pay.md) |
 | ¿Cómo se hacen cumplir las reglas propias? | La especificación no define ningún mecanismo de cumplimiento más allá de la conformidad | [Hacer cumplir con comprobaciones, no con prosa](../checks/enforce-with-checks-not-prose.md) |
 
 ## Un bundle conforme puede seguir siendo difícil de usar

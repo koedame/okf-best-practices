@@ -37,7 +37,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text x="24" y="324">把链接当作依赖</text>
 <rect x="24" y="332" width="560" height="26" rx="3" fill="#e2e8f0"/>
 <rect x="24" y="332" width="318" height="26" rx="3" fill="#2563eb"/>
-<text class="v" x="352" y="350">56.8%（+2.6 个百分点）</text>
+<text class="v" x="352" y="350">56.8% (+2.6 个百分点)</text>
 <text class="s" x="594" y="350">100%</text>
 
 <text class="s" x="24" y="388">一次回放：约 2,200 次提交，约 220 个页面，约 1,400 个基准真相配对。</text>

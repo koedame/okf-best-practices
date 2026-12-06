@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "0f476f4e85b88b4e626a5ed1cf8312125ddcf5bb9860caeefa0562cc
 
 # Cuatro cambios importantes en dos actualizaciones
 
-OKF no ha llegado a la 1.0. Pasó de la v0.1 a la v0.3, y cada actualización rompió dos cosas. Quien lo adopte ahora debería prever la próxima ruptura: limitar el frontmatter a las claves que no se han movido, y registrar qué versión se sigue, y qué texto de ella.
+OKF no ha llegado a la 1.0. Pasó de la v0.1 a la v0.3, y cada actualización rompió dos cosas. Quien lo adopte ahora debería prever la próxima ruptura: limitar el frontmatter a las claves que no han cambiado, y registrar qué versión se sigue, y qué texto de ella.
 
 ## Qué pasó
 
@@ -68,7 +68,7 @@ description: How our services are deployed, monitored and recovered.
 
 ## Qué cuesta y cuándo importa menos
 
-La inestabilidad fue una de las razones por las que al principio decidimos no adoptar: el coste de seguir el formato llegó antes que cualquier beneficio medido (véase [Medir antes de adoptar](../adopt/measure-before-you-adopt.md)). Cada actualización cuesta una revisión del vocabulario, del checker y de cualquier página que use campos de ruta o verificaciones.
+La inestabilidad fue una de las razones por las que al principio decidimos no adoptar: el costo de seguir el formato llegó antes que cualquier beneficio medido (véase [Medir antes de adoptar](../adopt/measure-before-you-adopt.md)). Cada actualización cuesta una revisión del vocabulario, del checker y de cualquier página que use campos de ruta o verificaciones.
 
 Si las páginas usan solo `type`, `title` y `description`, los cuatro cambios no las habrían tocado. Las rupturas afectaron a `sources`, a los campos de ruta y a los niveles de confianza. Cuantos más de esos se usen, más cuesta cada actualización.
 

@@ -27,7 +27,7 @@ Todas las páginas se escriben primero en inglés. Las traducciones son:
 - español
 - coreano
 
-Una traducción recoge las mismas afirmaciones con la misma firmeza que la página en inglés, con el mismo [evidence level](evidence-levels.md). Las claves, los nombres de tipo, las rutas de archivo y el código se quedan en inglés en todos los idiomas. Las reglas para el texto traducido están en el [tono de voz](tone-of-voice.md).
+Una traducción recoge las mismas afirmaciones con la misma firmeza que la página en inglés, con el mismo [nivel de evidencia](evidence-levels.md). Las claves, los nombres de tipo, las rutas de archivo y el código se quedan en inglés en todos los idiomas. Las reglas para el texto traducido están en el [tono de voz](tone-of-voice.md).
 
 ## Una página traducida sabe de qué versión en inglés procede
 
@@ -52,7 +52,7 @@ No se aceptan incidencias ni pull requests. La única excepción es una vulnerab
 
 ## Cómo cambian las páginas
 
-Seguimos usando OKF y añadimos lo que aprendemos de ese uso como páginas nuevas o como revisiones. Cuando cambia la evidencia de una página, la página se reescribe para comunicarlo, y su evidence level cambia con ella.
+Seguimos usando OKF y añadimos lo que aprendemos de ese uso como páginas nuevas o como revisiones. Cuando cambia la evidencia de una página, la página se reescribe para comunicarlo, y su nivel de evidencia cambia con ella.
 
 ## Dónde encontrarla
 

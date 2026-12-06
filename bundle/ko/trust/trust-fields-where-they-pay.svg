@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" role="img" aria-labelledby="t d">
 <title id="t">신뢰 필드를 쓰는 곳</title>
-<desc id="d">모든 페이지의 신뢰 필드는 버전 이력이 찾지 못하는 것을 하나도 찾지 못했으므로, 목록에 있는 설정 파일과의 불일치가 작업을 멈춰야 하는 설계 번들 하나에만 두었습니다.</desc>
+<desc id="d">모든 페이지의 신뢰 필드는 버전 이력이 찾은 것 외에는 아무것도 찾지 못했으므로, 목록에 있는 설정 파일과의 불일치가 작업을 멈춰야 하는 설계 번들 하나에만 두었습니다.</desc>
 <defs>
 <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
 <path d="M0 0L10 5L0 10z" fill="#475569"/>
@@ -41,11 +41,11 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <path class="ln" d="M534 150V176" marker-end="url(#a)"/>
 <rect class="bx" x="372" y="180" width="324" height="62" rx="8"/>
 <text class="v" x="534" y="204" text-anchor="middle">목록의 설정 파일 11개</text>
-<text class="s" x="534" y="226" text-anchor="middle">각각 어떤 페이지의 sources에 있음</text>
+<text class="s" x="534" y="226" text-anchor="middle">각각 어느 한 페이지의 sources에 있음</text>
 <path class="ln" d="M534 242V268" marker-end="url(#a)"/>
 <rect x="372" y="272" width="324" height="62" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
 <text class="v" x="534" y="296" text-anchor="middle">불일치하면 테스트 실패</text>
-<text x="534" y="318" text-anchor="middle">파일은 바뀌고 페이지는 그대로</text>
+<text x="534" y="318" text-anchor="middle">파일은 바뀌었는데 스탬프는 그대로</text>
 
 <!-- every other bundle -->
 <rect x="24" y="362" width="672" height="62" rx="8" fill="#e2e8f0"/>

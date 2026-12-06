@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "19c536b31af2e3750098e3a78264267f866782a4b01f5102755f8bed
 
 # Dar a cada registro de decisión una sección con lo que no se verificó
 
-Todo registro de decisión descansa en supuestos: que las condiciones de un servicio permiten el uso, que un coste se mantiene por debajo de un límite, que una biblioteca hace lo que dice su documentación. Quien lee no puede saber cuáles de esos supuestos comprobó quien escribió el registro y cuáles solo esperaba. Añadimos a nuestra plantilla de registro de decisión una sección que enumera cada supuesto con una de dos respuestas, y un checker que rechaza un elemento que no tenga ninguna.
+Todo registro de decisión descansa en supuestos: que las condiciones de un servicio permiten el uso, que un costo se mantiene por debajo de un límite, que una biblioteca hace lo que dice su documentación. Quien lee no puede saber cuáles de esos supuestos comprobó quien escribió el registro y cuáles solo esperaba. Añadimos a nuestra plantilla de registro de decisión una sección que enumera cada supuesto con una de dos respuestas, y un checker que rechaza un elemento que no tenga ninguna.
 
 Esta es una práctica que decidimos y hacemos cumplir con una comprobación. No hemos medido si cambia las decisiones.
 
@@ -39,9 +39,9 @@ La plantilla tiene una sección titulada «What we did not verify» (lo que no v
   - What would make us check: the export's run time passes one hour, or the report starts failing on missing data.
 ```
 
-### Comprobar antes de escribir lo que sale barato
+### Antes de escribir, comprobar lo que es barato de comprobar
 
-Si un supuesto se puede comprobar en pocos minutos, quien escribe lo comprueba antes de redactar el registro: lee las condiciones, hace la multiplicación, ejecuta una prueba breve. La forma «no comprobado» es para los supuestos que cuesta comprobar, no para los que nadie intentó.
+Si un supuesto se puede comprobar en pocos minutos, quien escribe lo comprueba antes de redactar el registro: lee las condiciones, hace las cuentas, ejecuta una prueba breve. La forma «no comprobado» es para los supuestos que cuesta comprobar, no para los que nadie intentó.
 
 Cuando una comprobación sale peor de lo esperado, quien escribe no decide por su cuenta si subir un límite, recortar el alcance o abandonar el plan. Escribe el resultado y consulta a quien es responsable de la decisión.
 

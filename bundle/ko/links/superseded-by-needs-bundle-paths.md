@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "fff94dfef0a6a0f6887406a3fd091db7178d2d69b5ca789bfae4f2e1
 
 # superseded_by는 리포지토리가 아니라 페이지 기준 상대 경로로 쓰세요
 
-`superseded_by`는 경로이며, 명세는 번들 안의 다른 경로와 똑같이 해석합니다. 리포지토리 루트부터 쓴 경로는 리포지토리를 둘러보는 사람에게는 맞아 보이지만, OKF 도구에게는 아무 데도 가리키지 않습니다.
+`superseded_by`는 경로이며, 명세는 번들 안의 다른 경로와 똑같이 해석합니다. 리포지토리 루트부터 쓴 경로는 리포지토리를 둘러보는 사람에게는 맞아 보이지만, OKF 도구에서는 아무것도 가리키지 않습니다.
 
 ## 무슨 일이 있었나
 
@@ -74,4 +74,4 @@ description: Responses are cached per route. Decision 1 is replaced by 0058-cach
 
 ## 근거
 
-`experienced` 단계입니다. 이 수치는 공식 유효성 검사 도구를 우리 번들 14개에 한 번 돌린 결과이며, 경고 10건이 모두 리포지토리 루트 기준으로 쓴 `superseded_by` 값에서 나왔습니다.
+`experienced`입니다. 이 수치는 공식 유효성 검사 도구를 우리 번들 14개에 한 번 돌린 결과이며, 경고 10건이 모두 리포지토리 루트 기준으로 쓴 `superseded_by` 값에서 나왔습니다.

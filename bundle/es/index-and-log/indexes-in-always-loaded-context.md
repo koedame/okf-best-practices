@@ -3,10 +3,10 @@ type: Pitfall
 title: Mantener los índices fuera del contexto que se carga siempre
 description: Los archivos que un agente carga en cada llamada se pagan en cada llamada. En una prueba, dar a esos archivos la forma de OKF con índices los hizo pasar de unos 65 KB a unos 90 KB, por encima de nuestro límite de 65 KB, así que los mantuvimos fuera del bundle y no pusimos ningún índice allí.
 tags: [index, agents, context]
-x-okfbp-evidence: anticipated
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/indexes-in-always-loaded-context.md
-x-okfbp-source-sha256: "40258fc70d5232c21da4c4700001af571dd8da5a0dcc6c4a4f4e8ac90410e7f3"
+x-okfbp-source-sha256: "6801027eef3ed24be2113403717785da439c77a5ad42fdf1193f949cf99bc790"
 ---
 
 # Mantener los índices fuera del contexto que se carga siempre
@@ -37,7 +37,7 @@ Dos cosas elevaron el total. El frontmatter de los archivos que se cargan siempr
 
 Declaramos fuera del alcance de OKF el directorio de instrucciones del agente que se carga siempre. Sus archivos no llevan frontmatter de OKF y no tiene `index.md`. Los bundles están en otros directorios que los agentes abren cuando una tarea lo requiere. Véase [dejar fuera del bundle los archivos que otra herramienta lee en su propio formato](../adopt/decide-what-stays-outside.md).
 
-La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) no exige un índice en ningún sitio (OKF v0.3 §8, §11), y trata los archivos Markdown sin `type` como no conceptos que los lectores omiten (OKF v0.3 §3.2). Dejar un directorio fuera no cuesta nada en conformidad.
+La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) no exige un índice en ningún sitio (OKF v0.3 §8, §11), y trata los archivos Markdown sin `type` como archivos que no son conceptos y que los lectores omiten (OKF v0.3 §3.2). Dejar un directorio fuera no cuesta nada en conformidad.
 
 Una disposición que mantiene separadas ambas cosas:
 
@@ -63,4 +63,4 @@ Un índice largo dentro de un bundle tiene un costo parecido cuando un agente lo
 
 ## Cómo lo sabemos
 
-Es `anticipated`. Medimos los tamaños una vez, en una rama de prueba, sumando los bytes de los archivos que se cargan siempre en cada configuración. Nunca usamos la configuración de OKF en el trabajo diario, porque excluimos el directorio antes de adoptar el formato. No medimos el efecto del texto adicional en las respuestas del agente ni en el costo por tarea; el propio límite es el único criterio que aplicamos.
+Es `measured`. Medimos los tamaños una vez, en una rama de prueba, sumando los bytes de los archivos que se cargan siempre en cada configuración. Nunca usamos la configuración de OKF en el trabajo diario, porque excluimos el directorio antes de adoptar el formato. No medimos el efecto del texto adicional en las respuestas del agente ni en el costo por tarea; el propio límite es el único criterio que aplicamos.

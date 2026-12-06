@@ -6,7 +6,7 @@ tags: [extensions, frontmatter, tools]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/keep-tool-data-in-extension-keys.md
-x-okfbp-source-sha256: "715bdaea60386952ec999383936db0c950e2fa1696093473bcec1a16b4b5bf1c"
+x-okfbp-source-sha256: "5b68b1085bf58866d261dd0b6d1c99ad3dd4bf804f3b3597864c784fbb4743fd"
 ---
 
 # Poner todo lo que posee una herramienta bajo claves x-
@@ -25,7 +25,7 @@ Una clave sin `x-` no tiene la primera garantía. Si hoy se inventa `owner:` o `
 
 ## Qué hicimos
 
-Nuestra herramienta de trazabilidad escribe mucho frontmatter: enlaces entre documentos con un tipo de relación, la huella digital de cada documento enlazado en el momento de su última comprobación, las rutas de código que describe un documento y la versión de la forma de documento de la herramienta. Su interfaz lista unas pocas decenas de claves. Todas empiezan por el prefijo de la herramienta. Lo único más que añade es un comentario marcador en el cuerpo.
+Nuestra herramienta de trazabilidad escribe mucho frontmatter: enlaces entre documentos con un tipo de relación, la huella digital de cada documento enlazado en el momento de su última comprobación, las rutas de código que describe un documento y la versión de la forma de documento de la herramienta. Su interfaz lista unas pocas decenas de claves. Todas empiezan por el prefijo de la herramienta. Aparte de eso, solo añade un comentario marcador en el cuerpo.
 
 De las claves estándar, escribe solo cuatro, y solo con su significado en la especificación: `generated`, `verified`, `status` y `superseded_by` (§5.2, §5.4).
 
@@ -56,7 +56,7 @@ Esa división no está en la especificación. Existe para que un revisor pueda s
 
 ## Un contraste en el mismo repositorio
 
-No todas nuestras páginas siguen esto. Una biblioteca de unas 1100 fichas de referencia usa claves simples como `id` y `name`, escritas antes de que adoptáramos OKF y leídas por un script propio. El validador oficial notifica cada una de esas claves como un hallazgo informativo (unos 1100). Las dejamos, porque reescribir el frontmatter de las fichas no valía el riesgo para el script que las lee ([Añadir las claves de OKF sobre el frontmatter que ya se tiene](../frontmatter/add-keys-without-breaking-existing-ones.md)). Son OKF válido. Son también exactamente las claves con las que podría chocar una versión futura.
+No todas nuestras páginas siguen esto. Una biblioteca de unas 1000 fichas de referencia usa claves simples como `id` y `name`, escritas antes de que adoptáramos OKF y leídas por un script propio. El validador oficial notifica cada una de esas claves como un hallazgo informativo (unos 1100). Las dejamos, porque reescribir el frontmatter de las fichas no valía el riesgo para el script que las lee ([Añadir las claves de OKF sobre el frontmatter que ya existe](../frontmatter/add-keys-without-breaking-existing-ones.md)). Son OKF válido. Son también exactamente las claves con las que podría chocar una versión futura.
 
 ## Qué cuesta y cuándo no conviene hacerlo
 

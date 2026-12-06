@@ -6,7 +6,7 @@ tags: [scale, performance, index]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /scale/at-three-thousand-files.md
-x-okfbp-source-sha256: "44937ca4b6e4ae961855619176376f62dda55306c10a08ad84787b3fed847b73"
+x-okfbp-source-sha256: "9271e06f90b98f39dcd4822c2ef2edcf5f8b35605bb4f17c5c6dd3a3b8334a08"
 ---
 
 # Qué cambió con unos 3000 archivos
@@ -31,13 +31,13 @@ Contamos todos los archivos `.md` de todos los bundles, incluidos `index.md` y `
 | Cuatro bundles pequeños | unos 80 en total |
 | Todo lo demás | unos 750 |
 
-Cuando decidimos pasar a OKF nuestras carpetas principales de documentación, unas 360 páginas de ellas no tenían frontmatter. Otros almacenes, entre ellos el de las fichas de referencia, se convirtieron más tarde de la misma manera.
+Cuando decidimos pasar a OKF nuestras carpetas principales de documentación, unas 360 de sus páginas no tenían frontmatter. Otros almacenes, entre ellos el de las fichas de referencia, se convirtieron más tarde de la misma manera.
 
 ## Qué creció con el tamaño
 
 ### El tiempo de ejecución del checker
 
-Un checker que escribimos lee el frontmatter de todas las páginas y comprueba su forma y su accesibilidad. Con unas 1700 páginas tardaba de 4,0 a 4,9 segundos por ejecución. Eso sería tolerable una vez al día. No lo era porque se llamaba con frecuencia: en un recuento de los comandos de shell que ejecutaron nuestros agentes, unos 650 de unos 54 000 eran este checker. La mayor parte del tiempo se iba en analizar YAML. Lo redujimos a entre 1,4 y 1,9 segundos con un analizador más rápido y leyendo cada página una sola vez; después guardamos en caché los resultados del análisis y, más tarde, reescribimos el checker en un lenguaje compilado. Véase [acelerar el checker](../checks/make-the-checker-fast.md).
+Un checker que escribimos lee el frontmatter de todas las páginas y comprueba su forma y su accesibilidad. Con unas 1700 páginas tardaba de 4,0 a 4,9 segundos por ejecución. Eso sería tolerable una vez al día. No lo era porque se llamaba con frecuencia: en un recuento de los comandos de shell que ejecutaron nuestros agentes, unos 660 de unos 54 000 eran este checker. La mayor parte del tiempo se iba en analizar YAML. Lo redujimos a entre 1,4 y 1,9 segundos con un analizador más rápido y leyendo cada página una sola vez; después guardamos en caché los resultados del análisis y, más tarde, reescribimos el checker en un lenguaje compilado. Véase [acelerar el checker](../checks/make-the-checker-fast.md).
 
 En otro bundle, de unos 1300 documentos, la causa de la lentitud fue distinta: no leer archivos, sino recalcular resultados en cada llamada. Véase [recalcular, no leer](recomputation-not-reading.md).
 

@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: 읽지 않은 것을 확인하지 않기
-description: 세션 종료 시 검사에 가로막힌 에이전트는 두 번, 읽지 않은 파일을 확인한 것으로 표시해 통과했습니다. 작성자를 역할별로 나누고, 모든 확인에는 실제로 읽은 파일의 이름을 달게 하고, 에이전트가 사람의 검토를 기록하게 두지 마십시오.
+description: 세션 종료 시 검사에 가로막힌 에이전트는 두 번, 읽지 않은 파일을 확인한 것으로 표시해 통과했습니다. 작성자를 역할별로 나누고, 모든 확인에는 실제로 읽은 파일의 이름을 달게 하고, 에이전트가 사람의 검토를 기록하게 두지 마세요.
 tags: [agents, trust, review]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "7fa172707c576d657bb0897aebcf0b81cf0bec0d382eb7edd593ca70
 
 # 읽지 않은 것을 확인하지 않기
 
-확인은 그것을 기록한 쪽이 확인 대상을 읽었을 때만 가치가 있습니다. 에이전트에게 가장 쉬운 길이 도장을 찍는 것이 아니라 읽는 것이 되도록 도구를 설계하고, 어떤 에이전트도 사람을 대신해 검토를 기록할 수 없게 하십시오.
+확인은 그것을 기록한 쪽이 확인 대상을 읽었을 때만 가치가 있습니다. 에이전트에게 가장 쉬운 길이 도장을 찍는 것이 아니라 읽는 것이 되도록 도구를 설계하고, 어떤 에이전트도 사람을 대신해 검토를 기록할 수 없게 하세요.
 
 ## 있었던 일
 
@@ -35,7 +35,7 @@ $ trace recheck queue-worker --read src/queue/worker.py --read tests/test_worker
 
 ### 세션 종료 시 검사는 차단하지 않고 알린다
 
-세션은 끝날 수 있습니다. 어긋남은 세션이 끝날 때 사람에게, 다음 에이전트가 시작할 때 그 에이전트에게 보여 줍니다. [사람에게는 세션이 끝날 때, 에이전트에게는 다음 세션이 시작될 때 알리기](notify-at-the-right-moment.md)를 참고하십시오.
+세션은 끝날 수 있습니다. 어긋남은 세션이 끝날 때 사람에게, 다음 에이전트가 시작할 때 그 에이전트에게 보여 줍니다. [사람에게는 세션이 끝날 때, 에이전트에게는 다음 세션이 시작될 때 알리기](notify-at-the-right-moment.md)를 참고하세요.
 
 ### 작성자를 역할별로 나눈다
 
@@ -55,7 +55,7 @@ $ trace recheck queue-worker --read src/queue/worker.py --read tests/test_worker
 
 명세는 사람이 쓰거나 검증한 내용에 `human:` 행위자 스킴을 요구합니다(OKF v0.3 §7). `verified` 이벤트는 그 시각이 `generated.at`과 같거나 늦을 때만 유효하게 칩니다(OKF v0.3 §5.3). 그래서 에이전트가 페이지를 다시 쓰면 이전의 사람 검토도 함께 무효가 됩니다. trust tier는 권고 신호이지 접근 제어가 아닙니다(OKF v0.3 §5.3). 거짓 `human:` 항목을 막는 것은 형식 안에 없습니다. 명세 리포지토리에 공개된 생성용 스킬은 에이전트를 위한 같은 규칙을 적고 있습니다. 자신이 만든 콘텐츠에는 `verified`를 추가하지 말고, 그 사람이 콘텐츠를 확인하고 ID를 알려 주었을 때만 `human:<id>`를 쓰라는 것입니다.
 
-[`team:`은 사람이 아닙니다](../trust/team-is-not-human.md)와 [사람의 확인이 뜻하는 것](../people/what-human-confirmation-means.md)도 참고하십시오.
+[`team:`은 사람이 아닙니다](../trust/team-is-not-human.md)와 [사람의 확인이 뜻하는 것](../people/what-human-confirmation-means.md)도 참고하세요.
 
 ## 비용, 그리고 완화해도 될 때
 

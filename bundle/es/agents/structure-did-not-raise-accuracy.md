@@ -50,11 +50,11 @@ Nuestro umbral para considerar que había mejora: la forma OKF debía acertar al
 
 La pregunta que falló en todas las condiciones pedía el nombre de un argumento de línea de comandos que ninguna página documentaba. La respuesta estaba solo en el código. La estructura no puede ayudar con un conocimiento que no está escrito.
 
-La forma OKF también tuvo un coste que el agente pagaba en cada llamada. Uno de sus archivos de índice estaba en las instrucciones que nuestros agentes cargan al comienzo de cada llamada, y el texto cargado en cada llamada pasó de unos 65 KB a unos 90 KB (condición 1: unos 73 KB). Véase [Índices en el contexto siempre cargado](../index-and-log/indexes-in-always-loaded-context.md).
+La forma OKF también tuvo un costo que el agente pagaba en cada llamada. Uno de sus archivos de índice estaba en las instrucciones que nuestros agentes cargan al comienzo de cada llamada, y el texto cargado en cada llamada pasó de unos 65 KB a unos 90 KB (condición 1: unos 73 KB). Véase [Los índices en el contexto siempre cargado](../index-and-log/indexes-in-always-loaded-context.md).
 
 ## Qué hicimos
 
-No adoptamos OKF por la exactitud. Unos días después sí lo adoptamos, por otros motivos: una forma coherente en todas las páginas, un índice que muestra qué existe con una descripción por página y un formato que pueden leer herramientas externas. Véanse [Medir antes de adoptar](../adopt/measure-before-you-adopt.md) y [Beneficios y costes](../start/benefits-and-costs.md).
+No adoptamos OKF por la exactitud. Unos días después sí lo adoptamos, por otros motivos: una forma coherente en todas las páginas, un índice que muestra qué existe con una descripción por página y un formato que pueden leer herramientas externas. Véanse [Medir antes de adoptar](../adopt/measure-before-you-adopt.md) y [Beneficios y costos](../start/benefits-and-costs.md).
 
 ## Límites de este resultado
 

@@ -51,7 +51,7 @@ La página sigue visible para todos los consumidores de OKF como borrador, y nue
 
 ## Qué cuesta y cuándo no conviene hacerlo
 
-- Los tres valores no pueden expresar «en revisión», «aprobado por el área legal» ni «bloqueado». Esos van en claves de extensión, que los consumidores OKF genéricos ignoran.
+- Los tres valores no pueden expresar «en revisión», «aprobado por el área legal» ni «bloqueado». Esos van en claves de extensión, que los consumidores de OKF genéricos ignoran.
 - Las páginas draft pueden acumular advertencias que nadie lee. El rigor llega solo con la revisión, así que un bundle en el que nadie revisa se queda flexible para siempre.
 - Como un `status` ausente significa `stable` (OKF v0.3 §5.4), una página escrita sin estado ya está sujeta a todas las reglas. Si una herramienta genera páginas, conviene que escriba `status: draft` de forma explícita.
 

@@ -33,10 +33,10 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text x="50" y="284">状态值</text>
 <text class="m" x="336" y="284" text-anchor="end">§5.4</text>
 <circle cx="38" cy="312" r="3" fill="#475569"/>
-<text x="50" y="312">trust tier 的计算</text>
+<text x="50" y="312">信任层级的计算</text>
 <text class="m" x="336" y="312" text-anchor="end">§5.3</text>
 <circle cx="38" cy="340" r="3" fill="#475569"/>
-<text x="50" y="340">log 标题格式</text>
+<text x="50" y="340">更新日志标题格式</text>
 <text class="m" x="336" y="340" text-anchor="end">§9</text>
 <circle cx="38" cy="368" r="3" fill="#475569"/>
 <text x="50" y="368">消费者必须容忍的内容</text>

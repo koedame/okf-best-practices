@@ -21,7 +21,7 @@ Los agentes escriben muchas de nuestras páginas. Los errores que cometieron con
 - **Un nombre de tipo fuera de nuestro vocabulario.** La especificación acepta cualquier valor de `type` (OKF v0.3 §4.1). Nosotros mantenemos una lista corta y fija, y los agentes escribían valores que no estaban en ella.
 - **Una ruta relativa desde la base equivocada.** Un campo de ruta escrito desde la raíz del bundle en lugar de desde el directorio de la propia página.
 
-El tercero es fácil de equivocar. Una ruta que no empieza por `/` se resuelve desde el directorio del archivo que la contiene, y una ruta que empieza por `/` se resuelve desde la raíz del bundle (OKF v0.3 §6). En la v0.2, una ruta sin más en un campo de ruta se leía desde la raíz del bundle, así que los ejemplos antiguos enseñan el hábito equivocado (OKF v0.3 §13.1).
+En el tercero es fácil equivocarse. Una ruta que no empieza por `/` se resuelve desde el directorio del archivo que la contiene, y una ruta que empieza por `/` se resuelve desde la raíz del bundle (OKF v0.3 §6). En la v0.2, una ruta sin más en un campo de ruta se leía desde la raíz del bundle, así que los ejemplos antiguos enseñan el hábito equivocado (OKF v0.3 §13.1).
 
 Las reglas escritas por sí solas no evitaron estos errores: un agente no lee todas las reglas en todas las situaciones.
 
@@ -55,7 +55,7 @@ El checker tiene que saber lo suficiente para escribir la línea. Imprimir una l
 
 Ayuda solo donde la corrección es mecánica. Un checker puede imprimir la línea de índice, pero no puede escribir una buena `description`; para eso hace falta que alguien lea la página (véase [Escribir las descripciones después de leer](../frontmatter/write-descriptions-by-reading.md)). No conviene dejar que una corrección impresa ocupe el lugar de una decisión. Si la respuesta correcta depende de lo que significa la página, el checker debe decir qué está mal y detenerse ahí.
 
-La misma idea cubre la comprobación del índice en su conjunto; véase [Todo concepto alcanzable desde un índice](../index-and-log/every-concept-reachable-from-an-index.md).
+La misma idea cubre la comprobación del índice en su conjunto; véase [Todo concepto accesible desde un índice](../index-and-log/every-concept-reachable-from-an-index.md).
 
 ## Cómo lo sabemos
 

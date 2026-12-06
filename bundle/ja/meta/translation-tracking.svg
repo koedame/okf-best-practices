@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" role="img" aria-labelledby="t d">
 <title id="t">翻訳が英語のページに追随するしくみ</title>
-<desc id="d">翻訳されたページは、翻訳もとの英語のページのハッシュと現在のハッシュを比べ、翻訳が更新されるまで、英語のほうが新しいときにそう表示する。</desc>
+<desc id="d">翻訳されたページは、翻訳元の英語のページのハッシュと現在のハッシュを比べ、英語のほうが新しければ、翻訳が更新されるまでそう表示する。</desc>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}

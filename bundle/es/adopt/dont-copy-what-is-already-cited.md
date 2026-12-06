@@ -49,8 +49,8 @@ x-acme-fingerprint: "sha256:3f9a1c0e7b2d4a65"
 - **Solo detección de cambios.** La referencia externa avisa de que el original cambió. No dice qué cambió ni si importa; alguien tiene que leer el original.
 - **Una protección que mantener.** La prueba que prohíbe el tipo duplicado hay que conservarla cuando cambia la configuración de la herramienta.
 
-Si los registros existentes no se citan en ninguna parte, o sus números no coinciden con ningún prefijo que use la herramienta nueva, moverlos sale más barato que reflejarlos. Si se mueven, las rutas antiguas deben seguir funcionando; véase [Mantener estables las rutas](keep-paths-stable.md).
+Si los registros existentes no se citan en ninguna parte, o sus números no coinciden con ningún prefijo que use la herramienta nueva, moverlos sale más barato que mantener referencias externas a ellos. Si se mueven, las rutas antiguas deben seguir funcionando; véase [Mantener estables las rutas](keep-paths-stable.md).
 
 ## Cómo lo sabemos
 
-`anticipated`. Nunca copiamos los registros, así que no vimos que se produjeran las colisiones. La cifra de unas 190 referencias sale de una búsqueda en el repositorio. El riesgo de ID mal interpretados se describe en las propias indicaciones de la herramienta de trazabilidad para bases de código existentes. La regla sobre las rutas que salen de la raíz del bundle está en la especificación (OKF v0.3 §6).
+`anticipated`. Nunca copiamos los registros, así que no vimos que se produjeran las colisiones. La cifra de unas 190 referencias sale de una búsqueda en el repositorio. El riesgo de ID mal interpretados se describe en las propias indicaciones de la herramienta de trazabilidad para un código base existente. La regla sobre las rutas que salen de la raíz del bundle está en la especificación (OKF v0.3 §6).

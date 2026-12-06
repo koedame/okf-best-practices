@@ -45,10 +45,10 @@ El cuerpo no cambió. Todos los enlaces existentes, las rutas de los scripts y l
 ## Qué costó, y cuándo no hacerlo
 
 - **Los nombres antiguos se quedan.** Los nombres anteriores a OKF conservan sus prefijos y sus incoherencias. La jerarquía de directorios sigue siendo la que ya existía, no la que se diseñaría hoy.
-- **Mover después cuesta más por página.** Si más adelante se mueve un concepto, la especificación pide dejar un concepto breve en la ruta antigua con `status: deprecated` y `superseded_by` apuntando al nuevo (OKF v0.3 §5.4). Eso es un resguardo por cada página movida, que se mantiene de forma indefinida.
+- **Mover después cuesta más por página.** Si más adelante se mueve un concepto, la especificación pide dejar un concepto obsoleto breve en la ruta antigua con `status: deprecated` y `superseded_by` apuntando al nuevo (OKF v0.3 §5.4). Eso supone un concepto obsoleto breve por cada página movida, que se mantiene de forma indefinida.
 
-Solo conviene reestructurar durante la migración si hay pocas referencias entrantes y se pueden encontrar todas, o si de todos modos se va a reestructurar por otro motivo. En ese caso se hace en un cambio aparte del frontmatter, para que quien revise vea qué commits mueven archivos y cuáles añaden metadatos, y se dejan resguardos obsoletos en las rutas antiguas. Cómo escribir `superseded_by` para que las herramientas puedan seguirlo se explica en [superseded_by necesita rutas del bundle](../links/superseded-by-needs-bundle-paths.md).
+Solo conviene reestructurar durante la migración si hay pocas referencias entrantes y se pueden encontrar todas, o si de todos modos se va a reestructurar por otro motivo. En ese caso se hace en un cambio aparte del frontmatter, para que quien revise vea qué commits mueven archivos y cuáles añaden metadatos, y se dejan conceptos obsoletos breves en las rutas antiguas. Cómo escribir `superseded_by` para que las herramientas puedan seguirlo se explica en [superseded_by necesita rutas del bundle](../links/superseded-by-needs-bundle-paths.md).
 
 ## Cómo lo sabemos
 
-`anticipated`. No movimos archivos para contar los fallos; los evitamos. La cifra de unas 190 referencias a registros de decisión numerados sale de una búsqueda. La regla de que el ID de un concepto es su ruta está en la especificación (OKF v0.3 §2), igual que la del resguardo obsoleto para los conceptos movidos (OKF v0.3 §5.4).
+`anticipated`. No movimos archivos para contar los fallos; los evitamos. La cifra de unas 190 referencias a registros de decisión numerados sale de una búsqueda. La regla de que el ID de un concepto es su ruta está en la especificación (OKF v0.3 §2), igual que la del concepto obsoleto breve para los conceptos movidos (OKF v0.3 §5.4).

@@ -38,7 +38,7 @@ Nuestra comprobación de formato dio el archivo por bueno. Verifica que los enca
 
 ## Qué hicimos y qué sigue abierto
 
-Mantuvimos obligatorio volver a leer. Renovar sin leer la página anularía la huella digital. Más adelante pasamos las páginas de diseño a un único mecanismo de huella digital compartido con nuestras otras herramientas; véase [dos mecanismos de huella digital acabaron haciendo un solo trabajo](../staleness/one-fingerprint-mechanism.md). La práctica de anotar en el registro de cambios las renovaciones sin cambio de contenido se mantuvo. Este problema no está resuelto.
+Mantuvimos obligatorio volver a leer. Renovar sin leer la página anularía la huella digital. Más adelante pasamos las páginas de diseño a un único mecanismo de huella digital compartido con nuestras otras herramientas; véase [dos mecanismos de huella digital acabaron haciendo el mismo trabajo](../staleness/one-fingerprint-mechanism.md). La práctica de anotar en el registro de cambios las renovaciones sin cambio de contenido se mantuvo. Este problema no está resuelto.
 
 Dos cambios lo remediarían. Aún no hemos hecho ninguno, así que conviene tomarlos como no probados:
 

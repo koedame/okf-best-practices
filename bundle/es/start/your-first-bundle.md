@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "4ac560c619731453d1b6f51451b6391593231d638be297ac1018fe34
 
 # Un primer bundle es un directorio, un índice en la raíz y cinco reglas desde el primer día
 
-Se convierte en [bundle](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) un directorio que ya se mantiene: un `index.md` en la raíz, tres claves de frontmatter en cada página y una línea de índice por página. Se adoptan a la vez cinco reglas. Nosotros empezamos con la mayoría, y la que añadimos tarde nos obligó a reescribir.
+Un directorio que ya se mantiene se convierte en [bundle](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md): un `index.md` en la raíz, tres claves de frontmatter en cada página y una línea de índice por página. Se adoptan a la vez cinco reglas. Nosotros empezamos con la mayoría, y la que añadimos tarde nos obligó a reescribir.
 
 Esto es `experienced`. Los pasos y las reglas proceden de migrar unas 360 páginas y unas 1000 fichas de referencia a OKF v0.3. No cronometramos un primer bundle desde cero, así que esta página no da ninguna duración.
 
@@ -46,7 +46,7 @@ license: CC-BY-4.0
 * [Billing API](reference/billing-api.md) - Endpoints, rate limits and error codes support staff use to look up a customer's invoices.
 ```
 
-La `description` de la raíz sirve para elegir: "An agent that has access to many bundles can read this sentence to select a bundle." (un agente con acceso a muchos bundles puede leer esta frase para elegir uno) (OKF v0.3 §8.1).
+La `description` de la raíz sirve para elegir: «An agent that has access to many bundles can read this sentence to select a bundle.» (un agente con acceso a muchos bundles puede leer esta frase para elegir uno) (OKF v0.3 §8.1).
 
 ## Paso 3: añadir tres claves a cada página, después de leerla
 
@@ -81,7 +81,7 @@ Se ejecuta el validador que se publica en el repositorio de la especificación y
 ## Cinco reglas que adoptar el primer día
 
 1. **Exigir `type`, `title` y `description`.** La especificación exige solo `type` (OKF v0.3 §4.1). Sin las otras dos, el índice no tiene nada que mostrar. Véase [Exigir tres claves](../frontmatter/require-three-keys.md).
-2. **Fijar el vocabulario de tipos en una tabla pequeña.** Los tipos no se registran de forma central (OKF v0.3 §4.1), así que los decide cada productor. La tabla y el checker se cambian en el mismo cambio. Las páginas copiadas de una plantilla pueden conservar el tipo de la plantilla, así que hay que comprobarlo. Véase [Fijar el vocabulario de tipos](../frontmatter/fix-the-type-vocabulary.md) y [Tipo de la plantilla que se queda atrás](../frontmatter/template-type-left-behind.md).
+2. **Fijar el vocabulario de tipos en una tabla pequeña.** Los tipos no se registran de forma central (OKF v0.3 §4.1), así que los decide cada productor. La tabla y el checker se cambian en el mismo cambio. Las páginas copiadas de una plantilla pueden conservar el tipo de la plantilla, así que hay que comprobarlo. Véase [Fijar el vocabulario de tipos](../frontmatter/fix-the-type-vocabulary.md) y [El tipo de la plantilla que se queda atrás](../frontmatter/template-type-left-behind.md).
 3. **Todo concepto es accesible desde un índice, y la comprobación imprime la línea que falta.** Véase [Todo concepto accesible desde un índice](../index-and-log/every-concept-reachable-from-an-index.md).
 4. **Elegir ya el prefijo de extensión.** La especificación pide `x-<producer>-<name>` (OKF v0.3 §4.1). Nosotros cambiamos el nuestro más tarde y reescribimos 17 páginas y el código que las leía. Véase [Elegir el prefijo pronto](../extensions/choose-your-prefix-early.md).
 5. **Hacer cumplir las reglas con una comprobación, no con una regla escrita.** Se ejecuta en las pruebas y antes de que los cambios se fusionen. Una regla escrita no se lee cada vez. Véase [Hacer cumplir con comprobaciones, no con prosa](../checks/enforce-with-checks-not-prose.md).

@@ -16,7 +16,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <line x1="474" y1="252" x2="474" y2="257" stroke="#475569" stroke-width="1"/>
 <line x1="624" y1="252" x2="624" y2="257" stroke="#475569" stroke-width="1"/>
 
-<text x="24" y="74">全部配对（约 1,400）</text>
+<text x="24" y="74">全部配对 (约 1,400)</text>
 <rect x="24" y="84" width="325.2" height="24" rx="3" fill="#2563eb"/>
 <text class="v" x="359" y="101">54.2%</text>
 
@@ -25,7 +25,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text class="v" x="375" y="167">56.8%</text>
 <text class="s" x="428" y="167">+2.6 个百分点</text>
 
-<text x="24" y="206">没有同一次提交内页面编辑的配对（约 850）</text>
+<text x="24" y="206">没有同一次提交内页面编辑的配对 (约 850)</text>
 <rect x="24" y="216" width="534.6" height="24" rx="3" fill="#2563eb"/>
 <text class="v" x="568" y="233">89.1%</text>
 

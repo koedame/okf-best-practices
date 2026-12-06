@@ -1,6 +1,6 @@
 # Enlaces y dependencias
 
-Los enlaces de OKF no tienen tipo y apuntan en un solo sentido, y toda ruta de un bundle se resuelve desde el bundle, no desde donde esté cada archivo. Estas páginas tratan de lo que salió mal al tratar los enlaces como algo más, o como algo menos, que eso.
+Los enlaces de OKF no tienen tipo y apuntan en un solo sentido, y toda ruta se resuelve dentro del bundle: desde el directorio de la propia página, o desde la raíz del bundle cuando empieza por una barra, nunca desde la raíz del repositorio ni desde la aplicación que muestra la página. Estas páginas tratan de lo que salió mal al tratar los enlaces como algo más, o como algo menos, que eso.
 
 * [Los enlaces no son dependencias](links-are-not-dependencies.md) - Cuando tratamos cada enlace entre páginas como una dependencia de contenido desactualizado, los enlaces añadieron unas 14 veces más advertencias que la referencia y subieron la recuperación (recall) 2,6 puntos. Conviene reservar los enlaces para la lectura y declarar las dependencias aparte.
 * [Escribir cada relación una sola vez, de descendente a ascendente, y calcular la inversa](write-links-in-one-direction.md) - Una relación escrita en las dos páginas acabará desajustándose. Nuestros documentos de trazabilidad registran cada enlace con tipo solo en la página descendente, que apunta hacia la ascendente mediante un ID estable, y una herramienta calcula el sentido inverso cuando se pide y copia los enlaces guardados en el cuerpo como enlaces Markdown simples.

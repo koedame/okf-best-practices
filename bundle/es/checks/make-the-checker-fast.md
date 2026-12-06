@@ -11,11 +11,11 @@ x-okfbp-source-sha256: "ecf6475b3303e69fbf4eda7230d2ce51b30e8103571674b86c0cf8c8
 
 # Un checker se ejecuta mucho más a menudo de lo que parece, así que conviene hacerlo rápido
 
-Antes de decidir que el checker es lo bastante rápido, conviene contar con qué frecuencia se ejecuta de verdad. El nuestro se ejecuta en la suite de tests, antes de cada integración y al final de cada turno de agente que cambia un archivo. Unos segundos por ejecución se fueron sumando. Fue el perfilado, y no las suposiciones, lo que mostró dónde se iba el tiempo: en analizar YAML y en hacer dos veces el mismo trabajo.
+Antes de decidir que el checker es lo bastante rápido, conviene contar con qué frecuencia se ejecuta de verdad. El nuestro se ejecuta en el conjunto de pruebas, antes de cada integración y al final de cada turno de agente que cambia un archivo. Unos segundos por ejecución se fueron sumando. Fue el perfilado, y no las suposiciones, lo que mostró dónde se iba el tiempo: en analizar YAML y en hacer dos veces el mismo trabajo.
 
 ## Qué pasó
 
-Contamos las llamadas a herramientas en los registros de trabajo de nuestros agentes: unas 1100 sesiones de trabajo y unos 54 000 comandos de shell. El checker de bundles se llamó directamente unas 660 veces, la cuarta herramienta más llamada. Además, nuestra herramienta de trazabilidad ejecuta el checker al final de cada turno de agente que cambió un archivo, y la suite de tests lo ejecuta otra vez.
+Contamos las llamadas a herramientas en los registros de trabajo de nuestros agentes: unas 1100 sesiones de trabajo y unos 54 000 comandos de shell. El checker de bundles se llamó directamente unas 660 veces, la cuarta herramienta más llamada. Además, nuestra herramienta de trazabilidad ejecuta el checker al final de cada turno de agente que cambió un archivo, y el conjunto de pruebas lo ejecuta otra vez.
 
 Al principio, una comprobación de todos nuestros bundles, unas 1700 páginas, tardaba entre 4,0 y 4,9 segundos.
 
@@ -40,7 +40,7 @@ Una comprobación al final de un turno de agente tardaba ahora entre 1,5 y 1,7 s
 
 Guardamos en caché el resultado del análisis de cada página, con la huella digital del archivo como clave, e hicimos que una comprobación recorra el árbol de directorios una sola vez. El tiempo de CPU del propio checker bajó de unos 1,0 a unos 0,3 segundos, con la misma salida y los mismos códigos de salida.
 
-El lint como subproceso seguía tardando unos 1,4 segundos. Añadimos una forma de que quien llama, si ya había ejecutado el mismo lint, pase su resultado. Con eso, una comprobación pasó a tardar unos 0,3 segundos de CPU en lugar de unos 2,0. Quien llama, para quien lo construimos, acabó ejecutando el lint junto al checker en lugar de pasarlo, así que el atajo no se usó. Hoy el lint es la parte más lenta de la comprobación.
+El lint como subproceso seguía tardando unos 1,4 segundos. Añadimos una forma de que el programa que llama al checker, si ya había ejecutado el mismo lint, le pase el resultado. Con eso, una comprobación pasó a tardar unos 0,3 segundos de CPU en lugar de unos 2,0. Pero el programa para el que lo construimos acabó ejecutando el lint junto al checker en lugar de pasarle el resultado, así que el atajo no se usó. Hoy el lint es la parte más lenta de la comprobación.
 
 La herramienta de trazabilidad hizo un cambio parecido por su lado: guarda en caché los resultados del análisis de YAML, con un hash del propio texto como clave. Con unos 250 documentos sin cambios, su comprobación de fin de turno pasó de 195 a 128 milisegundos de CPU. Como la clave es el texto, un documento editado nunca puede recuperar un resultado antiguo; una caché borrada o corrupta solo significa volver a leer.
 
@@ -56,7 +56,7 @@ Después reescribimos el checker en Rust y eliminamos la caché. En la comparaci
 - **Las cachés tienen que ser correctas.** Deben tener como clave el contenido o una huella digital del archivo, nunca la ruta y la hora. Al actualizar la biblioteca de YAML, hay que vaciar la caché. Los valores que el formato de la caché no puede guardar con exactitud no deben guardarse en ella.
 - **Una reescritura es una segunda implementación que hay que verificar.** Ejecutamos la versión antigua y la nueva en paralelo sobre entradas rotas antes de cambiar.
 
-Si el checker se ejecuta solo en CI sobre unos cientos de páginas, unos segundos son aceptables. Conviene medir primero el número de llamadas. Si se ejecuta en un hook de editor, en un hook de commit o al final de cada turno de agente, está en el camino crítico de alguien, y los segundos cuentan. Véase también [Recalcular, no releer](../scale/recomputation-not-reading.md).
+Si el checker se ejecuta solo en CI sobre unos cientos de páginas, unos segundos son aceptables. Conviene medir primero el número de llamadas. Si se ejecuta en un hook de editor, en un hook de commit o al final de cada turno de agente, está en el camino crítico de alguien, y los segundos cuentan. Véase también [Recalcular, no leer](../scale/recomputation-not-reading.md).
 
 ## Cómo lo sabemos
 

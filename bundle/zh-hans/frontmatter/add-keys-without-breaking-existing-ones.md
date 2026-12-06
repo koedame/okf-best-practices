@@ -50,7 +50,7 @@ sources:
 ---
 ```
 
-插入行；不要加载 YAML 再把它写回去。重新序列化这个块的 YAML 库，会重排键的顺序、改变引号，并丢掉注释。[规范](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)说，修改现有文件的生产者不应当重新格式化它没有改动的值，并且必须保留它不认识的键 (OKF v0.3 §4, §4.1)。见[保留你没有碰过的内容](../extensions/preserve-what-you-did-not-touch.md)。
+插入行；不要加载 YAML 再把它写回去。重新序列化这个块的 YAML 库，会重排键的顺序、改变引号，并丢掉注释。[规范](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)说，修改现有文件的生产者不应当重新格式化它没有改动的值，并且必须保留它不认识的键 (OKF v0.3 §4, §4.1)。见[保留你没有动过的内容](../extensions/preserve-what-you-did-not-touch.md)。
 
 ## 验证器说了什么，以及我们为什么接受
 

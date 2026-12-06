@@ -2,7 +2,7 @@
 
 本指南如何维护，它如何措辞，每个页面对自己所主张的内容有多大把握，以及它的术语是什么意思。在依据某个页面采取行动之前，如果想先判断这个页面，请读这几页。
 
-* [英文是来源，译文落后时会标明，出现任何分歧都以规范为准](how-this-guide-is-maintained.md) - 这份非官方指南是一个用英文编写的 OKF v0.3 bundle，并被翻译成日语、简体中文、西班牙语和韩语。每份译文都记录它所依据的英文版本，并在英文较新时予以说明；文字采用 CC BY 4.0，代码采用 Apache-2.0，不接受议题和拉取请求。
-* [每个实践都标明四个 evidence level 之一，没有页面声称高于自己实际具有的等级](evidence-levels.md) - 本指南中的每个实践和陷阱，都在 frontmatter 和开头几行里标为 measured、experienced、anticipated 或 reasoned。当材料介于两个等级之间时，页面取较弱的那个。
+* [英文是原文，译文落后时会标明，出现任何分歧都以规范为准](how-this-guide-is-maintained.md) - 这份非官方指南是一个用英文编写的 OKF v0.3 bundle，并被翻译成日语、简体中文、西班牙语和韩语。每份译文都记录它所依据的英文版本，并在英文较新时予以说明；文字采用 CC BY 4.0，代码采用 Apache-2.0，不接受议题和拉取请求。
+* [每个实践都标明四个证据等级之一，没有页面声称高于自己实际具有的等级](evidence-levels.md) - 本指南中的每个实践和陷阱，都在 frontmatter 和开头几行里标为 measured、experienced、anticipated 或 reasoned。当材料介于两个等级之间时，页面取较弱的那个。
 * [语气与措辞](tone-of-voice.md) - 本指南如何措辞。我们为谁写作，这种声音的五个特点，如何陈述证据，我们绝不写什么，以及这种声音如何跨语言延续。
 * [OKF 术语表，以及本指南所用词语的表](glossary.md) - 本指南所用的 OKF v0.3 术语的定义，每一条都附有规范中定义它的章节；还有本指南只按一种固定含义使用的词语，例如 bundle、concept、index、producer 和 consumer。

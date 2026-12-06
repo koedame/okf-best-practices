@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 504" role="img" aria-labelledby="t d">
+<title id="t">三类读者，同一个文件</title>
+<desc id="d">一个 OKF 文件有三类读者。工具解析 frontmatter，检查键、type、链接和哈希，但不评判页面的含义。LLM 智能体根据 index 条目中的描述选择页面，起草和更新页面，并评判被标记的页面，但不记录评审，也不决定什么会阻断工作。人阅读正文，设定意图和约定，评审表述意图的文档，并对展示出的问题作出决定，但不会在每次更改后重读每个页面。</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
+.ti{font-size:16px;font-weight:600}
+.b{font-weight:600}
+.m{fill:#475569}
+.c{font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Noto Sans Mono', monospace;font-size:13px}
+.ar{stroke:#475569;stroke-width:1.5;fill:none}
+</style>
+<rect x="0" y="0" width="720" height="504" rx="12" fill="#f8fafc"/>
+<text class="ti" x="24" y="30">三类读者，同一个文件</text>
+
+<!-- the file -->
+<rect x="236" y="56" width="248" height="248" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+<text class="b" x="252" y="78">rotate-keys.md</text>
+<text class="m" x="468" y="78" text-anchor="end">OKF 文件</text>
+<rect x="248" y="96" width="224" height="112" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text class="c" x="260" y="112">---</text>
+<text class="c" x="260" y="132">type: Playbook</text>
+<text class="c" x="260" y="152">title: Rotate keys</text>
+<rect x="254" y="162" width="212" height="20" rx="4" fill="none" stroke="#2563eb" stroke-width="1" stroke-dasharray="4 3"/>
+<text class="c" x="260" y="172">description: Replace…</text>
+<text class="c" x="260" y="192">---</text>
+<rect x="248" y="218" width="224" height="74" rx="6" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="c" x="260" y="236"># Rotate keys</text>
+<text class="m" x="260" y="258">步骤、原因，</text>
+<text class="m" x="260" y="278">以及之后要检查什么</text>
+
+<!-- tools -->
+<rect x="16" y="56" width="192" height="248" rx="10" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="b" x="32" y="80">工具</text>
+<text class="m" x="32" y="102">检查工具、哈希、CI</text>
+<line x1="32" y1="118" x2="192" y2="118" stroke="#cbd5e1" stroke-width="1"/>
+<text x="32" y="138">解析 frontmatter</text>
+<text x="32" y="160">检查键和 type</text>
+<text x="32" y="182">解析每个链接</text>
+<text x="32" y="204">比对来源哈希</text>
+<text x="32" y="226">打印要添加的行</text>
+<text class="b m" x="32" y="260">不交给它的</text>
+<text class="m" x="32" y="282">页面的含义</text>
+<path class="ar" d="M208 152H246" marker-end="url(#ah)"/>
+
+<!-- agents -->
+<rect x="512" y="56" width="192" height="248" rx="10" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="b" x="528" y="80">LLM 智能体</text>
+<text class="m" x="528" y="102">先读 index</text>
+<line x1="528" y1="118" x2="688" y2="118" stroke="#cbd5e1" stroke-width="1"/>
+<text x="528" y="138">根据描述</text>
+<text x="528" y="160">选择页面</text>
+<text x="528" y="182">起草和更新</text>
+<text x="528" y="204">评判被标记的页面</text>
+<text class="b m" x="528" y="238">不交给它的</text>
+<text class="m" x="528" y="260">记录评审，</text>
+<text class="m" x="528" y="282">决定什么会阻断</text>
+<path class="ar" d="M512 172H468" marker-end="url(#ah)"/>
+
+<!-- people -->
+<rect x="136" y="344" width="448" height="142" rx="10" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="b" x="152" y="368">人</text>
+<text class="m" x="152" y="390">读正文</text>
+<line x1="152" y1="406" x2="568" y2="406" stroke="#cbd5e1" stroke-width="1"/>
+<text x="152" y="426">设定意图和约定</text>
+<text x="152" y="448">评审表述意图的文档</text>
+<text x="152" y="470">对展示出的问题作决定</text>
+<text class="b m" x="392" y="426">不交给它的</text>
+<text class="m" x="392" y="448">每次更改后</text>
+<text class="m" x="392" y="470">重读每个页面</text>
+<path class="ar" d="M360 344V294" marker-end="url(#ah)"/>
+</svg>

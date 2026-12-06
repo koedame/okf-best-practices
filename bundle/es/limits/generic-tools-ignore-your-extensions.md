@@ -58,7 +58,7 @@ La herramienta escribe las mismas relaciones al final del cuerpo, entre dos marc
 Tres reglas mantienen esto seguro:
 
 1. **El frontmatter es la fuente; el bloque es la salida.** Ni las personas ni los agentes editan entre las marcas. La herramienta reescribe el bloque a partir de la clave de extensión en cada compilación.
-2. **El bloque queda fuera de la huella digital de la página.** Regenerarlo no debe hacer que la página parezca modificada ni enviar a revisión las páginas que dependen de ella. Véase [huella digital del contenido normalizado](../extensions/fingerprint-normalized-content.md).
+2. **El bloque queda fuera de la huella digital de la página.** Regenerarlo no debe hacer que la página parezca modificada ni enviar a revisión las páginas que dependen de ella. Véase [calcular la huella digital sobre el contenido normalizado](../extensions/fingerprint-normalized-content.md).
 3. **El bloque usa la forma de enlace de la especificación.** `[texto](destino)` con una ruta relativa a la página (OKF v0.3 §6, §6.1). Un `[[wikilink]]` no es un enlace según la especificación y no serviría de nada.
 
 El tipo de relación se conserva como palabras en la línea del enlace. Una herramienta genérica ve una conexión sin tipo, que es lo único que define la especificación; una persona que lee la página ve el tipo.

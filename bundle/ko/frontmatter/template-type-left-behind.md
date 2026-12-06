@@ -1,7 +1,7 @@
 ---
 type: Pitfall
 title: 템플릿에서 복사한 페이지는 type Template을 그대로 가집니다
-description: 템플릿 파일 자체가 type이 Template인 개념이면, 거기서 복사한 페이지는 틀린 type으로 시작하고 명세는 아무 말도 하지 않습니다. 기대하는 type을 디렉터리에 묶고, 바꿀 줄을 검사가 짚어 주게 하십시오.
+description: 템플릿 파일 자체가 type이 Template인 개념이면, 거기서 복사한 페이지는 틀린 type으로 시작하고 명세는 아무 말도 하지 않습니다. 기대하는 type을 디렉터리에 묶고, 바꿀 줄을 검사가 짚어 주게 하세요.
 tags: [frontmatter, type, templates]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
@@ -40,7 +40,7 @@ decisions/0042-cache-invalidation.md: a decision record has type Decision. Copie
 
 템플릿에는 `type` 줄에 인라인 주석으로 같은 안내도 들어 있어서, 쓰는 사람이 frontmatter를 편집할 때 눈이 가는 자리에 있습니다. YAML은 `#` 뒤의 텍스트를 주석으로 취급하므로 템플릿은 여전히 `type: Template`으로 파싱됩니다.
 
-템플릿의 같은 주석이 `status`도 다룹니다. 제안된 기록에는 `status: draft`가 필요하고, 대체된 기록에는 `superseded_by`와 함께 `status: deprecated`가 필요합니다(OKF v0.3 §5.4). 페이지에 frontmatter를 추가하는 데 쓰는 명령에는 두 가지에 대한 옵션이 생겨서, 쓰는 사람이 키를 손으로 입력하지 않아도 됩니다. [status 값은 세 가지](../trust/three-status-values.md)와 [삭제하지 말고 대체하기](../people/supersede-dont-delete.md)를 참고하십시오.
+템플릿의 같은 주석이 `status`도 다룹니다. 제안된 기록에는 `status: draft`가 필요하고, 대체된 기록에는 `superseded_by`와 함께 `status: deprecated`가 필요합니다(OKF v0.3 §5.4). 페이지에 frontmatter를 추가하는 데 쓰는 명령에는 두 가지에 대한 옵션이 생겨서, 쓰는 사람이 키를 손으로 입력하지 않아도 됩니다. [status 값은 세 가지](../trust/three-status-values.md)와 [삭제하지 말고 대체하기](../people/supersede-dont-delete.md)를 참고하세요.
 
 ## 다른 방법
 
@@ -48,8 +48,8 @@ decisions/0042-cache-invalidation.md: a decision record has type Decision. Copie
 
 ## 드는 비용
 
-검사 도구에 디렉터리를 기준으로 하는 규칙 하나가 늘어납니다. 의사 결정 기록이 여러 곳에 있을 수 있다면, 규칙이 그것들을 알아볼 방법(파일 이름 패턴 등)이 필요합니다. 페이지들이 하나의 type을 공유하고 보통 템플릿에서 시작하는 모든 디렉터리에 같은 방식을 쓰십시오.
+검사 도구에 디렉터리를 기준으로 하는 규칙 하나가 늘어납니다. 의사 결정 기록이 여러 곳에 있을 수 있다면, 규칙이 그것들을 알아볼 방법(파일 이름 패턴 등)이 필요합니다. 페이지들이 하나의 type을 공유하고 보통 템플릿에서 시작하는 모든 디렉터리에 같은 방식을 쓰세요.
 
 ## 근거
 
-`reasoned`입니다. 템플릿의 type이 모든 사본에 넘어간다는 것을 알아채고 검사와 주석을 추가했습니다. 검사가 생기기 전에 틀린 type으로 커밋된 기록이 있었다면 몇 개였는지는 기록하지 않았습니다. 여러분의 번들에 이미 템플릿이 있다면, 템플릿 파일 밖에서 `type: Template`을 검색해 보십시오. 그 개수가 이 페이지가 다루는 수입니다.
+`reasoned`입니다. 템플릿의 type이 모든 사본에 넘어간다는 것을 알아채고 검사와 주석을 추가했습니다. 검사가 생기기 전에 틀린 type으로 커밋된 기록이 있었다면 몇 개였는지는 기록하지 않았습니다. 여러분의 번들에 이미 템플릿이 있다면, 템플릿 파일 밖에서 `type: Template`을 검색해 보세요. 그 개수가 이 페이지가 다루는 수입니다.

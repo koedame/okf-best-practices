@@ -65,4 +65,4 @@ No conviene fiarse de una batería de fixtures que pasa. Nuestros fixtures los e
 
 ## Cómo lo sabemos
 
-Lo medimos una vez, en cuatro bundles reales de unos 450 documentos, escribiendo cada clave de cada documento, con y sin finales de línea CRLF. Las cifras anteriores salen de esa ejecución. Los bundles de cada equipo contendrán otras formas escritas a mano; conviene ejecutar la ida y vuelta sobre los propios. Una página relacionada trata el lado de YAML del mismo problema: [Lo que el frontmatter por sí solo no pudo hacer](../limits/what-yaml-alone-cannot-do.md).
+Lo medimos una vez, en cuatro bundles reales de unos 450 documentos, escribiendo cada clave de cada documento, con y sin finales de línea CRLF. Las cifras anteriores salen de esa ejecución. Los bundles de cada equipo contendrán otras formas escritas a mano; conviene ejecutar la ida y vuelta sobre los propios. Una página relacionada trata el lado de YAML del mismo problema: [Lo que el frontmatter no pudo hacer por sí solo](../limits/what-yaml-alone-cannot-do.md).

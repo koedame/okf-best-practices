@@ -19,7 +19,7 @@ x-okfbp-source-sha256: "a8fb83679b6c9866a8cdc60da492e8dd7c35254e0244488f569c2848
 
 同一份规范把 index 描述为一组形如 `* [Title](url) - description` 的行，并说每个条目应当包含该概念的 `description` (OKF v0.3 §8)。所以它所推荐的 index 需要两个它并不要求的键。如果页面没有 `description`，写它那一行 index 的人就得自己编一句，而编出来的一行，正是会误导读者的那种行。
 
-我们选这三个键，还因为从 v0.1 到 v0.3 的不兼容变更没有触及它们。那些变更涉及时间戳、引用、路径解析和 trust tier (OKF v0.3 §13.1, Appendix B.1)。
+我们选这三个键，还因为从 v0.1 到 v0.3 的不兼容变更没有触及它们。那些变更涉及时间戳、引用、路径解析和信任层级 (OKF v0.3 §13.1, Appendix B.1)。
 
 ## 我们做了什么
 
@@ -59,4 +59,4 @@ how-to/purge-cache.md: frontmatter is missing description
 
 ## 我们怎么知道
 
-本页的 evidence level 是 `reasoned`。我们从规范的 index 格式 (OKF v0.3 §8) 推出这条规则，并用一项检查来强制执行它。我们没有测量要求写描述是否改变了人或智能体找到页面的速度。在一次相关的测试中，把页面改成 OKF 的形态，并没有改变 LLM 智能体答对的问题数；见[结构没有提高准确率](../agents/structure-did-not-raise-accuracy.md)。这条规则带给我们的，是一个每个页面都出现在其中、并附有描述它的一句话的 index。
+本页的证据等级是 `reasoned`。我们从规范的 index 格式 (OKF v0.3 §8) 推出这条规则，并用一项检查来强制执行它。我们没有测量要求写描述是否改变了人或智能体找到页面的速度。在一次相关的测试中，把页面改成 OKF 的形态，并没有改变 LLM 智能体答对的问题数；见[结构没有提高准确率](../agents/structure-did-not-raise-accuracy.md)。这条规则带给我们的，是一个每个页面都出现在其中、并附有描述它的一句话的 index。

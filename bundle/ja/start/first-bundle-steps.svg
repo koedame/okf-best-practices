@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" role="img" aria-labelledby="t d">
 <title id="t">最初のバンドルの手順</title>
-<desc id="d">最初のバンドルは、ルートのインデックスを持つ 1 つのディレクトリで、ページごとに 3 つのキーとインデックスの 1 行があり、公式のバリデーターと自前のチェッカーで検査します。ステップ 3〜6 は、次のページごとに繰り返します。</desc>
+<desc id="d">最初のバンドルは、ルートのインデックスを持つ 1 つのディレクトリで、ページごとに 3 つのキーとインデックスの 1 行があり、公式のバリデーターと自前のチェッカーでチェックします。ステップ 3〜6 は、次のページごとに繰り返します。</desc>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}

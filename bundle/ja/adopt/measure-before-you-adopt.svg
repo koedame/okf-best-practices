@@ -14,7 +14,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text class="b m" x="24" y="64">最初に期待したこと</text>
 <rect x="24" y="80" width="340" height="110" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
 <text class="b" x="40" y="99">より良い陳腐化の検出</text>
-<text class="" x="40" y="123">再現率 +2.6 ポイント (必要は +10)</text>
+<text class="" x="40" y="123">再現率 +2.6 ポイント（必要は +10）</text>
 <text class="" x="40" y="147">警告は約 14 倍</text>
 <text class="b" x="40" y="171">未達</text>
 <rect x="24" y="202" width="340" height="110" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>

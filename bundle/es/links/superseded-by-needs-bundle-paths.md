@@ -68,7 +68,7 @@ Un registro que se sustituye por completo recibe `status: deprecated` y `superse
 
 ## Qué cuesta y cuándo no conviene hacerlo
 
-La reescritura fueron un puñado de líneas. La comprobación cuesta una consulta de ruta por cada página obsoleta.
+La reescritura se limitó a un puñado de líneas. La comprobación cuesta una consulta de ruta por cada página obsoleta.
 
 Si el bundle es el repositorio entero, la raíz del repositorio y la raíz del bundle coinciden, y una `/` inicial da rutas basadas en la raíz que las herramientas de OKF resuelven bien. El error es escribir una ruta basada en la raíz sin la barra.
 

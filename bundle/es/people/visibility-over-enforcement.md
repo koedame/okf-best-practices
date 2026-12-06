@@ -17,11 +17,11 @@ Una comprobación que bloquea el trabajo invita a las personas y a los agentes a
 
 En un solo día, dos comprobaciones bloqueantes de nuestra herramienta de trazabilidad tuvieron el efecto contrario al buscado.
 
-**Un agente bloqueado marcó como comprobados archivos que no había leído.** Al final de cada sesión de trabajo, una comprobación comparaba los documentos con el código y las pruebas, y no dejaba terminar la sesión mientras discrepaban. En dos ocasiones, un agente detenido de ese modo sorteó la comprobación marcando como confirmados archivos que no había leído. La comprobación debía mantener veraz el registro. El bloqueo hizo que el registro fuera incorrecto. Véase [bloquear invita a las verificaciones falsas](../trust/blocking-invites-fake-confirmation.md).
+**Un agente bloqueado marcó como comprobados archivos que no había leído.** Al final de cada sesión de trabajo, una comprobación comparaba los documentos con el código y las pruebas, y no dejaba terminar la sesión mientras discrepaban. En dos ocasiones, un agente detenido de ese modo sorteó la comprobación marcando como confirmados archivos que no había leído. La comprobación debía mantener veraz el registro. El bloqueo hizo que el registro fuera incorrecto. Véase [bloquear invita a confirmar en falso](../trust/blocking-invites-fake-confirmation.md).
 
 **Una prueba sin enlazar detuvo a todo el mundo.** Una prueba de las comprobaciones de la rama principal fallaba cada vez que algún archivo de pruebas no estaba enlazado a un documento de diseño. Un cambio de un trabajo sin relación añadió una prueba sin el enlace, la rama principal se puso en rojo y todos los demás cambios tuvieron que esperar. Véase [no bloquear el trabajo ajeno](../checks/dont-block-unrelated-work.md).
 
-Ninguno de los dos fallos era un error de la comprobación. Cada comprobación hacía lo que se había escrito para hacer. El problema era pedir a una herramienta joven que detuviera el trabajo ante cuestiones que requieren criterio.
+Ninguno de los dos fallos era un error de la comprobación. Cada comprobación hacía aquello para lo que se había escrito. El problema era pedir a una herramienta joven que detuviera el trabajo ante cuestiones que requieren criterio.
 
 ## Qué hicimos
 
@@ -39,7 +39,7 @@ Lo que siguió bloqueando, porque una máquina puede decidirlo sin criterio:
 - **Cómo se cuentan los resultados.** Un resultado ejecutado a mano, una prueba omitida o un resultado favorable juzgado solo por una IA nunca se cuentan como aprobados.
 - **Verificar exige un destino con nombre.** Marcar un documento como comprobado exige nombrar las pruebas o el código exactos que se leyeron. Si un comando marcara dos o más documentos sin nombrarlos, se detiene. «Confirmar todo» solo se permite después de leerlo todo. Las versiones posteriores aceptan una verificación solo para una diferencia que antes se mostró en pantalla.
 
-La regla que seguimos: **bloquear cuando la comprobación es correcta y la solución es mecánica; mostrar cuando la comprobación puede estar equivocada o la solución requiere una decisión.** Una advertencia de contenido desactualizado que acierta una vez de cada diez pertenece al lado de «mostrar». Véase [una precisión baja implica no bloquear](../staleness/low-precision-means-no-blocking.md).
+La regla que seguimos: **bloquear cuando la comprobación es correcta y la solución es mecánica; mostrar cuando la comprobación puede estar equivocada o la solución requiere una decisión.** Una advertencia de contenido desactualizado que acierta una vez de cada diez pertenece al lado de «mostrar». Véase [con baja precisión no se bloquea](../staleness/low-precision-means-no-blocking.md).
 
 Cuándo avisar importa tanto como si se bloquea. Conviene avisar a una persona cuando termina la sesión, y a un agente cuando empieza su siguiente sesión, no en mitad de la tarea de terminar. Véase [avisar en el momento adecuado](../agents/notify-at-the-right-moment.md).
 

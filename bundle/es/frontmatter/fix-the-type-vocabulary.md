@@ -15,7 +15,7 @@ Cualquier cadena es un `type` válido, así que nada fuera del bundle impedirá 
 
 ## Lo que deja abierto la especificación
 
-En la [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md), `type` es una cadena corta como `Metric`, `Playbook` o `Reference`. "OKF does not register type values centrally. Consumers MUST accept unknown types" (OKF no registra los valores de type de forma central; los consumidores DEBEN aceptar los tipos desconocidos) (OKF v0.3 §4.1). Eso es lo adecuado para un formato pensado para cruzar organizaciones: un lector no debe rechazar un bundle porque sus tipos sean nuevos. También significa que el único lugar donde se puede fijar un vocabulario es el lado del productor, en el propio bundle.
+En la [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md), `type` es una cadena corta como `Metric`, `Playbook` o `Reference`. «OKF does not register type values centrally. Consumers MUST accept unknown types» (OKF no registra los valores de type de forma central; los consumidores DEBEN aceptar los tipos desconocidos) (OKF v0.3 §4.1). Eso es lo adecuado para un formato pensado para cruzar organizaciones: un lector no debe rechazar un bundle porque sus tipos sean nuevos. También significa que el único lugar donde se puede fijar un vocabulario es el lado del productor, en el propio bundle.
 
 ## Qué hicimos
 
@@ -58,7 +58,7 @@ Más adelante incorporamos una herramienta de trazabilidad que tiene sus propios
 
 ## Qué cuesta, y cuándo no hacerlo
 
-El coste es la fricción en el borde. Un tipo nuevo de página exige una decisión breve y un cambio en tres lugares antes de que la página pueda fusionarse. Esa fricción es el objetivo: obliga a plantear la pregunta "¿es un tipo nuevo, o un Playbook con otro nombre?"
+El costo es la fricción en el borde. Un tipo nuevo de página exige una decisión breve y un cambio en tres lugares antes de que la página pueda fusionarse. Esa fricción es el objetivo: obliga a plantear la pregunta «¿es un tipo nuevo, o un Playbook con otro nombre?»
 
 La restricción se mantiene solo del lado del productor. Una herramienta que lee bundles ajenos debe aceptar tipos que nunca ha visto (OKF v0.3 §4.1, §11).
 

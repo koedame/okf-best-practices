@@ -6,7 +6,7 @@ tags: [checks, staleness, scope]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/scope-checks-narrowly.md
-x-okfbp-source-sha256: "1c6d2b235620dce2aa6aed2d9357b9b1e477f328a7da803a4f443ef0f6f47419"
+x-okfbp-source-sha256: "19e10f64a43ed1c2d7063b4b6a8d506bcdc661740b1895cdc1e9d34e82d44552"
 ---
 
 # Ejecutar una comprobación solo donde suele acertar
@@ -61,11 +61,11 @@ El resto de la documentación sigue comprobándose por si queda desactualizada, 
 ## Qué cuesta y cuándo no conviene
 
 - **Alguien tiene que elegir el alcance y mantenerlo al día.** Un archivo de configuración nuevo queda fuera de la comprobación hasta que se añade a la lista.
-- **Las páginas fuera del alcance pueden quedar desactualizadas sin ningún bloqueo.** Ese es el trato: menos falsas alarmas, y nada obliga a leer esas páginas.
+- **Las páginas fuera del alcance pueden quedar desactualizadas sin ningún bloqueo.** Esa es la contrapartida: menos falsas alarmas, y nada obliga a leer esas páginas.
 - **La comprobación acotada sigue siendo estricta.** Cualquier cambio en un archivo de la lista bloquea hasta que se selle la página, aunque el cambio sea irrelevante. Lo aceptamos porque el sello sale barato cuando no hay nada que corregir: leer, confirmar, registrar.
 
 No conviene acotar una comprobación que ya suele acertar. Si la muestra indica que la mayoría de las advertencias son reales, todo el bundle es el alcance adecuado.
 
 ## Cómo lo sabemos
 
-La cifra de una de cada diez está medida: una reproducción de cinco meses sobre unas 220 páginas, una muestra aleatoria de 40 advertencias, leída a mano. Los documentos propios serán distintos; conviene tomar una muestra de las propias advertencias antes de decidir. El estrechamiento en sí es de experiencia: pasamos al alcance de 11 archivos y lo hemos ejecutado desde entonces, pero no repetimos la muestra sobre el alcance acotado, así que no tenemos una cifra de precisión para él. Para saber dónde merece la pena escribir `sources` y otros campos de confianza, véase [Campos de confianza donde compensan](../trust/trust-fields-where-they-pay.md).
+La cifra de una de cada diez está medida: una reproducción de cinco meses sobre unas 220 páginas, una muestra aleatoria de 40 advertencias. Los documentos propios serán distintos; conviene tomar una muestra de las propias advertencias antes de decidir. Acotar el alcance, en cambio, se basa en la experiencia: pasamos al alcance de 11 archivos y lo hemos ejecutado desde entonces, pero no repetimos la muestra sobre el alcance acotado, así que no tenemos una cifra de precisión para él. Para saber dónde merece la pena escribir `sources` y otros campos de confianza, véase [Campos de confianza donde compensan](../trust/trust-fields-where-they-pay.md).

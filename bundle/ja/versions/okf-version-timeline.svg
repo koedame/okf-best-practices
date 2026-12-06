@@ -31,7 +31,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <!-- upgrade 2 -->
 <rect x="64" y="222" width="632" height="84" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
 <text class="v" x="80" y="245">破壊的変更 2 つ</text>
-<text x="80" y="269">パスのフィールドは、ファイルのディレクトリから解決される</text>
+<text x="80" y="269">パスフィールドは、ファイルのディレクトリから解決される</text>
 <text x="80" y="293">信頼レベルは、現在有効な検証からのみ決まる</text>
 
 <!-- v0.3 -->

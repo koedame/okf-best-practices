@@ -6,7 +6,7 @@ tags: [adoption, scope, traceability]
 x-okfbp-evidence: anticipated
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/start-where-change-happens.md
-x-okfbp-source-sha256: "0a4d08e59d03b572d85cf78b9eb366c5862aa5bd4801d3de3a521995f16891d6"
+x-okfbp-source-sha256: "358c62d9cc830384366af1df07d7dc7f1e701e1f63c1720ac2a9d2eba889606c"
 ---
 
 # Documentar primero donde cambia el código y cubrir el resto a grandes rasgos
@@ -17,15 +17,15 @@ Al empezar a vincular documentos con el código, conviene escribir documentos de
 
 Añadimos una herramienta de trazabilidad que mantiene los documentos de OKF vinculados a los archivos de código fuente que describen y avisa cuando cambia un archivo vinculado. El código base tenía unos 730 archivos y ningún documento de ese tipo. En los 30 días anteriores, unos 540 de esos archivos habían cambiado, unas 2100 veces en total.
 
-Esperábamos dos problemas si documentábamos todo al detalle de una vez. La revisión de tantos documentos nuevos no daría abasto. Y con tanto cambio, cada commit generaría avisos del tipo "el código cambió, comprobar el documento", en casi todas las tareas, para documentos que nadie había pedido.
+Esperábamos dos problemas si documentábamos todo al detalle de una vez. La revisión de tantos documentos nuevos no daría abasto. Y con tanto cambio, cada commit generaría avisos del tipo «el código cambió, comprobar el documento», en casi todas las tareas, para documentos que nadie había pedido.
 
 ## Qué hicimos
 
 Decidimos en dos pasos, el mismo día.
 
-**Paso 1: documentos detallados donde hay cambios.** Los documentos de requisitos, de arquitectura y de diseño se añadieron solo para el área que estaba cambiando una tarea. Descartamos cubrir todo el código base con documentos de arquitectura generales en esta fase. Las tareas en paralelo habrían provocado avisos de "el código cambió, el documento no" en cada cambio y habrían competido por actualizar las mismas huellas digitales en el mismo frontmatter.
+**Paso 1: documentos detallados donde hay cambios.** Los documentos de requisitos, de arquitectura y de diseño se añadieron solo para el área que estaba cambiando una tarea. Descartamos cubrir todo el código base con documentos de arquitectura generales en esta fase. Las tareas en paralelo habrían provocado avisos de «el código cambió, el documento no» en cada cambio y habrían competido por actualizar las mismas huellas digitales en el mismo frontmatter.
 
-**Paso 2: resúmenes generales sobre todo lo demás.** Dejar unos 720 archivos sin documento significaba que nadie podía saber a qué funcionalidad pertenecía un archivo. Así que los cubrimos todos con un documento de resumen por funcionalidad, marcado como general, con el código como fuente de verdad:
+**Paso 2: resúmenes generales sobre todo lo demás.** Unos 720 archivos seguían sin estar vinculados a ningún documento, y en ellos nadie podía saber a qué funcionalidad pertenecía un archivo. Así que los cubrimos todos con un documento de resumen por funcionalidad, marcado como general, con el código como fuente de verdad:
 
 ```yaml
 ---
@@ -49,7 +49,7 @@ También consideramos y descartamos:
 | Opción | Por qué no |
 |---|---|
 | Cubrir todo a grandes rasgos y revisar en cada cambio | Los documentos se mantienen actualizados, pero casi todas las tareas pagan una revisión |
-| Documentar solo los unos 170 archivos centrales | Se sigue sin saber a quién pertenecen los otros 550 archivos aproximadamente |
+| Documentar solo los cerca de 170 archivos centrales | Se sigue sin saber a quién pertenecen los cerca de 550 archivos restantes |
 
 ## Qué costó, y cuándo no hacerlo
 

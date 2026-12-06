@@ -6,7 +6,7 @@ tags: [extensions, frontmatter, tools]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/keep-tool-data-in-extension-keys.md
-x-okfbp-source-sha256: "715bdaea60386952ec999383936db0c950e2fa1696093473bcec1a16b4b5bf1c"
+x-okfbp-source-sha256: "5b68b1085bf58866d261dd0b6d1c99ad3dd4bf804f3b3597864c784fbb4743fd"
 ---
 
 # 도구가 소유한 모든 것을 x- 키 아래에 두세요
@@ -15,7 +15,7 @@ x-okfbp-source-sha256: "715bdaea60386952ec999383936db0c950e2fa1696093473bcec1a16
 
 ## 명세가 보장하는 것
 
-세 가지 규칙이 이를 안전하게 합니다(모두 [OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)에서).
+이 방식이 안전한 것은 세 가지 규칙 덕분입니다(모두 [OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)의 규칙).
 
 - "Future OKF versions will not define keys that start with `x-`."(앞으로의 OKF 버전은 `x-`로 시작하는 키를 정의하지 않습니다.) 생산자는 자기 키를 `x-<producer>-<name>`으로 이름 붙여야 합니다(SHOULD)(§4.1).
 - 소비자는 알 수 없는 키를 이유로 개념을 거부해서는 안 됩니다(MUST NOT)(§4.1, §11).
@@ -56,12 +56,12 @@ x-acme-shape-version: "3"
 
 ## 같은 리포지토리의 대조 사례
 
-우리 페이지가 모두 이 방식을 따르는 것은 아닙니다. 약 1,100장의 참조 카드 라이브러리는 `id`, `name` 같은 일반 키를 씁니다. OKF를 도입하기 전에 쓴 것이며 전용 스크립트가 읽습니다. 공식 유효성 검사 도구는 이 키 하나하나를 정보성 발견 사항으로 보고합니다(약 1,100건). 카드의 frontmatter를 다시 쓰는 것은 그것을 읽는 스크립트를 위험하게 할 만큼 가치가 없다고 보아 그대로 두었습니다([이미 있는 frontmatter 위에 OKF 키를 얹습니다](../frontmatter/add-keys-without-breaking-existing-ones.md)). 유효한 OKF입니다. 그러나 앞으로의 버전이 충돌할 수 있는 바로 그런 키이기도 합니다.
+우리 페이지가 모두 이 방식을 따르는 것은 아닙니다. 약 1,000장의 참조 카드 라이브러리는 `id`, `name` 같은 일반 키를 씁니다. OKF를 도입하기 전에 쓴 것이며 전용 스크립트가 읽습니다. 공식 유효성 검사 도구는 이 키 하나하나를 정보성 발견 사항으로 보고합니다(약 1,100건). 카드의 frontmatter를 다시 쓰는 것이 그것을 읽는 스크립트를 위험에 빠뜨릴 만큼의 가치는 없다고 보아 그대로 두었습니다([이미 있는 frontmatter 위에 OKF 키를 얹습니다](../frontmatter/add-keys-without-breaking-existing-ones.md)). 유효한 OKF입니다. 그러나 앞으로의 버전이 충돌할 수 있는 바로 그런 키이기도 합니다.
 
 ## 비용과 하지 말아야 할 때
 
 - 키가 길어집니다. `x-acme-relations`는 `relations`보다 입력하기 불편합니다.
-- 일반 도구는 여러분의 키를 보지만 이해하지는 못합니다. 번들 그래프를 그리는 뷰어는 `x-acme-relations`에서 엣지를 그리지 않습니다. 여러분의 도구를 쓰지 않는 독자에게 중요한 관계라면 본문에도 일반 링크로 쓰세요. [범용 도구는 확장 키를 무시합니다](../limits/generic-tools-ignore-your-extensions.md)를 참고하세요.
+- 범용 도구는 여러분의 키를 보지만 이해하지는 못합니다. 번들 그래프를 그리는 뷰어는 `x-acme-relations`에서 엣지를 그리지 않습니다. 여러분의 도구를 쓰지 않는 독자에게 중요한 관계라면 본문에도 일반 링크로 쓰세요. [범용 도구는 확장 키를 무시합니다](../limits/generic-tools-ignore-your-extensions.md)를 참고하세요.
 - 생산자 이름을 잘 고르는 일은 여전히 필요합니다. [확장 접두사를 바꾸려면 모든 페이지와 모든 도구를 고쳐 써야 합니다](choose-your-prefix-early.md)를 참고하세요.
 
 표준 키가 이미 원하는 뜻을 갖고 있다면 확장을 만들지 말고 그것을 쓰세요. `status: deprecated`가 있는데 `x-acme-deprecated: true`를 쓰지 마세요(§5.4).

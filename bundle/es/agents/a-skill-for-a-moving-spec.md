@@ -24,7 +24,7 @@ Un bundle puede declarar su versión con `okf_version` en el `index.md` de su ra
 Analizamos una agent skill publicada para OKF. Su archivo de entrada ocupaba unos 35 KB. Contenía el texto de la especificación de la v0.1, la v0.2 y la v0.3, una guía de conversión y scripts de shell que comprueban un bundle. Dos decisiones suyas merecían copiarse:
 
 1. **El texto de la especificación de cada versión está en su propio archivo de referencia**, aparte de las instrucciones.
-2. **Las prohibiciones del escritor son una lista numerada propia**, aparte de los procedimientos: no inventar datos, no fingir un visto bueno humano, no borrar claves que no se reconocen.
+2. **Las prohibiciones del escritor son una lista numerada propia**, aparte de los procedimientos: no inventar datos, no fingir una confirmación humana, no borrar claves que no se reconocen.
 
 La segunda coincide con reglas que nuestra propia herramienta de trazabilidad ya seguía. No adoptamos la skill, porque nuestro propio checker y nuestras herramientas ya cubrían lo que hacía.
 

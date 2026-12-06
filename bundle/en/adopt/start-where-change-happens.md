@@ -23,7 +23,7 @@ We decided in two steps, on the same day.
 
 **Step 1: detailed documents where change happens.** Requirements, architecture and design documents were added only for the area a task was changing. We rejected covering the whole codebase with coarse architecture documents at this stage. Parallel tasks would have triggered "code changed, document did not" findings on every change and competed to update the same fingerprints in the same frontmatter.
 
-**Step 2: coarse overviews over everything else.** Leaving about 720 files with no document meant nobody could tell which feature a file belonged to. So we covered all of them with one overview document per feature, marked as coarse, with the code as the source of truth:
+**Step 2: coarse overviews over everything else.** About 720 files were still not linked to any document, and for those nobody could tell which feature a file belonged to. So we covered all of them with one overview document per feature, marked as coarse, with the code as the source of truth:
 
 ```yaml
 ---

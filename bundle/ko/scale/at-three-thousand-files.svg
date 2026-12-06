@@ -21,11 +21,11 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <rect x="248" y="132" width="95" height="24" rx="3" fill="#94a3b8"/>
 <text class="v" x="353" y="149">≈350</text>
 
-<text x="232" y="185" text-anchor="end">결정 기록</text>
+<text x="232" y="185" text-anchor="end">의사 결정 기록</text>
 <rect x="248" y="168" width="59.7" height="24" rx="3" fill="#94a3b8"/>
 <text class="v" x="318" y="185">≈220</text>
 
-<text x="232" y="221" text-anchor="end">방법 안내 페이지</text>
+<text x="232" y="221" text-anchor="end">방법 가이드</text>
 <rect x="248" y="204" width="51.6" height="24" rx="3" fill="#94a3b8"/>
 <text class="v" x="310" y="221">≈190</text>
 

@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: Put trust fields only on the pages that must keep up with a source
-description: Adding sources and a content hash to all of about 215 pages found nothing that version history did not already find, and 90% of the warnings needed no fix. We kept sources, generated and verified for one bundle of 17 design pages that track 11 configuration files, and a test fails when one of those files changes and its page does not.
+description: Adding sources and a content hash to all of about 215 pages found nothing that version history did not already find, and 36 of a random sample of 40 warnings needed no fix. We kept sources, generated and verified for one bundle of 17 design pages that track 11 configuration files, and a test fails when one of those files changes and its page does not.
 tags: [trust, sources, staleness, measurement]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
@@ -74,4 +74,4 @@ Every other bundle carries `type`, `title` and `description`, and no trust field
 
 ## How we know
 
-Measured, once: one replay of about 2,200 commits over about five months, about 215 pages, and a hand-read sample of 40 warnings. The pages followed OKF v0.2 at the time. The design bundle's rules are experienced: they have been in force since, and the test fails when a listed file changes. Your numbers will depend on how many of your pages restate files that change often.
+Measured, once: one replay of about 2,200 commits over about five months, about 215 pages, and a random sample of 40 warnings. The pages followed OKF v0.2 at the time. The design bundle's rules are experienced: they have been in force since, and the test fails when a listed file changes. Your numbers will depend on how many of your pages restate files that change often.

@@ -5,7 +5,7 @@ description: OKF bundle 是一棵由 Markdown 文件组成的目录树，当文�
 tags: [okf, specification, bundle]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-is-okf.md
-x-okfbp-source-sha256: "2f24f057641184e6daf7fc729ced1af96694dfb47f199cf72a6666cb54d97103"
+x-okfbp-source-sha256: "50e559eedd9ab8dc7f941a54659028d00cf8d4301d9ec145ebcfd7f6c6cebb5a"
 ---
 
 # OKF 是由带 YAML frontmatter 的 Markdown 文件组成的目录
@@ -16,7 +16,7 @@ Open Knowledge Format (OKF) 把知识存放在一个由 Markdown 文件组成的
 
 ## bundle 是分发的单位
 
-规范把 [bundle](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) 定义为 "a self-contained, hierarchical collection of knowledge documents. The unit of distribution." (OKF v0.3 §2)，即自成一体、分层组织的知识文档集合，也就是分发的单位。bundle 可以作为 git 仓库发布（这是规范推荐的方式），也可以作为 tar 或 zip 压缩包发布，或者作为较大仓库的一个子目录 (OKF v0.3 §3)。在最后一种情况下，bundle 根目录中带 frontmatter 的 `index.md` 标出 bundle 的起点 (OKF v0.3 §2)。
+规范把 [bundle](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) 定义为 "a self-contained, hierarchical collection of knowledge documents. The unit of distribution." (OKF v0.3 §2)，即自成一体、分层组织的知识文档集合，也就是分发的单位。bundle 可以作为 git 仓库发布 (这是规范推荐的方式)，也可以作为 tar 或 zip 压缩包发布，或者作为较大仓库的一个子目录 (OKF v0.3 §3)。在最后一种情况下，bundle 根目录中带 frontmatter 的 `index.md` 标出 bundle 的起点 (OKF v0.3 §2)。
 
 ![只有带非空 type 的 Markdown 文件才是概念；index.md 和 log.md 是保留名称，其他文件是静态资源或被跳过。](bundle-anatomy.svg)
 
@@ -59,9 +59,9 @@ tags: [onboarding, support]
 # First week for new support staff
 ```
 
-`type` 的取值没有中央列表，消费者必须接受自己不认识的类型 (OKF v0.3 §4.1)。`title`、`description`（一句话）、`resource` 和 `tags` 是可选的。自己的键放在 `x-` 前缀之下，OKF 的后续版本不会使用这个前缀 (OKF v0.3 §4.1)。正文是 CommonMark，并支持 GitHub Flavored Markdown 的表格和脚注 (OKF v0.3 §4.2)。
+`type` 的取值没有中央列表，消费者必须接受自己不认识的类型 (OKF v0.3 §4.1)。`title`、`description` (一句话)、`resource` 和 `tags` 是可选的。自己的键放在 `x-` 前缀之下，OKF 的后续版本不会使用这个前缀 (OKF v0.3 §4.1)。正文是 CommonMark，并支持 GitHub Flavored Markdown 的表格和脚注 (OKF v0.3 §4.2)。
 
-## index 和 log 是可选文件，形式固定
+## index 和更新日志是可选文件，形式固定
 
 `index.md` 可以放在任何一层。它的正文是若干标题，标题下是形如 `* [Title](url) - description` 的行，每个条目应当带上该概念的 `description` (OKF v0.3 §8)。只有 bundle 根目录的 index 有 frontmatter：`okf_version`、`title`、`description` 和 `license`，都是可选的，不过规范说，生产者应当在每个 bundle 中放一个带 `okf_version` 的根 index (OKF v0.3 §8.1)。
 
@@ -71,7 +71,7 @@ tags: [onboarding, support]
 
 链接就是普通的 Markdown 链接。"A link asserts an untyped, directed relationship." (OKF v0.3 §2)，即链接断言的是一种没有类型的、有方向的关系。`[[wikilink]]` 不是链接 (OKF v0.3 §6.1)。以 `/` 开头的路径从 bundle 根目录解析，其他路径从文件自身所在的目录解析，消费者必须两种都能解析 (OKF v0.3 §6)。
 
-来源和生命周期相关的键（`sources`、`generated`、`verified`、`status`、`stale_after`）都是可选的 (OKF v0.3 §5)。由它们计算出的 trust tier "are advisory signals, not access control." (OKF v0.3 §5.3)，即只是供参考的信号，而非访问控制。
+来源和生命周期相关的键 (`sources`、`generated`、`verified`、`status`、`stale_after`) 都是可选的 (OKF v0.3 §5)。由它们计算出的信任层级 "are advisory signals, not access control." (OKF v0.3 §5.3)，即只是供参考的信号，而非访问控制。
 
 ## 符合性只要求两件事
 
@@ -83,6 +83,6 @@ tags: [onboarding, support]
 
 OKF 尚未到达 1.0。在 1.0 之前，次版本可能包含不兼容变更，并且每一项都必须列在规范的 Changes 一节中 (OKF v0.3 §12)。规范没有说明 1.0 何时发布。
 
-其他网站也会概述 OKF，而概述描述的可能是更早的版本。请核对概述所指的版本。当某份概述（包括本指南）与规范不一致时，以规范为准。
+其他网站也会概述 OKF，而概述描述的可能是更早的版本。请核对概述所指的版本。当某份概述 (包括本指南) 与规范不一致时，以规范为准。
 
 要判断 OKF 是否适合你的文档，请阅读[收益与代价](benefits-and-costs.md)。要在一个目录上试用，请按[你的第一个 bundle](your-first-bundle.md)操作。术语的定义见[术语表](../meta/glossary.md)。

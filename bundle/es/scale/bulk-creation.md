@@ -52,7 +52,7 @@ else:
 
 Tres reglas lo hicieron seguro:
 
-- **La clave de la caché es el texto del archivo, no su nombre ni su fecha de modificación.** Si el texto cambió, la caché falla y el archivo se vuelve a analizar. No puede devolverse un resultado desactualizado.
+- **La clave de la caché es el texto del archivo, no su nombre ni su fecha de modificación.** Si el texto cambió, se produce un fallo de caché y el archivo se vuelve a analizar. No puede devolverse un resultado desactualizado.
 - **La caché vive durante un solo proceso.** No hay nada que invalidar entre ejecuciones ni nada en disco que pueda fallar.
 - **Una prueba mantiene el límite.** Una prueba de regresión crea y comprueba unos 300 documentos y falla si tarda más de 30 segundos. El límite es holgado a propósito, para que la prueba falle ante un regreso al comportamiento cuadrático y no por una máquina lenta.
 
@@ -65,7 +65,7 @@ Tres reglas lo hicieron seguro:
 
 ## Qué cuesta y cuándo no hace falta
 
-El cambio fue pequeño: unas pocas docenas de líneas en el cargador y en el comando por lotes, más la prueba. El coste es una caché que nunca debe devolver un resultado antiguo, y por eso la clave es el texto completo.
+El cambio fue pequeño: unas pocas docenas de líneas en el cargador y en el comando por lotes, más la prueba. El costo es una caché que nunca debe devolver un resultado antiguo, y por eso la clave es el texto completo.
 
 No hace falta si los documentos se crean de pocos en pocos, o si la herramienta nunca recarga el bundle dentro de un bucle. Conviene buscar el patrón «escribir un archivo y luego recargarlo todo» en cualquier comando que cree o migre muchos archivos a la vez. Es fácil de escribir, porque recargar es la manera más sencilla de hacer visible el archivo nuevo, y no se nota hasta que el lote es grande.
 

@@ -19,13 +19,13 @@ x-okfbp-source-sha256: "4ac560c619731453d1b6f51451b6391593231d638be297ac1018fe34
 
 ## 1단계: 디렉터리 하나를 고르고 경로를 유지합니다
 
-디렉터리 하나가 번들 하나가 됩니다. 방법을 설명하는 페이지나 설계 기록의 폴더처럼 사람들이 이미 쓰고 있는 것을 고르십시오. 파일을 옮기거나 이름을 바꾸지 마십시오. 다른 페이지, 스크립트, 링크가 그 경로를 가리킵니다. frontmatter와 인덱스 줄을 추가하고 파일 배치는 그대로 둡니다. [디렉터리 하나씩 마이그레이션하기](../adopt/migrate-one-directory-at-a-time.md)와 [경로를 안정적으로 유지하기](../adopt/keep-paths-stable.md)를 참고하십시오.
+디렉터리 하나가 번들 하나가 됩니다. 방법 가이드나 설계 기록의 폴더처럼 사람들이 이미 쓰고 있는 것을 고르세요. 파일을 옮기거나 이름을 바꾸지 마세요. 다른 페이지, 스크립트, 링크가 그 경로를 가리킵니다. frontmatter와 인덱스 줄을 추가하고 파일 배치는 그대로 둡니다. [디렉터리 하나씩 마이그레이션하기](../adopt/migrate-one-directory-at-a-time.md)와 [경로를 안정적으로 유지하기](../adopt/keep-paths-stable.md)를 참고하세요.
 
-아직 변환하지 않은 페이지는 그 자리에 두어도 됩니다. `type`이 없는 `.md` 파일은 개념이 아니며 소비자가 건너뜁니다(OKF v0.3 §3.2). [섞인 번들도 유효합니다](../adopt/mixed-bundles-are-valid.md)를 참고하십시오.
+아직 변환하지 않은 페이지는 그 자리에 두어도 됩니다. `type`이 없는 `.md` 파일은 개념이 아니며 소비자가 건너뜁니다(OKF v0.3 §3.2). [섞인 번들도 유효합니다](../adopt/mixed-bundles-are-valid.md)를 참고하세요.
 
 ## 2단계: 루트 인덱스를 씁니다
 
-번들 루트의 `index.md`는 frontmatter가 있는 유일한 인덱스입니다. 키는 선택 사항이지만, 명세는 생산자가 `okf_version`을 선언하는 것이 좋다고 말합니다(OKF v0.3 §8.1). YAML이 문자열로 읽도록 버전에 따옴표를 붙이십시오(OKF v0.3 §4).
+번들 루트의 `index.md`는 frontmatter가 있는 유일한 인덱스입니다. 키는 선택 사항이지만, 명세는 생산자가 `okf_version`을 선언하는 것이 좋다고 말합니다(OKF v0.3 §8.1). YAML이 문자열로 읽도록 버전에 따옴표를 붙이세요(OKF v0.3 §4).
 
 ```markdown
 ---
@@ -58,15 +58,15 @@ description: The accounts, shadowing sessions and reading a new support engineer
 ---
 ```
 
-`description`은 파일 이름이 아니라 페이지를 읽은 뒤에 쓰십시오. 읽지 않고 쓴 설명은 인덱스를 읽는 모든 사람을 오도합니다. [설명은 페이지를 읽고 쓰기](../frontmatter/write-descriptions-by-reading.md)를 참고하십시오. 도구가 읽는 frontmatter가 이미 있는 페이지라면, 맨 위에 키 세 개를 추가하고 기존 키는 그대로 두십시오. [기존 키를 깨뜨리지 않고 키 추가하기](../frontmatter/add-keys-without-breaking-existing-ones.md)를 참고하십시오.
+`description`은 파일 이름이 아니라 페이지를 읽은 뒤에 쓰세요. 읽지 않고 쓴 설명은 인덱스를 읽는 모든 사람을 오도합니다. [설명은 페이지를 읽고 쓰기](../frontmatter/write-descriptions-by-reading.md)를 참고하세요. 도구가 읽는 frontmatter가 이미 있는 페이지라면, 맨 위에 키 세 개를 추가하고 기존 키는 그대로 두세요. [기존 키를 깨뜨리지 않고 키 추가하기](../frontmatter/add-keys-without-breaking-existing-ones.md)를 참고하세요.
 
 ## 4단계: 모든 페이지에 인덱스 줄을 답니다
 
-항목은 `* [Title](url) - description` 형식이며, 개념의 `description`을 넣는 것이 좋습니다(OKF v0.3 §8). 하위 수준의 `index.md`에는 frontmatter가 없습니다(OKF v0.3 §8). 큰 그룹은 루트 인덱스가 한없이 커지게 두지 말고 자신의 하위 인덱스로 나누십시오. [인덱스는 커집니다](../index-and-log/indexes-grow.md)를 참고하십시오.
+항목은 `* [Title](url) - description` 형식이며, 개념의 `description`을 넣는 것이 좋습니다(OKF v0.3 §8). 하위 수준의 `index.md`에는 frontmatter가 없습니다(OKF v0.3 §8). 큰 그룹은 루트 인덱스가 한없이 커지게 두지 말고 자신의 하위 인덱스로 나누세요. [인덱스는 커집니다](../index-and-log/indexes-grow.md)를 참고하세요.
 
 ## 5단계: 로그를 시작합니다
 
-`log.md`는 날짜 제목을 최신 순으로 쓰고 frontmatter가 없습니다(OKF v0.3 §9). 번들의 구조를 바꾸는 변경에 같은 변경 안에서 한 줄을 쓰십시오. [로그는 같은 변경에 쓰기](../index-and-log/write-the-log-in-the-same-change.md)를 참고하십시오.
+`log.md`는 날짜 제목을 최신 순으로 쓰고 frontmatter가 없습니다(OKF v0.3 §9). 번들의 구조를 바꾸는 변경에 같은 변경 안에서 한 줄을 쓰세요. [로그는 같은 변경에 쓰기](../index-and-log/write-the-log-in-the-same-change.md)를 참고하세요.
 
 ```markdown
 ## YYYY-MM-DD
@@ -76,15 +76,15 @@ description: The accounts, shadowing sessions and reading a new support engineer
 
 ## 6단계: 검사합니다
 
-명세 리포지토리에 공개된 유효성 검사 도구를 돌리고, 이어서 직접 정한 규칙을 검사합니다. 유효성 검사 도구는 적합성을 확인하며 여러분의 규칙은 모릅니다. [공식 유효성 검사 도구는 최저선입니다](../checks/the-official-validator-is-a-floor.md)를 참고하십시오.
+명세 리포지토리에 공개된 유효성 검사 도구를 돌리고, 이어서 직접 정한 규칙을 검사합니다. 유효성 검사 도구는 적합성을 확인하며 여러분의 규칙은 모릅니다. [공식 유효성 검사 도구는 최저선입니다](../checks/the-official-validator-is-a-floor.md)를 참고하세요.
 
 ## 첫날 채택할 다섯 가지 규칙
 
-1. **`type`, `title`, `description`을 필수로 합니다.** 명세가 요구하는 것은 `type`뿐입니다(OKF v0.3 §4.1). 나머지 둘이 없으면 인덱스에 보여 줄 것이 없습니다. [세 키를 필수로 하기](../frontmatter/require-three-keys.md)를 참고하십시오.
-2. **타입 어휘를 작은 표로 정합니다.** 타입은 중앙에 등록되지 않으므로(OKF v0.3 §4.1) 여러분이 정합니다. 표와 검사 도구는 같은 변경에서 바꾸십시오. 템플릿에서 복사한 페이지는 템플릿의 타입을 그대로 가질 수 있으므로 그것도 검사하십시오. [타입 어휘를 정하기](../frontmatter/fix-the-type-vocabulary.md)와 [템플릿의 type이 그대로 남은 경우](../frontmatter/template-type-left-behind.md)를 참고하십시오.
-3. **모든 개념에 인덱스로 닿을 수 있게 하고, 검사가 빠진 줄을 출력하게 합니다.** [모든 개념에 인덱스로 닿을 수 있게 하기](../index-and-log/every-concept-reachable-from-an-index.md)를 참고하십시오.
-4. **확장 접두사를 지금 정합니다.** 명세는 `x-<producer>-<name>`을 요청합니다(OKF v0.3 §4.1). 우리는 나중에 접두사를 바꾸었고, 페이지 17개와 그것을 읽는 코드를 다시 써야 했습니다. [접두사를 일찍 정하기](../extensions/choose-your-prefix-early.md)를 참고하십시오.
-5. **규칙은 문장이 아니라 검사로 강제합니다.** 테스트에서, 그리고 변경을 병합하기 전에 돌리십시오. 문장으로 쓴 규칙은 매번 읽히지 않습니다. [문장이 아니라 검사로 강제하기](../checks/enforce-with-checks-not-prose.md)를 참고하십시오.
+1. **`type`, `title`, `description`을 필수로 합니다.** 명세가 요구하는 것은 `type`뿐입니다(OKF v0.3 §4.1). 나머지 둘이 없으면 인덱스에 보여 줄 것이 없습니다. [세 키를 필수로 하기](../frontmatter/require-three-keys.md)를 참고하세요.
+2. **타입 어휘를 작은 표로 정합니다.** 타입은 중앙에 등록되지 않으므로(OKF v0.3 §4.1) 여러분이 정합니다. 표와 검사 도구는 같은 변경에서 바꾸세요. 템플릿에서 복사한 페이지는 템플릿의 타입을 그대로 가질 수 있으므로 그것도 검사하세요. [타입 어휘를 정하기](../frontmatter/fix-the-type-vocabulary.md)와 [템플릿의 type이 그대로 남은 경우](../frontmatter/template-type-left-behind.md)를 참고하세요.
+3. **모든 개념에 인덱스로 닿을 수 있게 하고, 검사가 빠진 줄을 출력하게 합니다.** [모든 개념이 인덱스에서 닿도록 하기](../index-and-log/every-concept-reachable-from-an-index.md)를 참고하세요.
+4. **확장 접두사를 지금 정합니다.** 명세는 `x-<producer>-<name>`을 요청합니다(OKF v0.3 §4.1). 우리는 나중에 접두사를 바꾸었고, 페이지 17개와 그것을 읽는 코드를 다시 써야 했습니다. [접두사를 일찍 정하기](../extensions/choose-your-prefix-early.md)를 참고하세요.
+5. **규칙은 문장이 아니라 검사로 강제합니다.** 테스트에서, 그리고 변경을 병합하기 전에 돌리세요. 문장으로 쓴 규칙은 매번 읽히지 않습니다. [문장이 아니라 검사로 강제하기](../checks/enforce-with-checks-not-prose.md)를 참고하세요.
 
 검사 도구가 읽는 규칙 파일은 이 정도로 작아도 됩니다.
 
@@ -105,7 +105,7 @@ onboarding/escalation.md: not reachable from any index
 
 ## 드는 비용과, 여기서 멈출 때
 
-페이지를 추가할 때마다 인덱스 한 줄이 들고, 검사 도구는 직접 유지해야 하는 코드입니다. 디렉터리에 페이지가 열두 개쯤이고 검색이 이미 그 페이지들을 찾아 준다면, 더 나아가기 전에 [OKF를 쓰지 않아도 되는 경우](when-not-to-use-okf.md)를 읽으십시오.
+페이지를 추가할 때마다 인덱스 한 줄이 들고, 검사 도구는 직접 유지해야 하는 코드입니다. 디렉터리에 페이지가 열두 개쯤이고 검색이 이미 그 페이지들을 찾아 준다면, 더 나아가기 전에 [OKF를 쓰지 않아도 되는 경우](when-not-to-use-okf.md)를 읽으세요.
 
 ## 근거
 

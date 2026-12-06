@@ -13,7 +13,7 @@ x-okfbp-source-sha256: "02da2f2869c292327ad30325c355bc682a5d41e851ffd08ecbfff8ad
 
 La generación aumentada por recuperación (RAG) es una manera de encontrar texto. OKF es una manera de guardar texto con una forma conocida. Cualquiera de las dos se puede usar sola, y un bundle de OKF se puede dar como entrada a un flujo de RAG.
 
-**No hemos medido OKF frente a RAG.** Todo lo que dice esta página se razona a partir de la especificación y de lo que RAG hace según se sabe de forma generalizada. La única medición relacionada que tenemos es más acotada, y se describe más abajo con sus límites.
+**No hemos medido OKF frente a RAG.** Todo lo que dice esta página se razona a partir de la especificación y de lo que se sabe en general sobre cómo funciona RAG. La única medición relacionada que tenemos es más acotada, y se describe más abajo con sus límites.
 
 ## En qué es buena RAG
 

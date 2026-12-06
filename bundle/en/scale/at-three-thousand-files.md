@@ -35,7 +35,7 @@ When we decided to move our main documentation folders to OKF, about 360 pages t
 
 ### The checker's run time
 
-A checker we wrote reads the frontmatter of every page and checks shape and reachability. At about 1,700 pages it took 4.0 to 4.9 seconds per run. That would be tolerable once a day. It was not tolerable because it was called often: in one tally of the shell commands our agents ran, about 650 of about 54,000 were this checker. Most of the time went into parsing YAML. We cut it to 1.4 to 1.9 seconds with a faster parser and by reading each page only once, then cached the parsed results, and later rewrote the checker in a compiled language. See [make the checker fast](../checks/make-the-checker-fast.md).
+A checker we wrote reads the frontmatter of every page and checks shape and reachability. At about 1,700 pages it took 4.0 to 4.9 seconds per run. That would be tolerable once a day. It was not tolerable because it was called often: in one tally of the shell commands our agents ran, about 660 of about 54,000 were this checker. Most of the time went into parsing YAML. We cut it to 1.4 to 1.9 seconds with a faster parser and by reading each page only once, then cached the parsed results, and later rewrote the checker in a compiled language. See [make the checker fast](../checks/make-the-checker-fast.md).
 
 In a separate bundle of about 1,300 documents, the cause of slowness was different: not reading files but recomputing results on every call. See [recomputation, not reading](recomputation-not-reading.md).
 

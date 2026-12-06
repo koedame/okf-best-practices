@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 336" role="img" aria-labelledby="t d">
-<title id="t">试验中始终加载的文本（完整文件）</title>
+<title id="t">试验中始终加载的文本 (完整文件)</title>
 <desc id="d">始终加载的文件中加入 index 和 frontmatter 后，总量从约 65 KB 增加到约 90 KB，超出 65 KB 上限约 38%。</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
@@ -9,7 +9,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 .w{fill:#dc2626;font-weight:600}
 </style>
 <rect width="720" height="336" rx="12" fill="#f8fafc"/>
-<text class="h" x="24" y="36">试验中始终加载的文本（完整文件）</text>
+<text class="h" x="24" y="36">试验中始终加载的文本 (完整文件)</text>
 
 <!-- scale: 5 px per KB from x=24; limit 65 KB at x=349 -->
 <line x1="24" y1="80" x2="24" y2="268" stroke="#475569" stroke-width="1"/>

@@ -43,7 +43,7 @@ La forma OKF seguía la versión 0.2 de la [especificación](https://github.com/
 |---|---|---|---|
 | Respuestas correctas | 23 de 24 | 23 de 24 | 23 de 24 |
 | Llamadas a herramientas | 16 | 20 | 20 |
-| Tokens | unos 117 000 | unos 111 000 | unos 122 000 |
+| Tokens | unos 117 000 | unos 111 000 | unos 122 000 |
 
 La misma pregunta falló en las tres condiciones. Su respuesta, el nombre de un argumento de línea de comandos, no estaba en ningún documento; solo la tenía el código. Todas las demás preguntas se respondieron correctamente en todas las condiciones.
 
@@ -57,7 +57,7 @@ Así que este resultado se refiere a un solo tipo de pregunta. No demuestra que 
 
 ## Dónde encaja OKF
 
-OKF compensa su coste con otras preguntas: «¿qué tenemos sobre esto?», «¿cuáles de estas páginas están vigentes?», «¿quién comprobó esto por última vez y cuándo?». Estas necesitan un índice (OKF v0.3 §8), un `status` (OKF v0.3 §5.4) y registros `verified` (OKF v0.3 §5.2). Nuestra prueba no hizo ninguna de ellas.
+OKF compensa su costo con otras preguntas: «¿qué tenemos sobre esto?», «¿cuáles de estas páginas están vigentes?», «¿quién comprobó esto por última vez y cuándo?». Estas necesitan un índice (OKF v0.3 §8), un `status` (OKF v0.3 §5.4) y registros `verified` (OKF v0.3 §5.2). Nuestra prueba no hizo ninguna de ellas.
 
 Tras esta prueba decidimos no adoptar OKF, y lo adoptamos en menos de una semana por otras razones: la misma forma en todas las páginas, un índice que muestra lo que existe y la posibilidad de que lo lean herramientas externas de OKF. No lo adoptamos por la exactitud de las respuestas, y dejamos la detección de contenido desactualizado fuera del formato. Esa historia está en [medir antes de adoptar](../adopt/measure-before-you-adopt.md).
 

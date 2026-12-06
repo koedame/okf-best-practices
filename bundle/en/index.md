@@ -11,6 +11,8 @@ Field-tested practices for the Open Knowledge Format (OKF): what worked, what fa
 This is an unofficial, community-maintained guide. The OKF specification is the normative source; where this guide
 and the specification disagree, the specification wins.
 
+The practices give tools the checks that have one right answer, give LLM agents the reading and drafting, and leave decisions and reviews to people, all on the same files. See [People, LLM agents and tools each get the work they do reliably, and all three read the same file](/start/people-agents-and-tools-share-one-file.md).
+
 ## Start here
 
 - [Start here](/start/index.md): What OKF is, what the specification leaves to you, what it gained and cost one team, when to skip it, and how to build a first bundle. Read these before the practice pages.

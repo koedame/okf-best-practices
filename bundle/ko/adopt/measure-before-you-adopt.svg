@@ -14,7 +14,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text class="b m" x="24" y="64">처음의 기대</text>
 <rect x="24" y="80" width="340" height="110" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
 <text class="b" x="40" y="99">더 나은 오래된 페이지 탐지</text>
-<text class="" x="40" y="123">재현율 +2.6포인트, 필요 +10</text>
+<text class="" x="40" y="123">재현율 +2.6%p, 필요 +10</text>
 <text class="" x="40" y="147">경고 약 14배</text>
 <text class="b" x="40" y="171">미충족</text>
 <rect x="24" y="202" width="340" height="110" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>

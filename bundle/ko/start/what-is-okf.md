@@ -5,7 +5,7 @@ description: OKF 번들은 Markdown 파일로 이루어진 디렉터리 트리�
 tags: [okf, specification, bundle]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-is-okf.md
-x-okfbp-source-sha256: "2f24f057641184e6daf7fc729ced1af96694dfb47f199cf72a6666cb54d97103"
+x-okfbp-source-sha256: "50e559eedd9ab8dc7f941a54659028d00cf8d4301d9ec145ebcfd7f6c6cebb5a"
 ---
 
 # OKF는 YAML frontmatter가 붙은 Markdown 파일의 디렉터리입니다
@@ -46,7 +46,7 @@ acme-handbook/
 
 ## 개념에 필요한 키는 하나입니다
 
-frontmatter는 첫 줄의 `---`로 시작해 다음에 나오는 `---`에서 끝나며, 핵심 스키마를 쓴 YAML 1.2 매핑으로 파싱되어야 합니다(OKF v0.3 §4). 최소 요건에 대해 명세는 분명하게 말합니다. "`type` is the only key that is always required. A concept that has only `type` is fully conformant."(`type`은 항상 필수인 유일한 키입니다. `type`만 있는 개념도 완전히 적합합니다.) (OKF v0.3 §4.1)
+frontmatter는 정확히 `---`만 있는 첫 줄에서 시작해 그다음 `---`만 있는 줄에서 끝나며, 핵심 스키마를 쓴 YAML 1.2 매핑으로 파싱되어야 합니다(OKF v0.3 §4). 최소 요건에 대해 명세는 분명하게 말합니다. "`type` is the only key that is always required. A concept that has only `type` is fully conformant."(`type`은 항상 필수인 유일한 키입니다. `type`만 있는 개념도 완전히 적합합니다.) (OKF v0.3 §4.1)
 
 ```markdown
 ---
@@ -83,6 +83,6 @@ tags: [onboarding, support]
 
 OKF는 아직 1.0에 이르지 않았습니다. 1.0 이전에는 마이너 버전에서 호환성이 손상되는 변경이 있을 수 있고, 그 변경은 모두 명세의 Changes 절에 적어야 합니다(OKF v0.3 §12). 명세는 1.0이 언제 나올지 밝히지 않습니다.
 
-다른 사이트도 OKF를 요약하는데, 요약은 이전 버전을 설명하고 있을 수 있습니다. 요약이 가리키는 버전을 확인하십시오. 이 가이드를 포함해 요약이 명세와 다르면 명세가 옳습니다.
+다른 사이트도 OKF를 요약하는데, 요약은 이전 버전을 설명하고 있을 수 있습니다. 요약이 가리키는 버전을 확인하세요. 이 가이드를 포함해 요약이 명세와 다르면 명세가 옳습니다.
 
-OKF가 여러분의 문서에 맞는지 판단하려면 [이점과 비용](benefits-and-costs.md)을 읽으십시오. 디렉터리 하나에 시험해 보려면 [첫 번째 번들](your-first-bundle.md)을 따라 하십시오. 용어는 [용어집](../meta/glossary.md)에 정의되어 있습니다.
+OKF가 여러분의 문서에 맞는지 판단하려면 [이점과 비용](benefits-and-costs.md)을 읽으세요. 디렉터리 하나에 시험해 보려면 [첫 번째 번들](your-first-bundle.md)을 따라 하세요. 용어는 [용어집](../meta/glossary.md)에 정의되어 있습니다.

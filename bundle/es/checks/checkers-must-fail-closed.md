@@ -21,7 +21,7 @@ La especificación aplica esta regla a los contenidos desactualizados: un consum
 
 Nuestro checker de páginas de diseño delega parte de su trabajo. Le pregunta a nuestra herramienta de trazabilidad si el código y la configuración que describe una página han cambiado desde la última vez que se confirmó la página. Esa delegación puede fallar de varias maneras, y enumeramos cada una:
 
-- la herramienta de trazabilidad no se ejecuta (no está instalada, se cuelga, termina con un código inesperado),
+- la herramienta de trazabilidad no se ejecuta (no está instalada, se cierra inesperadamente, termina con un código inesperado),
 - su salida no tiene la forma que espera el checker (una versión nueva cambió el formato),
 - la configuración del proyecto desactivó la regla de desfase de la que depende el checker,
 - el propio archivo de configuración de la herramienta de trazabilidad no se puede analizar.
@@ -48,21 +48,21 @@ land():
         stop(exit=1)
 ```
 
-Cada caso tiene un test, con un nombre que describe el comportamiento: «cuando la herramienta de trazabilidad no se ejecuta, informarlo en lugar de tratar las páginas como al día», y lo mismo para una forma de salida desconocida y para una regla desactivada.
+Cada caso tiene una prueba, con un nombre que describe el comportamiento: «cuando la herramienta de trazabilidad no se ejecuta, informarlo en lugar de tratar las páginas como al día», y lo mismo para una forma de salida desconocida y para una regla desactivada.
 
 ## Una versión más pequeña del mismo error
 
-El comando `stamp` del checker recibe rutas de páginas como argumentos. Alguien escribió `stamp --help`, y el comando intentó abrir una página llamada `--help` y falló. No hubo daño, pero un argumento que el comando no entendía se había tomado como un dato.
+El comando `stamp` del checker recibe rutas de páginas como argumentos. Alguien escribió `stamp --help`, y el comando intentó abrir una página llamada `--help` y se cerró inesperadamente. No hubo daño, pero un argumento que el comando no entendía se había tomado como un dato.
 
 La corrección: `-h` y `--help` imprimen el modo de uso y terminan con 0. Cualquier otro argumento que el comando no reconozca se imprime en la salida de error estándar y el comando termina con 2. Una entrada desconocida se informa, no se adivina.
 
 ## Qué cuesta y cuándo no conviene
 
 - **Cada dependencia se convierte en una forma de bloquear el trabajo.** Si la herramienta de trazabilidad se rompe, nadie puede integrar cambios hasta que se arregle. Lo aceptamos para las páginas de diseño, porque pasar en silencio ahí significa que la configuración se aleja de su documentación sin que nadie lo vea.
-- **Hay que nombrar cada modo de fallo.** «Capturar todo y fallar» es demasiado grueso: el mensaje debe decir qué parte se rompió para que alguien pueda arreglarlo rápido.
+- **Hay que nombrar cada modo de fallo.** «Capturar todo y fallar» es demasiado genérico: el mensaje debe decir qué parte se rompió para que alguien pueda arreglarlo rápido.
 
-Conviene fallar de forma segura donde un «correcto» falso es caro y el checker está en un camino en el que la gente confía. Para un informe consultivo en el que nadie se apoya para bloquear, fallar de forma abierta con una advertencia visible suele ser el mejor trato, porque un flujo bloqueado por una comprobación consultiva enseña a la gente a esquivar las comprobaciones. Véase [Un test sin enlazar no debe frenar el trabajo de todos](dont-block-unrelated-work.md) para el otro lado.
+Conviene fallar de forma segura donde un «correcto» falso es caro y el checker está en un camino en el que la gente confía. Para un informe consultivo en el que nadie se apoya para bloquear, fallar de forma abierta con una advertencia visible suele ser la mejor opción, porque un flujo bloqueado por una comprobación consultiva enseña a la gente a esquivar las comprobaciones. Véase [Una prueba sin enlazar no debe frenar el trabajo de todos](dont-block-unrelated-work.md) para el otro lado.
 
 ## Cómo lo sabemos
 
-Es una regla de diseño, razonada a partir de cómo trata la especificación los valores que no se pueden interpretar y de lo que costaría un «correcto» silencioso. Establecimos la regla cuando pasamos nuestras páginas de diseño a las huellas digitales de la herramienta de trazabilidad; antes no habíamos visto ocurrir un «correcto» silencioso. El fallo con `--help` sí ocurrió. El comportamiento queda fijado por tests cuyos nombres lo enuncian; véase [Nombres de test como especificación](test-names-as-specification.md).
+Es una regla de diseño, razonada a partir de cómo trata la especificación los valores que no se pueden interpretar y de lo que costaría un «correcto» silencioso. Establecimos la regla cuando pasamos nuestras páginas de diseño a las huellas digitales de la herramienta de trazabilidad; antes no habíamos visto ocurrir un «correcto» silencioso. El cierre inesperado con `--help` sí ocurrió. El comportamiento queda fijado por pruebas cuyos nombres lo enuncian; véase [Nombres de prueba como especificación](test-names-as-specification.md).

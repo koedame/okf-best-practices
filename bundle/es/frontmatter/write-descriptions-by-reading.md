@@ -15,7 +15,7 @@ Una `description` es una promesa sobre lo que contiene una página. Decidimos no
 
 ## Por qué una descripción debe leerse antes de escribirse
 
-La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) da a `description` dos funciones. En un concepto, es un resumen de una frase (OKF v0.3 §4.1). En un índice, cada línea DEBERÍA incluirla (OKF v0.3 §8), y en la raíz del bundle es la frase que "an agent that has access to many bundles can read … to select a bundle" (un agente con acceso a muchos bundles puede leer… para elegir un bundle) (OKF v0.3 §8.1).
+La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) da a `description` dos funciones. En un concepto, es un resumen de una frase (OKF v0.3 §4.1). En un índice, cada línea DEBERÍA incluirla (OKF v0.3 §8), y en la raíz del bundle es la frase que «an agent that has access to many bundles can read … to select a bundle» (un agente con acceso a muchos bundles puede leer… para elegir un bundle) (OKF v0.3 §8.1).
 
 En ambas funciones el lector usa la descripción en lugar de abrir la página. Si la frase es errónea, el lector no lo descubre hasta que ha abierto la página equivocada, o nunca llega a abrir la correcta. Una frase producida a partir de un nombre de archivo o de un primer párrafo, sin que nadie la contraste con la página, es errónea con la frecuencia suficiente para que el índice deje de ser fiable.
 
@@ -23,7 +23,7 @@ En ambas funciones el lector usa la descripción en lugar de abrir la página. S
 
 Teníamos unas 360 páginas existentes que pasar a OKF. Una conversión en bloque las habría reescrito todas de una pasada y habría rellenado cada `description` de forma mecánica. No lo hicimos. Movimos un directorio cada vez y escribimos cada descripción mientras leíamos la página; véase [migrar un directorio cada vez](../adopt/migrate-one-directory-at-a-time.md). Las reglas de escritura del bundle lo dicen ahora de forma directa: no generar descripciones en bloque.
 
-La regla trata de leer, no de quién teclea. Quien escribe, sea persona o agente, y abre la página y redacta la frase a partir de lo que dice, cumple la regla. Un script que rellena cientos de descripciones a partir de los nombres de archivo, no.
+La regla trata de leer, no de quién teclea. Quien escribe, sea una persona o un agente, cumple la regla si abre la página y redacta la frase a partir de lo que dice. Un script que rellena cientos de descripciones a partir de los nombres de archivo, no.
 
 La diferencia se ve en el índice:
 

@@ -58,4 +58,4 @@ Las huellas digitales en el frontmatter también se convierten en estado compart
 
 ## Cómo lo sabemos
 
-Esto es `anticipated`. Los recuentos de cambios son medidos: unos 720 archivos sin documentar, unos 540 de ellos cambiados, unos 2100 cambios en 30 días, en un solo repositorio. El coste de revisar en cada cambio fue una previsión a partir de esos recuentos. Fijamos el desfase poco detallado como informativo antes de ejecutarlo como advertencia, así que nunca pagamos ese coste y no podemos mostrar su tamaño.
+Esto es `anticipated`. Los recuentos de cambios son medidos: unos 720 archivos sin documentar, unos 540 de ellos cambiados, unos 2100 cambios en 30 días, en un solo repositorio. El costo de revisar en cada cambio fue una previsión a partir de esos recuentos. Fijamos el desfase poco detallado como informativo antes de ejecutarlo como advertencia, así que nunca pagamos ese costo y no podemos mostrar su tamaño.

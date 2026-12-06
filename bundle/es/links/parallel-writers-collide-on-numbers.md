@@ -21,7 +21,7 @@ Dos escritores que trabajaban al mismo tiempo veían el mismo número más alto.
 
 [La especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) no tiene motivo para objetar. El ID de un concepto es su ruta en el bundle sin `.md` (OKF v0.3 §2), y dos nombres de archivo distintos son dos conceptos distintos y válidos. La colisión existe solo en nuestra convención, que es la que usa la gente al escribir «véase la decisión 31».
 
-Nuestra herramienta de trazabilidad, que da a los documentos IDs como `DES-0012` en una clave de extensión, tiene el mismo problema: los ID secuenciales colisionan entre ramas paralelas.
+Nuestra herramienta de trazabilidad, que da a los documentos ID como `DES-0012` en una clave de extensión, tiene el mismo problema: los ID secuenciales colisionan entre ramas paralelas.
 
 ## Qué hicimos
 

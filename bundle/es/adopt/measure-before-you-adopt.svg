@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 482" role="img" aria-labelledby="t d">
 <title id="t">Del no al sí en cinco días</title>
-<desc id="d">Separar los motivos nos permitió descartar OKF por la detección de contenido desactualizado y la precisión de las respuestas, que no alcanzaron sus umbrales, y adoptarlo cinco días después por una forma uniforme y un índice legible, con un remedio para cada coste medido.</desc>
+<desc id="d">Separar los motivos nos permitió descartar OKF por la detección de contenido desactualizado y la exactitud de las respuestas, que no alcanzaron sus umbrales, y adoptarlo cinco días después por una forma uniforme y un índice legible, con un remedio para cada costo medido.</desc>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
@@ -24,7 +24,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text class="b" x="40" y="293">No se alcanzó</text>
 <rect x="440" y="163" width="256" height="66" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
 <text class="b" x="568.0" y="184" text-anchor="middle">Descartar OKF</text>
-<text class="" x="568.0" y="208" text-anchor="middle">3 costes anotados</text>
+<text class="" x="568.0" y="208" text-anchor="middle">3 costos anotados</text>
 <path class="ar" d="M366 135 H400 V184 H436" marker-end="url(#ah)"/>
 <path class="ar" d="M366 257 H400 V208 H436" marker-end="url(#ah)"/>
 <line x1="24" y1="338" x2="696" y2="338" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 4"/>
@@ -35,8 +35,8 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <text class="" x="40" y="443">un bundle convertido</text>
 <rect x="440" y="386" width="256" height="66" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
 <text class="b" x="568.0" y="407" text-anchor="middle">Adoptar OKF</text>
-<text class="" x="568.0" y="431" text-anchor="middle">Un remedio por coste</text>
+<text class="" x="568.0" y="431" text-anchor="middle">Un remedio para cada costo</text>
 <line class="ar" x1="366" y1="419" x2="436" y2="419" marker-end="url(#ah)"/>
 <line class="ar" x1="568" y1="231" x2="568" y2="382" marker-end="url(#ah)"/>
-<text class="m" x="580" y="286">los 3 costes</text>
+<text class="m" x="580" y="286">los 3 costos</text>
 </svg>

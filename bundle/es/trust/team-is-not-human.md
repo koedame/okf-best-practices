@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: Un actor team nunca es una revisión humana, así que conviene elegir antes los nombres de actor
-description: En OKF, solo un actor human puede hacer que una página esté revisada por humanos; un actor team se queda en confirmado por máquina. Firmamos el trabajo rutinario con un único actor team, usamos un actor human solo cuando esa persona comprobó esa página, y fijamos los nombres antes de escribir la primera página.
+description: En OKF, solo un actor human puede hacer que una página esté revisada por una persona; un actor team se queda en confirmado por una máquina. Firmamos el trabajo rutinario con un único actor team, usamos un actor human solo cuando esa persona comprobó esa página, y fijamos los nombres antes de escribir la primera página.
 tags: [trust, actors, review]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "52b784ad687db8026e3e0b0cf15348b8596210ed9139a4cd6bbb1d82
 
 # Un actor team nunca es una revisión humana, así que conviene elegir antes los nombres de actor
 
-Quién firma `generated` y `verified` decide hasta dónde puede llegar el nivel de confianza de una página. Un actor `team:` no nombra a una persona, así que nunca hace que una página esté revisada por humanos. Conviene elegir los nombres de actor con deliberación y antes de que la primera página los lleve.
+Quién firma `generated` y `verified` decide hasta dónde puede llegar el nivel de confianza de una página. Un actor `team:` no nombra a una persona, así que nunca hace que una página esté revisada por una persona. Conviene elegir los nombres de actor con deliberación y antes de que la primera página los lleve.
 
 ## Qué dice la especificación
 
@@ -21,13 +21,13 @@ El nivel de confianza se calcula, no se almacena. Un evento `verified` está vig
 
 | Eventos `verified` vigentes | Nivel |
 |---|---|
-| ninguno | no verificado |
-| solo actores distintos de `human:` | confirmado por máquina |
-| al menos un `human:<id>` | revisado por humanos |
+| ninguno | sin verificar |
+| solo actores distintos de `human:` | confirmado por una máquina |
+| al menos un `human:<id>` | revisado por una persona |
 
-![Un actor team: puede subir una página a «confirmado por máquina», pero nunca a «revisado por humanos».](team-is-not-human.svg)
+![Un actor team: puede subir una página a «confirmado por una máquina», pero nunca a «revisado por una persona».](team-is-not-human.svg)
 
-Así que `team:` se queda en «confirmado por máquina», por definición (OKF v0.3 §7). La especificación también establece que los niveles de confianza son señales orientativas, no control de acceso (OKF v0.3 §5.3).
+Así que `team:` se queda en «confirmado por una máquina», por definición (OKF v0.3 §7). La especificación también establece que los niveles de confianza son señales orientativas, no control de acceso (OKF v0.3 §5.3).
 
 ## Qué hicimos
 
@@ -41,7 +41,7 @@ verified:
   - { by: "team:acme", at: "<time>" }
 ```
 
-No escribimos nombres de productos de agentes ni nombres personales en estos campos. El resultado es que todo nuestro conjunto de documentación llega como máximo a «confirmado por máquina», y lo aceptamos. El nivel dice aquello que podemos respaldar: un proceso comprobó la página, y ninguna persona identificada lo hizo.
+No escribimos nombres de productos de agentes ni nombres personales en estos campos. El resultado es que todo nuestro conjunto de documentación llega como máximo a «confirmado por una máquina», y lo aceptamos. El nivel dice aquello que podemos respaldar: un proceso comprobó la página, y ninguna persona identificada lo hizo.
 
 **Un actor human solo para una revisión real.** Escribimos `human:<id>` solo cuando esa persona revisó esa página concreta, la nombró en la conversación y dijo que estaba revisada. «La última vez parecía bien» y «seguramente alguien la leyó» no cuentan. El comando de verificación de nuestra herramienta de trazabilidad registra el actor que se le dé; cualquiera puede ejecutarlo con `human:` y tendrá éxito. La regla se mantiene por disciplina, no por la herramienta. Las primeras revisiones humanas que registramos fueron exactamente esto: una persona leyó un conjunto de necesidades y requisitos y declaró que estaban revisados.
 
@@ -49,7 +49,7 @@ No escribimos nombres de productos de agentes ni nombres personales en estos cam
 
 ## Qué cuesta y cuándo no conviene hacerlo
 
-- Tener «confirmado por máquina» en todas partes significa que el nivel no separa las páginas que una persona miró de las que miró un proceso. Si los lectores necesitan esa distinción, conviene usar ids `human:` para las personas y aceptar que aparezcan nombres en el frontmatter.
+- Tener «confirmado por una máquina» en todas partes significa que el nivel no separa las páginas que una persona miró de las que miró un proceso. Si los lectores necesitan esa distinción, conviene usar id `human:` para las personas y aceptar que aparezcan nombres en el frontmatter.
 - Un `human:` declarado por uno mismo vale lo que valga el hábito que lo respalda. Los proyectos que necesiten más pueden comparar el evento `human:` con el autor del commit que lo registró. Nuestra herramienta de trazabilidad lo ofrece como comprobación opcional; la dejamos desactivada por defecto porque es pesada al empezar.
 - Cambiar los nombres de actor más adelante obliga a reescribir todas las páginas que los llevan. Una vez renombramos un prefijo de extensión y tocamos todas las páginas y el checker; véase [Renombrar un prefijo de extensión obliga a reescribir todas las páginas y todas las herramientas](../extensions/choose-your-prefix-early.md). Lo mismo vale para los actores.
 
@@ -57,4 +57,4 @@ La skill oficial de generación que se distribuye con la especificación sigue l
 
 ## Cómo lo sabemos
 
-`reasoned`. Las reglas del nivel son las de la especificación (OKF v0.3 §5.3, §7). Nuestras elecciones de actor son decisiones, no mediciones. Se observa una consecuencia: nuestros bundles de documentación muestran como máximo «confirmado por máquina».
+`reasoned`. Las reglas del nivel son las de la especificación (OKF v0.3 §5.3, §7). Nuestras elecciones de actor son decisiones, no mediciones. Se observa una consecuencia: nuestros bundles de documentación muestran como máximo «confirmado por una máquina».

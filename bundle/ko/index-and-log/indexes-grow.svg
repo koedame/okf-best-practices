@@ -18,7 +18,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <!-- baseline -->
 <line x1="200" y1="84" x2="200" y2="288" stroke="#475569" stroke-width="1"/>
 
-<text x="24" y="114">사용법 페이지 인덱스</text>
+<text x="24" y="114">방법 가이드 인덱스</text>
 <rect x="200" y="100" width="88" height="24" rx="3" fill="#2563eb"/>
 <text class="v" x="298" y="117">≈220</text>
 

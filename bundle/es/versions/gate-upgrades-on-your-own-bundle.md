@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: "Adoptar una versión nueva de una herramienta solo si funciona con el propio bundle"
-description: "Una herramienta de documentación de la que dependemos a veces publica varias versiones en un día. Un trabajo automatizado instala una versión nueva solo después de que pasen los tests de la propia herramienta y de que su checker no dé errores sobre nuestros documentos; las versiones que cambian cómo se calculan las huellas digitales esperan a una migración."
+description: "Una herramienta de documentación de la que dependemos a veces publica varias versiones en un día. Un trabajo automatizado instala una versión nueva solo después de que pasen las pruebas de la propia herramienta y de que su checker no dé errores sobre nuestros documentos; las versiones que cambian cómo se calculan las huellas digitales esperan a una migración."
 tags: [versions, tools, automation]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
@@ -11,11 +11,11 @@ x-okfbp-source-sha256: "06323836d4fdc5feacb1eaa9d1536b1eb374c723f7f3099c57e988a4
 
 # Adoptar una versión nueva de una herramienta solo si funciona con el propio bundle
 
-Cuando una herramienta que lee y escribe la documentación publica con frecuencia, conviene probar cada versión nueva contra los documentos propios antes de que sustituya a la anterior. Su propia suite de tests dice que funciona con sus ejemplos. Solo el propio bundle dice que funciona con el propio bundle.
+Cuando una herramienta que lee y escribe la documentación publica con frecuencia, conviene probar cada versión nueva contra los documentos propios antes de que sustituya a la anterior. Su propio conjunto de pruebas dice que funciona con sus ejemplos. Solo el propio bundle dice que funciona con el propio bundle.
 
 ## Qué pasó
 
-Nuestra herramienta de trazabilidad lee y escribe el frontmatter de nuestra documentación y lo comprueba. A veces publica varias versiones en un día; un día hubo tres. Copiar cada versión a mano nos dejaba atrasados. Tomar automáticamente cada versión tenía su propio riesgo: la rama principal de la herramienta tenía al menos un commit al que se había hecho push con un test fallando.
+Nuestra herramienta de trazabilidad lee y escribe el frontmatter de nuestra documentación y lo comprueba. A veces publica varias versiones en un día; un día hubo tres. Copiar cada versión a mano nos dejaba atrasados. Tomar automáticamente cada versión tenía su propio riesgo: la rama principal de la herramienta tenía al menos un commit al que se había hecho push con una prueba fallida.
 
 ## Qué hicimos
 
@@ -41,7 +41,7 @@ every 15 minutes:
 
 Importan dos detalles:
 
-- **Los tests omitidos no son una barrera.** Algunos tests de la herramienta se omiten cuando falta algo que necesitan, como un navegador para los tests de extremo a extremo o un validador externo. En una versión se omitieron seis tests. Las omisiones pasan en silencio, así que el trabajo escribe su recuento en el registro, donde un aumento repentino se nota.
+- **Las pruebas omitidas no son una barrera.** Algunas pruebas de la herramienta se omiten cuando falta algo que necesitan, como un navegador para las pruebas de extremo a extremo o un validador externo. En una versión se omitieron seis pruebas. Las omisiones pasan en silencio, así que el trabajo escribe su recuento en el registro, donde un aumento repentino se nota.
 - **Un cambio de huellas digitales necesita a una persona o una tarea.** Si una versión calcula las huellas digitales de otra manera, todas las huellas digitales almacenadas parecerían desactualizadas a la vez. Esas versiones esperan hasta que alguien migre los documentos.
 
 ### Asegurarse de que el trabajo vea todos los bundles
@@ -62,4 +62,4 @@ Si la herramienta publica pocas veces, conviene leer las notas de cada versión 
 
 ## Cómo lo sabemos
 
-La barrera es `reasoned`: la diseñamos a partir del ritmo de publicación y del commit con un test fallando que vimos en el repositorio de la herramienta, y no hemos contado cuántas versiones retuvo. El bundle que dejó atrás el actualizador es `experienced`: ocurrió una vez, y la lista única de bundles es nuestra corrección.
+La barrera es `reasoned`: la diseñamos a partir del ritmo de publicación y del commit con una prueba fallida que vimos en el repositorio de la herramienta, y no hemos contado cuántas versiones retuvo. El bundle que dejó atrás el actualizador es `experienced`: ocurrió una vez, y la lista única de bundles es nuestra corrección.

@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "526c818cae91c4b3791fca9fd9088a719ee9dfd491bd8f6e92a4346c
 
 # インデックスをルックアップテーブルとして使えるよう description を書く
 
-インデックスがルックアップテーブルになるのは、人が引く言葉が各行に入っているときだけです。私たちは、インデックスを眺める読み手がその 1 行だけで、そのページが自分の疑問に答えるかどうかを判断できるように、`description` を書いています。これは私たちが決めた規則で、効果を測ったものではありません。
+インデックスがルックアップテーブルとして働くのは、人が探す言葉が各行に入っているときだけです。私たちは、インデックスを眺める読み手がその 1 行だけで、そのページが自分の疑問に答えるかどうかを判断できるように、`description` を書いています。これは私たちが決めた規則で、効果を測ったものではありません。
 
 ## 状況
 
@@ -19,7 +19,7 @@ x-okfbp-source-sha256: "526c818cae91c4b3791fca9fd9088a719ee9dfd491bd8f6e92a4346c
 
 ## 私たちがしたこと
 
-各カードの description には、その考え方が何か、どこに当てはまるかを、役に立つ状況で使われる言葉で書きます。インデックスの行は、[仕様](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)がインデックス項目に勧めているとおり、description をそのまま繰り返します (OKF v0.3 §8)。
+各カードの description には、その考え方が何か、どこに当てはまるかを、役に立つ状況で使われる言葉で書きます。インデックスの行は、[仕様](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)がインデックス項目に勧めているとおり、description をそのまま繰り返します（OKF v0.3 §8）。
 
 考え方の名前を示すだけの description は次のとおりです。
 
@@ -28,7 +28,7 @@ x-okfbp-source-sha256: "526c818cae91c4b3791fca9fd9088a719ee9dfd491bd8f6e92a4346c
 * [Circuit breaker](circuit-breaker.md) - A resilience pattern.
 ```
 
-引く言葉に答える description は次のとおりです。
+読み手が探す言葉で引っかかる description は次のとおりです。
 
 ```markdown
 * [Retry with jitter](retry-with-jitter.md) - Spread retries with a random delay; use for HTTP clients, queue consumers and scheduled jobs that fail together.
@@ -42,7 +42,7 @@ x-okfbp-source-sha256: "526c818cae91c4b3791fca9fd9088a719ee9dfd491bd8f6e92a4346c
 - 1 文か 2 文で書きます。1 文目は、そのページが主張すること、または含むものを述べます。必要なら 2 文目で、どこに当てはまるかを示します。
 - インデックスの行には、frontmatter の `description` と同じ文を使います。1 つの文を 2 か所に置き、ずれを出しません。
 
-仕様は `description` を 1 文としています (OKF v0.3 §4.1)。私たちは、ページが何であるかと、どこに当てはまるかを 1 文で言い切れないときに限り、2 文目を認めています。厳密に 1 文にとどめたいなら、上の例のようにセミコロンを使えば同じ働きをします。
+仕様は `description` を 1 文としています（OKF v0.3 §4.1）。私たちは、ページが何であるかと、どこに当てはまるかを 1 文で言い切れないときに限り、2 文目を認めています。厳密に 1 文にとどめたいなら、上の例のようにセミコロンを使えば同じ働きをします。
 
 ## 役に立つ場面と、立たない場面
 
@@ -54,6 +54,6 @@ description が長くなり、インデックスも長くなります。1,000 �
 
 読み手がいつもエラーコードや関数名のような一意の名前を持ってくるなら、普通の検索でページが見つかります。その場合、description は一致を確かめられれば足ります。
 
-## どうやって知ったか
+## どう確かめたか
 
 これは `reasoned` です。カードを OKF に移すときにこの規則を決めました。ブラウズできるインデックスが、この形式を採用した理由の 1 つだったからです。読み手がインデックスからカードを見つけられた頻度は測っていません。この description と短い description の比較もしていません。試すなら、探しても見つからない場合を測ってください。つまり、正しいページがあったのに、読み手がインデックスから見つけられなかった質問です。

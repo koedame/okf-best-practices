@@ -15,7 +15,7 @@ La [especificación](https://github.com/open-knowledge-format/open-knowledge-for
 
 ## Lo que pide la especificación
 
-La especificación es explícita en que `type` basta: "`type` is the only key that is always required. A concept that has only `type` is fully conformant" (`type` es la única clave siempre obligatoria; un concepto que solo tiene `type` es plenamente conforme) (OKF v0.3 §4.1). `title`, `description`, `resource` y `tags` son opcionales (OKF v0.3 §4.1).
+La especificación es explícita en que `type` basta: «`type` is the only key that is always required. A concept that has only `type` is fully conformant» (`type` es la única clave siempre obligatoria; un concepto que solo tiene `type` es plenamente conforme) (OKF v0.3 §4.1). `title`, `description`, `resource` y `tags` son opcionales (OKF v0.3 §4.1).
 
 La misma especificación describe un índice como una lista de líneas con la forma `* [Title](url) - description`, y dice que cada elemento DEBERÍA incluir la `description` del concepto (OKF v0.3 §8). Así que el índice que recomienda necesita dos claves que no exige. Si una página no tiene `description`, quien escribe su línea de índice tiene que inventarla, y una línea inventada es el tipo de línea que engaña a los lectores.
 
@@ -45,13 +45,13 @@ how-to/old-notes.md: frontmatter is not a YAML mapping (line 3: mapping values a
 how-to/purge-cache.md: frontmatter is missing description
 ```
 
-Una página sin frontmatter necesita el bloque entero. Una página con frontmatter pero sin `type` necesita una línea. Una página cuyo YAML no se interpreta necesita primero una corrección de sintaxis, y la especificación exige que el frontmatter se interprete como un mapeo de YAML 1.2 (OKF v0.3 §4). Un único mensaje genérico de "frontmatter no válido" mandaría a quien escribe a buscar en el lugar equivocado. Las pruebas del checker se nombran según estos casos, así que sirven también de especificación de la regla; véase [nombres de prueba como especificación](../checks/test-names-as-specification.md).
+Una página sin frontmatter necesita el bloque entero. Una página con frontmatter pero sin `type` necesita una línea. Una página cuyo YAML no se interpreta necesita primero una corrección de sintaxis, y la especificación exige que el frontmatter se interprete como un mapeo de YAML 1.2 (OKF v0.3 §4). Un único mensaje genérico de «frontmatter no válido» mandaría a quien escribe a buscar en el lugar equivocado. Las pruebas del checker se nombran según estos casos, así que sirven también de especificación de la regla; véase [nombres de prueba como especificación](../checks/test-names-as-specification.md).
 
 Algunos archivos Markdown no son conceptos y conviene que sigan sin serlo: un `README.md`, un archivo de instrucciones para un agente. La especificación permite que estén en un bundle sin `type` (OKF v0.3 §3.2). Los listamos en una tabla de exclusiones con un motivo para cada uno, de modo que el checker los omite a propósito y no por accidente; véase [las exclusiones necesitan motivos](../adopt/exclusions-need-reasons.md).
 
 ## Qué cuesta, y cuándo no hacerlo
 
-El coste principal son las descripciones. Cada página necesita una frase que alguien haya escrito después de leerla, y cuando movimos unas 360 páginas existentes, escribimos esas frases una página cada vez. Véase [escribir las descripciones después de leer](write-descriptions-by-reading.md).
+El costo principal son las descripciones. Cada página necesita una frase que alguien haya escrito después de leerla, y cuando movimos unas 360 páginas existentes, escribimos esas frases una página cada vez. Véase [escribir las descripciones después de leer](write-descriptions-by-reading.md).
 
 Esta es una regla del productor. Se aplica a los bundles que se escriben. No se aplica a los bundles que se leen: un consumidor NO DEBE rechazar un concepto porque falte una clave opcional (OKF v0.3 §11). Si una herramienta lee el bundle de otra persona, usa el nombre del archivo cuando falta `title` y una descripción vacía cuando falta `description`.
 
@@ -59,4 +59,4 @@ Conviene prescindir de la regla si nadie lee el índice, o si un generador escri
 
 ## Cómo lo sabemos
 
-Esto es `reasoned`. Dedujimos la regla del formato de índice de la especificación (OKF v0.3 §8) y la hicimos cumplir con una comprobación. No medimos si exigir descripciones cambió la rapidez con que las personas o los agentes encontraban páginas. En una prueba relacionada, poner las páginas en la forma de OKF no cambió cuántas preguntas respondió correctamente un agente LLM; véase [la estructura no mejoró la precisión](../agents/structure-did-not-raise-accuracy.md). Lo que nos dio la regla es un índice en el que aparece cada página con una frase que la describe.
+Esto es `reasoned`. Dedujimos la regla del formato de índice de la especificación (OKF v0.3 §8) y la hicimos cumplir con una comprobación. No medimos si exigir descripciones cambió la rapidez con que las personas o los agentes encontraban páginas. En una prueba relacionada, poner las páginas en la forma de OKF no cambió cuántas preguntas respondió correctamente un agente LLM; véase [la estructura no mejoró la exactitud](../agents/structure-did-not-raise-accuracy.md). Lo que nos dio la regla es un índice en el que aparece cada página con una frase que la describe.

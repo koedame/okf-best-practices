@@ -53,9 +53,9 @@ superseded_by: decisions/0042-queue.md points to "decisions/0057-queue.md",
 
 검사 도구는 줄을 쓸 수 있을 만큼 알아야 합니다. 인덱스 줄을 출력하려면 모든 페이지에 `title`과 `description`이 있어야 하며, 우리가 둘 다 요구하기 때문에 이것이 가능합니다([세 키를 필수로 하기](../frontmatter/require-three-keys.md) 참고).
 
-고치는 방법이 기계적일 때만 도움이 됩니다. 검사 도구는 인덱스 줄을 출력할 수는 있지만 좋은 `description`을 쓸 수는 없고, 그것은 여전히 누군가 페이지를 읽어야 합니다([설명은 읽고 나서 쓰기](../frontmatter/write-descriptions-by-reading.md) 참고). 출력된 수정안이 결정을 대신하게 두지 마십시오. 옳은 답이 페이지가 무엇을 뜻하는지에 달려 있다면, 검사 도구는 무엇이 잘못인지만 말하고 거기서 멈춰야 합니다.
+고치는 방법이 기계적일 때만 도움이 됩니다. 검사 도구는 인덱스 줄을 출력할 수는 있지만 좋은 `description`을 쓸 수는 없고, 그것은 여전히 누군가 페이지를 읽어야 합니다([설명은 페이지를 읽고 쓰기](../frontmatter/write-descriptions-by-reading.md) 참고). 출력된 수정안이 결정을 대신하게 두지 마세요. 옳은 답이 페이지가 무엇을 뜻하는지에 달려 있다면, 검사 도구는 무엇이 잘못인지만 말하고 거기서 멈춰야 합니다.
 
-인덱스 검사 전체에도 같은 생각이 적용됩니다. [모든 개념이 인덱스에서 닿을 수 있게 하기](../index-and-log/every-concept-reachable-from-an-index.md)를 참고하십시오.
+인덱스 검사 전체에도 같은 생각이 적용됩니다. [모든 개념이 인덱스에서 닿도록 하기](../index-and-log/every-concept-reachable-from-an-index.md)를 참고하세요.
 
 ## 어떻게 알았나
 

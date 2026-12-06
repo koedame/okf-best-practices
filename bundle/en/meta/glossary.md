@@ -53,7 +53,7 @@ Each OKF term below gives the section of the [OKF v0.3 specification](https://gi
 | Term | Use it for | Not |
 |---|---|---|
 | bundle | A directory tree of OKF files distributed as a unit | repo, vault, knowledge base |
-| concept | One Markdown file with frontmatter that declares a `type` | note, doc ("page" is fine in running text about the website) |
+| concept | One Markdown file with frontmatter that declares a `type` | note, doc ("page" is fine in running text; write "concept" where the specification's definition matters) |
 | index | An `index.md` that lists what a directory holds | table of contents, README |
 | producer / consumer | Whoever writes a bundle / whoever reads it, human or tool | author / user |
 | the specification | The OKF specification text, at a stated version | "the standard", "OKF says" |

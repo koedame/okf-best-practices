@@ -1,7 +1,7 @@
 ---
 type: Concept
 title: Lo que el frontmatter no pudo hacer por sí solo
-description: Cinco problemas que se intentó resolver en el frontmatter YAML y que no se pudieron resolver sin ayuda del cuerpo o de una herramienta - hashes de contenido, relaciones con tipo, valores que YAML interpreta como otro tipo, coste del análisis sintáctico y estilo escrito a mano. En cada uno, qué se intentó, qué faltaba y qué se añadió.
+description: Cinco problemas que se intentó resolver en el frontmatter YAML y que no se pudieron resolver sin ayuda del cuerpo o de una herramienta - hashes de contenido, relaciones con tipo, valores que YAML interpreta como otro tipo, costo del análisis sintáctico y estilo escrito a mano. En cada uno, qué se intentó, qué faltaba y qué se añadió.
 tags: [frontmatter, yaml, limits, tooling]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
@@ -66,11 +66,11 @@ title: Off switch   # duplicate key: which one wins depends on the parser
 
 **Qué añadimos.** La implementación rápida rechaza toda entrada que no pueda prometer leer de la misma manera, no imprime nada y devuelve la página a la implementación original. El checker informa de una página cuyo frontmatter no es un mapa YAML como un hallazgo, en lugar de fallar. Evidencia: nos ocurrió.
 
-## El análisis sintáctico era la mayor parte del coste
+## El análisis sintáctico era la mayor parte del costo
 
 **Qué probamos.** El checker analizaba el frontmatter de todas las páginas en cada ejecución, unas 1700 páginas en total.
 
-**Qué faltaba.** Una comprobación tardaba de 4,0 a 4,9 segundos, y un profiler situaba unos 7 de 8,5 segundos en el análisis del YAML. Escribir frontmatter sale barato, pero leerlo a ese tamaño no es gratis.
+**Qué faltaba.** Una comprobación tardaba de 4,0 a 4,9 segundos, y un perfilador situaba unos 7 de 8,5 segundos en el análisis del YAML. Escribir frontmatter sale barato, pero leerlo a ese tamaño no es gratis.
 
 **Qué añadimos.** Un analizador respaldado por C redujo la comprobación a entre 1,4 y 1,9 segundos, con los mismos resultados en unas 1650 páginas. La herramienta de trazabilidad también guardó en caché los resultados del análisis, con una clave que es el hash del propio texto del frontmatter; en unos 250 documentos, una comprobación sin cambios pasó de 195 ms a 128 ms de tiempo de CPU. Como la clave es el texto, una página editada nunca puede devolver un valor antiguo. Los valores que el formato de la caché no puede contener con exactitud no se guardan en caché. Evidencia: `measured`, una sola vez, en nuestras propias máquinas. Véase [acelerar el checker](../checks/make-the-checker-fast.md).
 
@@ -90,7 +90,7 @@ notes: "first line
 continues here"         # quoted string continuing at the left edge
 ```
 
-**Qué añadimos.** Ahora la herramienta toma los rangos de las claves del resultado del analizador, no del aspecto de las líneas. Hicimos un viaje de ida y vuelta con cada clave de cada documento de cuatro bundles reales, de entre 85 y 160 documentos cada uno, y comprobamos que no cambiaba ninguna otra línea, valor, orden ni el cuerpo. El viaje de ida y vuelta encontró tres defectos: listas anidadas escritas con la forma de cadena de un lenguaje de programación, los rangos de clave rotos descritos arriba y archivos CRLF convertidos a LF en cada escritura. Evidencia: `measured` en esos cuatro bundles. Véase [conservar lo que no se tocó](../extensions/preserve-what-you-did-not-touch.md).
+**Qué añadimos.** Ahora la herramienta toma los rangos de las claves del resultado del analizador, no del aspecto de las líneas. Hicimos una prueba de ida y vuelta con cada clave de cada documento de cuatro bundles reales, de entre 85 y 160 documentos cada uno, y comprobamos que no cambiaba ninguna otra línea, valor, orden ni el cuerpo. La prueba de ida y vuelta encontró tres defectos: listas anidadas escritas con la forma de cadena de un lenguaje de programación, los rangos de clave rotos descritos arriba y archivos CRLF convertidos a LF en cada escritura. Evidencia: `measured` en esos cuatro bundles. Véase [conservar lo que no se tocó](../extensions/preserve-what-you-did-not-touch.md).
 
 ## Qué tienen en común
 

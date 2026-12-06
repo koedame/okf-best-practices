@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: "Hacer cumplir el formato con comprobaciones, no con una regla escrita"
-description: "Una regla escrita como «las páginas nuevas deben ser OKF» no se lee en el momento en que alguien añade una página. Conviene ejecutar un checker en la suite de tests y otra vez antes de que los cambios entren en la rama principal, hacer que imprima la línea que hay que corregir, y dejar el texto como el lugar al que se acude cuando la comprobación detiene un cambio."
+description: "Una regla escrita como «las páginas nuevas deben ser OKF» no se lee en el momento en que alguien añade una página. Conviene ejecutar un checker en el conjunto de pruebas y otra vez antes de que los cambios entren en la rama principal, hacer que imprima la línea que hay que corregir, y dejar el texto como el lugar al que se acude cuando la comprobación detiene un cambio."
 tags: [checks, ci, adoption]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "b85dcbc75152872477ddb116282f4d30d3ed2739a804b85d3e87ee8c
 
 # Hacer cumplir el formato con comprobaciones, no con una regla escrita
 
-«Las páginas nuevas deben tener frontmatter» funciona como frase de una guía de contribución solo mientras todo el mundo se acuerde de leerla. Es mejor que falle un checker, en la suite de tests y otra vez en el paso que incorpora los cambios a la rama principal, y que imprima la línea exacta que resuelve el problema. Así la regla escrita tiene un trabajo más acotado: es lo que se lee después de que la comprobación detuvo un cambio.
+«Las páginas nuevas deben tener frontmatter» funciona como frase de una guía de contribución solo mientras todo el mundo se acuerde de leerla. Es mejor que falle un checker, en el conjunto de pruebas y otra vez en el paso que incorpora los cambios a la rama principal, y que imprima la línea exacta que resuelve el problema. Así la regla escrita tiene un trabajo más acotado: es lo que se lee después de que la comprobación detuvo un cambio.
 
 ## Qué pasó
 
@@ -19,7 +19,7 @@ Mientras se movían servicios de una máquina a otra, se colaron tres errores de
 
 Respondimos con un bundle de registros de diseño que dice dónde vive cada pieza de estado y quién la lee, más una lista de verificación para los cambios de configuración. Cada elemento de la lista lleva un ejemplo, y cada ejemplo es uno de los fallos reales.
 
-No nos quedamos en la lista. Una regla escrita no se lee en el momento en que importa: quien cambia un archivo de configuración, o el agente que termina una tarea, está pensando en el cambio y no en la lista. Por eso cada página de diseño también registra el hash de los archivos de configuración que describe, y la suite de tests falla cuando un archivo cambia y su página no.
+No nos quedamos en la lista. Una regla escrita no se lee en el momento en que importa: quien cambia un archivo de configuración, o el agente que termina una tarea, está pensando en el cambio y no en la lista. Por eso cada página de diseño también registra el hash de los archivos de configuración que describe, y el conjunto de pruebas falla cuando un archivo cambia y su página no.
 
 ## Qué hicimos
 
@@ -27,14 +27,14 @@ Ahora elegimos el medio para cualquier regla nueva en este orden, y solo bajamos
 
 1. **Diseño**: hacer imposible el error (un valor por defecto, un argumento obligatorio).
 2. **Hooks, lint, CI**: detenerlo con una máquina.
-3. **Tests**.
+3. **Pruebas**.
 4. **Texto**: una regla en un documento.
 
 Elegir el texto exige una nota de una línea que diga por qué no encajaban las opciones anteriores.
 
 Para el formato OKF en sí, un checker que escribimos se ejecuta en dos lugares:
 
-- **En la suite de tests.** Falla ante una página nueva sin frontmatter, un `type` fuera de nuestro vocabulario, un `title` o `description` ausente, y una página a la que no llega ningún `index.md`.
+- **En el conjunto de pruebas.** Falla ante una página nueva sin frontmatter, un `type` fuera de nuestro vocabulario, un `title` o `description` ausente, y una página a la que no llega ningún `index.md`.
 - **En la herramienta que integra los cambios en la rama principal.** Después de hacer rebase sobre la última versión de la rama principal, la herramienta ejecuta el checker. Si alguna línea del informe nombra un archivo que este cambio tocó, se niega a hacer push y termina con un código distinto de cero.
 
 La salida del checker es la corrección, no una descripción del problema:
@@ -66,9 +66,9 @@ El texto no desapareció. Pasó a una página corta cuyo propósito es consultar
 
 ## Qué cuesta y cuándo no conviene
 
-- **Hay que mantener un checker.** El nuestro tiene su propia suite de tests. Una regla que solo conoce el checker sigue siendo una regla que hay que explicar en algún sitio.
-- **Todo camino hacia la rama principal tiene que ejecutarlo.** El nuestro se ejecuta en la herramienta de integración y en la suite de tests. Un push directo se salta la herramienta de integración, y dejamos escrito ese límite en lugar de fingir que el camino está cerrado.
-- **Una comprobación que bloquea sobre una regla ruidosa es peor que el texto.** Si la regla salta en muchas páginas donde no hay nada mal, la gente aprende a esquivarla en lugar de leerla. Conviene bloquear solo con reglas que se puedan enunciar con exactitud; véanse [Ejecutar una comprobación solo donde suele acertar](scope-checks-narrowly.md) y [Un test sin enlazar no debe frenar el trabajo de todos](dont-block-unrelated-work.md).
+- **Hay que mantener un checker.** El nuestro tiene su propio conjunto de pruebas. Una regla que solo conoce el checker sigue siendo una regla que hay que explicar en algún sitio.
+- **Todo camino hacia la rama principal tiene que ejecutarlo.** El nuestro se ejecuta en la herramienta de integración y en el conjunto de pruebas. Un push directo se salta la herramienta de integración, y dejamos escrito ese límite en lugar de fingir que el camino está cerrado.
+- **Una comprobación que bloquea sobre una regla ruidosa es peor que el texto.** Si la regla salta en muchas páginas donde no hay nada mal, la gente aprende a esquivarla en lugar de leerla. Conviene bloquear solo con reglas que se puedan enunciar con exactitud; véanse [Ejecutar una comprobación solo donde suele acertar](scope-checks-narrowly.md) y [Una prueba sin enlazar no debe frenar el trabajo de todos](dont-block-unrelated-work.md).
 
 Si el bundle tiene una docena de páginas y un solo autor, una regla escrita y una mirada periódica salen más baratas que un checker.
 

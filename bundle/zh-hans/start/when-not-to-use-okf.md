@@ -13,7 +13,7 @@ x-okfbp-source-sha256: "e64cdbbe02c38e48477aaa16f01062c957088c58a67ad3c315988e8f
 
 OKF 为你的文档提供带类型、带 index 的形态，代价是每个页面在 index 中占一行，再加上一个检查工具和一次迁移。如果你的情况中没有任何东西会用到这种形态，代价依然存在，回报却没有。
 
-本页的 evidence level 是 `reasoned`。它的依据，一是我们自己使用 OKF 时得到的回报和付出的代价（其他页面各自带着自己的 evidence level 报告了这些），二是 [OKF 规范](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)。你的情况可能在某些方面与我们不同，从而改变答案。
+本页的证据等级是 `reasoned`。它的依据，一是我们自己使用 OKF 时得到的回报和付出的代价 (其他页面各自带着自己的证据等级报告了这些)，二是 [OKF 规范](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)。你的情况可能在某些方面与我们不同，从而改变答案。
 
 ## 搜索已经能找到答案
 
@@ -31,12 +31,12 @@ index 是 OKF 对我们见效的地方：每个页面一行，附带描述，不
 
 ## OKF 不合适的其他情况
 
-- **工具按固定格式读取的文件。** 复制进提示词的模板、脚本每次运行都会重写的报告，以及固定的基准测试文本，一旦加上 frontmatter，含义就变了。把它们留在外面。没有 `type` 的文件会被跳过，不影响符合性 (OKF v0.3 §3.2)。见[决定哪些留在外面](../adopt/decide-what-stays-outside.md)和[排除要有理由](../adopt/exclusions-need-reasons.md)。
-- **原样发送到别处的页面。** frontmatter 在 wiki 中会显示为零散的行，还会计入大小限制。见 [frontmatter 会破坏导出](../adopt/frontmatter-breaks-exports.md)。
-- **每次智能体调用都会加载的文本。** 放在这个位置的 index，每次调用都要占用上下文。见[每次都会加载的上下文中的 index](../index-and-log/indexes-in-always-loaded-context.md)。
-- **你的问题是页面过时。** 规范提供了 `stale_after`，即内容必须重新检查的绝对时间 (OKF v0.3 §5.5)，但它的键中没有一个保存内容哈希。我们的检测来自 git 历史，而不是来自 OKF。见[从历史中检测过时](../staleness/staleness-from-history.md)和[低精确率意味着不要阻断](../staleness/low-precision-means-no-blocking.md)。
-- **你需要带类型的关系。** 链接没有类型 (OKF v0.3 §2)，带类型的关系曾被考虑，后来推迟了 (OKF v0.3 §12.2)。如果你的文档依赖“派生自”或“验证了”这类关系，你要用扩展键自己构建。见[仅靠 YAML 做不到什么](../limits/what-yaml-alone-cannot-do.md)。
-- **你无法承受格式变更。** 在 1.0 之前，次版本可能包含不兼容变更 (OKF v0.3 §12)，而规范没有说明 1.0 何时发布。见[两次升级中的四项不兼容变更](../versions/four-breaking-changes-in-two-upgrades.md)。
+- **工具按固定格式读取的文件**。复制进提示词的模板、脚本每次运行都会重写的报告，以及固定的基准测试文本，一旦加上 frontmatter，含义就变了。把它们留在外面。没有 `type` 的文件会被跳过，不影响符合性 (OKF v0.3 §3.2)。见[决定哪些留在外面](../adopt/decide-what-stays-outside.md)和[排除要有理由](../adopt/exclusions-need-reasons.md)。
+- **原样发送到别处的页面**。frontmatter 在 wiki 中会显示为零散的行，还会计入大小限制。见 [frontmatter 会破坏导出](../adopt/frontmatter-breaks-exports.md)。
+- **每次智能体调用都会加载的文本**。放在这个位置的 index，每次调用都要占用上下文。见[始终加载的上下文中的 index](../index-and-log/indexes-in-always-loaded-context.md)。
+- **你的问题是页面过时**。规范提供了 `stale_after`，即内容必须重新检查的绝对时间 (OKF v0.3 §5.5)，但它的键中没有一个保存内容哈希。我们的检测来自 git 历史，而不是来自 OKF。见[从历史中检测过时](../staleness/staleness-from-history.md)和[低精确率意味着不要阻断](../staleness/low-precision-means-no-blocking.md)。
+- **你需要带类型的关系**。链接没有类型 (OKF v0.3 §2)，带类型的关系曾被考虑，后来推迟了 (OKF v0.3 §12.2)。如果你的文档依赖“派生自”或“验证了”这类关系，你要用扩展键自己构建。见[仅靠 YAML 做不到的事](../limits/what-yaml-alone-cannot-do.md)。
+- **你无法承受格式变更**。在 1.0 之前，次版本可能包含不兼容变更 (OKF v0.3 §12)，而规范没有说明 1.0 何时发布。见[两次升级里的四处不兼容变更](../versions/four-breaking-changes-in-two-upgrades.md)。
 
 ## 只用 OKF 的一部分也是一种选择
 
@@ -46,4 +46,4 @@ index 是 OKF 对我们见效的地方：每个页面一行，附带描述，不
 
 ## 我们怎么知道
 
-本页的 evidence level 是 `reasoned`。每一种情况都来自 OKF 在我们使用中带来的回报和代价，或来自规范文本（按章节引用）。我们没有在页面很少的文档集上测试过 OKF，也没有在从不读 index 的团队中测试过。第一节所依据的测量，即一次 24 个问题的运行，见它所链接的那些页面。
+本页的证据等级是 `reasoned`。每一种情况都来自 OKF 在我们使用中带来的回报和代价，或来自规范文本 (按章节引用)。我们没有在页面很少的文档集上测试过 OKF，也没有在从不读 index 的团队中测试过。第一节所依据的测量，即一次 24 个问题的运行，见它所链接的那些页面。

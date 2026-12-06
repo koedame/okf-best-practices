@@ -1,7 +1,7 @@
 ---
 type: Pitfall
 title: frontmatter만 바꾼 커밋은 오래된 페이지를 가립니다
-description: 페이지의 마지막 커밋으로 날짜를 정하는 오래된 페이지 탐지기는 frontmatter를 추가한 커밋도 편집으로 취급하므로, 본문이 낡은 페이지가 후보에서 빠집니다. 페이지의 날짜는 본문을 바꾼 마지막 커밋으로 정하십시오.
+description: 페이지의 마지막 커밋으로 날짜를 정하는 오래된 페이지 탐지기는 frontmatter를 추가한 커밋도 편집으로 취급하므로, 본문이 낡은 페이지가 후보에서 빠집니다. 페이지의 날짜는 본문을 바꾼 마지막 커밋으로 정하세요.
 tags: [frontmatter, staleness, migration]
 x-okfbp-evidence: anticipated
 x-okfbp-okf-version: "0.3"
@@ -42,7 +42,7 @@ def baseline(path):
     return first_commit(path)
 ```
 
-누군가 확인하고 바꾸지 않기로 한 페이지의 기록에도 같은 규칙을 적용했습니다. 그 기록의 항목은 본문이 확인했을 때와 같은 동안 유효하므로, 확인한 페이지에 frontmatter를 추가해도 확인이 버려지지 않습니다. [확인했고 바뀌지 않은 것을 기록하기](../staleness/record-checked-and-unchanged.md)를 참고하십시오.
+누군가 확인하고 바꾸지 않기로 한 페이지의 기록에도 같은 규칙을 적용했습니다. 그 기록의 항목은 본문이 확인했을 때와 같은 한 유효하므로, 확인한 페이지에 frontmatter를 추가해도 확인이 버려지지 않습니다. [확인했고 바뀌지 않은 것을 기록하기](../staleness/record-checked-and-unchanged.md)를 참고하세요.
 
 [명세](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)도 자기 타임스탬프에 같은 선을 긋습니다. `generated.at`은 콘텐츠의 마지막 의미 있는 변경을 나타내며, 공백, 서식, 링크 수리는 이를 갱신하지 않습니다(OKF v0.3 §5.2). 메타데이터만 바꾸는 커밋은 페이지가 말하는 내용에 대한 의미 있는 변경이 아닙니다.
 

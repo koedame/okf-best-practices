@@ -10,7 +10,7 @@ x-okfbp-okf-version: "0.3"
 
 The Open Knowledge Format (OKF) stores knowledge as a directory of Markdown files, each opening with a block of YAML frontmatter. A file whose frontmatter declares a non-empty `type` is a concept, and nearly everything else in the format is optional.
 
-This page describes OKF version 0.3. The [OKF specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) is the normative text. This guide is unofficial and is not.
+This page describes OKF version 0.3. The [OKF specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) is the normative text. This guide is unofficial and not normative.
 
 ## A bundle is the unit you distribute
 

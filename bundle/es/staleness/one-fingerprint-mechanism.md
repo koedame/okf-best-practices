@@ -15,7 +15,7 @@ Si en un repositorio dos mecanismos responden a «¿está este documento atrasad
 
 ## Qué pasó
 
-Teníamos un bundle pequeño de páginas de diseño, unas 16, que describen cómo están configurados nuestros servicios. Cada página llevaba, en una clave de extensión, un hash de los archivos de configuración a partir de los cuales se había escrito. Cuando un archivo de configuración cambiaba y el hash ya no coincidía, la suite de tests fallaba y las integraciones se detenían hasta que alguien releía la página y registraba el hash nuevo.
+Teníamos un bundle pequeño de páginas de diseño, unas 16, que describen cómo están configurados nuestros servicios. Cada página llevaba, en una clave de extensión, un hash de los archivos de configuración a partir de los cuales se había escrito. Cuando un archivo de configuración cambiaba y el hash ya no coincidía, el conjunto de pruebas fallaba y las integraciones se detenían hasta que alguien releía la página y registraba el hash nuevo.
 
 Unos días después adoptamos una herramienta de trazabilidad para la documentación de nuestro código. También registra, en el frontmatter de cada documento, una huella digital del código que ese documento describe, e informa de desfase cuando el código cambia. Es el mismo trabajo. Unos tres días después de introducir el esquema de hashes, nos dimos cuenta de que teníamos:
 
@@ -53,11 +53,11 @@ x-acme-fingerprint: "sha256:5d1c09a7e2b4f318"
 
 Mantuvimos el punto de entrada que las personas y los agentes ya usaban. El comando de comprobación sigue fallando cuando un archivo de configuración cambia y su página no se ha puesto al día, pero ahora lee por dentro la huella digital de la herramienta. El comando para registrar una página releída tampoco cambió. Solo cambió el formato almacenado, que ahora es el hash corto de la herramienta.
 
-Si la herramienta no puede ejecutarse, no puede leer su resultado o tiene la detección desactivada, la comprobación no trata las páginas como vigentes. Detiene la integración (véase [Los checkers deben fallar de forma segura](../checks/checkers-must-fail-closed.md)).
+Si la herramienta no puede ejecutarse, no puede leer su resultado o tiene la detección desactivada, la comprobación no trata las páginas como vigentes. Detiene la integración (véase [Los checker deben fallar de forma segura](../checks/checkers-must-fail-closed.md)).
 
-Descartamos una alternativa. La herramienta tiene un tipo de documento para arquitectura, pero ese tipo espera enlaces a requisitos previos y a tests de integración. Nuestras páginas de diseño no tenían ninguno de los dos, así que cada página habría mostrado varias advertencias permanentes, y la única manera de silenciarlas habría sido escribir documentos previos solo por la comprobación.
+Descartamos una alternativa. La herramienta tiene un tipo de documento para arquitectura, pero ese tipo espera enlaces a requisitos ascendentes y a pruebas de integración. Nuestras páginas de diseño no tenían ninguno de los dos, así que cada página habría mostrado varias advertencias permanentes, y la única manera de silenciarlas habría sido escribir documentos ascendentes solo por la comprobación.
 
-## Qué costó y cuándo valen dos
+## Qué costó y cuándo tiene sentido tener dos
 
 El cambio exigió 16 páginas, un cambio en el interior de la comprobación y un cambio de formato de la huella digital. También ató las páginas de diseño a la versión de la herramienta: una versión que cambie cómo se calculan las huellas digitales debe esperar hasta que las páginas estén migradas (véase [Adoptar una versión nueva de una herramienta solo si funciona con el propio bundle](../versions/gate-upgrades-on-your-own-bundle.md)).
 

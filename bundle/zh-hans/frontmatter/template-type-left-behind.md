@@ -44,7 +44,7 @@ decisions/0042-cache-invalidation.md: a decision record has type Decision. Copie
 
 ## 另一种做法
 
-你也可以让模板完全没有 `type`。没有非空 `type` 的文件不是概念，读取方会跳过它 (OKF v0.3 §3.2)。这样，复制出来的页面就没有 `type`，而“type 是必需的”这项检查不需要任何特殊规则就能抓住它。代价转移到了别处：模板需要在你那份“有意不是概念的 Markdown 文件”的清单里占一个条目，并写明理由（见[排除要有理由](../adopt/exclusions-need-reasons.md)），而且模板也不再向写作者展示一个完整的 frontmatter 块是什么样子。我们让模板继续作为概念，并加了目录规则。
+你也可以让模板完全没有 `type`。没有非空 `type` 的文件不是概念，读取方会跳过它 (OKF v0.3 §3.2)。这样，复制出来的页面就没有 `type`，而“type 是必需的”这项检查不需要任何特殊规则就能抓住它。代价转移到了别处：模板需要在你那份“有意不是概念的 Markdown 文件”的清单里占一个条目，并写明理由 (见[排除要有理由](../adopt/exclusions-need-reasons.md))，而且模板也不再向写作者展示一个完整的 frontmatter 块是什么样子。我们让模板继续作为概念，并加了目录规则。
 
 ## 代价
 
@@ -52,4 +52,4 @@ decisions/0042-cache-invalidation.md: a decision record has type Decision. Copie
 
 ## 我们怎么知道
 
-这是 `reasoned`。我们看到模板的 type 会带到每一份副本里，于是加了检查和注释。我们没有记录在这项检查出现之前，有多少条记录（如果有的话）是带着错误的 type 提交的。如果你的 bundle 已经有模板，就在模板文件之外搜索 `type: Template`；这个数字，就是本页所说的那个数字。
+这是 `reasoned`。我们看到模板的 type 会带到每一份副本里，于是加了检查和注释。我们没有记录在这项检查出现之前，有多少条记录 (如果有的话) 是带着错误的 type 提交的。如果你的 bundle 已经有模板，就在模板文件之外搜索 `type: Template`；这个数字，就是本页所说的那个数字。

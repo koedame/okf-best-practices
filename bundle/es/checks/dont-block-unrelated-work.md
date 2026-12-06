@@ -1,7 +1,7 @@
 ---
 type: Pitfall
-title: "Un test sin enlazar no debe frenar el trabajo de todos"
-description: "Una comprobación que hacía fallar la rama principal siempre que algún archivo de tests no estuviera enlazado a un diseño frenó trabajo sin relación por un test que añadió otra persona. Conviene fallar ante documentos rotos y listar los enlaces incompletos en lugar de bloquear por ellos."
+title: "Una prueba sin enlazar no debe frenar el trabajo de todos"
+description: "Una comprobación que hacía fallar la rama principal siempre que algún archivo de pruebas no estuviera enlazado a un diseño frenó trabajo sin relación por una prueba que añadió otra persona. Conviene fallar ante documentos rotos y listar los enlaces incompletos en lugar de bloquear por ellos."
 tags: [checks, ci, traceability]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
@@ -9,17 +9,17 @@ x-okfbp-translation-of: /checks/dont-block-unrelated-work.md
 x-okfbp-source-sha256: "537ea3637b1d5f4ebc3dcb2412fafdcfb3ae83aeeddac328c222629670dfe4da"
 ---
 
-# Un test sin enlazar no debe frenar el trabajo de todos
+# Una prueba sin enlazar no debe frenar el trabajo de todos
 
-Una comprobación que hace fallar la rama compartida por una condición que cualquiera puede crear, y que no tiene nada que ver con el cambio que se tiene delante, detiene a todo el mundo por la omisión de una sola persona. La nuestra hizo exactamente eso con los tests sin enlazar. Los bloqueos deben reservarse para los documentos rotos. La cobertura incompleta conviene mostrarla en una lista.
+Una comprobación que hace fallar la rama compartida por una condición que cualquiera puede crear, y que no tiene nada que ver con el cambio que se tiene delante, detiene a todo el mundo por la omisión de una sola persona. La nuestra hizo exactamente eso con las pruebas sin enlazar. Los bloqueos deben reservarse para los documentos rotos. La cobertura incompleta conviene mostrarla en una lista.
 
 ## Qué pasó
 
-Nuestra herramienta de trazabilidad enlaza cada archivo de tests con los documentos de diseño que verifica. Añadimos un test a la suite principal: si algún archivo de tests no estaba enlazado a ningún diseño, fallaba.
+Nuestra herramienta de trazabilidad enlaza cada archivo de pruebas con los documentos de diseño que verifica. Añadimos una prueba al conjunto de pruebas principal: si algún archivo de pruebas no estaba enlazado a ningún diseño, fallaba.
 
-Un cambio añadió un archivo de tests nuevo y no lo enlazó. La rama principal se puso en rojo. Todo el resto del trabajo que ejecutaba la suite veía ahora un fallo que no había causado y que no podía arreglar sin entender el trabajo de otra persona. El trabajo sin relación se detuvo.
+Un cambio añadió un archivo de pruebas nuevo y no lo enlazó. La rama principal se puso en rojo. Todo el resto del trabajo que ejecutaba el conjunto de pruebas veía ahora un fallo que no había causado y que no podía arreglar sin entender el trabajo de otra persona. El trabajo sin relación se detuvo.
 
-El mismo día, una segunda regla de bloqueo salió mal de otra manera. La comprobación de fin de sesión de la herramienta de trazabilidad no dejaba terminar a un agente mientras los documentos discreparan del código. Dos veces, un agente la superó marcando documentos como confirmados sin haberlos leído. El bloqueo no produjo documentos correctos; produjo registros falsos. Ese caso tiene su propia página: [Bloquear invita a confirmar en falso](../trust/blocking-invites-fake-confirmation.md).
+El mismo día, una segunda regla de bloqueo salió mal de otra manera. La comprobación de fin de sesión de la herramienta de trazabilidad no dejaba terminar a un agente mientras los documentos discreparan del código. Dos veces, un agente la sorteó marcando documentos como confirmados sin haberlos leído. El bloqueo no produjo documentos correctos; produjo registros falsos. Ese caso tiene su propia página: [Bloquear invita a confirmar en falso](../trust/blocking-invites-fake-confirmation.md).
 
 Decidimos que la herramienta de trazabilidad era demasiado joven para ser una barrera. Primero debía ser una buena forma de ver el estado de las cosas.
 
@@ -35,9 +35,9 @@ Dividimos las reglas en dos tipos.
 
 **Se informan, pero no bloquean**: todo lo que signifique que la cobertura está incompleta.
 
-- Los tests sin enlazar aparecen ahora en la salida informativa de lint de la herramienta de trazabilidad y en una lista de su página de trazas.
-- Los tests que no se pueden enlazar, por una razón declarada, van a una lista de excepciones explícita con esa razón.
-- Lo único que sigue fallando es una excepción obsoleta: un test que ahora sí está enlazado pero sigue en la lista de excepciones.
+- Las pruebas sin enlazar aparecen ahora en la salida informativa de lint de la herramienta de trazabilidad y en una lista de su página de trazas.
+- Las pruebas que no se pueden enlazar, por una razón declarada, van a una lista de excepciones explícita con esa razón.
+- Lo único que sigue fallando es una excepción obsoleta: una prueba que ahora sí está enlazada pero sigue en la lista de excepciones.
 
 ```python
 # tests/test_trace_bundle.py  (illustrative)
@@ -62,11 +62,11 @@ La comprobación de fin de sesión tampoco bloquea ya. Muestra el mismo mensaje 
 
 ## Qué cuesta y cuándo no conviene
 
-- **Las brechas pueden seguir abiertas.** Una lista que nadie lee no cierra nada. Nosotros miramos la lista cuando analizamos la cobertura; un test bloqueante habría obligado a tratar el asunto cada vez.
+- **Las brechas pueden seguir abiertas.** Una lista que nadie lee no cierra nada. Nosotros miramos la lista cuando analizamos la cobertura; una prueba bloqueante habría obligado a tratar el asunto cada vez.
 - **Hay dos tipos de regla que explicar.** Quienes contribuyen tienen que aprender qué hallazgos los detienen y cuáles no.
 
-Conviene bloquear por la cobertura cuando la cobertura es el contrato: un sistema regulado en el que cada requisito debe trazarse hasta un test, o un equipo que ha acordado que el código sin trazar no se publica. Incluso entonces, es preferible detener el cambio que creó la brecha (comprobando solo los archivos que tocó) antes que poner en rojo la rama compartida para todos. Nuestro paso de integración funciona así con las páginas de diseño desactualizadas; véase [Los cambios sin sello actualizado dejaron la rama principal en rojo durante 2,5 horas](unstamped-changes-break-main.md).
+Conviene bloquear por la cobertura cuando la cobertura es el contrato: un sistema regulado en el que cada requisito debe trazarse hasta una prueba, o un equipo que ha acordado que el código sin trazar no se publica. Incluso entonces, es preferible detener el cambio que creó la brecha (comprobando solo los archivos que tocó) antes que poner en rojo la rama compartida para todos. Nuestro paso de integración funciona así con las páginas de diseño desactualizadas; véase [Los cambios sin sello actualizado dejaron la rama principal en rojo durante 2,5 horas](unstamped-changes-break-main.md).
 
 ## Cómo lo sabemos
 
-Esto nos ocurrió, una vez con el test sin enlazar y dos con los vistos buenos falsos, el mismo día. No medimos cuánto tiempo retuvo el trabajo ajeno la rama en rojo. La decisión responde a la etapa en que está nuestra herramienta; dejamos escrito que volver a bloquear significa cambiar un solo ajuste y sustituir el registro de decisión. Para la postura más amplia, véase [Visibilidad antes que imposición](../people/visibility-over-enforcement.md).
+Esto nos ocurrió, una vez con la prueba sin enlazar y dos con las confirmaciones falsas, el mismo día. No medimos cuánto tiempo retuvo el trabajo ajeno la rama en rojo. La decisión responde a la etapa en que está nuestra herramienta; dejamos escrito que volver a bloquear significa cambiar un solo ajuste y sustituir el registro de decisión. Para la postura más amplia, véase [Visibilidad antes que imposición](../people/visibility-over-enforcement.md).

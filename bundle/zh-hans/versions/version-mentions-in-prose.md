@@ -19,7 +19,7 @@ x-okfbp-source-sha256: "a411500e5fba9ac5214b08f38e98dd2e1ae2e9e7d25be75faa9cdf5f
 
 bundle 里有一个页面，是对项目所依赖的许可证和条款的评审，它在正文里写着：“Documents use OKF (Open Knowledge Format v0.2).”升级没有触及它。它需要单独编辑，否则该页面的读者会被告知错误的版本。
 
-## 我们怎么做
+## 我们做了什么
 
 在提高版本的那次提交里，我们还要修改每一个声明文档所用 OKF 版本的页面。
 
@@ -33,9 +33,9 @@ index.md:2: okf_version: "0.3"
 
 第二条匹配是这个键本身，这是预期之中的。其余每一条匹配，都是一个需要阅读、通常也需要修改的句子。
 
-在可能的情况下，只在一个地方写明版本，其他地方指向它。bundle 根目录的 `index.md` 用 `okf_version` 声明版本（OKF v0.3 §8.1）。像“文档使用 bundle 根目录 index 中声明的 OKF 版本”这样的句子，就不会过时。
+在可能的情况下，只在一个地方写明版本，其他地方指向它。bundle 根目录的 `index.md` 用 `okf_version` 声明版本 (OKF v0.3 §8.1)。像“文档使用 bundle 根目录 index 中声明的 OKF 版本”这样的句子，就不会过时。
 
-## 代价，以及什么时候不适用
+## 代价，以及何时不适用
 
 搜索只需要几秒钟。上面的模式能匹配“OKF v0.2”“OKF 0.2”和“OKF (Open Knowledge Format v0.2)”，忽略大小写。它会漏掉不带缩写、只写成“Open Knowledge Format v0.2”的写法；如果你的页面只使用全称，就再加第二个模式。它也抓不到附近没有名称的版本说法，例如“the 0.2 rules”。
 

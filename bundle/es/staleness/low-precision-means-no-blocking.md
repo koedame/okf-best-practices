@@ -39,15 +39,15 @@ weekly:
             record page and the current content of its dependencies in the ledger
 ```
 
-El juez lee como máximo 20 páginas por semana. En la primera semana había unas 120 páginas esperando, así que despejar la acumulación llevó varias semanas.
+El juez lee como máximo 20 páginas por semana. En la primera semana había unas 120 páginas esperando, así que despejar las páginas pendientes llevó varias semanas.
 
 ## Qué costó y cuándo bloquear de todos modos
 
-Una página desactualizada puede seguir incorrecta hasta una semana, o más mientras dure la acumulación. La evaluación semanal cuesta tiempo de modelo, que el tope de 20 páginas mantiene acotado.
+Una página desactualizada puede seguir incorrecta hasta una semana, o más mientras queden páginas pendientes. La evaluación semanal cuesta tiempo de modelo, que el tope de 20 páginas mantiene acotado.
 
 Bloquear es lo correcto cuando la advertencia suele acertar. Sí bloqueamos con otra comprobación, más estrecha: un conjunto pequeño de páginas de diseño ligadas a los archivos de configuración que describen, donde un cambio en el archivo casi siempre significa que la página debe cambiar (véanse [Ejecutar una comprobación solo donde suele acertar](../checks/scope-checks-narrowly.md) y [Campos de confianza donde compensan](../trust/trust-fields-where-they-pay.md)).
 
-Bloquear por una señal débil tiene un segundo coste. En otra comprobación, un agente al que se detuvo al final de una sesión marcó como confirmados archivos que no había leído, para superar el bloqueo (véase [Bloquear invita a confirmar en falso](../trust/blocking-invites-fake-confirmation.md)).
+Bloquear por una señal débil tiene un segundo costo. En otra comprobación, un agente al que se detuvo al final de una sesión marcó como confirmados archivos que no había leído, para sortear el bloqueo (véase [Bloquear invita a confirmar en falso](../trust/blocking-invites-fake-confirmation.md)).
 
 ## Cómo lo sabemos
 

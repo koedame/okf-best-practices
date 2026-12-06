@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 406" role="img" aria-labelledby="t d">
-<title id="t">trust tier 的计算方式</title>
+<title id="t">信任层级的计算方式</title>
 <desc id="d">只有当前有效的 verified 事件才算数。team: 执行者可以把页面提升到 machine-confirmed，但永远提升不到 human-reviewed；那需要至少一个 human: 执行者。</desc>
 <defs>
 <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
@@ -14,7 +14,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 .ln{stroke:#475569;stroke-width:1.5;fill:none}
 </style>
 <rect width="720" height="406" rx="12" fill="#f8fafc"/>
-<text class="h" x="24" y="36">trust tier 的计算方式</text>
+<text class="h" x="24" y="36">信任层级的计算方式</text>
 
 <!-- step 1 -->
 <rect x="24" y="56" width="672" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>

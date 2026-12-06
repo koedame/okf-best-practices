@@ -44,7 +44,7 @@ El mismo comentario de la plantilla cubre `status`. Un registro propuesto necesi
 
 ## Otra forma
 
-Se puede dejar la plantilla sin `type`. Un archivo sin un `type` no vacío no es un concepto y los lectores lo omiten (OKF v0.3 §3.2). Entonces una página copiada no tiene `type`, y una comprobación de "type es obligatorio" la detecta sin ninguna regla especial. El coste se traslada a otra parte: la plantilla necesita una entrada en la lista de archivos Markdown que deliberadamente no son conceptos, con un motivo (véase [las exclusiones necesitan motivos](../adopt/exclusions-need-reasons.md)), y la plantilla deja de mostrar a quienes escriben cómo es un bloque de frontmatter completo. Nosotros mantuvimos la plantilla como concepto y añadimos la regla del directorio.
+Se puede dejar la plantilla sin `type`. Un archivo sin un `type` no vacío no es un concepto y los lectores lo omiten (OKF v0.3 §3.2). Entonces una página copiada no tiene `type`, y una comprobación de «type es obligatorio» la detecta sin ninguna regla especial. El costo se traslada a otra parte: la plantilla necesita una entrada en la lista de archivos Markdown que deliberadamente no son conceptos, con un motivo (véase [las exclusiones necesitan motivos](../adopt/exclusions-need-reasons.md)), y la plantilla deja de mostrar a quienes escriben cómo es un bloque de frontmatter completo. Nosotros mantuvimos la plantilla como concepto y añadimos la regla del directorio.
 
 ## Qué cuesta
 
@@ -52,4 +52,4 @@ Una regla en el checker, asociada a un directorio. Si los registros de decisión
 
 ## Cómo lo sabemos
 
-Esto es `reasoned`. Vimos que el tipo de la plantilla pasaría a cada copia y añadimos la comprobación y el comentario. No registramos cuántos registros, si es que alguno, se confirmaron con el tipo equivocado antes de que existiera la comprobación. Si el bundle ya tiene plantillas, conviene buscar `type: Template` fuera de los archivos de plantilla; esa cifra es de lo que trata esta página.
+Esto es `reasoned`. Vimos que el tipo de la plantilla pasaría a cada copia y añadimos la comprobación y el comentario. No registramos cuántos registros, si es que hubo alguno, llegaron al repositorio con el tipo equivocado antes de que existiera la comprobación. Si el bundle ya tiene plantillas, conviene buscar `type: Template` fuera de los archivos de plantilla; esa cifra es de lo que trata esta página.

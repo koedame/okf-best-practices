@@ -19,7 +19,7 @@ Teníamos una biblioteca de unas 1000 fichas de referencia. Cada ficha ya llevab
 
 ## Qué hicimos
 
-Pusimos `type`, `title` y `description` al principio de cada ficha y dejamos cada línea existente donde estaba. `title` repite el nombre que ya tenía la ficha. Una prueba falla si alguna vez difieren, de modo que la duplicación no puede desviarse.
+Pusimos `type`, `title` y `description` al principio de cada ficha y dejamos cada línea existente donde estaba. `title` repite el nombre que ya tenía la ficha. Una prueba falla si alguna vez difieren, de modo que las dos copias no pueden desfasarse.
 
 ![Solo se añaden tres líneas; cada clave que lee la herramienta existente se conserva byte a byte.](add-keys-without-breaking-existing-ones.svg)
 
@@ -65,7 +65,7 @@ El segundo hallazgo es el que conviene comprobar antes de empezar. Se comparan l
 
 ## Qué cuesta, y cuándo no hacerlo
 
-El coste es un validador ruidoso. Unos 2600 hallazgos que no son errores en un solo directorio hacen difícil ver un problema real, así que conviene filtrar del informe los ya conocidos o leerlo por categorías.
+El costo es un validador ruidoso. Unos 2600 hallazgos que no son errores en un solo directorio hacen difícil ver un problema real, así que conviene filtrar del informe los ya conocidos o leerlo por categorías.
 
 Conviene renombrar en lugar de superponer cuando:
 

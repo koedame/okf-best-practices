@@ -29,7 +29,7 @@ No analizamos en qué falló la estimación. Ambos directorios siguieron recibie
 
 ## Qué hicimos
 
-Mantuvimos la regla de que cada página sea accesible desde un índice y de que añadir o quitar una página edite una línea de índice. Una comprobación vigila ambos sentidos: una página sin línea falla, y una línea que apunta a una página borrada también. Véase [cada concepto accesible desde un índice](every-concept-reachable-from-an-index.md).
+Mantuvimos la regla de que cada página sea accesible desde un índice y de que añadir o quitar una página edite una línea de índice. Una comprobación vigila ambos sentidos: una página sin línea falla, y una línea que apunta a una página borrada también. Véase [todo concepto accesible desde un índice](every-concept-reachable-from-an-index.md).
 
 Para los grupos grandes usamos subíndices. La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) permite un `index.md` en cualquier nivel, sin frontmatter por debajo de la raíz (OKF v0.3 §8). Las fichas de referencia tienen su propio índice en su propio directorio, y el índice raíz enlaza a él.
 

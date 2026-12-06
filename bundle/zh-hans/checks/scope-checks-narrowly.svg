@@ -19,7 +19,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 
 <text x="24" y="150">误报：页面依然没问题</text>
 <rect x="24" y="160" width="504" height="28" rx="3" fill="#94a3b8"/>
-<text class="v" x="538" y="179">36（约 9/10）</text>
+<text class="v" x="538" y="179">36 (约 9/10)</text>
 
 <text class="s" x="24" y="224">对所有页面做回放后，随机抽取 40 条警告，人工阅读。</text>
 </svg>

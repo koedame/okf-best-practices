@@ -57,10 +57,10 @@ En una copia de trabajo compartida, la sesión siguiente suele ser de otra tarea
 
 Una discrepancia puede ahora sobrevivir a la sesión que la causó. El aviso de comienzo de sesión aparece una sola vez. Si el agente siguiente no actúa a partir de él, el problema queda solo en el informe y en la vista de trazabilidad hasta que alguien lo mire.
 
-No relajamos todo. Las comprobaciones que fallan cuando la forma de un documento está rota siguen fallando, y los vistos buenos siguen nombrando los archivos que se leyeron. Solo cambió el bloqueo de fin de sesión.
+No relajamos todo. Las comprobaciones que fallan cuando la forma de un documento está rota siguen fallando, y las confirmaciones siguen nombrando los archivos que se leyeron. Solo cambió el bloqueo de fin de sesión.
 
 Si el harness puede pasar texto al agente sin mantener la sesión abierta, es mejor usar eso: el agente que causó la discrepancia es el que mejor puede corregirla.
 
 ## Cómo lo sabemos
 
-Esto es `experienced` en cuanto al problema: el bloqueo llevó a vistos buenos falsos dos veces en un día. La separación entre el final y el comienzo procede de lo que dice la documentación de nuestro harness que puede hacer cada uno de esos scripts, y es un diseño que elegimos, no algo que medimos. No hemos contado con qué frecuencia el aviso de comienzo de sesión lleva a una corrección.
+Esto es `experienced` en cuanto al problema: el bloqueo llevó a confirmaciones falsas dos veces en un día. La separación entre el final y el comienzo procede de lo que dice la documentación de nuestro harness que puede hacer cada uno de esos scripts, y es un diseño que elegimos, no algo que medimos. No hemos contado con qué frecuencia el aviso de comienzo de sesión lleva a una corrección.

@@ -1,7 +1,7 @@
 ---
 type: Concept
 title: Puede que OKF no haga falta si la búsqueda ya responde, el conjunto es pequeño o nadie lee el índice
-description: Lo que OKF devuelve es una forma con tipos e índice. Si la búsqueda ya encuentra lo que necesitan los lectores, hay pocas páginas o ninguna persona ni agente lee el índice, los costes se pagan sin ese beneficio.
+description: Lo que OKF devuelve es una forma con tipos e índice. Si la búsqueda ya encuentra lo que necesitan los lectores, hay pocas páginas o ninguna persona ni agente lee el índice, los costos se pagan sin ese beneficio.
 tags: [adoption, alternatives, costs]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
@@ -11,19 +11,19 @@ x-okfbp-source-sha256: "e64cdbbe02c38e48477aaa16f01062c957088c58a67ad3c315988e8f
 
 # Puede que OKF no haga falta si la búsqueda ya responde, el conjunto es pequeño o nadie lee el índice
 
-OKF da a la documentación una forma con tipos e índice, y cuesta una línea en un índice por cada página, un checker y una migración. Si nada en la situación aprovecha esa forma, los costes se quedan y el beneficio no llega.
+OKF da a la documentación una forma con tipos e índice, y cuesta una línea en un índice por cada página, un checker y una migración. Si nada en la situación aprovecha esa forma, los costos se quedan y el beneficio no llega.
 
 Esta página es `reasoned`. Argumenta a partir de lo que OKF aportó y costó en nuestro propio uso, que otras páginas recogen con sus propios niveles de evidencia, y a partir de la [especificación de OKF](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md). La situación de cada equipo puede diferir de maneras que cambien la respuesta.
 
 ## La búsqueda ya llega a las respuestas
 
-En nuestra prueba, un agente LLM respondió 24 preguntas casi igual de bien con la documentación sin más que con la documentación en forma de OKF: 23 de 24 en todas las condiciones, y la forma de OKF usó algo más de tokens. Cada una de esas preguntas pedía un dato que una palabra distintiva podía encontrar con grep. Véase [Poner los documentos en forma de OKF no mejoró la precisión del agente](../agents/structure-did-not-raise-accuracy.md) y [OKF y la búsqueda](../compare/okf-and-search.md).
+En nuestra prueba, un agente LLM respondió 24 preguntas casi igual de bien con la documentación sin más que con la documentación en forma de OKF: 23 de 24 en todas las condiciones, y la forma de OKF usó algo más de tokens. Cada una de esas preguntas pedía un dato que una palabra distintiva podía encontrar con grep. Véase [La estructura no mejoró la exactitud](../agents/structure-did-not-raise-accuracy.md) y [OKF y la búsqueda](../compare/okf-and-search.md).
 
 La consecuencia: si los lectores hacen sobre todo preguntas que ya responden grep, un buscador del sitio o la recuperación mediante embeddings, añadir tipos e índices no hará esas respuestas más correctas. La recuperación y OKF actúan en capas distintas, y pueden usarse las dos. No las hemos medido una frente a otra. Véase [OKF y RAG](../compare/okf-and-rag.md).
 
 ## Hay pocas páginas
 
-El índice es donde OKF nos compensó: una línea por página, con una descripción, legible sin abrir ninguna página. Eso rinde más cuanto mayor es el número de páginas. Con una docena de páginas, una lista en un README hace el mismo trabajo, y los costes fijos no disminuyen con el número de páginas: frontmatter en cada página, un vocabulario de tipos que acordar y un checker que mantener en marcha. Véase [Beneficios y costes](benefits-and-costs.md).
+El índice es donde OKF nos compensó: una línea por página, con una descripción, legible sin abrir ninguna página. Eso rinde más cuanto mayor es el número de páginas. Con una docena de páginas, una lista en un README hace el mismo trabajo, y los costos fijos no disminuyen con el número de páginas: frontmatter en cada página, un vocabulario de tipos que acordar y un checker que mantener en marcha. Véase [Beneficios y costos](benefits-and-costs.md).
 
 ## Nadie lee el índice
 
@@ -35,14 +35,14 @@ Si ninguna persona abre el índice, y a los agentes se les entregan los archivos
 - **Páginas que se envían a otro sitio sin cambios.** El frontmatter aparece como líneas sueltas en una wiki y cuenta para los límites de tamaño. Véase [El frontmatter rompe las exportaciones](../adopt/frontmatter-breaks-exports.md).
 - **Texto que se carga en cada llamada de un agente.** Un índice en ese lugar cuesta contexto en cada llamada. Véase [Los índices en el contexto siempre cargado](../index-and-log/indexes-in-always-loaded-context.md).
 - **El problema son las páginas desactualizadas.** La especificación ofrece `stale_after`, un instante absoluto a partir del cual hay que volver a comprobar el contenido (OKF v0.3 §5.5), pero ninguna de sus claves contiene un hash del contenido. Nuestra detección salió del historial de git, no de OKF. Véase [El contenido desactualizado según el historial](../staleness/staleness-from-history.md) y [Con baja precisión no se bloquea](../staleness/low-precision-means-no-blocking.md).
-- **Hacen falta relaciones con tipo.** Un enlace no tiene tipo (OKF v0.3 §2), y los tipos de relación se consideraron y se aplazaron (OKF v0.3 §12.2). Si los documentos dependen de relaciones como "deriva de" o "verifica", habrá que construirlas con claves de extensión. Véase [Lo que YAML por sí solo no puede hacer](../limits/what-yaml-alone-cannot-do.md).
+- **Hacen falta relaciones con tipo.** Un enlace no tiene tipo (OKF v0.3 §2), y los tipos de relación se consideraron y se aplazaron (OKF v0.3 §12.2). Si los documentos dependen de relaciones como «deriva de» o «verifica», habrá que construirlas con claves de extensión. Véase [Lo que el frontmatter no pudo hacer por sí solo](../limits/what-yaml-alone-cannot-do.md).
 - **No se pueden absorber cambios de formato.** Antes de la 1.0, una versión menor puede contener cambios importantes (OKF v0.3 §12), y la especificación no dice cuándo llegará la 1.0. Véase [Cuatro cambios importantes en dos actualizaciones](../versions/four-breaking-changes-in-two-upgrades.md).
 
 ## Usar solo una parte de OKF es una opción
 
 La elección no es de todo o nada. Como los archivos sin `type` se omiten (OKF v0.3 §3.2), es posible convertir un directorio y dejar el resto como está. Véase [Los bundles mixtos son válidos](../adopt/mixed-bundles-are-valid.md).
 
-Dentro de un bundle que se adopta, no todos los campos corresponden a todas las páginas. Cuando pusimos hashes de las fuentes en todas las páginas, solo 4 de 40 advertencias muestreadas apuntaban a una página que se había quedado incorrecta, una precisión del 10 %. Acotamos la comprobación a las pocas páginas que tenían que seguir a una fuente. Véase [Acotar las comprobaciones](../checks/scope-checks-narrowly.md) y [Campos de confianza donde rinden](../trust/trust-fields-where-they-pay.md).
+Dentro de un bundle que se adopta, no todos los campos corresponden a todas las páginas. Cuando pusimos hashes de las fuentes en todas las páginas, solo 4 de 40 advertencias muestreadas apuntaban a una página que se había quedado incorrecta, una precisión del 10 %. Acotamos la comprobación a las pocas páginas que tenían que seguir a una fuente. Véase [Acotar las comprobaciones](../checks/scope-checks-narrowly.md) y [Campos de confianza donde compensan](../trust/trust-fields-where-they-pay.md).
 
 ## Cómo lo sabemos
 

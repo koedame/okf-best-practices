@@ -46,7 +46,7 @@ La especificación describe `description` como una sola frase (OKF v0.3 §4.1). 
 
 ## Dónde ayuda esto y dónde no
 
-Esto trata de ver qué existe. No hace que un agente responda mejor. En nuestra prueba, las preguntas cuya respuesta se podía hallar buscando una palabra distintiva dieron los mismos resultados con la estructura de OKF y sin ella; véanse [dar a los documentos la forma de OKF no mejoró la precisión de las respuestas de un agente](../agents/structure-did-not-raise-accuracy.md) y [en las preguntas a las que la búsqueda ya llega, la estructura de OKF no ayudó](../compare/okf-and-search.md). El valor de un índice que se puede leer como tabla de consulta es que una persona o un agente puede ver el conjunto entero de una vez y fijarse en lo que hay, incluidas cosas que no sabía que debía buscar.
+Esto trata de ver qué existe. No hace que un agente responda mejor. En nuestra prueba, las preguntas cuya respuesta se podía hallar buscando una palabra distintiva dieron los mismos resultados con la estructura de OKF y sin ella; véanse [la estructura no mejoró la exactitud](../agents/structure-did-not-raise-accuracy.md) y [en las preguntas a las que la búsqueda ya llega, la estructura de OKF no ayudó](../compare/okf-and-search.md). El valor de un índice que se puede leer como tabla de consulta es que una persona o un agente puede ver el conjunto entero de una vez y fijarse en lo que hay, incluidas cosas que no sabía que debía buscar.
 
 ## Qué cuesta y cuándo no conviene hacerlo
 

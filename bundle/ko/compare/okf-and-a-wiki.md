@@ -1,6 +1,6 @@
 ---
 type: Comparison
-title: OKF와 위키는 쉬운 편집을 검토와 일반 파일과 맞바꿉니다
+title: OKF는 위키의 쉬운 편집을 내주고 검토와 일반 파일을 얻습니다
 description: "git을 쓰지 않는 사람에게는 위키가 편집하고 검색하기 더 쉽습니다. OKF 번들은 diff, 변경이 반영되기 전의 검토, CI의 검사, 위키 API 없이 에이전트가 읽는 페이지를 줍니다. 번들의 페이지를 위키로 보낸다면 frontmatter를 제거하고, 다른 시스템 안에서만 동작하는 링크를 고쳐 쓰세요."
 tags: [wiki, review, agents, comparison]
 x-okfbp-evidence: experienced
@@ -9,7 +9,7 @@ x-okfbp-translation-of: /compare/okf-and-a-wiki.md
 x-okfbp-source-sha256: "5bdf9255bc68b41be06d0cc1629e6c105259f5ca99696901240cbda2f89fc9e5"
 ---
 
-# OKF와 위키는 쉬운 편집을 검토와 일반 파일과 맞바꿉니다
+# OKF는 위키의 쉬운 편집을 내주고 검토와 일반 파일을 얻습니다
 
 위키는 지식을 브라우저 편집기 뒤에 둡니다. OKF 번들은 지식을 파일에, 보통은 git 리포지토리에 둡니다. 대부분의 사람에게는 위키가 바꾸기 쉽습니다. 번들은 검토하기, 기계로 검사하기, 에이전트가 읽기에 더 쉽습니다. 우리는 일부 페이지를 양쪽에 두고 있으며, 둘 사이를 오가는 부분이 두 가지 방식으로 깨졌습니다.
 
@@ -20,7 +20,7 @@ x-okfbp-source-sha256: "5bdf9255bc68b41be06d0cc1629e6c105259f5ca99696901240cbda2
 - **댓글이 페이지 옆에 있습니다.** 토론이 텍스트가 있는 곳에서 이루어집니다.
 - **페이지별 이력.** 대부분의 위키는 모든 개정판을 보관하고, 하나를 골라 복원할 수 있습니다.
 
-지식을 쓰는 사람이 리포지토리를 열 일이 없는 많은 사람이라면 위키가 더 나은 집이며, OKF는 그들이 건너뛸 단계를 하나 더할 뿐입니다.
+지식을 쓰는 사람이 리포지토리를 열 일이 없는 많은 사람이라면 위키가 더 알맞은 곳이며, OKF는 그들이 건너뛸 단계를 하나 더할 뿐입니다.
 
 ## 번들이 대신 주는 것
 
@@ -47,7 +47,7 @@ send(page):
   wiki.put(title(page), text)
 ```
 
-크기 검사는 이제 frontmatter를 무시합니다. [frontmatter가 내보내기를 깨뜨립니다](../adopt/frontmatter-breaks-exports.md)를 참고하세요.
+크기 검사는 이제 frontmatter를 무시합니다. [frontmatter는 내보내기를 깨뜨립니다](../adopt/frontmatter-breaks-exports.md)를 참고하세요.
 
 ### 다른 시스템 안에서만 동작하던 링크
 

@@ -48,7 +48,7 @@ Enumerar todos los nombres hace que la comprobación salte sea cual sea el archi
 
 ## Qué costó y cuándo no preocuparse
 
-La mayor parte del código está cubierta solo por documentos poco detallados, así que el desfase ahí no se informa en el momento en que ocurre. Es un trato deliberado.
+La mayor parte del código está cubierta solo por documentos poco detallados, así que el desfase ahí no se informa en el momento en que ocurre. Es una contrapartida que aceptamos a propósito.
 
 Renumerar tras una colisión cambia un nombre de archivo, y cualquier enlace al nombre antiguo debe cambiar en el mismo commit.
 
@@ -56,4 +56,4 @@ Si en una copia de trabajo solo escribe una persona o un agente cada vez, o cada
 
 ## Cómo lo sabemos
 
-Esta página mezcla dos niveles. La disputa por las huellas digitales es `anticipated`: la vimos venir y elegimos una estructura que la evita, así que nunca medimos su coste. La colisión de numeración es `experienced`: ocurrió, y la encontramos en nuestros registros de decisión. El frontmatter lleva el más débil de los dos.
+Esta página mezcla dos niveles. La disputa por las huellas digitales es `anticipated`: la vimos venir y elegimos una estructura que la evita, así que nunca medimos su costo. La colisión de numeración es `experienced`: ocurrió, y la encontramos en nuestros registros de decisión. El frontmatter lleva el más débil de los dos.

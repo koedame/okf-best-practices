@@ -39,7 +39,7 @@ Un análisis que hicimos de una skill externa para escribir OKF llegó al mismo 
 
 Dejamos `stale_after` fuera y detectamos el propio cambio:
 
-- **Guías prácticas y demás prosa:** un detector de contenido desactualizado lee el historial de versiones. Toma el commit que editó la página por última vez, busca los archivos que la página menciona y la señala cuando uno de ellos cambia después. No se añade nada a la página. Véase [El contenido desactualizado puede detectarse a partir del historial en lugar de con hashes en el frontmatter](../staleness/staleness-from-history.md).
+- **Guías prácticas y demás prosa:** un detector de contenido desactualizado lee el historial de versiones. Toma el commit que editó la página por última vez, busca los archivos que la página menciona y la señala cuando uno de ellos cambia después. No se añade nada a la página. Véase [El contenido desactualizado se puede detectar con el historial, sin hashes en el frontmatter](../staleness/staleness-from-history.md).
 - **Páginas de diseño:** cada página lista sus archivos de origen en `sources` con un hash, y una prueba falla cuando un hash deja de coincidir. Véase [Poner los campos de confianza solo en las páginas que deben mantenerse al día con una fuente](trust-fields-where-they-pay.md).
 - **Documentos de trazabilidad:** nuestra herramienta de trazabilidad guarda las huellas digitales del código y de los documentos de los que depende cada uno, e informa de que hay que volver a comprobar cuando una huella digital deja de coincidir.
 
@@ -47,11 +47,11 @@ Hay un caso en el que sí usaríamos `stale_after`: una decisión de diseño cuy
 
 ## Qué cuesta y cuándo no conviene hacerlo
 
-- Sin `stale_after`, un consumidor OKF genérico ve todas las páginas como actualizadas. No conoce nuestro detector basado en el historial. Solo nuestras propias herramientas informan de contenido desactualizado.
+- Sin `stale_after`, un consumidor de OKF genérico ve todas las páginas como actualizadas. No conoce nuestro detector basado en el historial. Solo nuestras propias herramientas informan de contenido desactualizado.
 - La detección basada en el historial necesita las páginas en control de versiones, y necesita que el cuerpo de la página nombre aquello de lo que depende. Las páginas que mencionan un archivo solo por su nombre base, sin directorio, se pierden.
 - Un `stale_after` adivinado hace daño en ambos sentidos. Si es demasiado temprano, genera advertencias en páginas que están bien. Si es demasiado tardío, dice a los consumidores que una página desactualizada está al día. Si no se puede decir por qué una fecha es la adecuada, conviene dejar la clave fuera.
 
-Si el contenido caduca según un calendario (precios, rotaciones, versiones con fechas de fin anunciadas), `stale_after` encaja bien, y la regla de la especificación de que un valor que no se puede interpretar nunca es actualizado protege de los errores tipográficos.
+Si el contenido caduca según un calendario (precios, rotaciones, versiones con fechas de fin anunciadas), `stale_after` encaja bien, y la regla de la especificación de que un valor que no se puede interpretar nunca cuenta como actualizado protege de los errores tipográficos.
 
 ## Cómo lo sabemos
 

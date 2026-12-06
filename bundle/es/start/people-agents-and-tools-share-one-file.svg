@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 504" role="img" aria-labelledby="t d">
+<title id="t">Tres lectores, un archivo</title>
+<desc id="d">Un archivo OKF tiene tres lectores. Las herramientas interpretan el frontmatter y comprueban claves, tipos, enlaces y hashes, pero no juzgan lo que significa una página. Los agentes LLM eligen páginas por la descripción de la línea de índice, redactan y actualizan páginas y juzgan las páginas señaladas, pero no registran revisiones ni deciden qué bloquea el trabajo. Las personas leen el cuerpo, fijan la intención y las convenciones, revisan los documentos de intención y deciden sobre los problemas que se muestran, pero no releen cada página tras cada cambio.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
+.ti{font-size:16px;font-weight:600}
+.b{font-weight:600}
+.m{fill:#475569}
+.c{font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Noto Sans Mono', monospace;font-size:13px}
+.ar{stroke:#475569;stroke-width:1.5;fill:none}
+</style>
+<rect x="0" y="0" width="720" height="504" rx="12" fill="#f8fafc"/>
+<text class="ti" x="24" y="30">Tres lectores, un archivo</text>
+
+<!-- the file -->
+<rect x="236" y="56" width="248" height="248" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+<text class="b" x="252" y="78">rotate-keys.md</text>
+<text class="m" x="468" y="78" text-anchor="end">archivo OKF</text>
+<rect x="248" y="96" width="224" height="112" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text class="c" x="260" y="112">---</text>
+<text class="c" x="260" y="132">type: Playbook</text>
+<text class="c" x="260" y="152">title: Rotate keys</text>
+<rect x="254" y="162" width="212" height="20" rx="4" fill="none" stroke="#2563eb" stroke-width="1" stroke-dasharray="4 3"/>
+<text class="c" x="260" y="172">description: Replace…</text>
+<text class="c" x="260" y="192">---</text>
+<rect x="248" y="218" width="224" height="74" rx="6" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="c" x="260" y="236"># Rotate keys</text>
+<text class="m" x="260" y="258">Pasos, motivos y</text>
+<text class="m" x="260" y="278">qué comprobar después</text>
+
+<!-- tools -->
+<rect x="16" y="56" width="192" height="248" rx="10" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="b" x="32" y="80">Herramientas</text>
+<text class="m" x="32" y="102">checkers, hashes, CI</text>
+<line x1="32" y1="118" x2="192" y2="118" stroke="#cbd5e1" stroke-width="1"/>
+<text x="32" y="138">Interpretar frontmatter</text>
+<text x="32" y="160">Comprobar claves y tipos</text>
+<text x="32" y="182">Resolver cada enlace</text>
+<text x="32" y="204">Cotejar hashes de fuente</text>
+<text x="32" y="226">Imprimir la línea a añadir</text>
+<text class="b m" x="32" y="260">No recibe</text>
+<text class="m" x="32" y="282">qué significa una página</text>
+<path class="ar" d="M208 152H246" marker-end="url(#ah)"/>
+
+<!-- agents -->
+<rect x="512" y="56" width="192" height="248" rx="10" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="b" x="528" y="80">Agentes LLM</text>
+<text class="m" x="528" y="102">leen primero el índice</text>
+<line x1="528" y1="118" x2="688" y2="118" stroke="#cbd5e1" stroke-width="1"/>
+<text x="528" y="138">Elegir páginas por</text>
+<text x="528" y="160">sus descripciones</text>
+<text x="528" y="182">Redactar y actualizar</text>
+<text x="528" y="204">Juzgar páginas señaladas</text>
+<text class="b m" x="528" y="238">No recibe</text>
+<text class="m" x="528" y="260">registrar revisiones,</text>
+<text class="m" x="528" y="282">decidir qué bloquea</text>
+<path class="ar" d="M512 172H468" marker-end="url(#ah)"/>
+
+<!-- people -->
+<rect x="136" y="344" width="448" height="142" rx="10" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="b" x="152" y="368">Personas</text>
+<text class="m" x="152" y="390">leen el cuerpo</text>
+<line x1="152" y1="406" x2="568" y2="406" stroke="#cbd5e1" stroke-width="1"/>
+<text x="152" y="426">Fijar intención y convenciones</text>
+<text x="152" y="448">Revisar documentos de intención</text>
+<text x="152" y="470">Decidir sobre los problemas visibles</text>
+<text class="b m" x="392" y="426">No recibe</text>
+<text class="m" x="392" y="448">releer cada página</text>
+<text class="m" x="392" y="470">tras cada cambio</text>
+<path class="ar" d="M360 344V294" marker-end="url(#ah)"/>
+</svg>

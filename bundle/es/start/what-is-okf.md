@@ -5,18 +5,18 @@ description: Un bundle de OKF es un árbol de directorios de archivos Markdown, 
 tags: [okf, specification, bundle]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-is-okf.md
-x-okfbp-source-sha256: "2f24f057641184e6daf7fc729ced1af96694dfb47f199cf72a6666cb54d97103"
+x-okfbp-source-sha256: "50e559eedd9ab8dc7f941a54659028d00cf8d4301d9ec145ebcfd7f6c6cebb5a"
 ---
 
 # OKF es un directorio de archivos Markdown con frontmatter en YAML
 
 El Open Knowledge Format (OKF) guarda el conocimiento como un directorio de archivos Markdown, cada uno con un bloque de frontmatter en YAML al principio. Un archivo cuyo frontmatter declara un `type` no vacío es un concepto, y casi todo lo demás del formato es opcional.
 
-Esta página describe la versión 0.3 de OKF. La [especificación de OKF](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) es el texto normativo. Esta guía no es oficial y no lo es.
+Esta página describe la versión 0.3 de OKF. La [especificación de OKF](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) es el texto normativo. Esta guía no es oficial ni normativa.
 
 ## Un bundle es la unidad de distribución
 
-La especificación define un [bundle](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) como "a self-contained, hierarchical collection of knowledge documents. The unit of distribution." (una colección jerárquica y autónoma de documentos de conocimiento; la unidad de distribución) (OKF v0.3 §2). Un bundle puede distribuirse como un repositorio git, que es lo que recomienda la especificación, como un archivo tar o zip, o como un subdirectorio de un repositorio más grande (OKF v0.3 §3). En el último caso, un `index.md` en la raíz del bundle con frontmatter marca dónde empieza el bundle (OKF v0.3 §2).
+La especificación define un [bundle](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) como «a self-contained, hierarchical collection of knowledge documents. The unit of distribution.» (una colección jerárquica y autónoma de documentos de conocimiento; la unidad de distribución) (OKF v0.3 §2). Un bundle puede distribuirse como un repositorio git, que es lo que recomienda la especificación, como un archivo tar o zip, o como un subdirectorio de un repositorio más grande (OKF v0.3 §3). En el último caso, un `index.md` en la raíz del bundle con frontmatter marca dónde empieza el bundle (OKF v0.3 §2).
 
 ![Solo los archivos Markdown con un type no vacío son conceptos; index.md y log.md están reservados, y los demás archivos son assets o se omiten.](bundle-anatomy.svg)
 
@@ -46,7 +46,7 @@ Un concepto se identifica por su ruta dentro del bundle sin el `.md` (OKF v0.3 �
 
 ## Un concepto necesita una sola clave
 
-El frontmatter empieza en la primera línea con exactamente `---`, termina en el siguiente `---` exacto y debe interpretarse como un mapeo de YAML 1.2 con el esquema core (OKF v0.3 §4). La especificación es directa sobre el mínimo: "`type` is the only key that is always required. A concept that has only `type` is fully conformant." (`type` es la única clave siempre obligatoria; un concepto que solo tiene `type` es plenamente conforme) (OKF v0.3 §4.1).
+El frontmatter empieza en la primera línea con exactamente `---`, termina en el siguiente `---` exacto y debe interpretarse como un mapeo de YAML 1.2 con el esquema core (OKF v0.3 §4). La especificación es directa sobre el mínimo: «`type` is the only key that is always required. A concept that has only `type` is fully conformant.» (`type` es la única clave siempre obligatoria; un concepto que solo tiene `type` es plenamente conforme) (OKF v0.3 §4.1).
 
 ```markdown
 ---
@@ -69,9 +69,9 @@ Un `log.md` registra los cambios bajo encabezados `## YYYY-MM-DD`, con la fecha 
 
 ## Los enlaces no tienen tipo, y los campos de confianza son opcionales
 
-Los enlaces son enlaces Markdown corrientes. "A link asserts an untyped, directed relationship." (un enlace afirma una relación dirigida y sin tipo) (OKF v0.3 §2). Un `[[wikilink]]` no es un enlace (OKF v0.3 §6.1). Una ruta que empieza por `/` se resuelve desde la raíz del bundle y cualquier otra, desde el directorio del propio archivo; los consumidores deben resolver ambas (OKF v0.3 §6).
+Los enlaces son enlaces Markdown corrientes. «A link asserts an untyped, directed relationship.» (un enlace afirma una relación dirigida y sin tipo) (OKF v0.3 §2). Un `[[wikilink]]` no es un enlace (OKF v0.3 §6.1). Una ruta que empieza por `/` se resuelve desde la raíz del bundle y cualquier otra, desde el directorio del propio archivo; los consumidores deben resolver ambas (OKF v0.3 §6).
 
-Las claves de procedencia y de ciclo de vida (`sources`, `generated`, `verified`, `status`, `stale_after`) son todas opcionales (OKF v0.3 §5). Los niveles de confianza que se calculan a partir de ellas "are advisory signals, not access control." (son señales orientativas, no control de acceso) (OKF v0.3 §5.3).
+Las claves de procedencia y de ciclo de vida (`sources`, `generated`, `verified`, `status`, `stale_after`) son todas opcionales (OKF v0.3 §5). Los niveles de confianza que se calculan a partir de ellas «are advisory signals, not access control.» (son señales orientativas, no control de acceso) (OKF v0.3 §5.3).
 
 ## La conformidad exige dos cosas
 
@@ -85,4 +85,4 @@ OKF no ha llegado a la versión 1.0. Antes de la 1.0, una versión menor puede c
 
 Otros sitios resumen OKF, y un resumen puede describir una versión anterior. Conviene comprobar a qué versión se refiere un resumen. Cuando un resumen, incluida esta guía, no coincide con la especificación, la especificación tiene razón.
 
-Para decidir si OKF encaja con la documentación propia, véase [Beneficios y costes](benefits-and-costs.md). Para probarlo en un directorio, seguir [Un primer bundle](your-first-bundle.md). Los términos están definidos en el [glosario](../meta/glossary.md).
+Para decidir si OKF encaja con la documentación propia, véase [Beneficios y costos](benefits-and-costs.md). Para probarlo en un directorio, seguir [Un primer bundle](your-first-bundle.md). Los términos están definidos en el [glosario](../meta/glossary.md).

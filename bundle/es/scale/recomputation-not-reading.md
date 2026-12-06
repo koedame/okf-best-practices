@@ -54,7 +54,7 @@ Los archivos Markdown siguen siendo la fuente. Toda caché o índice que añadim
 
 ## Una trampa al comprobar que una versión más rápida sigue siendo correcta
 
-Al acotar el recorrido, primero reescribimos el `\d` de un patrón como `[0-9]`. En la mayoría de los motores de expresiones regulares con Unicode activado, `\d` también coincide con dígitos de otras escrituras, como los dígitos de ancho completo. Nuestros archivos reales daban los mismos resultados con ambas formas, así que una prueba con archivos reales habría pasado. En su lugar comparamos la versión antigua y la nueva con 200 000 entradas aleatorias; discrepaban en unas 900. Conservamos el patrón original como referencia e hicimos que la versión más rápida coincidiera con él.
+Al acotar el recorrido, primero reescribimos el `\d` de un patrón como `[0-9]`. En la mayoría de los motores de expresiones regulares con Unicode activado, `\d` también coincide con dígitos de otras escrituras, como los dígitos de ancho completo. Nuestros archivos reales daban los mismos resultados con ambas formas, así que una prueba con archivos reales habría pasado. En su lugar comparamos la versión antigua y la nueva con 200 000 entradas aleatorias; discrepaban en unas 900. Conservamos el patrón original como referencia e hicimos que la versión más rápida coincidiera con él.
 
 ## Qué cuesta y cuándo replantearlo
 
@@ -62,11 +62,11 @@ Guardar resultados en caché cuesta código que debe saber cuándo un resultado 
 
 Dejamos escrito cuándo reconsiderar las opciones descartadas, para que nadie las proponga de nuevo sin datos nuevos:
 
-- el bundle supera unos 10 000 documentos, o
+- el bundle supera unos 10 000 documentos, o
 - una ejecución de lint sigue tardando más de 3 segundos con los resultados en caché.
 
 Incluso entonces, el plan es mantener Markdown como fuente y añadir una base de datos solo como un índice que se pueda tirar.
 
 ## Cómo lo sabemos
 
-`measured` una sola vez, en un bundle de unos 1300 documentos, en una máquina de 16 núcleos con la carga de otros trabajos. Los tiempos de ejecución variaron entre 2,5 y 5,3 segundos para el mismo comando, así que las diferencias pequeñas son ruido. La comparación de corrección usó 200 000 entradas aleatorias. Conviene analizar con un profiler la propia herramienta antes de elegir una solución; la causa puede ser distinta.
+`measured` una sola vez, en un bundle de unos 1300 documentos, en una máquina de 16 núcleos con la carga de otros trabajos. Los tiempos de ejecución variaron entre 2,5 y 5,3 segundos para el mismo comando, así que las diferencias pequeñas son ruido. La comparación de corrección usó 200 000 entradas aleatorias. Conviene medir la propia herramienta con un perfilador antes de elegir una solución; la causa puede ser distinta.

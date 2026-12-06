@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 406" role="img" aria-labelledby="t d">
 <title id="t">Cómo se calcula un nivel de confianza</title>
-<desc id="d">Solo cuentan los eventos verified vigentes. Un actor team: puede llevar una página a «confirmado por máquina», pero nunca a «revisado por humanos»; para eso hace falta al menos un actor human:.</desc>
+<desc id="d">Solo cuentan los eventos verified vigentes. Un actor team: puede llevar una página a «confirmado por una máquina», pero nunca a «revisado por una persona»; para eso hace falta al menos un actor human:.</desc>
 <defs>
 <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
 <path d="M0 0L10 5L0 10z" fill="#475569"/>
@@ -19,7 +19,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <!-- step 1 -->
 <rect x="24" y="56" width="672" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 <text class="v" x="360" y="80" text-anchor="middle">Paso 1: conservar solo los eventos verified vigentes</text>
-<text class="s" x="360" y="102" text-anchor="middle">los cuyo at no es anterior a generated.at,</text>
+<text class="s" x="360" y="102" text-anchor="middle">aquellos cuyo at no es anterior a generated.at,</text>
 <text class="s" x="360" y="124" text-anchor="middle">o todos si no hay generated</text>
 
 <!-- branch -->
@@ -49,12 +49,12 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 
 <!-- tiers -->
 <rect x="24" y="292" width="184" height="48" rx="8" fill="#e2e8f0"/>
-<text class="v" x="116" y="321" text-anchor="middle">No verificado</text>
+<text class="v" x="116" y="321" text-anchor="middle">Sin verificar</text>
 <rect x="224" y="292" width="272" height="48" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-<text class="v" x="360" y="321" text-anchor="middle">Confirmado por máquina</text>
+<text class="v" x="360" y="321" text-anchor="middle">Confirmado por una máquina</text>
 <rect x="512" y="292" width="184" height="48" rx="8" fill="#d1fae5"/>
-<text class="v" x="604" y="321" text-anchor="middle">Revisado por humanos</text>
+<text class="v" x="604" y="321" text-anchor="middle">Revisado por una persona</text>
 
-<text class="s" x="360" y="372" text-anchor="middle">Un actor team: se queda en «confirmado por máquina». Solo un actor human:</text>
-<text class="s" x="360" y="392" text-anchor="middle">deja una página «revisada por humanos».</text>
+<text class="s" x="360" y="372" text-anchor="middle">Un actor team: se queda en «confirmado por una máquina». Solo un actor human:</text>
+<text class="s" x="360" y="392" text-anchor="middle">deja una página «revisada por una persona».</text>
 </svg>

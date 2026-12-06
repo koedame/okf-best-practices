@@ -27,7 +27,7 @@ En un experimento anterior habíamos puesto un `index.md` en el directorio de re
 
 Dejamos los tres tipos fuera de OKF. Su frontmatter se mantuvo en la forma que espera el agente, y no se puso ningún `index.md` en el directorio de reglas.
 
-La especificación ya excluye el directorio que empieza por punto: los archivos y directorios cuyo nombre empieza por `.` no forman parte de un bundle ([OKF v0.3 §3.2](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). El archivo de instrucciones de nivel superior estaba fuera de los directorios de documentación que se convirtieron en bundles. Así que el límite quedó donde lo ponían la especificación y nuestra disposición de archivos, y lo dejamos por escrito para que nadie lo "arreglara" más tarde.
+La especificación ya excluye el directorio que empieza por punto: los archivos y directorios cuyo nombre empieza por `.` no forman parte de un bundle ([OKF v0.3 §3.2](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). El archivo de instrucciones de nivel superior estaba fuera de los directorios de documentación que se convirtieron en bundles. Así que el límite quedó donde lo ponían la especificación y nuestra disposición de archivos, y lo dejamos por escrito para que nadie lo «arreglara» más tarde.
 
 ```
 .agent/rules/          outside: dot directory (OKF v0.3 §3.2), own frontmatter keys
@@ -45,7 +45,7 @@ Para decidir sobre un archivo, se pregunta quién lo lee y en qué forma:
 | ¿Se carga en el contexto de un agente en cada llamada? | Mantener cualquier `index.md` alejado de él. |
 | ¿Se copia o se envía a otro sitio como texto plano? | Véase [El frontmatter rompe las exportaciones](frontmatter-breaks-exports.md). |
 
-Un archivo que debe permanecer dentro del directorio de un bundle pero no puede llevar frontmatter de OKF puede quedarse como un no concepto: los consumidores omiten un archivo `.md` sin `type` (OKF v0.3 §3.2). Conviene anotar el motivo en una tabla, para que la siguiente persona sepa que fue deliberado; véase [Las exclusiones necesitan motivos](exclusions-need-reasons.md).
+Un archivo que debe permanecer dentro del directorio de un bundle pero no puede llevar frontmatter de OKF puede quedarse ahí sin ser un concepto: los consumidores omiten un archivo `.md` sin `type` (OKF v0.3 §3.2). Conviene anotar el motivo en una tabla, para que la siguiente persona sepa que fue deliberado; véase [Las exclusiones necesitan motivos](exclusions-need-reasons.md).
 
 ## Qué costó, y cuándo no hacerlo
 

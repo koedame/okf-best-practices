@@ -1,6 +1,6 @@
 ---
 type: Policy
-title: Cada práctica indica uno de cuatro evidence levels, y ninguna página afirma más de lo que tiene
+title: Cada práctica indica uno de cuatro niveles de evidencia, y ninguna página afirma más de lo que tiene
 description: Cada práctica y cada pitfall de esta guía lleva la etiqueta measured, experienced, anticipated o reasoned, en su frontmatter y en sus primeras líneas. Cuando el material queda entre dos niveles, la página toma el más débil.
 tags: [meta, evidence]
 x-okfbp-okf-version: "0.3"
@@ -8,7 +8,7 @@ x-okfbp-translation-of: /meta/evidence-levels.md
 x-okfbp-source-sha256: "868cf1ab1e63f7e4522bd4ace1f7324890d41c551cfb4a42572f815c0a057436"
 ---
 
-# Cada práctica indica uno de cuatro evidence levels, y ninguna página afirma más de lo que tiene
+# Cada práctica indica uno de cuatro niveles de evidencia, y ninguna página afirma más de lo que tiene
 
 Cada práctica y cada pitfall de esta guía indica con cuánta firmeza se sostiene: `measured`, `experienced`, `anticipated` o `reasoned`. La etiqueta está en el frontmatter de la página y se repite con palabras cerca del principio, de modo que quien abre solo esa página sabe hasta dónde puede fiarse de ella.
 
@@ -18,7 +18,7 @@ Cada práctica y cada pitfall de esta guía indica con cuánta firmeza se sostie
 |---|---|---|
 | `measured` | Lo ejecutamos y lo contamos. | «Medimos…», seguido del número, de lo que se contó, del tamaño y de cuántas veces. |
 | `experienced` | Nos ocurrió, pero no lo contamos. | «Esto ocurrió cuando…» |
-| `anticipated` | Vimos venir el problema y lo evitamos. Nunca pagamos el coste, así que no podemos demostrarlo. | «Esperábamos… así que…» |
+| `anticipated` | Vimos venir el problema y lo evitamos. Nunca pagamos el costo, así que no podemos demostrarlo. | «Esperábamos… así que…» |
 | `reasoned` | Un argumento a partir de la especificación o de primeros principios. | «La especificación dice… lo que implica…», con números de sección. |
 
 Los niveles están ordenados de más a menos firmeza en lo que nos ocurrió. `reasoned` no es una afirmación débil sobre la especificación: lo que se afirma sobre lo que dice la [especificación de OKF](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) se cita por sección y se puede contrastar con el texto. Es débil solo como evidencia de lo que ocurrirá en la práctica.
@@ -39,7 +39,7 @@ x-okfbp-okf-version: "0.3"
 ```
 
 - **Las páginas de tipo Practice y Pitfall deben llevar un nivel.** Son las páginas que dicen qué hacer o qué evitar.
-- **Las páginas de tipo Concept, Comparison y Playbook llevan uno cuando afirman algo sobre lo que funciona.** Por ejemplo, una página sobre beneficios y costes lleva `experienced`.
+- **Las páginas de tipo Concept, Comparison y Playbook llevan uno cuando afirman algo sobre lo que funciona.** Por ejemplo, una página sobre beneficios y costos lleva `experienced`.
 - **Las páginas de tipo Overview, Reference y Policy no llevan ninguno.** Describen la especificación, definen términos o fijan reglas para esta guía.
 
 Las primeras líneas del cuerpo dicen lo mismo con palabras, de modo que el nivel se conserva cuando la página se lee como texto plano.

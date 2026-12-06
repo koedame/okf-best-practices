@@ -28,7 +28,7 @@ Ejecutamos el validador oficial sobre los 14 bundles.
   - 10 valores de `superseded_by` escritos como rutas desde la raíz del repositorio, que no se resuelven dentro del bundle. La especificación los resuelve desde el directorio de la página o desde la raíz del bundle con una `/` inicial (§6, §6.2). Uno de ellos apuntaba además a un nombre de archivo que no existía.
   - 1 enlace que solo funcionaba dentro de la interfaz web de otro sistema, no dentro del bundle.
 
-  También añadimos la regla de `superseded_by` a nuestro propio checker, para detenerla antes de que la viera el validador.
+  También añadimos la regla de `superseded_by` a nuestro propio checker, para que el error se detenga antes de que lo vea el validador.
 - **Hallazgos que mantuvimos a propósito: unos 3000.** Cada clase es una decisión que dejamos escrita:
 
 | Hallazgo | Aprox. | Dónde | Por qué lo mantuvimos |
@@ -59,9 +59,9 @@ docs-house-rules:          # the rules your team added
 Los incidentes que nos costaron tiempo estaban todos en reglas que la especificación no tiene:
 
 - Las páginas que describían archivos de configuración quedaron sin sellar y la rama principal estuvo en rojo unas 2,5 horas ([Los cambios sin sello actualizado dejaron la rama principal en rojo durante 2,5 horas](unstamped-changes-break-main.md)).
-- Una regla que exigía que cada test estuviera enlazado a un diseño detuvo trabajo sin relación ([Un test sin enlazar no debe frenar el trabajo de todos](dont-block-unrelated-work.md)).
-- Nuestra herramienta que reescribe el frontmatter rompió cuatro formas de YAML escritas a mano. Solo una prueba de ida y vuelta sobre bundles reales lo dejó al descubierto; la conformidad de la entrada no dice nada sobre lo que una herramienta hará con ella ([Conservar cada byte que no se tocó](../extensions/preserve-what-you-did-not-touch.md)).
-- Un `type` copiado de una plantilla se quedó como `Template` ([El type de la plantilla que se queda atrás](../frontmatter/template-type-left-behind.md)).
+- Una regla que exigía que cada prueba estuviera enlazada a un diseño detuvo trabajo sin relación ([Una prueba sin enlazar no debe frenar el trabajo de todos](dont-block-unrelated-work.md)).
+- Nuestra herramienta que reescribe el frontmatter rompió cuatro formas de YAML escritas a mano. Solo una prueba de ida y vuelta sobre bundles reales lo dejó al descubierto; la conformidad de la entrada no dice nada sobre lo que una herramienta hará con ella ([Conservar lo que no se tocó](../extensions/preserve-what-you-did-not-touch.md)).
+- Un `type` copiado de una plantilla se quedó como `Template` ([El tipo de la plantilla que se queda atrás](../frontmatter/template-type-left-behind.md)).
 
 Ninguno de estos casos es un fallo de conformidad. Un validador de la especificación no puede conocer la regla de sellos propia, el vocabulario de tipos propio ni la política de enlaces propia.
 
@@ -69,7 +69,7 @@ Ninguno de estos casos es un fallo de conformidad. Un validador de la especifica
 
 Ejecutar el validador oficial exige un entorno de Python con una biblioteca de YAML. La primera ejecución pide decisiones: para cada clase de advertencia, corregirla o mantenerla, y escribir el motivo donde lo encuentre la persona siguiente.
 
-Si el equipo no añade reglas más allá de la especificación, el validador es toda la comprobación, y es un buen sitio donde estar.
+Si el equipo no añade reglas más allá de la especificación, el validador es toda la comprobación, y con eso basta.
 
 ## Cómo lo sabemos
 

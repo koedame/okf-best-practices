@@ -17,9 +17,9 @@ x-okfbp-source-sha256: "526c818cae91c4b3791fca9fd9088a719ee9dfd491bd8f6e92a4346c
 
 我们 bundle 里最大的一节是一个约 1,000 张参考卡片的库，每张卡片描述一个可复用的想法。它的 index 有约 1,000 行，每张卡片一行。没有人会只凭标题读完 1,000 行去找一张卡片，因为标题只给出想法的名字，而读者是带着问题来的。
 
-## 我们怎么做
+## 我们做了什么
 
-每张卡片的 description 说明这个想法是什么、用在哪里，用的是它适用场景里的词。index 中的那一行重复这条 description，这也是[规范](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)对 index 条目的建议（OKF v0.3 §8）。
+每张卡片的 description 说明这个想法是什么、用在哪里，用的是它适用场景里的词。index 中的那一行重复这条 description，这也是[规范](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)对 index 条目的建议 (OKF v0.3 §8)。
 
 只给出想法名称的 description：
 
@@ -39,10 +39,10 @@ x-okfbp-source-sha256: "526c818cae91c4b3791fca9fd9088a719ee9dfd491bd8f6e92a4346c
 
 我们的写作规则是：
 
-- 一到两句话。第一句说明页面声称或包含什么。第二句（如有必要）写明它适用于哪里。
+- 一到两句话。第一句说明页面声称或包含什么。第二句 (如有必要) 写明它适用于哪里。
 - index 中的这一行与 frontmatter 的 `description` 使用同一段文字。一句话，两个位置，不会出现偏差。
 
-规范把 `description` 描述为一句话（OKF v0.3 §4.1）。当一句话无法同时说清页面是什么和适用于哪里时，我们允许写第二句。如果想严格保持一句话，用分号也能起到同样作用，如上面的示例所示。
+规范把 `description` 描述为一句话 (OKF v0.3 §4.1)。当一句话无法同时说清页面是什么和适用于哪里时，我们允许写第二句。如果想严格保持一句话，用分号也能起到同样作用，如上面的示例所示。
 
 ## 它在哪里有用，在哪里没用
 
@@ -50,10 +50,10 @@ x-okfbp-source-sha256: "526c818cae91c4b3791fca9fd9088a719ee9dfd491bd8f6e92a4346c
 
 ## 代价，以及何时不要这样做
 
-description 会变长，index 也随之变长。1,000 行的 index 即使每一行都有用，也很长；参见 [index 会长得超出预期](indexes-grow.md)和[不要把 index 放进始终加载的上下文](indexes-in-always-loaded-context.md)。要写出预判读者用词的 description，必须读过页面，这与[通过阅读来写 description](../frontmatter/write-descriptions-by-reading.md)的成本相同。
+description 会变长，index 也随之变长。1,000 行的 index 即使每一行都有用，也很长；参见 [index 会增长](indexes-grow.md)和[始终加载的上下文中的 index](indexes-in-always-loaded-context.md)。要写出预判读者用词的 description，必须读过页面，这与[读完再写描述](../frontmatter/write-descriptions-by-reading.md)的成本相同。
 
-如果你的读者总是带着唯一的名字来（例如错误码或函数名），直接搜索就能找到页面，description 只需要确认匹配。
+如果你的读者总是带着唯一的名字来 (例如错误码或函数名)，直接搜索就能找到页面，description 只需要确认匹配。
 
-## 我们怎么知道的
+## 我们怎么知道
 
 证据等级是 reasoned。我们在把卡片迁入 OKF 时定下这条规则，因为可浏览的 index 是我们采用这种格式的原因之一。我们没有测量读者有多少次通过 index 找到卡片，也没有拿这些 description 与更短的 description 作比较。如果你要试，请测量查找失败的情况：正确的页面存在，而读者没能从 index 找到它的问题。

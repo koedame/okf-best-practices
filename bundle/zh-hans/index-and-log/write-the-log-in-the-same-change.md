@@ -15,9 +15,9 @@ x-okfbp-source-sha256: "1f82d3108e50a9e593f45da8187a88798f5a581561e805bcfaf8314b
 
 ## 规范怎么说
 
-`log.md` 与 `index.md` 一样是保留名称：生产者不得把它用作概念，消费者不得把它当作概念（OKF v0.3 §3.1）。它可以出现在 bundle 的任何一层。它必须使用 `## YYYY-MM-DD` 形式的日期标题，最新的日期在最上面。条目是散文；每条以 `**Update**` 这样的粗体词开头是一种约定。`log.md` 不带 frontmatter（OKF v0.3 §9）。
+`log.md` 与 `index.md` 一样是保留名称：生产者不得把它用作概念，消费者不得把它当作概念 (OKF v0.3 §3.1)。它可以出现在 bundle 的任何一层。它必须使用 `## YYYY-MM-DD` 形式的日期标题，最新的日期在最上面。条目是散文；每条以 `**Update**` 这样的粗体词开头是一种约定。`log.md` 不带 frontmatter (OKF v0.3 §9)。
 
-## 我们怎么做
+## 我们做了什么
 
 我们为设计页面的 bundle 维护一份更新日志，这些页面描述我们的系统是如何搭建的。每个条目是一行，以 `**Update**`、`**Fix**` 或 `**Remove**` 开头，说明改了什么、影响了哪些页面。这份更新日志积累了约 270 条。
 
@@ -32,7 +32,7 @@ x-okfbp-source-sha256: "1f82d3108e50a9e593f45da8187a88798f5a581561e805bcfaf8314b
 * **Remove** Deleted the legacy export job. Its page stays at the old path with status deprecated and points to its replacement.
 ```
 
-最后一个条目遵循[规范](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)的另一条规则：删除或移动概念时，在旧路径留下一个简短的已弃用概念（OKF v0.3 §5.4）。更新日志里的这一行说明这个占位页为什么存在。
+最后一个条目遵循[规范](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)的另一条规则：删除或移动概念时，在旧路径留下一个简短的已弃用概念 (OKF v0.3 §5.4)。更新日志里的这一行说明这个占位页为什么存在。
 
 这一行是我们结构变更清单的最后一项：更新页面、刷新它们的指纹、在更新日志里加一行。这一行本身不受检查。它与指纹的刷新同时进行，而每当页面与它所描述的文件不一致时，会有一个失败的测试强制刷新指纹，所以被强制执行的那一步会提醒写作者去做没有被强制执行的那一步。
 
@@ -53,8 +53,8 @@ design/log.md: headings must be YYYY-MM-DD dates, newest first (OKF v0.3 §9)
 
 每次结构变更一行。当许多变更是机械性的时候，代价会上升。在我们的更新日志里，约每五行有一行记录的是指纹刷新、内容并无变化；参见[更新日志里的噪声](log-noise.md)。
 
-如果 bundle 的每个读者都有版本控制历史并且会去读它，你也许不需要更新日志。规范允许 bundle 以 tar 或 zip 归档的形式流转，或者作为更大仓库的子目录（OKF v0.3 §3）。在这些形式下，历史可能不会随之流转，读者手里就只有更新日志。
+如果 bundle 的每个读者都有版本控制历史并且会去读它，你也许不需要更新日志。规范允许 bundle 以 tar 或 zip 归档的形式流转，或者作为更大仓库的子目录 (OKF v0.3 §3)。在这些形式下，历史可能不会随之流转，读者手里就只有更新日志。
 
-## 我们怎么知道的
+## 我们怎么知道
 
 证据等级是 reasoned。我们定下这条规则，建好格式检查，并按它写了约 270 条。我们没有测量读者使用更新日志的频率，也没有测量在同一次变更里写下的条目是否比事后写的更准确。

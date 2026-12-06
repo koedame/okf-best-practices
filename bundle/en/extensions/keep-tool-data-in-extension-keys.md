@@ -54,7 +54,7 @@ That split is not in the specification. It exists so a reviewer can tell from a 
 
 ## A contrast from the same repository
 
-Not all of our pages follow this. A library of about 1,100 reference cards uses plain keys such as `id` and `name`, written before we adopted OKF and read by a script of their own. The official validator reports each of those keys as an informational finding (about 1,100 of them). We left them, because rewriting the cards' frontmatter was not worth the risk to the script that reads them ([Add keys without breaking existing ones](../frontmatter/add-keys-without-breaking-existing-ones.md)). They are valid OKF. They are also exactly the keys a future version could collide with.
+Not all of our pages follow this. A library of about 1,000 reference cards uses plain keys such as `id` and `name`, written before we adopted OKF and read by a script of their own. The official validator reports each of those keys as an informational finding (about 1,100 of them). We left them, because rewriting the cards' frontmatter was not worth the risk to the script that reads them ([Add keys without breaking existing ones](../frontmatter/add-keys-without-breaking-existing-ones.md)). They are valid OKF. They are also exactly the keys a future version could collide with.
 
 ## What it costs, and when not to do it
 

@@ -5,7 +5,7 @@ description: Definiciones de los términos de OKF v0.3 que usa esta guía, cada 
 tags: [meta, glossary, specification]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/glossary.md
-x-okfbp-source-sha256: "2b74e94b0232cceb630579dddd96cba2a0f5243bbec47863173dad73ff380398"
+x-okfbp-source-sha256: "ed651d3006b4718f66c02b3a4298006e44a0b8a420cdd5e3427150ee57e18291"
 ---
 
 # Glosario de términos de OKF y de las palabras que usa esta guía
@@ -55,11 +55,11 @@ Cada término de OKF de la tabla siguiente indica la sección de la [especificac
 | Término | Para qué se usa | No |
 |---|---|---|
 | bundle | Un árbol de directorios de archivos OKF distribuido como una unidad | repo, vault, base de conocimiento |
-| concepto | Un archivo Markdown con frontmatter que declara un `type` | nota, documento («página» vale en el texto corrido sobre el sitio web) |
+| concepto | Un archivo Markdown con frontmatter que declara un `type` | nota, documento («página» vale en el texto corrido; se escribe «concepto» donde importa la definición de la especificación) |
 | índice | Un `index.md` que lista lo que contiene un directorio | tabla de contenido, README |
 | productor / consumidor | Quien escribe un bundle / quien lo lee, sea una persona o una herramienta | autor / usuario |
 | la especificación | El texto de la especificación de OKF, en una versión indicada | «el estándar», «OKF dice» |
 | nosotros | Quienes mantienen esta guía | el proyecto OKF |
-| evidence level | Uno de `measured`, `experienced`, `anticipated`, `reasoned`, indicado en cada práctica y cada pitfall. Véase [evidence levels](evidence-levels.md). | - |
+| nivel de evidencia | Uno de `measured`, `experienced`, `anticipated`, `reasoned`, indicado en cada práctica y cada pitfall. Véase [niveles de evidencia](evidence-levels.md). | - |
 
 Quién mantiene esta guía y cómo se relaciona con la especificación está en [cómo se mantiene esta guía](how-this-guide-is-maintained.md).

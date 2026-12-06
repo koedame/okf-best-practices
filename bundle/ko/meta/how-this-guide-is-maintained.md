@@ -14,7 +14,7 @@ x-okfbp-source-sha256: "56c336b79de2ca1cccb3b5787977b2da350cbc4df27b96e5d07a5849
 
 ## 이 가이드는 비공식입니다
 
-이 가이드는 [OKF 명세](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)의 관리자들과 관계가 없고, 그들을 대변하지 않습니다. 페이지가 명세의 요구 사항을 말할 때는 절을 인용하므로, 그 주장을 원문과 대조해 볼 수 있습니다. 페이지와 명세가 어긋나면 명세가 맞고 페이지가 틀린 것입니다.
+이 가이드는 [OKF 명세](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)의 관리자들과 관계가 없고, 그들을 대변하지 않습니다. 페이지가 명세의 요구사항을 말할 때는 절을 인용하므로, 그 주장을 원문과 대조해 볼 수 있습니다. 페이지와 명세가 어긋나면 명세가 맞고 페이지가 틀린 것입니다.
 
 각 페이지는 자신이 어느 OKF 버전을 기준으로 쓰였는지를 `x-okfbp-okf-version`에 기록합니다. 이번 판의 페이지는 OKF v0.3을 기준으로 썼습니다.
 

@@ -66,4 +66,4 @@ Do not narrow a check that is already usually right. If your sample says most wa
 
 ## How we know
 
-The one-in-ten figure is measured: a five-month replay over about 220 pages, one random sample of 40 warnings, read by hand. Your documents will differ; sample your own warnings before deciding. The narrowing itself is experienced: we moved to the 11-file scope and have run it since, but we did not repeat the sample on the narrowed scope, so we have no precision figure for it. For where `sources` and other trust fields are worth writing at all, see [Trust fields where they pay](../trust/trust-fields-where-they-pay.md).
+The one-in-ten figure is measured: a five-month replay over about 220 pages, one random sample of 40 warnings. Your documents will differ; sample your own warnings before deciding. The narrowing itself is experienced: we moved to the 11-file scope and have run it since, but we did not repeat the sample on the narrowed scope, so we have no precision figure for it. For where `sources` and other trust fields are worth writing at all, see [Trust fields where they pay](../trust/trust-fields-where-they-pay.md).

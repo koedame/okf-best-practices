@@ -15,7 +15,7 @@ Pasar páginas a OKF implica un commit que añade frontmatter a cada página. Si
 
 ## Qué habría ocurrido
 
-Usamos un detector de contenido desactualizado que lee el historial de git. Mira los archivos de los que habla una página y, si uno de ellos cambió después de la última edición de la página, la página pasa a ser candidata a revisión. "Última edición" significaba el commit más reciente que tocó la página.
+Usamos un detector de contenido desactualizado que lee el historial de git. Mira los archivos de los que habla una página y, si uno de ellos cambió después de la última edición de la página, la página pasa a ser candidata a revisión. «Última edición» significaba el commit más reciente que tocó la página.
 
 Un commit de migración toca todas las páginas y solo cambia su frontmatter. Para el detector, cada página migrada habría pasado a ser más reciente que el código que describe. Las páginas cuyo cuerpo llevaba meses desfasado habrían salido de la lista de candidatas el día en que se migraron, y la lista se habría reducido más deprisa justo cuando cambiábamos más archivos.
 
@@ -56,6 +56,6 @@ La misma trampa vuelve cada vez que se hace un cambio masivo de metadatos: añad
 
 ## Cómo lo sabemos
 
-Esto es `anticipated`. Hicimos el cambio antes de que empezara la migración, así que nunca vimos cuántas páginas habría ocultado la migración completa, y no podemos indicar ese coste.
+Esto es `anticipated`. Hicimos el cambio antes de que empezara la migración, así que nunca vimos cuántas páginas habría ocultado la migración completa, y no podemos indicar ese costo.
 
-Sí medimos una cosa. Al comparar el fechado antiguo y el nuevo en la rama principal de entonces, 4 de unas 150 páginas que seguía el detector retrocedían su referencia a un commit más antiguo. En cada caso, el commit más reciente había añadido una sola clave de metadatos a un conjunto de archivos de reglas y nada más. Así que los commits que solo tocaban metadatos ya estaban desplazando las fechas antes de que empezara ninguna migración a OKF, a pequeña escala. No comprobamos si esas cuatro habrían cambiado la lista de candidatas. Las cifras de otros equipos dependerán de la frecuencia con que toquen metadatos y de cuántas páginas migren a la vez.
+Sí medimos una cosa. Al comparar el fechado antiguo y el nuevo en la rama principal de entonces, 4 de unas 150 páginas que seguía el detector retrocedieron su referencia a un commit más antiguo. En cada caso, el commit más reciente había añadido una sola clave de metadatos a un conjunto de archivos de reglas y nada más. Así que los commits que solo tocaban metadatos ya estaban desplazando las fechas antes de que empezara ninguna migración a OKF, a pequeña escala. No comprobamos si esas cuatro habrían cambiado la lista de candidatas. Las cifras de otros equipos dependerán de la frecuencia con que toquen metadatos y de cuántas páginas migren a la vez.

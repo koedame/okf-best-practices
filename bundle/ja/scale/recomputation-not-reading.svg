@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" role="img" aria-labelledby="t d">
-<title id="t">遅いリントの実行が時間を使った場所</title>
+<title id="t">遅いリントの時間の内訳</title>
 <desc id="d">1,300 のドキュメントすべてをファイルから読むのに 37 ms かかった。2,500〜5,300 ms のリント 1 回の約 1% で、残りは計算だった。データベースからは 23 ms で読めた。</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
@@ -8,7 +8,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 .v{font-weight:600}
 </style>
 <rect width="720" height="384" rx="12" fill="#f8fafc"/>
-<text class="h" x="24" y="36">遅いリントの実行が時間を使った場所</text>
+<text class="h" x="24" y="36">遅いリントの時間の内訳</text>
 <text class="s" x="24" y="62">すべてのファイルを読む時間は、リント 1 回の約 1% だった。</text>
 
 <!-- scale: 0 to 5,300 ms over x=24..524, 0.09434 px per ms -->
@@ -26,11 +26,11 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 <rect x="24" y="157" width="2.2" height="20" fill="#2563eb"/>
 <text class="v" x="36" y="172">23 ms</text>
 
-<text x="24" y="198">ファイルから読む (ページキャッシュなし)</text>
+<text x="24" y="198">ファイルから読む（ページキャッシュを破棄）</text>
 <rect x="24" y="209" width="13.8" height="20" fill="#2563eb"/>
 <text class="v" x="46" y="224">146 ms</text>
 
-<text x="24" y="250">データベースから読む (ページキャッシュなし)</text>
+<text x="24" y="250">データベースから読む（ページキャッシュを破棄）</text>
 <rect x="24" y="261" width="4" height="20" fill="#2563eb"/>
 <text class="v" x="36" y="276">42 ms</text>
 

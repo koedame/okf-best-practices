@@ -5,7 +5,7 @@ description: "이 가이드가 쓰는 OKF v0.3 용어의 정의와 각 용어를
 tags: [meta, glossary, specification]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/glossary.md
-x-okfbp-source-sha256: "2b74e94b0232cceb630579dddd96cba2a0f5243bbec47863173dad73ff380398"
+x-okfbp-source-sha256: "ed651d3006b4718f66c02b3a4298006e44a0b8a420cdd5e3427150ee57e18291"
 ---
 
 # OKF 용어와 이 가이드가 쓰는 말의 용어집
@@ -46,7 +46,7 @@ x-okfbp-source-sha256: "2b74e94b0232cceb630579dddd96cba2a0f5243bbec47863173dad73
 | 행위자(actor) | 콘텐츠를 만들거나 검증한 쪽입니다. 에이전트는 `<producer>/<version>`, 그 밖에는 `<scheme>:<id>`이며 scheme은 `human:`, `team:`, `process:`입니다. 사람이 쓰거나 확인한 콘텐츠에는 `human:`을 써야 합니다. `team:`은 사람이 검토함에 이르지 못합니다. | OKF v0.3 §7 |
 | Attested Computation | 내용이 계산이며 `runtime`이 필수인 개념 타입입니다. 소비자는 `runtime`과 `attester`가 없는 값을 attested로 보여 주어서는 안 됩니다. | OKF v0.3 §10 |
 | 적합성(conformance) | 모든 `.md` 파일의 frontmatter가 YAML 매핑으로 파싱되고 `index.md`와 `log.md`가 각자의 절을 따를 때 번들은 적합합니다. | OKF v0.3 §11 |
-| 버전 정책(version policy) | 버전은 `<major>.<minor>` 형태입니다. 1.0 이전에는 마이너 버전에 호환성이 깨지는 변경이 들어 있을 수 있으며, 변경 절에 모두 나열됩니다. 1.0부터는 마이너 버전이 하위 호환되는 변경만 더합니다. | OKF v0.3 §12 |
+| 버전 정책(version policy) | 버전은 `<major>.<minor>` 형태입니다. 1.0 이전에는 마이너 버전에 호환성이 손상되는 변경이 들어 있을 수 있으며, 변경 절에 모두 나열됩니다. 1.0부터는 마이너 버전이 하위 호환되는 변경만 더합니다. | OKF v0.3 §12 |
 | `references/` | 외부 자료의 사본, 실행 지침, 코드 규칙을 두는 관례적인(필수는 아닌) 디렉터리입니다. | OKF v0.3 §6.3 |
 | MUST, SHOULD, MAY | 명세는 이 말들을 쓰며, 이 가이드는 이를 각각 요구, 권고, 허용이라는 일반적인 뜻으로 읽습니다. 현재 v0.3 텍스트에는 이 말들을 정의하는 문장이 없습니다. | OKF v0.3 (전체 텍스트) |
 
@@ -55,7 +55,7 @@ x-okfbp-source-sha256: "2b74e94b0232cceb630579dddd96cba2a0f5243bbec47863173dad73
 | 용어 | 쓰는 곳 | 쓰지 않는 것 |
 |---|---|---|
 | 번들 | 하나의 단위로 배포되는 OKF 파일의 디렉터리 트리 | 리포지토리, vault, 지식 베이스 |
-| 개념 | `type`을 선언하는 frontmatter가 붙은 Markdown 파일 하나 | 노트, 문서(웹사이트를 다루는 본문에서는 "페이지"도 괜찮음) |
+| 개념 | `type`을 선언하는 frontmatter가 붙은 Markdown 파일 하나 | 노트, 문서(본문에서는 "페이지"도 괜찮음. 명세의 정의가 중요한 곳에서는 "개념"으로 씀) |
 | 인덱스 | 디렉터리가 담은 것을 나열하는 `index.md` | 목차, README |
 | 생산자 / 소비자 | 번들을 쓰는 쪽 / 읽는 쪽. 사람이든 도구든 | 작성자 / 사용자 |
 | 명세 | 버전을 밝힌 OKF 명세 텍스트 | "표준", "OKF에 따르면" |

@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: 이미 있는 frontmatter 위에 OKF 키를 얹습니다
-description: 도구가 이미 페이지의 frontmatter를 읽고 있다면, 맨 위에 type, title, description을 추가하고 기존 키는 모두 그대로 두십시오. 그 때문에 나오는 유효성 검사 도구의 알림은 받아들이고, 명세가 정의한 키와 충돌할 때만 키 이름을 바꾸십시오.
+description: 도구가 이미 페이지의 frontmatter를 읽고 있다면, 맨 위에 type, title, description을 추가하고 기존 키는 모두 그대로 두세요. 그 때문에 나오는 유효성 검사 도구의 알림은 받아들이고, 명세가 정의한 키와 충돌할 때만 키 이름을 바꾸세요.
 tags: [frontmatter, migration, extensions]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
@@ -50,7 +50,7 @@ sources:
 ---
 ```
 
-줄을 끼워 넣으십시오. YAML을 불러왔다가 다시 써서 내보내서는 안 됩니다. 블록을 다시 직렬화하는 YAML 라이브러리는 키 순서를 바꾸고, 따옴표를 바꾸고, 주석을 지웁니다. [명세](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)는 기존 파일을 바꾸는 생산자가 바꾸지 않은 값을 다시 포맷하지 않아야 하고(SHOULD NOT), 알지 못하는 키를 유지해야 한다(MUST)고 말합니다(OKF v0.3 §4, §4.1). [손대지 않은 것은 보존하기](../extensions/preserve-what-you-did-not-touch.md)를 참고하십시오.
+줄을 끼워 넣으세요. YAML을 불러왔다가 다시 써서 내보내서는 안 됩니다. 블록을 다시 직렬화하는 YAML 라이브러리는 키 순서를 바꾸고, 따옴표를 바꾸고, 주석을 지웁니다. [명세](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)는 기존 파일을 바꾸는 생산자가 바꾸지 않은 값을 다시 포맷하지 않아야 하고(SHOULD NOT), 알지 못하는 키를 유지해야 한다(MUST)고 말합니다(OKF v0.3 §4, §4.1). [건드리지 않은 바이트는 그대로 두기](../extensions/preserve-what-you-did-not-touch.md)를 참고하세요.
 
 ## 유효성 검사 도구가 말한 것과, 받아들인 이유
 
@@ -61,16 +61,16 @@ sources:
 
 둘 다 받아들였습니다. 소비자는 알 수 없는 키를 거부해서는 안 되므로(OKF v0.3 §4.1, §11), 카드는 이해하지 못하는 것을 건너뛰는 모든 OKF 도구에서 계속 읽을 수 있습니다. 이름을 바꾸려면 스크립트와 모든 카드를 조율해 바꿔야 하는데, 그렇게 해서 이득을 볼 독자가 없었습니다.
 
-두 번째 결과는 시작하기 전에 확인해야 할 것입니다. 기존 키 이름을 명세가 정의한 키와 비교하십시오. `type`, `title`, `description`, `resource`, `tags`(OKF v0.3 §4.1)와 `sources`, `generated`, `verified`, `status`, `stale_after`, `superseded_by`(OKF v0.3 §5)입니다. 충돌이 있으면 OKF 소비자가 여러분의 값을 OKF의 의미로 읽습니다. `sources`의 경우에는 경고가 나왔습니다. `status`의 경우에는 동작이 달라집니다. `draft | stable | deprecated` 밖의 값은 stable이 아닌 것으로 취급되어 현재의 지식에서 빠집니다(OKF v0.3 §5.4).
+두 번째 결과는 시작하기 전에 확인해야 할 것입니다. 기존 키 이름을 명세가 정의한 키와 비교하세요. `type`, `title`, `description`, `resource`, `tags`(OKF v0.3 §4.1)와 `sources`, `generated`, `verified`, `status`, `stale_after`, `superseded_by`(OKF v0.3 §5)입니다. 충돌이 있으면 OKF 소비자가 여러분의 값을 OKF의 의미로 읽습니다. `sources`에서는 경고가 나왔습니다. `status`였다면 동작이 달라졌을 것입니다. `draft | stable | deprecated` 밖의 값은 stable이 아닌 것으로 취급되어 현재의 지식에서 빠집니다(OKF v0.3 §5.4).
 
 ## 드는 비용과, 하지 말아야 할 때
 
-비용은 시끄러운 유효성 검사 도구입니다. 한 디렉터리에서 오류가 아닌 결과가 약 2,600건 나오면 정말 문제인 것을 찾기 어려우므로, 이미 아는 것은 보고서에서 걸러 내거나 범주별로 읽으십시오.
+비용은 시끄러운 유효성 검사 도구입니다. 한 디렉터리에서 오류가 아닌 결과가 약 2,600건 나오면 정말 문제인 것을 찾기 어려우므로, 이미 아는 것은 보고서에서 걸러 내거나 범주별로 읽으세요.
 
-다음 경우에는 얹지 말고 이름을 바꾸십시오.
+다음 경우에는 얹지 말고 이름을 바꾸세요.
 
 - 기존 키가 명세의 키와 충돌하면서 다른 의미를 가질 때.
-- 그 키를 읽는 도구를 바꾸기 쉬울 때. 도구의 데이터를 `x-` 키로 옮기면 번들이 더 깔끔해집니다. [도구의 데이터는 확장 키에 두기](../extensions/keep-tool-data-in-extension-keys.md)를 참고하고, 접두사는 [접두사를 일찍 정하기](../extensions/choose-your-prefix-early.md)가 설명하는 대로 한 번에 정하십시오.
+- 그 키를 읽는 도구를 바꾸기 쉬울 때. 도구의 데이터를 `x-` 키로 옮기면 번들이 더 깔끔해집니다. [도구의 데이터는 확장 키에 두기](../extensions/keep-tool-data-in-extension-keys.md)를 참고하고, 접두사는 [접두사를 일찍 정하기](../extensions/choose-your-prefix-early.md)가 설명하는 대로 한 번에 정하세요.
 
 ## 근거
 

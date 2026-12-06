@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 504" role="img" aria-labelledby="t d">
+<title id="t">Three readers, one file</title>
+<desc id="d">One OKF file has three readers. Tools parse the frontmatter and check keys, types, links and hashes, but do not judge what a page means. LLM agents choose pages by the description in the index line, draft and update pages, and judge flagged pages, but do not record reviews or decide what blocks work. People read the body, set intent and conventions, review intent documents and decide on shown problems, but do not reread every page after every change.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
+.ti{font-size:16px;font-weight:600}
+.b{font-weight:600}
+.m{fill:#475569}
+.c{font-family:ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Noto Sans Mono', monospace;font-size:13px}
+.ar{stroke:#475569;stroke-width:1.5;fill:none}
+</style>
+<rect x="0" y="0" width="720" height="504" rx="12" fill="#f8fafc"/>
+<text class="ti" x="24" y="30">Three readers, one file</text>
+
+<!-- the file -->
+<rect x="236" y="56" width="248" height="248" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+<text class="b" x="252" y="78">rotate-keys.md</text>
+<text class="m" x="468" y="78" text-anchor="end">one OKF file</text>
+<rect x="248" y="96" width="224" height="112" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text class="c" x="260" y="112">---</text>
+<text class="c" x="260" y="132">type: Playbook</text>
+<text class="c" x="260" y="152">title: Rotate keys</text>
+<rect x="254" y="162" width="212" height="20" rx="4" fill="none" stroke="#2563eb" stroke-width="1" stroke-dasharray="4 3"/>
+<text class="c" x="260" y="172">description: Replace…</text>
+<text class="c" x="260" y="192">---</text>
+<rect x="248" y="218" width="224" height="74" rx="6" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="c" x="260" y="236"># Rotate keys</text>
+<text class="m" x="260" y="258">Steps, reasons and</text>
+<text class="m" x="260" y="278">what to check after</text>
+
+<!-- tools -->
+<rect x="16" y="56" width="192" height="248" rx="10" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="b" x="32" y="80">Tools</text>
+<text class="m" x="32" y="102">checkers, hashes, CI</text>
+<line x1="32" y1="118" x2="192" y2="118" stroke="#cbd5e1" stroke-width="1"/>
+<text x="32" y="138">Parse the frontmatter</text>
+<text x="32" y="160">Check keys and types</text>
+<text x="32" y="182">Resolve every link</text>
+<text x="32" y="204">Compare source hashes</text>
+<text x="32" y="226">Print the line to add</text>
+<text class="b m" x="32" y="260">Not given</text>
+<text class="m" x="32" y="282">what a page means</text>
+<path class="ar" d="M208 152H246" marker-end="url(#ah)"/>
+
+<!-- agents -->
+<rect x="512" y="56" width="192" height="248" rx="10" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="b" x="528" y="80">LLM agents</text>
+<text class="m" x="528" y="102">read the index first</text>
+<line x1="528" y1="118" x2="688" y2="118" stroke="#cbd5e1" stroke-width="1"/>
+<text x="528" y="138">Choose pages by</text>
+<text x="528" y="160">their descriptions</text>
+<text x="528" y="182">Draft and update</text>
+<text x="528" y="204">Judge flagged pages</text>
+<text class="b m" x="528" y="238">Not given</text>
+<text class="m" x="528" y="260">recording reviews,</text>
+<text class="m" x="528" y="282">deciding what blocks</text>
+<path class="ar" d="M512 172H468" marker-end="url(#ah)"/>
+
+<!-- people -->
+<rect x="136" y="344" width="448" height="142" rx="10" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="b" x="152" y="368">People</text>
+<text class="m" x="152" y="390">read the body</text>
+<line x1="152" y1="406" x2="568" y2="406" stroke="#cbd5e1" stroke-width="1"/>
+<text x="152" y="426">Set intent and conventions</text>
+<text x="152" y="448">Review intent documents</text>
+<text x="152" y="470">Decide on shown problems</text>
+<text class="b m" x="392" y="426">Not given</text>
+<text class="m" x="392" y="448">rereading every page</text>
+<text class="m" x="392" y="470">after every change</text>
+<path class="ar" d="M360 344V294" marker-end="url(#ah)"/>
+</svg>

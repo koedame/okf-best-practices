@@ -23,7 +23,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans
 
 <!-- optional RAG layer -->
 <rect x="300" y="162" width="396" height="108" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text class="v" x="498" y="184" text-anchor="middle">RAG インデックス (任意)</text>
+<text class="v" x="498" y="184" text-anchor="middle">RAG インデックス（任意）</text>
 <text x="498" y="208" text-anchor="middle">コンセプト本文のチャンク</text>
 <text x="498" y="232" text-anchor="middle">frontmatter 由来のメタデータ:</text>
 <text x="498" y="256" text-anchor="middle">type、status、信頼レベル、tags</text>

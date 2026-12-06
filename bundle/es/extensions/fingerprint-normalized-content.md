@@ -71,7 +71,7 @@ Cuando `checked_fingerprint` deja de coincidir con la huella digital actual del 
 
 Si nada depende de la huella digital de una página y solo se quiere saber si un archivo cambió en absoluto, un hash en bruto o el propio identificador de objeto del sistema de control de versiones es más sencillo y basta.
 
-Conviene tener un solo mecanismo de huella digital por tarea. Una vez tuvimos dos que hacían lo mismo en el mismo bundle; véase [Dos mecanismos de huella digital acabaron haciendo un solo trabajo](../staleness/one-fingerprint-mechanism.md).
+Conviene tener un solo mecanismo de huella digital por tarea. Una vez tuvimos dos que hacían lo mismo en el mismo bundle; véase [Dos mecanismos de huella digital acabaron haciendo el mismo trabajo](../staleness/one-fingerprint-mechanism.md).
 
 ## Cómo lo sabemos
 

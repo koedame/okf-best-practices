@@ -5,7 +5,7 @@ description: Cómo habla esta guía. Para quién se escribe, los cinco rasgos de
 tags: [meta, writing]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/tone-of-voice.md
-x-okfbp-source-sha256: "16ce8dadfff35e1e1d48ab8b003a66a49c163c4614a955dea8e50b1d3a6571a1"
+x-okfbp-source-sha256: "1c50e8311021ed8ab0ad471dcc2b272ace3fcb51df83ea4372cfec9d3e77fd17"
 ---
 
 # Tono de voz
@@ -47,7 +47,7 @@ Cada práctica y cada pitfall indica con cuánta firmeza se sostiene, en su fron
 |---|---|---|
 | `measured` | Lo ejecutamos y lo contamos. | «Medimos…», con el número y lo que se contó. |
 | `experienced` | Nos ocurrió, sin contarlo. | «Esto ocurrió cuando…» |
-| `anticipated` | Vimos venir el problema y lo evitamos. Nunca pagamos el coste, así que no podemos demostrarlo. | «Esperábamos… así que…» |
+| `anticipated` | Vimos venir el problema y lo evitamos. Nunca pagamos el costo, así que no podemos demostrarlo. | «Esperábamos… así que…» |
 | `reasoned` | Un argumento a partir de la especificación o de primeros principios. | «La especificación dice… lo que implica…» |
 
 No se sube de nivel. Un problema `anticipated` no se escribe como si nos hubiera afectado. La medición de un solo equipo no se escribe como una ley: se indica qué se midió, con qué tamaño y que los números pueden ser distintos en otros casos.
@@ -79,7 +79,7 @@ Una página de práctica o de pitfall responde, por este orden, a:
 2. **Qué ocurrió**: la situación, con un tamaño generalizado pero concreto.
 3. **Qué hicimos**, con un bloque de frontmatter, una disposición de archivos o un comando que se pueda copiar.
 4. **Qué cuesta**, y cuándo no hacerlo.
-5. **Cómo lo sabemos**: el evidence level, y el número si lo hay.
+5. **Cómo lo sabemos**: el nivel de evidencia, y el número si lo hay.
 
 Se usa un diagrama cuando lo importante es una estructura o un flujo, y un gráfico cuando lo importante es un número que cambia. Un diagrama debe llevar información que el texto no lleva con la misma rapidez; la decoración se elimina. Cada figura tiene una alternativa textual que expone su conclusión, no su aspecto.
 
@@ -99,7 +99,7 @@ El inglés es la fuente. Una traducción recoge las mismas afirmaciones con la m
 | Término | Para qué se usa | No |
 |---|---|---|
 | bundle | Un árbol de directorios de archivos OKF distribuido como una unidad | repo, vault, base de conocimiento |
-| concepto | Un archivo Markdown con frontmatter que declara un `type` | página (vale en el texto corrido sobre el sitio web), nota, documento |
+| concepto | Un archivo Markdown con frontmatter que declara un `type` | nota, documento («página» vale en el texto corrido; se escribe «concepto» donde importa la definición de la especificación) |
 | índice | Un `index.md` que lista lo que contiene un directorio | tabla de contenido, README |
 | productor / consumidor | Quien escribe un bundle / quien lo lee, sea una persona o una herramienta | autor / usuario |
 | la especificación | El texto de la especificación de OKF, en una versión indicada | «el estándar», «OKF dice» |
