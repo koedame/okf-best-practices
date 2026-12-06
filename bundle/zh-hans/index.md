@@ -4,7 +4,7 @@ title: OKF Best Practices
 description: "Open Knowledge Format (OKF) 的实战经验：哪些做法有效，哪些失败了，原因是什么。"
 license: CC-BY-4.0
 x-okfbp-translation-of: /index.md
-x-okfbp-source-sha256: "e1e95ec1abb878d22402c509a35a18da2e58816668850310beaf96efeb20d78c"
+x-okfbp-source-sha256: "9dc9b72ee22fac69e10e35c5be7431ce9d6d841a48241006212137b05bbcdd54"
 ---
 # OKF Best Practices
 
@@ -18,7 +18,7 @@ Open Knowledge Format (OKF) 的实战经验：哪些做法有效，哪些失败�
 
 ## 从这里开始
 
-- [从这里开始](/start/index.md)：本节介绍 OKF 是什么、规范把哪些事留给你决定、一个团队用 OKF 得到了什么又付出了什么、什么时候可以不用它，以及怎样做出第一个 bundle。读各个实践页面之前，请先读这些。
+- [从这里开始](/start/index.md)：本节介绍 OKF 是什么、规范把哪些事留给你决定、工具能在它之上做什么、一个团队用 OKF 得到了什么又付出了什么、采用之前常见的顾虑及其回答、什么时候可以不用它，以及怎样做出第一个 bundle。读各个实践页面之前，请先读这些。
 
 ## 采用
 
@@ -42,7 +42,7 @@ Open Knowledge Format (OKF) 的实战经验：哪些做法有效，哪些失败�
 ## 了解边界
 
 - [局限](/limits/index.md)：本节讲仅靠 frontmatter 和 Markdown 正文做不到的事，以及我们补上的东西：检查工具、正文里的块，或者供 linter 读取的标记。如果你指望这种格式来强制执行规则，先读这几页。
-- [对比](/compare/index.md)：OKF 与 RAG、关键词搜索、纯 Markdown 和 wiki 的关系。每一页都先说明另一方更擅长什么，再说明 OKF 适合用在哪里。
+- [对比](/compare/index.md)：OKF 与 RAG、关键词搜索、纯 Markdown、wiki 以及 LLM Wiki 模式的关系。每一页都先说明另一方更擅长什么，再说明 OKF 适合用在哪里。
 - [规模](/scale/index.md)：bundle 增长到约 3,000 个文件时遇到的情况：时间花在了哪里，修复前测量了什么，以及靠什么让工作量保持可控。
 - [人](/people/index.md)：人和智能体在日常工作中如何使用 bundle：什么该拦、什么该展示，人工确认意味着什么，警告怎样送到人手里，决策怎样记录、怎样被取代。这些是团队的习惯，不是工具的功能。
 

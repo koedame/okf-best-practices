@@ -6,7 +6,7 @@ tags: [staleness, precision, checks]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/low-precision-means-no-blocking.md
-x-okfbp-source-sha256: "07f1bcde8cf8daa2f12c55902d879eee4f3ec52a479b5fa3d6177b4c4f2412f8"
+x-okfbp-source-sha256: "143bc32f6c340f9515ad8b5002e01539a58bb23a0268cee344332a304fec6603"
 ---
 
 # 10 回に 1 回しか当たらない陳腐化の警告で、作業を止めない
@@ -25,7 +25,7 @@ x-okfbp-source-sha256: "07f1bcde8cf8daa2f12c55902d879eee4f3ec52a479b5fa3d6177b4c
 
 ## 対応
 
-陳腐化の警告では、コミットも push も止めません。週に 1 回、定期ジョブで未解決の警告を集めてページごとにまとめます。確認済みとして記録してあるページを除き、残りのページごとに 1 つの問いをジャッジ（LLM エージェント）に出します。問うのは「これらの変更で、このページの内容は誤ったか、不完全になったか」です。「はい」なら課題を立て、誰かが直します。「いいえ」なら台帳に記録し、次に何かが変わるまで同じ警告は出ません（[確認して変えなかったページを記録する](record-checked-and-unchanged.md)を参照）。
+陳腐化の警告では、コミットも push も止めません。週に 1 回、定期ジョブで未解決の警告を集めてページごとにまとめます（上流の変更ごとにまとめる方法は、[再確認の依頼は、そのきっかけになった上流の変更ごとにまとめる](group-rechecks-by-the-upstream-change.md)を参照）。確認済みとして記録してあるページを除き、残りのページごとに 1 つの問いをジャッジ（LLM エージェント）に出します。問うのは「これらの変更で、このページの内容は誤ったか、不完全になったか」です。「はい」なら課題を立て、誰かが直します。「いいえ」なら台帳に記録し、次に何かが変わるまで同じ警告は出ません（[確認して変えなかったページを記録する](record-checked-and-unchanged.md)を参照）。
 
 ```text
 weekly:

@@ -6,7 +6,7 @@ tags: [staleness, precision, checks]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/low-precision-means-no-blocking.md
-x-okfbp-source-sha256: "07f1bcde8cf8daa2f12c55902d879eee4f3ec52a479b5fa3d6177b4c4f2412f8"
+x-okfbp-source-sha256: "143bc32f6c340f9515ad8b5002e01539a58bb23a0268cee344332a304fec6603"
 ---
 
 # Una advertencia de contenido desactualizado que acierta una de cada diez veces no debe bloquear
@@ -25,7 +25,7 @@ Si cada una de esas advertencias hubiera detenido un commit, unas 88 veces por s
 
 ## Qué hicimos
 
-No bloqueamos commits ni pushes por contenido desactualizado. Una vez por semana, una tarea programada recoge las advertencias abiertas, las agrupa por página, descarta las páginas ya registradas como revisadas y le hace a un juez, un agente LLM, una pregunta por página: ¿quedó la página incorrecta o incompleta a causa de estos cambios? Un «sí» se convierte en una incidencia para que alguien la corrija. Un «no» va a un libro de registro, de modo que la misma advertencia no vuelva hasta que algo cambie de nuevo (véase [Registrar las páginas que se revisaron y se dejaron sin cambios](record-checked-and-unchanged.md)).
+No bloqueamos commits ni pushes por contenido desactualizado. Una vez por semana, una tarea programada recoge las advertencias abiertas, las agrupa por página (para agruparlas por el cambio ascendente en lugar de por página, véase [Agrupar las solicitudes de nueva revisión por el cambio ascendente que las provocó](group-rechecks-by-the-upstream-change.md)), descarta las páginas ya registradas como revisadas y le hace a un juez, un agente LLM, una pregunta por página: ¿quedó la página incorrecta o incompleta a causa de estos cambios? Un «sí» se convierte en una incidencia para que alguien la corrija. Un «no» va a un libro de registro, de modo que la misma advertencia no vuelva hasta que algo cambie de nuevo (véase [Registrar las páginas que se revisaron y se dejaron sin cambios](record-checked-and-unchanged.md)).
 
 ```text
 weekly:

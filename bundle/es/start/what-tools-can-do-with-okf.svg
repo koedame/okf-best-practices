@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 464" role="img" aria-labelledby="t d">
+<title id="t">Qué da la especificación de OKF a una herramienta de trazabilidad</title>
+<desc id="d">Cada una de siete partes de la especificación OKF v0.3 da a nuestra herramienta de trazabilidad una tarea. La clave type le permite aplicar reglas por tipo de documento. El frontmatter YAML le permite leer relaciones con tipo y calcular listas de impacto y tablas de cobertura. Las claves de extensión guardan huellas digitales de páginas, código y pruebas. Los enlaces del cuerpo que se resuelven dentro del bundle llevan las mismas relaciones a las herramientas genéricas. Las líneas de índice con descripción le permiten reconstruir cada índice por tipo. Los eventos generated y verified le permiten calcular el nivel de confianza sin guardarlo. okf_version y una clave de extensión con la versión de la forma propia de la herramienta le permiten migrar solo los documentos que siguen en una forma antigua.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
+.ti{font-size:16px;font-weight:600}
+.b{font-weight:600}
+.m{fill:#475569}
+.ar{stroke:#475569;stroke-width:1.5;fill:none}
+</style>
+<rect x="0" y="0" width="720" height="464" rx="12" fill="#f8fafc"/>
+<text class="ti" x="24" y="30">Qué da la especificación de OKF a una herramienta de trazabilidad</text>
+
+<text class="b" x="16" y="70">En la especificación (OKF v0.3)</text>
+<text class="b" x="404" y="70">Qué hace con ello nuestra herramienta</text>
+<rect x="16" y="92" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="112">type en cada concepto</text>
+<text class="m" x="304" y="112" text-anchor="end">§4.1</text>
+<path class="ar" d="M318 112H402" marker-end="url(#ah)"/>
+<rect x="404" y="92" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="112">Reglas por tipo de documento</text>
+<rect x="16" y="144" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="164">El frontmatter es un mapa YAML</text>
+<text class="m" x="304" y="164" text-anchor="end">§4</text>
+<path class="ar" d="M318 164H402" marker-end="url(#ah)"/>
+<rect x="404" y="144" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="164">Listas de impacto y cobertura</text>
+<rect x="16" y="196" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="216">Claves x- para los productores</text>
+<text class="m" x="304" y="216" text-anchor="end">§4.1</text>
+<path class="ar" d="M318 216H402" marker-end="url(#ah)"/>
+<rect x="404" y="196" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="216">Huellas de páginas, código, pruebas</text>
+<rect x="16" y="248" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="268">Enlaces resueltos en el bundle</text>
+<text class="m" x="304" y="268" text-anchor="end">§6</text>
+<path class="ar" d="M318 268H402" marker-end="url(#ah)"/>
+<rect x="404" y="248" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="268">Relaciones copiadas como enlaces</text>
+<rect x="16" y="300" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="320">Líneas de index.md con descripción</text>
+<text class="m" x="304" y="320" text-anchor="end">§8</text>
+<path class="ar" d="M318 320H402" marker-end="url(#ah)"/>
+<rect x="404" y="300" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="320">Cada índice, reconstruido por tipo</text>
+<rect x="16" y="352" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="372">Eventos generated y verified</text>
+<text class="m" x="304" y="372" text-anchor="end">§5.3</text>
+<path class="ar" d="M318 372H402" marker-end="url(#ah)"/>
+<rect x="404" y="352" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="372">Nivel de confianza calculado, no guardado</text>
+<rect x="16" y="404" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="424">okf_version y versión de forma x-</text>
+<text class="m" x="304" y="424" text-anchor="end">§8.1</text>
+<path class="ar" d="M318 424H402" marker-end="url(#ah)"/>
+<rect x="404" y="404" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="424">Solo se migra la forma antigua</text>
+</svg>

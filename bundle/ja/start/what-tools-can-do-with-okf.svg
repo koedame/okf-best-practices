@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 464" role="img" aria-labelledby="t d">
+<title id="t">OKF の仕様がトレーサビリティツールに与えるもの</title>
+<desc id="d">OKF v0.3 の仕様の 7 つの部分が、私たちのトレーサビリティツールにそれぞれ 1 つの仕事を与えています。type のキーがあるので、文書の種類ごとにルールを当てられます。YAML の frontmatter からは型付きの関係を読み、影響の一覧とカバレッジの表を計算できます。拡張キーには、ページ、コード、テストのフィンガープリントを置きます。バンドルの中で解決する本文のリンクは、同じ関係を汎用ツールにも届けます。description を載せたインデックスの行があるので、すべてのインデックスを種類ごとに作り直せます。generated と verified のイベントからは、信頼レベルを保存せずに計算できます。okf_version と、ツール独自の形のバージョンを持つ拡張キーがあるので、古い形の文書だけを移行できます。</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
+.ti{font-size:16px;font-weight:600}
+.b{font-weight:600}
+.m{fill:#475569}
+.ar{stroke:#475569;stroke-width:1.5;fill:none}
+</style>
+<rect x="0" y="0" width="720" height="464" rx="12" fill="#f8fafc"/>
+<text class="ti" x="24" y="30">OKF の仕様がトレーサビリティツールに与えるもの</text>
+
+<text class="b" x="16" y="70">仕様にあるもの（OKF v0.3）</text>
+<text class="b" x="404" y="70">私たちのツールがそれで行うこと</text>
+<rect x="16" y="92" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="112">すべてのコンセプトに type</text>
+<text class="m" x="304" y="112" text-anchor="end">§4.1</text>
+<path class="ar" d="M318 112H402" marker-end="url(#ah)"/>
+<rect x="404" y="92" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="112">文書の種類ごとのルール</text>
+<rect x="16" y="144" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="164">frontmatter は YAML のマッピング</text>
+<text class="m" x="304" y="164" text-anchor="end">§4</text>
+<path class="ar" d="M318 164H402" marker-end="url(#ah)"/>
+<rect x="404" y="144" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="164">影響の一覧とカバレッジの表</text>
+<rect x="16" y="196" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="216">x- キーはプロデューサー用の予約</text>
+<text class="m" x="304" y="216" text-anchor="end">§4.1</text>
+<path class="ar" d="M318 216H402" marker-end="url(#ah)"/>
+<rect x="404" y="196" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="216" style="font-size:12px">ページ・コード・テストのフィンガープリント</text>
+<rect x="16" y="248" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="268">本文のリンクはバンドル内で解決</text>
+<text class="m" x="304" y="268" text-anchor="end">§6</text>
+<path class="ar" d="M318 268H402" marker-end="url(#ah)"/>
+<rect x="404" y="248" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="268">関係を本文のリンクにも書く</text>
+<rect x="16" y="300" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="320">index.md の行に description</text>
+<text class="m" x="304" y="320" text-anchor="end">§8</text>
+<path class="ar" d="M318 320H402" marker-end="url(#ah)"/>
+<rect x="404" y="300" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="320">全インデックスを種類ごとに再生成</text>
+<rect x="16" y="352" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="372">generated と verified のイベント</text>
+<text class="m" x="304" y="372" text-anchor="end">§5.3</text>
+<path class="ar" d="M318 372H402" marker-end="url(#ah)"/>
+<rect x="404" y="352" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="372">信頼レベルは計算し、保存しない</text>
+<rect x="16" y="404" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="424">okf_version と x- の形のバージョン</text>
+<text class="m" x="304" y="424" text-anchor="end">§8.1</text>
+<path class="ar" d="M318 424H402" marker-end="url(#ah)"/>
+<rect x="404" y="404" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="424">古い形の文書だけを移行</text>
+</svg>

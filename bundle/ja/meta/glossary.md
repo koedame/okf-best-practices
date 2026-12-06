@@ -5,7 +5,7 @@ description: このガイドで使う OKF v0.3 の用語の定義（仕様の該
 tags: [meta, glossary, specification]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/glossary.md
-x-okfbp-source-sha256: "ed651d3006b4718f66c02b3a4298006e44a0b8a420cdd5e3427150ee57e18291"
+x-okfbp-source-sha256: "03107587e10fd86070fdbab7d48ac755691ad7ede970b5801b15fbdb058d33bd"
 ---
 
 # OKF の用語と、このガイドでの言葉の使い方
@@ -60,6 +60,7 @@ x-okfbp-source-sha256: "ed651d3006b4718f66c02b3a4298006e44a0b8a420cdd5e3427150ee
 | プロデューサー / コンシューマー | バンドルを書く人 / 読む人（人でもツールでも） | 著者 / ユーザー |
 | 仕様 | 版を明示した OKF の仕様の本文 | 「標準」、「OKF によれば」 |
 | 私たち | このガイドの保守者 | OKF プロジェクト |
+| LLM Wiki | [Andrej Karpathy の "LLM Wiki" の gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) が説明するパターン。人が集めた生の資料をもとに、スキーマの文書の指示に従って、LLM が `index.md` と `log.md` を持つ Markdown の Wiki を書いて保守する。OKF を発表した記事は、OKF をこのパターンを形式にまとめたものと説明しているが、仕様はこの語を使っていない。[OKF と LLM Wiki のパターン](../compare/okf-and-the-llm-wiki-pattern.md)を参照。 | OKF そのもの、または LLM が読める Wiki 全般 |
 | エビデンスレベル | 各プラクティスと落とし穴に示す、`measured`、`experienced`、`anticipated`、`reasoned` のどれか。[エビデンスレベル](evidence-levels.md)を参照。 | - |
 
 このガイドを誰が保守しているか、仕様とどういう関係にあるかは、[正本は英語で、訳が古くなればそう表示し、仕様と食い違えば仕様に従う](how-this-guide-is-maintained.md)に書いています。

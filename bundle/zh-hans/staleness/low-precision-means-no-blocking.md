@@ -6,7 +6,7 @@ tags: [staleness, precision, checks]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/low-precision-means-no-blocking.md
-x-okfbp-source-sha256: "07f1bcde8cf8daa2f12c55902d879eee4f3ec52a479b5fa3d6177b4c4f2412f8"
+x-okfbp-source-sha256: "143bc32f6c340f9515ad8b5002e01539a58bb23a0268cee344332a304fec6603"
 ---
 
 # 十次只对一次的过时警告不该阻断
@@ -25,7 +25,7 @@ x-okfbp-source-sha256: "07f1bcde8cf8daa2f12c55902d879eee4f3ec52a479b5fa3d6177b4c
 
 ## 我们的做法
 
-我们不会因为过时而阻断提交或推送。定时任务每周运行一次：收集仍未关闭的警告，按页面分组，去掉已经记录为检查过的页面，然后就每个页面问评判者 (一个 LLM 智能体) 一个问题：这些变化有没有让页面变得错误或不完整？回答“是”，就开一个议题，交给人去修；回答“否”，就记进台账，在出现新的变化之前，同样的警告不会再冒出来 (参见[记录检查后未改动的页面](record-checked-and-unchanged.md))。
+我们不会因为过时而阻断提交或推送。定时任务每周运行一次：收集仍未关闭的警告，按页面分组 (改为按上游变更分组的做法，见[按引起复查请求的上游变更给请求分组](group-rechecks-by-the-upstream-change.md))，去掉已经记录为检查过的页面，然后就每个页面问评判者 (一个 LLM 智能体) 一个问题：这些变化有没有让页面变得错误或不完整？回答“是”，就开一个议题，交给人去修；回答“否”，就记进台账，在出现新的变化之前，同样的警告不会再冒出来 (参见[记录检查后未改动的页面](record-checked-and-unchanged.md))。
 
 ```text
 weekly:

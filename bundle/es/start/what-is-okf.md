@@ -5,12 +5,14 @@ description: Un bundle de OKF es un árbol de directorios de archivos Markdown, 
 tags: [okf, specification, bundle]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-is-okf.md
-x-okfbp-source-sha256: "50e559eedd9ab8dc7f941a54659028d00cf8d4301d9ec145ebcfd7f6c6cebb5a"
+x-okfbp-source-sha256: "099ce8365723ab0cc4b2220b2173a5fbc296629e19eb3737ee9b391555e1af5c"
 ---
 
 # OKF es un directorio de archivos Markdown con frontmatter en YAML
 
 El Open Knowledge Format (OKF) guarda el conocimiento como un directorio de archivos Markdown, cada uno con un bloque de frontmatter en YAML al principio. Un archivo cuyo frontmatter declara un `type` no vacío es un concepto, y casi todo lo demás del formato es opcional.
+
+OKF se presentó como una versión formal del patrón LLM Wiki, en el que un LLM escribe y mantiene una wiki de páginas Markdown: la [publicación que anunció OKF](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing) lo llama «an open specification that formalizes the LLM-wiki pattern into a portable, interoperable format.» (una especificación abierta que convierte el patrón LLM Wiki en un formato portable e interoperable). En qué se diferencian los dos está en [Una LLM Wiki arranca con un solo prompt, y OKF fija su forma para que otras herramientas puedan contar con ella](../compare/okf-and-the-llm-wiki-pattern.md).
 
 Esta página describe la versión 0.3 de OKF. La [especificación de OKF](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) es el texto normativo. Esta guía no es oficial ni normativa.
 

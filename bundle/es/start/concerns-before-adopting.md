@@ -1,0 +1,74 @@
+---
+type: Concept
+title: OKF 0.3 se puede usar antes de la 1.0, se empieza con un solo directorio y, si se abandona, deja Markdown corriente
+description: Las dudas que plantean los equipos antes de adoptar OKF, respondidas con lo que esta guía ya ha contado, como los cuatro cambios importantes de dos actualizaciones, que no obligaron a editar ninguna página que solo llevaba type, title y description. Cuando algo no lo hemos probado, como abandonar OKF, la página lo dice.
+tags: [adoption, costs, versions, evidence]
+x-okfbp-evidence: reasoned
+x-okfbp-okf-version: "0.3"
+x-okfbp-translation-of: /start/concerns-before-adopting.md
+x-okfbp-source-sha256: "798e6131aa299bf5af06fec0f044df62328825901085574225ae2cec94089577"
+---
+
+# OKF 0.3 se puede usar antes de la 1.0, se empieza con un solo directorio y, si se abandona, deja Markdown corriente
+
+Antes de adoptar OKF, los equipos suelen hacerse las mismas cinco preguntas. Esta página responde a cada una con lo que ya hemos contado, para que cada equipo dedique su tiempo a lo que nosotros no pudimos comprobar por él.
+
+Nivel de evidencia: `reasoned`. La mayoría de las respuestas se apoyan en páginas `measured` o `experienced`, enlazadas desde cada sección. Dos de ellas, la de abandonar OKF y la de quedar atado a una herramienta, son en parte argumentación: nosotros no hemos abandonado OKF.
+
+| Duda | Respuesta breve | Para saber más |
+|---|---|---|
+| La versión 0.3 no es la 1.0 | Tenemos unos 3000 archivos en ella. Las actualizaciones sí rompieron cosas; las páginas con tres claves no hubo que editarlas | [Cuatro cambios importantes en dos actualizaciones](../versions/four-breaking-changes-in-two-upgrades.md) |
+| ¿Se puede empezar con poco? | Sí. Un directorio, con la proporción de páginas convertidas que sea, y sigue siendo conforme | [Los bundles mixtos son válidos](../adopt/mixed-bundles-are-valid.md) |
+| ¿Y si lo dejamos? | Los archivos siguen siendo Markdown. OKF añadió de 3 a 5 líneas por página, y una función corta las quita. No hemos probado a dejarlo | [El frontmatter rompe las exportaciones](../adopt/frontmatter-breaks-exports.md) |
+| ¿Hace falta un producto? | No. La especificación es un texto público con licencia Apache-2.0, y las comprobaciones las escribe cada equipo. Las claves de extensión propias sí pueden atar a la herramienta propia | [Hacer cumplir con comprobaciones, no con texto](../checks/enforce-with-checks-not-prose.md) |
+| ¿Cuánto cuesta y qué se obtiene? | Días de migración y un checker. A cambio, una forma uniforme y un índice legible, no mejor detección de contenido desactualizado ni mejores respuestas | [Beneficios y costos](benefits-and-costs.md) |
+
+## ¿Está lista para usarse una especificación en la versión 0.3?
+
+Para nosotros lo ha estado. Nuestros bundles contienen unos 3000 archivos Markdown, nuestro checker cubre 11 de ellos con unos 1700 conceptos, y unos 20 bundles de proyecto, el mayor de unos 1400 documentos, usan nuestra herramienta de trazabilidad. El validador oficial informó de 0 errores en todos los bundles en que lo ejecutamos. Eso sí, nuestra experiencia es corta: la documentación principal se migró en los seis días siguientes a la decisión, y la mayoría de los bundles de proyecto tenían entre una y dos semanas cuando los contamos.
+
+La [especificación de OKF](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) pide dos cosas para la conformidad: que el frontmatter de cada archivo `.md` se analice como un mapa YAML y que `index.md` y `log.md` sigan sus secciones (OKF v0.3 §11). Todo lo demás lo elige cada productor, así que un cambio de versión solo puede afectar a lo que se haya decidido usar ([Qué deja abierto la especificación](what-the-spec-leaves-to-you.md)).
+
+La especificación sí rompió la compatibilidad entre versiones menores. De la v0.1 a la v0.3 hizo cuatro cambios importantes, dos en cada actualización, algo que se permite antes de la 1.0 (OKF v0.3 §12). Afectaron a `generated`, a `sources`, a los campos de ruta y a los niveles de confianza. Nuestras páginas escritas a mano solo llevan `type`, `title` y `description`, y no hubo que editar ninguna. Al contarlo después, unas 830 de unas 4200 páginas (el 20 %) usaban algo a lo que podían llegar los cambios de la v0.2 a la v0.3, casi todas en dos bundles que escribe nuestra herramienta de trazabilidad. Una página mencionaba «v0.2» en el texto y hubo que editarla a mano ([Los números de versión en el texto](../versions/version-mentions-in-prose.md)).
+
+Cuando un cambio de versión sí afecta a las páginas, la migración consiste en editar archivos de texto. Tres de los cuatro cambios son reescrituras que puede hacer un script: renombrar una clave, pasar una lista del cuerpo al frontmatter y añadir una `/` inicial a una ruta o reescribirla como relativa a su archivo. El cuarto cambia cómo lee `verified` un consumidor y no exige ninguna edición. Esto es lo que se desprende de leer las listas de cambios, no un recuento, porque solo hemos hecho una actualización. Un bundle de unas 75 páginas pasó de la v0.2 a la v0.3 en un único cambio de 5 archivos, con 14 líneas añadidas y 5 eliminadas. Ninguno de los cuatro cambios tocó los datos de sus páginas; las ediciones fueron la declaración de versión y el texto que nombraba la versión o describía la regla de confianza. No se escribió ningún script, así que no hemos medido una migración con script de un bundle que use campos de ruta o `generated`.
+
+Conviene prepararse para dos cosas. Fijar `okf_version` en el índice de la raíz del bundle y hacer fallar una comprobación cuando no coincida. Y contar con que otras herramientas se queden atrás: unos diez días después de que la v0.3 dejara de ser borrador, 21 de las 25 herramientas de nuestro análisis que indicaban una versión seguían diciendo v0.2 ([La mayoría de las herramientas de OKF van por detrás](../versions/tools-lag-the-spec.md)).
+
+## ¿Se puede empezar con un solo directorio?
+
+Sí. Un archivo `.md` sin `type` no es un concepto, y los consumidores lo omiten (OKF v0.3 §3.2). Convertimos directorios en bundles cuando unas 360 de sus páginas aún no tenían frontmatter. Sobre una copia de 11 bundles quitamos el frontmatter de entre el 0 % y el 100 % de los conceptos, y el validador oficial informó de 0 errores en todos los casos ([Los bundles mixtos son válidos](../adopt/mixed-bundles-are-valid.md)).
+
+Los bundles pequeños también son conformes. Doce bundles de proyecto con 4 a 11 documentos cada uno eran todos conformes. Sus costos fijos no bajaron con el tamaño: en seis de ellos, el archivo de configuración de la herramienta tenía por sí solo unas 86 líneas, y en los doce, entre el 89 % y el 96 % de los commits eran actualizaciones automáticas de la herramienta ([Cuándo no usar OKF](when-not-to-use-okf.md)). Los pasos para un directorio están en [Un primer bundle](your-first-bundle.md).
+
+## ¿Qué pasa si lo dejamos?
+
+Los archivos siguen siendo Markdown con un bloque YAML al principio. En nuestra migración, OKF añadió 3 líneas a cada página que ya tenía frontmatter y normalmente 5 a cada página que no lo tenía, más una línea de índice; no se borró ninguna línea del cuerpo ni se renombró ningún archivo ([Beneficios y costos](benefits-and-costs.md)).
+
+Dejarlo supone retirar las comprobaciones que hacen cumplir las reglas propias. El frontmatter puede quedarse o quitarse: la especificación fija exactamente dónde empieza y dónde acaba (OKF v0.3 §4), así que quitarlo es una función corta. Después de quitarlo, había desaparecido de todas nuestras unas 1700 páginas salvo una que cita un ejemplo. Dejarlo tiene un costo: tres bibliotecas de Markdown de uso general lo mostraban como texto visible en todas las páginas, y como encabezado en un 40 % de ellas ([El frontmatter rompe las exportaciones](../adopt/frontmatter-breaks-exports.md)).
+
+No hemos abandonado OKF, así que esta respuesta es un argumento, no algo probado. El caso más cercano que tenemos: doce bundles pequeños dejaron de crecer el primer día. Siguieron siendo conformes y legibles, pero nada los marcaba como desactualizados, de modo que un bundle detenido parece vigente ([Los bundles que se congelaron el primer día](../adopt/bundles-that-froze-on-day-one.md)).
+
+## ¿Hace falta un producto, y se puede quedar atado a él?
+
+La especificación es un texto público con licencia Apache-2.0, y los archivos son Markdown y YAML ([Qué es OKF](what-is-okf.md)). La conformidad se define solo sobre los archivos (OKF v0.3 §11), así que no se necesita ningún servicio ni ninguna herramienta en concreto. Las tareas que puede asumir una herramienta están en [lo que puede hacer una herramienta cuando los documentos son OKF](what-tools-can-do-with-okf.md).
+
+Las comprobaciones de las reglas propias las escribe cada equipo, porque la especificación no las hace cumplir ([Hacer cumplir con comprobaciones, no con texto](../checks/enforce-with-checks-not-prose.md)). El validador oficial depende de un analizador de YAML y de nada más; leímos todo su código fuente ([La mayoría de las herramientas de OKF van por detrás](../versions/tools-lag-the-spec.md)). El checker del propio bundle de esta guía, con las comprobaciones de traducción incluidas, tiene unas 720 líneas y una sola dependencia, un analizador de YAML; no registramos cuánto tardamos en escribirlo. Un checker necesita mantenimiento: con tres rondas de trabajo, uno de los nuestros pasó de tardar entre 4,0 y 4,9 segundos por ejecución a 0,11 segundos ([Hacer rápido el checker](../checks/make-the-checker-fast.md)).
+
+La dependencia puede venir de las extensiones propias. Las demás herramientas de OKF deben conservar las claves `x-` ajenas, pero no las interpretan: cinco herramientas que construyen enlaces encontraron 0 de 3 relaciones guardadas solo en una clave de extensión ([Las herramientas genéricas ignoran las extensiones](../limits/generic-tools-ignore-your-extensions.md)). El significado que se pone en las claves `x-` vive en la herramienta propia, así que conviene escribir también las relaciones en el cuerpo como enlaces corrientes.
+
+## ¿Qué hace falta y qué se obtiene?
+
+Unas 360 páginas llevaron seis días desde la decisión, porque cada `description` se escribió después de leer la página; los lotes en sí entraron en unas 2 horas y 20 minutos. Unas 1000 fichas de referencia entraron en ocho lotes de unas 125. Una sola pasada con un script es más rápida, pero en un traslado de unos 1000 documentos dejó unas 640 descripciones de plantilla y unos 840 enlaces rotos ([Migrar un directorio cada vez](../adopt/migrate-one-directory-at-a-time.md)).
+
+Lo que obtuvimos fue una misma forma para todas las páginas y un índice en el que se pueden consultar cosas. Lo que no: la detección de páginas desactualizadas no fue mejor que la que ya nos daba el historial de git, y un agente LLM acertó 23 de 24 con la forma de OKF y sin ella ([Beneficios y costos](benefits-and-costs.md)). Si la búsqueda ya encuentra lo que necesitan los lectores, conviene leer primero [Cuándo no usar OKF](when-not-to-use-okf.md).
+
+## Cómo usar esta guía
+
+Cada práctica y cada trampa indica un [nivel de evidencia](../meta/evidence-levels.md). Una página `measured` dice qué se contó y con qué tamaño, así que quizá no haga falta volver a medirlo, aunque las cifras de cada equipo serán distintas. Una página `reasoned` argumenta a partir de la especificación o de principios generales; conviene comprobarla en el entorno propio antes de fiarse de ella.
+
+## Cómo lo sabemos
+
+- **Medido** (`measured`): la conformidad con cualquier proporción de páginas migradas; las líneas que añadió OKF y el efecto de quitarlas; el 20 % de páginas a las que podía llegar la actualización; el análisis de herramientas; las 0 de 3 relaciones; los tiempos de migración; las 23 de 24 respuestas. Cada uno es el recuento de un equipo, hecho una vez. Para esta página contamos además las líneas y las dependencias del checker de esta guía.
+- **Vivido** (`experienced`): que nuestras páginas de tres claves no necesitaron ninguna edición en la actualización, y que el formato aguantó a nuestra escala durante unas pocas semanas de uso.
+- **Razonado** (`reasoned`): que tres de los cuatro cambios importantes se pueden migrar con un script (actualizamos un bundle, y no hizo falta cambiar los datos de sus páginas); que dejar OKF supone retirar las comprobaciones propias, y que nada fuera de las extensiones propias ata a una herramienta. Otras herramientas han leído nuestros archivos (dos validadores, ocho herramientas en la prueba de extensiones), pero no hemos abandonado OKF ni hemos mantenido un bundle con otra herramienta.

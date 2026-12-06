@@ -6,7 +6,7 @@ tags: [frontmatter, index, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/require-three-keys.md
-x-okfbp-source-sha256: "616278e38646a87125271247f1619c91e557efbe2e15099a4e74dc21c0b31c0b"
+x-okfbp-source-sha256: "485e4aaf16fcb76149a413e4b0206d286c350a0f3f711d9add62589a5b8461b5"
 ---
 
 # 除了 type，还要求 title 和 description
@@ -68,6 +68,8 @@ how-to/purge-cache.md: frontmatter is missing description
 这是给生产者的规则。只用在你写的 bundle 上，不要用在你读的 bundle 上：消费者不得因为缺少某个可选键而拒绝概念 (OKF v0.3 §11)。如果你的工具要读别人的 bundle，缺 `title` 时就退回用文件名，缺 `description` 时就留空。
 
 以下两种情况可以不用这条规则：没有人读你的 index；或者页面和元数据都由生成器从一个已有标题和摘要的来源一并生成。这时多出来的键只会增加工作量，不会多出读者。
+
+由工具维护的 bundle，frontmatter 里的内容远不止这三个键。哪些内容移进 frontmatter、哪些留在正文，见[工具要比对的值放进 frontmatter，读者要权衡的内容留在正文](what-moves-to-frontmatter-and-what-stays-in-the-body.md)。
 
 ## 证据
 

@@ -6,7 +6,7 @@ tags: [wiki, review, agents, comparison]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-a-wiki.md
-x-okfbp-source-sha256: "90ef33b35df942b113f48c2455ab7d9cb77244809a7a62929e61f971d1eee7cd"
+x-okfbp-source-sha256: "35e8d866eb6e925dc6358199360bb5b38ff2916f3c5357adba493fdc986d3ae4"
 ---
 
 # Una wiki es más fácil de editar; un bundle de OKF, más fácil de revisar y comprobar
@@ -64,6 +64,8 @@ Si hace falta una wiki para los lectores y un bundle para la revisión y los age
 - **Elegir una wiki** cuando la mayoría de quienes escriben no van a usar git, cuando los comentarios y las notificaciones importan más que la revisión o cuando ninguna herramienta ni agente necesita leer las páginas.
 - **Elegir un bundle** cuando las páginas cambian junto con el código, cuando se quiere que un revisor vea el cambio antes de que entre o cuando se espera que los agentes lean el conocimiento.
 - **Elegir ambos** solo con una única fuente y una sincronización en un solo sentido.
+
+Esta página compara OKF con una wiki que editan personas. Para una wiki que escribe y mantiene un LLM, véase [Una LLM Wiki arranca con un solo prompt, y OKF fija su forma para que otras herramientas puedan contar con ella](okf-and-the-llm-wiki-pattern.md).
 
 ## Cómo lo sabemos
 

@@ -6,7 +6,7 @@ tags: [adoption, costs, evidence]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/benefits-and-costs.md
-x-okfbp-source-sha256: "58f75673f5f24d9eb2df3935f53d895a44b4189d8818311db760ed10895f6692"
+x-okfbp-source-sha256: "6fae55aa88e004b2e0cb36d53d983c487974d18b04e27bc3c2abf4b18f6d812f"
 ---
 
 # OKF nos dio una forma uniforme y un índice legible, no mejor detección ni mejores respuestas
@@ -47,7 +47,7 @@ Primero medimos si pasar a la forma de OKF (tipos, enlaces y archivos de índice
 
 ## Cuándo compensa
 
-Si el problema es que nadie sabe qué documentación existe, o que un agente necesita ver qué contiene un directorio antes de abrir archivos, a nosotros nos compensó. Si el problema son las páginas desactualizadas o las respuestas erróneas, OKF por sí solo no arregló ninguno de los dos en nuestro caso. Conviene leer [Cuándo no usar OKF](when-not-to-use-okf.md) antes de empezar.
+Si el problema es que nadie sabe qué documentación existe, o que un agente necesita ver qué contiene un directorio antes de abrir archivos, a nosotros nos compensó. Si el problema son las páginas desactualizadas o las respuestas erróneas, OKF por sí solo no arregló ninguno de los dos en nuestro caso. Qué puede añadir una herramienta construida sobre el formato, y de dónde salen sus reglas, está en [Qué hace con OKF una herramienta de trazabilidad](what-tools-can-do-with-okf.md). Conviene leer [Cuándo no usar OKF](when-not-to-use-okf.md) antes de empezar.
 
 ## Cómo lo sabemos
 

@@ -6,7 +6,7 @@ tags: [adoption, costs, evidence]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/benefits-and-costs.md
-x-okfbp-source-sha256: "58f75673f5f24d9eb2df3935f53d895a44b4189d8818311db760ed10895f6692"
+x-okfbp-source-sha256: "6fae55aa88e004b2e0cb36d53d983c487974d18b04e27bc3c2abf4b18f6d812f"
 ---
 
 # OKF로 얻은 것은 통일된 형태와 읽을 수 있는 인덱스였고, 탐지나 답변이 나아지지는 않았습니다
@@ -47,7 +47,7 @@ OKF에서 얻은 것은 통일된 형태와, 무엇이 있는지 알려 주는 �
 
 ## 얻는 것이 비용보다 클 때
 
-어떤 문서가 있는지 아무도 모르는 것이 문제였거나, 에이전트가 파일을 열기 전에 디렉터리에 무엇이 있는지 알아야 했을 때는 비용을 들일 만했습니다. 문제가 오래된 페이지나 틀린 답변이었을 때는 OKF만으로는 어느 쪽도 해결되지 않았습니다. 시작하기 전에 [OKF를 쓰지 않아도 되는 경우](when-not-to-use-okf.md)를 읽으세요.
+어떤 문서가 있는지 아무도 모르는 것이 문제였거나, 에이전트가 파일을 열기 전에 디렉터리에 무엇이 있는지 알아야 했을 때는 비용을 들일 만했습니다. 문제가 오래된 페이지나 틀린 답변이었을 때는 OKF만으로는 어느 쪽도 해결되지 않았습니다. 이 형식 위에 만든 도구가 무엇을 더할 수 있는지, 그 규칙이 어디서 오는지는 [추적성 도구는 OKF의 타입, frontmatter, x- 키를 바탕으로 문서를 검사하고 추적하고 재확인합니다](what-tools-can-do-with-okf.md)에서 다룹니다. 시작하기 전에 [OKF를 쓰지 않아도 되는 경우](when-not-to-use-okf.md)를 읽으세요.
 
 ## 근거
 

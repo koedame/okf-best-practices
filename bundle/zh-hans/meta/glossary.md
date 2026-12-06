@@ -5,7 +5,7 @@ description: 本指南用到的 OKF v0.3 术语及其定义，每条都注明规
 tags: [meta, glossary, specification]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/glossary.md
-x-okfbp-source-sha256: "ed651d3006b4718f66c02b3a4298006e44a0b8a420cdd5e3427150ee57e18291"
+x-okfbp-source-sha256: "03107587e10fd86070fdbab7d48ac755691ad7ede970b5801b15fbdb058d33bd"
 ---
 
 # OKF 术语表与本指南的用词表
@@ -60,6 +60,7 @@ x-okfbp-source-sha256: "ed651d3006b4718f66c02b3a4298006e44a0b8a420cdd5e3427150ee
 | 生产者 / 消费者 (producer / consumer) | 编写 bundle 的一方 / 读取 bundle 的一方，人或工具都算 | 作者 / 用户 |
 | 规范 (the specification) | 指定版本的 OKF 规范文本 | “标准”、“OKF 说” |
 | 我们 | 本指南的维护者 | OKF 项目 |
+| LLM Wiki | [Andrej Karpathy 的 gist “LLM Wiki”](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) 描述的模式：人收集原始资料，LLM 据此编写和维护一个 Markdown wiki，由一份 schema 文档规定 wiki 的结构，并带有 `index.md` 和 `log.md`。宣布 OKF 的那篇文章把 OKF 说成是这一模式的形式化；规范本身没有用这个词。参见 [OKF 与 LLM Wiki 模式](../compare/okf-and-the-llm-wiki-pattern.md)。 | OKF 本身，或任何 LLM 能读的 wiki |
 | 证据等级 | 实测 (`measured`)、亲历 (`experienced`)、预判 (`anticipated`)、推论 (`reasoned`) 四者之一，标在每个实践和陷阱上。参见[证据等级](evidence-levels.md)。 | - |
 
 本指南由谁维护、与规范是什么关系，见[本指南如何维护](how-this-guide-is-maintained.md)。

@@ -5,7 +5,7 @@ description: "이 가이드에 나오는 OKF v0.3 용어의 정의와 그 용어
 tags: [meta, glossary, specification]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/glossary.md
-x-okfbp-source-sha256: "ed651d3006b4718f66c02b3a4298006e44a0b8a420cdd5e3427150ee57e18291"
+x-okfbp-source-sha256: "03107587e10fd86070fdbab7d48ac755691ad7ede970b5801b15fbdb058d33bd"
 ---
 
 # OKF 용어와 이 가이드의 용어 정리
@@ -60,6 +60,7 @@ x-okfbp-source-sha256: "ed651d3006b4718f66c02b3a4298006e44a0b8a420cdd5e3427150ee
 | 생산자 / 소비자 | 번들을 쓰는 쪽 / 읽는 쪽. 사람과 도구를 모두 포함 | 작성자 / 사용자 |
 | 명세 | 버전을 밝힌 OKF 명세 텍스트 | "표준", "OKF에 따르면" |
 | 우리 | 이 가이드의 관리자 | OKF 프로젝트 |
+| LLM Wiki | [Andrej Karpathy의 "LLM Wiki" gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)에 설명된 패턴. 사람이 모은 원자료를 바탕으로 LLM이 스키마 문서의 안내에 따라 Markdown 위키를 쓰고 관리하며, `index.md`와 `log.md`를 둡니다. OKF를 발표한 글은 OKF가 이 패턴을 정식화한 것이라고 설명하지만, 명세에는 이 용어가 나오지 않습니다. [OKF와 LLM Wiki 패턴](../compare/okf-and-the-llm-wiki-pattern.md)을 참고하세요. | OKF 자체, LLM이 읽을 수 있는 아무 위키 |
 | 근거 수준 | 실천 방법과 함정마다 밝히는 `measured`(측정), `experienced`(경험), `anticipated`(예측), `reasoned`(추론) 중 하나. [근거 수준](evidence-levels.md)을 참고하세요. | - |
 
 이 가이드의 관리 주체와 명세와의 관계는 [이 가이드를 관리하는 방법](how-this-guide-is-maintained.md)에 있습니다.

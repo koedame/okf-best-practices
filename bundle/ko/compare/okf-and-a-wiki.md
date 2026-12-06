@@ -6,7 +6,7 @@ tags: [wiki, review, agents, comparison]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-a-wiki.md
-x-okfbp-source-sha256: "90ef33b35df942b113f48c2455ab7d9cb77244809a7a62929e61f971d1eee7cd"
+x-okfbp-source-sha256: "35e8d866eb6e925dc6358199360bb5b38ff2916f3c5357adba493fdc986d3ae4"
 ---
 
 # 위키는 편집하기 쉽고, OKF 번들은 검토하고 검사하기 쉽습니다
@@ -64,6 +64,8 @@ send(page):
 - **위키를 고르세요**. 글쓴이 대부분이 git을 쓰지 않을 때, 검토보다 댓글과 알림이 더 중요할 때, 페이지를 읽어야 하는 도구나 에이전트가 없을 때입니다.
 - **번들을 고르세요**. 페이지가 코드와 함께 바뀔 때, 변경이 반영되기 전에 검토자가 보길 원할 때, 에이전트가 지식을 읽어야 할 때입니다.
 - **둘 다 쓰는 것은** 원본이 하나이고 동기화가 한 방향일 때로 한정하세요.
+
+이 페이지에서 비교한 것은 사람이 편집하는 위키입니다. LLM이 쓰고 관리하는 위키와의 비교는 [LLM Wiki는 프롬프트 하나로 시작하고, OKF는 다른 도구가 기댈 수 있도록 그 형태를 고정합니다](okf-and-the-llm-wiki-pattern.md)를 참고하세요.
 
 ## 근거
 

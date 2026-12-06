@@ -4,7 +4,7 @@ title: OKF Best Practices
 description: "Prácticas del Open Knowledge Format (OKF) probadas en el trabajo real: qué funcionó, qué falló, cuánto costó y cómo se sabe."
 license: CC-BY-4.0
 x-okfbp-translation-of: /index.md
-x-okfbp-source-sha256: "e1e95ec1abb878d22402c509a35a18da2e58816668850310beaf96efeb20d78c"
+x-okfbp-source-sha256: "9dc9b72ee22fac69e10e35c5be7431ce9d6d841a48241006212137b05bbcdd54"
 ---
 # OKF Best Practices
 
@@ -19,7 +19,7 @@ Con estas prácticas, las herramientas se encargan de las comprobaciones que tie
 
 ## Empezar aquí
 
-- [Empezar aquí](/start/index.md): Qué es OKF, qué deja abierto la especificación, qué ganó un equipo con él y cuánto le costó, cuándo prescindir de él y cómo construir un primer bundle. Conviene leer estas páginas antes que las de prácticas.
+- [Empezar aquí](/start/index.md): Qué es OKF, qué deja abierto la especificación, qué puede construir una herramienta sobre él, qué ganó un equipo con él y cuánto le costó, qué responder a las dudas previas a la adopción, cuándo prescindir de él y cómo construir un primer bundle. Conviene leer estas páginas antes que las de prácticas.
 
 ## Adoptar
 
@@ -43,7 +43,7 @@ Con estas prácticas, las herramientas se encargan de las comprobaciones que tie
 ## Conocer los límites
 
 - [Límites](/limits/index.md): Lo que el frontmatter y el cuerpo en Markdown no consiguieron por sí solos y lo que tuvimos que añadir: un checker, un bloque en el cuerpo o una marca que lee un linter. Conviene leer estas páginas antes de esperar que el formato haga cumplir algo.
-- [Comparaciones](/compare/index.md): Cómo se relaciona OKF con RAG, la búsqueda por palabras clave, el Markdown sin más y una wiki. Cada página indica en qué es mejor la alternativa antes de indicar dónde encaja OKF.
+- [Comparaciones](/compare/index.md): Cómo se relaciona OKF con RAG, la búsqueda por palabras clave, el Markdown sin más, una wiki y el patrón LLM Wiki. Cada página indica en qué es mejor la alternativa antes de indicar dónde encaja OKF.
 - [Escala](/scale/index.md): Qué ocurrió al crecer los bundles hasta unos 3000 archivos: en qué se fue el tiempo, qué se midió antes de arreglarlo y qué mantuvo el trabajo manejable.
 - [Personas](/people/index.md): Cómo usan el bundle personas y agentes en el día a día: qué bloquear y qué mostrar, qué significa una confirmación humana, cómo llegan las advertencias a las personas y cómo se registran y se sustituyen las decisiones. Son hábitos de un equipo, no funciones de una herramienta.
 

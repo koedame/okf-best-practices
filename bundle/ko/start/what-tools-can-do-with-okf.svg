@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 464" role="img" aria-labelledby="t d">
+<title id="t">OKF 명세가 추적성 도구에 주는 것</title>
+<desc id="d">OKF v0.3 명세의 일곱 부분은 각각 우리 추적성 도구에 일 하나씩을 줍니다. type 키로는 문서 종류마다 규칙을 적용합니다. YAML frontmatter로는 타입이 있는 관계를 읽고 영향 목록과 커버리지 표를 계산합니다. 확장 키에는 페이지, 코드, 테스트의 핑거프린트를 둡니다. 번들 안에서 해석되는 본문 링크는 같은 관계를 범용 도구에 전합니다. 설명이 붙은 인덱스 줄 덕분에 모든 인덱스를 타입별로 다시 만듭니다. generated와 verified 이벤트로는 trust tier를 저장하지 않고 계산합니다. okf_version과, 도구 자체의 형태 버전을 담는 확장 키 덕분에 옛 형태로 남은 문서만 마이그레이션합니다.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
+.ti{font-size:16px;font-weight:600}
+.b{font-weight:600}
+.m{fill:#475569}
+.ar{stroke:#475569;stroke-width:1.5;fill:none}
+</style>
+<rect x="0" y="0" width="720" height="464" rx="12" fill="#f8fafc"/>
+<text class="ti" x="24" y="30">OKF 명세가 추적성 도구에 주는 것</text>
+
+<text class="b" x="16" y="70">명세에 있는 것 (OKF v0.3)</text>
+<text class="b" x="404" y="70">우리 도구가 그것으로 하는 일</text>
+<rect x="16" y="92" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="112">모든 개념에 붙는 type</text>
+<text class="m" x="304" y="112" text-anchor="end">§4.1</text>
+<path class="ar" d="M318 112H402" marker-end="url(#ah)"/>
+<rect x="404" y="92" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="112">문서 종류별 규칙</text>
+<rect x="16" y="144" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="164">frontmatter는 YAML 매핑</text>
+<text class="m" x="304" y="164" text-anchor="end">§4</text>
+<path class="ar" d="M318 164H402" marker-end="url(#ah)"/>
+<rect x="404" y="144" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="164">영향 목록과 커버리지 표</text>
+<rect x="16" y="196" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="216">생산자용으로 예약된 x- 키</text>
+<text class="m" x="304" y="216" text-anchor="end">§4.1</text>
+<path class="ar" d="M318 216H402" marker-end="url(#ah)"/>
+<rect x="404" y="196" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="216">페이지·코드·테스트의 핑거프린트</text>
+<rect x="16" y="248" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="268">번들 안에서 해석되는 본문 링크</text>
+<text class="m" x="304" y="268" text-anchor="end">§6</text>
+<path class="ar" d="M318 268H402" marker-end="url(#ah)"/>
+<rect x="404" y="248" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="268">관계를 본문 링크로 복사</text>
+<rect x="16" y="300" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="320">설명이 붙은 index.md 줄</text>
+<text class="m" x="304" y="320" text-anchor="end">§8</text>
+<path class="ar" d="M318 320H402" marker-end="url(#ah)"/>
+<rect x="404" y="300" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="320">모든 인덱스를 타입별로 재생성</text>
+<rect x="16" y="352" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="372">generated와 verified 이벤트</text>
+<text class="m" x="304" y="372" text-anchor="end">§5.3</text>
+<path class="ar" d="M318 372H402" marker-end="url(#ah)"/>
+<rect x="404" y="352" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="372">trust tier는 계산만, 저장은 안 함</text>
+<rect x="16" y="404" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="424">okf_version과 x- 형태 버전</text>
+<text class="m" x="304" y="424" text-anchor="end">§8.1</text>
+<path class="ar" d="M318 424H402" marker-end="url(#ah)"/>
+<rect x="404" y="404" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="424">옛 형태의 문서만 마이그레이션</text>
+</svg>

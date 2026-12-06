@@ -6,7 +6,7 @@ tags: [adoption, costs, evidence]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/benefits-and-costs.md
-x-okfbp-source-sha256: "58f75673f5f24d9eb2df3935f53d895a44b4189d8818311db760ed10895f6692"
+x-okfbp-source-sha256: "6fae55aa88e004b2e0cb36d53d983c487974d18b04e27bc3c2abf4b18f6d812f"
 ---
 
 # OKF 带来的是统一的页面形态和好查的 index，而不是更好的检测或回答
@@ -47,7 +47,7 @@ OKF 带给我们的，是统一的页面形态，以及一份能说明有哪些�
 
 ## 什么情况下值得
 
-如果你的问题是没人知道有哪些文档，或者智能体需要在打开文件之前先知道目录里有什么，那么在我们的经验里是值得的。如果你的问题是页面过时或回答出错，那么在我们这里，单靠 OKF 两者都没有解决。开始之前，请先读[何时不该使用 OKF](when-not-to-use-okf.md)。
+如果你的问题是没人知道有哪些文档，或者智能体需要在打开文件之前先知道目录里有什么，那么在我们的经验里是值得的。如果你的问题是页面过时或回答出错，那么在我们这里，单靠 OKF 两者都没有解决。建立在这种格式之上的工具还能补上什么、它的规则从何而来，见[可追溯性工具用 OKF 做了什么](what-tools-can-do-with-okf.md)。开始之前，请先读[何时不该使用 OKF](when-not-to-use-okf.md)。
 
 ## 证据
 

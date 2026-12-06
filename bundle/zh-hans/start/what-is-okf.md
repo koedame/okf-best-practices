@@ -5,12 +5,14 @@ description: OKF bundle 是由 Markdown 文件组成的目录树，frontmatter �
 tags: [okf, specification, bundle]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-is-okf.md
-x-okfbp-source-sha256: "50e559eedd9ab8dc7f941a54659028d00cf8d4301d9ec145ebcfd7f6c6cebb5a"
+x-okfbp-source-sha256: "099ce8365723ab0cc4b2220b2173a5fbc296629e19eb3737ee9b391555e1af5c"
 ---
 
 # OKF 是由带 YAML frontmatter 的 Markdown 文件组成的目录
 
 Open Knowledge Format (OKF) 把知识存放在由 Markdown 文件组成的目录中，每个文件都以一段 YAML frontmatter 开头。frontmatter 中声明了非空 `type` 的文件就是概念。除此之外，格式中几乎所有内容都是可选的。
+
+OKF 问世时，被介绍为 LLM Wiki 模式的正式版本。LLM Wiki 指由 LLM 编写和维护一个 Markdown 页面组成的 wiki。[宣布 OKF 的文章](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing)称它是 "an open specification that formalizes the LLM-wiki pattern into a portable, interoperable format."，即一份开放规范，把 LLM Wiki 模式形式化为可移植、可互操作的格式。两者有何不同，见[LLM Wiki 从一段提示词起步，OKF 把它的形态固定下来，让其他工具可以依赖](../compare/okf-and-the-llm-wiki-pattern.md)。
 
 本页介绍的是 OKF 0.3 版。具有规范效力的是 [OKF 规范](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)；本指南是非官方的，不具有规范效力。
 

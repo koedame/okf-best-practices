@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 464" role="img" aria-labelledby="t d">
+<title id="t">OKF 规范给了可追溯性工具什么</title>
+<desc id="d">OKF v0.3 规范中的七个部分，各自让我们的可追溯性工具承担一项工作。type 键让它按文档种类适用规则。YAML frontmatter 让它读取带类型的关系，计算影响清单和覆盖率表。扩展键存放页面、代码和测试的指纹。在 bundle 内部解析的正文链接，把同样的关系带给通用工具。带描述的 index 行让它按 type 重建每个 index。generated 和 verified 事件让它计算信任层级而不必存储。okf_version 加上记录工具自身结构版本的扩展键，让它只迁移仍是旧结构的文档。</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
+.ti{font-size:16px;font-weight:600}
+.b{font-weight:600}
+.m{fill:#475569}
+.ar{stroke:#475569;stroke-width:1.5;fill:none}
+</style>
+<rect x="0" y="0" width="720" height="464" rx="12" fill="#f8fafc"/>
+<text class="ti" x="24" y="30">OKF 规范给了可追溯性工具什么</text>
+
+<text class="b" x="16" y="70">规范中的部分 (OKF v0.3)</text>
+<text class="b" x="404" y="70">我们的工具用它做什么</text>
+<rect x="16" y="92" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="112">每个概念都有 type</text>
+<text class="m" x="304" y="112" text-anchor="end">§4.1</text>
+<path class="ar" d="M318 112H402" marker-end="url(#ah)"/>
+<rect x="404" y="92" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="112">按文档种类适用规则</text>
+<rect x="16" y="144" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="164">frontmatter 是 YAML 映射</text>
+<text class="m" x="304" y="164" text-anchor="end">§4</text>
+<path class="ar" d="M318 164H402" marker-end="url(#ah)"/>
+<rect x="404" y="144" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="164">影响清单和覆盖率表</text>
+<rect x="16" y="196" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="216">x- 键留给生产者</text>
+<text class="m" x="304" y="216" text-anchor="end">§4.1</text>
+<path class="ar" d="M318 216H402" marker-end="url(#ah)"/>
+<rect x="404" y="196" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="216">页面、代码和测试的指纹</text>
+<rect x="16" y="248" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="268">正文链接在 bundle 内解析</text>
+<text class="m" x="304" y="268" text-anchor="end">§6</text>
+<path class="ar" d="M318 268H402" marker-end="url(#ah)"/>
+<rect x="404" y="248" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="268">关系复制成正文链接</text>
+<rect x="16" y="300" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="320">index.md 的行带描述</text>
+<text class="m" x="304" y="320" text-anchor="end">§8</text>
+<path class="ar" d="M318 320H402" marker-end="url(#ah)"/>
+<rect x="404" y="300" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="320">按 type 重建每个 index</text>
+<rect x="16" y="352" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="372">generated 和 verified 事件</text>
+<text class="m" x="304" y="372" text-anchor="end">§5.3</text>
+<path class="ar" d="M318 372H402" marker-end="url(#ah)"/>
+<rect x="404" y="352" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="372">信任层级只计算，不存储</text>
+<rect x="16" y="404" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="32" y="424">okf_version 和 x- 结构版本</text>
+<text class="m" x="304" y="424" text-anchor="end">§8.1</text>
+<path class="ar" d="M318 424H402" marker-end="url(#ah)"/>
+<rect x="404" y="404" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="424">只迁移旧结构的文档</text>
+</svg>

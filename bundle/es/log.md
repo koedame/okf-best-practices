@@ -1,5 +1,7 @@
 # Registro de cambios
 
+- 2026-12-07: Se añadió una página sobre qué va en el frontmatter y qué se queda en el cuerpo, con recuentos de bundles mantenidos por una herramienta y de bundles escritos a mano, y otra sobre cómo agrupar las solicitudes de nueva revisión por el cambio ascendente.
+- 2026-12-07: Se añadieron tres páginas para quien está decidiendo si adoptar OKF: qué hace nuestra herramienta de trazabilidad con cada parte de la especificación, respuestas a cinco dudas previas a la adopción y una comparación con el patrón LLM Wiki.
 - 2026-12-07: Se indicó quién publica la guía, por qué adoptamos OKF y por qué publicamos lo aprendido.
 - 2026-12-06: Se corrigieron cifras y frases que se contradecían dentro de cinco de las páginas nuevas, y se acortaron dos descripciones.
 - 2026-12-06: Se incorporó lo observado en unos 20 bundles de proyecto más: hay 10 páginas nuevas, y unas 25 páginas existentes indican ahora dónde una práctica no funcionó o no se siguió.

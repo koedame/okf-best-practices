@@ -6,7 +6,7 @@ tags: [frontmatter, index, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/require-three-keys.md
-x-okfbp-source-sha256: "616278e38646a87125271247f1619c91e557efbe2e15099a4e74dc21c0b31c0b"
+x-okfbp-source-sha256: "485e4aaf16fcb76149a413e4b0206d286c350a0f3f711d9add62589a5b8461b5"
 ---
 
 # type だけでなく title と description も必須にする
@@ -68,6 +68,8 @@ frontmatter のないページには、ブロックを丸ごと足す必要が�
 これはプロデューサー側のルールです。自分が書くバンドルには適用し、読むだけのバンドルには適用しないでください。コンシューマーは、任意のキーがないことを理由にコンセプトを拒否してはなりません（MUST NOT）（OKF v0.3 §11）。ツールがほかの人のバンドルを読むなら、`title` がなければファイル名を、`description` がなければ空の description を代わりに使ってください。
 
 インデックスを誰も読まない場合や、タイトルと要約がすでにある元データからジェネレーターがページとメタデータをまとめて書き出す場合は、このルールは要りません。どちらの場合も、キーを足しても読み手は増えず、作業だけが増えます。
+
+ツールが保守するバンドルは、この 3 つのキーよりずっと多くを持ちます。何を frontmatter に移し、何を本文に残すかは、[ツールが比べる値は frontmatter に、読み手が判断に使う内容は本文に置く](what-moves-to-frontmatter-and-what-stays-in-the-body.md)にあります。
 
 ## 根拠
 

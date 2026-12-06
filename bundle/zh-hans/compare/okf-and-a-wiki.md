@@ -6,7 +6,7 @@ tags: [wiki, review, agents, comparison]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-a-wiki.md
-x-okfbp-source-sha256: "90ef33b35df942b113f48c2455ab7d9cb77244809a7a62929e61f971d1eee7cd"
+x-okfbp-source-sha256: "35e8d866eb6e925dc6358199360bb5b38ff2916f3c5357adba493fdc986d3ae4"
 ---
 
 # wiki 更容易编辑，OKF bundle 更容易评审和检查
@@ -64,6 +64,8 @@ send(page):
 - **选 wiki**：大多数写作者不会用 git；评论和通知比评审更重要；或者没有工具或智能体需要读这些页面。
 - **选 bundle**：页面随代码一起变化；希望评审者在变更合入前看到它；或者预计会有智能体读这些知识。
 - **两个都选**：前提是只有一个来源，并且单向同步。
+
+本页比较的是 OKF 和由人来编辑的 wiki。由 LLM 编写和维护的 wiki，见[LLM Wiki 从一段提示词起步，OKF 把它的形态固定下来，让其他工具可以依赖](okf-and-the-llm-wiki-pattern.md)。
 
 ## 证据
 

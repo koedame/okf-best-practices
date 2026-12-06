@@ -5,12 +5,14 @@ description: "OKF のバンドルは Markdown ファイルのディレクトリ�
 tags: [okf, specification, bundle]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-is-okf.md
-x-okfbp-source-sha256: "50e559eedd9ab8dc7f941a54659028d00cf8d4301d9ec145ebcfd7f6c6cebb5a"
+x-okfbp-source-sha256: "099ce8365723ab0cc4b2220b2173a5fbc296629e19eb3737ee9b391555e1af5c"
 ---
 
 # OKF は YAML frontmatter つきの Markdown ファイルのディレクトリ
 
 Open Knowledge Format (OKF) は、知識を Markdown ファイルのディレクトリとして保存します。各ファイルは YAML の frontmatter のブロックで始まります。frontmatter に空でない `type` を宣言したファイルがコンセプトです。ほかの取り決めは、ほとんどが任意です。
+
+OKF は、LLM が Markdown のページの Wiki を書いて保守する LLM Wiki のパターンを、形式としてまとめたものとして紹介されました。[OKF を発表した記事](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing)は、OKF を "an open specification that formalizes the LLM-wiki pattern into a portable, interoperable format."（LLM Wiki のパターンを、持ち運べて相互運用できる形式にまとめたオープンな仕様）と呼んでいます。2 つの違いは、[LLM Wiki は 1 つのプロンプトから始められ、OKF はその形を固定してほかのツールが頼れるようにする](../compare/okf-and-the-llm-wiki-pattern.md)にあります。
 
 このページでは OKF バージョン 0.3 を説明します。規定となるのは [OKF の仕様](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)です。このガイドは非公式で、規定ではありません。
 

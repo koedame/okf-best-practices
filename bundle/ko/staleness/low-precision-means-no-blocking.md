@@ -6,7 +6,7 @@ tags: [staleness, precision, checks]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/low-precision-means-no-blocking.md
-x-okfbp-source-sha256: "07f1bcde8cf8daa2f12c55902d879eee4f3ec52a479b5fa3d6177b4c4f2412f8"
+x-okfbp-source-sha256: "143bc32f6c340f9515ad8b5002e01539a58bb23a0268cee344332a304fec6603"
 ---
 
 # 열 번에 한 번만 맞는 오래된 페이지 경고로 차단해서는 안 됩니다
@@ -25,7 +25,7 @@ x-okfbp-source-sha256: "07f1bcde8cf8daa2f12c55902d879eee4f3ec52a479b5fa3d6177b4c
 
 ## 대응
 
-오래된 페이지 경고로는 커밋이나 푸시를 차단하지 않습니다. 대신 일주일에 한 번 예약 작업이 돌면서 열려 있는 경고를 모아 페이지별로 묶고, 이미 확인했다고 기록된 페이지를 뺀 다음, 판정자(LLM 에이전트)에게 페이지마다 이번 변경 때문에 페이지가 틀리거나 불완전해졌는지 하나만 묻습니다. 답이 "예"이면 누군가 고치도록 이슈를 만듭니다. "아니오"는 원장에 기록되므로, 무언가 다시 바뀌기 전까지 같은 경고가 돌아오지 않습니다([확인하고 그대로 둔 페이지를 기록하기](record-checked-and-unchanged.md) 참고).
+오래된 페이지 경고로는 커밋이나 푸시를 차단하지 않습니다. 대신 일주일에 한 번 예약 작업이 돌면서 열려 있는 경고를 모아 페이지별로 묶고(업스트림 변경별로 묶는 방법은 [재확인 요청은 그 요청을 일으킨 업스트림 변경별로 묶으세요](group-rechecks-by-the-upstream-change.md) 참고), 이미 확인했다고 기록된 페이지를 뺀 다음, 판정자(LLM 에이전트)에게 페이지마다 이번 변경 때문에 페이지가 틀리거나 불완전해졌는지 하나만 묻습니다. 답이 "예"이면 누군가 고치도록 이슈를 만듭니다. "아니오"는 원장에 기록되므로, 무언가 다시 바뀌기 전까지 같은 경고가 돌아오지 않습니다([확인하고 그대로 둔 페이지를 기록하기](record-checked-and-unchanged.md) 참고).
 
 ```text
 weekly:

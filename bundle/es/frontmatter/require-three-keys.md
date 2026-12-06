@@ -6,7 +6,7 @@ tags: [frontmatter, index, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/require-three-keys.md
-x-okfbp-source-sha256: "616278e38646a87125271247f1619c91e557efbe2e15099a4e74dc21c0b31c0b"
+x-okfbp-source-sha256: "485e4aaf16fcb76149a413e4b0206d286c350a0f3f711d9add62589a5b8461b5"
 ---
 
 # Exigir title y description, no solo type
@@ -68,6 +68,8 @@ El costo principal son las descripciones. Cada página necesita una frase que al
 La regla es para el productor. Se aplica a los bundles que se escriben, no a los que se leen, porque un consumidor NO DEBE rechazar un concepto porque le falte una clave opcional (OKF v0.3 §11). Una herramienta que lea el bundle de otra persona debería recurrir al nombre del archivo cuando falta `title` y a una descripción vacía cuando falta `description`.
 
 Conviene prescindir de la regla si nadie lee el índice, o si un generador escribe las páginas y sus metadatos a la vez a partir de una fuente que ya contiene un título y un resumen. En ambos casos, las claves adicionales dan trabajo sin que nadie las vaya a leer.
+
+Un bundle que mantiene una herramienta lleva mucho más que estas tres claves; qué pasa a su frontmatter y qué se queda en el cuerpo está en [Poner en el frontmatter lo que compara una herramienta y en el cuerpo lo que sopesa quien lee](what-moves-to-frontmatter-and-what-stays-in-the-body.md).
 
 ## Cómo lo sabemos
 

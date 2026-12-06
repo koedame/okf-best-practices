@@ -6,7 +6,7 @@ tags: [wiki, review, agents, comparison]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-a-wiki.md
-x-okfbp-source-sha256: "90ef33b35df942b113f48c2455ab7d9cb77244809a7a62929e61f971d1eee7cd"
+x-okfbp-source-sha256: "35e8d866eb6e925dc6358199360bb5b38ff2916f3c5357adba493fdc986d3ae4"
 ---
 
 # Wiki は編集しやすく、OKF のバンドルはレビューとチェックがしやすい
@@ -64,6 +64,8 @@ send(page):
 - **Wiki を選ぶ**のは、書き手の多くが git を使わないとき、レビューよりコメントや通知が大事なとき、ページを読むツールやエージェントがないときです。
 - **バンドルを選ぶ**のは、ページがコードと一緒に変わるとき、変更が入る前にレビュー担当者に見せたいとき、エージェントに知識を読ませたいときです。
 - **両方を選ぶ**のは、正本が 1 つで、同期が一方向のときだけです。
+
+このページで比べているのは、人が編集する Wiki と OKF です。LLM が書いて保守する Wiki については、[LLM Wiki は 1 つのプロンプトから始められ、OKF はその形を固定してほかのツールが頼れるようにする](okf-and-the-llm-wiki-pattern.md)を参照してください。
 
 ## 根拠
 

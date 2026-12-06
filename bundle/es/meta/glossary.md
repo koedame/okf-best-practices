@@ -5,7 +5,7 @@ description: Definiciones de los términos de OKF v0.3 que usa esta guía, cada 
 tags: [meta, glossary, specification]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/glossary.md
-x-okfbp-source-sha256: "ed651d3006b4718f66c02b3a4298006e44a0b8a420cdd5e3427150ee57e18291"
+x-okfbp-source-sha256: "03107587e10fd86070fdbab7d48ac755691ad7ede970b5801b15fbdb058d33bd"
 ---
 
 # Glosario de términos de OKF y de las palabras que usa esta guía
@@ -60,6 +60,7 @@ Cada término de OKF de la tabla siguiente indica la sección de la [especificac
 | productor / consumidor | Quien escribe un bundle / quien lo lee, sea una persona o una herramienta | autor / usuario |
 | la especificación | El texto de la especificación de OKF, en una versión indicada | «el estándar», «OKF dice» |
 | nosotros | Quienes mantienen esta guía | el proyecto OKF |
+| LLM Wiki | El patrón que describe [el gist «LLM Wiki» de Andrej Karpathy](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f): un LLM escribe y mantiene una wiki en Markdown a partir de las fuentes en bruto que reúne una persona, guiado por un documento de esquema, con un `index.md` y un `log.md`. La publicación que anunció OKF describe OKF como una formalización de este patrón; la especificación no usa el término. Véase [OKF y el patrón LLM Wiki](../compare/okf-and-the-llm-wiki-pattern.md). | el propio OKF, o cualquier wiki que pueda leer un LLM |
 | nivel de evidencia | Medido (`measured`), vivido (`experienced`), previsto (`anticipated`) o razonado (`reasoned`), indicado en cada práctica y cada trampa. Véase [niveles de evidencia](evidence-levels.md). | - |
 
 Quién mantiene esta guía y cómo se relaciona con la especificación está en [cómo se mantiene esta guía](how-this-guide-is-maintained.md).

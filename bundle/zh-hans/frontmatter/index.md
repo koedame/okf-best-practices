@@ -8,3 +8,4 @@
 * [用一张小表固定 type 的取值](fix-the-type-vocabulary.md) - 规范不登记 type 的取值，如果不自己定一份列表，bundle 里就会慢慢冒出意思相近的不同 type。把允许的 type 列在一张表里，表外的一律拒绝，并在提示里附上这张表；改表、改写作规则、改检查，都放在同一次变更里。
 * [从模板复制的页面，type 仍是 Template](template-type-left-behind.md) - 如果模板文件本身是 type 为 Template 的概念，从它复制出来的页面一开始 type 就是错的，而规范里没有任何规定会因此报错。把应有的 type 与目录绑定，并让检查指出要改的那一行。
 * [只改 frontmatter 的提交会让过时页面隐形](frontmatter-only-commits-hide-stale-pages.md) - 过时检测器如果按最后一次提交给页面定日期，就会把添加 frontmatter 的提交算作一次编辑，正文早已过时的页面也就从候选里消失了。拿我们的历史重放，旧的定日期方式在迁移当天会丢掉 36% 的候选。应当按最后一次修改正文的提交给每个页面定日期。
+* [工具要比对的值放进 frontmatter，读者要权衡的内容留在正文](what-moves-to-frontmatter-and-what-stays-in-the-body.md) - 在我们的可追溯性 bundle 中，一份文档的 frontmatter 中位数为 17 行，不同类型之间差别不大，所以只有正文很短时 frontmatter 才比正文长。工具要比对、追踪或计数的值放在 frontmatter，理由和示例放在正文，每个事实只保留一份。

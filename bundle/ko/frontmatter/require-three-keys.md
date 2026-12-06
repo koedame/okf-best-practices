@@ -6,7 +6,7 @@ tags: [frontmatter, index, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/require-three-keys.md
-x-okfbp-source-sha256: "616278e38646a87125271247f1619c91e557efbe2e15099a4e74dc21c0b31c0b"
+x-okfbp-source-sha256: "485e4aaf16fcb76149a413e4b0206d286c350a0f3f711d9add62589a5b8461b5"
 ---
 
 # type만이 아니라 title과 description도 필수로 합니다
@@ -68,6 +68,8 @@ frontmatter가 없는 페이지에는 블록 전체를 추가해야 합니다. f
 이 규칙은 생산자 쪽 규칙이므로 직접 쓰는 번들에만 적용하고, 읽기만 하는 번들에는 적용하지 마세요. 소비자는 선택 키가 없다는 이유로 개념을 거부해서는 안 됩니다(OKF v0.3 §11). 도구가 다른 사람의 번들을 읽는다면, `title`이 없을 때는 파일 이름으로, `description`이 없을 때는 빈 설명으로 대체하세요.
 
 인덱스를 읽는 사람이 없거나, 제목과 요약이 이미 있는 원본에서 생성기가 페이지와 메타데이터를 함께 만들어 낸다면 이 규칙은 건너뛰세요. 어느 쪽이든 키를 더해 봐야 읽는 사람은 늘지 않고 일만 늘어납니다.
+
+도구가 관리하는 번들의 frontmatter에는 이 세 키보다 훨씬 많은 값이 들어갑니다. 무엇을 frontmatter로 옮기고 무엇을 본문에 남기는지는 [도구가 비교하는 값은 frontmatter에, 독자가 따져 볼 내용은 본문에 두세요](what-moves-to-frontmatter-and-what-stays-in-the-body.md)에서 다룹니다.
 
 ## 근거
 
