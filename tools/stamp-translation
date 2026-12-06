@@ -21,8 +21,9 @@ if (files.length === 0 || !bundle) { console.error(USAGE); process.exit(2); }
 let failed = false;
 for (const file of files) {
   try {
-    const { changed, hash } = stampTranslation(resolve(file), resolve(bundle));
-    console.log(`${changed ? 'stamped' : 'unchanged'} ${file} ${hash.slice(0, 12)}`);
+    const { changed, hash, skipped } = stampTranslation(resolve(file), resolve(bundle));
+    if (skipped) console.log(`skipped ${file} (no frontmatter, so it is not tracked)`);
+    else console.log(`${changed ? 'stamped' : 'unchanged'} ${file} ${hash.slice(0, 12)}`);
   } catch (error) {
     console.error(error.message);
     failed = true;

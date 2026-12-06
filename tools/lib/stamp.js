@@ -1,14 +1,16 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { join, relative, sep } from 'node:path';
+import { basename, join, relative, sep } from 'node:path';
 import { sha256, SOURCE_LANGUAGE } from './check.js';
 import { locateFrontmatter, parseFrontmatter } from './frontmatter.js';
 
 const KEY = 'x-okfbp-source-sha256';
+const RESERVED = new Set(['index.md', 'log.md']);
 
 /**
  * Writes the SHA-256 of the current English original into the frontmatter of a translation.
  * Only the line holding the hash changes (or is added just before the closing ---); the rest of the file is kept byte for byte.
- * `bundleRoot` is the bundle/ directory. Returns { changed, hash }.
+ * `bundleRoot` is the bundle/ directory. Returns { changed, hash }, or { skipped: true } for an index.md or log.md
+ * that has no frontmatter: those files are not tracked against the English original.
  */
 export function stampTranslation(file, bundleRoot) {
   const lang = relative(bundleRoot, file).split(sep)[0];
@@ -16,6 +18,7 @@ export function stampTranslation(file, bundleRoot) {
 
   const text = readFileSync(file, 'utf8');
   const parsed = parseFrontmatter(text);
+  if (!parsed.present && RESERVED.has(basename(file))) return { skipped: true };
   if (!parsed.present || parsed.error) throw new Error(`${file}: the frontmatter is missing or not valid YAML.`);
   const translationOf = parsed.data['x-okfbp-translation-of'];
   if (typeof translationOf !== 'string' || !translationOf.startsWith('/')) {

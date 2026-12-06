@@ -90,4 +90,15 @@ describe('stamp-translation', () => {
     const root = writeBundle(translatedBundle());
     assert.equal(stamp(root, join(root, 'en/practices/keep-required-keys-small.md')).status, 1);
   });
+
+  test('when the file is an index or a log without frontmatter, it skips the file and exits 0', () => {
+    const files = translatedBundle();
+    files['ja/practices/index.md'] = '# Practices\n';
+    const root = writeBundle(files);
+    const file = join(root, 'ja/practices/index.md');
+    const r = stamp(root, file);
+    assert.equal(r.status, 0);
+    assert.match(r.stdout, /^skipped /);
+    assert.equal(readFileSync(file, 'utf8'), '# Practices\n');
+  });
 });
