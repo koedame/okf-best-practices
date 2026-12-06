@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" role="img" aria-labelledby="t d">
+<title id="t">OKF versions and breaking changes</title>
+<desc id="d">OKF made four breaking changes across two upgrades before 1.0: two from v0.1 to v0.2 and two from v0.2 to v0.3. v0.3 was first published as a draft in October 2026 and lost the draft label in November 2026.</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+</style>
+<rect width="720" height="448" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">OKF versions and breaking changes</text>
+
+<!-- spine -->
+<line x1="44" y1="72" x2="44" y2="364" stroke="#475569" stroke-width="2"/>
+<line x1="44" y1="364" x2="44" y2="404" stroke="#475569" stroke-width="2" stroke-dasharray="4 4"/>
+
+<!-- v0.1 -->
+<circle cx="44" cy="72" r="7" fill="#2563eb"/>
+<text class="v" x="64" y="77">v0.1</text>
+
+<!-- upgrade 1 -->
+<rect x="64" y="94" width="632" height="84" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<text class="v" x="80" y="117">2 breaking changes</text>
+<text x="80" y="141">generated.at replaced timestamp</text>
+<text x="80" y="165">Frontmatter sources replaced the # Citations list in the body</text>
+
+<!-- v0.2 -->
+<circle cx="44" cy="200" r="7" fill="#2563eb"/>
+<text class="v" x="64" y="205">v0.2</text>
+
+<!-- upgrade 2 -->
+<rect x="64" y="222" width="632" height="84" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<text class="v" x="80" y="245">2 breaking changes</text>
+<text x="80" y="269">Path fields resolve from the directory of the file</text>
+<text x="80" y="293">Trust tier comes only from current verifications</text>
+
+<!-- v0.3 -->
+<circle cx="44" cy="330" r="7" fill="#2563eb"/>
+<text x="64" y="335"><tspan font-weight="600">v0.3</tspan> · October 2026: first published as a draft</text>
+<circle cx="44" cy="364" r="7" fill="#2563eb"/>
+<text x="64" y="369"><tspan font-weight="600">v0.3</tspan> · November 2026: draft label removed</text>
+
+<!-- 1.0 -->
+<circle cx="44" cy="412" r="7" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<text class="s" x="64" y="417"><tspan font-weight="600">1.0</tspan> · no date given by the specification</text>
+</svg>

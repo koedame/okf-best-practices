@@ -1,0 +1,47 @@
+---
+type: Concept
+title: You may not need OKF if search already answers, the set is small, or nobody reads the index
+description: What OKF returns is a typed, indexed shape. If search already finds what your readers need, you have few pages, or no person or agent reads the index, you pay the costs without that return.
+tags: [adoption, alternatives, costs]
+x-okfbp-evidence: reasoned
+x-okfbp-okf-version: "0.3"
+---
+
+# You may not need OKF if search already answers, the set is small, or nobody reads the index
+
+OKF gives you a typed, indexed shape for your documentation, and it costs a line in an index for every page, a checker, and a migration. If nothing in your situation uses that shape, the costs remain and the return does not.
+
+This page is `reasoned`. It argues from what OKF returned and cost in our own use, which other pages report with their own evidence levels, and from the [OKF specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md). Your situation may differ in ways that change the answer.
+
+## Search already reaches the answers
+
+In our test, an LLM agent answered 24 questions about as well with plain documentation as with OKF-shaped documentation: 23 of 24 in every condition, and the OKF shape used slightly more tokens. Those questions each asked for one fact that a distinctive word could find with grep. See [Structure did not raise accuracy](../agents/structure-did-not-raise-accuracy.md) and [OKF and search](../compare/okf-and-search.md).
+
+The implication: if your readers mostly ask questions that grep, a site search, or retrieval over embeddings already answers, adding types and indexes will not make those answers more correct. Retrieval and OKF work at different layers, and you can use both. We have not measured them against each other. See [OKF and RAG](../compare/okf-and-rag.md).
+
+## You have few pages
+
+The index is where OKF paid off for us: one line per page, with a description, readable without opening any page. That pays more as the number of pages grows. With a dozen pages, a list in a README does the same job, and the fixed costs do not shrink with the page count: frontmatter on every page, a type vocabulary to agree on, and a checker to keep running. See [Benefits and costs](benefits-and-costs.md).
+
+## Nobody reads the index
+
+If no person opens the index, and your agents are handed files by search or by a fixed list instead of reading the index first, the main return is gone. The index still grows with every page you add. See [Indexes grow](../index-and-log/indexes-grow.md).
+
+## Other cases where OKF is the wrong fit
+
+- **Files that a tool reads in a fixed form.** Templates copied into prompts, reports a script rewrites on every run, and frozen benchmark text change meaning when frontmatter is added. Keep them out. Files without `type` are skipped and do not affect conformance (OKF v0.3 §3.2). See [Decide what stays outside](../adopt/decide-what-stays-outside.md) and [Exclusions need reasons](../adopt/exclusions-need-reasons.md).
+- **Pages sent somewhere else unchanged.** Frontmatter shows up as stray lines in a wiki and counts against size limits. See [Frontmatter breaks exports](../adopt/frontmatter-breaks-exports.md).
+- **Text loaded on every agent call.** An index in that location costs context on every call. See [Indexes in always-loaded context](../index-and-log/indexes-in-always-loaded-context.md).
+- **Your problem is stale pages.** The specification offers `stale_after`, an absolute time after which content must be checked again (OKF v0.3 §5.5), but none of its keys holds a content hash. Our detection came from git history, not from OKF. See [Staleness from history](../staleness/staleness-from-history.md) and [Low precision means no blocking](../staleness/low-precision-means-no-blocking.md).
+- **You need typed relationships.** A link is untyped (OKF v0.3 §2), and typed relations were considered and deferred (OKF v0.3 §12.2). If your documents depend on "derives from" or "verifies" relations, you will build them in extension keys. See [What YAML alone cannot do](../limits/what-yaml-alone-cannot-do.md).
+- **You cannot absorb format changes.** Before 1.0, a minor version may contain breaking changes (OKF v0.3 §12), and the specification does not say when 1.0 will come. See [Four breaking changes in two upgrades](../versions/four-breaking-changes-in-two-upgrades.md).
+
+## Using part of OKF is an option
+
+The choice is not all or nothing. Because files without `type` are skipped (OKF v0.3 §3.2), you can convert one directory and leave the rest as it is. See [Mixed bundles are valid](../adopt/mixed-bundles-are-valid.md).
+
+Inside a bundle you adopt, not every field belongs on every page. When we put source hashes on every page, only 4 of 40 sampled warnings pointed to a page that had become wrong, a precision of 10%. We narrowed the check to the few pages that had to follow a source. See [Scope checks narrowly](../checks/scope-checks-narrowly.md) and [Trust fields where they pay](../trust/trust-fields-where-they-pay.md).
+
+## How we know
+
+This page is `reasoned`. Each case follows from what OKF returned and cost in our use, or from the specification text, cited by section. We did not test OKF against a small documentation set or against a team that never reads its index. The measurements behind the first section, one run of 24 questions, are on the pages it links to.

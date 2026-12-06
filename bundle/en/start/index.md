@@ -1,0 +1,9 @@
+# Start here
+
+What OKF is, what the specification leaves to you, what it gained and cost one team, when to skip it, and how to build a first bundle. Read these before the practice pages.
+
+* [OKF is a directory of Markdown files with YAML frontmatter](what-is-okf.md) - An OKF bundle is a directory tree of Markdown files, and a file becomes a concept when its frontmatter declares a non-empty type. The specification asks for little beyond that, and its normative text is SPEC.md in the specification repository.
+* [Conformance is two conditions, and the conventions are yours to add](what-the-spec-leaves-to-you.md) - A bundle conforms to OKF v0.3 when its frontmatter parses and its index.md and log.md files are well formed. Type names, required keys, index coverage, staleness and relation types are left to you, and those choices decide whether a bundle is useful.
+* [OKF gave us one shape and a readable index, not better detection or answers](benefits-and-costs.md) - Moving our documentation to OKF gave every page one shape and made the index work as a lookup. It did not improve staleness detection or LLM answer accuracy in our tests, and it cost one index line per page, a checker, and a page-by-page migration.
+* [You may not need OKF if search already answers, the set is small, or nobody reads the index](when-not-to-use-okf.md) - What OKF returns is a typed, indexed shape. If search already finds what your readers need, you have few pages, or no person or agent reads the index, you pay the costs without that return.
+* [A first bundle is one directory, a root index, and five rules from day one](your-first-bundle.md) - Start with one directory you already maintain. Add a root index.md with okf_version, give each page type, title and description after reading it, list every page in an index, and adopt five rules on the first day. The one rule we added late cost us a rewrite of 17 pages and code.

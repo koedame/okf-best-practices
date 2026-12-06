@@ -1,0 +1,9 @@
+# Extensions
+
+How to add your own frontmatter keys without breaking other consumers, other tools or your own pages later. Read these before your tool writes its first `x-` key.
+
+* [Renaming an extension prefix means rewriting every page and every tool](choose-your-prefix-early.md) - We named our first extension key after a repository and renamed it to the organization two days later, which touched 17 pages, the checker and its tests. Pick the producer name in x-<producer>-<name> once, before the first page carries it.
+* [Put everything your tool owns under x- keys](keep-tool-data-in-extension-keys.md) - Keep a tool's data in x-<producer>- keys and use standard keys only for what they mean in the specification. Any OKF consumer can then read your pages, and no future version of the specification can collide with your keys.
+* [Keep every byte you did not touch, and prove it on real bundles](preserve-what-you-did-not-touch.md) - A tool that rewrites frontmatter should change only the lines it means to change and keep the rest byte for byte. Round-tripping every key in four real bundles of about 450 documents found three defects that our test fixtures had missed.
+* [Fingerprint the normalized content, not the raw file](fingerprint-normalized-content.md) - Build a page's fingerprint from type, title, description and a normalized body, so whitespace, line endings, link edits and generated sections do not count as change. A raw-file hash flags edits that changed no meaning and makes every downstream page look stale.
+* [Give each document the version of its shape](version-your-document-shape.md) - If your tool's frontmatter shape can change, record on each document which shape it follows, in an x- key. Upgrades can then migrate only the documents that need it, and an old document merged from another branch after the upgrade is still found.

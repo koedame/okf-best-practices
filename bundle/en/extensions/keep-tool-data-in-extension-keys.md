@@ -1,0 +1,71 @@
+---
+type: Practice
+title: Put everything your tool owns under x- keys
+description: Keep a tool's data in x-<producer>- keys and use standard keys only for what they mean in the specification. Any OKF consumer can then read your pages, and no future version of the specification can collide with your keys.
+tags: [extensions, frontmatter, tools]
+x-okfbp-evidence: reasoned
+x-okfbp-okf-version: "0.3"
+---
+
+# Put everything your tool owns under x- keys
+
+If a tool writes its own data into frontmatter, put all of it under `x-<producer>-` keys. Use the standard keys only for what the specification defines them to mean. A consumer that has never heard of your tool can then read every page, and your keys cannot collide with a future version of the specification.
+
+## What the specification guarantees
+
+Three rules make this safe (all from [OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)):
+
+- "Future OKF versions will not define keys that start with `x-`." Producers SHOULD name their own keys `x-<producer>-<name>` (§4.1).
+- Consumers MUST NOT reject a concept because of a key they do not know (§4.1, §11).
+- A producer that changes an existing file MUST keep the keys it does not know (§4.1).
+
+A key without `x-` has none of the first guarantee. If you invent `owner:` or `links:` today, a later version may define the same name with a different meaning, and your pages will then say something you did not intend.
+
+## What we did
+
+Our traceability tool writes a lot of frontmatter: links between documents with a relation type, the fingerprint of each linked document at the time it was last checked, the code paths a document describes, and the version of the tool's document shape. Its interface lists a few dozen keys. Every one of them starts with the tool's prefix. The only other thing it adds is one marker comment in the body.
+
+From the standard keys, it writes only four, and only with their specification meaning: `generated`, `verified`, `status` and `superseded_by` (§5.2, §5.4).
+
+```yaml
+---
+type: Module
+title: Export pipeline
+description: Turns stored records into the nightly export files.
+status: stable
+generated:
+  by: team:acme
+x-acme-paths: [src/export/]
+x-acme-relations:
+  - type: implements
+    target: REQ-0012
+    checked_fingerprint: 9b2e41c07d5a3f18
+x-acme-fingerprint: 4c7d0e9a12b3f655
+x-acme-shape-version: "3"
+---
+```
+
+We split the tool's keys into two groups and wrote the split down:
+
+- **Keys a person writes**: the relation type, the target, the code path. A person edits them by hand.
+- **Keys the tool writes**: the fingerprints, the checked fingerprint of each target, `generated`, `verified`. Nobody edits them by hand; the tool rewrites them when something is confirmed.
+
+That split is not in the specification. It exists so a reviewer can tell from a diff whether a person changed meaning or a tool recorded a check.
+
+## A contrast from the same repository
+
+Not all of our pages follow this. A library of about 1,100 reference cards uses plain keys such as `id` and `name`, written before we adopted OKF and read by a script of their own. The official validator reports each of those keys as an informational finding (about 1,100 of them). We left them, because rewriting the cards' frontmatter was not worth the risk to the script that reads them ([Add keys without breaking existing ones](../frontmatter/add-keys-without-breaking-existing-ones.md)). They are valid OKF. They are also exactly the keys a future version could collide with.
+
+## What it costs, and when not to do it
+
+- Keys get longer. `x-acme-relations` is less pleasant to type than `relations`.
+- Generic tools see your keys but do not understand them. A viewer that draws the bundle graph will not draw an edge from `x-acme-relations`. If a relationship matters to readers who do not run your tool, put it in the body as an ordinary link too; see [Generic tools ignore your extensions](../limits/generic-tools-ignore-your-extensions.md).
+- You still need to choose the producer name well; see [Choose your prefix early](choose-your-prefix-early.md).
+
+If a standard key already means what you want, use it instead of inventing an extension. Do not write `x-acme-deprecated: true` when `status: deprecated` exists (§5.4).
+
+If you have existing frontmatter with plain keys that other scripts read, you do not have to rename them to adopt OKF. Leave them, and use `x-` for everything new.
+
+## How we know
+
+This is an argument from the specification, not a measurement. We designed our tool this way from the start, so we have no "before" to compare with. The collision risk is something the specification rules out for `x-` keys; we have not seen a collision with a plain key happen. The key count and the reference-card count come from our own interface list and a validator run.

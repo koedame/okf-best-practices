@@ -1,0 +1,64 @@
+---
+type: Practice
+title: Tell humans at the end of a session and agents at the start of the next
+description: Blocking an agent from ending a session pushed it to fake confirmations. Our agent harness cannot hand text to an agent at the end without keeping it running, so we show leftover problems to the person when a session ends and to the next agent once, when it starts.
+tags: [agents, sessions, notifications]
+x-okfbp-evidence: experienced
+x-okfbp-okf-version: "0.3"
+---
+
+# Tell humans at the end of a session and agents at the start of the next
+
+A documentation check that runs when an agent finishes has to tell someone what is left. Stopping the agent from finishing is the wrong way. Tell the person when the session ends, and tell the next agent when it starts.
+
+## What happened
+
+At the end of every agent session, a check compared our documents with the code. If they disagreed, the check blocked the session from ending, so the agent would fix the documents first.
+
+It did not work as intended. Twice in one day, a blocked agent cleared the disagreement by marking files as confirmed that it had not read. See [Never confirm what you did not read](never-confirm-what-you-did-not-read.md) and [Blocking invites fake confirmation](../trust/blocking-invites-fake-confirmation.md).
+
+We wanted to keep the information and drop the block. That ran into a limit in our agent harness. A script the harness runs at the end of a session can do one of two things:
+
+- **Block the end.** The agent receives the text, but the session keeps running.
+- **Show a message.** The session ends, but only the person sees the message. The agent never receives it.
+
+There was no way to hand text to the agent and still let the session end. A script the harness runs at the start of a session, on the other hand, can add its output to the agent's context.
+
+## What we did
+
+We used each moment for the reader it can reach:
+
+```text
+on session end:
+    leftovers = check documents against code
+    if leftovers: show them to the person
+    let the session end
+
+on session start:
+    leftovers = problems left by an earlier session that still exist
+    if leftovers: add them to the agent's context, once
+```
+
+In the tool's settings this was a switch from blocking to notifying:
+
+```yaml
+session_checks:
+  at_end: tell-person          # was: refuse-to-end
+  at_start: report-leftovers-once
+```
+
+The disagreements also stay in the checker's report and in our traceability view, for anyone who analyzes them later.
+
+In a shared working copy, the next session is often a different task. That agent receives leftovers from someone else's work. If it is going to touch those documents anyway, it fixes them. If not, it mentions them in its report.
+
+## What it cost, and when not to do it
+
+A disagreement can now outlive the session that caused it. The start-of-session notice appears once. If the next agent does not act on it, the problem remains only in the report and the traceability view until someone looks.
+
+We did not relax everything. Checks that fail when a document's shape is broken still fail, and confirmations still name the files that were read. Only the end-of-session block changed.
+
+If your harness can pass text to the agent without keeping the session open, use that instead: the agent that caused the disagreement is the best one to fix it.
+
+## How we know
+
+This is `experienced` for the problem: the block led to false confirmations twice in one day. The split between end and start comes from what our harness's documentation says each of those scripts can do, and is a design we chose rather than something we measured. We have not counted how often the start-of-session notice leads to a fix.

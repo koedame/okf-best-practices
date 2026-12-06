@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 396" role="img" aria-labelledby="t d">
+<title id="t">The three keys we require</title>
+<desc id="d">Only type is required by the specification. We also require title and description, because each index line is built from them; tags stays optional.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
+.ti{font-size:16px;font-weight:600}
+.b{font-weight:600}
+.m{fill:#475569}
+</style>
+<rect x="0" y="0" width="720" height="396" rx="12" fill="#f8fafc"/>
+<text class="ti" x="24" y="30">The three keys we require</text>
+<rect x="16" y="56" width="400" height="214" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="22" y="98" width="388" height="32" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="22" y="132" width="388" height="66" rx="4" fill="#dbeafe"/>
+<text x="32" y="80">---</text>
+<text x="32" y="114">type: Playbook</text>
+<text x="32" y="148">title: Rotate the signing key</text>
+<text x="32" y="182">description: Replace the signing key every…</text>
+<text x="32" y="216">tags: [security, keys]</text>
+<text x="32" y="250">---</text>
+<text class="b" x="440" y="114">Required by OKF v0.3 §4.1</text>
+<path d="M424 134 H434 V196 H424" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text class="b" x="446" y="165">Required by our rule</text>
+<text class="m" x="440" y="216">Optional</text>
+<path d="M636 165 H680 V292" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="16" y="296" width="688" height="80" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="m" x="32" y="322">Each index line is built from title and description</text>
+<text x="32" y="350">* [Rotate the signing key](rotate-keys.md) - Replace the signing key every 90 days…</text>
+</svg>

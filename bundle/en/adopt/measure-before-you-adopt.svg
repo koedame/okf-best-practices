@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 482" role="img" aria-labelledby="t d">
+<title id="t">From no to yes in five days</title>
+<desc id="d">Separating the reasons let us decline OKF for staleness detection and answer accuracy, which missed their thresholds, then adopt it five days later for a uniform shape and readable index, with one remedy for each measured cost.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
+.ti{font-size:16px;font-weight:600}
+.b{font-weight:600}
+.m{fill:#475569}
+.ar{stroke:#475569;stroke-width:1.5;fill:none}
+</style>
+<rect x="0" y="0" width="720" height="482" rx="12" fill="#f8fafc"/>
+<text class="ti" x="24" y="30">From no to yes in five days</text>
+<text class="b m" x="24" y="64">Expected at first</text>
+<rect x="24" y="80" width="340" height="110" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="b" x="40" y="99">Better staleness detection</text>
+<text class="" x="40" y="123">Recall +2.6 points; needed +10</text>
+<text class="" x="40" y="147">Warnings ≈14 times as many</text>
+<text class="b" x="40" y="171">Not met</text>
+<rect x="24" y="202" width="340" height="110" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="b" x="40" y="221">Better agent answers</text>
+<text class="" x="40" y="245">23/24 correct in every condition</text>
+<text class="" x="40" y="269">Needed 3 more correct answers</text>
+<text class="b" x="40" y="293">Not met</text>
+<rect x="440" y="163" width="256" height="66" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text class="b" x="568.0" y="184" text-anchor="middle">Decline OKF</text>
+<text class="" x="568.0" y="208" text-anchor="middle">3 costs recorded</text>
+<path class="ar" d="M366 135 H400 V184 H436" marker-end="url(#ah)"/>
+<path class="ar" d="M366 257 H400 V208 H436" marker-end="url(#ah)"/>
+<line x1="24" y1="338" x2="696" y2="338" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="b m" x="24" y="356">Five days later: a new expectation</text>
+<rect x="24" y="376" width="340" height="86" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text class="b" x="40" y="395">Uniform shape, readable index</text>
+<text class="" x="40" y="419">Not measured: judged from</text>
+<text class="" x="40" y="443">one converted bundle</text>
+<rect x="440" y="386" width="256" height="66" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+<text class="b" x="568.0" y="407" text-anchor="middle">Adopt OKF</text>
+<text class="" x="568.0" y="431" text-anchor="middle">One remedy per cost</text>
+<line class="ar" x1="366" y1="419" x2="436" y2="419" marker-end="url(#ah)"/>
+<line class="ar" x1="568" y1="231" x2="568" y2="382" marker-end="url(#ah)"/>
+<text class="m" x="580" y="286">the 3 costs</text>
+</svg>

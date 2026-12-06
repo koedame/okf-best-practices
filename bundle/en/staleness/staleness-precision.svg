@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 276" role="img" aria-labelledby="t d">
+<title id="t">How often a staleness warning pointed at a page that needed a fix</title>
+<desc id="d">Both estimates of precision sat far below the 30% bar for a blocking check: 10% in a judged sample of 40 warnings, with a 95% interval of about 4% to 24%, and 7.1% for warnings followed by a fix within 14 days.</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+</style>
+<rect width="720" height="276" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">How often a staleness warning pointed at a page that needed a fix</text>
+
+<!-- scale: 0 to 40% over x=24..600, 14.4 px per point -->
+<line x1="168" y1="232" x2="168" y2="237" stroke="#475569" stroke-width="1"/>
+<line x1="312" y1="232" x2="312" y2="237" stroke="#475569" stroke-width="1"/>
+<line x1="600" y1="232" x2="600" y2="237" stroke="#475569" stroke-width="1"/>
+
+<!-- blocking bar at 30% -->
+<line x1="456" y1="76" x2="456" y2="232" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+<text class="v" x="464" y="72">Bar for a blocking check: 30%</text>
+
+<text x="24" y="94">Judged sample of 40 warnings</text>
+<rect x="24" y="104" width="144" height="24" rx="3" fill="#2563eb"/>
+<text class="v" x="178" y="121">10%</text>
+<line x1="81.6" y1="140" x2="369.6" y2="140" stroke="#475569" stroke-width="1.5"/>
+<line x1="81.6" y1="134" x2="81.6" y2="146" stroke="#475569" stroke-width="1.5"/>
+<line x1="369.6" y1="134" x2="369.6" y2="146" stroke="#475569" stroke-width="1.5"/>
+<text class="s" x="225.6" y="164" text-anchor="middle">95% interval: ≈4% to ≈24%</text>
+
+<text x="24" y="190">Warnings followed by a fix within 14 days</text>
+<rect x="24" y="200" width="102.2" height="24" rx="3" fill="#2563eb"/>
+<text class="v" x="136" y="217">7.1%</text>
+
+<line x1="24" y1="232" x2="600" y2="232" stroke="#475569" stroke-width="1"/>
+<text class="s" x="24" y="252" text-anchor="middle">0%</text>
+<text class="s" x="168" y="252" text-anchor="middle">10%</text>
+<text class="s" x="312" y="252" text-anchor="middle">20%</text>
+<text class="s" x="456" y="252" text-anchor="middle">30%</text>
+<text class="s" x="600" y="252" text-anchor="middle">40%</text>
+</svg>

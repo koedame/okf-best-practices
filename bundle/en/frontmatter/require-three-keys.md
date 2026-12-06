@@ -1,0 +1,60 @@
+---
+type: Practice
+title: Require title and description, not only type
+description: The specification requires only type, but an index line is built from a title and a description. Make all three keys mandatory in your own bundle and reject pages that lack them, with a different message for each way a page can fail.
+tags: [frontmatter, index, checks]
+x-okfbp-evidence: reasoned
+x-okfbp-okf-version: "0.3"
+---
+
+# Require title and description, not only type
+
+The [specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) requires one frontmatter key, `type`. We require three, `type`, `title` and `description`, because the index we wanted to read is made of titles and descriptions. This is a rule we chose and enforced, not one we measured.
+
+## What the specification asks for
+
+The specification is explicit that `type` is enough: "`type` is the only key that is always required. A concept that has only `type` is fully conformant" (OKF v0.3 §4.1). `title`, `description`, `resource` and `tags` are optional (OKF v0.3 §4.1).
+
+The same specification describes an index as a list of lines in the form `* [Title](url) - description`, and says each item SHOULD include the concept's `description` (OKF v0.3 §8). So the index it recommends needs two keys it does not require. If a page has no `description`, whoever writes its index line has to invent one, and an invented line is the kind of line that misleads readers.
+
+We also picked these three because the breaking changes from v0.1 to v0.3 did not touch them. Those changes were to timestamps, citations, path resolution and trust tiers (OKF v0.3 §13.1, Appendix B.1).
+
+## What we did
+
+Every concept in our bundles carries this much frontmatter. `tags` stays optional.
+
+![Only type is required by the specification; title and description are what each index line is built from.](require-three-keys.svg)
+
+```markdown
+---
+type: Playbook
+title: Rotate the signing key
+description: Replace the signing key every 90 days and keep the old key valid for seven days so running clients can switch.
+tags: [security, keys]
+---
+```
+
+A checker we wrote rejects any page that breaks the rule. It separates the ways a page can fail, because each one has a different fix:
+
+```text
+how-to/rotate-keys.md: no frontmatter. Add type, title and description between --- lines at the top. type is one of: Overview, Concept, Playbook, Reference, Policy
+how-to/restore-backup.md: frontmatter has no type. Add a type line; type is one of: Overview, Concept, Playbook, Reference, Policy
+how-to/old-notes.md: frontmatter is not a YAML mapping (line 3: mapping values are not allowed here)
+how-to/purge-cache.md: frontmatter is missing description
+```
+
+A page with no frontmatter needs the whole block. A page with frontmatter but no `type` needs one line. A page whose YAML does not parse needs a syntax fix before anything else, and the specification requires frontmatter to parse as a YAML 1.2 mapping (OKF v0.3 §4). One generic "invalid frontmatter" message would send the writer looking in the wrong place. The checker's tests are named after these cases, so the tests double as the rule's specification; see [test names as specification](../checks/test-names-as-specification.md).
+
+Some Markdown files are not concepts and should stay that way: a `README.md`, an instructions file for an agent. The specification lets them sit in a bundle without a `type` (OKF v0.3 §3.2). We list them in an exclusion table with a reason for each, so the checker skips them on purpose rather than by accident; see [exclusions need reasons](../adopt/exclusions-need-reasons.md).
+
+## What it costs, and when not to do it
+
+The main cost is the descriptions. Every page needs a sentence that someone wrote after reading it, and when we moved about 360 existing pages, we wrote those sentences one page at a time. See [write descriptions by reading](write-descriptions-by-reading.md).
+
+This is a producer rule. Apply it to bundles you write. Do not apply it to bundles you read: a consumer MUST NOT reject a concept because an optional key is missing (OKF v0.3 §11). If your tool reads someone else's bundle, fall back to the file name when `title` is absent and to an empty description when `description` is absent.
+
+Skip the rule if nobody reads your index, or if a generator writes your pages and their metadata together from a source that already holds a title and summary. In both cases the extra keys add work without adding a reader.
+
+## How we know
+
+This is reasoned. We derived the rule from the specification's index format (OKF v0.3 §8) and enforced it with a check. We did not measure whether requiring descriptions changed how quickly people or agents found pages. In a related test, putting pages into the OKF shape did not change how many questions an LLM agent answered correctly; see [structure did not raise accuracy](../agents/structure-did-not-raise-accuracy.md). What the rule gave us is an index that every page appears in with a sentence that describes it.

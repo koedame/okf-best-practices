@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" role="img" aria-labelledby="t d">
+<title id="t">Index length: expected and counted</title>
+<desc id="d">Both estimated indexes passed the upper estimate of 190 lines within weeks, at about 220 and 230 lines, and the reference card index passed 1,000 lines.</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+</style>
+<rect width="720" height="352" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">Index length: expected and counted (lines)</text>
+
+<!-- expected range band: 150 to 190 lines; scale 0.4 px per line from x=200 -->
+<rect x="260" y="84" width="16" height="204" fill="#dbeafe"/>
+<line x1="276" y1="84" x2="276" y2="288" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text class="s" x="268" y="72" text-anchor="middle">Expected: 150 to 190</text>
+
+<!-- baseline -->
+<line x1="200" y1="84" x2="200" y2="288" stroke="#475569" stroke-width="1"/>
+
+<text x="24" y="114">How-to pages index</text>
+<rect x="200" y="100" width="88" height="24" rx="3" fill="#2563eb"/>
+<text class="v" x="298" y="117">≈220</text>
+
+<text x="24" y="182">Decision records index</text>
+<rect x="200" y="168" width="92" height="24" rx="3" fill="#2563eb"/>
+<text class="v" x="302" y="185">≈230</text>
+
+<text x="24" y="242">Reference cards index</text>
+<text class="s" x="24" y="262">(not estimated)</text>
+<rect x="200" y="236" width="400" height="24" rx="3" fill="#2563eb"/>
+<text class="v" x="610" y="253">≈1,000</text>
+
+<text class="s" x="24" y="318">Counted about two and a half weeks after the estimate.</text>
+<text class="s" x="24" y="338">Counts include headings and blank lines.</text>
+</svg>

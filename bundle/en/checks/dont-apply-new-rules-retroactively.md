@@ -1,0 +1,73 @@
+---
+type: Practice
+title: Apply a new rule to new pages, not to every page you already have
+description: When we required a "what we did not verify" section in decision records, the checker enforced it only on records that have the section and left older records alone. A new rule that fails every existing page turns one decision into a cleanup project, or into a rule nobody turns on.
+tags: [checks, rules, migration]
+x-okfbp-evidence: reasoned
+x-okfbp-okf-version: "0.3"
+---
+
+# Apply a new rule to new pages, not to every page you already have
+
+When you add a rule to your checker, scope it so it applies from now on. Pages written before the rule existed should not start failing because of it. Otherwise the first run of the new rule turns the whole bundle red, and you have to either rewrite history in one go or switch the rule off.
+
+## The situation
+
+We added a section to the template for decision records: "What we did not verify". Each concern the decision rests on gets one item, and each item must contain one of two pairs:
+
+- *how we checked it* and *what we found*, or
+- *why we are going ahead without checking* and *what would make us look again*.
+
+The checker enforces this. It fails an item that has neither pair, an item with only half of a pair, and an item that still contains the template's angle-bracket placeholder text copied without being filled in.
+
+At that point we had many decision records written before the section existed. None of them had it.
+
+## What we did
+
+The rule applies only where the section exists:
+
+```text
+check_unverified_section(record):
+    if record.path is the template:
+        return []                                  # the template is the example, not a record
+    section = find_heading(record, "What we did not verify")
+    if section is None:
+        return []                                  # written before the rule; not checked
+    problems = []
+    for item in items(section):
+        if has_placeholder(item):
+            problems.append("placeholder text left from the template")
+        elif not (has_pair(item, "checked", "found") or has_pair(item, "not checked because", "revisit when")):
+            problems.append("needs either how-checked + result, or why-not + revisit-when")
+    return problems
+```
+
+New records are created from the template, so they carry the section and are checked. Old records are not touched. The template itself is excluded, because it is full of placeholders on purpose.
+
+```text
+$ check-bundle decisions/
+decisions/move-backups-offsite.md: "What we did not verify", item 2:
+  needs either how-checked + result, or why-not + revisit-when
+decisions/adopt-queue.md: "What we did not verify", item 1:
+  placeholder text left from the template
+2 problems
+```
+
+## Why not apply it to everything
+
+- **The old records were not wrong when they were written.** They followed the template of their time. Failing them now reports a change in our rules as a defect in their content.
+- **Back-filling is not a quick edit.** Writing "what we did not verify" for an old decision means reconstructing what the authors knew then. Done in bulk, it produces guesses that look like records.
+- **A rule that fails everywhere tends to get switched off.** If the first run reports hundreds of problems, the easiest fix is to weaken the rule. Scoping it keeps it strict where it matters.
+
+If an old record is edited for another reason, the author may add the section, and from then on it is checked.
+
+## What it costs, and when not to do it
+
+- **The bundle is uneven.** Old and new records have different shapes, and a reader or tool has to handle both. Readers can tell from the presence of the section which kind they are looking at.
+- **"Scoped by presence" can be dodged.** A new record written without the template, and without the section, is not checked. If that matters, add a second rule that requires the section on records newer than the rule, using a date or a version key.
+
+Apply a rule retroactively when the old pages are actually harmful without it: a missing `type` that makes pages invisible to consumers ([OKF v0.3 §3.2](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)), a broken link, a secret. Those are defects, not style.
+
+## How we know
+
+This is a design decision, reasoned from what a retroactive rule would have required. We did not try the retroactive version and measure the result. The section itself, and why it is worth having, is covered in [Write down what you did not verify](../people/write-down-what-you-did-not-verify.md). The same approach to old content during adoption is in [Mixed bundles are valid](../adopt/mixed-bundles-are-valid.md).

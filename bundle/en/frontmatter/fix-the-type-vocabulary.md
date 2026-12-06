@@ -1,0 +1,67 @@
+---
+type: Practice
+title: Fix your type vocabulary in one small table
+description: The specification does not register type values, so a bundle drifts into near-synonyms unless you fix the list yourself. Keep the allowed types in one table, reject anything else with the table in the message, and change the table, the writing rules and the check in the same change.
+tags: [frontmatter, type, checks]
+x-okfbp-evidence: reasoned
+x-okfbp-okf-version: "0.3"
+---
+
+# Fix your type vocabulary in one small table
+
+Any string is a valid `type`, so nothing outside your bundle will stop `Playbook`, `Runbook` and `How-to` from meaning the same thing in three directories. We keep the allowed types in one table of about a dozen entries, and a check rejects anything else. This is a rule we set and enforce, not one we measured.
+
+## What the specification leaves open
+
+In the [specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md), `type` is a short string such as `Metric`, `Playbook` or `Reference`. "OKF does not register type values centrally. Consumers MUST accept unknown types" (OKF v0.3 §4.1). That is right for a format meant to cross organizations: a reader must not reject a bundle because its types are new. It also means the only place a vocabulary can be fixed is on the producer side, in your own bundle.
+
+## What we did
+
+The allowed types live in one configuration table. The writing rules for the bundle carry the same list with one line on when to use each type. A checker we wrote reads the table and rejects any page whose `type` is not in it.
+
+Here is the vocabulary this guide uses, as a table you can copy and adapt:
+
+| type | Use it for |
+|---|---|
+| Overview | An entry point that explains what a section or bundle is |
+| Concept | An idea or a part of the format, explained |
+| Practice | Something to do, with how we know it works |
+| Pitfall | Something that went wrong, and what we did about it |
+| Comparison | OKF next to another approach |
+| Playbook | Steps to follow in order |
+| Reference | Facts to look up: terms, keys, settings |
+| Policy | A rule this bundle follows |
+
+The checker reads the list from configuration:
+
+```json
+{
+  "types": ["Overview", "Concept", "Practice", "Pitfall", "Comparison", "Playbook", "Reference", "Policy"]
+}
+```
+
+When a page uses a type outside the list, the message carries the whole vocabulary and says where a new type would go, so the writer can pick an existing type or add one without searching:
+
+```text
+practices/retry-budgets.md: type `Best Practice` is not in the vocabulary (Overview, Concept, Practice, Pitfall, Comparison, Playbook, Reference, Policy). To add a type, add it to "types" in okf-types.json
+```
+
+Adding a type is one change that touches three places: the table, the line in the writing rules, and any check that depends on the type. Splitting them lets the rules describe a type the checker rejects, or the checker accept a type nobody has explained.
+
+Types also fall out of use. When a group of design pages moved to a different tool, their types stayed in the table so the remaining pages still pass, and the writing rules mark them as not for new pages.
+
+## One vocabulary per bundle
+
+Later we brought in a traceability tool that has its own fixed type names, such as `Requirement` and `Detailed Design`, and checks them against document identifiers. We expected its vocabulary and ours to collide in a shared bundle, so we kept its documents in a separate bundle with its own checker. Each bundle has one vocabulary and one tool that enforces it. A page never has to satisfy two lists.
+
+## What it costs, and when not to do it
+
+The cost is friction at the edge. A new kind of page means a short decision and a three-place change before the page can merge. That friction is the point: it forces the question "is this a new kind, or a Playbook with a different name?"
+
+Keep the restriction on the producer side only. A tool that reads other people's bundles must accept types it has never seen (OKF v0.3 §4.1, §11).
+
+A small bundle with one writer may not need the check. The value grows with the number of writers, and with readers such as agents that filter by `type`.
+
+## How we know
+
+This is reasoned. We set the table before most pages existed and have enforced it since. We did not run a bundle without it to compare how far types drift, and we have no count of rejected pages. The decision to keep the traceability tool in its own bundle was anticipated: we avoided the collision rather than paying for it.

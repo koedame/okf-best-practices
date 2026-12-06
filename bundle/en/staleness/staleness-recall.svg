@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="t d">
+<title id="t">Share of real fixes the history-based detector had flagged</title>
+<desc id="d">History alone flagged 54.2% of real fixes, and 89.1% once pages edited in the same commit as their dependency were set aside. Following links between pages added only 2.6 points, to 56.8%.</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+</style>
+<rect width="720" height="300" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">Share of real fixes the history-based detector had flagged</text>
+
+<!-- scale: 0 to 100% over x=24..624, 6 px per point -->
+<line x1="174" y1="252" x2="174" y2="257" stroke="#475569" stroke-width="1"/>
+<line x1="324" y1="252" x2="324" y2="257" stroke="#475569" stroke-width="1"/>
+<line x1="474" y1="252" x2="474" y2="257" stroke="#475569" stroke-width="1"/>
+<line x1="624" y1="252" x2="624" y2="257" stroke="#475569" stroke-width="1"/>
+
+<text x="24" y="74">All pairs (≈1,400)</text>
+<rect x="24" y="84" width="325.2" height="24" rx="3" fill="#2563eb"/>
+<text class="v" x="359" y="101">54.2%</text>
+
+<text x="24" y="140">All pairs, with links between pages followed</text>
+<rect x="24" y="150" width="340.8" height="24" rx="3" fill="#94a3b8"/>
+<text class="v" x="375" y="167">56.8%</text>
+<text class="s" x="428" y="167">+2.6 points</text>
+
+<text x="24" y="206">Pairs without a same-commit page edit (≈850)</text>
+<rect x="24" y="216" width="534.6" height="24" rx="3" fill="#2563eb"/>
+<text class="v" x="568" y="233">89.1%</text>
+
+<line x1="24" y1="252" x2="624" y2="252" stroke="#475569" stroke-width="1"/>
+<text class="s" x="24" y="272" text-anchor="middle">0%</text>
+<text class="s" x="174" y="272" text-anchor="middle">25%</text>
+<text class="s" x="324" y="272" text-anchor="middle">50%</text>
+<text class="s" x="474" y="272" text-anchor="middle">75%</text>
+<text class="s" x="624" y="272" text-anchor="middle">100%</text>
+</svg>

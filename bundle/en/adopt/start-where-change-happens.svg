@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 408" role="img" aria-labelledby="t d">
+<title id="t">Three ways to cover a codebase</title>
+<desc id="d">Strict tracking applies only where code is changing: detailed documents there raise a warning or block. The other code, about 720 files, gets one coarse overview per feature whose drift is only listed, and records that do not follow code are not tracked against it at all.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker></defs>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
+.ti{font-size:16px;font-weight:600}
+.b{font-weight:600}
+.m{fill:#475569}
+.ar{stroke:#475569;stroke-width:1.5;fill:none}
+</style>
+<rect x="0" y="0" width="720" height="408" rx="12" fill="#f8fafc"/>
+<text class="ti" x="24" y="30">Three ways to cover a codebase</text>
+<text class="m" x="48" y="66">Scope</text>
+<text class="m" x="288" y="66">Documents</text>
+<text class="m" x="512" y="66">When linked code changes</text>
+<rect x="16" y="84" width="688" height="196" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+<text class="b m" x="32" y="106">Codebase, about 730 files</text>
+<rect x="32" y="124" width="208" height="62" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text class="b" x="48" y="155">Area under change</text>
+<rect x="272" y="124" width="192" height="62" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text class="" x="288" y="155">Detailed documents</text>
+<rect x="496" y="124" width="192" height="62" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text class="" x="512" y="155">Warning or block</text>
+<line class="ar" x1="243" y1="155" x2="269" y2="155" marker-end="url(#ah)"/>
+<line class="ar" x1="467" y1="155" x2="493" y2="155" marker-end="url(#ah)"/>
+<rect x="32" y="202" width="208" height="62" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="b" x="48" y="221">All other code</text>
+<text class="m" x="48" y="245">≈720 files</text>
+<rect x="272" y="202" width="192" height="62" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="" x="288" y="221">Coarse overview</text>
+<text class="m" x="288" y="245">one per feature</text>
+<rect x="496" y="202" width="192" height="62" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="" x="512" y="233">Listed as information</text>
+<line class="ar" x1="243" y1="233" x2="269" y2="233" marker-end="url(#ah)"/>
+<line class="ar" x1="467" y1="233" x2="493" y2="233" marker-end="url(#ah)"/>
+<rect x="32" y="300" width="208" height="62" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="b" x="48" y="319">Records that do</text>
+<text class="b" x="48" y="343">not follow code</text>
+<rect x="272" y="300" width="192" height="62" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="" x="288" y="331">Ordinary bundles</text>
+<rect x="496" y="300" width="192" height="62" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="" x="512" y="331">Not linked to code</text>
+<line class="ar" x1="243" y1="331" x2="269" y2="331" marker-end="url(#ah)"/>
+<line class="ar" x1="467" y1="331" x2="493" y2="331" marker-end="url(#ah)"/>
+<text class="m" x="32" y="384">Decision records, how-to pages, research notes, project material</text>
+</svg>
