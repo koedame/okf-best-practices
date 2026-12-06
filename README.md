@@ -15,6 +15,7 @@ normative source; where this guide and the specification disagree, the specifica
 | Path | Contents |
 |---|---|
 | `bundle/` | The guide itself, kept as an OKF bundle (Markdown with YAML frontmatter). `bundle/en/` is the source; `ja`, `zh-hans`, `es` and `ko` are translations that mirror its paths. |
+| `site/` | The static website ([Astro](https://astro.build) with [Basecoat UI](https://basecoatui.com)). It reads `bundle/` in place and builds one page per Markdown file in each language, plus the Markdown sources, `llms.txt`, `sitemap.xml`, `robots.txt`, `/.well-known/security.txt` and archives of each language. |
 | `tools/` | `check-bundle` validates the bundle; `stamp-translation` records which English version a translation was written against. |
 | `.github/` | Workflows (bundle checks, dependency audit, CodeQL) and Dependabot settings. |
 
@@ -37,6 +38,30 @@ warnings; add `--strict-translations` to make them errors, or `--json` for machi
 
 After you update a translation to match the English page, record that with
 `./stamp-translation ../bundle/ja/start/what-is-okf.md`. It rewrites only the `x-okfbp-source-sha256` line.
+
+## Working on the site
+
+Requires Node.js 22.12 or newer. Nothing is loaded from outside the site: no CDN, no web fonts, no analytics.
+
+```sh
+cd site
+npm ci
+npm run build                      # writes site/dist
+npm test                           # unit tests of the URL and table-of-contents helpers
+npx playwright install chromium    # once
+npm run test:pages                 # opens every built page in Chromium (needs a build first)
+npm run screenshots                # writes site/screenshots
+```
+
+`npm run test:pages` serves `dist/` with the rules from `site/public/_headers` and checks every page for console
+errors, Content-Security-Policy violations, requests to other hosts, the head elements, unique titles and
+descriptions, reciprocal `hreflang` links, working internal links, a real 404 status, keyboard access and
+axe-core (WCAG 2.2 AA) in both light and dark themes.
+
+The production address is set in one place, `site/site.config.mjs`, together with the list of languages.
+URLs: English pages have no prefix (`/start/what-is-okf/`), the other languages live under `/<language>/`.
+A language that lacks a page shows the English one with a notice; a translation whose English original changed
+shows a notice linking to the English page.
 
 ### Frontmatter
 

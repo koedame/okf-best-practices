@@ -1,0 +1,76 @@
+---
+import { render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import Base from '../layouts/Base.astro';
+import { getLogPage, getNav, getPages } from '../lib/bundle';
+import { DEFAULT_LANGUAGE, LANGUAGES } from '../../site.config.mjs';
+import { absoluteUrl, pageUrl } from '../lib/urls.js';
+import { evidenceLabel, typeLabel, ui } from '../i18n.js';
+
+export const getStaticPaths = (async () => {
+  const pages = await getPages();
+  return pages.map((page) => ({
+    params: { path: page.url.replace(/^\/|\/$/g, '') || undefined },
+    props: { page },
+  }));
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const { Content } = await render(page.entry);
+const t = ui(page.lang);
+const nav = await getNav(page.lang);
+const log = page.path === 'log' ? undefined : await getLogPage(page.lang);
+const home = (await getPages()).find((p) => p.lang === page.lang && p.path === 'index');
+const siteName = home?.entry.data.title as string;
+
+const languageLinks = LANGUAGES.map((l) => ({ ...l, href: pageUrl(l.dir, page.path) }));
+const alternates = page.untranslated
+  ? []
+  : [
+      ...page.translatedLangs.map((dir) => ({
+        hreflang: LANGUAGES.find((l) => l.dir === dir)!.htmlLang,
+        href: absoluteUrl(pageUrl(dir, page.path)),
+      })),
+      { hreflang: 'x-default', href: absoluteUrl(pageUrl(DEFAULT_LANGUAGE, page.path)) },
+    ];
+const englishUrl = pageUrl(DEFAULT_LANGUAGE, page.path);
+---
+<Base
+  lang={page.lang}
+  title={page.title}
+  description={page.description}
+  canonical={page.canonicalUrl}
+  homeUrl={pageUrl(page.lang, 'index')}
+  siteName={siteName}
+  alternates={alternates}
+  markdownHref={page.markdownUrl}
+  ogType={page.path === 'index' ? 'website' : 'article'}
+  nav={nav}
+  currentUrl={page.url}
+  languageLinks={languageLinks}
+  logUrl={log?.url}
+  logTitle={log?.shortTitle}
+  noindex={page.untranslated}
+>
+  {(page.type || page.evidence) && (
+    <p class="mb-4 flex flex-wrap gap-2">
+      {page.type && <span class="badge" data-variant="secondary">{typeLabel(page.lang, page.type)}</span>}
+      {page.evidence && <span class="badge" data-variant="outline">{evidenceLabel(page.lang, page.evidence)}</span>}
+    </p>
+  )}
+  {page.stale && (
+    <div class="alert mb-6" role="note">
+      <h2>{t.staleTitle}</h2>
+      <section><p>{t.staleBody} <a href={englishUrl} hreflang="en">{t.readEnglish}</a></p></section>
+    </div>
+  )}
+  {page.untranslated && (
+    <div class="alert mb-6" role="note">
+      <h2>{t.untranslatedTitle}</h2>
+      <section><p>{t.untranslatedBody}</p></section>
+    </div>
+  )}
+  <article class="prose" lang={LANGUAGES.find((l) => l.dir === page.contentLang)?.htmlLang}>
+    <Content />
+  </article>
+</Base>

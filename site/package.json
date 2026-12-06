@@ -1,0 +1,29 @@
+{
+  "name": "okfbp-site",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/make-archives.mjs",
+    "preview": "astro preview",
+    "test": "node --test \"test/unit/*.test.js\"",
+    "test:pages": "playwright test --project=checks",
+    "screenshots": "playwright test --project=screenshots"
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "^0.4.10",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "basecoat-css": "^1.3.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2"
+  }
+}

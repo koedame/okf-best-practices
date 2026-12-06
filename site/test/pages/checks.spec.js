@@ -1,0 +1,229 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { builtPages } from './pages.js';
+
+const PAGES = builtPages();
+const ORIGIN = 'http://127.0.0.1:4173';
+const HTML_LANGS = ['en', 'ja', 'zh-Hans', 'es', 'ko'];
+
+/** Opens a page and records everything that should never happen on it. */
+async function open(page, url) {
+  const problems = { console: [], csp: [], external: [] };
+  page.on('console', (message) => { if (message.type() === 'error') problems.console.push(message.text()); });
+  page.on('pageerror', (error) => problems.console.push(error.message));
+  page.on('request', (request) => {
+    const { protocol, origin } = new URL(request.url());
+    if (protocol !== 'data:' && protocol !== 'blob:' && origin !== ORIGIN) problems.external.push(request.url());
+  });
+  await page.addInitScript(() => {
+    window.__csp = [];
+    document.addEventListener('securitypolicyviolation', (event) => {
+      window.__csp.push(`${event.violatedDirective} ${event.blockedURI}`);
+    });
+  });
+  const response = await page.goto(url, { waitUntil: 'networkidle' });
+  problems.csp = await page.evaluate(() => window.__csp);
+  return { response, problems };
+}
+
+test.describe('every page', () => {
+  test('when the site is built, it has pages to check', () => {
+    expect(PAGES.length).toBeGreaterThan(10);
+  });
+
+  for (const url of PAGES) {
+    test(`when ${url} is opened, it loads without console errors, CSP violations or outside requests`, async ({ page }) => {
+      const { response, problems } = await open(page, url);
+      expect(response.status()).toBe(200);
+      expect(problems).toEqual({ console: [], csp: [], external: [] });
+    });
+
+    test(`when ${url} is opened, it has the head elements a page needs`, async ({ page }) => {
+      await open(page, url);
+      const head = await page.evaluate(() => {
+        const meta = (selector) => document.querySelector(selector)?.getAttribute('content');
+        const link = (selector) => document.querySelector(selector)?.getAttribute('href');
+        return {
+          lang: document.documentElement.lang,
+          charset: document.characterSet,
+          viewport: meta('meta[name=viewport]'),
+          title: document.title,
+          description: meta('meta[name=description]'),
+          canonical: link('link[rel=canonical]'),
+          ogTitle: meta('meta[property="og:title"]'),
+          ogDescription: meta('meta[property="og:description"]'),
+          ogUrl: meta('meta[property="og:url"]'),
+          ogImage: meta('meta[property="og:image"]'),
+          twitterCard: meta('meta[name="twitter:card"]'),
+          markdown: link('link[rel=alternate][type="text/markdown"]'),
+          h1: document.querySelectorAll('h1').length,
+          main: document.querySelectorAll('main').length,
+        };
+      });
+      expect(HTML_LANGS).toContain(head.lang);
+      expect(head.charset).toBe('UTF-8');
+      expect(head.viewport).toContain('width=device-width');
+      expect(head.title.length).toBeGreaterThan(3);
+      expect(head.description.length).toBeGreaterThan(10);
+      expect(head.canonical).toMatch(/^https:\/\/okf-bestpractice\.koeda\.me\//);
+      expect(head.ogTitle).toBe(head.title);
+      expect(head.ogDescription).toBe(head.description);
+      expect(head.ogUrl).toBe(head.canonical);
+      expect(head.ogImage).toMatch(/\/og\.png$/);
+      expect(head.twitterCard).toBe('summary_large_image');
+      expect(head.markdown).toMatch(/\.md$/);
+      expect(head.h1).toBe(1);
+      expect(head.main).toBe(1);
+    });
+
+    for (const scheme of ['light', 'dark']) {
+      test(`when ${url} is shown in the ${scheme} theme, axe finds no WCAG 2.2 AA violation`, async ({ page }) => {
+        await page.emulateMedia({ colorScheme: scheme });
+        await open(page, url);
+        expect(await page.evaluate(() => document.documentElement.classList.contains('dark'))).toBe(scheme === 'dark');
+        const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+        expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+      });
+    }
+  }
+});
+
+test.describe('the whole site', () => {
+  test('when all pages are compared, titles and descriptions are unique and hreflang alternates point back at each other', async ({ page }) => {
+    const seen = [];
+    for (const url of PAGES) {
+      await page.goto(url);
+      seen.push(await page.evaluate(() => ({
+        url: location.pathname,
+        title: document.title,
+        description: document.querySelector('meta[name=description]').content,
+        canonical: document.querySelector('link[rel=canonical]').href,
+        alternates: [...document.querySelectorAll('link[rel=alternate][hreflang]')].map((l) => [l.hreflang, new URL(l.href).pathname]),
+      })));
+    }
+    const duplicates = (key) => {
+      const counts = new Map();
+      for (const p of seen) counts.set(p[key], [...(counts.get(p[key]) ?? []), p.url]);
+      return [...counts].filter(([, urls]) => urls.length > 1).map(([value, urls]) => `${key} "${value}" on ${urls.join(', ')}`);
+    };
+    expect([...duplicates('title'), ...duplicates('description')]).toEqual([]);
+
+    const byUrl = new Map(seen.map((p) => [p.url, p]));
+    const broken = [];
+    for (const p of seen) {
+      if (p.alternates.length === 0) continue;
+      const own = p.alternates.find(([, path]) => path === p.url);
+      if (!own) broken.push(`${p.url} does not list itself`);
+      if (!p.alternates.some(([lang]) => lang === 'x-default')) broken.push(`${p.url} has no x-default`);
+      for (const [lang, path] of p.alternates) {
+        const target = byUrl.get(path);
+        if (!target) { broken.push(`${p.url} -> ${lang} ${path} does not exist`); continue; }
+        const back = target.alternates.map(([l, pth]) => `${l} ${pth}`).sort().join('|');
+        const mine = p.alternates.map(([l, pth]) => `${l} ${pth}`).sort().join('|');
+        if (back !== mine) broken.push(`${p.url} and ${path} list different alternates`);
+      }
+    }
+    expect(broken).toEqual([]);
+  });
+
+  test('when every internal link on every page is followed, none is a 404', async ({ page, request }) => {
+    const links = new Set();
+    for (const url of PAGES) {
+      await page.goto(url);
+      const hrefs = await page.evaluate(() => [...document.querySelectorAll('a[href]')]
+        .map((a) => a.href).filter((href) => href.startsWith(location.origin)));
+      hrefs.forEach((href) => links.add(href.split('#')[0]));
+    }
+    const failures = [];
+    for (const link of links) {
+      const response = await request.get(link);
+      if (response.status() !== 200) failures.push(`${link} -> ${response.status()}`);
+    }
+    expect(failures).toEqual([]);
+    expect(links.size).toBeGreaterThan(10);
+  });
+
+  test('when a URL that does not exist is requested, it answers 404 with a readable page', async ({ page }) => {
+    const response = await page.goto('/this/page/does-not-exist/');
+    expect(response.status()).toBe(404);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
+    await expect(page.getByRole('link', { name: 'Go to the start page' })).toBeVisible();
+  });
+
+  test('when the files meant for machines are requested, they exist with the right type', async ({ request }) => {
+    const expectations = [
+      ['/robots.txt', /text\/plain/, /Content-Signal: search=yes, ai-input=yes, ai-train=yes[\s\S]*Allow: \/[\s\S]*Sitemap: https:\/\/okf-bestpractice\.koeda\.me\/sitemap\.xml/],
+      ['/llms.txt', /text\/plain/, /^# OKF Best Practice\n\n> /],
+      ['/sitemap.xml', /xml/, /<urlset/],
+      ['/.well-known/security.txt', /text\/plain/, /Contact: https:\/\/github\.com\/koedame\/okf-bestpractice\/security\/advisories\/new[\s\S]*Expires: 2027-11-30T00:00:00\.000Z/],
+      ['/start/what-is-okf.md', /text\/markdown; charset=utf-8/, /^---\ntype: Overview\n/],
+      ['/ja/start/what-is-okf.md', /text\/markdown/, /x-okfbp-translation-of: \/start\/what-is-okf\.md/],
+      ['/index.md', /text\/markdown/, /okf_version: "0\.3"/],
+      ['/bundle/okf-bestpractice-en.tar.gz', /gzip/, null],
+    ];
+    for (const [path, type, body] of expectations) {
+      const response = await request.get(path);
+      expect(response.status(), path).toBe(200);
+      expect(response.headers()['content-type'], path).toMatch(type);
+      if (body) expect(await response.text(), path).toMatch(body);
+    }
+  });
+
+  test('when a page is requested, the security headers are set', async ({ request }) => {
+    const headers = (await request.get('/')).headers();
+    expect(headers['content-security-policy']).toMatch(/^default-src 'none'/);
+    expect(headers['content-security-policy']).not.toMatch(/script-src[^;]*'unsafe-inline'/);
+    expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
+    expect(headers['strict-transport-security']).toBe('max-age=15552000');
+    expect(headers['x-content-type-options']).toBe('nosniff');
+    expect(headers['referrer-policy']).toBe('no-referrer');
+    expect(headers['permissions-policy']).toBeTruthy();
+  });
+
+  test('when only the keyboard is used, the language links, the contents and the theme button can be reached', async ({ page }) => {
+    await page.goto('/start/what-is-okf/');
+    const reached = new Set();
+    for (let i = 0; i < 20; i += 1) {
+      await page.keyboard.press('Tab');
+      reached.add(await page.evaluate(() => {
+        const el = document.activeElement;
+        return el.matches('[data-theme-toggle]') ? 'theme' : `${el.tagName} ${el.getAttribute('hreflang') ?? ''} ${el.closest('nav')?.getAttribute('aria-label') ?? ''} ${el.textContent.trim()}`;
+      }));
+    }
+    const all = [...reached].join('\n');
+    expect(all).toContain('theme');
+    for (const lang of HTML_LANGS) expect(all).toContain(`A ${lang} Language`);
+    expect(all).toMatch(/A\s+Contents What is OKF\?/);
+    // Pressing Enter on a language link switches language.
+    await page.goto('/start/what-is-okf/');
+    await page.locator('a[hreflang=ja]').focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/ja\/start\/what-is-okf\/$/);
+  });
+
+  test('when the theme button is pressed, the theme changes and is kept on the next page', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('/');
+    const toggle = page.locator('[data-theme-toggle]');
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await toggle.click();
+    await expect(page.locator('html')).toHaveClass(/dark/);
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await page.goto('/start/what-is-okf/');
+    await expect(page.locator('html')).toHaveClass(/dark/);
+  });
+
+  test('when a translated page is opened, the page and its text are marked with that language', async ({ page }) => {
+    await page.goto('/ja/start/what-is-okf/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+    await expect(page.locator('article')).toHaveAttribute('lang', 'ja');
+    await expect(page.locator('nav[aria-label="言語"]')).toBeVisible();
+  });
+
+  test('when a link in a page points at another bundle page, it leads to the page URL of the same language', async ({ page }) => {
+    await page.goto('/ja/');
+    await expect(page.locator('article a[href="/ja/start/what-is-okf/"]')).toHaveCount(1);
+    await page.goto('/');
+    await expect(page.locator('article a[href="/start/what-is-okf/"]')).toHaveCount(1);
+  });
+});

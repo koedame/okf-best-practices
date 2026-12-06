@@ -31,3 +31,6 @@ jobs:
       - name: Audit tools/package-lock.json
         run: npm audit --package-lock-only --audit-level=high
         working-directory: tools
+      - name: Audit site/package-lock.json
+        run: npm audit --package-lock-only --audit-level=high
+        working-directory: site
