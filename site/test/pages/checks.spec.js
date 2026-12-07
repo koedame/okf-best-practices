@@ -1,6 +1,10 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, relative, resolve } from 'node:path';
 import { builtPages, pageFacts, representativePages } from './pages.js';
+import { parseFrontmatter } from '../../../tools/lib/frontmatter.js';
+import { PURPOSES, PURPOSE_OF_TYPE } from '../../../tools/lib/diataxis.js';
 
 const PAGES = builtPages();
 const ORIGIN = 'http://127.0.0.1:4173';
@@ -102,6 +106,52 @@ test.describe('pages that show every part', () => {
       });
     }
   }
+});
+
+const DIST = resolve(import.meta.dirname, '../../dist');
+const BUNDLE = resolve(import.meta.dirname, '../../../bundle');
+const LANGUAGE_DIRS = ['en', 'ja', 'zh-hans', 'es', 'ko'];
+
+/** The URL of every page of a language whose type serves the purpose, read from the Markdown files themselves. */
+function pagesOfPurpose(lang, purpose) {
+  const urls = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) { walk(full); continue; }
+      if (!entry.name.endsWith('.md')) continue;
+      const type = parseFrontmatter(readFileSync(full, 'utf8'))?.data?.type;
+      if (PURPOSE_OF_TYPE[type] !== purpose) continue;
+      const path = relative(join(BUNDLE, lang), full).replace(/\.md$/, '').split('\\').join('/');
+      urls.push(`${lang === 'en' ? '' : `/${lang}`}/${path}/`);
+    }
+  };
+  walk(join(BUNDLE, lang));
+  return urls.sort();
+}
+
+test.describe('the by-purpose lists', () => {
+  for (const lang of LANGUAGE_DIRS) {
+    for (const purpose of PURPOSES) {
+      const url = `${lang === 'en' ? '' : `/${lang}`}/by-purpose/${purpose}/`;
+      test(`when ${url} is read, it links every page of that purpose in that language and no other page`, () => {
+        const expected = pagesOfPurpose(lang, purpose);
+        expect(expected.length).toBeGreaterThan(0);
+        const typed = new Set(PURPOSES.flatMap((p) => pagesOfPurpose(lang, p)));
+        // Only the main area: the footer links the privacy and third-party notices pages, which have types too.
+        const main = readFileSync(join(DIST, url, 'index.html'), 'utf8').split('<main')[1].split('</main>')[0];
+        const listed = [...new Set([...main.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map((m) => m[1]).filter((href) => typed.has(href)))].sort();
+        expect(listed).toEqual(expected);
+      });
+    }
+  }
+
+  test('when the home page of each language is read, it links the four lists', () => {
+    for (const lang of LANGUAGE_DIRS) {
+      const home = pageFacts(lang === 'en' ? '/' : `/${lang}/`);
+      for (const purpose of PURPOSES) expect(home.links).toContain(`${lang === 'en' ? '' : `/${lang}`}/by-purpose/${purpose}/`);
+    }
+  });
 });
 
 test.describe('the whole site', () => {

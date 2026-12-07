@@ -1,5 +1,6 @@
 # Log
 
+- 2026-12-08: Added lists of the pages by what the reader came to do (tutorials, how-to guides, reference, explanation), chosen by each page's type, and said in the tone-of-voice page how a type gets its purpose.
 - 2026-12-07: Said on the agent page that neither the MCP endpoint nor the skill checks a bundle and no checker is shipped, and wrote down what a checker of your own should do.
 - 2026-12-07: Added a page on what goes in frontmatter and what stays in the body, with counts from tool-maintained and hand-written bundles, and a page on grouping recheck requests by the upstream change.
 - 2026-12-07: Added three pages for readers deciding whether to adopt: what our traceability tool does with each part of the specification, answers to five worries before adopting, and a comparison with the LLM Wiki pattern.

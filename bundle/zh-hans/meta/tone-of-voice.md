@@ -5,7 +5,7 @@ description: 本指南的写作约定：为谁而写，文风的五个特点，�
 tags: [meta, writing]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/tone-of-voice.md
-x-okfbp-source-sha256: "1c50e8311021ed8ab0ad471dcc2b272ace3fcb51df83ea4372cfec9d3e77fd17"
+x-okfbp-source-sha256: "7b9337fcda7c6ce3f407f5a27ea21f268da3768d0d7972f58c2a7cebc2931b7b"
 ---
 
 # 语气与措辞
@@ -84,6 +84,10 @@ RAG、wiki、纯 Markdown、纯 YAML 和知识图谱，各自都解决了实实�
 要讲结构或流程时用示意图，要讲数字怎样变化时用图表。图里的信息，必须是文字没法同样快地讲清楚的；只起装饰作用的图要删掉。每张图都要配替代文字，替代文字写图的结论，不描述图长什么样。
 
 标题写成能说明本节结论的句子或名词短语：写“链接不是依赖”，而不是“关于链接”。
+
+## 页面服务的阅读目的
+
+网站还按读者的来意列出页面，分成 [Diátaxis](https://diataxis.fr/) 的四种目的：教程（边做边学）、操作指南（完成一项任务）、参考（查证）和说明（弄清原因）。目的不是逐页挑选的，而是由 `type` 决定：`Playbook` 属于教程，`Practice` 属于操作指南，`Reference` 和 `Policy` 属于参考，`Concept`、`Pitfall`、`Comparison` 和 `Overview` 属于说明。这张对应表放在 `tools/lib/diataxis.js`，`check-bundle` 会拒绝表中没有的 `type`。新增 `type` 时，先想读者打开这类页面想要什么：从零带到一个结果、把一件事做完、核对一条规定，还是了解原因，再把这个 `type` 放到对应的目的之下。只有确实发现某个 `type` 下有页面明显服务于两种目的时，才给单个页面指定不同的目的。
 
 ## 翻译时
 

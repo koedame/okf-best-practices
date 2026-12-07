@@ -1,0 +1,12 @@
+---
+import PurposePage from '../../../components/PurposePage.astro';
+import { DEFAULT_LANGUAGE, LANGUAGES } from '../../../../site.config.mjs';
+import { PURPOSES } from '../../../lib/purposes';
+
+export const getStaticPaths = () =>
+  LANGUAGES.filter((l: { dir: string }) => l.dir !== DEFAULT_LANGUAGE).flatMap((l: { dir: string }) =>
+    PURPOSES.map((purpose: string) => ({ params: { lang: l.dir, purpose } })),
+  );
+const { lang, purpose } = Astro.params;
+---
+<PurposePage lang={lang!} purpose={purpose as any} />
