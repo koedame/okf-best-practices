@@ -38,7 +38,7 @@ const unescape = (value) => value.replace(/&quot;/g, '"').replace(/&#39;/g, "'")
 /** The page names a page shows in its sidebar, its breadcrumb and its previous and next links. */
 function pageNames(html) {
   const inside = (open, close) => html.slice(html.indexOf(open) + open.length).split(close)[0];
-  const texts = (part, pattern) => [...part.matchAll(pattern)].map((m) => unescape(m[1].replace(/<[^>]*>/g, '').trim()));
+  const texts = (part, pattern) => [...part.matchAll(pattern)].map((m) => unescape(m[1].trim()));
   const hasPart = (open) => html.includes(open);
   const sidebar = hasPart('id="site-nav"') ? inside('id="site-nav"', '</nav>') : '';
   const breadcrumb = hasPart('class="breadcrumb') ? inside('class="breadcrumb', '</nav>') : '';
