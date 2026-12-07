@@ -3,10 +3,11 @@ type: Pitfall
 title: Aproximadamente una cuarta parte de nuestro registro de cambios decía que no había cambiado nada
 description: Aproximadamente una cuarta parte de las entradas de nuestro registro de cambios de estructura anotaba una renovación de la huella digital sin cambio de contenido, y 20 líneas estaban por encima del primer encabezado de fecha, donde ninguna comprobación miraba. El historial del control de versiones tenía el mismo ruido a mayor escala; en unos 20 bundles de proyecto, entre el 58 % y el 96 % de los commits eran actualizaciones automáticas de la herramienta.
 tags: [log, fingerprints, checks]
+x-okfbp-nav-title: "Ruido en el registro de cambios"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/log-noise.md
-x-okfbp-source-sha256: "4fbb3be670fef67bc89a681b253df134d11e18586aefc7027f3e00ccf0a1a1e2"
+x-okfbp-source-sha256: "a719572d633fd1b0041a9aafb78a1e059cd54991ce2ef7f71d3ee94dde9dd6cd"
 ---
 
 # Aproximadamente una cuarta parte de nuestro registro de cambios decía que no había cambiado nada

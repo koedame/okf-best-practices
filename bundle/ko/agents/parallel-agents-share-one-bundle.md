@@ -3,10 +3,11 @@ type: Pitfall
 title: 한 작업 사본에서 병렬로 일하는 에이전트는 같은 핑거프린트를 두고 다툽니다
 description: 여러 에이전트가 같은 체크아웃에서 일하면 frontmatter에 저장한 핑거프린트가 공유 상태가 되고, 동시에 진행되는 변경마다 그 값을 다시 씁니다. 개략적인 설계 문서에서는 변경의 59%가 핑거프린트만 다시 썼습니다. 개략적인 문서에는 재확인용 핑거프린트를 두지 말고, 병렬 작성자 때문에 실제로 생긴 파일 번호 중복은 검사 도구가 잡게 하세요.
 tags: [agents, concurrency, fingerprints]
+x-okfbp-nav-title: "병렬 에이전트와 번들"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/parallel-agents-share-one-bundle.md
-x-okfbp-source-sha256: "77a764264674e47ce118a79b9144a7074e25cbebda480e6e1ea689a46b7ae042"
+x-okfbp-source-sha256: "af493c7bb67fddbbe96d11bd7fc5088f64bc753c909754f6598a25f76cf44b01"
 ---
 
 # 한 작업 사본에서 병렬로 일하는 에이전트는 같은 핑거프린트를 두고 다툽니다

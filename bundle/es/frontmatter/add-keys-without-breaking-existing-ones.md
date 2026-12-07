@@ -3,10 +3,11 @@ type: Practice
 title: Añadir las claves de OKF sobre el frontmatter que ya existe
 description: Cuando una herramienta ya lee el frontmatter de las páginas, se añaden type, title y description al principio y se deja cada clave existente tal como está. Se aceptan los avisos del validador que eso produce, y solo se renombra una clave cuando choca con una que define la especificación.
 tags: [frontmatter, migration, extensions]
+x-okfbp-nav-title: "Añadir claves al frontmatter existente"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/add-keys-without-breaking-existing-ones.md
-x-okfbp-source-sha256: "f9be9a6be40e59a6d17b268e44aabc43662aff5919270b4031aa5f422ab4fb94"
+x-okfbp-source-sha256: "a3413dfd7464b1bf789a9600798b859bb5b362f049e93e8a0cd4908f5df0fb55"
 ---
 
 # Añadir las claves de OKF sobre el frontmatter que ya existe

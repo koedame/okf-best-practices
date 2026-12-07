@@ -3,6 +3,7 @@ type: Practice
 title: Take a new tool version only if it passes on your own bundle
 description: A documentation tool we depend on sometimes ships several versions in a day. An automated job installs a new version only after the tool's own tests pass and its checker reports no new errors on our main bundle, so a small bundle outside that check took 106 upgrades while carrying an error.
 tags: [versions, tools, automation]
+x-okfbp-nav-title: "Gate upgrades on your own bundle"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 ---

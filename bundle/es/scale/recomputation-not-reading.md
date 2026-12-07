@@ -3,10 +3,11 @@ type: Pitfall
 title: La lentitud venía de recalcular, no de leer archivos
 description: En un bundle de unos 1300 documentos, leer todos los archivos suponía alrededor del 1 % de una ejecución de lint lenta; el resto eran resultados recalculados en cada llamada. Conviene guardar los resultados en caché y acotar el recorrido antes de pasar el bundle a una base de datos o reescribir la herramienta.
 tags: [scale, performance, tooling]
+x-okfbp-nav-title: "Lentitud por recalcular"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /scale/recomputation-not-reading.md
-x-okfbp-source-sha256: "fdc5283e89ae4a0f4fd4f3cd1c3663a4b7315f07fed6fbee39a3a9a7a4e44ecf"
+x-okfbp-source-sha256: "009efd6fe63153cb84bcd1d555405e4254305676a4b6a40950084f8ace1c4fd5"
 ---
 
 # La lentitud venía de recalcular, no de leer archivos

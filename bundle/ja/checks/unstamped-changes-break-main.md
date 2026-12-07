@@ -3,10 +3,11 @@ type: Pitfall
 title: スタンプを更新しない変更で、main ブランチが 2 時間 39 分赤くなった
 description: 2 つのコミットが設定ファイルを変えたのに、そのファイルを説明するページのハッシュを記録し直さなかったため、全体のテストが 2 時間 39 分失敗し続けました。どのテストも調べていないバンドルでは、同じ抜けがあっても、何日も何も赤くなりませんでした。リベースのあと、main に push するステップで陳腐化チェックを動かし、その変更で触ったファイルについての行があるときだけ止めます。
 tags: [checks, ci, staleness, incident]
+x-okfbp-nav-title: "スタンプ更新漏れ"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/unstamped-changes-break-main.md
-x-okfbp-source-sha256: "00fcb70c62e3696b599eb8660937f81ec3df754021353ba01970bf1f79e7dc26"
+x-okfbp-source-sha256: "a7ae252bf689a41a15678686703d3837959f82065b4ae276d9526fb8c75f6d04"
 ---
 
 # スタンプを更新しない変更で、main ブランチが 2 時間 39 分赤くなった

@@ -3,10 +3,11 @@ type: Pitfall
 title: コピーできるものから埋めたバンドルは、作った日のまま止まった
 description: 12 の小さなバンドルをチケットと Wiki のページから一度に書いたところ、そのまま止まりました。そのうち 6 つでは、41 の文書すべてが 11 時間以内に作られ、続く 7.5 日間に 1 つも足されませんでした。そのあいだにコードは先へ進み、コードから遅れた文書も出ました。
 tags: [adoption, migration, staleness]
+x-okfbp-nav-title: "作成時のまま止まったバンドル"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/bundles-that-froze-on-day-one.md
-x-okfbp-source-sha256: "946008e678cccc34083498b149f15091a890ef7082a76ff81ded66ea92d0dd31"
+x-okfbp-source-sha256: "265516588d22aa6399a119dd94c6b0d6c4997f1ef03de9cd948435c23bd1f468"
 ---
 
 # コピーできるものから埋めたバンドルは、作った日のまま止まった

@@ -3,10 +3,11 @@ type: Practice
 title: "Nombrar cada prueba del checker «cuando X, Y» convierte los nombres en la especificación"
 description: "Nombramos cada prueba de nuestro checker de bundles como una condición y un comportamiento esperado. Sus nombres de prueba, unos 75, se leen como el reglamento del checker, y quien revisa puede ver qué comportamiento afecta un cambio sin leer el cuerpo de las pruebas."
 tags: [checks, testing, documentation]
+x-okfbp-nav-title: "Nombres de prueba como especificación"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/test-names-as-specification.md
-x-okfbp-source-sha256: "b3f9b53e6552df529372f9f25a1f40fa9943d942861dc80e6f815fc4b9f3d776"
+x-okfbp-source-sha256: "91119fb422c17ce45e9fed7674a22cdcab783e7f1124ca6b9b98204082e48b82"
 ---
 
 # Nombrar cada prueba del checker «cuando X, Y» convierte los nombres en la especificación

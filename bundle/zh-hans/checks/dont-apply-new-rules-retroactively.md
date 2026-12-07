@@ -6,7 +6,7 @@ tags: [checks, rules, migration]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/dont-apply-new-rules-retroactively.md
-x-okfbp-source-sha256: "22cf905d69755f7900a8216fd859341b97fd3ea702c26051579fc78cb4aeb9cb"
+x-okfbp-source-sha256: "6f8d256ba1c1f1e7ae99a0d11b066a3d3ffd0eaabf53af6ef1db2c8609c32a0b"
 ---
 
 # 新规则只用于新页面，不追溯已有页面

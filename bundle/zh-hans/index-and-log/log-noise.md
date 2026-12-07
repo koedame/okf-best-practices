@@ -3,10 +3,11 @@ type: Pitfall
 title: 我们的更新日志里，约四分之一的行记录的是“没有变化”
 description: 结构更新日志里约四分之一的条目，记的只是一次指纹刷新，内容并没有变；另外，第一个日期标题之上还有 20 行，任何检查都不看那里。版本控制的历史也有同样的噪声，而且规模更大：在约 20 个项目 bundle 中，58% 到 96% 的提交是工具的自动更新。
 tags: [log, fingerprints, checks]
+x-okfbp-nav-title: "更新日志里的噪声"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/log-noise.md
-x-okfbp-source-sha256: "4fbb3be670fef67bc89a681b253df134d11e18586aefc7027f3e00ccf0a1a1e2"
+x-okfbp-source-sha256: "a719572d633fd1b0041a9aafb78a1e059cd54991ce2ef7f71d3ee94dde9dd6cd"
 ---
 
 # 我们的更新日志里，约四分之一的行记录的是“没有变化”

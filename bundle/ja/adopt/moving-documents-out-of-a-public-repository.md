@@ -3,10 +3,11 @@ type: Practice
 title: 公開リポジトリから文書を移すときは 2 段階で進め、そのあと元の場所を指したままのものを片付ける
 description: 文書をミラーとして非公開のバンドルにコピーし、公開リポジトリから消し、そのあいだにどの元のファイルも変わっていないことを確かめてから、バンドルを信頼できる唯一の情報源にします。片付け残しは出るものと考えておいてください。たとえば、160 の出典のフィールドのうち 147 が消したファイルを指したままで、どのチェックもそれを報告しませんでした。
 tags: [adoption, migration, public-repositories]
+x-okfbp-nav-title: "公開リポジトリからの文書の移動"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/moving-documents-out-of-a-public-repository.md
-x-okfbp-source-sha256: "460878056eb136030a1f892c520f1f118d3ba14fb58647811236d2934584edb4"
+x-okfbp-source-sha256: "72eb01847f10357e765762f2d0a766b5feefe7fab52e0e78d39f7d213a470c87"
 ---
 
 # 公開リポジトリから文書を移すときは 2 段階で進め、そのあと元の場所を指したままのものを片付ける

@@ -3,10 +3,11 @@ type: Practice
 title: "检查工具的测试一律命名为“当 X 时，Y”，测试名就是规范"
 description: "我们把 bundle 检查工具的每个测试都命名为“条件 + 预期行为”。它的约 75 个测试名连起来读就是检查工具的规则手册，评审者不读测试正文，也能看出一次变更影响了哪些行为。"
 tags: [checks, testing, documentation]
+x-okfbp-nav-title: "测试名就是规范"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/test-names-as-specification.md
-x-okfbp-source-sha256: "b3f9b53e6552df529372f9f25a1f40fa9943d942861dc80e6f815fc4b9f3d776"
+x-okfbp-source-sha256: "91119fb422c17ce45e9fed7674a22cdcab783e7f1124ca6b9b98204082e48b82"
 ---
 
 # 检查工具的测试一律命名为“当 X 时，Y”，测试名就是规范

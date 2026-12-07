@@ -3,10 +3,11 @@ type: Pitfall
 title: 테스트 러너를 바꾸자 통과하던 테스트가 4일 동안 "실행 안 됨"이 되었습니다
 description: 코드 리포지토리가 테스트 러너를 바꾸자 CI 로그를 읽는 스크립트가 결과를 읽지 못했고, 테스트는 계속 통과하는데도 결과가 없는 테스트 설계가 33개에서 329개로 늘었습니다. 읽은 줄이 하나도 없거나 지난번보다 훨씬 적으면 가져오기를 실패로 처리하세요.
 tags: [checks, ci, evidence, tests]
+x-okfbp-nav-title: "러너 변경과 실행 안 됨"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/format-change-turned-passes-into-not-run.md
-x-okfbp-source-sha256: "be4380db1e35b3c2a8cb43633340f5f4e1b9d0d9a015728540d3e2722ccd5ee6"
+x-okfbp-source-sha256: "b291e620c8b22d549838723bdb9f186ca2e5d18d8fd868bc10627ddb4d909da6"
 ---
 
 # 테스트 러너를 바꾸자 통과하던 테스트가 4일 동안 "실행 안 됨"이 되었습니다

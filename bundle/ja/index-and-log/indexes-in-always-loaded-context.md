@@ -3,10 +3,11 @@ type: Pitfall
 title: 常時読み込まれるコンテキストにインデックスを置かない
 description: エージェントが毎回の呼び出しで読み込むファイルには、呼び出しのたびにコストがかかります。テストでは、そのファイル群を OKF の形にしてインデックスを付けると、約 65 KB から約 90 KB に増えて上限の 65 KB を超えました。そこで、このファイル群はバンドルの外に置き、インデックスも置かないことにしました。
 tags: [index, agents, context]
+x-okfbp-nav-title: "常時読み込みとインデックス"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/indexes-in-always-loaded-context.md
-x-okfbp-source-sha256: "6801027eef3ed24be2113403717785da439c77a5ad42fdf1193f949cf99bc790"
+x-okfbp-source-sha256: "190dd637880e721c58e2fa719e455c071c6694f6baf2660818e0beed1be122ef"
 ---
 
 # 常時読み込まれるコンテキストにインデックスを置かない

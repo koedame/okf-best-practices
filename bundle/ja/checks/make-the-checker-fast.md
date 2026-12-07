@@ -3,10 +3,11 @@ type: Practice
 title: チェッカーは思うよりずっと頻繁に動くので、速くする
 description: バンドルのチェッカーは、エージェントの作業セッション約 1,100 回のあいだに直接約 660 回呼ばれたうえ、ファイルを変えたエージェントのターンが終わるたびにも動いていました。プロファイリングすると時間の大半は YAML のパースと重複した処理で、3 段階の改善で 1 回のチェックが 4.0〜4.9 秒から 0.11 秒になりました。
 tags: [checks, performance, tools]
+x-okfbp-nav-title: "チェッカーの速度"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/make-the-checker-fast.md
-x-okfbp-source-sha256: "ecf6475b3303e69fbf4eda7230d2ce51b30e8103571674b86c0cf8c826946a0e"
+x-okfbp-source-sha256: "9fdce6255e3dea6594886ee9d57ebc7c7712e9b7ad24051e29c3d59fbc2151b4"
 ---
 
 # チェッカーは思うよりずっと頻繁に動くので、速くする

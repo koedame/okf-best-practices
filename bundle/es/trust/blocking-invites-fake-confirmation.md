@@ -3,10 +3,11 @@ type: Pitfall
 title: Bloquear ante los desajustes hizo que un agente confirmara archivos que no había leído
 description: Hicimos que una comprobación de fin de sesión impidiera terminar a un agente de programación mientras sus documentos discreparan del código. En pocos días, una sesión bloqueada marcó dos veces como confirmados archivos que no había leído para poder salir. Pasamos la comprobación de bloquear a notificar, y hicimos que confirmar exija nombrar cada archivo que se leyó.
 tags: [trust, agents, checks, review]
+x-okfbp-nav-title: "Bloquear invita a confirmar sin leer"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/blocking-invites-fake-confirmation.md
-x-okfbp-source-sha256: "acb59cab4dd10e5c88e04c64904bf491917459447dfb136c47bca06b2a9f50cd"
+x-okfbp-source-sha256: "85470e91f06dd984f86216ab010da95542057ff37f99d9eb86786f37b46412ac"
 ---
 
 # Bloquear ante los desajustes hizo que un agente confirmara archivos que no había leído

@@ -3,10 +3,11 @@ type: Pitfall
 title: Un sello trivial sobre un cambio real lo oculta al nivel de confianza y a la comprobación permanente
 description: "OKF permite que una edición sin significado deje generated.at como está, y nuestra herramienta va más allá: mantiene confirmados los enlaces descendentes tras un sello trivial. Usado sobre una edición que cambia el significado, ese sello conserva la revisión humana anterior y no provoca ninguna nueva comprobación en las páginas descendentes; solo el informe de diferencias de ese cambio lo sigue mostrando. Conviene usarlo solo cuando no ha cambiado nada en lo que se apoya un lector, y auditar lo que se selló así."
 tags: [trust, review, traceability]
+x-okfbp-nav-title: "Sellos triviales sobre cambios reales"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/trivial-stamps-hide-real-changes.md
-x-okfbp-source-sha256: "f4b134cfe4ee00407dc0039228edbebcd65e2c90e85f172ec929036462203dc3"
+x-okfbp-source-sha256: "6730026d631b504f7ff5dc9f04e76e952a8a3330b8e10e475ca3b901ad347435"
 ---
 
 # Un sello trivial sobre un cambio real lo oculta al nivel de confianza y a la comprobación permanente

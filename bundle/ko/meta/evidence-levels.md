@@ -3,9 +3,10 @@ type: Policy
 title: 모든 실천 방법은 네 가지 근거 수준 중 하나를 밝히며, 실제 근거보다 높은 수준을 내세우지 않습니다
 description: "이 가이드의 실천 방법과 함정에는 모두 measured, experienced, anticipated, reasoned 중 하나를 frontmatter와 본문 첫머리에 적습니다. 근거가 두 수준 사이에 걸치면 더 낮은 수준을 적습니다."
 tags: [meta, evidence]
+x-okfbp-nav-title: "근거 수준"
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/evidence-levels.md
-x-okfbp-source-sha256: "ec1ccce040dbcaf372f4cd743d45656abb2b668b9e807a081c4b01dfd9f6c8b3"
+x-okfbp-source-sha256: "3f6c31446602d92edc30d2636d31ca7a7789274f6ead75ee36bc64dad926dbf2"
 ---
 
 # 모든 실천 방법은 네 가지 근거 수준 중 하나를 밝히며, 실제 근거보다 높은 수준을 내세우지 않습니다

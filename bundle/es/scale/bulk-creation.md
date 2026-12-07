@@ -3,10 +3,11 @@ type: Practice
 title: Crear documentos en bloque sin recargar el bundle cada vez
 description: Crear unos 1900 documentos llevó alrededor de una hora porque la herramienta recargaba y volvía a analizar todo el bundle después de cada uno. Añadir cada archivo nuevo a lo ya cargado y no volver a analizar el texto sin cambios lo dejó en 20 segundos.
 tags: [scale, performance, tooling, migration]
+x-okfbp-nav-title: "Creación de documentos en bloque"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /scale/bulk-creation.md
-x-okfbp-source-sha256: "a9401b2dc67ff9ea0154e189d657f2a8dd5f1b9d9f86866dad49adb1bd2639df"
+x-okfbp-source-sha256: "800d71f6c67c8999c5419ae60f9ced655d96bd00ad54b63343f5897eacfe29fa"
 ---
 
 # Crear documentos en bloque sin recargar el bundle cada vez

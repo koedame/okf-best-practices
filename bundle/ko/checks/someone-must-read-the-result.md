@@ -3,10 +3,11 @@ type: Pitfall
 title: 오류를 보고하는 검사 도구도 누군가 결과를 읽기 전에는 아무것도 지키지 못합니다
 description: 검사 도구는 프로젝트 번들 약 20개에서 돌며 오류를 출력했지만, 테스트, 이슈 작업, 업그레이드 게이트가 저마다 다른 곳을 보고 있어서 오류 하나가 약 7일 반 동안 남아 있었습니다. 번들마다 검사 도구의 오류를 읽는 경로를 명시하세요.
 tags: [checks, ci, coverage, process]
+x-okfbp-nav-title: "검사 결과 읽기"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/someone-must-read-the-result.md
-x-okfbp-source-sha256: "0f8a9b3fcda4b1f3f63a433a5fb8d67d287737a3910df5cc1870e8f4033b069c"
+x-okfbp-source-sha256: "851550b51ecc1119b57e9525ceb7345732d817d965d1bc6e7222da2e2e3a9d23"
 ---
 
 # 오류를 보고하는 검사 도구도 누군가 결과를 읽기 전에는 아무것도 지키지 못합니다

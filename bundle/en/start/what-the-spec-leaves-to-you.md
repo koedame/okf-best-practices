@@ -3,6 +3,7 @@ type: Concept
 title: Conformance is two conditions, and the conventions are yours to add
 description: A bundle conforms to OKF v0.3 when its frontmatter parses and its index.md and log.md files are well formed. Type names, required keys, index coverage, staleness and relation types are left to you, and those choices decide whether a bundle is useful.
 tags: [specification, conformance, conventions]
+x-okfbp-nav-title: "What the spec leaves to you"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 ---

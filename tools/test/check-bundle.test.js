@@ -82,6 +82,52 @@ describe('frontmatter of a concept', () => {
     assert.ok(codes(check(files)).includes('error bad-okf-version en/practices/keep-required-keys-small.md'));
   });
 
+  const LONG_TITLE = 'Require only three keys, because every extra key is one more thing to keep true';
+  const LONG_PATH = 'en/practices/keep-required-keys-small.md';
+  const withTitle = (title, nav) => PRACTICE.replace('title: Keep required keys small', `title: ${title}${nav ? `\nx-okfbp-nav-title: ${nav}` : ''}`);
+
+  test('when a title is longer than the limit and there is no nav title, it reports missing-nav-title', () => {
+    const files = validBundle();
+    files[LONG_PATH] = withTitle(LONG_TITLE);
+    assert.ok(codes(check(files)).includes(`error missing-nav-title ${LONG_PATH}`));
+  });
+
+  test('when a title is exactly at the limit and there is no nav title, it passes', () => {
+    const files = validBundle();
+    files[LONG_PATH] = withTitle('x'.repeat(40));
+    assert.deepEqual(codes(check(files)), []);
+  });
+
+  test('when a long title has a nav title within the limit, it passes', () => {
+    const files = validBundle();
+    files[LONG_PATH] = withTitle(LONG_TITLE, 'Keep required keys small');
+    assert.deepEqual(codes(check(files)), []);
+  });
+
+  test('when a nav title is longer than the limit, it reports long-nav-title', () => {
+    const files = validBundle();
+    files[LONG_PATH] = withTitle(LONG_TITLE, 'x'.repeat(41));
+    assert.ok(codes(check(files)).includes(`error long-nav-title ${LONG_PATH}`));
+  });
+
+  test('when a nav title is empty, it reports bad-nav-title', () => {
+    const files = validBundle();
+    files[LONG_PATH] = withTitle(LONG_TITLE, '""');
+    assert.ok(codes(check(files)).includes(`error bad-nav-title ${LONG_PATH}`));
+  });
+
+  test('when a Japanese title is 21 characters, the limit is 20 and it reports missing-nav-title', () => {
+    const files = translatedBundle();
+    files['ja/practices/keep-required-keys-small.md'] = files['ja/practices/keep-required-keys-small.md'].replace('title: Translated title', `title: ${'あ'.repeat(21)}`);
+    assert.ok(codes(check(files)).includes('error missing-nav-title ja/practices/keep-required-keys-small.md'));
+  });
+
+  test('when a Japanese title is 20 characters, it needs no nav title', () => {
+    const files = translatedBundle();
+    files['ja/practices/keep-required-keys-small.md'] = files['ja/practices/keep-required-keys-small.md'].replace('title: Translated title', `title: ${'あ'.repeat(20)}`);
+    assert.ok(!codes(check(files)).some((c) => c.includes('nav-title')));
+  });
+
   test('when a Markdown file other than index.md and log.md has no frontmatter, it warns that it is not a concept', () => {
     const files = validBundle();
     files['en/notes.md'] = '# Notes\n';

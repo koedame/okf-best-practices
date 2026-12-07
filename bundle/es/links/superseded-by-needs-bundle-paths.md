@@ -3,10 +3,11 @@ type: Pitfall
 title: Escribir superseded_by relativo a la página, no al repositorio
 description: Escribimos superseded_by como rutas desde la raíz del repositorio, así que las herramientas de OKF las resolvían desde el directorio de la propia página y no encontraban el sucesor. Conviene escribir la ruta relativa a la página, o desde la raíz del bundle con una barra inicial.
 tags: [links, lifecycle, paths]
+x-okfbp-nav-title: "superseded_by relativo a la página"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/superseded-by-needs-bundle-paths.md
-x-okfbp-source-sha256: "7a48d655e3649db597ebb86822fca86a7f89cade1554ded787df19766195bba8"
+x-okfbp-source-sha256: "5c6dbceb0db1903839d7c765740f2f643f35454cc2954fdb4027b96a33af5e93"
 ---
 
 # Escribir superseded_by relativo a la página, no al repositorio

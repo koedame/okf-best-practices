@@ -3,10 +3,11 @@ type: Pitfall
 title: 意味の変わる編集に軽微スタンプを押すと、信頼レベルにも常設のチェックにも変更が出てこない
 description: OKF では、意味を変えない編集なら generated.at を更新しなくて済みます。自分たちのツールはさらに一歩進めて、軽微スタンプのあとも下流のリンクを確認済みのままにします。意味が変わる編集にこのスタンプを使うと、以前の人によるレビューが残り、下流のどこにも再確認が上がりません。その変更が見えるのは、その変更の差分レポートだけです。読み手が頼りにしている内容が何も変わっていないときだけ使い、このスタンプを押した編集は監査してください。
 tags: [trust, review, traceability]
+x-okfbp-nav-title: "軽微スタンプの誤用"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/trivial-stamps-hide-real-changes.md
-x-okfbp-source-sha256: "f4b134cfe4ee00407dc0039228edbebcd65e2c90e85f172ec929036462203dc3"
+x-okfbp-source-sha256: "6730026d631b504f7ff5dc9f04e76e952a8a3330b8e10e475ca3b901ad347435"
 ---
 
 # 意味の変わる編集に軽微スタンプを押すと、信頼レベルにも常設のチェックにも変更が出てこない

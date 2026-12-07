@@ -3,10 +3,11 @@ type: Practice
 title: インデックスをルックアップテーブルとして使えるよう description を書く
 description: 読み手が探しそうな語を description に入れておけば、インデックスを 1 つ読むだけで、ページを開かずに「これについてのページはあるか」がわかります。約 1,000 枚のリファレンスカードのライブラリでは、どの description にもそのカードの使いどころを書いています。
 tags: [index, description]
+x-okfbp-nav-title: "ルックアップとしてのインデックス"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/descriptions-make-the-index-a-lookup.md
-x-okfbp-source-sha256: "cefe66ce28db523ac45368ebf1c042456c93998ae6dfc5141fc4a96f1ee943a9"
+x-okfbp-source-sha256: "a10d3f1b2f691d5b942c5d3e3ce3adff6a8e66d0417e5540632a1d28c777a102"
 ---
 
 # インデックスをルックアップテーブルとして使えるよう description を書く

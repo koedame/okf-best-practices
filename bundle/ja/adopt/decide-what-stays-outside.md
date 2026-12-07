@@ -3,10 +3,11 @@ type: Practice
 title: "ほかのツールが固有の形式で読むファイルは、バンドルの外に置く"
 description: "エージェントのルールファイルや指示ファイルのように、ツールが決まった形式で読む Markdown は、形式を変えずに、どのバンドルにも入れないでください。試行では、エージェントのルールファイルに OKF の frontmatter とインデックスを足すと、毎回読み込まれるコンテキストが約 65 KB から約 90 KB に増えました。"
 tags: [adoption, scope, agents]
+x-okfbp-nav-title: "バンドルの外に置くファイル"
 x-okfbp-evidence: anticipated
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/decide-what-stays-outside.md
-x-okfbp-source-sha256: "6f176482a8d26de012344785406a88c4292b1a7a02ec2b06c34987fe9f2c1c72"
+x-okfbp-source-sha256: "35a5d9ab061fe3b3e757666feac6683279eac5ce6215f2968ec43ccd82e7417f"
 ---
 
 # ほかのツールが固有の形式で読むファイルは、バンドルの外に置く

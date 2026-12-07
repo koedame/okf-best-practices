@@ -3,10 +3,11 @@ type: Pitfall
 title: 本文に書いたバージョン番号は、アップグレードで古くなる
 description: バンドルを OKF v0.2 から v0.3 に移したとき、あるページの本文には「ドキュメントは v0.2 を使っている」と書かれたままでした。okf_version を上げる変更の中で、本文でバージョンに触れている箇所も検索してください。
 tags: [versions, prose, upgrades]
+x-okfbp-nav-title: "本文中のバージョン番号"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/version-mentions-in-prose.md
-x-okfbp-source-sha256: "8c48e9532779ada222de633f94b28b03e145a4415fd95a1a55bca006ac5982e1"
+x-okfbp-source-sha256: "757b0ffb3733d8e5840b7ff4fac8151360b1a68c468aee717eb78c529fcfa2d8"
 ---
 
 # 本文に書いたバージョン番号は、アップグレードで古くなる

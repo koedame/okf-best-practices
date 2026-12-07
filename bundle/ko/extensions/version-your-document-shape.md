@@ -3,10 +3,11 @@ type: Practice
 title: 각 문서에 그 문서의 형태 버전을 기록하세요
 description: 도구의 frontmatter 형태가 바뀔 수 있다면, 각 문서가 어떤 형태를 따르는지 x- 키에 기록하세요. 그러면 업그레이드가 필요한 문서만 마이그레이션할 수 있고, 업그레이드 뒤에 다른 브랜치에서 병합되어 들어온 옛 형태의 문서도 찾아낼 수 있습니다.
 tags: [extensions, versions, tools, migration]
+x-okfbp-nav-title: "문서 형태의 버전"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/version-your-document-shape.md
-x-okfbp-source-sha256: "6e9efc9c694be8ee5607c79b2332c091831fcd81d0fdf879def7fa67f3ec6644"
+x-okfbp-source-sha256: "de66bf0d8188a6b0f782c6576e3bab3ef10e9d73a45b4adf9e61c5f4434b86f9"
 ---
 
 # 각 문서에 그 문서의 형태 버전을 기록하세요

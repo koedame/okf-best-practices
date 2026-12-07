@@ -3,10 +3,11 @@ type: Practice
 title: 결정이 대체되면 이전 기록을 남기고 표시하세요
 description: "이전 의사 결정 기록을 삭제하거나 고쳐 쓰면 당시 유효했던 판단 근거가 사라집니다. 기록은 남겨 두고, 전체가 대체되면 status를 deprecated로 바꾸고 superseded_by를 다세요. 일부만 대체되면 어느 부분이 아직 유효한지 한 줄로 적으세요."
 tags: [decisions, status, lifecycle, people]
+x-okfbp-nav-title: "대체하되 삭제하지 않기"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/supersede-dont-delete.md
-x-okfbp-source-sha256: "4df1e6d1473749643374084c84ab414120431dab6325e9fbe6f28eed161e4bad"
+x-okfbp-source-sha256: "9802b00da772e324fe5e4ea1a4948486fbaab3351f499db0d6bf345ad70b3c04"
 ---
 
 # 결정이 대체되면 이전 기록을 남기고 표시하세요

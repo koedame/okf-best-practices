@@ -3,6 +3,7 @@ type: Pitfall
 title: 업그레이드 두 번에 호환성이 손상되는 변경 네 건
 description: v0.1에서 v0.3까지 OKF 명세에는 호환성이 손상되는 변경이 업그레이드마다 두 건씩, 모두 네 건 있었습니다. 1.0 이전에는 허용되는 일이므로, frontmatter는 지금까지 바뀌지 않은 키로 한정하고 따르는 버전을 고정하세요.
 tags: [versions, breaking-changes, adoption]
+x-okfbp-nav-title: "호환성 손상 변경 네 건"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/four-breaking-changes-in-two-upgrades.md

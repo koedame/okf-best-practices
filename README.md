@@ -143,7 +143,9 @@ shows a notice linking to the English page.
 
 Concept pages (any Markdown file other than `index.md` and `log.md`) need `type`, `title` and `description`.
 `type` is one of `Overview`, `Concept`, `Practice`, `Pitfall`, `Comparison`, `Playbook`, `Reference`, `Policy`.
-Optional: `tags` (a list), `x-okfbp-okf-version`, and `x-okfbp-evidence` (`measured`, `experienced`, `anticipated` or
+Optional: `tags` (a list), `x-okfbp-okf-version`, `x-okfbp-nav-title` (a short name for the sidebar, the breadcrumb and the
+previous and next links; required when the title is longer than 40 characters, 20 in Japanese, Chinese and Korean, and never
+longer than that), and `x-okfbp-evidence` (`measured`, `experienced`, `anticipated` or
 `reasoned`; required for `Practice` and `Pitfall`). Translations also need `x-okfbp-translation-of` (the English
 page's bundle path) and `x-okfbp-source-sha256`.
 

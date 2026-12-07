@@ -3,10 +3,11 @@ type: Pitfall
 title: Las advertencias que se registran automáticamente como incidencias llegan en el momento equivocado
 description: Al convertir las advertencias de lint en incidencias de un gestor de incidencias, se registraban incidencias mientras un bundle estaba a medio construir, mientras todavía se discutía una decisión y muchas a la vez para un mismo proyecto. De 50 incidencias de este tipo, 21 ya no tenían nada que corregir cuando se abrieron. Suspender el registro mientras hay trabajo en curso y registrar como máximo una incidencia por proyecto a la vez.
 tags: [people, warnings, issue-tracker, automation]
+x-okfbp-nav-title: "Advertencias como incidencias"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/warnings-as-tickets.md
-x-okfbp-source-sha256: "6d5924408990d463694dcd8d999cd2d1b7e41d78fb34920b860628e194428e57"
+x-okfbp-source-sha256: "f1fba68fb5ff8a7abaa0a3b4740106fee6ec87229285bee24179ecd4821b03cd"
 ---
 
 # Las advertencias que se registran automáticamente como incidencias llegan en el momento equivocado

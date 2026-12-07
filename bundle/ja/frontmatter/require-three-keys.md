@@ -3,10 +3,11 @@ type: Practice
 title: "type だけでなく title と description も必須にする"
 description: "仕様が求めるのは type だけですが、インデックスの行は title と description から作られます。自分のバンドルでは 3 つのキーすべてを必須にし、足りないページは、失敗の仕方ごとに違うメッセージで拒否します。"
 tags: [frontmatter, index, checks]
+x-okfbp-nav-title: "必須にする 3 つのキー"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/require-three-keys.md
-x-okfbp-source-sha256: "485e4aaf16fcb76149a413e4b0206d286c350a0f3f711d9add62589a5b8461b5"
+x-okfbp-source-sha256: "628aa373f11e0ecbbff6a7d3d6a3fdc5bc52b005d690cc6775ac88e6ae5ed4f1"
 ---
 
 # type だけでなく title と description も必須にする

@@ -3,10 +3,11 @@ type: Practice
 title: 관계는 다운스트림에서 업스트림으로 한 번만 쓰고, 반대 방향은 계산하세요
 description: 양쪽 페이지에 쓴 관계는 결국 어긋납니다. 추적성 문서에서는 타입이 있는 링크를 다운스트림 페이지에만 기록하고, 바뀌지 않는 ID로 업스트림을 가리킵니다. 반대 방향은 요청이 있을 때 도구가 계산하고, 저장된 링크는 도구가 일반 Markdown 링크로 본문에 복사합니다.
 tags: [links, traceability, extensions]
+x-okfbp-nav-title: "한 방향으로만 쓰는 링크"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/write-links-in-one-direction.md
-x-okfbp-source-sha256: "e56d766da2ed15728a26e59688153bd0f1d5af47a69a68ae30ce4978eb19d8d6"
+x-okfbp-source-sha256: "d63ebe404077f6be6adc3d2896031ab9442d8c403f07e52c5728e22214958304"
 ---
 
 # 관계는 다운스트림에서 업스트림으로 한 번만 쓰고, 반대 방향은 계산하세요

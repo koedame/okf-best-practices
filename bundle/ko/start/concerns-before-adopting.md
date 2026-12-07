@@ -3,10 +3,11 @@ type: Concept
 title: OKF 0.3은 1.0 전이라도 쓸 수 있고, 디렉터리 하나에서 시작할 수 있으며, 그만두어도 일반 Markdown이 남습니다
 description: OKF를 도입하기 전에 팀들이 꺼내는 걱정에, 이 가이드가 이미 센 수치로 답합니다. 예를 들어 업그레이드 두 번에서 호환성이 손상되는 변경이 네 건 있었지만, type, title, description만 가진 페이지는 하나도 고칠 필요가 없었습니다. OKF를 떠나는 일처럼 직접 해 보지 않은 것은 해 보지 않았다고 밝힙니다.
 tags: [adoption, costs, versions, evidence]
+x-okfbp-nav-title: "도입 전 걱정"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/concerns-before-adopting.md
-x-okfbp-source-sha256: "621047f71da728b96314be2a993cafa8c10dd67f003be4da97c7c07985673583"
+x-okfbp-source-sha256: "aa9a829541166e59e50e0670b39cb130565d642421b63efc96053aa651824593"
 ---
 
 # OKF 0.3은 1.0 전이라도 쓸 수 있고, 디렉터리 하나에서 시작할 수 있으며, 그만두어도 일반 Markdown이 남습니다

@@ -3,10 +3,11 @@ type: Pitfall
 title: 同一项目的第二个 bundle，若不规定两者的关系，就会与第一个渐行渐远
 description: 项目已经有一个 bundle，或者有起着 bundle 作用的文本时，在旁边新加的第二个 bundle 最终不会链接到第一个，ID 还会与它冲突。在一个项目中，检查私有 ID 泄露的检查对 35 个公开文件报了警，原因是公开文本中的示例用了与私有 bundle 形状相同的 ID。
 tags: [adoption, scope, identifiers]
+x-okfbp-nav-title: "同一项目的两个 bundle"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/two-bundles-for-one-project.md
-x-okfbp-source-sha256: "e89940e27f9b53afc7a99330f06fc0618e99ea4008775a585198792a0c321336"
+x-okfbp-source-sha256: "c294c6c118f4f0810fb6cc152904b1cbde80d12d78cde0d1a25c474620723a00"
 ---
 
 # 同一项目的第二个 bundle，若不规定两者的关系，就会与第一个渐行渐远

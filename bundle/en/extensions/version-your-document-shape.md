@@ -3,6 +3,7 @@ type: Practice
 title: Give each document the version of its shape
 description: If your tool's frontmatter shape can change, record on each document which shape it follows, in an x- key. Upgrades can then migrate only the documents that need it, and an old document merged from another branch after the upgrade is still found.
 tags: [extensions, versions, tools, migration]
+x-okfbp-nav-title: "Version your document shape"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

@@ -3,10 +3,11 @@ type: Practice
 title: "新しいルールは、既存のすべてのページではなく新しいページに適用する"
 description: "決定レコードに「確かめていないこと」の節を必須にしたとき、チェッカーはその節があるレコードにだけルールを適用し、古いレコードには手を付けませんでした。既存のページをすべて失敗させる新しいルールは、1 つの決定を大掃除のプロジェクトに変えてしまうか、誰も有効にしないルールで終わります。"
 tags: [checks, rules, migration]
+x-okfbp-nav-title: "新ルールの適用先"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/dont-apply-new-rules-retroactively.md
-x-okfbp-source-sha256: "22cf905d69755f7900a8216fd859341b97fd3ea702c26051579fc78cb4aeb9cb"
+x-okfbp-source-sha256: "6f8d256ba1c1f1e7ae99a0d11b066a3d3ffd0eaabf53af6ef1db2c8609c32a0b"
 ---
 
 # 新しいルールは、既存のすべてのページではなく新しいページに適用する

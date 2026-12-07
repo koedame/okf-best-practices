@@ -3,10 +3,11 @@ type: Pitfall
 title: "Un cambio de ejecutor de pruebas convirtió las pruebas superadas en «no ejecutadas» durante cuatro días"
 description: Cuando el repositorio de código cambió de ejecutor de pruebas, nuestro script que lee los registros de CI dejó de poder leer los resultados, y los diseños de pruebas sin resultado pasaron de 33 a 329 mientras las pruebas seguían pasando. La importación debe fallar cuando no lee ninguna línea o muchas menos que la vez anterior.
 tags: [checks, ci, evidence, tests]
+x-okfbp-nav-title: "Superadas que pasaron a no ejecutadas"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/format-change-turned-passes-into-not-run.md
-x-okfbp-source-sha256: "be4380db1e35b3c2a8cb43633340f5f4e1b9d0d9a015728540d3e2722ccd5ee6"
+x-okfbp-source-sha256: "b291e620c8b22d549838723bdb9f186ca2e5d18d8fd868bc10627ddb4d909da6"
 ---
 
 # Un cambio de ejecutor de pruebas convirtió las pruebas superadas en «no ejecutadas» durante cuatro días

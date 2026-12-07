@@ -3,10 +3,11 @@ type: Practice
 title: 人にはセッションの終わりに、エージェントには次のセッションの始めに伝える
 description: エージェントのセッションの終了を止めたところ、偽の確認が起きました。使っているエージェントハーネスでは、セッションを続けさせずに終了時のテキストをエージェントへ渡せません。そこで、残った問題はセッションの終了時に人へ、次のエージェントには開始時に 1 回だけ示すことにしました。
 tags: [agents, sessions, notifications]
+x-okfbp-nav-title: "通知のタイミング"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/notify-at-the-right-moment.md
-x-okfbp-source-sha256: "de7deafef95282f2690554ec64337c23f096f76304029e69c815370c48148d63"
+x-okfbp-source-sha256: "5e1712f9685582d6fe1a5b01843fb992218f31f28542f9244a101f8198c9dd5c"
 ---
 
 # 人にはセッションの終わりに、エージェントには次のセッションの始めに伝える

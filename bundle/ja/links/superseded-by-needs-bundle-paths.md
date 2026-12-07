@@ -3,10 +3,11 @@ type: Pitfall
 title: superseded_by はリポジトリからでなく、ページからの相対パスで書く
 description: superseded_by をリポジトリのルートからのパスで書いたところ、OKF のツールはそれをページのあるディレクトリから解決し、後継を見つけられませんでした。ページからの相対パスか、先頭にスラッシュを付けたバンドルのルートからのパスで書きます。
 tags: [links, lifecycle, paths]
+x-okfbp-nav-title: "superseded_by のパス"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/superseded-by-needs-bundle-paths.md
-x-okfbp-source-sha256: "7a48d655e3649db597ebb86822fca86a7f89cade1554ded787df19766195bba8"
+x-okfbp-source-sha256: "5c6dbceb0db1903839d7c765740f2f643f35454cc2954fdb4027b96a33af5e93"
 ---
 
 # superseded_by はリポジトリからでなく、ページからの相対パスで書く

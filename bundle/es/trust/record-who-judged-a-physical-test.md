@@ -3,10 +3,11 @@ type: Practice
 title: Registrar quién preparó, ejecutó y juzgó cada prueba en un dispositivo físico
 description: En un proyecto con un dispositivo físico, un agente juzgó los 12 resultados de prueba, incluidos los 2 en los que una persona hizo el trabajo físico, así que una persona comprobó de principio a fin 0 de 15 requisitos. Conviene registrar por separado la preparación, la ejecución y el juicio, conservar las ejecuciones fallidas junto a las que las sustituyeron y escribir como omitidos los elementos que no se probaron.
 tags: [trust, testing, hardware, agents]
+x-okfbp-nav-title: "Quién juzgó una prueba física"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/record-who-judged-a-physical-test.md
-x-okfbp-source-sha256: "0154073d588811f272bfac0aa11ed04c7329a25124a34b5db4945aad551fe77c"
+x-okfbp-source-sha256: "19ee88a18b225dee03f2a6f4f4fca27877d002c7b252a1b26330035377c94b0a"
 ---
 
 # Registrar quién preparó, ejecutó y juzgó cada prueba en un dispositivo físico

@@ -6,7 +6,7 @@ tags: [log, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/write-the-log-in-the-same-change.md
-x-okfbp-source-sha256: "d5ba739a4efd8adcb3ce8316fadbedcb2975ca19c1f667e864d81fe63716e414"
+x-okfbp-source-sha256: "5fbdb9121a3241096ea2ab354dba1d8cc7006c0a9328806d50047afd1b0865c8"
 ---
 
 # 改动结构时，在同一次变更里写好更新日志

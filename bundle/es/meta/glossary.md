@@ -3,9 +3,10 @@ type: Reference
 title: Glosario de términos de OKF y de las palabras que usa esta guía
 description: Definiciones de los términos de OKF v0.3 que usa esta guía, cada uno con la sección de la especificación que lo define, y de las palabras que la guía usa con un sentido fijo, como bundle, concepto, índice, productor y consumidor.
 tags: [meta, glossary, specification]
+x-okfbp-nav-title: "Glosario"
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/glossary.md
-x-okfbp-source-sha256: "03107587e10fd86070fdbab7d48ac755691ad7ede970b5801b15fbdb058d33bd"
+x-okfbp-source-sha256: "36695b905a4ba2cd876fb76a2cb90d6338f22b8741562a9283bf4e5eecb8ebd0"
 ---
 
 # Glosario de términos de OKF y de las palabras que usa esta guía

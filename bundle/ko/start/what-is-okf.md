@@ -3,9 +3,10 @@ type: Overview
 title: OKF는 YAML frontmatter가 붙은 Markdown 파일의 디렉터리입니다
 description: OKF 번들은 Markdown 파일로 이루어진 디렉터리 트리이며, frontmatter에 비어 있지 않은 type이 선언된 파일이 개념이 됩니다. 명세는 그 밖에 요구하는 것이 거의 없고, 규범이 되는 본문은 명세 리포지토리의 SPEC.md입니다.
 tags: [okf, specification, bundle]
+x-okfbp-nav-title: "OKF란"
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-is-okf.md
-x-okfbp-source-sha256: "099ce8365723ab0cc4b2220b2173a5fbc296629e19eb3737ee9b391555e1af5c"
+x-okfbp-source-sha256: "2a8d06ba094962eb6ddc2370d739b51890a07323eefe43811dff409b29ca0b26"
 ---
 
 # OKF는 YAML frontmatter가 붙은 Markdown 파일의 디렉터리입니다

@@ -3,10 +3,11 @@ type: Practice
 title: Conservar los nombres y las ubicaciones de los archivos al migrar
 description: El ID de un concepto es su ruta, y otros archivos ya apuntan a las páginas por su ruta. Se migra añadiendo frontmatter y una línea de índice, no moviendo ni renombrando archivos.
 tags: [adoption, migration, paths]
+x-okfbp-nav-title: "Conservar nombres y ubicaciones"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/keep-paths-stable.md
-x-okfbp-source-sha256: "b37cdbd02b4322700b86e9fbb594e8947839dcd764fae8f46664040fa3e0e5fd"
+x-okfbp-source-sha256: "6e5bf4bacc26ea52c92e3cde4fbd8c5dae0067d45e8a19eae3722f9cbeea3a0b"
 ---
 
 # Conservar los nombres y las ubicaciones de los archivos al migrar

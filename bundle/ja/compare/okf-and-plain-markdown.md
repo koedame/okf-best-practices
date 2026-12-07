@@ -3,10 +3,11 @@ type: Comparison
 title: プレーンな Markdown に対して OKF が足すのは、ページの種類・インデックス・チェック
 description: OKF のページは、数行の frontmatter が付いただけのプレーンな Markdown のページです。違いは、すべてのページに種類があり、すべてのディレクトリにページの一覧を置けて、その両方をチェッカーで強制できることです。インデックスを読む人もチェッカーを回す人もいないなら、プレーンな Markdown で足ります。
 tags: [markdown, index, checks, comparison]
+x-okfbp-nav-title: "OKF とプレーンな Markdown"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-plain-markdown.md
-x-okfbp-source-sha256: "662deccae78ac18949f2050d1a38525fc96c8f727d9329c96a723a5957c5cdd1"
+x-okfbp-source-sha256: "9de67c94d1578e1e89636d114326ad4a4be81a6d7a385be147de39a1bb77e4a1"
 ---
 
 # プレーンな Markdown に対して OKF が足すのは、ページの種類・インデックス・チェック

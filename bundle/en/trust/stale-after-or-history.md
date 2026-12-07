@@ -3,6 +3,7 @@ type: Practice
 title: Leave stale_after empty unless the review date is real, and read staleness from history
 description: OKF's stale_after is a fixed date after which a page must be checked again. None of our pages carry one; we detect staleness from version history and fingerprints, and would use stale_after only where a decision's review really falls on a date.
 tags: [trust, staleness, lifecycle]
+x-okfbp-nav-title: "stale_after or history"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 ---

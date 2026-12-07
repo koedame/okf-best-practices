@@ -3,10 +3,11 @@ type: Practice
 title: En un código base existente, documentar primero donde cambia el código y cubrir el resto a grandes rasgos
 description: Se añaden documentos detallados donde el código está cambiando, se cubre el resto con resúmenes generales cuyo desfase se lista en lugar de señalarse con advertencias, y los registros que no siguen al código se dejan fuera del bundle que sigue al código. Doce bundles pequeños que empezaron, en cambio, por lo que había para copiar sumaron 0 documentos detallados mientras su código avanzaba.
 tags: [adoption, scope, traceability]
+x-okfbp-nav-title: "Empezar donde cambia el código"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/start-where-change-happens.md
-x-okfbp-source-sha256: "10c273f7046f4748cc6351110a8e0a6e0ae838bc462a732b4b516929e55427c9"
+x-okfbp-source-sha256: "2b201696646ddcba03f06fbdcacb239074debb6c580abbcd9dc594776b1a613d"
 ---
 
 # En un código base existente, documentar primero donde cambia el código y cubrir el resto a grandes rasgos

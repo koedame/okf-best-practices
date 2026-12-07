@@ -3,6 +3,7 @@ type: Pitfall
 title: Las herramientas genéricas ignoran las claves de extensión
 description: Una herramienta genérica de OKF conserva las claves x-, pero no las lee como relaciones, así que los enlaces guardados solo en el frontmatter son invisibles para los visores y las herramientas de grafos. Generar las mismas relaciones en el cuerpo como enlaces Markdown ordinarios.
 tags: [extensions, links, interoperability]
+x-okfbp-nav-title: "Herramientas genéricas y extensiones"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/generic-tools-ignore-your-extensions.md

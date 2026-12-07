@@ -3,6 +3,7 @@ type: Policy
 title: Every practice states one of four evidence levels, and no page claims a higher one than it has
 description: Each practice and pitfall in this guide is labeled measured, experienced, anticipated or reasoned, in its frontmatter and in its first lines. When the material sits between two levels, the page takes the weaker one.
 tags: [meta, evidence]
+x-okfbp-nav-title: "Evidence levels"
 x-okfbp-okf-version: "0.3"
 ---
 

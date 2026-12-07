@@ -3,10 +3,11 @@ type: Practice
 title: 디렉터리 하나씩 마이그레이션하고, 그럴 수 없을 때는 스크립트가 만든 것을 확인합니다
 description: 페이지는 배치로 나누어 옮기고, 누군가 페이지마다 읽고 설명을 쓰게 하세요. 마감 때문에 스크립트를 한 번 돌릴 수밖에 없다면 원본의 모든 줄이 어느 문서엔가 들어갔는지 확인하고, 스크립트가 만들어 낸 부분은 깨질 것으로 예상하세요. 문서 약 1,000개를 옮긴 한 이전에서는 템플릿 설명 약 640개와 끊어진 링크 약 840개가 그랬습니다.
 tags: [adoption, migration, descriptions]
+x-okfbp-nav-title: "디렉터리 단위 마이그레이션"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/migrate-one-directory-at-a-time.md
-x-okfbp-source-sha256: "35c8bb7eff0b7732de654464ec4d78e06f0f135329bef3ed2f676ea263a9be5d"
+x-okfbp-source-sha256: "6f113ffdee5979bd26e545701c32121abd8034baaf45e5b0fd58ffe9117336e2"
 ---
 
 # 디렉터리 하나씩 마이그레이션하고, 그럴 수 없을 때는 스크립트가 만든 것을 확인합니다

@@ -3,6 +3,7 @@ type: Pitfall
 title: 2 回のアップグレードで、破壊的変更が 4 つあった
 description: OKF の仕様には v0.1 から v0.3 までに、アップグレードごとに 2 つずつ、合わせて 4 つの破壊的変更がありました。1.0 より前なので許されている変更です。frontmatter には安定してきたキーだけを使い、対象のバージョンを固定してください。
 tags: [versions, breaking-changes, adoption]
+x-okfbp-nav-title: "4 つの破壊的変更"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/four-breaking-changes-in-two-upgrades.md

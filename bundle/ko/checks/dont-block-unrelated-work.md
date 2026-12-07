@@ -3,10 +3,11 @@ type: Pitfall
 title: 연결되지 않은 테스트 하나가 모두의 작업을 멈춰서는 안 됩니다
 description: 설계에 연결되지 않은 테스트 파일이 하나라도 있으면 main 브랜치를 실패시키는 검사가 있었습니다. 다른 사람이 추가한 테스트 하나 때문에 관계없는 작업까지 멈췄습니다. 깨진 문서에서만 실패시키고, 연결이 덜 된 것은 차단하지 말고 목록으로 보여 주세요.
 tags: [checks, ci, traceability]
+x-okfbp-nav-title: "무관한 작업을 막지 않기"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/dont-block-unrelated-work.md
-x-okfbp-source-sha256: "ea96857362172f5ba174282f1e8b0f4a8f92bf0a56cff8944b90384e95497ccb"
+x-okfbp-source-sha256: "46c191f5fbbe5cf0b4017d533db3625a5011562fa623194812ba1ea233aa82da"
 ---
 
 # 연결되지 않은 테스트 하나가 모두의 작업을 멈춰서는 안 됩니다

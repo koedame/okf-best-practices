@@ -3,10 +3,11 @@ type: Pitfall
 title: "リンクされていないテスト 1 つで、全員の作業を止めない"
 description: "設計にリンクされていないテストファイルが 1 つでもあると main ブランチを失敗させるチェックが、ほかの人が追加したテスト 1 つのせいで無関係な作業を止めました。失敗させるのはドキュメントが壊れているときだけにし、リンクの不足は止めずに一覧で示します。"
 tags: [checks, ci, traceability]
+x-okfbp-nav-title: "無関係な作業の停止"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/dont-block-unrelated-work.md
-x-okfbp-source-sha256: "ea96857362172f5ba174282f1e8b0f4a8f92bf0a56cff8944b90384e95497ccb"
+x-okfbp-source-sha256: "46c191f5fbbe5cf0b4017d533db3625a5011562fa623194812ba1ea233aa82da"
 ---
 
 # リンクされていないテスト 1 つで、全員の作業を止めない

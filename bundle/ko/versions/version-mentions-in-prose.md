@@ -3,10 +3,11 @@ type: Pitfall
 title: 업그레이드하면 본문에 적은 버전 번호가 오래된 것이 됩니다
 description: 번들을 OKF v0.2에서 v0.3으로 옮긴 뒤에도, 한 페이지의 본문에는 문서가 v0.2를 따른다는 문장이 그대로 남아 있었습니다. okf_version을 올리는 변경에서 본문에 적힌 버전도 함께 검색하세요.
 tags: [versions, prose, upgrades]
+x-okfbp-nav-title: "본문에 적은 버전 번호"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/version-mentions-in-prose.md
-x-okfbp-source-sha256: "8c48e9532779ada222de633f94b28b03e145a4415fd95a1a55bca006ac5982e1"
+x-okfbp-source-sha256: "757b0ffb3733d8e5840b7ff4fac8151360b1a68c468aee717eb78c529fcfa2d8"
 ---
 
 # 업그레이드하면 본문에 적은 버전 번호가 오래된 것이 됩니다

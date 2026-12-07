@@ -3,10 +3,11 @@ type: Pitfall
 title: ログの約 4 分の 1 は「何も変わっていない」と書いていた
 description: 構造の変更を記録するログのエントリのおよそ 4 分の 1 は、内容の変わらないフィンガープリントの更新の記録でした。また、最初の日付見出しより上に 20 行が書かれていて、どのチェックもそこを見ていませんでした。バージョン管理の履歴にも、もっと大きな規模で同じノイズがありました。約 20 のプロジェクトのバンドルでは、コミットの 58〜96% がツールの自動更新でした。
 tags: [log, fingerprints, checks]
+x-okfbp-nav-title: "ログのノイズ"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/log-noise.md
-x-okfbp-source-sha256: "4fbb3be670fef67bc89a681b253df134d11e18586aefc7027f3e00ccf0a1a1e2"
+x-okfbp-source-sha256: "a719572d633fd1b0041a9aafb78a1e059cd54991ce2ef7f71d3ee94dde9dd6cd"
 ---
 
 # ログの約 4 分の 1 は「何も変わっていない」と書いていた

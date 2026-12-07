@@ -3,6 +3,7 @@ type: Policy
 title: English is the source, translations show when they fall behind, and the specification wins any disagreement
 description: This unofficial guide is an OKF v0.3 bundle written in English and translated into Japanese, Simplified Chinese, Spanish and Korean. Each translation records the English version it came from and says so when the English is newer; text is CC BY 4.0, code is Apache-2.0, and issues and pull requests are not accepted.
 tags: [meta, translation, license]
+x-okfbp-nav-title: "How this guide is maintained"
 x-okfbp-okf-version: "0.3"
 ---
 

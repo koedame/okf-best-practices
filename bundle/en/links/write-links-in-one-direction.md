@@ -3,6 +3,7 @@ type: Practice
 title: Write each relationship once, from downstream to upstream, and compute the reverse
 description: A relationship written on both pages will drift apart. Our traceability documents record each typed link only on the downstream page, pointing upstream by a stable ID, and a tool computes the reverse direction when someone asks for it and copies the stored links into the body as plain Markdown links.
 tags: [links, traceability, extensions]
+x-okfbp-nav-title: "Write links in one direction"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 ---

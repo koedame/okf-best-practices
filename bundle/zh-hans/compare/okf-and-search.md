@@ -3,10 +3,11 @@ type: Comparison
 title: 对于搜索本来就能找到答案的问题，OKF 的结构没有帮助
 description: 同一个大语言模型 (LLM) 基于同样的文档回答 24 个问题，文档有三种形态，每种形态都是 24 题答对 23 题，而 OKF 形态用的词元最多。如果关键词搜索就能找到答案，采用 OKF 应该出于别的理由，或者干脆不用。
 tags: [search, agents, measurement, comparison]
+x-okfbp-nav-title: "OKF 与搜索"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-search.md
-x-okfbp-source-sha256: "c4b8565e4cae73eaa385f71d46954dce6cbcce335334b7465ba08e81e5374945"
+x-okfbp-source-sha256: "ffb0d105395a99935d38949cd27eb7c2c6fc5813b9204c7ee70b114074bacfc4"
 ---
 
 # 对于搜索本来就能找到答案的问题，OKF 的结构没有帮助

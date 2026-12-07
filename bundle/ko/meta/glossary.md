@@ -5,7 +5,7 @@ description: "이 가이드에 나오는 OKF v0.3 용어의 정의와 그 용어
 tags: [meta, glossary, specification]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/glossary.md
-x-okfbp-source-sha256: "03107587e10fd86070fdbab7d48ac755691ad7ede970b5801b15fbdb058d33bd"
+x-okfbp-source-sha256: "36695b905a4ba2cd876fb76a2cb90d6338f22b8741562a9283bf4e5eecb8ebd0"
 ---
 
 # OKF 용어와 이 가이드의 용어 정리

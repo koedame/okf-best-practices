@@ -3,10 +3,11 @@ type: Practice
 title: "type の語彙を小さな表 1 つに固定する"
 description: "仕様は type の値を登録制にしていないので、自分でリストを固定しないと、バンドルの中に似た意味の語が増えていきます。許可する type を 1 つの表にまとめ、それ以外の値は表をメッセージに添えて拒否し、表・書き方のルール・チェックは同じ変更で直します。"
 tags: [frontmatter, type, checks]
+x-okfbp-nav-title: "type の語彙の固定"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/fix-the-type-vocabulary.md
-x-okfbp-source-sha256: "d152717ee6d51b31a6bc3614352276364f87ad6a324cac892e92d890cbd5e8fc"
+x-okfbp-source-sha256: "8025917a068dec4f4a8a7786e30c5401efaa2f61b273d6d2b234080911a719ee"
 ---
 
 # type の語彙を小さな表 1 つに固定する

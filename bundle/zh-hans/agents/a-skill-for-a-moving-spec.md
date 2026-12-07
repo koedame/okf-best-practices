@@ -3,10 +3,11 @@ type: Practice
 title: "规范还在变化时，Agent Skill 要把各版本的文本分开存放"
 description: "OKF 在 1.0 之前，次版本之间可能出现不兼容变更，所以智能体可能遇到按不同版本编写的 bundle。Agent Skill 应当把每个版本的规范文本放在各自的参考文件里，入口文件里只放版本检测、迁移步骤和写入者的禁止事项。"
 tags: [agents, skills, versions]
+x-okfbp-nav-title: "规范变化时的 Agent Skill"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/a-skill-for-a-moving-spec.md
-x-okfbp-source-sha256: "07c20ef0b9cca45e85304a6c874e7f42a1e079b518dc9027c80e74c4c261f7b8"
+x-okfbp-source-sha256: "2e8df557b3310843b62c925a8fa08f920bbf425111a448d40f384b4021d5885c"
 ---
 
 # 规范还在变化时，Agent Skill 要把各版本的文本分开存放

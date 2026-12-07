@@ -3,6 +3,7 @@ type: Practice
 title: Record a human confirmation only when that person checked that document
 description: "A human: verification raises a concept to human-reviewed, and any tool can write one. Write it only when the named person has looked at that document in that session; sign everything else with a non-human name, such as one team name or the tool and model that did the work, and accept that it stays machine-confirmed."
 tags: [trust, verification, people, agents]
+x-okfbp-nav-title: "What human confirmation means"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 ---

@@ -3,10 +3,11 @@ type: Practice
 title: Escribir cada descripción después de leer la página
 description: No hay que rellenar las descripciones en bloque a partir de un texto que nadie ha leído. Una descripción es lo que usa quien lee un índice para decidir si abre una página, así que una descripción errónea lo lleva al lugar equivocado; escribimos unas 360, página por página. Tomar en su lugar la primera frase de cada página habría descrito 179 de nuestros 182 registros de decisión con su línea de estado.
 tags: [frontmatter, description, migration]
+x-okfbp-nav-title: "Escribir descripciones tras leer"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/write-descriptions-by-reading.md
-x-okfbp-source-sha256: "90643d52b127e2f3b520010b1aa42ab28644b9ef7b3fb4359dd0804af2c9e752"
+x-okfbp-source-sha256: "4f1c2cb1a3721893ff34b8f46055138eacedcbab4cc8c1bf3c1737500d21be50"
 ---
 
 # Escribir cada descripción después de leer la página

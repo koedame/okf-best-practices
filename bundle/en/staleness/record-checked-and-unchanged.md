@@ -3,6 +3,7 @@ type: Practice
 title: Record pages you checked and left unchanged
 description: A staleness detector keeps flagging a page after someone decides it needs no fix, because nothing it watches has changed. Keep a ledger of "checked, unchanged" keyed by the content of the page and of each dependency, so the entry expires on its own when either changes.
 tags: [staleness, ledger, review]
+x-okfbp-nav-title: "Record checked and unchanged"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

@@ -3,10 +3,11 @@ type: Pitfall
 title: ドキュメントを OKF の形にしても、エージェントの回答精度は上がらなかった
 description: 事実を問う質問 24 問を 3 つのテスト条件で出したところ、同じ LLM エージェントはどの条件でも 23 問に正解し、トークンをいちばん使ったのは OKF の形の条件でした。OKF を採用する理由は、ページの形がそろうことと読みやすいインデックスです。検索で答えが見つかる質問について、回答の精度を上げるためではありません。
 tags: [agents, accuracy, measurement]
+x-okfbp-nav-title: "構造化と回答精度"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/structure-did-not-raise-accuracy.md
-x-okfbp-source-sha256: "9ce84024ac19058aa689060ec47df69173bf4558c463abb6cb31a1cc150a5908"
+x-okfbp-source-sha256: "77ce45c46ea6e4d4a8fd0dc7d01d6a5c103f05857387246497a8bb41fcff1af7"
 ---
 
 # ドキュメントを OKF の形にしても、エージェントの回答精度は上がらなかった

@@ -3,10 +3,11 @@ type: Practice
 title: 오래된 페이지는 frontmatter의 해시가 아니라 이력에서 알아낼 수 있습니다
 description: 약 5개월 치 커밋에 적용해 보니, 버전 관리 이력과 각 페이지에 적힌 파일 경로만 쓰는 탐지기가 실제 수정의 54.2%를 표시했고, 의존 대상과 같은 커밋에서 수정된 페이지를 빼면 89.1%였습니다. frontmatter에 해시를 저장하는 것은 이력 없이 페이지만으로 검사해야 할 때로 한정하세요.
 tags: [staleness, history, sources]
+x-okfbp-nav-title: "이력으로 찾는 staleness"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/staleness-from-history.md
-x-okfbp-source-sha256: "4b3d2bf3cdf51da8c2ab3ed172f7574cba7918c2782c6c9a5188e2098b96f207"
+x-okfbp-source-sha256: "7623a0e013fd8adf826c37d44d2e197d61a5bf45978e8bfe3bd4ddb51d7db4f0"
 ---
 
 # 오래된 페이지는 frontmatter의 해시가 아니라 이력에서 알아낼 수 있습니다

@@ -3,10 +3,11 @@ type: Concept
 title: "OKF 0.3 は 1.0 の前でも使え、1 つのディレクトリから始められ、やめてもプレーンな Markdown が残る"
 description: "OKF を導入する前にチームが抱く不安に、このガイドがすでに数えたことで答えます。たとえば 2 回のアップグレードで破壊的変更が 4 つありましたが、type、title、description だけを持つページは 1 つも直す必要がありませんでした。OKF から離れることのように試していないことは、試していないと書いています。"
 tags: [adoption, costs, versions, evidence]
+x-okfbp-nav-title: "採用前の懸念"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/concerns-before-adopting.md
-x-okfbp-source-sha256: "621047f71da728b96314be2a993cafa8c10dd67f003be4da97c7c07985673583"
+x-okfbp-source-sha256: "aa9a829541166e59e50e0670b39cb130565d642421b63efc96053aa651824593"
 ---
 
 # OKF 0.3 は 1.0 の前でも使え、1 つのディレクトリから始められ、やめてもプレーンな Markdown が残る

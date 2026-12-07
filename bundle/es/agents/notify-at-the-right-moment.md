@@ -3,10 +3,11 @@ type: Practice
 title: "Avisar a las personas al terminar una sesión y a los agentes al empezar la siguiente"
 description: "Impedir que un agente terminara la sesión lo empujó a confirmar en falso. Nuestro arnés de agente no puede entregar texto a un agente al final sin mantenerlo en ejecución, así que mostramos los problemas pendientes a la persona cuando termina una sesión y al agente siguiente una sola vez, cuando empieza."
 tags: [agents, sessions, notifications]
+x-okfbp-nav-title: "Avisar en el momento adecuado"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/notify-at-the-right-moment.md
-x-okfbp-source-sha256: "de7deafef95282f2690554ec64337c23f096f76304029e69c815370c48148d63"
+x-okfbp-source-sha256: "5e1712f9685582d6fe1a5b01843fb992218f31f28542f9244a101f8198c9dd5c"
 ---
 
 # Avisar a las personas al terminar una sesión y a los agentes al empezar la siguiente

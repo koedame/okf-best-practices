@@ -6,7 +6,7 @@ tags: [links, naming, agents, checks]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/parallel-writers-collide-on-numbers.md
-x-okfbp-source-sha256: "818e50869a8a5784a365b31acc1066ff07e3eb084fff1cc6b44bad31809f4175"
+x-okfbp-source-sha256: "98ddc34dd1423c5e98d7b77bd79fab4e3389935e4df263d4839722b05817707e"
 ---
 
 # 并行写作时，两个文件会用上同一个编号

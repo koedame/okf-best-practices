@@ -3,6 +3,7 @@ type: Practice
 title: Require title and description, not only type
 description: The specification requires only type, but an index line is built from a title and a description. Make all three keys mandatory in your own bundle and reject pages that lack them, with a different message for each way a page can fail.
 tags: [frontmatter, index, checks]
+x-okfbp-nav-title: "Require title, description, type"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 ---

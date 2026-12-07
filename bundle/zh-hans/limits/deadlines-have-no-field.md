@@ -3,10 +3,11 @@ type: Concept
 title: 截止日期和里程碑没有对应的字段，所以一个项目把它们记在了笔记里
 description: "一个项目一天内两次重写计划，改成先出一个粗糙的首个版本，再配一份带截止日期的延后工作账本，并列出了 OKF 和它的工具都表达不了的 7 件事。日期、里程碑和“现在不做，但要在那之前做”，最后放进了笔记、自定义阶段和工单系统。"
 tags: [limits, planning, frontmatter]
+x-okfbp-nav-title: "截止日期没有字段"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/deadlines-have-no-field.md
-x-okfbp-source-sha256: "139791285059976ece6b4e1542a1fcf09da398fd595b060002db6a3691e2fad2"
+x-okfbp-source-sha256: "30b0f9a8803428a9f5793a1b2bab2740d1f8a9de8df8630a7ac0b4a4fd95639c"
 ---
 
 # 截止日期和里程碑没有对应的字段，所以一个项目把它们记在了笔记里

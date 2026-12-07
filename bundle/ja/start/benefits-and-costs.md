@@ -3,10 +3,11 @@ type: Concept
 title: "OKF で得たのは統一された形と読めるインデックスで、検出や回答の改善ではなかった"
 description: "ドキュメントを OKF に移すと、すべてのページが同じ形になり、インデックスをルックアップテーブルとして使えるようになりました。陳腐化の検出と LLM の回答の正確さは、自分たちのテストでは改善しませんでした。かかったコストは、ページごとのインデックスの 1 行、チェッカー、ページ単位の移行です。"
 tags: [adoption, costs, evidence]
+x-okfbp-nav-title: "得たものと得なかったもの"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/benefits-and-costs.md
-x-okfbp-source-sha256: "6fae55aa88e004b2e0cb36d53d983c487974d18b04e27bc3c2abf4b18f6d812f"
+x-okfbp-source-sha256: "9a81453e206dc7a6f6d3f571705fac50d5908681bce4bac2dacb5f5a32fce4a5"
 ---
 
 # OKF で得たのは統一された形と読めるインデックスで、検出や回答の改善ではなかった

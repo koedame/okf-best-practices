@@ -3,10 +3,11 @@ type: Concept
 title: Puede que OKF no haga falta si la búsqueda ya responde, el conjunto es pequeño o nadie lee el índice
 description: Lo que OKF aporta es una forma con tipos e índice. Si la búsqueda ya encuentra lo que necesitan los lectores, hay pocas páginas o ninguna persona ni agente lee el índice, se asumen los costos sin obtener ese beneficio.
 tags: [adoption, alternatives, costs]
+x-okfbp-nav-title: "Cuándo no usar OKF"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/when-not-to-use-okf.md
-x-okfbp-source-sha256: "8b680b8633b8711b34f0e2fc2e9888f4b35ff31135f3b86f50b9fa79c4f3755e"
+x-okfbp-source-sha256: "415ce60d8dee79399b4f364cb6e231c00b2df234699c898be010c14f0fb96c63"
 ---
 
 # Puede que OKF no haga falta si la búsqueda ya responde, el conjunto es pequeño o nadie lee el índice

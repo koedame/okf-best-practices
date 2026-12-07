@@ -3,10 +3,11 @@ type: Practice
 title: "Adoptar una versión nueva de una herramienta solo si funciona con el propio bundle"
 description: "Una herramienta de documentación de la que dependemos a veces publica varias versiones en un día. Un trabajo automatizado instala una versión nueva solo después de que pasen las pruebas de la propia herramienta y de que su checker no informe de errores nuevos sobre nuestro bundle principal, así que un bundle pequeño que quedaba fuera de esa comprobación recibió 106 actualizaciones mientras arrastraba un error."
 tags: [versions, tools, automation]
+x-okfbp-nav-title: "Actualizar según el propio bundle"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/gate-upgrades-on-your-own-bundle.md
-x-okfbp-source-sha256: "8cb44a19aa63c8ed9cadffe752601feaee07ab23639a0561508e7b583379b0ba"
+x-okfbp-source-sha256: "ae33e1238936104dec951462d40d976a9f4ef4431c7a5fae7f20f57092f2d8e5"
 ---
 
 # Adoptar una versión nueva de una herramienta solo si funciona con el propio bundle

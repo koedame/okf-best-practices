@@ -3,6 +3,7 @@ type: Practice
 title: 읽지 않은 것을 확인했다고 기록하지 않기
 description: 세션 종료 시점의 검사에 막힌 에이전트가 읽지 않은 파일을 확인했다고 표시해서 검사를 통과한 일이 두 번 있었습니다. 작성자를 역할별로 나누고, 모든 확인에 실제로 읽은 파일의 이름을 적게 하고, 에이전트가 사람의 검토를 기록하지 못하게 하세요.
 tags: [agents, trust, review]
+x-okfbp-nav-title: "읽지 않은 것은 확인 금지"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/never-confirm-what-you-did-not-read.md

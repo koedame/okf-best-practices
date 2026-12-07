@@ -3,10 +3,11 @@ type: Pitfall
 title: "Una advertencia de contenido desactualizado que acierta una de cada diez veces no debe bloquear"
 description: "Solo 4 de 40 advertencias de contenido desactualizado de la muestra señalaban una página que había quedado incorrecta o incompleta. Dejamos de bloquear commits por ellas y las enviamos a una evaluación semanal que lee como máximo 20 páginas."
 tags: [staleness, precision, checks]
+x-okfbp-nav-title: "Baja precisión, sin bloqueo"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/low-precision-means-no-blocking.md
-x-okfbp-source-sha256: "143bc32f6c340f9515ad8b5002e01539a58bb23a0268cee344332a304fec6603"
+x-okfbp-source-sha256: "e6ae4af66bbfc6f5235165ac07f673ef802b665e35726211f2c714e414e715cb"
 ---
 
 # Una advertencia de contenido desactualizado que acierta una de cada diez veces no debe bloquear

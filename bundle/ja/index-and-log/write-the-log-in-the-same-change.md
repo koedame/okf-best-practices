@@ -3,10 +3,11 @@ type: Practice
 title: ログの行は、構造を変えるその変更の中で書く
 description: log.md には、構造を変える変更ごとに散文で 1 行を書き、新しい日付が上に来る日付見出しの下に置きます。行は変更そのものに含めます。それでも、書いた日の見出しの下に入ったエントリは 29% だけでした。あわせて数えた約 20 のプロジェクトのバンドルには、ログを持つものが 1 つもありませんでした。
 tags: [log, checks]
+x-okfbp-nav-title: "ログを書くタイミング"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/write-the-log-in-the-same-change.md
-x-okfbp-source-sha256: "d5ba739a4efd8adcb3ce8316fadbedcb2975ca19c1f667e864d81fe63716e414"
+x-okfbp-source-sha256: "5fbdb9121a3241096ea2ab354dba1d8cc7006c0a9328806d50047afd1b0865c8"
 ---
 
 # ログの行は、構造を変えるその変更の中で書く

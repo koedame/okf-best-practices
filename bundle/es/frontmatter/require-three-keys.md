@@ -6,7 +6,7 @@ tags: [frontmatter, index, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/require-three-keys.md
-x-okfbp-source-sha256: "485e4aaf16fcb76149a413e4b0206d286c350a0f3f711d9add62589a5b8461b5"
+x-okfbp-source-sha256: "628aa373f11e0ecbbff6a7d3d6a3fdc5bc52b005d690cc6775ac88e6ae5ed4f1"
 ---
 
 # Exigir title y description, no solo type

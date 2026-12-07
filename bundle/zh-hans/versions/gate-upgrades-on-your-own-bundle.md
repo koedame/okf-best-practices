@@ -3,10 +3,11 @@ type: Practice
 title: "工具新版本在你的 bundle 上通过检查后再采用"
 description: "我们依赖的一个文档工具，有时一天发布好几个版本。自动任务只在该工具自己的测试通过、且它的检查工具在我们的主 bundle 上没有报告新的错误时，才安装新版本。所以一个不在这项检查范围内的小型 bundle，带着一个错误经历了 106 次升级。"
 tags: [versions, tools, automation]
+x-okfbp-nav-title: "用自己的 bundle 把关升级"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/gate-upgrades-on-your-own-bundle.md
-x-okfbp-source-sha256: "8cb44a19aa63c8ed9cadffe752601feaee07ab23639a0561508e7b583379b0ba"
+x-okfbp-source-sha256: "ae33e1238936104dec951462d40d976a9f4ef4431c7a5fae7f20f57092f2d8e5"
 ---
 
 # 工具新版本在你的 bundle 上通过检查后再采用

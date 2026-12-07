@@ -3,10 +3,11 @@ type: Pitfall
 title: Las notas al pie y los wikilinks significan otra cosa en OKF
 description: OKF lee la etiqueta de una nota al pie como un puntero a sources, así que las notas al pie corrientes provocan advertencias del validador, y no trata los [[wikilinks]] como enlaces en absoluto, así que ninguna comprobación informa de ellos. Dejamos las notas al pie como estaban, encontramos unos 650 wikilinks que quedaban en páginas procedentes de una wiki y notificamos los enlaces rotos del cuerpo como información, no como errores.
 tags: [links, markdown, validation]
+x-okfbp-nav-title: "Notas al pie y wikilinks"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/footnotes-and-wikilinks.md
-x-okfbp-source-sha256: "0049e4d422f4a25f6218c23901c5f36030e78f837cc9d990b01f310330e6fec6"
+x-okfbp-source-sha256: "a9a43f5659996d77ca20e5d70373ce1d3657743b57f721d5349919adbf3c4de2"
 ---
 
 # Las notas al pie y los wikilinks significan otra cosa en OKF

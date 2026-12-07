@@ -3,10 +3,11 @@ type: Pitfall
 title: "Una regla sin nada que comprobar informa de cero errores, y eso no es un «correcto»"
 description: "En doce bundles pequeños, cada una de nuestras 12 reglas propias se aplicaba a 0 documentos, y el checker siguió en verde durante 8 días sin confirmar nada. Conviene informar de cuántos documentos comprobó cada regla y tratar 0 de 0 como «no comprobado»."
 tags: [checks, coverage, small-bundles]
+x-okfbp-nav-title: "Cero errores sin nada que comprobar"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/zero-subjects-is-not-a-pass.md
-x-okfbp-source-sha256: "679f63f980f858d73273bda742e3c6c14dc65f130e37c272b7523c8bfef369fd"
+x-okfbp-source-sha256: "7b9fbda10bd3b5f8944400deb27782aa4513ead70798296250db4f441abb8c57"
 ---
 
 # Una regla sin nada que comprobar informa de cero errores, y eso no es un «correcto»

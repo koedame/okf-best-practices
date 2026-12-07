@@ -3,10 +3,11 @@ type: Pitfall
 title: 从现成材料填起来的 bundle，在创建当天就停住了
 description: 12 个小型 bundle 根据工单和 wiki 页面一次性批量写成，之后就停了。其中 6 个 bundle 的全部 41 份文档都在 11 小时内创建，此后 7.5 天里一份也没有增加；与此同时，它们的代码继续向前，一部分文档落在了代码后面。
 tags: [adoption, migration, staleness]
+x-okfbp-nav-title: "创建当天就停住的 bundle"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/bundles-that-froze-on-day-one.md
-x-okfbp-source-sha256: "946008e678cccc34083498b149f15091a890ef7082a76ff81ded66ea92d0dd31"
+x-okfbp-source-sha256: "265516588d22aa6399a119dd94c6b0d6c4997f1ef03de9cd948435c23bd1f468"
 ---
 
 # 从现成材料填起来的 bundle，在创建当天就停住了

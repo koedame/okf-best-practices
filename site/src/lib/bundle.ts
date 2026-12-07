@@ -11,7 +11,8 @@ import { ui } from '../i18n.js';
 // `astro build` runs from site/, and the bundle sits next to it.
 const BUNDLE_DIR = resolve(process.cwd(), '../bundle');
 
-export interface NavItem { text: string; url: string; description?: string; children: NavItem[] }
+/** `text` is the short name for lists of pages (`x-okfbp-nav-title`, else the link text); `title` is the link text as written in the index. */
+export interface NavItem { text: string; title: string; url: string; description?: string; children: NavItem[] }
 export interface NavGroup { heading: string | null; items: NavItem[] }
 
 export interface Page {
@@ -148,8 +149,16 @@ export async function getNav(lang: string): Promise<NavGroup[]> {
       const childPath = target.endsWith('/index.md') ? target.replace(/^\//, '').replace(/\.md$/, '') : null;
       const child = childPath && depth < 2 ? find(childPath) : null;
       if (child) children = parseIndex(child.body ?? '').flatMap((g) => toItems(childPath!, g.items, depth + 1));
-      return { text, url, description, children };
+      return { text: navTitleOf(target, indexPath) ?? text, title: text, url, description, children };
     });
+  // The short name a page gives itself; the entry is the translation if there is one, otherwise the English original.
+  const navTitleOf = (target: string, indexPath: string): string | undefined => {
+    if (!/^[^:#?]*\.md$/.test(target)) return undefined;
+    const base = target.startsWith('/') ? '/' : `/${indexPath.replace(/[^/]*$/, '')}`;
+    const entry = find(new URL(target, `http://bundle.invalid${base}`).pathname.slice(1).replace(/\.md$/, ''));
+    const name = entry?.data['x-okfbp-nav-title'];
+    return typeof name === 'string' && name.trim() !== '' ? name.trim() : undefined;
+  };
   const root = find('index');
   return parseIndex(root?.body ?? '').map((g) => ({ heading: g.heading, items: toItems('index.md', g.items, 0) }));
 }

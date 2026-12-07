@@ -3,10 +3,11 @@ type: Concept
 title: 검색이 이미 답을 주거나, 페이지가 적거나, 인덱스를 읽는 사람이 없다면 OKF가 필요 없을 수 있습니다
 description: OKF로 얻는 것은 타입과 인덱스를 갖춘 형태입니다. 검색으로 이미 필요한 것을 찾을 수 있거나, 페이지가 적거나, 인덱스를 읽는 사람도 에이전트도 없다면, 얻는 것 없이 비용만 듭니다.
 tags: [adoption, alternatives, costs]
+x-okfbp-nav-title: "OKF가 필요 없을 때"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/when-not-to-use-okf.md
-x-okfbp-source-sha256: "8b680b8633b8711b34f0e2fc2e9888f4b35ff31135f3b86f50b9fa79c4f3755e"
+x-okfbp-source-sha256: "415ce60d8dee79399b4f364cb6e231c00b2df234699c898be010c14f0fb96c63"
 ---
 
 # 검색이 이미 답을 주거나, 페이지가 적거나, 인덱스를 읽는 사람이 없다면 OKF가 필요 없을 수 있습니다

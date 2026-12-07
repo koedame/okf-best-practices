@@ -3,10 +3,11 @@ type: Pitfall
 title: 검사할 대상이 없는 규칙이 보고하는 오류 0건은 통과가 아닙니다
 description: 작은 번들 12개에서는 자체 규칙 12개 모두 적용할 문서가 하나도 없었는데, 검사 도구는 아무것도 확인하지 않은 채 8일 동안 초록색이었습니다. 규칙마다 문서를 몇 개 검사했는지 보고하고, 0개 중 0개는 "검사하지 않음"으로 다루세요.
 tags: [checks, coverage, small-bundles]
+x-okfbp-nav-title: "대상 0건은 통과가 아님"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/zero-subjects-is-not-a-pass.md
-x-okfbp-source-sha256: "679f63f980f858d73273bda742e3c6c14dc65f130e37c272b7523c8bfef369fd"
+x-okfbp-source-sha256: "7b9fbda10bd3b5f8944400deb27782aa4513ead70798296250db4f441abb8c57"
 ---
 
 # 검사할 대상이 없는 규칙이 보고하는 오류 0건은 통과가 아닙니다

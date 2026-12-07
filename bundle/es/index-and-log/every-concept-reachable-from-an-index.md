@@ -3,10 +3,11 @@ type: Practice
 title: Comprobar que cada concepto sea accesible desde un índice e imprimir la línea que falta
 description: La especificación no exige un índice, pero una página a la que ningún índice enlaza es una página que los lectores no encuentran. Conviene comprobar que todo sea accesible desde el índice raíz y que la comprobación imprima la línea exacta que hay que añadir y el archivo de índice donde va.
 tags: [index, checks, agents]
+x-okfbp-nav-title: "Conceptos accesibles desde un índice"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/every-concept-reachable-from-an-index.md
-x-okfbp-source-sha256: "1192b8c5ed849a3d86253e557fd009dcdf48c5b567a66334f9a47abc5d574883"
+x-okfbp-source-sha256: "a0f68b25240e7262b176656461ec9ccec379f16a290f5439508f8bbe59def66a"
 ---
 
 # Comprobar que cada concepto sea accesible desde un índice e imprimir la línea que falta

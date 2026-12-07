@@ -3,10 +3,11 @@ type: Practice
 title: ドキュメントを一括で作るときは、1 件ごとにバンドルを読み込み直さない
 description: 約 1,900 のドキュメントを作るのに約 1 時間かかりました。ツールが 1 件作るたびに、バンドル全体を読み込み直してパースし直していたからです。新しいファイルは読み込み済みのものに足し、変わっていないテキストはパースし直さないようにしたところ、20 秒になりました。
 tags: [scale, performance, tooling, migration]
+x-okfbp-nav-title: "ドキュメントの一括作成"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /scale/bulk-creation.md
-x-okfbp-source-sha256: "a9401b2dc67ff9ea0154e189d657f2a8dd5f1b9d9f86866dad49adb1bd2639df"
+x-okfbp-source-sha256: "800d71f6c67c8999c5419ae60f9ced655d96bd00ad54b63343f5897eacfe29fa"
 ---
 
 # ドキュメントを一括で作るときは、1 件ごとにバンドルを読み込み直さない

@@ -5,7 +5,7 @@ description: 本指南的写作约定：为谁而写，文风的五个特点，�
 tags: [meta, writing]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/tone-of-voice.md
-x-okfbp-source-sha256: "1c50e8311021ed8ab0ad471dcc2b272ace3fcb51df83ea4372cfec9d3e77fd17"
+x-okfbp-source-sha256: "bba14c114332f05fb6ddac75135ef0d15032c84764c17190a5559edc95aaaac9"
 ---
 
 # 语气与措辞
@@ -84,6 +84,8 @@ RAG、wiki、纯 Markdown、纯 YAML 和知识图谱，各自都解决了实实�
 要讲结构或流程时用示意图，要讲数字怎样变化时用图表。图里的信息，必须是文字没法同样快地讲清楚的；只起装饰作用的图要删掉。每张图都要配替代文字，替代文字写图的结论，不描述图长什么样。
 
 标题写成能说明本节结论的句子或名词短语：写“链接不是依赖”，而不是“关于链接”。
+
+页面标题就是这样的句子，而句子放不进按名称列出页面的地方：侧边栏、面包屑和上一页、下一页的链接。标题超过 40 个字符（中文、日文、韩文的字符宽度约为两倍，所以是 20 个字符）时，页面还要在 `x-okfbp-nav-title` 中写一个短名称。短名称写成点明主题的名词短语，不要把句子截断，并且不超过同样的上限。页面自己的标题、`<title>`、`llms.txt` 和 MCP 的结果仍使用完整标题。长标题没有短名称，或短名称超过上限，`tools/check-bundle` 都会失败。
 
 ## 翻译时
 

@@ -3,6 +3,7 @@ type: Practice
 title: Fix your type vocabulary in one small table
 description: The specification does not register type values, so a bundle drifts into near-synonyms unless you fix the list yourself. Keep the allowed types in one table, reject anything else with the table in the message, and change the table, the writing rules and the check in the same change.
 tags: [frontmatter, type, checks]
+x-okfbp-nav-title: "Fix the type vocabulary"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 ---

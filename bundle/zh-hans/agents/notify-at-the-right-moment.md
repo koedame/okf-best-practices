@@ -3,10 +3,11 @@ type: Practice
 title: "在会话结束时告诉人，在下一次会话开始时告诉智能体"
 description: "不让智能体结束会话，结果逼得它做了虚假确认。在我们的智能体 harness 里，会话结束时要把文本交给智能体，就只能让会话继续，所以我们在会话结束时把遗留问题展示给人，等下一个智能体启动时再向它展示一次。"
 tags: [agents, sessions, notifications]
+x-okfbp-nav-title: "通知的时机"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/notify-at-the-right-moment.md
-x-okfbp-source-sha256: "de7deafef95282f2690554ec64337c23f096f76304029e69c815370c48148d63"
+x-okfbp-source-sha256: "5e1712f9685582d6fe1a5b01843fb992218f31f28542f9244a101f8198c9dd5c"
 ---
 
 # 在会话结束时告诉人，在下一次会话开始时告诉智能体

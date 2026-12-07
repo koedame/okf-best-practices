@@ -3,10 +3,11 @@ type: Practice
 title: チェックは、ページとファイルが強く結びついた範囲だけで動かす
 description: 全ページを対象にした陳腐化チェックは、警告を抜き出して調べると、正しいのは 10 件に 1 件ほどでした。仕組みは変えずに、対象を 11 個の設定ファイルと、それを説明する 17 の設計ページだけに絞りました。この範囲では、スタンプの約 3 回に 1 回でページも編集されていて、全ページでの割合の約 5 倍でした。
 tags: [checks, staleness, scope]
+x-okfbp-nav-title: "チェックの範囲の絞り込み"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/scope-checks-narrowly.md
-x-okfbp-source-sha256: "7a977a0384f23112b1c53536c9c913c92f29558635df419756f0bbee4a02e33e"
+x-okfbp-source-sha256: "12ef294e5a2aa82bd0403cae1557a3f0de4d29ede0398f3f1d4785f2cbb9e9ad"
 ---
 
 # チェックは、ページとファイルが強く結びついた範囲だけで動かす

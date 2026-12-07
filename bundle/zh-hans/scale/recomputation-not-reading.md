@@ -6,7 +6,7 @@ tags: [scale, performance, tooling]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /scale/recomputation-not-reading.md
-x-okfbp-source-sha256: "fdc5283e89ae4a0f4fd4f3cd1c3663a4b7315f07fed6fbee39a3a9a7a4e44ecf"
+x-okfbp-source-sha256: "009efd6fe63153cb84bcd1d555405e4254305676a4b6a40950084f8ace1c4fd5"
 ---
 
 # 慢是因为重复计算，不是因为读文件

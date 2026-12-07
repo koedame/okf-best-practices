@@ -3,6 +3,7 @@ type: Practice
 title: Migrated and unmigrated pages can share a bundle
 description: A Markdown file without a type is not a concept and consumers skip it, so a half-migrated bundle stays conformant. Use that to migrate gradually, but keep the list of exceptions in your checker and delete it when the migration ends.
 tags: [adoption, migration, conformance]
+x-okfbp-nav-title: "Mixed bundles are valid"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

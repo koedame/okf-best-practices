@@ -3,10 +3,11 @@ type: Concept
 title: OKF 0.3 不必等到 1.0 就能用，可以从一个目录开始，停用后留下的仍是普通 Markdown
 description: 团队在采用 OKF 之前提出的顾虑，用本指南已经统计过的结果来回答。例如，两次升级中出现了四项不兼容变更，而只带 type、title 和 description 的页面一页都不用改。像停用 OKF 这样我们没有试过的事，页面会直接说明。
 tags: [adoption, costs, versions, evidence]
+x-okfbp-nav-title: "采用前的顾虑"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/concerns-before-adopting.md
-x-okfbp-source-sha256: "621047f71da728b96314be2a993cafa8c10dd67f003be4da97c7c07985673583"
+x-okfbp-source-sha256: "aa9a829541166e59e50e0670b39cb130565d642421b63efc96053aa651824593"
 ---
 
 # OKF 0.3 不必等到 1.0 就能用，可以从一个目录开始，停用后留下的仍是普通 Markdown

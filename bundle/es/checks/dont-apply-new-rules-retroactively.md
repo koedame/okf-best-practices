@@ -3,10 +3,11 @@ type: Practice
 title: "Aplicar una regla nueva a las páginas nuevas, no a todas las que ya existen"
 description: "Cuando exigimos una sección «lo que no verificamos» en los registros de decisión, el checker la hizo cumplir solo en los registros que tienen la sección y dejó en paz a los más antiguos. Una regla nueva que hace fallar todas las páginas existentes convierte una decisión en un proyecto de limpieza, o en una regla que nadie activa."
 tags: [checks, rules, migration]
+x-okfbp-nav-title: "Reglas nuevas solo a páginas nuevas"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/dont-apply-new-rules-retroactively.md
-x-okfbp-source-sha256: "22cf905d69755f7900a8216fd859341b97fd3ea702c26051579fc78cb4aeb9cb"
+x-okfbp-source-sha256: "6f8d256ba1c1f1e7ae99a0d11b066a3d3ffd0eaabf53af6ef1db2c8609c32a0b"
 ---
 
 # Aplicar una regla nueva a las páginas nuevas, no a todas las que ya existen

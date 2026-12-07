@@ -3,6 +3,7 @@ type: Pitfall
 title: Putting documents into OKF shape did not raise an agent's answer accuracy
 description: On 24 factual questions under three test conditions, the same LLM agent answered 23 correctly every time, and the OKF-shaped condition used the most tokens. Adopt OKF for a consistent shape and a readable index, not to make answers more correct on questions that search already reaches.
 tags: [agents, accuracy, measurement]
+x-okfbp-nav-title: "Structure did not raise accuracy"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

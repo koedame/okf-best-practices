@@ -3,6 +3,7 @@ type: Practice
 title: Migrate one directory at a time, and check what the script generated when you cannot
 description: Move pages in batches where someone reads each one and writes its description. When a deadline forces one scripted pass, check that every source line landed in some document, and expect the parts the script invented to break, as about 640 template descriptions and about 840 broken links did in one move of about 1,000 documents.
 tags: [adoption, migration, descriptions]
+x-okfbp-nav-title: "Migrate one directory at a time"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

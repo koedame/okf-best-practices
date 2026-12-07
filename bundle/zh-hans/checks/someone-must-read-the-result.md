@@ -3,10 +3,11 @@ type: Pitfall
 title: 检查工具报出的错误，没人读就什么也保护不了
 description: "我们的检查工具在约 20 个项目 bundle 中运行并打印错误，但测试、提交议题的任务和升级关口各自看着别处，于是有一个错误留了约七天半。每个 bundle 都要指明由哪条途径来读它的检查工具错误。"
 tags: [checks, ci, coverage, process]
+x-okfbp-nav-title: "必须有人读检查结果"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/someone-must-read-the-result.md
-x-okfbp-source-sha256: "0f8a9b3fcda4b1f3f63a433a5fb8d67d287737a3910df5cc1870e8f4033b069c"
+x-okfbp-source-sha256: "851550b51ecc1119b57e9525ceb7345732d817d965d1bc6e7222da2e2e3a9d23"
 ---
 
 # 检查工具报出的错误，没人读就什么也保护不了

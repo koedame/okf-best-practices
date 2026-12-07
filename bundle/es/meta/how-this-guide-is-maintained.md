@@ -3,9 +3,10 @@ type: Policy
 title: El inglés es la fuente, las traducciones indican cuándo se quedan atrás y la especificación prevalece en cualquier discrepancia
 description: Esta guía no oficial es un bundle de OKF v0.3 escrito en inglés y traducido al japonés, al chino simplificado, al español y al coreano. Cada traducción registra la versión en inglés de la que procede e indica cuándo el inglés es más reciente; el texto es CC BY 4.0, el código es Apache-2.0 y no se aceptan incidencias ni pull requests.
 tags: [meta, translation, license]
+x-okfbp-nav-title: "Cómo se mantiene esta guía"
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/how-this-guide-is-maintained.md
-x-okfbp-source-sha256: "74b941aa14f7e8f3b9270860ae3aa2f3170bf009c188c9227335efea1986b82a"
+x-okfbp-source-sha256: "b20479a4c59c9dd3310dd73f0362fda2df85e24106a373d68a261497278143e9"
 ---
 
 # El inglés es la fuente, las traducciones indican cuándo se quedan atrás y la especificación prevalece en cualquier discrepancia

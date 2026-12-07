@@ -3,10 +3,11 @@ type: Concept
 title: OKF로 얻은 것은 통일된 형태와 읽을 수 있는 인덱스였고, 탐지나 답변이 나아지지는 않았습니다
 description: 문서를 OKF로 옮기자 모든 페이지의 형태가 통일되었고, 인덱스를 조회용으로 쓸 수 있게 되었습니다. 테스트에서 오래된 페이지 탐지와 LLM 답변 정확도는 나아지지 않았습니다. 비용으로는 페이지마다 인덱스 한 줄, 검사 도구, 페이지 단위 마이그레이션이 들었습니다.
 tags: [adoption, costs, evidence]
+x-okfbp-nav-title: "OKF의 이점과 비용"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/benefits-and-costs.md
-x-okfbp-source-sha256: "6fae55aa88e004b2e0cb36d53d983c487974d18b04e27bc3c2abf4b18f6d812f"
+x-okfbp-source-sha256: "9a81453e206dc7a6f6d3f571705fac50d5908681bce4bac2dacb5f5a32fce4a5"
 ---
 
 # OKF로 얻은 것은 통일된 형태와 읽을 수 있는 인덱스였고, 탐지나 답변이 나아지지는 않았습니다

@@ -3,10 +3,11 @@ type: Pitfall
 title: 自動で課題として起票した警告は、間の悪いときに届く
 description: リントの警告を課題追跡ツールの課題にしたところ、バンドルを作っている途中や決定を議論している最中にも起票され、1 つのプロジェクトに一度に何件も起票されました。そうした課題 50 件のうち 21 件は、開いた時点で直すものが何も残っていませんでした。作業中は起票を止め、開いている課題はプロジェクトごとに 1 件までにします。
 tags: [people, warnings, issue-tracker, automation]
+x-okfbp-nav-title: "警告の自動起票"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/warnings-as-tickets.md
-x-okfbp-source-sha256: "6d5924408990d463694dcd8d999cd2d1b7e41d78fb34920b860628e194428e57"
+x-okfbp-source-sha256: "f1fba68fb5ff8a7abaa0a3b4740106fee6ec87229285bee24179ecd4821b03cd"
 ---
 
 # 自動で課題として起票した警告は、間の悪いときに届く

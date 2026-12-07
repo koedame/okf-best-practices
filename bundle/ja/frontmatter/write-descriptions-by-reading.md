@@ -3,10 +3,11 @@ type: Practice
 title: "description は、ページを読んでから書く"
 description: "誰も読んでいないテキストから description を一括で埋めないでください。インデックスの読み手は description を見てページを開くかどうかを決めるので、文が間違っていると読み手を違うページへ案内してしまいます。約 360 の description を 1 ページずつ書きました。代わりに各ページの最初の文を取っていたら、182 の決定レコードのうち 179 を、ステータスの行で説明することになっていました。"
 tags: [frontmatter, description, migration]
+x-okfbp-nav-title: "description の書き方"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/write-descriptions-by-reading.md
-x-okfbp-source-sha256: "90643d52b127e2f3b520010b1aa42ab28644b9ef7b3fb4359dd0804af2c9e752"
+x-okfbp-source-sha256: "4f1c2cb1a3721893ff34b8f46055138eacedcbab4cc8c1bf3c1737500d21be50"
 ---
 
 # description は、ページを読んでから書く

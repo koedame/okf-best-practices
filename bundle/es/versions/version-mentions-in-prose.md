@@ -3,10 +3,11 @@ type: Pitfall
 title: "Los números de versión escritos en el texto quedan desactualizados al actualizar"
 description: "Al pasar un bundle de OKF v0.2 a v0.3, una página seguía diciendo en su texto que los documentos usaban la v0.2. Conviene buscar en el texto las menciones de versión en el mismo cambio que sube okf_version."
 tags: [versions, prose, upgrades]
+x-okfbp-nav-title: "Versiones escritas en el texto"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/version-mentions-in-prose.md
-x-okfbp-source-sha256: "8c48e9532779ada222de633f94b28b03e145a4415fd95a1a55bca006ac5982e1"
+x-okfbp-source-sha256: "757b0ffb3733d8e5840b7ff4fac8151360b1a68c468aee717eb78c529fcfa2d8"
 ---
 
 # Los números de versión escritos en el texto quedan desactualizados al actualizar

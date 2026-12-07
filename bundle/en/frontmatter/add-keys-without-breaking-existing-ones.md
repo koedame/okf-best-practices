@@ -3,6 +3,7 @@ type: Practice
 title: Add the OKF keys on top of the frontmatter you already have
 description: When a tool already reads your pages' frontmatter, add type, title and description at the top and leave every existing key as it is. Accept the validator notices this produces, and rename a key only when it collides with a key the specification defines.
 tags: [frontmatter, migration, extensions]
+x-okfbp-nav-title: "Add keys to existing frontmatter"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

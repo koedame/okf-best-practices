@@ -3,10 +3,11 @@ type: Pitfall
 title: 경고를 이슈로 자동 등록하면 엉뚱한 때에 이슈가 생깁니다
 description: "린트 경고를 이슈 트래커의 이슈로 바꾸자, 번들을 만드는 도중에도, 결정을 아직 논의하는 중에도 이슈가 생겼고, 한 프로젝트에 한꺼번에 여러 개가 등록되기도 했습니다. 이렇게 등록된 이슈 50개 중 21개는 열었을 때 이미 고칠 것이 남아 있지 않았습니다. 작업이 진행 중일 때는 등록을 미루고, 한 프로젝트에 열어 두는 이슈는 한 번에 하나까지로 제한하세요."
 tags: [people, warnings, issue-tracker, automation]
+x-okfbp-nav-title: "경고의 이슈 자동 등록"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/warnings-as-tickets.md
-x-okfbp-source-sha256: "6d5924408990d463694dcd8d999cd2d1b7e41d78fb34920b860628e194428e57"
+x-okfbp-source-sha256: "f1fba68fb5ff8a7abaa0a3b4740106fee6ec87229285bee24179ecd4821b03cd"
 ---
 
 # 경고를 이슈로 자동 등록하면 엉뚱한 때에 이슈가 생깁니다

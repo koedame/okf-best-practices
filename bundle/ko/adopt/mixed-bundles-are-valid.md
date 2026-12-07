@@ -3,10 +3,11 @@ type: Practice
 title: 마이그레이션한 페이지와 하지 않은 페이지는 한 번들에 둘 수 있습니다
 description: type이 없는 Markdown 파일은 개념이 아니며 소비자가 건너뛰므로, 절반만 마이그레이션한 번들도 적합성을 유지합니다. 이 점을 이용해 조금씩 마이그레이션하세요. 다만 예외 목록은 검사 도구에 두고, 마이그레이션이 끝나면 지우세요.
 tags: [adoption, migration, conformance]
+x-okfbp-nav-title: "마이그레이션이 섞인 번들"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/mixed-bundles-are-valid.md
-x-okfbp-source-sha256: "495aa708cec3dca879a025f16c55be6546bd2e25f524df9e5bf70af9796c573a"
+x-okfbp-source-sha256: "6017108f483f41a9f515e99bc878825aca5548802b4e901afca356d07c10351e"
 ---
 
 # 마이그레이션한 페이지와 하지 않은 페이지는 한 번들에 둘 수 있습니다

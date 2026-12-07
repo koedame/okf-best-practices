@@ -3,10 +3,11 @@ type: Practice
 title: 새 규칙은 기존 페이지 전체가 아니라 새 페이지에 적용하기
 description: 의사 결정 기록에 "검증하지 않은 것" 절을 요구하기로 했을 때, 검사 도구는 그 절이 있는 기록에만 규칙을 적용하고 이전 기록은 건드리지 않았습니다. 새 규칙이 기존 페이지를 전부 실패시키면, 결정 하나가 대규모 정리 작업으로 번지거나 아무도 켜지 않는 규칙으로 남습니다.
 tags: [checks, rules, migration]
+x-okfbp-nav-title: "새 규칙의 소급 적용 금지"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/dont-apply-new-rules-retroactively.md
-x-okfbp-source-sha256: "22cf905d69755f7900a8216fd859341b97fd3ea702c26051579fc78cb4aeb9cb"
+x-okfbp-source-sha256: "6f8d256ba1c1f1e7ae99a0d11b066a3d3ffd0eaabf53af6ef1db2c8609c32a0b"
 ---
 
 # 새 규칙은 기존 페이지 전체가 아니라 새 페이지에 적용하기

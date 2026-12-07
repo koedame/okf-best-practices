@@ -3,10 +3,11 @@ type: Practice
 title: 변하는 명세를 위한 에이전트 스킬은 버전마다 텍스트를 따로 둡니다
 description: 1.0 이전의 OKF는 마이너 버전이 바뀔 때 호환성이 손상될 수 있으므로, 에이전트는 서로 다른 버전으로 쓰인 번들을 만날 수 있습니다. 에이전트 스킬은 버전별 명세 텍스트를 각각 별도의 참조 파일에 두고, 진입 파일에는 버전 감지, 마이그레이션 절차, 작성자 금지 사항만 두어야 합니다.
 tags: [agents, skills, versions]
+x-okfbp-nav-title: "변하는 명세의 스킬"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/a-skill-for-a-moving-spec.md
-x-okfbp-source-sha256: "07c20ef0b9cca45e85304a6c874e7f42a1e079b518dc9027c80e74c4c261f7b8"
+x-okfbp-source-sha256: "2e8df557b3310843b62c925a8fa08f920bbf425111a448d40f384b4021d5885c"
 ---
 
 # 변하는 명세를 위한 에이전트 스킬은 버전마다 텍스트를 따로 둡니다

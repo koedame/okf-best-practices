@@ -6,7 +6,7 @@ tags: [staleness, drift, granularity]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/coarse-documents-coarse-alerts.md
-x-okfbp-source-sha256: "a48d3ede008bb6e40a933a7c58e11bef1bb478b78c4b732c386ccb8f93662ccf"
+x-okfbp-source-sha256: "d1a54d41de8a3b2a59f319c6e7fba7d7e187bdf45aa38790d040ff9c38f869e3"
 ---
 
 # 粗粒度文档只给提示性的漂移通知，不给警告

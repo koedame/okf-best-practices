@@ -3,10 +3,11 @@ type: Practice
 title: draft・stable・deprecated だけを使い、厳格にするのは stable だけにする
 description: OKF は 3 つ以外の status 値を現行でないものとして扱うので、独自の値を書いたページは、知らないうちに現行の知識から外れます。値は 3 つだけを使い、未決定の提案は拡張キーで示します。draft のページでは規則違反を警告にとどめ、人がレビューして stable になった時点でエラーに切り替えます。
 tags: [trust, lifecycle, status]
+x-okfbp-nav-title: "3 つのステータス値"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/three-status-values.md
-x-okfbp-source-sha256: "bbcd3c73e690184ddded519b93e4355faf3260eef64bb4ad4d8ac4c1ec543d7e"
+x-okfbp-source-sha256: "e7a3080685af67a7b2906ae48a0d4a428e21d68873bac00c6afd8bc5b0f1b72c"
 ---
 
 # draft・stable・deprecated だけを使い、厳格にするのは stable だけにする

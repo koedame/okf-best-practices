@@ -3,6 +3,7 @@ type: Pitfall
 title: Parallel writers give two files the same sequence number
 description: When several writers each list the directory and take the next free number, two records end up with the same number under different file names, and no OKF validator notices. Make your own checker fail on duplicate numbers and name every file involved.
 tags: [links, naming, agents, checks]
+x-okfbp-nav-title: "Parallel writers collide on numbers"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

@@ -3,10 +3,11 @@ type: Concept
 title: "検索で足りている、ページが少ない、インデックスを誰も読まない場合、OKF は要らないかもしれない"
 description: "OKF で得られるのは、type とインデックスを備えた形です。読み手に必要なものを検索ですでに見つけられる、ページが少ない、インデックスを読む人もエージェントもいない、のどれかに当てはまるなら、見返りがないまま、コストだけがかかります。"
 tags: [adoption, alternatives, costs]
+x-okfbp-nav-title: "OKF が要らない場合"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/when-not-to-use-okf.md
-x-okfbp-source-sha256: "8b680b8633b8711b34f0e2fc2e9888f4b35ff31135f3b86f50b9fa79c4f3755e"
+x-okfbp-source-sha256: "415ce60d8dee79399b4f364cb6e231c00b2df234699c898be010c14f0fb96c63"
 ---
 
 # 検索で足りている、ページが少ない、インデックスを誰も読まない場合、OKF は要らないかもしれない

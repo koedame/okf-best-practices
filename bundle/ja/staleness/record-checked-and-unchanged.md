@@ -6,7 +6,7 @@ tags: [staleness, ledger, review]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/record-checked-and-unchanged.md
-x-okfbp-source-sha256: "45075d63ab6b062d16f3822060b5e4be697cf8ae8003013c36c04c450aaec00c"
+x-okfbp-source-sha256: "32babc91b6ffc9cd730bb2a389998648b0ca363b11d4e43013b7c4aad7b7319a"
 ---
 
 # 確認して変えなかったページを記録する

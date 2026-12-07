@@ -3,10 +3,11 @@ type: Pitfall
 title: "把文档整理成 OKF 形态，没有提高智能体回答的准确率"
 description: "在三种测试条件下，同一个 LLM 智能体回答 24 道事实性问题，每次都答对 23 道，而 OKF 形态的条件用掉的词元最多。采用 OKF 是为了得到一致的形态和可读的 index，而不是为了让搜索本来就能找到答案的问题答得更准。"
 tags: [agents, accuracy, measurement]
+x-okfbp-nav-title: "结构没有提高准确率"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/structure-did-not-raise-accuracy.md
-x-okfbp-source-sha256: "9ce84024ac19058aa689060ec47df69173bf4558c463abb6cb31a1cc150a5908"
+x-okfbp-source-sha256: "77ce45c46ea6e4d4a8fd0dc7d01d6a5c103f05857387246497a8bb41fcff1af7"
 ---
 
 # 把文档整理成 OKF 形态，没有提高智能体回答的准确率

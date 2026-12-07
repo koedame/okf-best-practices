@@ -3,10 +3,11 @@ type: Pitfall
 title: 여러 작성자가 동시에 쓰면 두 파일이 같은 일련번호를 받습니다
 description: 여러 작성자가 각자 디렉터리를 보고 다음 빈 번호를 가져가면, 파일 이름이 다른 두 기록이 같은 번호를 갖게 됩니다. 어떤 OKF 유효성 검사 도구도 이를 잡아내지 못합니다. 직접 만든 검사 도구가 번호가 중복되면 실패하고, 관련된 파일을 모두 알려 주게 하세요.
 tags: [links, naming, agents, checks]
+x-okfbp-nav-title: "동시 작성과 일련번호 충돌"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/parallel-writers-collide-on-numbers.md
-x-okfbp-source-sha256: "818e50869a8a5784a365b31acc1066ff07e3eb084fff1cc6b44bad31809f4175"
+x-okfbp-source-sha256: "98ddc34dd1423c5e98d7b77bd79fab4e3389935e4df263d4839722b05817707e"
 ---
 
 # 여러 작성자가 동시에 쓰면 두 파일이 같은 일련번호를 받습니다

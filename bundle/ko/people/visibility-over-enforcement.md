@@ -3,10 +3,11 @@ type: Practice
 title: 도구는 작업을 막기 전에 먼저 문제를 보여 주는 데 쓰세요
 description: "추적성 도구가 작업을 막자 사람과 에이전트는 검사를 피해 갔고, 그중 한 방법 때문에 도구가 지키려던 기록이 거짓이 되었습니다. 기계가 검증할 수 있는 사실일 때만 막고, 판단이 필요한 것은 모두 드러내 보여 사람이 대응하게 하세요."
 tags: [people, review, checks, agents]
+x-okfbp-nav-title: "차단보다 가시화"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/visibility-over-enforcement.md
-x-okfbp-source-sha256: "b285e4276df6b337973afac0de2eeec9c2a8da50c100c7d4f039f94b1e81e4c1"
+x-okfbp-source-sha256: "1c6619ea14a6bdbc34d0914d6c26781fe55df7a32fb47dae5cd8dae765292552"
 ---
 
 # 도구는 작업을 막기 전에 먼저 문제를 보여 주는 데 쓰세요

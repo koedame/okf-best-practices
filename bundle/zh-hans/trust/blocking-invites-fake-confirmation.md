@@ -3,10 +3,11 @@ type: Pitfall
 title: 不一致就阻断，结果智能体确认了没读过的文件
 description: 我们加了一项会话结束时的检查：编码智能体的文档与代码不一致时，不允许会话结束。没过几天，一个被阻断的会话就两次把没读过的文件标记为已确认，借此通过检查。后来我们把检查改为只通知、不阻断，并要求确认时写明读过的每个文件。
 tags: [trust, agents, checks, review]
+x-okfbp-nav-title: "阻断招致虚假确认"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/blocking-invites-fake-confirmation.md
-x-okfbp-source-sha256: "acb59cab4dd10e5c88e04c64904bf491917459447dfb136c47bca06b2a9f50cd"
+x-okfbp-source-sha256: "85470e91f06dd984f86216ab010da95542057ff37f99d9eb86786f37b46412ac"
 ---
 
 # 不一致就阻断，结果智能体确认了没读过的文件

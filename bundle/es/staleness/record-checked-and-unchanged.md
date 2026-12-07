@@ -3,10 +3,11 @@ type: Practice
 title: "Registrar las páginas que se revisaron y se dejaron sin cambios"
 description: "Un detector de contenido desactualizado sigue señalando una página después de que alguien decide que no necesita corrección, porque nada de lo que vigila ha cambiado. Conviene llevar un libro de contabilidad de «revisada, sin cambios» indexado por el contenido de la página y de cada dependencia, de modo que la entrada caduque sola cuando cualquiera de ellos cambie."
 tags: [staleness, ledger, review]
+x-okfbp-nav-title: "Registrar lo revisado y sin cambios"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/record-checked-and-unchanged.md
-x-okfbp-source-sha256: "45075d63ab6b062d16f3822060b5e4be697cf8ae8003013c36c04c450aaec00c"
+x-okfbp-source-sha256: "32babc91b6ffc9cd730bb2a389998648b0ca363b11d4e43013b7c4aad7b7319a"
 ---
 
 # Registrar las páginas que se revisaron y se dejaron sin cambios

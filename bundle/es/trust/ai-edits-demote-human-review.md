@@ -3,10 +3,11 @@ type: Practice
 title: Cuando un agente reescribe una página, la revisión humana pasa a ser historial
 description: Con OKF v0.3, una revisión anterior al último cambio significativo deja de contar, así que cada reescritura de un agente deja una página sin verificar. Mantuvimos esa regla, hicimos que cada agente liste las revisiones que descartó y limitamos la revisión humana a las necesidades y los requisitos, pero en los bundles de unos 20 proyectos más no había ninguna revisión que descartar, y en los tres bundles que usan el ámbito acotado no se revisó ninguna de las 18 a 22 necesidades y requisitos de cada uno.
 tags: [trust, review, agents]
+x-okfbp-nav-title: "Reescritura por agente y revisión"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/ai-edits-demote-human-review.md
-x-okfbp-source-sha256: "69f9150c171d2f1dec3d5eef067e5a50b4e4c2f8585a1e8dcf7b518526b8ea31"
+x-okfbp-source-sha256: "a3d64a8c0db031a7547d4220a0685c274564c1542e70fcb13dc67ff759431f84"
 ---
 
 # Cuando un agente reescribe una página, la revisión humana pasa a ser historial

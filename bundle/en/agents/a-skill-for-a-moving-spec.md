@@ -3,6 +3,7 @@ type: Practice
 title: An agent skill for a moving specification keeps each version's text apart
 description: Before 1.0, OKF may break between minor versions, so an agent can meet bundles written to different versions. An agent skill should keep each version's specification text in its own reference file and put only version detection, migration steps and the writer's prohibitions in its entry file.
 tags: [agents, skills, versions]
+x-okfbp-nav-title: "A skill for a moving spec"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 ---

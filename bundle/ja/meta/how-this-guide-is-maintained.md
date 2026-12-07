@@ -3,9 +3,10 @@ type: Policy
 title: 正本は英語で、訳が古くなればそう表示し、仕様と食い違えば仕様に従う
 description: この非公式ガイドは OKF v0.3 のバンドルで、英語で書いたものを日本語・簡体字中国語・スペイン語・韓国語に翻訳しています。各訳には、もとにした英語の版を記録してあり、英語のほうが新しくなるとそう表示されます。テキストは CC BY 4.0、コードは Apache-2.0 で公開しており、課題とプルリクエストは受け付けていません。
 tags: [meta, translation, license]
+x-okfbp-nav-title: "ガイドの保守と翻訳"
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/how-this-guide-is-maintained.md
-x-okfbp-source-sha256: "74b941aa14f7e8f3b9270860ae3aa2f3170bf009c188c9227335efea1986b82a"
+x-okfbp-source-sha256: "b20479a4c59c9dd3310dd73f0362fda2df85e24106a373d68a261497278143e9"
 ---
 
 # 正本は英語で、訳が古くなればそう表示し、仕様と食い違えば仕様に従う

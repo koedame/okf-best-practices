@@ -3,10 +3,11 @@ type: Practice
 title: 검토 날짜가 실제로 정해져 있을 때만 stale_after를 쓰고, 오래된 페이지는 이력으로 찾아내세요
 description: OKF의 stale_after는 그 날짜가 지나면 페이지를 다시 확인해야 한다고 정해 두는 고정 날짜입니다. 이 키를 쓴 페이지는 하나도 없으며, 오래된 페이지는 버전 이력과 핑거프린트로 탐지합니다. stale_after는 결정을 다시 검토할 날짜가 실제로 정해져 있을 때만 쓸 생각입니다.
 tags: [trust, staleness, lifecycle]
+x-okfbp-nav-title: "stale_after와 이력"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/stale-after-or-history.md
-x-okfbp-source-sha256: "19417732b5d95155d46ab6792531f091a641cda1e15357cbaa5d8b78a465661c"
+x-okfbp-source-sha256: "bf7ee36332072ecaaac961b6be10cbe106d5d29a31659bb4b4107342840552d2"
 ---
 
 # 검토 날짜가 실제로 정해져 있을 때만 stale_after를 쓰고, 오래된 페이지는 이력으로 찾아내세요

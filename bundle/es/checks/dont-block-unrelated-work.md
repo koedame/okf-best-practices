@@ -3,10 +3,11 @@ type: Pitfall
 title: "Una prueba sin enlazar no debe frenar el trabajo de todos"
 description: "Una comprobación que hacía fallar la rama principal siempre que algún archivo de pruebas no estuviera enlazado a un diseño frenó trabajo sin relación por una prueba que añadió otra persona. Conviene fallar ante documentos rotos y listar los enlaces incompletos en lugar de bloquear por ellos."
 tags: [checks, ci, traceability]
+x-okfbp-nav-title: "No bloquear trabajo ajeno"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/dont-block-unrelated-work.md
-x-okfbp-source-sha256: "ea96857362172f5ba174282f1e8b0f4a8f92bf0a56cff8944b90384e95497ccb"
+x-okfbp-source-sha256: "46c191f5fbbe5cf0b4017d533db3625a5011562fa623194812ba1ea233aa82da"
 ---
 
 # Una prueba sin enlazar no debe frenar el trabajo de todos

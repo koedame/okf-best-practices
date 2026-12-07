@@ -3,10 +3,11 @@ type: Practice
 title: 粗いドキュメントには、警告ではなく参考情報のドリフト通知を出す
 description: ドキュメントのない約 720 ファイルを粗いモジュール概要でカバーしたところ、そのうち約 540 ファイルが直近 30 日で合計約 2,100 回変更されていました。その後の 2 週間を再生すると、ドリフトを警告にしていれば約 10 件に 7 件のタスクで再確認を求めることになり、そうした再確認のうち概要の編集を伴ったのは約 2% だけでした。そこで粗いドキュメントのドリフトは参考情報にとどめ、作業を止めるのは詳細な設計ページだけにしました。
 tags: [staleness, drift, granularity]
+x-okfbp-nav-title: "粗いドキュメントのドリフト通知"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/coarse-documents-coarse-alerts.md
-x-okfbp-source-sha256: "a48d3ede008bb6e40a933a7c58e11bef1bb478b78c4b732c386ccb8f93662ccf"
+x-okfbp-source-sha256: "d1a54d41de8a3b2a59f319c6e7fba7d7e187bdf45aa38790d040ff9c38f869e3"
 ---
 
 # 粗いドキュメントには、警告ではなく参考情報のドリフト通知を出す

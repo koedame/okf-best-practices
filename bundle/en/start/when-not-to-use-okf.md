@@ -3,6 +3,7 @@ type: Concept
 title: You may not need OKF if search already answers, the set is small, or nobody reads the index
 description: What OKF returns is a typed, indexed shape. If search already finds what your readers need, you have few pages, or no person or agent reads the index, you pay the costs without that return.
 tags: [adoption, alternatives, costs]
+x-okfbp-nav-title: "When not to use OKF"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 ---

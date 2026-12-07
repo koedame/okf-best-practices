@@ -3,6 +3,7 @@ type: Pitfall
 title: Renaming an extension prefix means rewriting every page and every tool
 description: We named our first extension key after a repository and renamed it to the organization two days later, which touched 17 pages, the checker and its tests. Pick the producer name in x-<producer>-<name> once, before the first page carries it.
 tags: [extensions, frontmatter, naming]
+x-okfbp-nav-title: "Choose your prefix early"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

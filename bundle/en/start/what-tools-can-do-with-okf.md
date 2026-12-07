@@ -3,6 +3,7 @@ type: Concept
 title: OKF's types, frontmatter and x- keys let a traceability tool check, trace and re-check documents
 description: Our traceability tool keeps document kinds, typed relations and fingerprints in OKF frontmatter and x- keys, and uses them to check each kind of document and ask for re-checks; in a replay it raised 305 of 305 needed re-checks. The relation types, checks and staleness rules are the tool's own.
 tags: [adoption, traceability, tools, extensions]
+x-okfbp-nav-title: "What tools can do with OKF"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 ---

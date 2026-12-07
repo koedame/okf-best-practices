@@ -3,6 +3,7 @@ type: Practice
 title: Keep every byte you did not touch, and prove it on real bundles
 description: A tool that rewrites frontmatter should change only the lines it means to change and keep the rest byte for byte. Round-tripping every key in four real bundles of about 450 documents found three defects that our test fixtures had missed.
 tags: [extensions, frontmatter, tools, testing]
+x-okfbp-nav-title: "Preserve what you did not touch"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

@@ -3,10 +3,11 @@ type: Practice
 title: 검사 도구의 테스트 이름을 "X일 때 Y"로 지으면 이름이 곧 명세가 됩니다
 description: 번들 검사 도구의 테스트는 모두 조건과 기대하는 동작을 이름으로 삼습니다. 약 75개인 테스트 이름을 죽 읽으면 검사 도구의 규칙집이 되고, 검토자는 테스트 본문을 읽지 않고도 변경이 어떤 동작에 영향을 주는지 알 수 있습니다.
 tags: [checks, testing, documentation]
+x-okfbp-nav-title: "명세가 되는 테스트 이름"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/test-names-as-specification.md
-x-okfbp-source-sha256: "b3f9b53e6552df529372f9f25a1f40fa9943d942861dc80e6f815fc4b9f3d776"
+x-okfbp-source-sha256: "91119fb422c17ce45e9fed7674a22cdcab783e7f1124ca6b9b98204082e48b82"
 ---
 
 # 검사 도구의 테스트 이름을 "X일 때 Y"로 지으면 이름이 곧 명세가 됩니다

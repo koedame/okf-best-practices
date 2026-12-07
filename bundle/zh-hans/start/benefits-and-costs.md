@@ -3,10 +3,11 @@ type: Concept
 title: OKF 带来的是统一的页面形态和好查的 index，而不是更好的检测或回答
 description: 文档迁移到 OKF 后，每个页面有了统一的形态，index 也能当作查找表使用。在我们的测试中，过时检测没有改善，大语言模型 (LLM) 的回答准确率也没有提高。代价是每个页面要在 index 中写一行、要维护一个检查工具、要逐页迁移。
 tags: [adoption, costs, evidence]
+x-okfbp-nav-title: "OKF 的收益与代价"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/benefits-and-costs.md
-x-okfbp-source-sha256: "6fae55aa88e004b2e0cb36d53d983c487974d18b04e27bc3c2abf4b18f6d812f"
+x-okfbp-source-sha256: "9a81453e206dc7a6f6d3f571705fac50d5908681bce4bac2dacb5f5a32fce4a5"
 ---
 
 # OKF 带来的是统一的页面形态和好查的 index，而不是更好的检测或回答

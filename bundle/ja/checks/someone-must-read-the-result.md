@@ -3,10 +3,11 @@ type: Pitfall
 title: エラーを報告するチェッカーも、誰かが結果を読むまでは何も守らない
 description: "チェッカーは約 20 のプロジェクトのバンドルで動いてエラーを出力していましたが、テスト、課題を起票するジョブ、アップグレードのゲートはどれも別のところを見ていたので、あるエラーは約 7 日半残りました。バンドルごとに、チェッカーのエラーを読む経路を決めておきます。"
 tags: [checks, ci, coverage, process]
+x-okfbp-nav-title: "チェック結果を読む人"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/someone-must-read-the-result.md
-x-okfbp-source-sha256: "0f8a9b3fcda4b1f3f63a433a5fb8d67d287737a3910df5cc1870e8f4033b069c"
+x-okfbp-source-sha256: "851550b51ecc1119b57e9525ceb7345732d817d965d1bc6e7222da2e2e3a9d23"
 ---
 
 # エラーを報告するチェッカーも、誰かが結果を読むまでは何も守らない

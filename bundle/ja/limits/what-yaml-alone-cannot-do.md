@@ -3,6 +3,7 @@ type: Concept
 title: frontmatter だけではできなかったこと
 description: YAML の frontmatter だけでは解けず、本文かツールの助けが要った 5 つの問題（内容のハッシュ、型付きの関係、YAML が別の型として読む値、パースのコスト、手書きのスタイル）について、試したこと、足りなかったこと、足したものを書いています。
 tags: [frontmatter, yaml, limits, tooling]
+x-okfbp-nav-title: "frontmatter だけの限界"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-yaml-alone-cannot-do.md

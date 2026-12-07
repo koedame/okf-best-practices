@@ -3,10 +3,11 @@ type: Pitfall
 title: El frontmatter rompe las herramientas que leen las páginas como texto plano
 description: Tras añadir el frontmatter de OKF, una exportación a una wiki mostró el frontmatter como texto visible, la comprobación que relee lo subido comparó contenido equivocado y falló un límite de líneas. Antes de migrar, conviene listar todas las herramientas que envían, cuentan o calculan hashes del Markdown, y hacer que quiten u omitan el frontmatter.
 tags: [adoption, frontmatter, exports]
+x-okfbp-nav-title: "Frontmatter y texto plano"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/frontmatter-breaks-exports.md
-x-okfbp-source-sha256: "022e986af9652e6915be94b076e27e8977db2fb6357f89d2a1a859ab23a6b708"
+x-okfbp-source-sha256: "33e172b111c923d1853e6d7593337288c0c5b0e758669ea1637b4d9c51e18524"
 ---
 
 # El frontmatter rompe las herramientas que leen las páginas como texto plano

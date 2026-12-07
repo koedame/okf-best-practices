@@ -3,10 +3,11 @@ type: Pitfall
 title: 脚注和 wikilink 在 OKF 中另有含义
 description: "OKF 把脚注标签当作指向 sources 的指针，所以普通脚注会引来验证器的警告；[[wikilinks]] 则根本不算链接，所以没有任何检查会报告它们。我们保留了原有的脚注；在来自 wiki 的页面里找到约 650 个残留的 wikilink；正文中的失效链接按信息报告，不按错误报告。"
 tags: [links, markdown, validation]
+x-okfbp-nav-title: "脚注与 wikilink"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/footnotes-and-wikilinks.md
-x-okfbp-source-sha256: "0049e4d422f4a25f6218c23901c5f36030e78f837cc9d990b01f310330e6fec6"
+x-okfbp-source-sha256: "a9a43f5659996d77ca20e5d70373ce1d3657743b57f721d5349919adbf3c4de2"
 ---
 
 # 脚注和 wikilink 在 OKF 中另有含义

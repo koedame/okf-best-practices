@@ -3,6 +3,7 @@ type: Pitfall
 title: A page copied from a template keeps type Template
 description: If your template file is itself a concept with type Template, a page copied from it starts with the wrong type and nothing in the specification complains. Tie the expected type to the directory, and have the check name the line to change.
 tags: [frontmatter, type, templates]
+x-okfbp-nav-title: "Type Template left behind"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

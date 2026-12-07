@@ -3,9 +3,10 @@ type: Policy
 title: 以英文为原文，译文落后时会注明，与规范冲突时以规范为准
 description: 这份非官方指南是用英文编写的 OKF v0.3 bundle，另有日语、简体中文、西班牙语和韩语译文。每份译文都记录所依据的英文版本，英文更新后会在页面上注明。文字采用 CC BY 4.0 许可，代码采用 Apache-2.0 许可，不接受议题和拉取请求。
 tags: [meta, translation, license]
+x-okfbp-nav-title: "本指南的维护方式"
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/how-this-guide-is-maintained.md
-x-okfbp-source-sha256: "74b941aa14f7e8f3b9270860ae3aa2f3170bf009c188c9227335efea1986b82a"
+x-okfbp-source-sha256: "b20479a4c59c9dd3310dd73f0362fda2df85e24106a373d68a261497278143e9"
 ---
 
 # 以英文为原文，译文落后时会注明，与规范冲突时以规范为准

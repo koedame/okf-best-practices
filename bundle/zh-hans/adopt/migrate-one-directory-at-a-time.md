@@ -3,10 +3,11 @@ type: Practice
 title: 按目录逐个迁移；做不到时，检查脚本生成的内容
 description: 分批迁移页面，每一批都有人逐页读过，再写页面的描述。如果期限逼得只能用脚本一次完成，就检查每一行源内容都落进了某份文档，并做好准备：脚本自己编出来的部分会出问题。在一次约 1,000 份文档的迁移中，约 640 条模板描述和约 840 个损坏的链接就是这样。
 tags: [adoption, migration, descriptions]
+x-okfbp-nav-title: "按目录逐个迁移"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/migrate-one-directory-at-a-time.md
-x-okfbp-source-sha256: "35c8bb7eff0b7732de654464ec4d78e06f0f135329bef3ed2f676ea263a9be5d"
+x-okfbp-source-sha256: "6f113ffdee5979bd26e545701c32121abd8034baaf45e5b0fd58ffe9117336e2"
 ---
 
 # 按目录逐个迁移；做不到时，检查脚本生成的内容

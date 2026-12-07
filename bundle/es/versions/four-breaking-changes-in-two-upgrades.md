@@ -3,6 +3,7 @@ type: Pitfall
 title: "Cuatro cambios importantes en dos actualizaciones"
 description: "De la v0.1 a la v0.3, la especificación de OKF hizo cuatro cambios importantes, dos en cada actualización. Antes de la 1.0 eso está permitido, así que conviene limitar el frontmatter a las claves que se han mantenido estables y fijar la versión a la que se apunta."
 tags: [versions, breaking-changes, adoption]
+x-okfbp-nav-title: "Cuatro cambios importantes"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/four-breaking-changes-in-two-upgrades.md

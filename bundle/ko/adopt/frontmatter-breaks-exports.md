@@ -3,10 +3,11 @@ type: Pitfall
 title: frontmatter는 페이지를 일반 텍스트로 읽는 도구를 깨뜨립니다
 description: OKF frontmatter를 추가하자 위키로 내보낸 페이지에 frontmatter가 그대로 보였고, 업로드 후 다시 읽어 확인하는 검사가 엉뚱한 내용을 비교했으며, 줄 수 제한 검사가 실패했습니다. 마이그레이션하기 전에 Markdown을 다른 곳으로 보내거나 분량을 세거나 해시하는 도구를 모두 목록으로 만들고, 그 도구에서 frontmatter를 떼어 내거나 건너뛰게 하세요.
 tags: [adoption, frontmatter, exports]
+x-okfbp-nav-title: "frontmatter와 내보내기"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/frontmatter-breaks-exports.md
-x-okfbp-source-sha256: "022e986af9652e6915be94b076e27e8977db2fb6357f89d2a1a859ab23a6b708"
+x-okfbp-source-sha256: "33e172b111c923d1853e6d7593337288c0c5b0e758669ea1637b4d9c51e18524"
 ---
 
 # frontmatter는 페이지를 일반 텍스트로 읽는 도구를 깨뜨립니다

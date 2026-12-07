@@ -3,10 +3,11 @@ type: Practice
 title: 이미 있는 frontmatter 위에 OKF 키를 얹습니다
 description: 도구가 이미 페이지의 frontmatter를 읽고 있다면, 맨 위에 type, title, description을 추가하고 기존 키는 모두 그대로 두세요. 그러면 유효성 검사 도구가 알림을 내는데, 이 알림은 받아들이세요. 키 이름은 명세가 정의한 키와 충돌할 때만 바꾸세요.
 tags: [frontmatter, migration, extensions]
+x-okfbp-nav-title: "기존 키 위에 키 더하기"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/add-keys-without-breaking-existing-ones.md
-x-okfbp-source-sha256: "f9be9a6be40e59a6d17b268e44aabc43662aff5919270b4031aa5f422ab4fb94"
+x-okfbp-source-sha256: "a3413dfd7464b1bf789a9600798b859bb5b362f049e93e8a0cd4908f5df0fb55"
 ---
 
 # 이미 있는 frontmatter 위에 OKF 키를 얹습니다

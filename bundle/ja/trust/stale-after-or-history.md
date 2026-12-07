@@ -3,10 +3,11 @@ type: Practice
 title: 見直しの日付が決まっているときだけ stale_after を書き、陳腐化は履歴から検出する
 description: OKF の stale_after は、その日以降はページを確認し直す必要がある、という固定の日付です。このバンドルのページにはどれも付けておらず、陳腐化はバージョン履歴とフィンガープリントから検出しています。stale_after を使うのは、決定の見直しが本当に日付で決まる場合だけです。
 tags: [trust, staleness, lifecycle]
+x-okfbp-nav-title: "stale_after と履歴"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/stale-after-or-history.md
-x-okfbp-source-sha256: "19417732b5d95155d46ab6792531f091a641cda1e15357cbaa5d8b78a465661c"
+x-okfbp-source-sha256: "bf7ee36332072ecaaac961b6be10cbe106d5d29a31659bb4b4107342840552d2"
 ---
 
 # 見直しの日付が決まっているときだけ stale_after を書き、陳腐化は履歴から検出する

@@ -3,10 +3,11 @@ type: Practice
 title: 사람이 그 문서를 확인했을 때만 사람의 확인을 기록하세요
 description: "`human:` 확인이 있으면 개념은 human-reviewed 등급이 되며, 이 줄은 어떤 도구로도 쓸 수 있습니다. 지정한 사람이 그 세션에서 그 문서를 실제로 봤을 때만 쓰고, 나머지는 팀 이름 하나나 작업한 도구와 모델 이름처럼 사람이 아닌 이름으로 서명하세요. 그런 문서는 machine-confirmed에 머물러도 괜찮다고 받아들이세요."
 tags: [trust, verification, people, agents]
+x-okfbp-nav-title: "사람의 확인이 뜻하는 것"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/what-human-confirmation-means.md
-x-okfbp-source-sha256: "da961a28eb5d2302e8a5f5eba01b6835eb6938d5f08d0b98acb1b3472f5231ae"
+x-okfbp-source-sha256: "40945046d27bffbc5957847730a04d3eedbb01e9047bfc73c78094abc79c9c5a"
 ---
 
 # 사람이 그 문서를 확인했을 때만 사람의 확인을 기록하세요

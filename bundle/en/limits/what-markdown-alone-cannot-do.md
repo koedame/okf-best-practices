@@ -3,6 +3,7 @@ type: Concept
 title: What the Markdown body alone could not do
 description: Six problems that prose and Markdown structure could not solve without frontmatter or a check - knowing what exists, a checklist that cannot stop a change, untyped links, tables that must be complete, dependencies guessed from paths, and state that lives outside any page. For each, what we tried, what was missing, and what we added.
 tags: [markdown, limits, checks]
+x-okfbp-nav-title: "What Markdown alone cannot do"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 ---

@@ -3,10 +3,11 @@ type: Practice
 title: 決定レコードには必ず、確認していないことを書く節を設ける
 description: 決定は仮定の上に成り立っていますが、どの仮定が確認済みなのかは読み手には見えません。仮定を 1 つずつ挙げ、「どう確認し、結果はどうだったか」か「なぜ確認せずに進め、何があれば見直すか」のどちらかを添えます。どちらもない項目はチェッカーが拒否します。
 tags: [decisions, review, people, checks]
+x-okfbp-nav-title: "未確認事項の節"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/write-down-what-you-did-not-verify.md
-x-okfbp-source-sha256: "08f3ecf80004446896f9854bd86ef81effc46006ca1ba5678d6d2e72f19d8dd9"
+x-okfbp-source-sha256: "a0d180676c60c7897da9ac4c15e02b5fa8612756cd2ba4850466539603e0b100"
 ---
 
 # 決定レコードには必ず、確認していないことを書く節を設ける

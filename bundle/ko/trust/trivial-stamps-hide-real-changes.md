@@ -3,10 +3,11 @@ type: Pitfall
 title: 실제 변경에 사소한 변경 스탬프를 찍으면 trust tier와 상시 검사에 그 변경이 드러나지 않습니다
 description: OKF에서는 의미 없는 편집이 generated.at을 바꾸지 않으며, 직접 만든 도구는 여기서 더 나아가 사소한 변경 스탬프를 찍어도 다운스트림 링크를 확인된 상태로 둡니다. 의미가 바뀐 편집에 이 스탬프를 쓰면 이전의 사람의 검토가 그대로 남고, 다운스트림에서 재확인 요청이 생기지 않습니다. 그 변경을 보여 주는 것은 해당 변경의 diff 보고서뿐입니다. 독자가 의존하는 내용이 하나도 바뀌지 않았을 때만 쓰고, 이 스탬프를 찍은 편집은 따로 감사하세요.
 tags: [trust, review, traceability]
+x-okfbp-nav-title: "사소한 스탬프의 은폐"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/trivial-stamps-hide-real-changes.md
-x-okfbp-source-sha256: "f4b134cfe4ee00407dc0039228edbebcd65e2c90e85f172ec929036462203dc3"
+x-okfbp-source-sha256: "6730026d631b504f7ff5dc9f04e76e952a8a3330b8e10e475ca3b901ad347435"
 ---
 
 # 실제 변경에 사소한 변경 스탬프를 찍으면 trust tier와 상시 검사에 그 변경이 드러나지 않습니다

@@ -3,10 +3,11 @@ type: Playbook
 title: "最初のバンドルは、1 つのディレクトリ、ルートのインデックス、初日から守る 5 つのルールでできている"
 description: "すでに保守している 1 つのディレクトリから始めます。okf_version を持つルートの index.md を足し、各ページを読んだうえで type、title、description を付け、すべてのページをインデックスに載せ、初日から 5 つのルールを守ります。後から足したルールが 1 つあり、そのせいで 17 ページとコードを書き直しました。"
 tags: [getting-started, bundle, index]
+x-okfbp-nav-title: "最初のバンドル"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/your-first-bundle.md
-x-okfbp-source-sha256: "42944710ce4a34a203a567c3f7dc64390e44eb2fe5d4ebfede7dcadcd78d475a"
+x-okfbp-source-sha256: "db0aa59cc8b5d434d824d69aa15148d70b0f383e40a1fc18e51ec51a415e8d24"
 ---
 
 # 最初のバンドルは、1 つのディレクトリ、ルートのインデックス、初日から守る 5 つのルールでできている

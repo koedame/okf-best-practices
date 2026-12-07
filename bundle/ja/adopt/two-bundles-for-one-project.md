@@ -3,10 +3,11 @@ type: Pitfall
 title: 同じプロジェクトに 2 つ目のバンドルを足すなら、関係を決めないと 1 つ目と離れていく
 description: プロジェクトにすでにバンドルか、バンドルのように働く文章があるところに 2 つ目のバンドルを足すと、2 つ目には 1 つ目へのリンクがなく、ID も 1 つ目とぶつかります。あるプロジェクトでは、公開の文章の例が非公開のバンドルと同じ形の ID を使っていたので、非公開の ID の漏れを探すチェックが 35 の公開ファイルで反応しました。
 tags: [adoption, scope, identifiers]
+x-okfbp-nav-title: "同じプロジェクトの 2 つ目のバンドル"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/two-bundles-for-one-project.md
-x-okfbp-source-sha256: "e89940e27f9b53afc7a99330f06fc0618e99ea4008775a585198792a0c321336"
+x-okfbp-source-sha256: "c294c6c118f4f0810fb6cc152904b1cbde80d12d78cde0d1a25c474620723a00"
 ---
 
 # 同じプロジェクトに 2 つ目のバンドルを足すなら、関係を決めないと 1 つ目と離れていく

@@ -3,10 +3,11 @@ type: Concept
 title: Los plazos y los hitos no tenían campo, así que un proyecto los guardó en una nota
 description: "Un proyecto reescribió su plan dos veces en un día hasta dejarlo en una primera versión aproximada y una lista del trabajo aplazado con plazos, y enumeró 7 cosas que ni OKF ni su herramienta podían expresar. Las fechas, los hitos y el «ahora no, pero para entonces» acabaron en una nota, una fase personalizada y el gestor de incidencias."
 tags: [limits, planning, frontmatter]
+x-okfbp-nav-title: "Plazos e hitos sin campo"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/deadlines-have-no-field.md
-x-okfbp-source-sha256: "139791285059976ece6b4e1542a1fcf09da398fd595b060002db6a3691e2fad2"
+x-okfbp-source-sha256: "30b0f9a8803428a9f5793a1b2bab2740d1f8a9de8df8630a7ac0b4a4fd95639c"
 ---
 
 # Los plazos y los hitos no tenían campo, así que un proyecto los guardó en una nota

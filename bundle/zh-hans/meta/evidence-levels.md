@@ -3,9 +3,10 @@ type: Policy
 title: 每个实践都标有四个证据等级之一，任何页面都不把等级标得比实际更高
 description: 本指南的每个实践和陷阱，都在 frontmatter 和开头几行标明证据等级：实测、亲历、预判或推论。材料介于两个等级之间时，取较低的那个。
 tags: [meta, evidence]
+x-okfbp-nav-title: "证据等级"
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/evidence-levels.md
-x-okfbp-source-sha256: "ec1ccce040dbcaf372f4cd743d45656abb2b668b9e807a081c4b01dfd9f6c8b3"
+x-okfbp-source-sha256: "3f6c31446602d92edc30d2636d31ca7a7789274f6ead75ee36bc64dad926dbf2"
 ---
 
 # 每个实践都标有四个证据等级之一，任何页面都不把等级标得比实际更高

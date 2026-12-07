@@ -3,10 +3,11 @@ type: Practice
 title: 검사 도구는 생각보다 훨씬 자주 돌아가므로 빠르게 만들기
 description: 번들 검사 도구는 에이전트 작업 세션 약 1,100개 동안 약 660번 호출되었고, 파일을 바꾼 에이전트 턴이 끝날 때마다도 돌았습니다. 프로파일링해 보니 YAML 파싱과 중복 작업이 시간 대부분을 차지했습니다. 세 차례 개선해서 검사 한 번에 걸리는 시간을 4.0~4.9초에서 0.11초로 줄였습니다.
 tags: [checks, performance, tools]
+x-okfbp-nav-title: "빠른 검사 도구"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/make-the-checker-fast.md
-x-okfbp-source-sha256: "ecf6475b3303e69fbf4eda7230d2ce51b30e8103571674b86c0cf8c826946a0e"
+x-okfbp-source-sha256: "9fdce6255e3dea6594886ee9d57ebc7c7712e9b7ad24051e29c3d59fbc2151b4"
 ---
 
 # 검사 도구는 생각보다 훨씬 자주 돌아가므로 빠르게 만들기

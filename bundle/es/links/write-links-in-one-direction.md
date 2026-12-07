@@ -3,10 +3,11 @@ type: Practice
 title: Escribir cada relación una sola vez, de descendente a ascendente, y calcular la inversa
 description: Una relación escrita en las dos páginas acabará desajustándose. Nuestros documentos de trazabilidad registran cada enlace con tipo solo en la página descendente, que apunta a la ascendente mediante un ID estable. Una herramienta calcula el sentido inverso cuando se pide y copia los enlaces guardados al cuerpo como enlaces Markdown simples.
 tags: [links, traceability, extensions]
+x-okfbp-nav-title: "Relaciones escritas en un solo sentido"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/write-links-in-one-direction.md
-x-okfbp-source-sha256: "e56d766da2ed15728a26e59688153bd0f1d5af47a69a68ae30ce4978eb19d8d6"
+x-okfbp-source-sha256: "d63ebe404077f6be6adc3d2896031ab9442d8c403f07e52c5728e22214958304"
 ---
 
 # Escribir cada relación una sola vez, de descendente a ascendente, y calcular la inversa

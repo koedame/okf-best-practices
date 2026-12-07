@@ -6,7 +6,7 @@ tags: [versions, prose, upgrades]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/version-mentions-in-prose.md
-x-okfbp-source-sha256: "8c48e9532779ada222de633f94b28b03e145a4415fd95a1a55bca006ac5982e1"
+x-okfbp-source-sha256: "757b0ffb3733d8e5840b7ff4fac8151360b1a68c468aee717eb78c529fcfa2d8"
 ---
 
 # 正文里写下的版本号会在升级后过时

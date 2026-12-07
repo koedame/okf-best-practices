@@ -83,6 +83,8 @@ Use a diagram when the point is a structure or a flow, and a chart when the poin
 
 Headings are sentences or noun phrases that say what the section concludes: "Links are not dependencies", not "About links".
 
+A page title is a sentence like that, and a sentence does not fit where pages are listed by name: the sidebar, the breadcrumb and the links to the previous and next page. When a title is longer than 40 characters (20 in Japanese, Chinese and Korean, whose characters are about twice as wide), the page also carries a short name in `x-okfbp-nav-title`. Write it as a noun phrase that names the topic, not as a cut-off sentence, and keep it within the same limit. The page's own heading, its `<title>`, `llms.txt` and the MCP results keep the full title. `tools/check-bundle` fails a long title without a short name and a short name over the limit.
+
 ## Across languages
 
 English is the source. A translation carries the same claims at the same strength: no added enthusiasm, no softened failure.

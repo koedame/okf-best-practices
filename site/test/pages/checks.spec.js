@@ -108,6 +108,21 @@ test.describe('the whole site', () => {
   // These compare pages with each other, so they read the built HTML files instead of opening each page.
   const FACTS = PAGES.map(pageFacts);
 
+  test('when the sidebar, the breadcrumb and the previous and next links name a page, the name is within the limit of its language', () => {
+    // The limits are the ones tools/check-bundle enforces on x-okfbp-nav-title.
+    const LIMITS = { en: 40, es: 40, ja: 20, 'zh-hans': 20, ko: 20 };
+    const tooLong = [];
+    let counted = 0;
+    for (const p of FACTS.filter((page) => !page.untranslated)) {
+      for (const { where, text } of p.names) {
+        counted += 1;
+        if ([...text].length > LIMITS[p.language]) tooLong.push(`${p.url} ${where}: "${text}" (${[...text].length} > ${LIMITS[p.language]})`);
+      }
+    }
+    expect(counted).toBeGreaterThan(1000);
+    expect(tooLong).toEqual([]);
+  });
+
   test('when all pages are compared, titles and descriptions are unique within a language and hreflang alternates point back at each other', () => {
     const seen = FACTS;
     // A word can be the same in two languages ("Frontmatter"), and an untranslated page repeats the English one,

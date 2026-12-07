@@ -22,7 +22,7 @@ export const GET: APIRoute = async () => {
     for (const item of flatten(group.items)) {
       const page = byUrl.get(item.url);
       const target = page ? absoluteUrl(markdownUrl(DEFAULT_LANGUAGE, page.path)) : absoluteUrl(item.url);
-      lines.push(`- [${item.text}](${target})${page?.description ? `: ${page.description}` : ''}`);
+      lines.push(`- [${item.title}](${target})${page?.description ? `: ${page.description}` : ''}`);
     }
     lines.push('');
   }

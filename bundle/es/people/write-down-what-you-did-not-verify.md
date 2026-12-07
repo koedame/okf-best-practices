@@ -3,10 +3,11 @@ type: Practice
 title: Dar a cada registro de decisión una sección con lo que no se verificó
 description: Una decisión descansa en supuestos, y quien lee no puede ver cuáles se comprobaron. Enumerar cada uno con cómo se comprobó y el resultado, o con el motivo para seguir adelante sin comprobarlo y qué obligaría a revisarlo, y dejar que un checker rechace los elementos que no tengan ninguna de las dos cosas.
 tags: [decisions, review, people, checks]
+x-okfbp-nav-title: "Anotar lo que no se verificó"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/write-down-what-you-did-not-verify.md
-x-okfbp-source-sha256: "08f3ecf80004446896f9854bd86ef81effc46006ca1ba5678d6d2e72f19d8dd9"
+x-okfbp-source-sha256: "a0d180676c60c7897da9ac4c15e02b5fa8612756cd2ba4850466539603e0b100"
 ---
 
 # Dar a cada registro de decisión una sección con lo que no se verificó

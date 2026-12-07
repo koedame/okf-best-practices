@@ -3,10 +3,11 @@ type: Practice
 title: 复查日期确定时才写 stale_after，是否过时从历史判断
 description: OKF 的 stale_after 是一个固定日期，过了这个日期页面就必须重新检查。我们的页面都没有写它，而是根据版本历史和指纹检测过时；只有某项决策的复查确实落在某个日期上时，才会使用 stale_after。
 tags: [trust, staleness, lifecycle]
+x-okfbp-nav-title: "stale_after 与历史"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/stale-after-or-history.md
-x-okfbp-source-sha256: "19417732b5d95155d46ab6792531f091a641cda1e15357cbaa5d8b78a465661c"
+x-okfbp-source-sha256: "bf7ee36332072ecaaac961b6be10cbe106d5d29a31659bb4b4107342840552d2"
 ---
 
 # 复查日期确定时才写 stale_after，是否过时从历史判断

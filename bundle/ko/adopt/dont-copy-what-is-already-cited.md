@@ -3,10 +3,11 @@ type: Practice
 title: 원본이 남아 있는 동안에는, 번호로 인용되는 기록을 복사하지 말고 가리킵니다
 description: 새 번들에서 번호가 매겨진 기존 기록이 필요한데 그 기록이 원래 자리에 계속 남는다면(1,000번 넘게 인용된 의사 결정 기록 등), 바깥에서 참조하세요. 복사하면 ID가 같은 것이 둘 생깁니다. 원본을 삭제해야 한다면 복사가 곧 이전이 되는데, 한 번들은 기록 약 130개를 옮기고 같은 날 원본을 삭제했습니다.
 tags: [adoption, identifiers, decision-records]
+x-okfbp-nav-title: "인용되는 기록은 가리키기"
 x-okfbp-evidence: anticipated
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/dont-copy-what-is-already-cited.md
-x-okfbp-source-sha256: "f81374734104c47539210cbe49c9790c9a2564d6a5f01fbd037c475cdc7c09c8"
+x-okfbp-source-sha256: "3b03ea24ddcd68d0e804cf0eb7f6c4c30b1572d9df418367f41424050bd67375"
 ---
 
 # 원본이 남아 있는 동안에는, 번호로 인용되는 기록을 복사하지 말고 가리킵니다

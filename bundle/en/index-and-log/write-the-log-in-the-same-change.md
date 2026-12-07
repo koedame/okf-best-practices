@@ -3,6 +3,7 @@ type: Practice
 title: Write the log line in the same change that alters the structure
 description: Keep log.md as one prose line per structural change under date headings, newest first, and write the line in the change itself; even so, only 29% of our entries landed under the heading for the day they were written. None of the about 20 project bundles we also counted kept a log.
 tags: [log, checks]
+x-okfbp-nav-title: "Write the log in the same change"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 ---

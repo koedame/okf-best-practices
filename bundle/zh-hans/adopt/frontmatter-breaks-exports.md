@@ -3,10 +3,11 @@ type: Pitfall
 title: frontmatter 会让按纯文本读取页面的工具出错
 description: 我们加上 OKF frontmatter 后，一次 wiki 导出把 frontmatter 显示成了正文文字，一项回读检查比对了错误的内容，一条行数限制也没通过。迁移之前，先列出所有会发送、统计你的 Markdown 或对它计算哈希的工具，让它们去掉或跳过 frontmatter。
 tags: [adoption, frontmatter, exports]
+x-okfbp-nav-title: "frontmatter 与纯文本工具"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/frontmatter-breaks-exports.md
-x-okfbp-source-sha256: "022e986af9652e6915be94b076e27e8977db2fb6357f89d2a1a859ab23a6b708"
+x-okfbp-source-sha256: "33e172b111c923d1853e6d7593337288c0c5b0e758669ea1637b4d9c51e18524"
 ---
 
 # frontmatter 会让按纯文本读取页面的工具出错

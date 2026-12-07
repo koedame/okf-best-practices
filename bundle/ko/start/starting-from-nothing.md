@@ -3,10 +3,11 @@ type: Practice
 title: 아무것도 없이 시작하는 번들은 초안으로 표시하고, 코드와 테스트가 생기면 모든 검사를 켭니다
 description: 옮길 것이 없는 새 프로젝트에서 문서 84개를 13분 만에 썼고, 요구사항 54개 중 테스트 설계가 있는 것은 하나도 없었습니다. 이런 번들은 초안으로 표시하고, 문서를 더하는 변경에서 인덱스도 다시 만들고, 코드와 테스트 결과가 연결되면 모든 검사를 켜세요. 한 번들은 약 22시간 만에 그렇게 했습니다.
 tags: [adoption, checks, drafting]
+x-okfbp-nav-title: "맨바닥에서 시작"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/starting-from-nothing.md
-x-okfbp-source-sha256: "969382f96a8f5391ec9587e67c4dbc0ab898efde812d82fc6c61a60b345910bb"
+x-okfbp-source-sha256: "9c36520e5ad5bc5f838980e1cc55c8fb0a5bc0724b9fd95fd79db562bd971b98"
 ---
 
 # 아무것도 없이 시작하는 번들은 초안으로 표시하고, 코드와 테스트가 생기면 모든 검사를 켭니다

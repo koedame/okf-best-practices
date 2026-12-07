@@ -3,6 +3,7 @@ type: Practice
 title: Write descriptions so the index works as a lookup table
 description: Put the words a reader would look for into each description, so that reading one index answers "is there a page for this?" without opening pages. In our library of about 1,000 reference cards, each description names what the card is used for.
 tags: [index, description]
+x-okfbp-nav-title: "Descriptions make the index a lookup"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 ---

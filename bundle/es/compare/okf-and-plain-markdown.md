@@ -3,10 +3,11 @@ type: Comparison
 title: OKF sobre Markdown sin más aporta tipos, índices y comprobaciones
 description: Una página de OKF es una página Markdown corriente con unas líneas de frontmatter. La diferencia es que cada página tiene un tipo, cada directorio puede listar sus páginas y un checker puede hacer cumplir ambas cosas. Si nadie va a leer el índice ni a ejecutar el checker, basta con Markdown sin más.
 tags: [markdown, index, checks, comparison]
+x-okfbp-nav-title: "OKF y Markdown sin más"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-plain-markdown.md
-x-okfbp-source-sha256: "662deccae78ac18949f2050d1a38525fc96c8f727d9329c96a723a5957c5cdd1"
+x-okfbp-source-sha256: "9de67c94d1578e1e89636d114326ad4a4be81a6d7a385be147de39a1bb77e4a1"
 ---
 
 # OKF sobre Markdown sin más aporta tipos, índices y comprobaciones

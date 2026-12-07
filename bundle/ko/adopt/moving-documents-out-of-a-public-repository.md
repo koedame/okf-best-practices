@@ -3,10 +3,11 @@ type: Practice
 title: 공개 리포지토리의 문서는 두 단계로 옮기고, 아직 옛 위치를 가리키는 것을 정리합니다
 description: 문서를 비공개 번들에 미러로 복사하고, 공개 리포지토리에서 지우고, 그사이 원본이 바뀌지 않았는지 확인한 다음에야 번들을 단일 진실 공급원으로 삼으세요. 정리할 것이 남는다는 점도 예상하세요. 예를 들어 출처 필드 160개 중 147개가 여전히 지워진 파일을 가리켰지만, 이를 보고하는 검사는 없었습니다.
 tags: [adoption, migration, public-repositories]
+x-okfbp-nav-title: "공개 리포지토리 문서 이전"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/moving-documents-out-of-a-public-repository.md
-x-okfbp-source-sha256: "460878056eb136030a1f892c520f1f118d3ba14fb58647811236d2934584edb4"
+x-okfbp-source-sha256: "72eb01847f10357e765762f2d0a766b5feefe7fab52e0e78d39f7d213a470c87"
 ---
 
 # 공개 리포지토리의 문서는 두 단계로 옮기고, 아직 옛 위치를 가리키는 것을 정리합니다

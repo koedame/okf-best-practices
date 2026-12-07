@@ -3,10 +3,11 @@ type: Pitfall
 title: 템플릿에서 복사한 페이지에 type Template이 그대로 남습니다
 description: 템플릿 파일 자체가 type이 Template인 개념이면, 복사한 페이지는 틀린 type으로 시작하는데도 명세상으로는 아무 문제가 없습니다. 기대하는 type을 디렉터리와 연결하고, 바꿔야 할 줄을 검사가 알려 주게 하세요.
 tags: [frontmatter, type, templates]
+x-okfbp-nav-title: "남아 있는 type Template"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/template-type-left-behind.md
-x-okfbp-source-sha256: "5f372e6dd1f99551c11b08c45d766b28e2e6738197e2e7b83691533acc4ec8e9"
+x-okfbp-source-sha256: "6fc9f2472595f5472b2df6256ff29e7f53060601b9d8ee20205df7fe6aa8b50c"
 ---
 
 # 템플릿에서 복사한 페이지에 type Template이 그대로 남습니다

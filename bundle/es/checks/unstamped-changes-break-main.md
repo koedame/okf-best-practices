@@ -3,10 +3,11 @@ type: Pitfall
 title: "Los cambios sin sello actualizado dejaron la rama principal en rojo durante 2 horas y 39 minutos"
 description: "Dos commits cambiaron un archivo de configuración sin volver a registrar el hash en las páginas que lo describen, y todas las ejecuciones completas de las pruebas fallaron durante 2 horas y 39 minutos; en los bundles que ninguna prueba comprobaba, el mismo descuido no puso nada en rojo durante días. La comprobación de contenido desactualizado debe ejecutarse después del rebase, en el paso que hace push a la rama principal, y detenerse solo ante las líneas que se refieren a archivos que ese cambio tocó."
 tags: [checks, ci, staleness, incident]
+x-okfbp-nav-title: "Cambios sin sello y rama en rojo"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/unstamped-changes-break-main.md
-x-okfbp-source-sha256: "00fcb70c62e3696b599eb8660937f81ec3df754021353ba01970bf1f79e7dc26"
+x-okfbp-source-sha256: "a7ae252bf689a41a15678686703d3837959f82065b4ae276d9526fb8c75f6d04"
 ---
 
 # Los cambios sin sello actualizado dejaron la rama principal en rojo durante 2 horas y 39 minutos

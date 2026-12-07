@@ -3,6 +3,7 @@ type: Pitfall
 title: Links that only work inside another system point outside the bundle
 description: A link written for a wiki or issue tracker, such as /issues/42, resolves from the bundle root in OKF and points at a file that does not exist. Write such references as plain text, or as a full URL with a scheme.
 tags: [links, paths, migration]
+x-okfbp-nav-title: "Links that work only elsewhere"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

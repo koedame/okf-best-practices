@@ -3,10 +3,11 @@ type: Practice
 title: Registrar una confirmación humana solo cuando esa persona haya comprobado ese documento
 description: "Una verificación `human:` eleva un concepto al nivel «revisado por una persona», y cualquier herramienta puede escribirla. Escribirla solo cuando la persona nombrada ha mirado ese documento en esa sesión; firmar todo lo demás con un nombre que no sea de una persona, como un único nombre de equipo o la herramienta y el modelo que hicieron el trabajo, y aceptar que el concepto se quede en «confirmado por una máquina»."
 tags: [trust, verification, people, agents]
+x-okfbp-nav-title: "Qué significa la confirmación humana"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/what-human-confirmation-means.md
-x-okfbp-source-sha256: "da961a28eb5d2302e8a5f5eba01b6835eb6938d5f08d0b98acb1b3472f5231ae"
+x-okfbp-source-sha256: "40945046d27bffbc5957847730a04d3eedbb01e9047bfc73c78094abc79c9c5a"
 ---
 
 # Registrar una confirmación humana solo cuando esa persona haya comprobado ese documento

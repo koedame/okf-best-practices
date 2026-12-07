@@ -3,10 +3,11 @@ type: Practice
 title: 形式はチェックで守らせる。文章のルールには頼らない
 description: 「新しいページは OKF にすること」のような文章のルールは、ページを追加するその場では読まれません。チェッカーをテストスイートと、変更が main ブランチに入る直前の両方で動かし、直すための行を出力させます。文章のルールは、チェックに止められた人が読む資料として残します。
 tags: [checks, ci, adoption]
+x-okfbp-nav-title: "チェックによる形式の強制"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/enforce-with-checks-not-prose.md
-x-okfbp-source-sha256: "e9e280fbc97c671fd2bf8649331a00dc7de68db20ded0b538eb013d0d55019a6"
+x-okfbp-source-sha256: "fc7b3f4c0d3f6639533974033181e669b9b1ab9c8a8ca6aaa2a232b15af40854"
 ---
 
 # 形式はチェックで守らせる。文章のルールには頼らない

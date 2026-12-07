@@ -3,10 +3,11 @@ type: Pitfall
 title: "frontmatter だけのコミットで、陳腐化したページが見えなくなる"
 description: "ページの日付を最後のコミットで決める陳腐化の検出器は、frontmatter を足しただけのコミットも編集とみなすので、本文が陳腐化したページが候補から外れます。履歴を再生すると、古い日付の決め方では、移行した日に候補の 36% が外れていました。ページの日付は、本文を変えた最後のコミットで決めてください。"
 tags: [frontmatter, staleness, migration]
+x-okfbp-nav-title: "frontmatter だけのコミット"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/frontmatter-only-commits-hide-stale-pages.md
-x-okfbp-source-sha256: "6612b841d564ab84d625b4c5b48fac0f75ab71938c8608cfd3bffcf835db8ce4"
+x-okfbp-source-sha256: "61e9d92ddd9ffa38eadda892649f61ad43d59194fa5930c399a20404284b4999"
 ---
 
 # frontmatter だけのコミットで、陳腐化したページが見えなくなる

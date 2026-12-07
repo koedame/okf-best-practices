@@ -3,6 +3,7 @@ type: Pitfall
 title: One unlinked test should not stop everyone's work
 description: A check that failed the main branch whenever any test file was not linked to a design stopped unrelated work because of one test someone else added. Fail on broken documents; list incomplete links instead of blocking on them.
 tags: [checks, ci, traceability]
+x-okfbp-nav-title: "Don't block unrelated work"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 ---

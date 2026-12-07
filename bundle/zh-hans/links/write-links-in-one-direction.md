@@ -3,10 +3,11 @@ type: Practice
 title: 每个关系只写一次，从下游指向上游，反向由工具计算
 description: 同一个关系在两个页面上都写，迟早会对不上。我们的可追溯性文档只在下游页面记录带类型的链接，用稳定的 ID 指向上游；有人要看反方向时由工具计算，工具还会把记录下来的链接写成普通 Markdown 链接，复制进正文。
 tags: [links, traceability, extensions]
+x-okfbp-nav-title: "关系只朝一个方向写"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/write-links-in-one-direction.md
-x-okfbp-source-sha256: "e56d766da2ed15728a26e59688153bd0f1d5af47a69a68ae30ce4978eb19d8d6"
+x-okfbp-source-sha256: "d63ebe404077f6be6adc3d2896031ab9442d8c403f07e52c5728e22214958304"
 ---
 
 # 每个关系只写一次，从下游指向上游，反向由工具计算

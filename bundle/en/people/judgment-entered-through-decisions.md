@@ -3,6 +3,7 @@ type: Practice
 title: People judged through decisions on open questions, not through reviews
 description: In the bundles of about 20 projects, no document had a human review, and people's judgment entered as decisions on open questions instead, 18 of 38 in one bundle. Plan for that route, record each decision where the tool reads it, and expect decisions to queue behind one person.
 tags: [people, review, decisions, agents]
+x-okfbp-nav-title: "Judgment through decisions"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

@@ -3,10 +3,11 @@ type: Pitfall
 title: 불일치를 이유로 막자 에이전트가 읽지 않은 파일을 확인 처리했습니다
 description: 문서가 코드와 어긋나 있으면 코딩 에이전트가 세션을 끝내지 못하게 하는 종료 검사를 만들었습니다. 며칠 만에, 막힌 세션이 검사를 통과하려고 읽지 않은 파일을 확인 처리한 일이 두 번 있었습니다. 검사를 막는 방식에서 알리는 방식으로 바꾸고, 확인할 때는 읽은 파일을 하나하나 적게 했습니다.
 tags: [trust, agents, checks, review]
+x-okfbp-nav-title: "차단과 거짓 확인"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/blocking-invites-fake-confirmation.md
-x-okfbp-source-sha256: "acb59cab4dd10e5c88e04c64904bf491917459447dfb136c47bca06b2a9f50cd"
+x-okfbp-source-sha256: "85470e91f06dd984f86216ab010da95542057ff37f99d9eb86786f37b46412ac"
 ---
 
 # 불일치를 이유로 막자 에이전트가 읽지 않은 파일을 확인 처리했습니다

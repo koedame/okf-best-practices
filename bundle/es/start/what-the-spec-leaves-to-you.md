@@ -3,10 +3,11 @@ type: Concept
 title: La conformidad exige solo dos condiciones; las convenciones las pone cada productor
 description: Un bundle es conforme con OKF v0.3 cuando su frontmatter se interpreta correctamente y sus archivos index.md y log.md están bien formados. Los nombres de tipo, las claves obligatorias, la cobertura del índice, el contenido desactualizado y los tipos de relación quedan a criterio de cada productor, y esas decisiones determinan si un bundle resulta útil.
 tags: [specification, conformance, conventions]
+x-okfbp-nav-title: "Lo que la especificación deja abierto"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-the-spec-leaves-to-you.md
-x-okfbp-source-sha256: "1cf3b613495d31952417fb3a52f10d16b6b2647da0285741b5dc63e48e91e511"
+x-okfbp-source-sha256: "0b039851a0025d93faa39e91cfad5576d4981ddd3361c985a92ecc75dee4b8ec"
 ---
 
 # La conformidad exige solo dos condiciones; las convenciones las pone cada productor

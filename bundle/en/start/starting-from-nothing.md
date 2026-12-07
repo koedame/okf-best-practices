@@ -3,6 +3,7 @@ type: Practice
 title: Start a bundle from nothing as a marked draft, and turn every check on when code and tests arrive
 description: In a new project with nothing to migrate, 84 documents were written in 13 minutes and none of the 54 requirements had a test design. Mark such a bundle as a draft, rebuild its indexes in the same change, and turn every check on once code and test results are linked; one bundle did that about 22 hours in.
 tags: [adoption, checks, drafting]
+x-okfbp-nav-title: "Starting from nothing"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

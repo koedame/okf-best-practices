@@ -3,10 +3,11 @@ type: Practice
 title: 공식 유효성 검사 도구 통과는 출발점입니다
 description: 공식 유효성 검사 도구는 번들 14개를 모두 적합하다고 판정했고, 이 도구가 짚어 준 실제 링크 오류 11건은 모두 고쳤습니다. 정작 시간을 많이 잡아먹은 문제는 명세가 각 팀에 맡겨 둔 규칙에서 나왔습니다. 그런 규칙은 직접 검사를 만들어야 합니다.
 tags: [checks, validation, conformance]
+x-okfbp-nav-title: "공식 검사 도구는 출발점"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/the-official-validator-is-a-floor.md
-x-okfbp-source-sha256: "15abc33b54d50f7906f8ca7c27ffb7397bd501eb41a337bcd4984eb943acbe8c"
+x-okfbp-source-sha256: "3a66da6de37fad49164c7abfb0b9798a13000c76f4314a2cfb4057a65164e8ef"
 ---
 
 # 공식 유효성 검사 도구 통과는 출발점입니다

@@ -3,10 +3,11 @@ type: Pitfall
 title: Renombrar un prefijo de extensión obliga a reescribir todas las páginas y todas las herramientas
 description: Pusimos a nuestra primera clave de extensión el nombre de un repositorio y dos días después la renombramos con el de la organización, lo que afectó a 17 páginas, al checker y a sus pruebas. Conviene elegir de una vez el nombre del productor en x-<producer>-<name>, antes de que la primera página lo lleve.
 tags: [extensions, frontmatter, naming]
+x-okfbp-nav-title: "Elegir pronto el prefijo"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/choose-your-prefix-early.md
-x-okfbp-source-sha256: "5a1de870e809e283bb20bc6fdf3ca3deebeb905691cfb363650f2110e594d899"
+x-okfbp-source-sha256: "b7b546a229689644c2040ff0747ed46704387c455c97b0e78ecf994003b93874"
 ---
 
 # Renombrar un prefijo de extensión obliga a reescribir todas las páginas y todas las herramientas

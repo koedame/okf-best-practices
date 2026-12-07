@@ -3,10 +3,11 @@ type: Practice
 title: 除了 type，还要求 title 和 description
 description: 规范只要求 type，可 index 的每一行要用到 title 和 description。在自己的 bundle 里把这三个键都定为必填，缺键的页面一律拒绝，每种出错情形各给一条不同的提示。
 tags: [frontmatter, index, checks]
+x-okfbp-nav-title: "必填的三个键"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/require-three-keys.md
-x-okfbp-source-sha256: "485e4aaf16fcb76149a413e4b0206d286c350a0f3f711d9add62589a5b8461b5"
+x-okfbp-source-sha256: "628aa373f11e0ecbbff6a7d3d6a3fdc5bc52b005d690cc6775ac88e6ae5ed4f1"
 ---
 
 # 除了 type，还要求 title 和 description

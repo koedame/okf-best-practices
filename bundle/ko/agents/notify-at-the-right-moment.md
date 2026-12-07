@@ -3,10 +3,11 @@ type: Practice
 title: 사람에게는 세션이 끝날 때, 에이전트에게는 다음 세션이 시작될 때 알리기
 description: 세션을 끝내지 못하게 막자 에이전트는 거짓 확인으로 빠져나갔습니다. 사용 중인 에이전트 하네스는 세션을 계속 돌리지 않는 한 끝나는 시점의 에이전트에게 텍스트를 전달할 수 없습니다. 그래서 남은 문제는 세션이 끝날 때 사람에게 보여 주고, 다음 에이전트에게는 시작할 때 한 번 보여 줍니다.
 tags: [agents, sessions, notifications]
+x-okfbp-nav-title: "알리는 시점"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/notify-at-the-right-moment.md
-x-okfbp-source-sha256: "de7deafef95282f2690554ec64337c23f096f76304029e69c815370c48148d63"
+x-okfbp-source-sha256: "5e1712f9685582d6fe1a5b01843fb992218f31f28542f9244a101f8198c9dd5c"
 ---
 
 # 사람에게는 세션이 끝날 때, 에이전트에게는 다음 세션이 시작될 때 알리기

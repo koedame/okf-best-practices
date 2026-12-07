@@ -3,6 +3,7 @@ type: Practice
 title: Check that every concept is reachable from an index, and print the missing line
 description: The specification does not require an index, but a page no index links to is a page readers do not find. Make reachability from the root index a check, and have the check print the exact line to add and the index file to add it to.
 tags: [index, checks, agents]
+x-okfbp-nav-title: "Every concept reachable from an index"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

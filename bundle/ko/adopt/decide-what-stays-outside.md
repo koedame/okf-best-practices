@@ -3,10 +3,11 @@ type: Practice
 title: 다른 도구가 자기 형식으로 읽는 파일은 번들 바깥에 둡니다
 description: 에이전트 규칙 파일, 지침 파일처럼 도구가 정해진 형태로 읽는 Markdown은 그 형태를 유지하고 모든 번들 바깥에 두어야 합니다. 시험 삼아 에이전트의 규칙 파일에 OKF frontmatter와 인덱스를 넣었더니, 에이전트가 항상 불러오는 컨텍스트가 약 65KB에서 약 90KB로 커졌습니다.
 tags: [adoption, scope, agents]
+x-okfbp-nav-title: "번들 바깥에 둘 파일"
 x-okfbp-evidence: anticipated
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/decide-what-stays-outside.md
-x-okfbp-source-sha256: "6f176482a8d26de012344785406a88c4292b1a7a02ec2b06c34987fe9f2c1c72"
+x-okfbp-source-sha256: "35a5d9ab061fe3b3e757666feac6683279eac5ce6215f2968ec43ccd82e7417f"
 ---
 
 # 다른 도구가 자기 형식으로 읽는 파일은 번들 바깥에 둡니다

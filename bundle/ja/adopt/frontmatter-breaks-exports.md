@@ -3,10 +3,11 @@ type: Pitfall
 title: "frontmatter を足すと、ページをプレーンテキストとして読むツールが壊れる"
 description: "OKF の frontmatter を足したところ、Wiki へのエクスポートで frontmatter が本文のテキストとして表示されました。読み戻しのチェックは別の内容どうしを比べるようになり、行数の上限のチェックは失敗しました。移行の前に、Markdown を送信・集計・ハッシュするツールをすべて洗い出し、そこで frontmatter を取り除くか読み飛ばすようにしてください。"
 tags: [adoption, frontmatter, exports]
+x-okfbp-nav-title: "frontmatter が壊すツール"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/frontmatter-breaks-exports.md
-x-okfbp-source-sha256: "022e986af9652e6915be94b076e27e8977db2fb6357f89d2a1a859ab23a6b708"
+x-okfbp-source-sha256: "33e172b111c923d1853e6d7593337288c0c5b0e758669ea1637b4d9c51e18524"
 ---
 
 # frontmatter を足すと、ページをプレーンテキストとして読むツールが壊れる

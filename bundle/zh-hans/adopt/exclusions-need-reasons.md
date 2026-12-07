@@ -3,10 +3,11 @@ type: Practice
 title: 把无法加 frontmatter 的 Markdown 列入排除表，并写明理由
 description: 有些 Markdown 文件一加 OKF frontmatter 就会出问题。把这些文件逐个列出 (或写成模式)，每条附一行理由，并让检查工具报告文件已不存在的条目，这张表才不会慢慢失效。
 tags: [adoption, checks, exclusions]
+x-okfbp-nav-title: "排除表与理由"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/exclusions-need-reasons.md
-x-okfbp-source-sha256: "23bbf654d22539b9a83c77bfe3d8f5c3f854713da12f733b7c0a4296ea741320"
+x-okfbp-source-sha256: "ac5e17dab8024e609d432d47f29c70aa9345d22d4dd5781aefbb540df756e7e5"
 ---
 
 # 把无法加 frontmatter 的 Markdown 列入排除表，并写明理由

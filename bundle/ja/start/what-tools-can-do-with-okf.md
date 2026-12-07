@@ -3,10 +3,11 @@ type: Concept
 title: "トレーサビリティツールは、OKF の type・frontmatter・x- キーを使って文書をチェックし、関係をたどり、再確認を求める"
 description: "私たちのトレーサビリティツールは、文書の種類、型付きの関係、フィンガープリントを OKF の frontmatter と x- キーに持ち、それを使って文書の種類ごとにチェックし、再確認を求めます。履歴を再生したところ、必要な再確認 305 件をすべて出しました。関係の種類、チェック、陳腐化のルールはツール独自のものです。"
 tags: [adoption, traceability, tools, extensions]
+x-okfbp-nav-title: "OKF でツールができること"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-tools-can-do-with-okf.md
-x-okfbp-source-sha256: "06f0a42312e37fe0c9b5db27877b7c59111bf081e65f8aec078e54443d76a267"
+x-okfbp-source-sha256: "50258cddd691155374d27ea38bbf3a46ec602f97eeab290042c709c02087e87c"
 ---
 
 # トレーサビリティツールは、OKF の type・frontmatter・x- キーを使って文書をチェックし、関係をたどり、再確認を求める

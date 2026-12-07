@@ -3,10 +3,11 @@ type: Practice
 title: "元のレコードが残るあいだは、番号で引用されているレコードをコピーせずに参照する"
 description: "1,000 回以上引用されている決定レコードのように、元の場所に残る番号付きの既存のレコードが新しいバンドルで必要になったら、外から参照してください。コピーすると 1 つの ID が 2 つのものを指すようになります。元を削除しなければならないときは、コピーがそのまま移動になります。あるバンドルは約 130 件のレコードを移し、同じ日に元を削除しました。"
 tags: [adoption, identifiers, decision-records]
+x-okfbp-nav-title: "引用済みレコードは参照にする"
 x-okfbp-evidence: anticipated
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/dont-copy-what-is-already-cited.md
-x-okfbp-source-sha256: "f81374734104c47539210cbe49c9790c9a2564d6a5f01fbd037c475cdc7c09c8"
+x-okfbp-source-sha256: "3b03ea24ddcd68d0e804cf0eb7f6c4c30b1572d9df418367f41424050bd67375"
 ---
 
 # 元のレコードが残るあいだは、番号で引用されているレコードをコピーせずに参照する

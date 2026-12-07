@@ -6,7 +6,7 @@ tags: [extensions, frontmatter, tools]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/keep-tool-data-in-extension-keys.md
-x-okfbp-source-sha256: "8fc60fd0bf4f902aed2219f429c4c04366fc03a9210a9dec3957985e0a63b9c9"
+x-okfbp-source-sha256: "74da101f0e4365f183ec7b400ac070622cbdb038427f1e6a6d181d6f1faab897"
 ---
 
 # 工具自己的数据一律放在 x- 键下

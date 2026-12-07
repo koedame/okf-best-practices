@@ -3,6 +3,7 @@ type: Practice
 title: Tell humans at the end of a session and agents at the start of the next
 description: Blocking an agent from ending a session pushed it to fake confirmations. Our agent harness cannot hand text to an agent at the end without keeping it running, so we show leftover problems to the person when a session ends and to the next agent once, when it starts.
 tags: [agents, sessions, notifications]
+x-okfbp-nav-title: "Notify at the right moment"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 ---

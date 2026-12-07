@@ -3,6 +3,7 @@ type: Pitfall
 title: Parallel agents in one working copy fight over the same fingerprints
 description: When several agents work in the same checkout, a fingerprint stored in frontmatter becomes shared state that each concurrent change rewrites. On our coarse design documents, 59% of changes rewrote only fingerprints. Keep recheck fingerprints off coarse documents, and make the checker catch duplicate file numbers, which parallel writers did create.
 tags: [agents, concurrency, fingerprints]
+x-okfbp-nav-title: "Parallel agents, one bundle"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 ---

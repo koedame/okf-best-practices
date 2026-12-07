@@ -3,10 +3,11 @@ type: Concept
 title: Markdown の本文だけではできなかったこと
 description: 文章と Markdown の構造だけでは解けず、frontmatter かチェックを足す必要があった 6 つの問題（何があるかを知ること、変更を止められないチェックリスト、型のないリンク、すべて埋めるべき表、パスから推測した依存関係、どのページにも属さない状態）について、試したこと、足りなかったこと、足したものを書いています。
 tags: [markdown, limits, checks]
+x-okfbp-nav-title: "Markdown 本文だけの限界"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-markdown-alone-cannot-do.md
-x-okfbp-source-sha256: "f7bec11d279d3217d20e076ea57106417857eeae40481f6ec27224e0ec813005"
+x-okfbp-source-sha256: "579b678063b083d19c9d312626bbed282a94fbfaa839dbec0048051c93b2b4b0"
 ---
 
 # Markdown の本文だけではできなかったこと

@@ -3,10 +3,11 @@ type: Practice
 title: Fijar el vocabulario de tipos en una tabla pequeña
 description: La especificación no registra los valores de type, así que un bundle acaba lleno de casi sinónimos si no se fija la lista. Los tipos permitidos se guardan en una tabla, se rechaza cualquier otro con la tabla en el mensaje y se cambian la tabla, las reglas de escritura y la comprobación en el mismo cambio.
 tags: [frontmatter, type, checks]
+x-okfbp-nav-title: "Fijar el vocabulario de tipos"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/fix-the-type-vocabulary.md
-x-okfbp-source-sha256: "d152717ee6d51b31a6bc3614352276364f87ad6a324cac892e92d890cbd5e8fc"
+x-okfbp-source-sha256: "8025917a068dec4f4a8a7786e30c5401efaa2f61b273d6d2b234080911a719ee"
 ---
 
 # Fijar el vocabulario de tipos en una tabla pequeña

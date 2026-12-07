@@ -6,7 +6,7 @@ tags: [trust, review, agents]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/ai-edits-demote-human-review.md
-x-okfbp-source-sha256: "69f9150c171d2f1dec3d5eef067e5a50b4e4c2f8585a1e8dcf7b518526b8ea31"
+x-okfbp-source-sha256: "a3d64a8c0db031a7547d4220a0685c274564c1542e70fcb13dc67ff759431f84"
 ---
 
 # 智能体重写页面后，人工评审就成了历史

@@ -3,6 +3,7 @@ type: Practice
 title: Fingerprint the normalized content, not the raw file
 description: Build a page's fingerprint from type, title, description and a normalized body, so whitespace, line endings, link edits and generated sections do not count as change. A raw-file hash flags edits that changed no meaning and makes every downstream page look stale.
 tags: [extensions, fingerprints, staleness]
+x-okfbp-nav-title: "Fingerprint normalized content"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

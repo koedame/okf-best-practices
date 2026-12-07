@@ -3,10 +3,11 @@ type: Practice
 title: 모든 개념을 인덱스에서 찾아갈 수 있는지 검사하고, 빠진 줄을 출력하세요
 description: 명세는 인덱스를 요구하지 않지만, 어떤 인덱스에도 링크되지 않은 페이지는 독자가 찾지 못합니다. 루트 인덱스에서 찾아갈 수 있는지 검사로 확인하고, 추가할 줄과 그 줄을 넣을 인덱스 파일은 검사가 그대로 출력하게 하세요.
 tags: [index, checks, agents]
+x-okfbp-nav-title: "인덱스에서 닿는 개념"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/every-concept-reachable-from-an-index.md
-x-okfbp-source-sha256: "1192b8c5ed849a3d86253e557fd009dcdf48c5b567a66334f9a47abc5d574883"
+x-okfbp-source-sha256: "a0f68b25240e7262b176656461ec9ccec379f16a290f5439508f8bbe59def66a"
 ---
 
 # 모든 개념을 인덱스에서 찾아갈 수 있는지 검사하고, 빠진 줄을 출력하세요

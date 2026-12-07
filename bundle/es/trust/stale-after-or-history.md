@@ -3,10 +3,11 @@ type: Practice
 title: Dejar stale_after vacío salvo que la fecha de revisión sea real, y detectar el contenido desactualizado a partir del historial
 description: stale_after de OKF es una fecha fija a partir de la cual hay que volver a comprobar una página. Ninguna de nuestras páginas lleva uno; detectamos el contenido desactualizado a partir del historial de versiones y de las huellas digitales, y usaríamos stale_after solo cuando la revisión de una decisión caiga de verdad en una fecha.
 tags: [trust, staleness, lifecycle]
+x-okfbp-nav-title: "stale_after o historial"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/stale-after-or-history.md
-x-okfbp-source-sha256: "19417732b5d95155d46ab6792531f091a641cda1e15357cbaa5d8b78a465661c"
+x-okfbp-source-sha256: "bf7ee36332072ecaaac961b6be10cbe106d5d29a31659bb4b4107342840552d2"
 ---
 
 # Dejar stale_after vacío salvo que la fecha de revisión sea real, y detectar el contenido desactualizado a partir del historial

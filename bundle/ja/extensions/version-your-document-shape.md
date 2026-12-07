@@ -6,7 +6,7 @@ tags: [extensions, versions, tools, migration]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/version-your-document-shape.md
-x-okfbp-source-sha256: "6e9efc9c694be8ee5607c79b2332c091831fcd81d0fdf879def7fa67f3ec6644"
+x-okfbp-source-sha256: "de66bf0d8188a6b0f782c6576e3bab3ef10e9d73a45b4adf9e61c5f4434b86f9"
 ---
 
 # 文書ごとに、形のバージョンを記録する

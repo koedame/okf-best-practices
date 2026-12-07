@@ -3,10 +3,11 @@ type: Practice
 title: 何もないところからバンドルを始めるときはドラフトの印を付け、コードとテストがそろったらすべてのチェックを有効にする
 description: 移すものが何もない新しいプロジェクトで、84 の文書が 13 分で書かれ、54 の要件のどれにもテスト設計がありませんでした。このようなバンドルにはドラフトの印を付け、同じ変更の中でインデックスを作り直し、コードとテストの結果がリンクされたらすべてのチェックを有効にします。あるバンドルは、作ってから約 22 時間でそうしました。
 tags: [adoption, checks, drafting]
+x-okfbp-nav-title: "ゼロからのバンドル作成"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/starting-from-nothing.md
-x-okfbp-source-sha256: "969382f96a8f5391ec9587e67c4dbc0ab898efde812d82fc6c61a60b345910bb"
+x-okfbp-source-sha256: "9c36520e5ad5bc5f838980e1cc55c8fb0a5bc0724b9fd95fd79db562bd971b98"
 ---
 
 # 何もないところからバンドルを始めるときはドラフトの印を付け、コードとテストがそろったらすべてのチェックを有効にする

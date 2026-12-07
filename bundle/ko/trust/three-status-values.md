@@ -3,10 +3,11 @@ type: Practice
 title: draft, stable, deprecated만 쓰고 엄격한 규칙은 stable에만 적용하세요
 description: OKF는 세 가지 외의 status 값을 현재 유효하지 않은 것으로 취급하므로, 값을 임의로 만들어 쓰면 페이지가 현재 지식에서 소리 없이 빠집니다. 세 값만 쓰고, 아직 결정되지 않은 제안은 확장 키로 표시합니다. draft 페이지는 규칙을 어겨도 경고만 하고, 사람이 검토해 stable이 되면 그 경고를 오류로 바꿉니다.
 tags: [trust, lifecycle, status]
+x-okfbp-nav-title: "상태 값 세 가지"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/three-status-values.md
-x-okfbp-source-sha256: "bbcd3c73e690184ddded519b93e4355faf3260eef64bb4ad4d8ac4c1ec543d7e"
+x-okfbp-source-sha256: "e7a3080685af67a7b2906ae48a0d4a428e21d68873bac00c6afd8bc5b0f1b72c"
 ---
 
 # draft, stable, deprecated만 쓰고 엄격한 규칙은 stable에만 적용하세요

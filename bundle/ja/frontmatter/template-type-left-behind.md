@@ -3,10 +3,11 @@ type: Pitfall
 title: "テンプレートからコピーしたページは type Template のまま残る"
 description: "テンプレートのファイル自体が type Template のコンセプトだと、そこからコピーしたページは間違った type のまま始まり、仕様に沿ったチェックでは何も指摘されません。ディレクトリごとに期待する type を決め、チェックのメッセージで直すべき行を示してください。"
 tags: [frontmatter, type, templates]
+x-okfbp-nav-title: "テンプレート由来の type"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/template-type-left-behind.md
-x-okfbp-source-sha256: "5f372e6dd1f99551c11b08c45d766b28e2e6738197e2e7b83691533acc4ec8e9"
+x-okfbp-source-sha256: "6fc9f2472595f5472b2df6256ff29e7f53060601b9d8ee20205df7fe6aa8b50c"
 ---
 
 # テンプレートからコピーしたページは type Template のまま残る

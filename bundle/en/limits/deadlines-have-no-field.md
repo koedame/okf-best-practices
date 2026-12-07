@@ -3,6 +3,7 @@ type: Concept
 title: Deadlines and milestones had no field, so one project kept them in a note
 description: One project rewrote its plan twice in a day, into a rough first release and a ledger of deferred work with deadlines, and listed 7 things that neither OKF nor its tool could express. Dates, milestones and "not now, but by then" lived in a note, a custom phase and the ticket system.
 tags: [limits, planning, frontmatter]
+x-okfbp-nav-title: "Deadlines have no field"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 ---

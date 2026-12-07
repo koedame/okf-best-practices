@@ -3,10 +3,11 @@ type: Practice
 title: 마이그레이션할 때 파일 이름과 위치를 유지합니다
 description: 개념의 ID는 경로이고, 다른 파일들은 이미 경로로 페이지를 가리키고 있습니다. 파일을 옮기거나 이름을 바꾸지 말고, frontmatter와 인덱스 줄을 추가하는 방식으로 마이그레이션하세요.
 tags: [adoption, migration, paths]
+x-okfbp-nav-title: "파일 이름과 위치 유지"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/keep-paths-stable.md
-x-okfbp-source-sha256: "b37cdbd02b4322700b86e9fbb594e8947839dcd764fae8f46664040fa3e0e5fd"
+x-okfbp-source-sha256: "6e5bf4bacc26ea52c92e3cde4fbd8c5dae0067d45e8a19eae3722f9cbeea3a0b"
 ---
 
 # 마이그레이션할 때 파일 이름과 위치를 유지합니다

@@ -3,10 +3,11 @@ type: Practice
 title: 写好 description，让 index 能当查找表用
 description: 把读者会用来查找的词写进每条 description，这样只读 index 就能回答“有没有讲这件事的页面”，不必逐个打开页面。在我们约 1,000 张参考卡片的库里，每条 description 都写明这张卡片用在什么场合。
 tags: [index, description]
+x-okfbp-nav-title: "让 index 成为查找表"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/descriptions-make-the-index-a-lookup.md
-x-okfbp-source-sha256: "cefe66ce28db523ac45368ebf1c042456c93998ae6dfc5141fc4a96f1ee943a9"
+x-okfbp-source-sha256: "a10d3f1b2f691d5b942c5d3e3ce3adff6a8e66d0417e5540632a1d28c777a102"
 ---
 
 # 写好 description，让 index 能当查找表用

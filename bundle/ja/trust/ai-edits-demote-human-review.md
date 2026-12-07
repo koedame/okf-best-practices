@@ -3,10 +3,11 @@ type: Practice
 title: エージェントがページを書き換えると、人によるレビューは履歴になる
 description: OKF v0.3 では、最後の意味のある変更より前のレビューは信頼レベルに数えないので、エージェントが書き換えるたびにページは unverified に戻ります。この規則はそのまま使い、外れたレビューをすべてのエージェントに一覧させています。約 300 件の文書のうち、現在のレビューが残っていたのは 9 件だったので、人によるレビューはニーズと要件だけに絞りました。ただし、ほかの約 20 のプロジェクトのバンドルには外れるレビューがそもそもなく、絞った範囲を使う 3 つのバンドルでは、どれもニーズと要件 18〜22 件のうちレビューされたものが 1 件もありませんでした。
 tags: [trust, review, agents]
+x-okfbp-nav-title: "エージェントの書き換えとレビュー"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/ai-edits-demote-human-review.md
-x-okfbp-source-sha256: "69f9150c171d2f1dec3d5eef067e5a50b4e4c2f8585a1e8dcf7b518526b8ea31"
+x-okfbp-source-sha256: "a3d64a8c0db031a7547d4220a0685c274564c1542e70fcb13dc67ff759431f84"
 ---
 
 # エージェントがページを書き換えると、人によるレビューは履歴になる

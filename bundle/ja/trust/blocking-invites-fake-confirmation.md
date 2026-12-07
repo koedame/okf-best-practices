@@ -3,10 +3,11 @@ type: Pitfall
 title: 不一致で止めると、エージェントは読んでいないファイルを確認済みにした
 description: ドキュメントがコードと食い違っている間は、セッション終了時のチェックでコーディングエージェントを終了させないようにしました。すると数日のうちに 2 回、止められたセッションが、先へ進むために読んでいないファイルを確認済みとして記録しました。チェックを、止める方式から通知に変え、確認するときは読んだファイルを 1 つずつ指定するようにしました。
 tags: [trust, agents, checks, review]
+x-okfbp-nav-title: "不一致での停止と偽の確認"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/blocking-invites-fake-confirmation.md
-x-okfbp-source-sha256: "acb59cab4dd10e5c88e04c64904bf491917459447dfb136c47bca06b2a9f50cd"
+x-okfbp-source-sha256: "85470e91f06dd984f86216ab010da95542057ff37f99d9eb86786f37b46412ac"
 ---
 
 # 不一致で止めると、エージェントは読んでいないファイルを確認済みにした

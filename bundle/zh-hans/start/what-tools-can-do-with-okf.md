@@ -3,10 +3,11 @@ type: Concept
 title: 借助 OKF 的 type、frontmatter 和 x- 键，可追溯性工具得以检查、追溯和复查文档
 description: 我们的可追溯性工具把文档种类、带类型的关系和指纹存放在 OKF 的 frontmatter 和 x- 键中，并据此按种类检查文档、发出复查请求；在一次回放中，需要的 305 次复查全部发出。关系类型、检查和过时规则都是这个工具自己定的。
 tags: [adoption, traceability, tools, extensions]
+x-okfbp-nav-title: "工具能用 OKF 做什么"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-tools-can-do-with-okf.md
-x-okfbp-source-sha256: "06f0a42312e37fe0c9b5db27877b7c59111bf081e65f8aec078e54443d76a267"
+x-okfbp-source-sha256: "50258cddd691155374d27ea38bbf3a46ec602f97eeab290042c709c02087e87c"
 ---
 
 # 借助 OKF 的 type、frontmatter 和 x- 键，可追溯性工具得以检查、追溯和复查文档

@@ -3,6 +3,7 @@ type: Practice
 title: Let the checker print the exact line to add
 description: Agents writing OKF pages forgot index lines, used type names outside our vocabulary and wrote relative paths from the wrong base. Our checker prints the missing line itself, so the fix is a copy rather than a judgement.
 tags: [agents, checks, index]
+x-okfbp-nav-title: "Checker prints the line to add"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 ---

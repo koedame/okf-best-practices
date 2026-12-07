@@ -3,9 +3,10 @@ type: Policy
 title: 영어판이 원본이며, 오래된 번역은 그 사실을 밝히고, 명세와 다르면 명세를 따릅니다
 description: "이 비공식 가이드는 영어로 쓴 OKF v0.3 번들이며, 일본어, 중국어 간체, 스페인어, 한국어로 번역합니다. 각 번역은 어느 버전의 영어 페이지를 옮겼는지 기록하고, 영어판이 더 최신이면 그 사실을 알립니다. 텍스트는 CC BY 4.0, 코드는 Apache-2.0이며 이슈와 끌어오기 요청는 받지 않습니다."
 tags: [meta, translation, license]
+x-okfbp-nav-title: "이 가이드의 관리 방식"
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/how-this-guide-is-maintained.md
-x-okfbp-source-sha256: "74b941aa14f7e8f3b9270860ae3aa2f3170bf009c188c9227335efea1986b82a"
+x-okfbp-source-sha256: "b20479a4c59c9dd3310dd73f0362fda2df85e24106a373d68a261497278143e9"
 ---
 
 # 영어판이 원본이며, 오래된 번역은 그 사실을 밝히고, 명세와 다르면 명세를 따릅니다

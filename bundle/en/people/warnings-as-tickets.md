@@ -3,6 +3,7 @@ type: Pitfall
 title: Warnings filed automatically as issues arrive at the wrong time
 description: Turning lint warnings into issues in an issue tracker filed them while a bundle was half-built, while a decision was still being discussed, and many at once for one project. Of 50 such issues, 21 had nothing left to fix when they were opened. Hold filing while work is in progress, and file at most one issue per project at a time.
 tags: [people, warnings, issue-tracker, automation]
+x-okfbp-nav-title: "Warnings as tickets"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

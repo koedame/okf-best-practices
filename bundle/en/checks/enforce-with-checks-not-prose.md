@@ -3,6 +3,7 @@ type: Practice
 title: Enforce the format with checks, not with a written rule
 description: A written rule like "new pages must be OKF" is not read at the moment someone adds a page. Run a checker in the test suite and again before changes enter the main branch, make it print the line to fix, and keep the prose as the place people look when the check stops them.
 tags: [checks, ci, adoption]
+x-okfbp-nav-title: "Checks, not prose rules"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 ---

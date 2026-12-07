@@ -3,10 +3,11 @@ type: Concept
 title: 적합성의 조건은 두 가지이고, 관례는 직접 더해야 합니다
 description: 번들은 frontmatter가 파싱되고 index.md와 log.md가 올바른 형태이면 OKF v0.3에 적합합니다. 타입 이름, 필수 키, 인덱스에 올릴 범위, 오래된 페이지의 판단, 관계 타입은 생산자가 정해야 하며, 번들이 쓸모 있는지는 이 선택에 달려 있습니다.
 tags: [specification, conformance, conventions]
+x-okfbp-nav-title: "명세가 맡기는 것"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-the-spec-leaves-to-you.md
-x-okfbp-source-sha256: "1cf3b613495d31952417fb3a52f10d16b6b2647da0285741b5dc63e48e91e511"
+x-okfbp-source-sha256: "0b039851a0025d93faa39e91cfad5576d4981ddd3361c985a92ecc75dee4b8ec"
 ---
 
 # 적합성의 조건은 두 가지이고, 관례는 직접 더해야 합니다

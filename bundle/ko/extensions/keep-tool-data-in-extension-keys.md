@@ -3,10 +3,11 @@ type: Practice
 title: 도구가 소유한 모든 것을 x- 키 아래에 두세요
 description: 도구의 데이터는 x-<producer>- 키에 두고, 표준 키는 명세에 정의된 뜻으로만 쓰세요. 그러면 어떤 OKF 소비자든 페이지를 읽을 수 있고, 앞으로 나올 명세 버전과 키가 충돌하지 않습니다.
 tags: [extensions, frontmatter, tools]
+x-okfbp-nav-title: "도구 데이터는 x- 키에"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/keep-tool-data-in-extension-keys.md
-x-okfbp-source-sha256: "8fc60fd0bf4f902aed2219f429c4c04366fc03a9210a9dec3957985e0a63b9c9"
+x-okfbp-source-sha256: "74da101f0e4365f183ec7b400ac070622cbdb038427f1e6a6d181d6f1faab897"
 ---
 
 # 도구가 소유한 모든 것을 x- 키 아래에 두세요

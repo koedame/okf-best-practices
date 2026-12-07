@@ -3,10 +3,11 @@ type: Practice
 title: 只用 draft、stable 和 deprecated，只对 stable 从严
 description: 这三个以外的 status 值，OKF 一律视为非当前，所以只要用了自定义值，页面就会悄无声息地从当前知识中消失。我们只用这三个值，尚未决定的提案用扩展键标记；draft 页面违反规则只给警告，页面经人评审变为 stable 之后，这些警告升级为错误。
 tags: [trust, lifecycle, status]
+x-okfbp-nav-title: "三个状态值"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/three-status-values.md
-x-okfbp-source-sha256: "bbcd3c73e690184ddded519b93e4355faf3260eef64bb4ad4d8ac4c1ec543d7e"
+x-okfbp-source-sha256: "e7a3080685af67a7b2906ae48a0d4a428e21d68873bac00c6afd8bc5b0f1b72c"
 ---
 
 # 只用 draft、stable 和 deprecated，只对 stable 从严

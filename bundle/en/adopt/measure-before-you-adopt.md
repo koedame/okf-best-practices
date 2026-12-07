@@ -3,6 +3,7 @@ type: Practice
 title: Decide what you expect from OKF, then measure it
 description: We measured OKF against the two things we expected, better staleness detection and better agent answers, found no gain, and declined. Five days later we adopted it for a different reason, a uniform shape and a readable index, with one remedy for each of the three costs the measurement had exposed.
 tags: [adoption, measurement, costs]
+x-okfbp-nav-title: "Measure before you adopt"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
