@@ -5,7 +5,7 @@ description: 読み取り専用の MCP エンドポイントへの接続、okf-b
 tags: [meta, agents, mcp, skills]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/use-with-agents.md
-x-okfbp-source-sha256: "fa4b885eaf13b580ad850978964f7405567bdac9ddcce7d192bc9ed5fdc4073f"
+x-okfbp-source-sha256: "3b086435696c8990e9183b21b917a1c497886eae73235235bb64a49bbeaef97c"
 ---
 
 # エージェントからこのガイドを使う
@@ -94,6 +94,12 @@ cp -R okf-best-practices/skills/okf-best-practices ~/.claude/skills/
 同じファイルはこのサイトの `https://okf-best-practices.koeda.me/skills/okf-best-practices/` にも置いてあり、入口は `SKILL.md` です。
 
 MCP では、skills 拡張に対応したクライアントが `skills/list` でスキルを一覧にし、`skill://okf-best-practices/SKILL.md` から順に、スキルのファイルをリソースとして読みます。読み込む前に、各ファイルを一覧にあるダイジェストと照合してください。
+
+## バンドルをチェックする
+
+MCP エンドポイントもスキルも、あなたのバンドルをチェックしません。このガイドには、インストールして使うチェッカーもありません。エンドポイントは読み取り専用なので、あなたのファイルがあなたのマシンの外へ出ることはありません。スキルが持っているのはルールと試すコマンドで、プログラムではありません。バンドルが満たすべきこと（`type` の値、必須キー）はプロジェクトごとに違うので、プロジェクトやチームごとに、そのバンドル向けの小さなチェッカーを作ってください。
+
+チェッカーの設計と仕様は、スキルの `references/checks.md` の「Writing a checker of your own」にあります。何を読むか、出力の 1 行、終了コード、テストを書いてあります。動く例が要るときは、[このガイドのリポジトリ](https://github.com/koedame/okf-best-practices)の `tools/` を読むか、複製して調整してください。Node.js で書かれていて、このガイド固有のルールに結びついており、サポートされたツールではありません。あわせて[形式はチェックで守らせる。文章のルールには頼らない](../checks/enforce-with-checks-not-prose.md)も読んでください。
 
 ## Markdown を直接読む
 

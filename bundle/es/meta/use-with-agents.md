@@ -5,7 +5,7 @@ description: Conectar un agente a esta guía a través de su endpoint MCP de sol
 tags: [meta, agents, mcp, skills]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/use-with-agents.md
-x-okfbp-source-sha256: "fa4b885eaf13b580ad850978964f7405567bdac9ddcce7d192bc9ed5fdc4073f"
+x-okfbp-source-sha256: "3b086435696c8990e9183b21b917a1c497886eae73235235bb64a49bbeaef97c"
 ---
 
 # Usar esta guía desde un agente
@@ -94,6 +94,12 @@ cp -R okf-best-practices/skills/okf-best-practices ~/.claude/skills/
 Los mismos archivos están en este sitio, en `https://okf-best-practices.koeda.me/skills/okf-best-practices/`, empezando por `SKILL.md`.
 
 Por MCP, un cliente que admita la extensión skills enumera la skill con `skills/list` y lee sus archivos como recursos, empezando por `skill://okf-best-practices/SKILL.md`. Conviene comprobar cada archivo con el resumen que figura en la lista antes de cargarlo.
+
+## Comprobar un bundle
+
+Ni el endpoint MCP ni la skill comprueban tu bundle, y la guía no incluye ningún verificador para instalar. El endpoint solo lee, así que tus archivos no salen de tu máquina. La skill contiene las reglas y los comandos que se pueden probar, no un programa. Lo que un bundle debe cumplir (sus valores de `type`, sus claves obligatorias) cambia de un proyecto a otro, así que cada proyecto o equipo construye su propio verificador pequeño.
+
+El diseño y la especificación de ese verificador están en `references/checks.md` de la skill, en «Writing a checker of your own»: qué leer, la línea de salida, los códigos de salida y las pruebas. Como ejemplo que funciona, lee o copia y ajusta el directorio `tools/` del [repositorio de la guía](https://github.com/koedame/okf-best-practices). Está escrito en Node.js, atado a las reglas propias de esta guía, y no es una herramienta con soporte. Véase también [Hacer cumplir el formato con comprobaciones, no con una regla escrita](../checks/enforce-with-checks-not-prose.md).
 
 ## Leer el Markdown directamente
 

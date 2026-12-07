@@ -119,6 +119,42 @@ python3 validate.py <bundle-root>
 
 It checks conformance (§11.1). Run your own rules (types, required keys, reachability) as well.
 
+## Writing a checker of your own
+
+This skill does not ship a checker. Which `type` values, required keys and extension-key prefix a bundle uses differs
+from project to project, so a shared tool would either ignore those rules or carry a configuration language of its
+own. Each project or team writes the small checker its bundle needs. A skill can carry scripts (an Agent Skills
+directory may hold a `scripts/` folder), but this one deliberately holds none, so installing it never puts code on a
+reader's machine that the reader did not choose to write or read.
+
+What to build, in the order it works best:
+
+1. **Input.** A bundle root, defaulting to the current directory. Skip directories whose names start with a dot. Read
+   only `.md` files.
+2. **Pass 1, per file.** Frontmatter (checks 1, 3, 7, 8), required keys and `type` (check 2), and the files that must
+   have no frontmatter (check 4). Collect a finding and carry on; do not stop at the first one.
+3. **Pass 2, across files.** The log headings (check 5), index reachability (check 6) and links (check 9). These need
+   the whole file list, so they run after pass 1.
+4. **Output.** One line per finding, `<severity> <code> <path>: <message>`, where the message is the fix (the line to
+   add, the key to quote). End with a count line. Offer `--json` for scripts.
+5. **Exit status.** `0` when there are no errors, `1` when there are errors, `2` when the checker could not do its job
+   (bad arguments, an unreadable file, zero files found). Never exit `0` after reading nothing.
+6. **Severity.** `error` for checks 1 to 8, `warning` for checks 9 and 10. Let a project promote a warning to an error
+   with a flag, not demote an error.
+7. **Per-bundle settings.** Keep the type list, the required keys and the extension-key prefix in one place at the top
+   of the file or in a small config file.
+8. **Tests.** One small fixture bundle per check that must fail, and one that must pass. Name the tests as sentences
+   ("when a page is not listed in any index, the checker reports it").
+
+A reference implementation to read, or to copy and adjust, is the `tools/` directory of
+<https://github.com/koedame/okf-best-practices>: `check-bundle` in Node.js 22 with one dependency (`yaml`), and its
+tests under `tools/test/`. It was written for that repository, so it also checks translations against a glossary; drop
+those parts. It is a worked example, not a supported tool: no compatibility promise, and the repository does not take
+issues or pull requests. Rust is a good choice for a checker you publish yourself, because a single binary needs no
+runtime on the reader's machine; for a checker used by one team, use the language the team already runs in CI.
+
+Do not send a bundle to a remote service to be checked. Run the checker where the bundle already is.
+
 ## Running checks for a team
 
 - Run the checks in the test suite and again before a change reaches the main branch.

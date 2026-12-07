@@ -5,7 +5,7 @@ description: 让智能体读取本指南的几种方式：连接只读的 MCP �
 tags: [meta, agents, mcp, skills]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/use-with-agents.md
-x-okfbp-source-sha256: "fa4b885eaf13b580ad850978964f7405567bdac9ddcce7d192bc9ed5fdc4073f"
+x-okfbp-source-sha256: "3b086435696c8990e9183b21b917a1c497886eae73235235bb64a49bbeaef97c"
 ---
 
 # 在智能体中使用本指南
@@ -94,6 +94,12 @@ cp -R okf-best-practices/skills/okf-best-practices ~/.claude/skills/
 本站的 `https://okf-best-practices.koeda.me/skills/okf-best-practices/` 下也有同样的文件，入口是 `SKILL.md`。
 
 通过 MCP 使用时，支持 skills 扩展的客户端用 `skills/list` 列出这个 Skill，再以资源的形式从 `skill://okf-best-practices/SKILL.md` 开始读取各个文件。加载每个文件前，先用列表中的摘要校验。
+
+## 检查 bundle
+
+MCP 端点和 skill 都不会检查你的 bundle，本指南也没有可安装的检查工具。端点只读，所以你的文件不会离开你的机器。skill 里放的是规则和可以试的命令，不是程序。bundle 必须满足什么（`type` 的取值、必填键）因项目而异，所以请由各个项目或团队自己写一个适合自己 bundle 的小型检查工具。
+
+这类检查工具的设计和规范写在 skill 的 `references/checks.md` 中，位于 “Writing a checker of your own” 一节：读什么、输出的一行长什么样、退出码和测试。需要可运行的示例时，请阅读或复制并修改[本指南仓库](https://github.com/koedame/okf-best-practices)的 `tools/` 目录。它用 Node.js 编写，绑定了本指南自己的规则，不是受支持的工具。另见[用检查工具约束格式，不靠书面规则](../checks/enforce-with-checks-not-prose.md)。
 
 ## 直接阅读 Markdown
 

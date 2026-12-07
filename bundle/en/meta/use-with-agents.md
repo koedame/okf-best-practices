@@ -106,6 +106,19 @@ Over MCP, a client that supports the skills extension lists the skill with `skil
 resources, starting at `skill://okf-best-practices/SKILL.md`. Verify each file against the digest in the listing
 before you load it.
 
+## Check a bundle
+
+Neither the MCP endpoint nor the skill checks your bundle, and the guide ships no checker to install. The endpoint only
+reads, so your files never leave your machine. The skill holds the rules and the commands to try, not a program.
+What a bundle must satisfy (its `type` values, its required keys) differs from project to project, so each project or
+team builds a small checker of its own.
+
+The design and the specification of such a checker are in the skill's `references/checks.md`, under "Writing a checker
+of your own": what to read, the output line, the exit codes, and the tests. For a worked example, read or copy and
+adjust the `tools/` directory of the [guide's repository](https://github.com/koedame/okf-best-practices). It is
+written in Node.js and tied to this guide's own rules, and it is not a supported tool. See also
+[Enforce the format with checks, not with a written rule](../checks/enforce-with-checks-not-prose.md).
+
 ## Read the Markdown directly
 
 - [`/llms.txt`](https://okf-best-practices.koeda.me/llms.txt) lists every English page with a one-line description,
