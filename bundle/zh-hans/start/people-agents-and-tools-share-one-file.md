@@ -44,7 +44,7 @@ Before you start, check that …               ┘ the body
 |---|---|---|---|
 | 工具 | frontmatter 能否解析，是否带有必需的键、type 是否在允许范围内；每个页面是否都能从某个 index 到达，并给出要补的那一行；链接能否解析；来源文件是否仍与页面记录的哈希一致。 | 描述是否准确，被标记的页面是否真的已经不对。就全部页面而言，过时警告中大约每十条只有一条指向确实需要修改的页面。 | [用检查来强制执行，而不是靠文字规定](../checks/enforce-with-checks-not-prose.md)、[每个概念都能从 index 到达](../index-and-log/every-concept-reachable-from-an-index.md)、[在值得的地方填写信任字段](../trust/trust-fields-where-they-pay.md)、[低精确率意味着不要阻断](../staleness/low-precision-means-no-blocking.md) |
 | LLM 智能体 | 起草；根据现有代码整理文档；修复漂移；审查链接的含义；落实评审意见；读完页面后再写描述；每周判断一次被标记的页面是否已经不对，只回答是或否，最多 20 个页面。 | 记录人工评审。评判自己做的修改：改由另一个会话评判，并留下证据。确认自己没读过的文件。判定测试是否通过：只有 LLM 判定的通过一律不算。叫停工作：只有机器不需要判断就能决定的事，才允许阻断。 | [没读过的内容，绝不确认](../agents/never-confirm-what-you-did-not-read.md)、[读完再写描述](../frontmatter/write-descriptions-by-reading.md)、[描述让 index 成为查找表](../index-and-log/descriptions-make-the-index-a-lookup.md)、[可见性优先于强制](../people/visibility-over-enforcement.md) |
-| 人 | 意图和优先级。约定：type 词表、必需的键、执行者名称。评审表述意图的文档 (例如需求)，只有本人检查过的页面才记为 `human:`。对工具展示出来的问题作出决定。 | 每次修改后重读所有页面。其他文档由智能体评判，再用指纹、链接复查和测试来兜底。 | [人工确认意味着什么](../people/what-human-confirmation-means.md)、[`team:` 不是人](../trust/team-is-not-human.md)、[AI 的编辑会让人工评审降级](../trust/ai-edits-demote-human-review.md) |
+| 人 | 意图和优先级。约定：type 词表、必需的键、执行者名称。评审表述意图的文档 (例如需求)，只有本人检查过的页面才记为 `human:`。对工具展示出来的问题作出决定。 | 每次修改后重读所有页面。其他文档由智能体评判，再用指纹、链接复查和测试来兜底。 | [人工确认意味着什么](../people/what-human-confirmation-means.md)、[`team:` 不是人](../trust/team-is-not-human.md)、[智能体重写页面后，人工评审就成了历史](../trust/ai-edits-demote-human-review.md) |
 
 工具和另外两方的分界只有一条规则：检查结果可靠、修复方法是机械的，就阻断；检查可能出错，或者修复需要判断，就只展示问题。展示出的问题在会话结束时交给人，在下一次会话开始时交给下一个智能体。参见 [在合适的时刻通知](../agents/notify-at-the-right-moment.md)。
 

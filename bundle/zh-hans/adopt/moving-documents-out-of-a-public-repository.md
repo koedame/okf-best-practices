@@ -62,7 +62,7 @@ x-acme-source-hash: "sha256:3f9a1c0e7b2d4a65"
 
 **公开仓库中失去对象的检查**。迁移之后，公开仓库中有一个测试负责检查开发者文档里的安装命令，它找到 0 份文档，结果是通过。这个问题是从 bundle 一侧发现的。见[没有检查对象的规则报告零错误，这不等于通过](../checks/zero-subjects-is-not-a-pass.md)。
 
-**正文中的相对链接**。较大的 bundle 中约有 840 个链接指向旧的仓库布局，五天后才修复；见[按目录逐个迁移](migrate-one-directory-at-a-time.md)。
+**正文中的相对链接**。较大的 bundle 中约有 840 个链接指向旧的仓库布局，五天后才修复；见[一次迁移一个目录](migrate-one-directory-at-a-time.md)。
 
 ## 代价与不适用的场景
 

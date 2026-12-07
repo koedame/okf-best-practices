@@ -25,7 +25,7 @@ El script reconocía una sola forma de línea, la que imprimía el ejecutor de p
 test parser::reads_empty_input ... ok
 ```
 
-Cualquier prueba que no encontrara con esa forma se anotaba como «no ejecutada». Es la opción de fallar de forma segura: una línea que no se puede leer no es una prueba superada ([Cuando un checker no puede ejecutarse, la respuesta no es «correcto»](checkers-must-fail-closed.md)).
+Cualquier prueba que no encontrara con esa forma se anotaba como «no ejecutada». Es la opción de fallar de forma segura: una línea que no se puede leer no es una prueba superada ([Los checkers deben fallar de forma segura](checkers-must-fail-closed.md)).
 
 La misma tarde en que el bundle anotaba, en una pregunta abierta, 33 diseños de pruebas sin resultado, el CI del repositorio de código pasó a otro ejecutor de pruebas. Sus líneas tienen este aspecto:
 

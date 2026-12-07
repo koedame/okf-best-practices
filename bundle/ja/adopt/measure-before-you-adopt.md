@@ -71,7 +71,7 @@ OKF を導入する前に、何が良くなると期待しているかを書き�
 |---|---|
 | 警告が約 14 倍 | リンクは読むためだけに使い、依存関係は別に宣言する。[リンクは依存関係ではない](../links/links-are-not-dependencies.md)を参照。 |
 | 毎回読み込まれるコンテキストにインデックスが入る | エージェントのルールフォルダーは、どのバンドルにも入れない。[ほかのツールが固有の形式で読むファイルは、バンドルの外に置く](decide-what-stays-outside.md)を参照。 |
-| バージョン間の破壊的変更 | 必須にするのは、これまでのバージョンで変わらなかった `type`、`title`、`description` だけにする。[type だけでなく title と description も必須にする](../frontmatter/require-three-keys.md)を参照。 |
+| バージョン間の破壊的変更 | 必須にするのは、これまでのバージョンで変わらなかった `type`、`title`、`description` だけにする。[3 つのキーを必須にする](../frontmatter/require-three-keys.md)を参照。 |
 
 ## コストと、向かない場合
 

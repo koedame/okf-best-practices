@@ -37,7 +37,7 @@ superseded_by: 0058-warn-at-session-end.md
 ---
 ```
 
-`superseded_by` 是路径字段。不以 `/` 开头的路径，相对于所在文件的目录解析；以 `/` 开头的路径，相对于 bundle 根目录解析 (OKF v0.3 §6、§6.2)。请写成相对于旧记录的路径。我们起初写的是相对于仓库根目录的路径，两种形式都不符合；官方验证器对其中十个给出了警告，还有一个指向不存在的文件。参见 [superseded_by 需要 bundle 内的路径](../links/superseded-by-needs-bundle-paths.md)。
+`superseded_by` 是路径字段。不以 `/` 开头的路径，相对于所在文件的目录解析；以 `/` 开头的路径，相对于 bundle 根目录解析 (OKF v0.3 §6、§6.2)。请写成相对于旧记录的路径。我们起初写的是相对于仓库根目录的路径，两种形式都不符合；官方验证器对其中十个给出了警告，还有一个指向不存在的文件。参见 [superseded_by 要写成相对于页面的路径](../links/superseded-by-needs-bundle-paths.md)。
 
 ### 记录的一部分被取代：写明哪些仍然有效
 

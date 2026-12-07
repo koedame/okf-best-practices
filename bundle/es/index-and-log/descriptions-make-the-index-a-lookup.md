@@ -57,7 +57,7 @@ Probamos la consulta con un agente LLM como lector. Tomamos una de cada diez lí
 
 Aquí las descripciones no marcaron ninguna diferencia. El agente conocía los nombres de las ideas de este campo y pasaba del problema al nombre sin ayuda. Redactamos las preguntas conociendo las respuestas, lo que puede haberlas hecho más fáciles. La prueba llegó a su techo, así que no confirma ni descarta un beneficio para lectores que no conocen los nombres, ni para un índice de 1000 líneas.
 
-Un índice así sirve para ver qué existe, no para que un agente responda mejor. En nuestra prueba, las preguntas cuya respuesta se podía hallar buscando una palabra distintiva dieron los mismos resultados con la estructura de OKF y sin ella; véanse [la estructura no mejoró la exactitud](../agents/structure-did-not-raise-accuracy.md) y [en las preguntas a las que la búsqueda ya llega, la estructura de OKF no ayudó](../compare/okf-and-search.md). Un índice que se lee como tabla de consulta permite a una persona o a un agente ver el conjunto entero de una vez y fijarse en lo que hay, incluidas cosas que no sabía que debía buscar.
+Un índice así sirve para ver qué existe, no para que un agente responda mejor. En nuestra prueba, las preguntas cuya respuesta se podía hallar buscando una palabra distintiva dieron los mismos resultados con la estructura de OKF y sin ella; véanse [la estructura no mejoró la exactitud](../agents/structure-did-not-raise-accuracy.md) y [OKF y la búsqueda](../compare/okf-and-search.md). Un índice que se lee como tabla de consulta permite a una persona o a un agente ver el conjunto entero de una vez y fijarse en lo que hay, incluidas cosas que no sabía que debía buscar.
 
 ## Qué cuesta y cuándo no conviene hacerlo
 

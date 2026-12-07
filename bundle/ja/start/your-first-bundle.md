@@ -60,11 +60,11 @@ description: The accounts, shadowing sessions and reading a new support engineer
 ---
 ```
 
-`description` は、ファイル名からではなく、ページを読んでから書きます。読まずに書いた description は、インデックスを読む人全員に誤った情報を渡します。[description は、ページを読んでから書く](../frontmatter/write-descriptions-by-reading.md)を参照してください。ほかのツールが読んでいる frontmatter がすでにページにあるなら、3 つのキーを先頭に足し、既存のキーには手を付けません。[既存の frontmatter の上に OKF のキーを足す](../frontmatter/add-keys-without-breaking-existing-ones.md)を参照してください。
+`description` は、ファイル名からではなく、ページを読んでから書きます。読まずに書いた description は、インデックスを読む人全員に誤った情報を渡します。[description は読んでから書く](../frontmatter/write-descriptions-by-reading.md)を参照してください。ほかのツールが読んでいる frontmatter がすでにページにあるなら、3 つのキーを先頭に足し、既存のキーには手を付けません。[既存の frontmatter の上に OKF のキーを足す](../frontmatter/add-keys-without-breaking-existing-ones.md)を参照してください。
 
 ## ステップ 4: すべてのページにインデックスの行を付ける
 
-各行は `* [Title](url) - description` の形式で、コンセプトの `description` を入れるべきです（OKF v0.3 §8）。下の階層の `index.md` に frontmatter はありません（OKF v0.3 §8）。ページの多いグループは、ルートのインデックスを際限なく伸ばさず、専用の下の階層のインデックスに分けます。[インデックスは大きくなる](../index-and-log/indexes-grow.md)を参照してください。
+各行は `* [Title](url) - description` の形式で、コンセプトの `description` を入れるべきです（OKF v0.3 §8）。下の階層の `index.md` に frontmatter はありません（OKF v0.3 §8）。ページの多いグループは、ルートのインデックスを際限なく伸ばさず、専用の下の階層のインデックスに分けます。[インデックスは想定より大きくなる](../index-and-log/indexes-grow.md)を参照してください。
 
 ## ステップ 5: ログを始める
 
@@ -80,15 +80,15 @@ description: The accounts, shadowing sessions and reading a new support engineer
 
 ## ステップ 6: チェックする
 
-仕様のリポジトリで公開されているバリデーターを実行し、続けて自分たちのルールのチェックを実行します。バリデーターが確かめるのは適合だけで、独自のルールは知りません。[公式バリデーターは最低ラインにすぎない](../checks/the-official-validator-is-a-floor.md)を参照してください。
+仕様のリポジトリで公開されているバリデーターを実行し、続けて自分たちのルールのチェックを実行します。バリデーターが確かめるのは適合だけで、独自のルールは知りません。[公式バリデーターに通るのは出発点](../checks/the-official-validator-is-a-floor.md)を参照してください。
 
 ## 初日から守る 5 つのルール
 
-1. **`type`、`title`、`description` を必須にする**。仕様が求めるのは `type` だけです（OKF v0.3 §4.1）。ほかの 2 つがないと、インデックスに載せる内容がありません。[type だけでなく title と description も必須にする](../frontmatter/require-three-keys.md)を参照してください。
+1. **`type`、`title`、`description` を必須にする**。仕様が求めるのは `type` だけです（OKF v0.3 §4.1）。ほかの 2 つがないと、インデックスに載せる内容がありません。[3 つのキーを必須にする](../frontmatter/require-three-keys.md)を参照してください。
 2. **type の語彙を小さな表で固定する**。type を一元管理する登録簿はないので（OKF v0.3 §4.1）、自分で決めます。表とチェッカーは同じ変更で直します。テンプレートからコピーしたページには、テンプレートの type が残ったままになることがあるので、確認してください。[type の語彙を小さな表 1 つに固定する](../frontmatter/fix-the-type-vocabulary.md)と[テンプレートからコピーしたページは type Template のまま残る](../frontmatter/template-type-left-behind.md)を参照してください。
-3. **すべてのコンセプトをインデックスからたどれるようにし、チェックには欠けている行を出力させる**。[すべてのコンセプトをインデックスから到達できるようにする](../index-and-log/every-concept-reachable-from-an-index.md)を参照してください。
+3. **すべてのコンセプトをインデックスからたどれるようにし、チェックには欠けている行を出力させる**。[すべてのコンセプトをインデックスから届くようにする](../index-and-log/every-concept-reachable-from-an-index.md)を参照してください。
 4. **拡張キーのプレフィックスを今決める**。仕様は `x-<producer>-<name>` を求めています（OKF v0.3 §4.1）。自分たちは使い始めて 2 日後にプレフィックスを変え、その変更はそのバンドルの 18 ファイル（17 ページとそのログ）、ほかの場所にある決定レコード 2 つ、チェッカーとそのテストに及びました。[プレフィックスは早めに決める](../extensions/choose-your-prefix-early.md)を参照してください。
-5. **ルールは文章でなく、チェックで強制する**。テストの中と、変更をマージする前に実行します。文章で書いたルールは、毎回読まれるとは限りません。[ルールは文章でなくチェックで強制する](../checks/enforce-with-checks-not-prose.md)を参照してください。
+5. **ルールは文章でなく、チェックで強制する**。テストの中と、変更をマージする前に実行します。文章で書いたルールは、毎回読まれるとは限りません。[文章でなくチェックで強制する](../checks/enforce-with-checks-not-prose.md)を参照してください。
 
 これらのルールは、すでにあるページを移行しながら取り入れました。コードもテストもない状態で始めたあるプロジェクトのバンドルは、違うやり方をしました。チェックを緩めるモードで始め、約 22 時間後、コードとテストの結果が結びつき、チェックが警告を報告しなくなった時点で、すべてのルールを有効にしました。新しいバンドルには、最初のうち、ルールによっては調べるものがほとんどありません。[何もないところからバンドルを始めるときはドラフトの印を付け、コードとテストがそろったらすべてのチェックを有効にする](starting-from-nothing.md)を参照してください。
 
@@ -111,7 +111,7 @@ onboarding/escalation.md: not reachable from any index
 
 ## コストと、ここで止める場合
 
-ページを足すたびにインデックスに 1 行が要り、チェッカーは保守し続けなければならないコードになります。ディレクトリのページが 12 前後で、検索ですでに見つけられているなら、先へ進む前に[検索で足りている、ページが少ない、インデックスを誰も読まない場合、OKF は要らないかもしれない](when-not-to-use-okf.md)を読んでください。
+ページを足すたびにインデックスに 1 行が要り、チェッカーは保守し続けなければならないコードになります。ディレクトリのページが 12 前後で、検索ですでに見つけられているなら、先へ進む前に[OKF を使わなくてよい場合](when-not-to-use-okf.md)を読んでください。
 
 ## 根拠
 

@@ -77,7 +77,7 @@ Las claves de procedencia y de ciclo de vida (`sources`, `generated`, `verified`
 
 ## La conformidad exige dos cosas
 
-Un bundle es conforme cuando el frontmatter de cada archivo `.md` se interpreta como un mapeo de YAML y los archivos reservados cumplen sus secciones (OKF v0.3 §11). Los consumidores no deben rechazar un bundle por campos opcionales ausentes, tipos desconocidos, claves de extensión desconocidas, enlaces rotos o la falta de un `index.md` (OKF v0.3 §11). Lo que la conformidad deja a criterio de cada productor se explica en [Lo que la especificación deja abierto](what-the-spec-leaves-to-you.md).
+Un bundle es conforme cuando el frontmatter de cada archivo `.md` se interpreta como un mapeo de YAML y los archivos reservados cumplen sus secciones (OKF v0.3 §11). Los consumidores no deben rechazar un bundle por campos opcionales ausentes, tipos desconocidos, claves de extensión desconocidas, enlaces rotos o la falta de un `index.md` (OKF v0.3 §11). Lo que la conformidad deja a criterio de cada productor se explica en [Qué deja abierto la especificación](what-the-spec-leaves-to-you.md).
 
 ## Dónde leer la especificación
 

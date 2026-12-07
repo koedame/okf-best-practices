@@ -70,7 +70,7 @@ x-okfbp-source-sha256: "a969c122a85f7e2aae1573e535844ca940b8cb0eecd076ef58f7da53
 | 代价 | 补救办法 |
 |---|---|
 | 警告约 14 倍 | 链接用于阅读，依赖另行声明。见[链接不是依赖](../links/links-are-not-dependencies.md)。 |
-| index 进入每次都会加载的上下文 | 智能体的规则文件夹放在所有 bundle 之外。见[决定哪些留在 bundle 之外](decide-what-stays-outside.md)。 |
+| index 进入每次都会加载的上下文 | 智能体的规则文件夹放在所有 bundle 之外。见[决定哪些留在外面](decide-what-stays-outside.md)。 |
 | 版本之间的不兼容变更 | 我们只要求 `type`、`title` 和 `description`，这三个键在我们见过的各个版本中都没有变过。见[要求三个键](../frontmatter/require-three-keys.md)。 |
 
 ## 代价与不适用的场景

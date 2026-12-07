@@ -33,7 +33,7 @@ En los 20 tipos que tienen al menos 30 documentos, la mediana del frontmatter va
 
 Contamos los caracteres de cada nombre de clave y de cada valor en los bundles de trazabilidad, y los clasificamos según para qué sirven:
 
-- **Dónde están el código y las pruebas**: 34 %. Solo los nombres de las pruebas son el 18 %, porque nuestros nombres de prueba son frases completas ([Nombrar cada prueba del checker «cuando X, Y»](../checks/test-names-as-specification.md)).
+- **Dónde están el código y las pruebas**: 34 %. Solo los nombres de las pruebas son el 18 %, porque nuestros nombres de prueba son frases completas ([Nombres de prueba como especificación](../checks/test-names-as-specification.md)).
 - **Huellas digitales y registros de comprobación**: 27 %. Hashes, horas, cómo se hizo una comprobación y cuánto tiempo estuvo un diff en pantalla.
 - **Las claves con las que se construye un índice** (`type`, `title`, `description`, `tags`): 17 %.
 - **Confianza y ciclo de vida** (`status`, `generated`, `verified`, `sources`): 10 %.

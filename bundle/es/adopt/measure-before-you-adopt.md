@@ -70,7 +70,7 @@ A cada costo le pusimos un remedio:
 | Costo | Remedio |
 |---|---|
 | Unas 14 veces más advertencias | Los enlaces son para leer; las dependencias se declaran aparte. Véase [Los enlaces no son dependencias](../links/links-are-not-dependencies.md). |
-| Índice en el contexto siempre cargado | El directorio de reglas del agente queda fuera de todo bundle. Véase [Decidir qué queda fuera del bundle](decide-what-stays-outside.md). |
+| Índice en el contexto siempre cargado | El directorio de reglas del agente queda fuera de todo bundle. Véase [Decidir qué queda fuera](decide-what-stays-outside.md). |
 | Cambios importantes entre versiones | Se exigen solo `type`, `title` y `description`, claves que no habían cambiado entre las versiones que vimos. Véase [Exigir tres claves](../frontmatter/require-three-keys.md). |
 
 ## Qué costó y cuándo no conviene hacerlo

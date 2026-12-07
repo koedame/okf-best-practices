@@ -53,7 +53,7 @@ superseded_by: decisions/0042-queue.md points to "decisions/0057-queue.md",
 
 チェッカーには、行を書けるだけの情報が必要です。インデックスの行を出力するには、すべてのページに `title` と `description` がなければなりません。このバンドルでそれが成り立つのは、両方を必須にしているからです（[3 つのキーを必須にする](../frontmatter/require-three-keys.md)を参照）。
 
-役に立つのは、直し方が機械的な場合だけです。チェッカーはインデックスの行を出力できますが、よい `description` は書けません。description は誰かがページを読んで書くものです（[description は読んで書く](../frontmatter/write-descriptions-by-reading.md)を参照）。出力された直し方を判断の代わりにしないでください。正しい答えがページの意味で決まる場合、チェッカーは何が間違っているかを伝えるところまでにとどめます。
+役に立つのは、直し方が機械的な場合だけです。チェッカーはインデックスの行を出力できますが、よい `description` は書けません。description は誰かがページを読んで書くものです（[description は読んでから書く](../frontmatter/write-descriptions-by-reading.md)を参照）。出力された直し方を判断の代わりにしないでください。正しい答えがページの意味で決まる場合、チェッカーは何が間違っているかを伝えるところまでにとどめます。
 
 同じ考え方は、インデックスのチェック全体にも当てはまります。[すべてのコンセプトをインデックスから届くようにする](../index-and-log/every-concept-reachable-from-an-index.md)を参照してください。
 
