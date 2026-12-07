@@ -22,7 +22,7 @@ x-okfbp-source-sha256: "da961a28eb5d2302e8a5f5eba01b6835eb6938d5f08d0b98acb1b347
 - 信任层级只根据当前有效的事件计算：没有事件为 unverified，只有非人类执行者为 machine-confirmed，至少有一个 `human:` 执行者为 human-reviewed。`team:` 仍然算 machine-confirmed (OKF v0.3 §5.3、§7)。
 - 信任层级是供参考的信号，不是访问控制 (OKF v0.3 §5.3)。
 
-规范的仓库里还附带了一个供智能体使用的编写技能。它要求智能体不要给自己产出的内容加 `verified`，并且只有在本人确认了内容、给出了自己的 id 之后，才写 `human:<id>`。
+规范的仓库里还附带了一个供智能体使用的编写 Skill。它要求智能体不要给自己产出的内容加 `verified`，并且只有在本人确认了内容、给出了自己的 id 之后，才写 `human:<id>`。
 
 ## 为什么这一行需要规则
 

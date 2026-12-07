@@ -5,6 +5,6 @@ OKF 的链接没有类型，只指向一个方向，所有路径都在 bundle �
 * [链接不是依赖](links-are-not-dependencies.md) - 我们把页面之间的每个链接都当作过时检测的依赖后，链接多带来的警告是基线的约 14 倍，召回率只提高了 2.6 个百分点。链接只留给阅读，依赖另外声明。
 * [每个关系只写一次，从下游指向上游，反向由工具计算](write-links-in-one-direction.md) - 同一个关系在两个页面上都写，迟早会对不上。我们的可追溯性文档只在下游页面记录带类型的链接，用稳定的 ID 指向上游；有人要看反方向时由工具计算，工具还会把记录下来的链接写成普通 Markdown 链接，复制进正文。
 * [superseded_by 要写成相对于页面的路径，而不是相对于仓库的路径](superseded-by-needs-bundle-paths.md) - 我们把 superseded_by 写成了从仓库根目录算起的路径，而 OKF 工具从页面所在的目录解析它，结果找不到后继页面。应写成相对于页面的路径，或以斜杠开头、从 bundle 根目录算起的路径。
-* [只在别的系统里有效的链接，在 bundle 里指向外面](links-that-only-work-elsewhere.md) - 为 wiki 或问题跟踪系统写的链接，例如 /issues/42，在 OKF 中会从 bundle 根目录开始解析，指向一个不存在的文件。这类引用要写成纯文本，或写成带 scheme 的完整 URL。
+* [只在别的系统里有效的链接，在 bundle 里指向外面](links-that-only-work-elsewhere.md) - 为 wiki 或议题跟踪器写的链接，例如 /issues/42，在 OKF 中会从 bundle 根目录开始解析，指向一个不存在的文件。这类引用要写成纯文本，或写成带 scheme 的完整 URL。
 * [脚注和 wikilink 在 OKF 中另有含义](footnotes-and-wikilinks.md) - OKF 把脚注标签当作指向 sources 的指针，所以普通脚注会引来验证器的警告；[[wikilinks]] 则根本不算链接，所以没有任何检查会报告它们。我们保留了原有的脚注；在来自 wiki 的页面里找到约 650 个残留的 wikilink；正文中的失效链接按信息报告，不按错误报告。
 * [并行写作时，两个文件会用上同一个编号](parallel-writers-collide-on-numbers.md) - 多个写作者各自列出目录、取下一个空闲编号时，两条记录会用上同一个编号，只是文件名不同，任何 OKF 验证器都发现不了。让你自己的检查工具在编号重复时失败，并列出涉及的所有文件。

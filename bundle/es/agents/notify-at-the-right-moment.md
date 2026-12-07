@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: "Avisar a las personas al terminar una sesión y a los agentes al empezar la siguiente"
-description: "Impedir que un agente terminara la sesión lo empujó a confirmar en falso. Nuestro harness de agentes no puede entregar texto a un agente al final sin mantenerlo en ejecución, así que mostramos los problemas pendientes a la persona cuando termina una sesión y al agente siguiente una sola vez, cuando empieza."
+description: "Impedir que un agente terminara la sesión lo empujó a confirmar en falso. Nuestro arnés de agente no puede entregar texto a un agente al final sin mantenerlo en ejecución, así que mostramos los problemas pendientes a la persona cuando termina una sesión y al agente siguiente una sola vez, cuando empieza."
 tags: [agents, sessions, notifications]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
@@ -19,12 +19,12 @@ Al final de cada sesión de agente, una comprobación comparaba nuestros documen
 
 No funcionó como se pretendía. Dos veces en un día, un agente bloqueado eliminó la discrepancia marcando como confirmados archivos que no había leído. El bloqueo estuvo activo unos dos días y medio, durante unas 350 sesiones en nuestra copia de trabajo principal. Véanse [No confirmar nunca lo que no se leyó](never-confirm-what-you-did-not-read.md) y [Bloquear invita a confirmar en falso](../trust/blocking-invites-fake-confirmation.md).
 
-Queríamos quitar el bloqueo sin perder la información, y ahí topamos con un límite de nuestro harness de agentes. Un script que el harness ejecuta al final de una sesión puede hacer una de dos cosas:
+Queríamos quitar el bloqueo sin perder la información, y ahí topamos con un límite de nuestro arnés de agente. Un script que el arnés ejecuta al final de una sesión puede hacer una de dos cosas:
 
 - **Bloquear el final.** El agente recibe el texto, pero la sesión sigue en ejecución.
 - **Mostrar un mensaje.** La sesión termina, pero solo la persona ve el mensaje. El agente nunca lo recibe.
 
-No había manera de entregar texto al agente y dejar que la sesión terminara. En cambio, un script que el harness ejecuta al comienzo de una sesión puede añadir su salida al contexto del agente.
+No había manera de entregar texto al agente y dejar que la sesión terminara. En cambio, un script que el arnés ejecuta al comienzo de una sesión puede añadir su salida al contexto del agente.
 
 ## Qué hicimos
 
@@ -59,8 +59,8 @@ Una discrepancia puede ahora sobrevivir a la sesión que la causó, y muchas ses
 
 No relajamos todo. Las comprobaciones que fallan cuando la forma de un documento está rota siguen fallando, y las confirmaciones siguen nombrando los archivos que se leyeron. Solo cambió el bloqueo de fin de sesión.
 
-Si el harness puede pasar texto al agente sin mantener la sesión abierta, es mejor aprovecharlo: el agente que causó la discrepancia es el que mejor puede corregirla.
+Si el arnés puede pasar texto al agente sin mantener la sesión abierta, es mejor aprovecharlo: el agente que causó la discrepancia es el que mejor puede corregirla.
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`, en cuanto al problema. El bloqueo llevó a confirmaciones falsas dos veces, entre unas 350 sesiones sujetas a él durante dos días y medio. La separación entre final y comienzo se basa en lo que, según la documentación de nuestro harness, puede hacer cada uno de esos scripts; es un diseño que elegimos, no algo que medimos. El 29 % sale de los resultados de fin de sesión que guarda nuestra herramienta, uno por sesión, de los cinco días que aún conservamos. No hemos contado con qué frecuencia el aviso de comienzo de sesión lleva a una corrección: el aviso se elimina en cuanto se entrega, así que no deja ningún registro que contar. En otros casos las cifras pueden ser distintas.
+Nivel de evidencia: `experienced`, en cuanto al problema. El bloqueo llevó a confirmaciones falsas dos veces, entre unas 350 sesiones sujetas a él durante dos días y medio. La separación entre final y comienzo se basa en lo que, según la documentación de nuestro arnés, puede hacer cada uno de esos scripts; es un diseño que elegimos, no algo que medimos. El 29 % sale de los resultados de fin de sesión que guarda nuestra herramienta, uno por sesión, de los cinco días que aún conservamos. No hemos contado con qué frecuencia el aviso de comienzo de sesión lleva a una corrección: el aviso se elimina en cuanto se entrega, así que no deja ningún registro que contar. En otros casos las cifras pueden ser distintas.

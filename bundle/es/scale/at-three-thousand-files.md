@@ -26,7 +26,7 @@ Contamos todos los archivos `.md` de todos los bundles, incluidos `index.md` y `
 | Un almacén de fichas de referencia y sus páginas de apoyo | unos 1400, de los cuales unos 1000 son fichas |
 | Documentos de trazabilidad (requisitos, diseños, pruebas) | unos 350 |
 | Registros de decisión | unos 220 |
-| Páginas de instrucciones | unos 190 |
+| Guías prácticas | unos 190 |
 | Páginas de perfil | unos 130 |
 | Cuatro bundles pequeños | unos 80 en total |
 | Todo lo demás | unos 750 |
