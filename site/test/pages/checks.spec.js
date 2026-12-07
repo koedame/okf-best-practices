@@ -3,7 +3,6 @@ import AxeBuilder from '@axe-core/playwright';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { builtPages, pageFacts, representativePages } from './pages.js';
-import { parseFrontmatter } from '../../../tools/lib/frontmatter.js';
 import { PURPOSES, PURPOSE_OF_TYPE } from '../../../tools/lib/diataxis.js';
 
 const PAGES = builtPages();
@@ -120,7 +119,8 @@ function pagesOfPurpose(lang, purpose) {
       const full = join(dir, entry.name);
       if (entry.isDirectory()) { walk(full); continue; }
       if (!entry.name.endsWith('.md')) continue;
-      const type = parseFrontmatter(readFileSync(full, 'utf8'))?.data?.type;
+      // A regular expression, not the checker's YAML reader: the site job does not install the tools/ dependencies.
+      const type = /^---\n([\s\S]*?)\n---/.exec(readFileSync(full, 'utf8'))?.[1].match(/^type:\s*(\S+)\s*$/m)?.[1];
       if (PURPOSE_OF_TYPE[type] !== purpose) continue;
       const path = relative(join(BUNDLE, lang), full).replace(/\.md$/, '').split('\\').join('/');
       urls.push(`${lang === 'en' ? '' : `/${lang}`}/${path}/`);
