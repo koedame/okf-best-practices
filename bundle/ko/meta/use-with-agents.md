@@ -5,7 +5,7 @@ description: 읽기 전용 MCP 엔드포인트로 에이전트를 이 가이드�
 tags: [meta, agents, mcp, skills]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/use-with-agents.md
-x-okfbp-source-sha256: "fa4b885eaf13b580ad850978964f7405567bdac9ddcce7d192bc9ed5fdc4073f"
+x-okfbp-source-sha256: "3b086435696c8990e9183b21b917a1c497886eae73235235bb64a49bbeaef97c"
 ---
 
 # 에이전트에서 이 가이드 사용하기
@@ -94,6 +94,12 @@ cp -R okf-best-practices/skills/okf-best-practices ~/.claude/skills/
 같은 파일을 이 사이트의 `https://okf-best-practices.koeda.me/skills/okf-best-practices/` 아래에서도 받을 수 있으며, 진입점은 `SKILL.md`입니다.
 
 MCP에서는 skills 확장을 지원하는 클라이언트가 `skills/list`로 스킬 목록을 가져오고, `skill://okf-best-practices/SKILL.md`부터 스킬의 파일을 리소스로 읽습니다. 파일을 불러오기 전에 목록에 있는 다이제스트와 대조하세요.
+
+## 번들 검사하기
+
+MCP 엔드포인트도 스킬도 여러분의 번들을 검사하지 않으며, 이 가이드에는 설치해서 쓸 검사 도구도 없습니다. 엔드포인트는 읽기만 하므로 파일이 여러분의 컴퓨터 밖으로 나가지 않습니다. 스킬에 들어 있는 것은 규칙과 시험해 볼 명령이지 프로그램이 아닙니다. 번들이 지켜야 할 것(`type` 값, 필수 키)은 프로젝트마다 다르므로, 프로젝트나 팀마다 그 번들에 맞는 작은 검사 도구를 직접 만드세요.
+
+검사 도구의 설계와 명세는 스킬의 `references/checks.md`에 있는 "Writing a checker of your own"에 적혀 있습니다. 무엇을 읽는지, 출력 한 줄의 형식, 종료 코드, 테스트를 다룹니다. 실제로 동작하는 예가 필요하면 [이 가이드의 저장소](https://github.com/koedame/okf-best-practices)의 `tools/`를 읽거나, 복제해서 고쳐 쓰세요. Node.js로 쓰였고 이 가이드 고유의 규칙에 묶여 있으며, 지원되는 도구가 아닙니다. [형식은 문서에 적은 규칙이 아니라 검사로 강제하기](../checks/enforce-with-checks-not-prose.md)도 함께 읽어 보세요.
 
 ## Markdown 직접 읽기
 

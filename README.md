@@ -19,7 +19,7 @@ normative source; where this guide and the specification disagree, the specifica
 | `skills/` | The `okf-best-practices` agent skill ([Agent Skills](https://agentskills.io/) format): steps for creating, converting, fixing and checking an OKF bundle, with the v0.3 rules, templates and checks under `references/`. |
 | `.claude-plugin/` | The plugin and marketplace manifests that let Claude Code install the skill from this repository. |
 | `i18n/` | The glossary of the words each translation uses (`terms.yaml`) and the [guide for translators](./i18n/README.md). |
-| `tools/` | `check-bundle` validates the bundle and checks translations against the glossary; `stamp-translation` records which English version a translation was written against; `check-skill` checks the skill and the plugin manifests. |
+| `tools/` | The checks this repository runs on itself. They are also a worked example for people who write a checker for their own bundle (not a supported tool; see the skill's `references/checks.md`). `check-bundle` validates the bundle and checks translations against the glossary; `stamp-translation` records which English version a translation was written against; `check-skill` checks the skill and the plugin manifests. |
 | `.github/` | Workflows (bundle checks, dependency audit, CodeQL) and Dependabot settings. |
 
 More will be listed here as it lands.

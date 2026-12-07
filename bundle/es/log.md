@@ -1,5 +1,6 @@
 # Registro de cambios
 
+- 2026-12-07: La página de agentes ahora dice que ni el endpoint MCP ni la skill comprueban un bundle y que no se distribuye ningún verificador, y se escribió qué debe hacer un verificador propio.
 - 2026-12-07: Se añadió una página sobre qué va en el frontmatter y qué se queda en el cuerpo, con recuentos de bundles mantenidos por una herramienta y de bundles escritos a mano, y otra sobre cómo agrupar las solicitudes de nueva revisión por el cambio ascendente.
 - 2026-12-07: Se añadieron tres páginas para quien está decidiendo si adoptar OKF: qué hace nuestra herramienta de trazabilidad con cada parte de la especificación, respuestas a cinco dudas previas a la adopción y una comparación con el patrón LLM Wiki.
 - 2026-12-07: Se indicó quién publica la guía, por qué adoptamos OKF y por qué publicamos lo aprendido.
