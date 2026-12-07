@@ -5,7 +5,7 @@ description: "OKF のバンドルは Markdown ファイルのディレクトリ�
 tags: [okf, specification, bundle]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-is-okf.md
-x-okfbp-source-sha256: "099ce8365723ab0cc4b2220b2173a5fbc296629e19eb3737ee9b391555e1af5c"
+x-okfbp-source-sha256: "cf563f455b3aa62c6e46cf0c0b41888090953e92268e88c10bc207d0d296beba"
 ---
 
 # OKF は YAML frontmatter つきの Markdown ファイルのディレクトリ

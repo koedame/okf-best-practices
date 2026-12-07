@@ -6,7 +6,7 @@ tags: [staleness, precision, checks]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/low-precision-means-no-blocking.md
-x-okfbp-source-sha256: "143bc32f6c340f9515ad8b5002e01539a58bb23a0268cee344332a304fec6603"
+x-okfbp-source-sha256: "122ad7ce435cf678d857ce8189c55c6b09023afabe8646431cd993fd2421dbb7"
 ---
 
 # 10 回に 1 回しか当たらない陳腐化の警告で、作業を止めない

@@ -6,7 +6,7 @@ tags: [checks, ci, reliability]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/checkers-must-fail-closed.md
-x-okfbp-source-sha256: "7aab2811ae026902c90635c1654dfd01def4e46b75e4ef387720e498a20a7e4f"
+x-okfbp-source-sha256: "417fdbf12c7956fc984320cc6c2120f0570cf8dd89ba8af4e3c5e5b592d02f24"
 ---
 
 # 检查工具无法运行时，结果不能是“通过”

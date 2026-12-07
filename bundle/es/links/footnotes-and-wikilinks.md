@@ -6,7 +6,7 @@ tags: [links, markdown, validation]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/footnotes-and-wikilinks.md
-x-okfbp-source-sha256: "0049e4d422f4a25f6218c23901c5f36030e78f837cc9d990b01f310330e6fec6"
+x-okfbp-source-sha256: "ad6f4e4872252d353fd8d463f6cdd38f0eb20ea074202ddd62e7a0a54fc89c5e"
 ---
 
 # Las notas al pie y los wikilinks significan otra cosa en OKF

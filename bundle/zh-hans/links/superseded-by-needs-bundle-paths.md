@@ -6,7 +6,7 @@ tags: [links, lifecycle, paths]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/superseded-by-needs-bundle-paths.md
-x-okfbp-source-sha256: "7a48d655e3649db597ebb86822fca86a7f89cade1554ded787df19766195bba8"
+x-okfbp-source-sha256: "ab367a4bb2fd6e663df8996850e13558351c2b382b49b119b3cfe3cddd82185e"
 ---
 
 # superseded_by 要写成相对于页面的路径，而不是相对于仓库的路径

@@ -2,7 +2,8 @@
 import { existsSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkBundle } from './lib/check.js';
+import { checkBundle, finish } from './lib/check.js';
+import { lintJapanese } from './lib/japanese.js';
 import { loadTerms } from './lib/terms.js';
 import { loadUiStrings } from './lib/ui-strings.js';
 
@@ -11,6 +12,7 @@ const USAGE = `Usage: check-bundle [--json] [--strict-translations] [--terms <gl
 Checks every language directory under the bundle directory (default: ../bundle).
 Translations are also checked against the glossary (default: ../i18n/terms.yaml):
 a word it lists under "avoid" is an error, a spelling it lists under "variants" is a warning.
+English sentences over 50 words are errors, and the Japanese files are checked with textlint (the JTF style guide, ./.textlintrc.yml).
 The site's interface strings are checked the same way: with --ui <file>, or, when no bundle directory is given,
 the site's own ../site/src/i18n.js.
 Prints one line per finding: <severity> <code> <path>: <message>
@@ -67,7 +69,9 @@ if (uiFile || positional.length === 0) {
   ui = await loadUiStrings(uiPath, languages, uiFile ?? 'site/src/i18n.js');
 }
 
-const result = checkBundle(root, { strictTranslations: flags.has('--strict-translations'), terms, ui });
+const bundleResult = checkBundle(root, { strictTranslations: flags.has('--strict-translations'), terms, ui });
+const styleFindings = await lintJapanese(root, fileURLToPath(new URL('./.textlintrc.yml', import.meta.url)));
+const result = finish([...bundleResult.findings, ...styleFindings]);
 const { errors, warnings } = result.summary;
 
 if (flags.has('--json')) {
