@@ -5,7 +5,7 @@ description: 読み取り専用の MCP エンドポイントへの接続、okf-b
 tags: [meta, agents, mcp, skills]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/use-with-agents.md
-x-okfbp-source-sha256: "bd8f955d75fb904e0e44aa62e01b17e6a8c2dadc8e25a833bb4a22717fb3757a"
+x-okfbp-source-sha256: "fa4b885eaf13b580ad850978964f7405567bdac9ddcce7d192bc9ed5fdc4073f"
 ---
 
 # エージェントからこのガイドを使う
@@ -73,14 +73,14 @@ Claude Code のプラグインとして入れるなら、セッションの中�
 
 ```text
 /plugin marketplace add koedame/okf-best-practices
-/plugin install okf-best-practices@okf-best-practices
+/plugin install koedame@okf-best-practices
 ```
 
 シェルからなら、次のとおりです。
 
 ```sh
 claude plugin marketplace add koedame/okf-best-practices
-claude plugin install okf-best-practices@okf-best-practices
+claude plugin install koedame@okf-best-practices
 ```
 
 手作業で入れるなら、スキルのディレクトリを、エージェントがスキルを探す場所にコピーします。Claude Code では、プロジェクトの `.claude/skills/`、またはすべてのプロジェクトで使う `~/.claude/skills/` です。

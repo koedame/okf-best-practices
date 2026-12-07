@@ -5,7 +5,7 @@ description: Conectar un agente a esta guía a través de su endpoint MCP de sol
 tags: [meta, agents, mcp, skills]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/use-with-agents.md
-x-okfbp-source-sha256: "bd8f955d75fb904e0e44aa62e01b17e6a8c2dadc8e25a833bb4a22717fb3757a"
+x-okfbp-source-sha256: "fa4b885eaf13b580ad850978964f7405567bdac9ddcce7d192bc9ed5fdc4073f"
 ---
 
 # Usar esta guía desde un agente
@@ -73,14 +73,14 @@ Como plugin de Claude Code, dentro de una sesión:
 
 ```text
 /plugin marketplace add koedame/okf-best-practices
-/plugin install okf-best-practices@okf-best-practices
+/plugin install koedame@okf-best-practices
 ```
 
 o desde un shell:
 
 ```sh
 claude plugin marketplace add koedame/okf-best-practices
-claude plugin install okf-best-practices@okf-best-practices
+claude plugin install koedame@okf-best-practices
 ```
 
 Para instalarla a mano, se copia el directorio de la skill al lugar donde el agente busca las skills. En Claude Code es `.claude/skills/` dentro de un proyecto, o `~/.claude/skills/` para todos los proyectos:

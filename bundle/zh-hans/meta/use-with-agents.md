@@ -5,7 +5,7 @@ description: 让智能体读取本指南的几种方式：连接只读的 MCP �
 tags: [meta, agents, mcp, skills]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/use-with-agents.md
-x-okfbp-source-sha256: "bd8f955d75fb904e0e44aa62e01b17e6a8c2dadc8e25a833bb4a22717fb3757a"
+x-okfbp-source-sha256: "fa4b885eaf13b580ad850978964f7405567bdac9ddcce7d192bc9ed5fdc4073f"
 ---
 
 # 在智能体中使用本指南
@@ -73,14 +73,14 @@ curl -s https://okf-best-practices.koeda.me/mcp \
 
 ```text
 /plugin marketplace add koedame/okf-best-practices
-/plugin install okf-best-practices@okf-best-practices
+/plugin install koedame@okf-best-practices
 ```
 
 也可以在 shell 中运行：
 
 ```sh
 claude plugin marketplace add koedame/okf-best-practices
-claude plugin install okf-best-practices@okf-best-practices
+claude plugin install koedame@okf-best-practices
 ```
 
 手动安装时，把 Skill 目录复制到智能体查找 Skill 的位置。Claude Code 的位置是项目中的 `.claude/skills/`，或者对所有项目生效的 `~/.claude/skills/`：

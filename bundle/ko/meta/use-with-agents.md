@@ -5,7 +5,7 @@ description: 읽기 전용 MCP 엔드포인트로 에이전트를 이 가이드�
 tags: [meta, agents, mcp, skills]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/use-with-agents.md
-x-okfbp-source-sha256: "bd8f955d75fb904e0e44aa62e01b17e6a8c2dadc8e25a833bb4a22717fb3757a"
+x-okfbp-source-sha256: "fa4b885eaf13b580ad850978964f7405567bdac9ddcce7d192bc9ed5fdc4073f"
 ---
 
 # 에이전트에서 이 가이드 사용하기
@@ -73,14 +73,14 @@ Claude Code 플러그인으로 설치하려면 세션 안에서 다음을 입력
 
 ```text
 /plugin marketplace add koedame/okf-best-practices
-/plugin install okf-best-practices@okf-best-practices
+/plugin install koedame@okf-best-practices
 ```
 
 또는 셸에서 다음을 실행합니다.
 
 ```sh
 claude plugin marketplace add koedame/okf-best-practices
-claude plugin install okf-best-practices@okf-best-practices
+claude plugin install koedame@okf-best-practices
 ```
 
 직접 설치하려면 스킬 디렉터리를 에이전트가 스킬을 찾는 위치에 복사합니다. Claude Code에서는 프로젝트의 `.claude/skills/`, 또는 모든 프로젝트에 적용되는 `~/.claude/skills/`입니다.

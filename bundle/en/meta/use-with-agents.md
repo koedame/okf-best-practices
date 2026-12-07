@@ -80,14 +80,14 @@ As a Claude Code plugin, inside a session:
 
 ```text
 /plugin marketplace add koedame/okf-best-practices
-/plugin install okf-best-practices@okf-best-practices
+/plugin install koedame@okf-best-practices
 ```
 
 or from a shell:
 
 ```sh
 claude plugin marketplace add koedame/okf-best-practices
-claude plugin install okf-best-practices@okf-best-practices
+claude plugin install koedame@okf-best-practices
 ```
 
 By hand, copy the skill directory to where your agent looks for skills. For Claude Code that is `.claude/skills/` in a

@@ -41,11 +41,11 @@ claude mcp add --transport http okf-best-practices https://okf-best-practices.ko
 
 ```sh
 claude plugin marketplace add koedame/okf-best-practices
-claude plugin install okf-best-practices@okf-best-practices
+claude plugin install koedame@okf-best-practices
 ```
 
 Inside a session, the same is `/plugin marketplace add koedame/okf-best-practices` followed by
-`/plugin install okf-best-practices@okf-best-practices`.
+`/plugin install koedame@okf-best-practices`.
 
 **Skill by hand.** Copy `skills/okf-best-practices/` to where your agent reads skills, for Claude Code
 `~/.claude/skills/` or `.claude/skills/` in a project:
