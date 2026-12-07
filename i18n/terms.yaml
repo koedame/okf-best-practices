@@ -1577,9 +1577,10 @@ terms:
       note: "Anthropic's Japanese docs keep Agent Skills in English as a product name and write the short form as Skills. Kept in English; use スキル only after the English name is introduced."
     zh-hans:
       use: "Agent Skill"
+      variants: ["技能"]
       sources:
         - https://platform.claude.com/docs/zh-CN/agents-and-tools/agent-skills/overview
-      note: "Anthropic's Chinese docs keep Agent Skills and Skill in English."
+      note: "Anthropic's Chinese overview page uses Agent Skills for the feature and Skill/Skills for a single one, with 技能 only in a few generated or linked spots (技能数据, Claude API 技能). Use Agent Skill for the feature and the bare English Skill for one instance; the bare short form is not checked. 技能 is a variant so the three body uses are changed to Skill."
     es:
       use: "agent skill"
       sources:
@@ -2184,8 +2185,10 @@ terms:
   - en: "test"
     meaning: "An automated check in code that runs a piece of software and fails when it does not behave as expected; a test suite is a set of them."
     ja:
-      use: "test"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "テスト"
+      sources:
+        - https://docs.python.org/ja/3/library/unittest.html
+      note: "The Japanese Python docs use テスト for the unit of automated checking (テストケース, テストフィクスチャ) and テストスイート for a collection of them, so the plain loanword fits the guide's sense. The body already writes テスト throughout. 試験 is not listed under avoid because it would also match ordinary words such as 試験的."
     zh-hans:
       use: "测试"
       sources:
@@ -2199,13 +2202,19 @@ terms:
         - https://learn.microsoft.com/es-es/dotnet/core/testing/
       note: "Feminine (la prueba). The Python es docs and Microsoft Learn es write prueba, pruebas unitarias, conjunto de pruebas (test suite) and ejecutor de pruebas (test runner); prueba de extremo a extremo for end-to-end. The English test is listed as a variant so one word is used."
     ko:
-      use: "test"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "테스트"
+      sources:
+        - https://docs.python.org/ko/3/library/unittest.html
+        - https://learn.microsoft.com/ko-kr/azure/devops/cross-service/end-to-end-traceability?view=azure-devops
+      note: "The Python ko docs write 테스트 in compounds (테스트 케이스, 테스트 코드), and the Microsoft Learn Azure DevOps page uses it for running checks against requirements. The body already writes 테스트. 시험 also appears in the body (76 hits) but only for an experimental condition or trial, so it is not avoided."
   - en: "downstream"
     meaning: "Of a document or component that depends on another one; a change upstream asks the downstream side to be checked again."
     ja:
-      use: "downstream"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "下流"
+      variants: ["ダウンストリーム"]
+      sources:
+        - https://learn.microsoft.com/ja-jp/azure/databricks/jobs/run-now
+      note: "Microsoft Learn (Azure Databricks, running a job) writes 下流のタスク for tasks that come after and depend on another task, and uses the katakana ダウンストリーム once in the same page. The guide writes 下流, so the katakana form is a variant. The page describes tasks, not documents, but the dependency sense is the same."
     zh-hans:
       use: "下游"
       sources:
@@ -2226,8 +2235,12 @@ terms:
   - en: "upstream"
     meaning: "Of a document or component that others depend on; the side a downstream link points to."
     ja:
-      use: "upstream"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "上流"
+      variants: ["アップストリーム"]
+      sources:
+        - https://git-scm.com/book/ja/v2/Git-のブランチ機能-リモートブランチ
+        - https://learn.microsoft.com/ja-jp/azure/databricks/jobs/run-now
+      note: "The Japanese Git book calls the remote branch a branch tracks the 上流ブランチ, and the Databricks page on Microsoft Learn writes 上流のタスク for the tasks something depends on. The guide writes 上流 for the side a downstream link points to; the katakana form is a variant."
     zh-hans:
       use: "上游"
       sources:
@@ -2258,8 +2271,12 @@ terms:
         - https://learn.microsoft.com/zh-cn/azure/azure-functions/
       note: "Microsoft Learn zh-cn labels its How-to guides 操作指南, beside 概述, 概念, 快速入门, 教程 and 参考. 操作指南 alone is fine for a set of them; the type value How-to stays in English."
     es:
-      use: "how-to page"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "guía práctica"
+      variants: ["página de instrucciones", "páginas de instrucciones"]
+      sources:
+        - https://diataxis-translated.readthedocs.io/es/start-here/
+        - https://learn.microsoft.com/es-es/azure/azure-functions/
+      note: "The Spanish edition of the Diátaxis site calls the how-to kind of documentation guías prácticas, beside tutoriales, referencia and explicación. Microsoft Learn es-es labels the same kind Guía paso a paso, but this guide already uses Guía paso a paso for the Playbook type (site interface strings), so it is not used for how-to pages. The type value How-to stays in English."
     ko:
       use: "방법 가이드"
       variants: ["사용법 페이지", "방법 안내 페이지"]
@@ -2269,8 +2286,10 @@ terms:
   - en: "stamp"
     meaning: "To record, with a tool command, that a page was edited or re-read: the tool stores the current fingerprint and, for a substantive edit, moves generated.at. A trivial stamp keeps generated.at."
     ja:
-      use: "stamp"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "スタンプ"
+      sources:
+        - https://www.adobe.com/jp/acrobat/roc/blog/pdf-stamp-guide.html
+      note: "Partly verified. Adobe's Japanese Acrobat guide uses スタンプ (スタンプを押す) for marking a document with a status such as 承認済み or 確認済み, which is the closest vendor use of the idea of recording that a page was reviewed; no page was found that uses it for a command of a documentation tool, so this is an analogy, not an exact match. The body writes スタンプ throughout (軽微スタンプ for a trivial stamp). タイムスタンプ is a different, ordinary word and is not affected."
     zh-hans:
       use: "stamp"
       variants: ["戳记"]
@@ -2279,16 +2298,24 @@ terms:
         - https://docs.python.org/zh-tw/3/library/datetime.html
       note: "Kept in English, as the name of the tool command. 戳记 reads as Taiwan usage: the zh-tw Python page writes 時間戳記, while the zh-cn page writes only 时间戳 and never 戳记. No mainland source names this action."
     es:
-      use: "stamp"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "sello"
+      variants: ["stamp"]
+      sources:
+        - https://knowledgecenter.docuware.com/docs/es/placing-stamps-docuware-web-client
+      note: "No Spanish page was found that documents a stamp command for review state. The nearest sourced sense is DocuWare's Spanish docs, where a sello is a predefined mark applied to a document and sellar is the verb for applying it. The noun is sello, the verb sellar (sellado, selló). The command name stamp in code stays in English. Not to be confused with marca de tiempo, which is a timestamp."
     ko:
-      use: "stamp"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "스탬프"
+      sources:
+        - https://www.adobe.com/kr/acrobat/roc/blog/create-digital-stamps-in-pdf.html
+      note: "Only the nearest sense was found in an official Korean page: Adobe's Acrobat page says 스탬프를 찍다 / 스탬프 추가 for putting a stamp on a document. The tool-recording sense of this guide (storing a fingerprint, optionally moving generated.at) is not attested anywhere, so this is a loanword choice, not a verified technical term. 타임스탬프 (timestamp) is a different word and is left alone. In code blocks and command names (check-bundle stamp) the English word stays."
   - en: "type vocabulary"
     meaning: "The fixed list of type values a team allows in its bundle."
     ja:
-      use: "type vocabulary"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "type の語彙"
+      variants: ["タイプ語彙"]
+      sources:
+        - https://www.ndl.go.jp/jp/dlib/standards/translation/dcmi-terms.htm
+      note: "The National Diet Library's Japanese translation of the DCMI metadata terms uses 語彙 for a fixed list of allowed values (DCMIタイプ語彙) and recommends a 統制語彙 for the resource type element. The guide keeps the frontmatter key type in Latin letters and joins it with の, as the body already does; the katakana タイプ語彙 would read as the DCMI vocabulary itself, so it is a variant. The body wording is not a mistranslation: 語彙 is the established word for the allowed values."
     zh-hans:
       use: "type 词表"
       variants: ["type 词汇表", "类型词汇表"]
@@ -2297,10 +2324,11 @@ terms:
       note: "Chinese Wikipedia names a controlled vocabulary 受控词表, so 词表 is the established word for a fixed list of allowed terms. type stays in English because it is the frontmatter key."
     es:
       use: "type vocabulary"
-      note: "Not yet verified for this language; the English term is kept."
+      note: "Not yet verified for this language; the English term is kept. Searched Microsoft Learn es-es and GitHub Docs es for a documentation page with a fixed list of allowed type values and found only general writing on vocabulario controlado (library science), not a product page that uses it for a list of types. The body currently writes vocabulario de tipos."
     ko:
       use: "type vocabulary"
-      note: "Not yet verified for this language; the English term is kept."
+      sources: []
+      note: "Not yet verified for this language; the English term is kept. Searched Korean docs for a fixed list of type values (타입 어휘, 유형 어휘, 통제 어휘) and found no page using such a compound. The body currently writes 타입 어휘 (21 hits) on its own; that is a coined form, so the English term is kept here until a source exists. Decide with a reviewer whether to keep 타입 어휘 and note it as unverified."
   - en: "pull request"
     meaning: "A proposal on a code host to merge a set of changes into a branch, reviewed before it is merged."
     ja:
@@ -2315,15 +2343,25 @@ terms:
       note: "GitHub Docs zh: 拉取请求是将代码更改合并到项目中的建议. Practitioners also say PR."
     es:
       use: "pull request"
-      note: "Not yet verified for this language; the English term is kept."
+      variants: ["solicitud de incorporación de cambios", "solicitudes de incorporación de cambios", "solicitud de extracción", "solicitudes de extracción", "solicitud de cambios", "solicitudes de cambios"]
+      sources:
+        - https://learn.microsoft.com/es-es/azure/devops/repos/git/about-pull-requests?view=azure-devops
+        - https://learn.microsoft.com/es-es/azure/devops/cross-service/end-to-end-traceability?view=azure-devops
+      note: "Microsoft Learn es-es uses the English pull request(s) in running text and also several Spanish renderings (solicitud de incorporación de cambios is the main one; solicitud de extracción and solicitud de cambios also occur on the same page). Practitioners keep pull request, so it stays, with the English plural pull requests. Gender varies in practice; the body uses the feminine (una pull request)."
     ko:
-      use: "pull request"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "끌어오기 요청"
+      variants: ["풀 리퀘스트"]
+      sources:
+        - https://docs.github.com/ko/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests
+        - https://learn.microsoft.com/ko-kr/azure/devops/cross-service/end-to-end-traceability?view=azure-devops
+      note: "GitHub Docs ko and Microsoft Learn ko-kr both write 끌어오기 요청 and never the transliteration. The body uses 풀 리퀘스트 (6 hits), which is kept only as a variant so check-bundle lists them for rewriting."
   - en: "rebase"
     meaning: "To replay a branch's commits on top of another commit, as git rebase does."
     ja:
-      use: "rebase"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "リベース"
+      sources:
+        - https://git-scm.com/book/ja/v2/Git-のブランチ機能-リベース
+      note: "The Japanese Git book names the operation リベース (rebasing) and describes it as discarding commits and creating new ones on another base. The body uses リベース (リベースしたあと, リベースのあと); the one Latin rebase in the body sits in a code block, which the checks do not read."
     zh-hans:
       use: "变基"
       sources:
@@ -2331,10 +2369,16 @@ terms:
       note: "The Chinese Git book: 在 Git 中，这种操作就叫做 变基（rebase）. The command itself stays in English in code."
     es:
       use: "rebase"
-      note: "Not yet verified for this language; the English term is kept."
+      sources:
+        - https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Reorganizar-el-Trabajo-Realizado
+      note: "The Spanish edition of the Pro Git book introduces the idea as reorganizar (rebase) and then uses rebase for the command and the action (git rebase, hacer rebase). Keep rebase in running text so it matches the command name; reorganizar is an ordinary word the body also uses for unrelated things, so it is not listed as a variant."
     ko:
-      use: "rebase"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "리베이스"
+      variants: ["재베이스", "다시베이스"]
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/devops/repos/git/rebase?view=azure-devops
+        - https://docs.github.com/ko/enterprise-server@3.21/get-started/using-git/using-git-rebase-on-the-command-line
+      note: "Microsoft Learn ko-kr and GitHub Docs ko both write 리베이스 (headings and running text). The Microsoft page also has the machine-translation forms 재베이스 / 다시베이스, which are listed as variants. The Pro Git Korean book keeps the English Rebase, so the English word is acceptable in code and command names (git rebase)."
   - en: "main branch"
     meaning: "The branch that changes are merged into and released from."
     ja:
@@ -2349,11 +2393,18 @@ terms:
         - https://git-scm.com/book/zh/v2/Git-分支-变基
       note: "The Chinese Git book writes 将 client 中的修改合并到主分支并发布. The branch name main stays in English in code."
     es:
-      use: "main branch"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "rama principal"
+      sources:
+        - https://learn.microsoft.com/es-es/azure/devops/repos/git/about-pull-requests?view=azure-devops
+        - https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Reorganizar-el-Trabajo-Realizado
+      note: "Microsoft Learn es-es writes rama principal for the branch that reviewed code is combined into, and names the branch itself as `main` in code. The plural is the regular ramas principales; the body has no plural of this term, and no opened page shows the plural, so that form is by ordinary Spanish grammar only. Write the branch name main only in code."
     ko:
-      use: "main branch"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "main 브랜치"
+      variants: ["main 분기", "메인 브랜치"]
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/devops/repos/git/rebase?view=azure-devops
+        - https://git-scm.com/book/ko/v2/Git-브랜치-Rebase-하기
+      note: "The branch name stays in Latin letters as a name (`main`). Microsoft's page writes both `main` 분기 and 브랜치, and the Pro Git Korean book writes 브랜치 after the name (master 브랜치); this guide fixes on 브랜치, matching the body (54 hits). Korean has no plural marking, so 'main branches' is written 'main 브랜치' with context, or 여러 main 브랜치 if the count matters."
   - en: "test suite"
     meaning: "The whole set of automated tests that a project runs together."
     ja:
@@ -2368,11 +2419,18 @@ terms:
         - https://learn.microsoft.com/zh-cn/dotnet/core/testing/unit-testing-best-practices
       note: "Python's unittest docs and Microsoft Learn zh-cn both say 测试套件."
     es:
-      use: "test suite"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "conjunto de pruebas"
+      variants: ["suite de pruebas", "suite de tests"]
+      sources:
+        - https://docs.python.org/es/3/library/unittest.html
+      note: "The Python es docs for unittest use conjunto de tests (3 times on the part read) and conjunto de pruebas (2 times), and suite de tests once. This guide writes pruebas for tests everywhere else, so conjunto de pruebas is the form to use."
     ko:
-      use: "test suite"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "테스트 스위트"
+      variants: ["테스트 제품군", "테스트 묶음"]
+      sources:
+        - https://learn.microsoft.com/ko-kr/plugins/evaluation-test-categories
+        - https://docs.python.org/ko/3/library/unittest.html
+      note: "A Microsoft Learn ko-kr page has a heading with 테스트 스위트 and also uses 테스트 제품군 for the same thing; the Python ko docs say 테스트 묶음. The body uses 테스트 스위트 (21 hits), so that one is kept and the other two are variants."
   - en: "tool call"
     meaning: "One request from a language model to run a tool, such as reading a file or running a command."
     ja:
@@ -2386,11 +2444,16 @@ terms:
         - https://platform.claude.com/docs/zh-CN/agents-and-tools/tool-use/overview
       note: "The Chinese tool-use documentation of a model provider says 工具调用 (并行工具调用)."
     es:
-      use: "tool call"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "llamada a herramienta"
+      sources:
+        - https://platform.claude.com/docs/es/agents-and-tools/tool-use/parallel-tool-use
+      note: "The Spanish Claude Platform docs write llamadas a herramientas (about 17 times on the parallel tool use page, singular llamada a herramienta twice). The plural is the usual form in running text."
     ko:
-      use: "tool call"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "도구 호출"
+      avoid: ["툴 호출"]
+      sources:
+        - https://platform.claude.com/docs/ko/agents-and-tools/tool-use/overview
+      note: "Anthropic's Korean tool-use docs write 도구 호출 for a call to a tool (도구 호출 처리, 도구 호출을 필수로). 툴 is avoided because the docs and the rest of this glossary use 도구."
   - en: "issue"
     meaning: "One item in an issue tracker: a bug, a task or a request, with its own number and discussion."
     ja:
@@ -2400,16 +2463,21 @@ terms:
         - https://backlog.com/ja/enterprise-help/userguide/userguide1969/
       note: "Japanese issue-tracking tools call an issue 課題. GitHub's own Japanese UI keeps Issue as a product term; this guide speaks of trackers in general and writes 課題."
     zh-hans:
-      use: "issue"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "议题"
+      sources:
+        - https://docs.github.com/zh/issues/tracking-your-work-with-issues/about-issues
+        - https://gitlab.cn/docs/jh/integration/external-issue-tracker.html
+      note: "GitHub's Chinese docs render issue as 议题 (议题可用于跟踪缺陷报告...), though the page title still says 问题; GitLab's Chinese docs (JiHu) use 议题 and never 问题 for it. The guide body already writes 议题. Plain 问题 is not avoided because it is the ordinary word for problem or question."
     es:
       use: "incidencia"
       sources:
         - https://www.atlassian.com/es/software/jira/templates/issue-tracker
       note: "Atlassian's Spanish Jira pages call an issue 'incidencia' (Plantilla de seguimiento de incidencias); 'incidente' is kept for an IT incident. GitHub Docs es alternates between problema and incidencia, so the Jira usage is the steadier source."
     ko:
-      use: "issue"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "이슈"
+      sources:
+        - https://docs.github.com/ko/issues/tracking-your-work-with-issues/learning-about-issues/about-issues
+      note: "GitHub Docs ko uses both 이슈 (headings such as 이슈 종속성) and 문제 (the page title and overview). 이슈 is chosen because it is unambiguous next to the ordinary word 문제, and it is what the body writes (114 hits including particles)."
   - en: "issue tracker"
     meaning: "A tool where a team files, assigns and closes issues."
     ja:
@@ -2419,8 +2487,12 @@ terms:
         - https://www.jetbrains.com/ja-jp/lp/tracking-tools-review-2019/
       note: "Japanese survey material from a tool vendor writes 課題追跡ツール for issue trackers."
     zh-hans:
-      use: "issue tracker"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "议题跟踪器"
+      variants: ["议题跟踪系统", "问题跟踪系统"]
+      sources:
+        - https://gitlab.cn/docs/jh/integration/external-issue-tracker.html
+        - https://docs.github.com/zh/issues/tracking-your-work-with-issues/about-issues
+      note: "GitLab's Chinese docs write 议题跟踪器 (外部议题跟踪器); GitHub's page uses 议题 together with 跟踪. The body writes 议题跟踪系统 (10 times) and 问题跟踪系统 (3 times); both are listed as variants so one form remains. If the cheaper change is preferred, 议题跟踪系统 could be the use word, but no official page opened for this task contains that exact string."
     es:
       use: "gestor de incidencias"
       sources:
@@ -2428,7 +2500,8 @@ terms:
       note: "Atlassian's Spanish pages name the Issue Manager template 'Gestor de incidencias' and speak of 'software de seguimiento de incidencias'."
     ko:
       use: "issue tracker"
-      note: "Not yet verified for this language; the English term is kept."
+      sources: []
+      note: "Not yet verified for this language; the English term is kept. The GitHub Docs ko issues page uses 이슈 and 추적 but never 이슈 트래커; the Atlassian ko pages opened did not contain the phrase either; the Google Issue Tracker ko page is in English. The only hits were unofficial translations and wikis, which do not count. The body writes 이슈 트래커 (17 hits)."
   - en: "traceability tool"
     meaning: "A tool that links requirements, designs, tests and code, and reports where those links are missing or out of date."
     ja:
@@ -2438,14 +2511,24 @@ terms:
         - https://www.canon-its.co.jp/solution/industry/cross-industry/alm/reqtify
       note: "Japanese product material writes トレーサビリティツール as one compound."
     zh-hans:
-      use: "traceability tool"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "可追溯性工具"
+      variants: ["可跟踪性工具"]
+      sources:
+        - https://learn.microsoft.com/zh-cn/azure/devops/cross-service/end-to-end-traceability?view=azure-devops
+      note: "Composed from 可追溯性 plus 工具. The Azure DevOps page on end-to-end traceability uses both 可跟踪性 (title, headings) and 可追溯性 (需求可追溯性矩阵); the body already writes 可追溯性 throughout, so that form is kept. Four English occurrences are test names quoted in prose and stay as written."
     es:
-      use: "traceability tool"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "herramienta de trazabilidad"
+      variants: ["herramienta de rastreabilidad", "herramientas de rastreabilidad"]
+      sources:
+        - https://www.atlassian.com/es/software/jira/templates/requirements-traceability-matrix
+        - https://learn.microsoft.com/es-es/azure/devops/cross-service/end-to-end-traceability?view=azure-devops
+      note: "Atlassian's Spanish page writes trazabilidad throughout (matriz de trazabilidad de requisitos). Microsoft Learn es-es mostly writes rastreabilidad on its page about end-to-end traceability but also trazabilidad in its last section; trazabilidad is the form in wider use and the one the body has. Neither page uses the phrase herramienta de trazabilidad, so the phrase is a compound of the sourced word and herramienta."
     ko:
-      use: "traceability tool"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "추적성 도구"
+      variants: ["추적 가능성 도구"]
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/devops/cross-service/end-to-end-traceability?view=azure-devops
+      note: "The compound is not attested. The Microsoft Learn ko-kr page uses 추적성 and 추적 가능성 for traceability (요구 사항 추적성, 추적 가능성 매트릭스) and 도구 for tools; 추적성 is chosen because the body writes 추적성 도구 (95 hits)."
   - en: "ledger"
     meaning: "An append-only record of events, kept so that later readers can see what happened and when."
     ja:
@@ -2454,14 +2537,22 @@ terms:
         - https://learn.microsoft.com/ja-jp/sql/relational-databases/security/ledger/ledger-overview
       note: "Microsoft Learn ja renders the ledger feature as 台帳."
     zh-hans:
-      use: "ledger"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "账本"
+      variants: ["台账", "分类账"]
+      sources:
+        - https://learn.microsoft.com/zh-cn/sql/relational-databases/security/ledger/ledger-overview?view=sql-server-ver17
+      note: "Microsoft Learn renders the ledger feature as 账本 (账本表, 账本验证) and also, inconsistently, 分类账 in a few headings. 台账 is what the body writes, but no official page opened for this task uses it for a record of entries, so it is listed as a variant; if reviewers prefer the body word, keep 台账 and record a source for it first."
     es:
-      use: "ledger"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "libro de contabilidad"
+      variants: ["libro de registro", "libros de registro", "libro mayor"]
+      sources:
+        - https://learn.microsoft.com/es-es/azure/confidential-ledger/overview
+      note: "Microsoft Learn es-es renders an append-only record as libro de contabilidad and defines it as an immutable, append-only record of transactions. Libro mayor appears for the same word on other pages and is listed as a variant, as is the body's libro de registro. The page-tag word ledger in frontmatter tags and code stays English."
     ko:
-      use: "ledger"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "원장"
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/confidential-ledger/overview
+      note: "Microsoft Learn ko-kr defines 원장 as an append-only (추가 전용) record of transactions. 레저 is not listed in avoid because it is an ordinary word (leisure)."
   - en: "linter"
     meaning: "A tool that performs lint checks."
     ja:
@@ -2471,24 +2562,38 @@ terms:
       note: "The Japanese TypeScript book calls the tool リンター (see the lint entry). Long-vowel mark kept, as in ユーザー."
     zh-hans:
       use: "linter"
-      note: "Not yet verified for this language; the English term is kept."
+      sources:
+        - https://learn.microsoft.com/zh-cn/azure/azure-resource-manager/bicep/linter
+      note: "Microsoft Learn's Bicep page keeps Linter in English inside Chinese sentences, with 代码检查工具 only once in a caption. The body keeps linter too. 代码检查 is not avoided: the body uses it in a different sense (checking a document against code)."
     es:
       use: "linter"
-      note: "Not yet verified for this language; the English term is kept."
+      sources:
+        - https://learn.microsoft.com/es-es/visualstudio/python/linting-python-code
+      note: "Microsoft Learn es-es writes linter (Ejecutar un linter, el linter se ejecuta) and linting for the process, and uses lint in phrases like advertencias y errores de lint. Keep linter for the tool and lint for the check or its output."
     ko:
       use: "linter"
-      note: "Not yet verified for this language; the English term is kept."
+      variants: ["린터"]
+      sources:
+        - https://learn.microsoft.com/ko-kr/visualstudio/python/linting-python-code?view=visualstudio
+      note: "The Microsoft Learn ko-kr Python page writes the English Linter in running text (Linter 실행) next to 린팅; the Hangul 린터 was not found in any page opened. The English word is therefore used; 린터 (3 hits in the body) is a variant. This is a decision to confirm: lint is already 린트, so 린터 would be the natural form if a source is found."
   - en: "harness"
     meaning: "The program around a language model that runs the agent loop: it gives the model its tools, runs them, and feeds the results back."
     ja:
-      use: "harness"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "ハーネス"
+      sources:
+        - https://learn.microsoft.com/ja-jp/agent-framework/concepts/harness
+      note: "Microsoft Learn's Agent Framework page defines the agent harness (エージェント ハーネス, also AI ハーネス) as the runtime around a language model that calls the model and the tools, manages state and applies approvals. Microsoft puts a space between エージェント and ハーネス; the body writes エージェントハーネス without one, and the bare ハーネス is the same word. Keep one spelling per the long-vowel rule: ハーネス has no extra mark."
     zh-hans:
       use: "harness"
-      note: "Not yet verified for this language; the English term is kept."
+      sources:
+        - https://platform.claude.com/docs/zh-CN/build-with-claude/prompt-engineering/prompting-claude-opus-5
+      note: "Anthropic's Chinese prompting guide leaves harness in English (如果您的 harness 支持子智能体) and uses 框架 only for a different phrase, so no Chinese word is established. 框架 is not avoided because it is an ordinary word."
     es:
-      use: "harness"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "arnés de agente"
+      variants: ["harness"]
+      sources:
+        - https://learn.microsoft.com/es-es/agent-framework/concepts/harness
+      note: "Microsoft Learn es-es titles its page Arnés de agente and defines it as the execution infrastructure that turns a language model into an agent: it drives the model and tool calls and manages state. The page glosses the English agent harness in italics once. The body currently keeps the English harness (7 times, all as harness de agentes); write arnés de agente (plural arneses de agente)."
     ko:
       use: "하네스"
       variants: ["하니스"]
@@ -2498,14 +2603,23 @@ terms:
   - en: "percentage point"
     meaning: "The arithmetic difference between two percentages, as in 54.2% to 56.8% being 2.6 points."
     ja:
-      use: "percentage point"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "ポイント"
+      variants: ["パーセントポイント"]
+      sources:
+        - https://www.stat.go.jp/data/cpi/2010/mikata/pdf/4.pdf
+        - https://www.stat.go.jp/data/cpi/2020/mikata/pdf/3.pdf
+      note: "The Statistics Bureau of Japan explains that a difference between two index values is written in ポイント, kept apart from パーセント, and its CPI guide reports a difference between two year-on-year rates as 0.2 ポイント. The guide writes 2.6 ポイント for 54.2% to 56.8%. The word also sits inside ordinary words such as エンドポイント, so it is not placed under avoid or checked as a form; the long katakana form is only a variant."
     zh-hans:
-      use: "percentage point"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "百分点"
+      avoid: ["百分比点"]
+      sources:
+        - https://tjj.gz.gov.cn/stats_newtjyw/zjtj/tjzs/content/post_9641827.html
+      note: "A municipal statistics bureau page defines 百分点 as the change between relative indicators written as percentages, and says such a change must not be described as a percentage rise. Microsoft Learn Chinese pages use 百分点 loosely (including for percentile) and were not used as a source. The body writes 个百分点."
     es:
-      use: "percentage point"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "punto porcentual"
+      sources:
+        - https://learn.microsoft.com/es-es/power-bi/visuals/power-bi-visualization-influencers
+      note: "Microsoft Learn es-es writes puntos porcentuales for the difference between two percentages (a segment 63 puntos porcentuales above the average). Write puntos porcentuales where the unit could be unclear; the body writes the shortened puntos directly after a figure (2,6 puntos), which is accepted because a percentage is named in the same sentence. The abbreviation pp is not used. puntos is an ordinary word (puntos de entrada), so it is not placed under variants."
     ko:
       use: "%p"
       variants: ["포인트"]
@@ -2515,16 +2629,65 @@ terms:
   - en: "round trip"
     meaning: "Reading data and writing it back unchanged, used as a test that a tool does not alter what it did not mean to change."
     ja:
-      use: "round trip"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "往復"
+      variants: ["ラウンドトリップ"]
+      sources:
+        - https://www.ibm.com/docs/ja/db2-for-zos/12.0.0?topic=conversion-round-trip
+      note: "IBM's Japanese Db2 for z/OS documentation titles the idea 往復変換 (converting and converting back) and uses ラウンドトリップ only once, in passing. The body writes 往復テスト for a read-and-write-back test. No Microsoft Learn page was opened for ラウンドトリップ, so that form stays a variant, not a source."
     zh-hans:
-      use: "round trip"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "往返"
+      variants: ["往返行程"]
+      sources:
+        - https://learn.microsoft.com/zh-cn/dotnet/standard/base-types/how-to-round-trip-date-and-time-values
+      note: "The Microsoft Learn .NET page on round-tripping date and time values writes 往返 (往返日期和时间值, 往返 DateTimeOffset 值) for saving a value and restoring it unchanged, which is the sense used here (往返测试). 往返行程 is listed as a variant because other Microsoft pages use it for the same idea."
     es:
-      use: "round trip"
-      note: "Not yet verified for this language; the English term is kept."
+      use: "ida y vuelta"
+      variants: ["viaje de ida y vuelta"]
+      sources:
+        - https://learn.microsoft.com/es-es/dotnet/standard/base-types/how-to-round-trip-date-and-time-values
+      note: "The .NET docs on Microsoft Learn es-es title a page about saving and restoring a value Valores de fecha y hora de ida y vuelta and say realizar un recorrido de ida y vuelta. Write prueba de ida y vuelta for the test. The body has one viaje de ida y vuelta, which is the plain travel phrase and is listed as a variant."
     ko:
       use: "왕복"
       sources:
         - https://learn.microsoft.com/ko-kr/dotnet/standard/base-types/standard-date-and-time-format-strings
       note: "Microsoft Learn ko names the round-trip format specifier 왕복 (왕복(\"O\", \"o\") 형식 지정자). Write 왕복 테스트 for a round-trip test and 왕복시키다 for the verb."
+  - en: "replay"
+    meaning: "To run today's tool again over the past commits of a history, one by one, to measure what it would have reported at each point."
+    ja:
+      use: "再生"
+      variants: ["リプレイ"]
+      allow: ["再生成"]
+      sources:
+        - https://docs.aws.amazon.com/ja_jp/eventbridge/latest/userguide/eb-archive.html
+      note: "The Japanese Amazon EventBridge documentation writes 再生 for sending archived past events through the system again (アーカイブからのイベントの再生), which matches running a tool over past commits. The body writes 履歴を再生する; リプレイ was also seen in an AWS page title and in a Google Cloud page, so it is a variant. 再生成 (regenerate) is an ordinary different word and is allowed."
+    zh-hans:
+      use: "回放"
+      variants: ["重放", "重播"]
+      sources:
+        - https://learn.microsoft.com/zh-cn/azure/stream-analytics/stream-analytics-concepts-checkpoint-replay
+      note: "Weakly sourced. The Microsoft Learn Stream Analytics page uses 重放, 重播 and, once, 回放 for re-processing past input, so the sources alone do not settle the word. 回放 is chosen because it is the form the body already writes in 43 places (against 7 for 重放), and it is the usual word for replaying recorded traffic or events in testing. 重放 is listed as a variant so one word is used; it also reads as the replay attack, so it is the less safe choice in a security-minded guide."
+    es:
+      use: "reproducir"
+      sources:
+        - https://learn.microsoft.com/es-es/azure/architecture/patterns/event-sourcing
+      note: "Microsoft Learn es-es uses reproducir (los eventos) and reproducción for re-running a recorded history to rebuild state, which is the nearest sourced sense; no Spanish page was found that documents replaying git commits with a tool. The body writes reproducir el historial and la reproducción. The noun is reproducción. Reproducir is also the ordinary word for reproducing a bug, so it is not listed under avoid for any meaning."
+    ko:
+      use: "재생"
+      sources:
+        - https://learn.microsoft.com/ko-kr/azure/devops/repos/git/rebase?view=azure-devops
+      note: "The Microsoft Learn ko-kr rebase page describes rebase as 변경 내용을 재생하는 것, using 재생 for replaying changes. The body writes 재생하다 for replaying history (8 hits). 재생성 (regenerate) is a different word and is not touched."
+  - en: "standing check"
+    meaning: "A check that a tool runs on its own all the time, on every change, as opposed to one a person starts once by hand."
+    ja:
+      use: "standing check"
+      note: "Not yet verified for this language; the English term is kept. I searched for official Japanese pages using 常設 or 常時 for a check that runs continuously and found only dictionary entries, where 常設 means a permanent committee or exhibit. The body writes 常設のチェック (8 times in 4 files); a native reader should judge whether it reads as a check that is always on, and 継続的なチェック or 常時実行のチェック are candidates not yet attested in documentation."
+    zh-hans:
+      use: "standing check"
+      note: "Not yet verified for this language; the English term is kept. Searches of Microsoft Learn and GitHub Docs in Chinese found no page using 常驻检查, 常设检查 or 持续检查 in this sense. The body currently writes 常规检查 (8 times, 4 files), which means routine check and is not backed by a source."
+    es:
+      use: "standing check"
+      note: "Not yet verified for this language; the English term is kept. Searched Microsoft Learn es-es for an established name for a check that a tool runs on every change and found only continuous-integration and continuous-access-evaluation pages, which are a different thing; no page documents a term for this. The body currently writes comprobación permanente (9 times), which has no source."
+    ko:
+      use: "standing check"
+      sources: []
+      note: "Not yet verified for this language; the English term is kept. Searched for 상시 검사 / 상시 점검 in Microsoft Learn ko-kr and GitHub Docs ko and found only 지속적 검사 / 지속적 통합 wording, which names a CI practice, not this idea. The body writes 상시 검사 (9 hits); keep it as an unverified body choice or decide with a reviewer."

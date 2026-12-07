@@ -25,7 +25,7 @@ Si cada una de esas advertencias hubiera detenido un commit, unas 88 veces por s
 
 ## Qué hicimos
 
-No bloqueamos commits ni pushes por contenido desactualizado. Una vez por semana, una tarea programada recoge las advertencias abiertas, las agrupa por página (para agruparlas por el cambio ascendente en lugar de por página, véase [Agrupar las solicitudes de nueva revisión por el cambio ascendente que las provocó](group-rechecks-by-the-upstream-change.md)), descarta las páginas ya registradas como revisadas y le hace a un juez, un agente LLM, una pregunta por página: ¿quedó la página incorrecta o incompleta a causa de estos cambios? Un «sí» se convierte en una incidencia para que alguien la corrija. Un «no» va a un libro de registro, de modo que la misma advertencia no vuelva hasta que algo cambie de nuevo (véase [Registrar las páginas que se revisaron y se dejaron sin cambios](record-checked-and-unchanged.md)).
+No bloqueamos commits ni pushes por contenido desactualizado. Una vez por semana, una tarea programada recoge las advertencias abiertas, las agrupa por página (para agruparlas por el cambio ascendente en lugar de por página, véase [Agrupar las solicitudes de nueva revisión por el cambio ascendente que las provocó](group-rechecks-by-the-upstream-change.md)), descarta las páginas ya registradas como revisadas y le hace a un juez, un agente LLM, una pregunta por página: ¿quedó la página incorrecta o incompleta a causa de estos cambios? Un «sí» se convierte en una incidencia para que alguien la corrija. Un «no» va a un libro de contabilidad, de modo que la misma advertencia no vuelva hasta que algo cambie de nuevo (véase [Registrar las páginas que se revisaron y se dejaron sin cambios](record-checked-and-unchanged.md)).
 
 ```text
 weekly:

@@ -21,7 +21,7 @@ La búsqueda sobre archivos sin más no necesita preparación ni mantenimiento, 
 
 ## Qué medimos
 
-**Los documentos.** Unas 220 páginas de instrucciones y de reglas que describen un sistema en funcionamiento: sus scripts, su configuración y sus procedimientos.
+**Los documentos.** Unas 220 guías prácticas y páginas de reglas que describen un sistema en funcionamiento: sus scripts, su configuración y sus procedimientos.
 
 **Las preguntas.** 24 preguntas, cada una de las cuales pedía un solo dato. Fijamos la respuesta correcta leyendo los scripts y la configuración vigentes, no los documentos. Cuando un documento discrepaba del código, descartamos la pregunta, de modo que un documento erróneo no pudiera hacer que una respuesta correcta pareciera equivocada.
 

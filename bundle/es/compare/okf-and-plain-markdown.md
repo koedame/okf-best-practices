@@ -28,7 +28,7 @@ Para un puñado de páginas que mantiene una sola persona, estos puntos suelen p
 
 ### Un tipo en cada página
 
-`type` es la única clave que la especificación exige siempre (OKF v0.3 §4.1). La especificación no fija los valores; los consumidores deben aceptar tipos desconocidos. Fijamos un vocabulario propio y reducido, de modo que una herramienta pueda distinguir un registro de decisión de una página de instrucciones sin leerla. Véase [fijar el vocabulario de tipos](../frontmatter/fix-the-type-vocabulary.md).
+`type` es la única clave que la especificación exige siempre (OKF v0.3 §4.1). La especificación no fija los valores; los consumidores deben aceptar tipos desconocidos. Fijamos un vocabulario propio y reducido, de modo que una herramienta pueda distinguir un registro de decisión de una guía práctica sin leerla. Véase [fijar el vocabulario de tipos](../frontmatter/fix-the-type-vocabulary.md).
 
 ### Un índice de cada directorio
 

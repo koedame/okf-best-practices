@@ -1,7 +1,7 @@
 ---
 type: Pitfall
 title: 只在别的系统里有效的链接，在 bundle 里指向外面
-description: 为 wiki 或问题跟踪系统写的链接，例如 /issues/42，在 OKF 中会从 bundle 根目录开始解析，指向一个不存在的文件。这类引用要写成纯文本，或写成带 scheme 的完整 URL。
+description: 为 wiki 或议题跟踪器写的链接，例如 /issues/42，在 OKF 中会从 bundle 根目录开始解析，指向一个不存在的文件。这类引用要写成纯文本，或写成带 scheme 的完整 URL。
 tags: [links, paths, migration]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
@@ -11,7 +11,7 @@ x-okfbp-source-sha256: "c353c2405ac46278390431cb39ee172a02cc6e4f702e7d34bd6bfa78
 
 # 只在别的系统里有效的链接，在 bundle 里指向外面
 
-有些链接能用，是因为某个 Web 应用替它做了解析，例如问题跟踪系统里的 `/issues/42`。放进 bundle 后，含义就变了：在 OKF 中，开头的 `/` 表示 bundle 根目录，这样的链接指向的是一个不存在的文件。
+有些链接能用，是因为某个 Web 应用替它做了解析，例如议题跟踪器里的 `/issues/42`。放进 bundle 后，含义就变了：在 OKF 中，开头的 `/` 表示 bundle 根目录，这样的链接指向的是一个不存在的文件。
 
 ## 经过
 

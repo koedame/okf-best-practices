@@ -25,7 +25,7 @@ Después de la migración lo comprobamos. Ejecutamos el código del propio detec
 |---|---|---|---|
 | Inicio de la migración | unas 150 | unas 150 | 0 |
 | Cada día mientras se migraban otras secciones | entre unas 150 y 160 | las mismas | 0 |
-| Final del día en que se migraron las páginas de instrucciones | unas 160 | unas 110 | 59 (36 %) |
+| Final del día en que se migraron las guías prácticas | unas 160 | unas 110 | 59 (36 %) |
 | Dos días después | unas 160 | unas 155 | 7 |
 | Diez días después | unas 190 | unas 190 | 2 |
 
@@ -68,6 +68,6 @@ La misma trampa vuelve cada vez que se hace un cambio masivo de metadatos: añad
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `measured`. Lo medimos a posteriori. Hicimos el cambio antes de que empezara la migración, así que la regla antigua nunca se ejecutó sobre las páginas migradas. En su lugar reprodujimos el historial: evaluamos el código del detector, sin más cambio que la regla de fechado, al final de cada día de la migración y en momentos posteriores, sobre entre unas 240 y 290 páginas de instrucciones y de reglas de un repositorio que mantiene un equipo pequeño. El cálculo es determinista, así que lo ejecutamos una vez por cada momento. No juzgamos si las páginas eliminadas necesitaban de verdad un arreglo; la mayoría de las candidatas de este tipo de detector no lo necesitan.
+Nivel de evidencia: `measured`. Lo medimos a posteriori. Hicimos el cambio antes de que empezara la migración, así que la regla antigua nunca se ejecutó sobre las páginas migradas. En su lugar reprodujimos el historial: evaluamos el código del detector, sin más cambio que la regla de fechado, al final de cada día de la migración y en momentos posteriores, sobre entre unas 240 y 290 guías prácticas y páginas de reglas de un repositorio que mantiene un equipo pequeño. El cálculo es determinista, así que lo ejecutamos una vez por cada momento. No juzgamos si las páginas eliminadas necesitaban de verdad un arreglo; la mayoría de las candidatas de este tipo de detector no lo necesitan.
 
 Antes de la migración habíamos medido una cosa. Al comparar el fechado antiguo y el nuevo en la rama principal de entonces, en 4 de las unas 150 páginas que seguía el detector la referencia retrocedió a un commit más antiguo. En cada caso, el commit más reciente había añadido una sola clave de metadatos a un conjunto de archivos de reglas y nada más. Es decir, los commits que solo tocaban metadatos ya desplazaban las fechas, a pequeña escala, antes de que empezara cualquier migración a OKF. En la reproducción, no cambiaron la lista de candidatas en ese momento. Las cifras de otros equipos dependerán de la frecuencia con que toquen metadatos y de cuántas páginas migren a la vez.
