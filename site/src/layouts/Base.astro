@@ -3,6 +3,9 @@ import '@fontsource-variable/inter/wght.css';
 import '@fontsource-variable/plus-jakarta-sans/wght.css';
 import '@fontsource-variable/jetbrains-mono/wght.css';
 import '../styles/global.css';
+// The Latin faces the first screen is set in. Preloading them lets the text be drawn once, in its final font, instead of in the fallback and then again (a layout shift on slow connections).
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import jakartaLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
 import { LANGUAGES, SECURITY_REPORT_URL, SOURCE_REPO_URL } from '../../site.config.mjs';
 import { absoluteUrl } from '../lib/urls.js';
 import { ui } from '../i18n.js';
@@ -47,6 +50,8 @@ const isOpen = (item: NavItem) => item.url === currentUrl || item.children.some(
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={jakartaLatin} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
