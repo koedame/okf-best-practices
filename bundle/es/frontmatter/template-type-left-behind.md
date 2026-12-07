@@ -44,7 +44,7 @@ Añadimos la comprobación en el mismo cambio en que la plantilla recibió su ti
 
 La plantilla lleva además el recordatorio como comentario en la propia línea de `type`, que es donde mira quien escribe cuando edita el frontmatter. YAML trata el texto posterior a `#` como un comentario, así que la plantilla se sigue interpretando como `type: Template`.
 
-El mismo comentario de la plantilla cubre `status`. Un registro propuesto necesita `status: draft`, y uno sustituido necesita `status: deprecated` con `superseded_by` (OKF v0.3 §5.4). El comando que usamos para añadir frontmatter a una página incorporó opciones para ambos, de modo que quien escribe no tenga que teclear las claves a mano. Véase [tres valores de estado](../trust/three-status-values.md) y [sustituir, no borrar](../people/supersede-dont-delete.md).
+El mismo comentario de la plantilla cubre `status`. Un registro propuesto necesita `status: draft`, y uno sustituido necesita `status: deprecated` con `superseded_by` (OKF v0.3 §5.4). El comando que usamos para añadir frontmatter a una página incorporó opciones para ambos, de modo que quien escribe no tenga que teclear las claves a mano. Véase [usar solo draft, stable y deprecated](../trust/three-status-values.md) y [sustituir, no borrar](../people/supersede-dont-delete.md).
 
 ## Otra forma
 

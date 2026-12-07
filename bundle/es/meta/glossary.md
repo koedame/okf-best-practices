@@ -61,6 +61,6 @@ Cada término de OKF de la tabla siguiente indica la sección de la [especificac
 | la especificación | El texto de la especificación de OKF, en una versión indicada | «el estándar», «OKF dice» |
 | nosotros | Quienes mantienen esta guía | el proyecto OKF |
 | LLM Wiki | El patrón que describe [el gist «LLM Wiki» de Andrej Karpathy](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f): un LLM escribe y mantiene una wiki en Markdown a partir de las fuentes en bruto que reúne una persona, guiado por un documento de esquema, con un `index.md` y un `log.md`. La publicación que anunció OKF describe OKF como una formalización de este patrón; la especificación no usa el término. Véase [OKF y el patrón LLM Wiki](../compare/okf-and-the-llm-wiki-pattern.md). | el propio OKF, o cualquier wiki que pueda leer un LLM |
-| nivel de evidencia | Medido (`measured`), vivido (`experienced`), previsto (`anticipated`) o razonado (`reasoned`), indicado en cada práctica y cada trampa. Véase [niveles de evidencia](evidence-levels.md). | - |
+| nivel de evidencia | Medido (`measured`), vivido (`experienced`), previsto (`anticipated`) o razonado (`reasoned`), indicado en cada práctica y cada trampa. Véase [nivel de evidencia](evidence-levels.md). | - |
 
 Quién mantiene esta guía y cómo se relaciona con la especificación está en [cómo se mantiene esta guía](how-this-guide-is-maintained.md).

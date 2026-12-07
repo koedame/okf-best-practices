@@ -55,7 +55,7 @@ superseded_by: decisions/0042-queue.md points to "decisions/0057-queue.md",
 
 这种做法只在修复是机械性的时候有用。检查工具能打印出 index 条目，却写不出好的 `description`，那还得有人去读页面 (参见[读完再写描述](../frontmatter/write-descriptions-by-reading.md))。不要拿打印出来的修复代替判断。如果正确答案取决于页面讲的是什么，检查工具就只应指出哪里不对，到此为止。
 
-同样的思路也适用于整个 index 检查；参见[检查每个概念能否从 index 到达](../index-and-log/every-concept-reachable-from-an-index.md)。
+同样的思路也适用于整个 index 检查；参见[每个概念都能从 index 到达](../index-and-log/every-concept-reachable-from-an-index.md)。
 
 ## 证据
 

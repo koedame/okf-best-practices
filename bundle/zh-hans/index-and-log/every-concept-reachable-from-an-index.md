@@ -66,7 +66,7 @@ bundle 一大，加到“最近的 index”就很重要。卡片该进卡片的 
 
 ## 代价与不适用的场景
 
-每新增一个页面要加一行 index，每删除一个页面要删一行。检查工具要读每个 bundle 里的每个页面，文件多到几千个时，速度就成了问题；参见[让检查工具变快](../checks/make-the-checker-fast.md)。打印出来的那一行好不好，取决于页面的 `description`，这也是我们要求必须写 description 的原因之一；参见[要求 title 和 description](../frontmatter/require-three-keys.md)。
+每新增一个页面要加一行 index，每删除一个页面要删一行。检查工具要读每个 bundle 里的每个页面，文件多到几千个时，速度就成了问题；参见[让检查工具变快](../checks/make-the-checker-fast.md)。打印出来的那一行好不好，取决于页面的 `description`，这也是我们要求必须写 description 的原因之一；参见[要求三个键](../frontmatter/require-three-keys.md)。
 
 如果你的 index 是根据 frontmatter 生成的 (规范允许这样做，见 OKF v0.3 §8)，每个页面天然就能到达，用不着这项检查。直接生成 index 就行。
 

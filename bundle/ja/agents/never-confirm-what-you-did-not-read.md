@@ -37,7 +37,7 @@ $ trace recheck queue-worker --read src/queue/worker.py --read tests/test_worker
 
 ### セッション終了時のチェックは、止めずに知らせる
 
-セッションは終了できるようにしました。食い違いは、セッションの終了時に人へ、次のエージェントには開始時に示します。[人にはセッションの終わりに、エージェントには次のセッションの始めに伝える](notify-at-the-right-moment.md)を参照してください。
+セッションは終了できるようにしました。食い違いは、セッションの終了時に人へ、次のエージェントには開始時に示します。[適切なタイミングで通知する](notify-at-the-right-moment.md)を参照してください。
 
 ### 書き手を役割で分ける
 
@@ -57,7 +57,7 @@ $ trace recheck queue-worker --read src/queue/worker.py --read tests/test_worker
 
 仕様は、人が書いた内容や人が検証した内容に `human:` のアクタースキームを使うよう求めています（OKF v0.3 §7）。`verified` イベントが有効なのは、その時刻が `generated.at` 以降である間だけなので（OKF v0.3 §5.3）、エージェントがページを書き直すと、それまでの人のレビューも無効になります。信頼レベルは参考情報で、アクセス制御ではありません（OKF v0.3 §5.3）。偽の `human:` エントリを防ぐ仕組みは、形式にはありません。仕様のリポジトリで公開されている生成用のスキルには、エージェント向けに同じ趣旨のルールが書かれています。自分が作った内容に `verified` を足さないこと。`human:<id>` を使うのは、その人が内容を確認し、その ID を渡したときだけにすること。
 
-[`team:` は人ではない](../trust/team-is-not-human.md)と[人による確認とは何か](../people/what-human-confirmation-means.md)も参照してください。
+[`team:` は人ではない](../trust/team-is-not-human.md)と[人による確認が意味するもの](../people/what-human-confirmation-means.md)も参照してください。
 
 ## コストと、緩めてよい場合
 

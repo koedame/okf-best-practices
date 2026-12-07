@@ -53,7 +53,7 @@ x-acme-fingerprint: "sha256:5d1c09a7e2b4f318"
 
 Mantuvimos el punto de entrada que las personas y los agentes ya usaban. El comando de comprobación sigue fallando cuando un archivo de configuración cambia y su página no se ha puesto al día, pero ahora lee por dentro la huella digital de la herramienta. El comando para registrar una página releída tampoco cambió. Solo cambió el formato almacenado, que ahora es el hash corto de la herramienta.
 
-Si la herramienta no puede ejecutarse, no puede leer su resultado o tiene la detección desactivada, la comprobación no da las páginas por vigentes, sino que detiene la integración (véase [Los checker deben fallar de forma segura](../checks/checkers-must-fail-closed.md)).
+Si la herramienta no puede ejecutarse, no puede leer su resultado o tiene la detección desactivada, la comprobación no da las páginas por vigentes, sino que detiene la integración (véase [Los checkers deben fallar de forma segura](../checks/checkers-must-fail-closed.md)).
 
 Descartamos una alternativa. La herramienta tiene un tipo de documento para arquitectura, pero ese tipo espera enlaces a requisitos ascendentes y a pruebas de integración. Nuestras páginas de diseño no tenían ninguno de los dos, así que cada página habría mostrado varias advertencias permanentes, y la única manera de silenciarlas habría sido escribir documentos ascendentes solo para satisfacer la comprobación.
 

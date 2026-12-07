@@ -61,7 +61,7 @@ Sin estos avisos, la tabla va acumulando entradas de archivos borrados hace tiem
 - **Los patrones abarcan de más.** Un patrón como `reports/*/generated/*.md` también exime cualquier página escrita a mano que alguien ponga en ese directorio. Conviene limitar los patrones a directorios en los que solo escribe una herramienta.
 - **Un archivo más que revisar.** Cada entrada nueva necesita un motivo con el que quien revisa pueda discrepar.
 
-Si el bundle no tiene archivos de estos tipos, la tabla no hace falta. Quien esté dispuesto a convivir con las advertencias del validador puede prescindir de ella, pero pierde así la advertencia que señala una página olvidada. Los archivos que una herramienta lee en su propio formato y que no necesitan estar dentro de un bundle conviene dejarlos fuera; véase [Decidir qué queda fuera del bundle](decide-what-stays-outside.md).
+Si el bundle no tiene archivos de estos tipos, la tabla no hace falta. Quien esté dispuesto a convivir con las advertencias del validador puede prescindir de ella, pero pierde así la advertencia que señala una página olvidada. Los archivos que una herramienta lee en su propio formato y que no necesitan estar dentro de un bundle conviene dejarlos fuera; véase [Decidir qué queda fuera](decide-what-stays-outside.md).
 
 ## Cómo lo sabemos
 

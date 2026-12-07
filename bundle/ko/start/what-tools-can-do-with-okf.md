@@ -42,7 +42,7 @@ requirement-has-system-test   error   Requirement <--verifies-- System Test Desi
 
 ## YAML frontmatter가 있어 관계가 데이터가 됩니다
 
-frontmatter는 YAML 매핑이므로(OKF v0.3 §4), 관계는 프로그램이 읽을 수 있는 값이 됩니다. 관계는 다운스트림 페이지에 한 번만 씁니다([관계는 한 방향으로만 쓰기](../links/write-links-in-one-direction.md)).
+frontmatter는 YAML 매핑이므로(OKF v0.3 §4), 관계는 프로그램이 읽을 수 있는 값이 됩니다. 관계는 다운스트림 페이지에 한 번만 씁니다([링크는 한 방향으로 쓰기](../links/write-links-in-one-direction.md)).
 
 ```yaml
 x-acme-relations:
@@ -98,7 +98,7 @@ verified:
   - { by: "human:docs-lead", at: "…" }   # older than generated.at, so history
 ```
 
-도구는 의미 있는 편집이 있을 때마다 `generated.at`을 옮기고, trust tier는 요청이 있을 때 계산합니다. `status`(§5.4)와 함께 쓰면, 규칙을 어긴 `draft` 페이지에는 경고를, `stable` 페이지에는 오류를 냅니다([draft, stable, deprecated만 쓰기](../trust/three-status-values.md)). 도구 자체의 문서에서는 약 2주 동안 검토가 이력으로 밀려난 일이 40번 있었습니다([에이전트가 페이지를 다시 쓰면 사람의 검토는 이력이 됩니다](../trust/ai-edits-demote-human-review.md)).
+도구는 의미 있는 편집이 있을 때마다 `generated.at`을 옮기고, trust tier는 요청이 있을 때 계산합니다. `status`(§5.4)와 함께 쓰면, 규칙을 어긴 `draft` 페이지에는 경고를, `stable` 페이지에는 오류를 냅니다([status 값은 세 가지](../trust/three-status-values.md)). 도구 자체의 문서에서는 약 2주 동안 검토가 이력으로 밀려난 일이 40번 있었습니다([에이전트가 페이지를 다시 쓰면 사람의 검토는 이력이 됩니다](../trust/ai-edits-demote-human-review.md)).
 
 ## 버전 번호는 두 가지입니다
 

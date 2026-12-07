@@ -22,8 +22,8 @@ Todo lo de esta parte de [la especificación](https://github.com/open-knowledge-
 | `sources` | Una lista. Cada entrada necesita `resource`: una URL o una ruta del bundle que se pueda seguir, o la descripción de un ámbito que no se puede seguir. `id`, `title`, `author`, `usage_count` y `last_modified` son opcionales. Las fuentes aportan señales, no puntuaciones. Para citar una fuente en una afirmación concreta, se usa su `id` como etiqueta de nota al pie. (§5.1) |
 | `generated` | `{ by, at }`, con `by` obligatorio. `generated.at` es el último cambio significativo del contenido; los espacios en blanco, el formato y las reparaciones de enlaces no lo actualizan. (§5.2) |
 | `verified` | Una lista de eventos `{ by, at }`, con ambas claves obligatorias; un evento al que le falte una se ignora. Un solo evento puede escribirse como mapeo. (§5.2) |
-| nivel de confianza | Se calcula a partir de los eventos `verified` vigentes. Véase [Un actor team nunca es una revisión humana](team-is-not-human.md). (§5.3) |
-| `status`, `stale_after` | Ciclo de vida. Véanse [Usar solo draft, stable y deprecated](three-status-values.md) y [Dejar stale_after vacío salvo que la fecha de revisión sea real](stale-after-or-history.md). (§5.4, §5.5) |
+| nivel de confianza | Se calcula a partir de los eventos `verified` vigentes. Véase [`team:` no es una persona](team-is-not-human.md). (§5.3) |
+| `status`, `stale_after` | Ciclo de vida. Véanse [Usar solo draft, stable y deprecated](three-status-values.md) y [stale_after o historial](stale-after-or-history.md). (§5.4, §5.5) |
 
 Los instantes son date-times RFC 3339 o fechas completas. Un date-time sin desplazamiento horario no es válido, y `generated.at` y `verified[].at` deberían ser date-times (OKF v0.3 §5). No hay ninguna clave para un hash del contenido. Un hash va en una clave de extensión llamada `x-<producer>-<name>` (OKF v0.3 §4.1).
 
@@ -66,7 +66,7 @@ Funciona gracias a dos reglas:
 
 ![Los campos de confianza se pusieron solo donde un desajuste debe detener el trabajo.](trust-fields-where-they-pay.svg)
 
-Todos los demás bundles llevan `type`, `title` y `description`, y ningún campo de confianza. Su contenido desactualizado se detecta a partir del historial de versiones; véase [Dejar stale_after vacío salvo que la fecha de revisión sea real](stale-after-or-history.md).
+Todos los demás bundles llevan `type`, `title` y `description`, y ningún campo de confianza. Su contenido desactualizado se detecta a partir del historial de versiones; véase [stale_after o historial](stale-after-or-history.md).
 
 ## Qué cuesta y cuándo no conviene hacerlo
 

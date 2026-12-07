@@ -42,7 +42,7 @@ Un requisito tiene la obligación de estar cubierto; un registro de decisión, n
 
 ## Con el frontmatter en YAML, las relaciones son datos
 
-El frontmatter es un mapa YAML (OKF v0.3 §4), así que una relación es un valor que un programa puede leer. Cada relación se escribe una sola vez, en la página descendente ([Escribir las relaciones en un solo sentido](../links/write-links-in-one-direction.md)):
+El frontmatter es un mapa YAML (OKF v0.3 §4), así que una relación es un valor que un programa puede leer. Cada relación se escribe una sola vez, en la página descendente ([Escribir los enlaces en una sola dirección](../links/write-links-in-one-direction.md)):
 
 ```yaml
 x-acme-relations:

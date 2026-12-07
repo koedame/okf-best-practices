@@ -22,8 +22,8 @@ OKF の出自と信頼のフィールドは任意です。ツールがその値�
 | `sources` | リスト。各エントリには `resource` が必須で、たどれる URL またはバンドル内のパス、あるいはたどれない範囲の説明を書く。`id`・`title`・`author`・`usage_count`・`last_modified` は任意。出典が示すのは判断の手がかりで、スコアではない。1 つの主張の出典を示すには、その `id` を脚注のラベルに使う。（§5.1） |
 | `generated` | `{ by, at }`。`by` は必須。`generated.at` は内容の最後の意味のある変更で、空白・書式・リンクの修復では更新しない。（§5.2） |
 | `verified` | `{ by, at }` のイベントのリスト。両方のキーが必須で、どちらかがないイベントは無視される。1 つのイベントはマッピングとして書いてもよい。（§5.2） |
-| 信頼レベル | 現在の `verified` イベントから計算される。[team アクターは人によるレビューにならない](team-is-not-human.md)を参照。（§5.3） |
-| `status`・`stale_after` | ライフサイクル。[draft・stable・deprecated だけを使う](three-status-values.md)と[見直しの日付が決まっているときだけ stale_after を書く](stale-after-or-history.md)を参照。（§5.4, §5.5） |
+| 信頼レベル | 現在の `verified` イベントから計算される。[`team:` は人ではない](team-is-not-human.md)を参照。（§5.3） |
+| `status`・`stale_after` | ライフサイクル。[status の値は 3 つ](three-status-values.md)と[stale_after か履歴か](stale-after-or-history.md)を参照。（§5.4, §5.5） |
 
 時刻は RFC 3339 の日時か、完全な日付です。オフセットのない日時は無効で、`generated.at` と `verified[].at` は日時であるべきです（OKF v0.3 §5）。コンテンツのハッシュ用のキーは仕様にありません。ハッシュは `x-<producer>-<name>` という名前の拡張キーに入れます（OKF v0.3 §4.1）。
 
@@ -66,7 +66,7 @@ verified:
 
 ![信頼フィールドを置いたのは、不一致が作業を止めなければならない場所だけです。](trust-fields-where-they-pay.svg)
 
-ほかのバンドルはどれも `type`・`title`・`description` を持ち、信頼フィールドは持ちません。陳腐化はバージョン履歴から判断します。[見直しの日付が決まっているときだけ stale_after を書く](stale-after-or-history.md)を参照してください。
+ほかのバンドルはどれも `type`・`title`・`description` を持ち、信頼フィールドは持ちません。陳腐化はバージョン履歴から判断します。[stale_after か履歴か](stale-after-or-history.md)を参照してください。
 
 ## コストと、向かない場合
 

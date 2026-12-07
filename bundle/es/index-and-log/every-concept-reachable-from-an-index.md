@@ -62,11 +62,11 @@ Desde que existe la comprobación, hemos añadido a mano unas 100 páginas a los
 
 Hoy la comprobación no informa de ninguna página inaccesible en ningún bundle comprobado.
 
-Cuando la comprobación detiene a quien escribe, la regla que sigue es una tabla con los mismos mensajes y las mismas correcciones, así que la comprobación y el texto nunca discrepan. Véanse [dejar que el checker imprima la línea exacta que hay que añadir](../agents/let-the-checker-write-the-line.md) y [hacer cumplir el formato con comprobaciones, no con una regla escrita](../checks/enforce-with-checks-not-prose.md).
+Cuando la comprobación detiene a quien escribe, la regla que sigue es una tabla con los mismos mensajes y las mismas correcciones, así que la comprobación y el texto nunca discrepan. Véanse [dejar que el checker imprima la línea exacta que hay que añadir](../agents/let-the-checker-write-the-line.md) y [hacer cumplir con comprobaciones, no con prosa](../checks/enforce-with-checks-not-prose.md).
 
 ## Qué cuesta y cuándo no conviene hacerlo
 
-Cada página nueva cuesta una línea de índice, y cada página eliminada, un borrado. La comprobación lee todas las páginas de todos los bundles, así que su velocidad importa cuando hay miles de archivos; véase [un checker se ejecuta mucho más a menudo de lo que parece, así que conviene hacerlo rápido](../checks/make-the-checker-fast.md). La calidad de la línea impresa depende de la `description` de la página, que es una de las razones por las que la exigimos; véase [exigir title y description, no solo type](../frontmatter/require-three-keys.md).
+Cada página nueva cuesta una línea de índice, y cada página eliminada, un borrado. La comprobación lee todas las páginas de todos los bundles, así que su velocidad importa cuando hay miles de archivos; véase [acelerar el checker](../checks/make-the-checker-fast.md). La calidad de la línea impresa depende de la `description` de la página, que es una de las razones por las que la exigimos; véase [exigir title y description, no solo type](../frontmatter/require-three-keys.md).
 
 Si los índices se generan a partir del frontmatter, algo que la especificación permite (OKF v0.3 §8), todas las páginas son accesibles por construcción y esta comprobación no hace falta. En ese caso, conviene generarlos.
 

@@ -70,9 +70,9 @@ LLM Wiki 是一种工作方式：你收集资料，由 LLM 围绕这些资料编
 
 我们没有运行过这个模式，所以下面这些都不是对它的直接检验。这是我们在 OKF bundle 里保留同样的组成部分 (一份 index、一份更新日志、由 LLM 写作、做检查) 之后发生的事。
 
-**每次改动都更新的 index：有检查强制时做到了，批量写入时落后了**。gist 要求 LLM 在每次摄入时更新 index。有一项检查会打印出缺失的那一行 index，在这种情况下，手动添加的 97 个页面中有 95 个 (98%) 在同一次提交里就被某个 index 链接到了。见[每个概念都能从某个 index 到达](../index-and-log/every-concept-reachable-from-an-index.md)。批量写入就不一样了。在一个新 bundle 中，13 分钟内写入了 84 份文档，index 却没有重建；主分支上的一项检查失败，随后的重建涉及 83 份文档。在另一个 bundle 中，index 两次落后，分别靠涉及 10 份和 42 份文档的提交才补上。见[从零开始一个 bundle](../start/starting-from-nothing.md)和[批量创建](../scale/bulk-creation.md)。一次涉及 10 到 15 个页面的摄入，就是一次小规模的批量写入，所以我们会在每次摄入后用工具重建 index，而不是只靠指令。最后这一点是我们的推断。
+**每次改动都更新的 index：有检查强制时做到了，批量写入时落后了**。gist 要求 LLM 在每次摄入时更新 index。有一项检查会打印出缺失的那一行 index，在这种情况下，手动添加的 97 个页面中有 95 个 (98%) 在同一次提交里就被某个 index 链接到了。见[每个概念都能从 index 到达](../index-and-log/every-concept-reachable-from-an-index.md)。批量写入就不一样了。在一个新 bundle 中，13 分钟内写入了 84 份文档，index 却没有重建；主分支上的一项检查失败，随后的重建涉及 83 份文档。在另一个 bundle 中，index 两次落后，分别靠涉及 10 份和 42 份文档的提交才补上。见[从零开始一个 bundle](../start/starting-from-nothing.md)和[批量创建](../scale/bulk-creation.md)。一次涉及 10 到 15 个页面的摄入，就是一次小规模的批量写入，所以我们会在每次摄入后用工具重建 index，而不是只靠指令。最后这一点是我们的推断。
 
-**只追加的更新日志：写作者确实在追加，日期却乱了**。我们唯一的那份更新日志在约 18 天内增长到约 280 条。新条目中有 60% 被追加到文件末尾、落在最早那个日期的标题下，只有 29% 落在当天的标题下。约四分之一的条目记录的是没有改动内容的复查。见[在同一次变更里写好更新日志](../index-and-log/write-the-log-in-the-same-change.md)和[更新日志里的噪声](../index-and-log/log-noise.md)。gist 的更新日志还会记录查询和 lint；我们没有维护过这样的日志，但我们的统计说明，最好早点决定哪些事件值得记一行。另外约 20 个项目 bundle 根本没有更新日志，依靠的是版本控制历史。
+**只追加的更新日志：写作者确实在追加，日期却乱了**。我们唯一的那份更新日志在约 18 天内增长到约 280 条。新条目中有 60% 被追加到文件末尾、落在最早那个日期的标题下，只有 29% 落在当天的标题下。约四分之一的条目记录的是没有改动内容的复查。见[在同一次变更中写更新日志](../index-and-log/write-the-log-in-the-same-change.md)和[更新日志里的噪声](../index-and-log/log-noise.md)。gist 的更新日志还会记录查询和 lint；我们没有维护过这样的日志，但我们的统计说明，最好早点决定哪些事件值得记一行。另外约 20 个项目 bundle 根本没有更新日志，依靠的是版本控制历史。
 
 **在几百个页面的规模上先读 index：我们唯一的测试与之一致，但不知道它在哪里失效**。在一个约 110 个页面的 bundle 上，读 index 的智能体对每个列表类问题、在每次运行中都给出了准确的列表 (15 次中 15 次)。只给它关键词检索的前 5 或前 10 个段落时，它一次也没有给出准确的列表 (两种深度下都是 3 次中 0 次)。见 [OKF 与 RAG](okf-and-rag.md)。我们没有测试更大的 bundle。我们最大的 index 用约 1,000 行列出约 1,000 张参考卡片，较大的分组我们会拆成单独的 index；见 [index 会增长](../index-and-log/indexes-grow.md)。
 
@@ -84,14 +84,14 @@ LLM Wiki 是一种工作方式：你收集资料，由 LLM 围绕这些资料编
 
 - **继续用 LLM Wiki 模式**：wiki 由一个人维护，只有一个智能体读它，资料集合也保持在几百个页面以内。
 - **用 OKF**：另一个工具、另一个团队或另一个 bundle 需要在不经告知约定的情况下读这些页面；你需要说明哪些页面有人检查过；或者你希望由检查工具来强制保证可达性和形态。
-- **先用这个模式，以后再迁移**：如果你拿不准，就这样做。没有 frontmatter 的文件会被跳过，而不是被拒绝，所以已转换和未转换的页面可以放在同一个 bundle 里；见[已迁移和未迁移的页面可以共存](../adopt/mixed-bundles-are-valid.md)。
+- **先用这个模式，以后再迁移**：如果你拿不准，就这样做。没有 frontmatter 的文件会被跳过，而不是被拒绝，所以已转换和未转换的页面可以放在同一个 bundle 里；见[混合 bundle 也符合规范](../adopt/mixed-bundles-are-valid.md)。
 
 ## 把 LLM Wiki 迁移到 OKF
 
 下面的步骤来自规范和我们自己的迁移经验。我们没有迁移过 LLM Wiki，所以这个顺序只是建议。
 
 1. 添加根目录的 `index.md`，写上 `okf_version: "0.3"`、`title` 和 `description` (OKF v0.3 §8.1)。
-2. 给每个 wiki 页面写上 `type`，取值来自你固定下来的一份短列表；再写上读完页面后写出的 `description`。见[固定 type 的取值](../frontmatter/fix-the-type-vocabulary.md)和[读完页面再写描述](../frontmatter/write-descriptions-by-reading.md)。
+2. 给每个 wiki 页面写上 `type`，取值来自你固定下来的一份短列表；再写上读完页面后写出的 `description`。见[固定 type 词表](../frontmatter/fix-the-type-vocabulary.md)和[读完页面再写描述](../frontmatter/write-descriptions-by-reading.md)。
 3. 把 index 的条目改写成标题下的 `* [Title](url) - description` 行 (OKF v0.3 §8)，并在每次摄入后由工具重建。
 4. 把 `log.md` 改写成以 `## YYYY-MM-DD` 为标题、最新在前的形式 (OKF v0.3 §9)。如果页面之间用 `[[wikilinks]]` 链接，就改成 Markdown 链接；在 OKF 中 wikilink 不算链接 (§6.1)。
 5. 在有必要的地方，用 `sources` 让页面指向它的原始文件，并在 `generated.by` 里记下是哪个智能体 (OKF v0.3 §5.1、§5.2)。只有某个人确实检查过那个页面时，才记录 `human:` (§7)。

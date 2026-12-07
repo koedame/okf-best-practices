@@ -61,7 +61,7 @@ exclusion table: reports/old/generated/*.md matches no page. Remove this line.
 - **模式可能匹配过宽**。`reports/*/generated/*.md` 这样的模式，也会豁免有人放进那个文件夹的手写页面。模式只用于只有工具才会写入的文件夹。
 - **多一个要评审的文件**。每个新条目都要附上评审者可以质疑的理由。
 
-如果你的 bundle 里没有这类文件，就不需要这张表。也可以容忍验证器的警告、不建这张表，但这样一来，提醒你某个页面被遗忘的那条警告也就看不到了。工具按自己的格式读取、而且根本不必放在 bundle 里的文件，最好放在外面；见[决定哪些留在 bundle 之外](decide-what-stays-outside.md)。
+如果你的 bundle 里没有这类文件，就不需要这张表。也可以容忍验证器的警告、不建这张表，但这样一来，提醒你某个页面被遗忘的那条警告也就看不到了。工具按自己的格式读取、而且根本不必放在 bundle 里的文件，最好放在外面；见[决定哪些留在外面](decide-what-stays-outside.md)。
 
 ## 证据
 

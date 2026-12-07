@@ -42,7 +42,7 @@ requirement-has-system-test   error   Requirement <--verifies-- System Test Desi
 
 ## YAML frontmatter 让关系成为数据
 
-frontmatter 是 YAML 映射 (OKF v0.3 §4)，所以关系就是程序可以读取的值。每个关系只写一次，写在下游的页面上 ([链接只朝一个方向写](../links/write-links-in-one-direction.md))：
+frontmatter 是 YAML 映射 (OKF v0.3 §4)，所以关系就是程序可以读取的值。每个关系只写一次，写在下游的页面上 ([链接只写一个方向](../links/write-links-in-one-direction.md))：
 
 ```yaml
 x-acme-relations:
@@ -98,7 +98,7 @@ verified:
   - { by: "human:docs-lead", at: "…" }   # older than generated.at, so history
 ```
 
-每次有实质性的编辑，工具都会更新 `generated.at`，需要时再计算层级。结合 `status` (§5.4)，违反规则的 `draft` 页面得到警告，`stable` 页面则得到错误 ([只用 draft、stable 和 deprecated](../trust/three-status-values.md))。在工具自身的文档上，约两周内评审有 40 次成了历史 ([智能体编辑会让人工评审降级](../trust/ai-edits-demote-human-review.md))。
+每次有实质性的编辑，工具都会更新 `generated.at`，需要时再计算层级。结合 `status` (§5.4)，违反规则的 `draft` 页面得到警告，`stable` 页面则得到错误 ([三个状态值](../trust/three-status-values.md))。在工具自身的文档上，约两周内评审有 40 次成了历史 ([智能体重写页面后，人工评审就成了历史](../trust/ai-edits-demote-human-review.md))。
 
 ## 两个版本号
 

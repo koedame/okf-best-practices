@@ -18,7 +18,7 @@ x-okfbp-source-sha256: "621047f71da728b96314be2a993cafa8c10dd67f003be4da97c7c079
 | 顾虑 | 简短回答 | 详见 |
 |---|---|---|
 | 0.3 版还不是 1.0 | 我们有约 3,000 个文件用的就是它。升级确实弄坏过东西，但只带三个键的页面一页都不用改 | [两次升级里的四处不兼容变更](../versions/four-breaking-changes-in-two-upgrades.md) |
-| 能从小处开始吗？ | 能。一个目录就行，转换多少页面都可以，照样符合规范 | [混合的 bundle 也有效](../adopt/mixed-bundles-are-valid.md) |
+| 能从小处开始吗？ | 能。一个目录就行，转换多少页面都可以，照样符合规范 | [混合 bundle 也符合规范](../adopt/mixed-bundles-are-valid.md) |
 | 停用了会怎样？ | 文件仍是 Markdown。OKF 给每个页面加了 3 到 5 行，一个很短的函数就能去掉。我们没有试过离开 | [frontmatter 会破坏导出](../adopt/frontmatter-breaks-exports.md) |
 | 需要买产品吗？ | 不需要。规范是采用 Apache-2.0 许可的公开文本，检查由你自己来写。可能把你绑在自己工具上的，是你自己的扩展键 | [用检查来强制执行，而不是靠文字规定](../checks/enforce-with-checks-not-prose.md) |
 | 要付出什么，能换回什么？ | 几天的迁移和一个检查工具。换回的是统一的页面形态和好读的 index，而不是更好的过时检测或回答 | [收益与代价](benefits-and-costs.md) |
@@ -43,7 +43,7 @@ x-okfbp-source-sha256: "621047f71da728b96314be2a993cafa8c10dd67f003be4da97c7c079
 
 ## 能只从一个目录开始吗？
 
-能。没有 `type` 的 `.md` 文件不是概念，消费者会跳过它 (OKF v0.3 §3.2)。我们把一些目录变成 bundle 时，其中约 360 个页面还没有 frontmatter。我们在 11 个 bundle 的副本上，把概念的 frontmatter 按 0% 到 100% 的比例去掉，官方验证器在每个比例下都报告 0 个错误 ([混合的 bundle 也有效](../adopt/mixed-bundles-are-valid.md))。
+能。没有 `type` 的 `.md` 文件不是概念，消费者会跳过它 (OKF v0.3 §3.2)。我们把一些目录变成 bundle 时，其中约 360 个页面还没有 frontmatter。我们在 11 个 bundle 的副本上，把概念的 frontmatter 按 0% 到 100% 的比例去掉，官方验证器在每个比例下都报告 0 个错误 ([混合 bundle 也符合规范](../adopt/mixed-bundles-are-valid.md))。
 
 小 bundle 同样符合规范。12 个项目 bundle 各有 4 到 11 份文档，全都符合规范。但它们的固定成本并没有随规模缩小：其中 6 个，光是工具的配置文件就有约 86 行；12 个 bundle 的提交中，都有 89% 到 96% 是工具的自动更新 ([何时不该使用 OKF](when-not-to-use-okf.md))。从一个目录开始的步骤，见[你的第一个 bundle](your-first-bundle.md)。
 
@@ -57,7 +57,7 @@ x-okfbp-source-sha256: "621047f71da728b96314be2a993cafa8c10dd67f003be4da97c7c079
 
 ## 需要买产品吗？会被锁定吗？
 
-规范是采用 Apache-2.0 许可的公开文本，文件就是 Markdown 和 YAML ([OKF 是什么](what-is-okf.md))。符合性只根据文件本身来定义 (OKF v0.3 §11)，所以不需要任何服务，也不需要特定的工具。工具能承担哪些工作，见[文档改成 OKF 后工具能做什么](what-tools-can-do-with-okf.md)。
+规范是采用 Apache-2.0 许可的公开文本，文件就是 Markdown 和 YAML ([OKF 是什么](what-is-okf.md))。符合性只根据文件本身来定义 (OKF v0.3 §11)，所以不需要任何服务，也不需要特定的工具。工具能承担哪些工作，见[可追溯性工具用 OKF 做了什么](what-tools-can-do-with-okf.md)。
 
 你自己的规则由你自己写检查，因为规范不会替你执行它们 ([用检查来强制执行，而不是靠文字规定](../checks/enforce-with-checks-not-prose.md))。官方验证器只依赖一个 YAML 解析器，别的什么都不依赖；我们读过它的全部源码 ([大多数 OKF 工具落后于规范](../versions/tools-lag-the-spec.md))。本指南自身 bundle 用的检查工具，连同翻译检查在内约 720 行，只有一个依赖，也是 YAML 解析器；写它花了多长时间，我们没有记录。检查工具需要维护：我们有一个检查工具，经过三轮改进，每次运行的耗时从 4.0 到 4.9 秒降到了 0.11 秒 ([让检查工具变快](../checks/make-the-checker-fast.md))。
 

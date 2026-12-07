@@ -60,7 +60,7 @@ docs-house-rules:          # the rules your team added
 
 - 描述配置文件的页面没有 stamp，主分支报红 2 小时 39 分钟 ([变更没有重新 stamp，主分支报红了 2 小时 39 分钟](unstamped-changes-break-main.md))。
 - “每个测试都必须关联到设计”的规则拦住了不相关的工作 ([一个没有关联的测试，不该拦住所有人的工作](dont-block-unrelated-work.md))。
-- 我们改写 frontmatter 的工具弄坏了四种手写的 YAML 写法，直到在真实 bundle 上做往返测试才暴露出来；输入符合规范，并不说明工具会怎样处理它 ([保留你没有动过的每一个字节](../extensions/preserve-what-you-did-not-touch.md))。
+- 我们改写 frontmatter 的工具弄坏了四种手写的 YAML 写法，直到在真实 bundle 上做往返测试才暴露出来；输入符合规范，并不说明工具会怎样处理它 ([保留你没有动过的内容](../extensions/preserve-what-you-did-not-touch.md))。
 - 从模板复制来的页面，`type` 还留着 `Template` ([遗留的模板 type](../frontmatter/template-type-left-behind.md))。
 
 这些都不是符合性问题。只依据规范的验证器，不可能知道你的 stamp 规则、type 词表或链接策略。

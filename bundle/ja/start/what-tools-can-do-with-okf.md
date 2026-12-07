@@ -98,7 +98,7 @@ verified:
   - { by: "human:docs-lead", at: "…" }   # older than generated.at, so history
 ```
 
-ツールは意味のある編集のたびに `generated.at` を進め、信頼レベルは問われたときに計算します。`status`（§5.4）も使い、ルールに反するページが `draft` なら警告、`stable` ならエラーにします（[draft・stable・deprecated だけを使う](../trust/three-status-values.md)）。ツール自身の文書では、約 2 週間でレビューが 40 回履歴になりました（[エージェントがページを書き換えると、人によるレビューは履歴になる](../trust/ai-edits-demote-human-review.md)）。
+ツールは意味のある編集のたびに `generated.at` を進め、信頼レベルは問われたときに計算します。`status`（§5.4）も使い、ルールに反するページが `draft` なら警告、`stable` ならエラーにします（[status の値は 3 つ](../trust/three-status-values.md)）。ツール自身の文書では、約 2 週間でレビューが 40 回履歴になりました（[エージェントがページを書き換えると、人によるレビューは履歴になる](../trust/ai-edits-demote-human-review.md)）。
 
 ## 2 つのバージョン番号
 

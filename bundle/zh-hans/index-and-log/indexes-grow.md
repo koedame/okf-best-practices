@@ -39,7 +39,7 @@ x-okfbp-source-sha256: "982b565d18d4c4bc1e3a5b261bbb90f3648fce90977729f842655b91
 
 ## 我们的做法
 
-我们保留了两条规则：每个页面都能从某个 index 到达；增删页面时，在 index 里改一行。我们用一项检查从两个方向把关：页面在 index 里没有对应的行，检查失败；index 里的行指向已删除的页面，检查也失败。参见[检查每个概念能否从 index 到达](every-concept-reachable-from-an-index.md)。
+我们保留了两条规则：每个页面都能从某个 index 到达；增删页面时，在 index 里改一行。我们用一项检查从两个方向把关：页面在 index 里没有对应的行，检查失败；index 里的行指向已删除的页面，检查也失败。参见[每个概念都能从 index 到达](every-concept-reachable-from-an-index.md)。
 
 大的分组用子 index。[规范](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)允许 `index.md` 放在任何一层，根以下的 index 不带 frontmatter (OKF v0.3 §8)。参考卡片在自己的目录里有自己的 index，根 index 链接到它。
 

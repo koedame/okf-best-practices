@@ -60,7 +60,7 @@ docs-house-rules:          # the rules your team added
 
 - 設定ファイルを説明するページのスタンプが更新されず、main ブランチが 2 時間 39 分赤いままだった（[スタンプのない変更が main を壊す](unstamped-changes-break-main.md)）。
 - すべてのテストを設計にリンクするというルールが、無関係な作業を止めた（[無関係な作業を止めない](dont-block-unrelated-work.md)）。
-- frontmatter を書き換える自作のツールが、手書きの YAML の 4 つの書き方を壊した。実際のバンドルで読み書きを往復させるテストをして、初めて分かった。入力が適合していても、ツールがその入力をどう扱うかについては何も分からない（[触っていないバイトはすべて保つ](../extensions/preserve-what-you-did-not-touch.md)）。
+- frontmatter を書き換える自作のツールが、手書きの YAML の 4 つの書き方を壊した。実際のバンドルで読み書きを往復させるテストをして、初めて分かった。入力が適合していても、ツールがその入力をどう扱うかについては何も分からない（[変更していないバイトはすべてそのまま残す](../extensions/preserve-what-you-did-not-touch.md)）。
 - テンプレートからコピーした `type` が `Template` のまま残っていた（[テンプレートの type の置き忘れ](../frontmatter/template-type-left-behind.md)）。
 
 どれも適合の失敗ではありません。仕様を調べるバリデーターには、このバンドル群のスタンプのルールも、`type` の語彙も、リンクの方針も知りようがありません。

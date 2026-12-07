@@ -35,7 +35,7 @@ Dos cosas elevaron el total. El frontmatter de los archivos que se cargan siempr
 
 ## Qué hicimos
 
-Declaramos fuera del alcance de OKF el directorio de instrucciones del agente que se carga siempre. Sus archivos no llevan frontmatter de OKF y el directorio no tiene `index.md`. Los bundles están en otros directorios que los agentes abren cuando una tarea lo requiere. Véase [dejar fuera del bundle los archivos que otra herramienta lee en su propio formato](../adopt/decide-what-stays-outside.md).
+Declaramos fuera del alcance de OKF el directorio de instrucciones del agente que se carga siempre. Sus archivos no llevan frontmatter de OKF y el directorio no tiene `index.md`. Los bundles están en otros directorios que los agentes abren cuando una tarea lo requiere. Véase [decidir qué queda fuera](../adopt/decide-what-stays-outside.md).
 
 La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) no exige un índice en ningún sitio (OKF v0.3 §8, §11), y trata los archivos Markdown sin `type` como archivos que no son conceptos y que los lectores omiten (OKF v0.3 §3.2). Dejar un directorio fuera no afecta en nada a la conformidad.
 

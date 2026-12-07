@@ -33,7 +33,7 @@ x-okfbp-source-sha256: "668477966c3abd6c70d6008c7a72c7144a32fcdfb5c6382b1947d6bb
 
 我们统计了可追溯性 bundle 中每个键名和值的字符数，并按用途分类：
 
-- **代码和测试在哪里**：34%。光是测试名就占 18%，因为我们的测试名都是完整的句子 ([检查工具的测试一律命名为“当 X 时，Y”](../checks/test-names-as-specification.md))。
+- **代码和测试在哪里**：34%。光是测试名就占 18%，因为我们的测试名都是完整的句子 ([测试名称就是规范](../checks/test-names-as-specification.md))。
 - **指纹和检查记录**：27%。包括哈希、时间、检查是怎样做的，以及 diff 在屏幕上显示了多久。
 - **构建 index 用的键** (`type`、`title`、`description`、`tags`)：17%。
 - **信任与生命周期** (`status`、`generated`、`verified`、`sources`)：10%。
@@ -94,7 +94,7 @@ The report reads whatever files exist when it starts, and says nothing about mis
 - **并行写作者会在工具写入的值上冲突**。在我们的粗粒度设计文档上，59% 的改动只重写了指纹 ([多个智能体并行使用同一份工作副本时，会争抢同一批指纹](../agents/parallel-agents-share-one-bundle.md))。
 - **字段存在，不等于有人会去填**。约 670 条需求中有 9 条带质量场景，286 份决策记录中有 9 份有“尚未核实的顾虑”一节，99 个待解决问题中没有一个用了临时答案。
 
-如果没有工具读某个值，它就应该放在正文里。手写 bundle 只需要 index 用到的那三个键 ([除了 type，还要求 title 和 description](require-three-keys.md))：它的 frontmatter 中位数是 5 行，只有 1.6% 的页面 frontmatter 比正文长。frontmatter 的多少，取决于工具要比对和记录什么：在我们的历史中，它增加了三行，所占比例却下降了。
+如果没有工具读某个值，它就应该放在正文里。手写 bundle 只需要 index 用到的那三个键 ([要求三个键](require-three-keys.md))：它的 frontmatter 中位数是 5 行，只有 1.6% 的页面 frontmatter 比正文长。frontmatter 的多少，取决于工具要比对和记录什么：在我们的历史中，它增加了三行，所占比例却下降了。
 
 ## 证据
 

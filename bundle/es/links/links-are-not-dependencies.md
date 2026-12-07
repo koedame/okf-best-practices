@@ -72,7 +72,7 @@ for page in bundle:
             warn(page, dep)
 ```
 
-Cuando un documento depende realmente de otro, nuestra herramienta de trazabilidad lo registra como un enlace con tipo en una clave de extensión, no como un enlace del cuerpo. Véase [escribir cada relación una sola vez, de descendente a ascendente, y calcular la inversa](write-links-in-one-direction.md).
+Cuando un documento depende realmente de otro, nuestra herramienta de trazabilidad lo registra como un enlace con tipo en una clave de extensión, no como un enlace del cuerpo. Véase [escribir los enlaces en una sola dirección](write-links-in-one-direction.md).
 
 ## Qué cuesta y cuándo no conviene hacerlo
 
