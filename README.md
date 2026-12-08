@@ -1,16 +1,38 @@
+<div align="center">
+
 # OKF Best Practices
 
-Field-tested practices for the [Open Knowledge Format (OKF)](https://github.com/open-knowledge-format/open-knowledge-format):
-what worked, what failed, and why.
+**Field-tested practices for the Open Knowledge Format (OKF): what worked, what failed, and why.**
 
-Read the guide at **<https://okf-best-practices.koeda.me>**, in English, Japanese, Simplified Chinese, Spanish and Korean.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.png">
+  <img alt="The home page of the OKF Best Practices website: the title and the four levels of evidence every page states, with the commands that add the MCP server and the skill to an agent" src="docs/images/hero-light.png">
+</picture>
+
+[![CI](https://github.com/koedame/okf-best-practices/actions/workflows/ci.yml/badge.svg)](https://github.com/koedame/okf-best-practices/actions/workflows/ci.yml)
+![Languages: 5](https://img.shields.io/badge/languages-5-1d4ed8)
+![MCP: read-only](https://img.shields.io/badge/MCP-read--only-1d4ed8)
+![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-1d4ed8)
+![Guide: CC BY 4.0](https://img.shields.io/badge/guide-CC%20BY%204.0-1d4ed8)
+
+[Read the guide](https://okf-best-practices.koeda.me) · [Highlights](#highlights) · [For AI agents](#for-ai-agents) · [What is here](#what-is-here) · [Contributing](#contributing) · [Disclaimer](#disclaimer)
+
+</div>
+
+An unofficial guide to the [Open Knowledge Format (OKF)](https://github.com/open-knowledge-format/open-knowledge-format),
+written from the Koedame developer community's own adoption.
+Read it at **<https://okf-best-practices.koeda.me>**, in English, Japanese, Simplified Chinese, Spanish and Korean.
 
 **For AI agents:** [add the MCP server or install the skill](#for-ai-agents) to use the guide from Claude Code, Codex, Gemini CLI, GitHub Copilot, Cursor and other agents.
 
-This is an unofficial guide, maintained by the Koedame developer community. It is not affiliated with or endorsed by the maintainers of the
-OKF specification. The specification itself lives in the
-[open-knowledge-format](https://github.com/open-knowledge-format/open-knowledge-format) repository and is the
-normative source; where this guide and the specification disagree, the specification wins.
+## Highlights
+
+- **Every page says how we know.** Each practice and pitfall carries one of four levels of evidence: measured, experienced, anticipated or reasoned.
+- **Five languages.** English is the source; Japanese, Simplified Chinese, Spanish and Korean mirror its paths and are checked against a glossary.
+- **Made for agents.** A read-only MCP server with 3 tools (`search`, `get_page`, `list_pages`), an agent skill, `llms.txt`, and Markdown at every page's address.
+- **Nothing loaded from outside.** No CDN, no third-party fonts and no analytics; the site serves everything itself.
+- **Checked on itself.** Sentence length, Japanese style, translations and the skill are checked in CI, and the checks are a worked example for your own bundle.
+- **The specification wins.** The guide is not the normative source; where it disagrees with the OKF specification, the specification is right.
 
 ## For AI agents
 
@@ -79,13 +101,14 @@ address with `.md` instead of the trailing slash, and as one `.tar.gz` archive p
 
 More will be listed here as it lands.
 
-## Issues and pull requests
+## Contributing
 
 This repository does not take issues or pull requests; both are turned off. The guide records what the Koedame
 developer community measured and experienced, so every claim has to trace back to its own evidence.
 Security problems are the exception: report them privately as described in [SECURITY.md](./SECURITY.md).
 
-## Working on the bundle
+<details>
+<summary><b>Working on the bundle</b></summary>
 
 Requires Node.js 22 or newer.
 
@@ -123,7 +146,10 @@ error, another spelling of a glossary word is a warning.
 
 How to translate, and how to add a term or a language, is in [i18n/README.md](./i18n/README.md).
 
-## Working on the site
+</details>
+
+<details>
+<summary><b>Working on the site</b></summary>
 
 Requires Node.js 22.12 or newer. Nothing is loaded from outside the site: no CDN, no third-party fonts, no analytics.
 The typefaces (Inter, Plus Jakarta Sans, JetBrains Mono) come from npm and are served from the site itself; the build
@@ -180,6 +206,15 @@ previous and next links; required when the title is longer than 40 characters, 2
 longer than that), and `x-okfbp-evidence` (`measured`, `experienced`, `anticipated` or
 `reasoned`; required for `Practice` and `Pitfall`). Translations also need `x-okfbp-translation-of` (the English
 page's bundle path) and `x-okfbp-source-sha256`.
+
+</details>
+
+## Disclaimer
+
+This is an unofficial guide, maintained by the Koedame developer community. It is not affiliated with or endorsed by the maintainers of the
+OKF specification. The specification itself lives in the
+[open-knowledge-format](https://github.com/open-knowledge-format/open-knowledge-format) repository and is the
+normative source; where this guide and the specification disagree, the specification wins.
 
 ## License
 
