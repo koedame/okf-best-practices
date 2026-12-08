@@ -1,0 +1,36 @@
+---
+// The way in for agents, on the home page's first screen: the MCP command, the plugin commands and the page with everything else.
+import { MCP_ADD_COMMAND, PLUGIN_COMMANDS } from '../../site.config.mjs';
+import { ui } from '../i18n.js';
+
+interface Props {
+  lang: string;
+  /** The page that explains every way to connect. */
+  moreUrl: string;
+}
+
+const { lang, moreUrl } = Astro.props;
+const t = ui(lang);
+const blocks = [
+  { id: 'agent-mcp', label: t.agentMcpLabel, lines: [MCP_ADD_COMMAND] },
+  { id: 'agent-plugin', label: t.agentPluginLabel, lines: PLUGIN_COMMANDS },
+];
+---
+<section class="agent-entry" aria-labelledby="agent-heading" data-agent-entry>
+  <div class="agent-intro">
+    <h2 id="agent-heading">{t.agentHeading}</h2>
+    <a class="agent-more" href={moreUrl}>{t.agentMore}<span aria-hidden="true"> →</span></a>
+  </div>
+  <p class="agent-lead">{t.agentLead}</p>
+  <div class="agent-commands">
+    {blocks.map((block) => (
+      <div class="agent-command">
+        <div class="agent-command-head">
+          <span id={`${block.id}-label`}>{block.label}</span>
+          <button type="button" class="agent-copy" hidden data-copy={block.lines.join('\n')} data-copied={t.agentCopied} aria-describedby={`${block.id}-label`} title={t.agentCopyLabel}>{t.agentCopy}</button>
+        </div>
+        <pre tabindex="0" aria-labelledby={`${block.id}-label`}><code>{block.lines.join('\n')}</code></pre>
+      </div>
+    ))}
+  </div>
+</section>

@@ -6,8 +6,8 @@ import '../styles/global.css';
 // The Latin faces the first screen is set in. Preloading them lets the text be drawn once, in its final font, instead of in the fallback and then again (a layout shift on slow connections).
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import jakartaLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
-import { LANGUAGES, SECURITY_REPORT_URL, SOURCE_REPO_URL } from '../../site.config.mjs';
-import { absoluteUrl } from '../lib/urls.js';
+import { AGENTS_PAGE, LANGUAGES, SECURITY_REPORT_URL, SOURCE_REPO_URL } from '../../site.config.mjs';
+import { absoluteUrl, pageUrl } from '../lib/urls.js';
 import { ui } from '../i18n.js';
 import type { NavGroup, NavItem } from '../lib/bundle';
 
@@ -42,6 +42,8 @@ const language = LANGUAGES.find((l) => l.dir === lang) ?? LANGUAGES[0];
 const htmlLang = language.htmlLang;
 const ogImage = absoluteUrl('/og.png');
 const hasNav = nav.length > 0;
+// Every page links to the page about using the guide from an agent.
+const agentsUrl = pageUrl(lang, AGENTS_PAGE);
 // Only the section the reader is in is expanded; the others stay one line each.
 const isOpen = (item: NavItem) => item.url === currentUrl || item.children.some((c) => c.url === currentUrl);
 ---
@@ -113,6 +115,7 @@ const isOpen = (item: NavItem) => item.url === currentUrl || item.children.some(
               </ul>
             </nav>
           </details>
+          <a href={agentsUrl} class="btn hidden sm:inline-flex" data-variant="ghost" data-size="sm" aria-current={agentsUrl === currentUrl ? 'page' : undefined}>{t.agentsNav}</a>
           <a href={SOURCE_REPO_URL} class="btn hidden sm:inline-flex" data-variant="ghost" data-size="sm">{t.github}</a>
           <button type="button" class="btn theme-toggle" data-variant="ghost" data-size="icon" data-theme-toggle aria-label={t.theme} aria-pressed="false">
             <svg class="icon-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -151,6 +154,7 @@ const isOpen = (item: NavItem) => item.url === currentUrl || item.children.some(
             </section>
           ))}
           <div class="nav-extra sm:hidden">
+            <a href={agentsUrl}>{t.agentsNav}</a>
             <a href={SOURCE_REPO_URL}>{t.github}</a>
           </div>
         </nav>

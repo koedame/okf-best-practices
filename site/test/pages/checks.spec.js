@@ -329,6 +329,57 @@ test.describe('the whole site', () => {
     }
   });
 
+  test('when a home page is opened at 1280 by 800, the first screen shows the MCP command and the link to the page about agents', async ({ browser }) => {
+    const AGENTS_PATH = { '/': '/meta/use-with-agents/', '/ja/': '/ja/meta/use-with-agents/', '/zh-hans/': '/zh-hans/meta/use-with-agents/', '/es/': '/es/meta/use-with-agents/', '/ko/': '/ko/meta/use-with-agents/' };
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
+    for (const [home, agents] of Object.entries(AGENTS_PATH)) {
+      await page.goto(home);
+      const entry = page.locator('[data-agent-entry]');
+      const command = entry.locator('pre', { hasText: 'claude mcp add --transport http okf-best-practices https://okf-best-practices.koeda.me/mcp' });
+      const link = entry.locator(`a[href="${agents}"]`);
+      for (const [name, target] of [['MCP command', command], ['plugin install command', entry.locator('pre', { hasText: 'claude plugin install koedame@okf-best-practices' })], ['link', link]]) {
+        await expect(target, `${home} ${name}`).toBeVisible();
+        const box = await target.boundingBox();
+        expect(box.y + box.height, `${home} ${name} ends inside the first screen`).toBeLessThanOrEqual(800);
+      }
+    }
+    await context.close();
+  });
+
+  test('when any page is opened, the header links to the page about agents in that language', async ({ page }) => {
+    for (const url of ['/', '/start/what-is-okf/', '/ja/start/what-is-okf/', '/ko/']) {
+      await page.goto(url);
+      const lang = /^\/(ja|zh-hans|es|ko)\//.exec(url)?.[1];
+      const href = `${lang ? `/${lang}` : ''}/meta/use-with-agents/`;
+      const link = page.locator(`header a[href="${href}"]`);
+      await expect(link, url).toBeVisible();
+      await link.click();
+      await expect(page, url).toHaveURL(new RegExp(`${href}$`));
+    }
+  });
+
+  test('when the copy button of the agent entry is pressed, the command is copied and the button says so', async ({ browser }) => {
+    const context = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] });
+    const page = await context.newPage();
+    await page.goto('/');
+    const button = page.locator('[data-agent-entry] button[data-copy]').first();
+    await expect(button).toBeVisible();
+    await button.click();
+    await expect(button).toHaveText('Copied');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('claude mcp add --transport http okf-best-practices https://okf-best-practices.koeda.me/mcp');
+    await context.close();
+  });
+
+  test('when scripts are off, the agent entry shows the commands as text and no copy button', async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto('/');
+    await expect(page.locator('[data-agent-entry] pre').first()).toContainText('claude mcp add --transport http okf-best-practices');
+    await expect(page.locator('[data-agent-entry] button[data-copy]').first()).toBeHidden();
+    await context.close();
+  });
+
   test('when the theme button is pressed, the theme changes and is kept on the next page', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'light' });
     await page.goto('/');
