@@ -1,4 +1,6 @@
-// Checks for the agent skills under skills/ and the plugin manifests in .claude-plugin/.
+// Checks for the agent skills under skills/ and the manifests that let each agent install them from this repository:
+// .claude-plugin/ (Claude Code, GitHub Copilot CLI), plugin.json and .agents/plugins/ (Codex, and agents that read the
+// Agent Plugins format) and gemini-extension.json (Gemini CLI).
 // The skill rules follow the Agent Skills format: https://agentskills.io/specification
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, posix } from 'node:path';
@@ -12,6 +14,9 @@ const SITE_FILES = new Set(['llms.txt']);
 const NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const KEYS = new Set(['name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools']);
 const MAX_BODY_LINES = 500;
+const MCP_URL = `${SITE}mcp`;
+const AGENT_PLUGINS_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json';
+const CODEX_INSTALLATION = new Set(['AVAILABLE', 'INSTALLED_BY_DEFAULT', 'NOT_AVAILABLE']);
 
 /** Lists the files under `dir` as paths relative to it, skipping dot-files. */
 function walk(dir, prefix = '') {
@@ -153,6 +158,62 @@ function readJson(root, path, report, code) {
   }
 }
 
+/** The Agent Plugins manifest (read by Codex and others), its Codex marketplace and the Gemini CLI extension. */
+function checkAgentManifests(root, report, claudePlugin) {
+  const pluginPath = 'plugin.json';
+  const marketPath = '.agents/plugins/marketplace.json';
+  const geminiPath = 'gemini-extension.json';
+  const plugin = readJson(root, pluginPath, report, 'agent-manifest');
+  const market = readJson(root, marketPath, report, 'agent-marketplace');
+  const gemini = readJson(root, geminiPath, report, 'agent-manifest');
+
+  if (plugin) {
+    if (plugin.$schema !== AGENT_PLUGINS_SCHEMA) report('agent-manifest', pluginPath, `$schema must be ${AGENT_PLUGINS_SCHEMA}`);
+    if (typeof plugin.name !== 'string' || !NAME.test(plugin.name)) report('agent-manifest', pluginPath, 'name must be lowercase letters, digits and hyphens');
+    // Same rule as the Claude Code manifests: without a version, every commit is a new version.
+    if ('version' in plugin) report('plugin-version', pluginPath, 'leave version out so that each commit is a new version');
+  }
+  if (market && plugin) {
+    const entries = Array.isArray(market.plugins) ? market.plugins : [];
+    const entry = entries.find((e) => e?.name === plugin.name);
+    if (typeof market.name !== 'string') report('agent-marketplace', marketPath, 'name is required');
+    if (!entry) {
+      report('agent-marketplace', marketPath, `no entry is named "${plugin.name}" as in plugin.json`);
+    } else {
+      if (entry.source?.source !== 'local' || entry.source?.path !== './') {
+        report('agent-marketplace', marketPath, `"${entry.name}" must use source {"source": "local", "path": "./"}: the plugin is the repository root`);
+      }
+      if (!CODEX_INSTALLATION.has(entry.policy?.installation) || typeof entry.policy?.authentication !== 'string') {
+        report('agent-marketplace', marketPath, `"${entry.name}" needs policy.installation (${[...CODEX_INSTALLATION].join(', ')}) and policy.authentication`);
+      }
+    }
+  }
+  if (gemini) {
+    if (typeof gemini.name !== 'string' || !NAME.test(gemini.name)) {
+      report('agent-manifest', geminiPath, 'name must be lowercase letters, digits and hyphens');
+    } else if (plugin && gemini.name !== plugin.name) {
+      report('agent-manifest', geminiPath, `name "${gemini.name}" must equal the name in plugin.json ("${plugin.name}")`);
+    }
+    // Gemini CLI refuses an extension without a version, unlike the other manifests.
+    if (typeof gemini.version !== 'string' || gemini.version === '') report('agent-manifest', geminiPath, 'version is required by Gemini CLI');
+    const servers = gemini.mcpServers;
+    if (typeof servers !== 'object' || servers === null || Object.keys(servers).length === 0) {
+      report('agent-mcp', geminiPath, 'mcpServers must list the guide\'s MCP server so that the extension installs it with the skill');
+    } else {
+      for (const [name, server] of Object.entries(servers)) {
+        if ('httpUrl' in server) report('agent-mcp', geminiPath, `"${name}" uses httpUrl, which Gemini CLI has deprecated; use url with type "http"`);
+        else if (server.url !== MCP_URL || server.type !== 'http') report('agent-mcp', geminiPath, `"${name}" must be {"url": "${MCP_URL}", "type": "http"}`);
+      }
+    }
+  }
+  // One description for every agent that lists the skill.
+  const described = [['.claude-plugin/plugin.json', claudePlugin], [pluginPath, plugin], [geminiPath, gemini]].filter(([, m]) => m);
+  const first = described[0];
+  for (const [path, manifest] of described.slice(1)) {
+    if (manifest.description !== first[1].description) report('agent-description', path, `description differs from ${first[0]}; keep one description for every agent`);
+  }
+}
+
 function checkPlugin(root, report) {
   const pluginPath = '.claude-plugin/plugin.json';
   const marketPath = '.claude-plugin/marketplace.json';
@@ -163,6 +224,7 @@ function checkPlugin(root, report) {
   }
   // Without a version, every commit is a new version, so users get updates without a manual bump.
   if (plugin && 'version' in plugin) report('plugin-version', pluginPath, 'leave version out so that each commit is a new version');
+  checkAgentManifests(root, report, plugin);
   if (!market) return;
   const entries = Array.isArray(market.plugins) ? market.plugins : [];
   if (typeof market.name !== 'string' || typeof market.owner?.name !== 'string') {

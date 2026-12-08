@@ -1,11 +1,11 @@
 ---
 type: Playbook
 title: 在智能体中使用本指南
-description: 让智能体读取本指南的几种方式：连接只读的 MCP 端点；以插件形式或手动安装 okf-best-practices Skill；或者直接读取 llms.txt、各页面的 Markdown、各语言的归档文件。附有可直接复制的配置。
+description: 说明如何让 Claude Code、Codex、Gemini CLI、GitHub Copilot、Cursor、OpenCode、Windsurf、Claude Desktop 或 ChatGPT 通过只读的 MCP 端点连接本指南，如何安装 okf-best-practices Skill，以及如何通过 llms.txt、逐页 Markdown 或按语言打包的归档读取本指南，并提供可直接复制的命令。
 tags: [meta, agents, mcp, skills]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/use-with-agents.md
-x-okfbp-source-sha256: "3b086435696c8990e9183b21b917a1c497886eae73235235bb64a49bbeaef97c"
+x-okfbp-source-sha256: "8f8ebb8b485c748dde00e36d50e300d87448274d9cc5e23dc5559a6c9a33535e"
 ---
 
 # 在智能体中使用本指南
@@ -25,17 +25,48 @@ x-okfbp-source-sha256: "3b086435696c8990e9183b21b917a1c497886eae73235235bb64a49b
 
 端点地址是 `https://okf-best-practices.koeda.me/mcp`，使用 Streamable HTTP 传输，无需登录，不保持会话，只读。
 
-在 Claude Code 中：
+用下表中的命令或设置，把端点添加到你的智能体。它们都不需要密钥或词元。
 
-```sh
-claude mcp add --transport http okf-best-practices https://okf-best-practices.koeda.me/mcp
+| 智能体 | 命令或设置 |
+|---|---|
+| Claude Code | `claude mcp add --transport http okf-best-practices https://okf-best-practices.koeda.me/mcp` |
+| Codex（CLI 和 IDE 扩展） | `codex mcp add okf-best-practices --url https://okf-best-practices.koeda.me/mcp` |
+| Gemini CLI | `gemini mcp add --scope user --transport http okf-best-practices https://okf-best-practices.koeda.me/mcp` |
+| GitHub Copilot CLI | `copilot mcp add --transport http okf-best-practices https://okf-best-practices.koeda.me/mcp` |
+| OpenCode | `opencode mcp add okf-best-practices --url https://okf-best-practices.koeda.me/mcp` |
+| VS Code 中的 GitHub Copilot | 把下面的 `servers` 条目加入 `.vscode/mcp.json` |
+| Cursor | 把下面的 `mcpServers` 条目加入 `~/.cursor/mcp.json`（所有项目）或 `.cursor/mcp.json`（单个项目） |
+| Windsurf | 把下面的 `serverUrl` 条目加入 `~/.codeium/windsurf/mcp_config.json` |
+| Claude Desktop 和 claude.ai | 依次打开 Customize、Connectors、Add custom connector，输入 URL，然后选择 No sign-in |
+| ChatGPT | 依次打开 Plugins、Add custom MCP server，输入 URL，然后选择 No authentication。能否添加取决于你的套餐和工作区设置 |
+
+这些命令会把下面的条目写入智能体自己的设置文件，你也可以自己粘贴条目。Gemini CLI 不加 `--scope user` 时会写入当前项目，而且在你没有信任的文件夹里会忽略项目中的条目。
+
+Codex 的 `~/.codex/config.toml`：
+
+```toml
+[mcp_servers.okf-best-practices]
+url = "https://okf-best-practices.koeda.me/mcp"
 ```
 
-其他大多数客户端都可以在各自的 MCP 配置文件中写入下面这样的条目。文件名和顶层键因客户端而异，请查阅客户端的文档。
+Gemini CLI 的 `~/.gemini/settings.json`：
 
 ```json
 {
   "mcpServers": {
+    "okf-best-practices": {
+      "url": "https://okf-best-practices.koeda.me/mcp",
+      "type": "http"
+    }
+  }
+}
+```
+
+VS Code 中 GitHub Copilot 的 `.vscode/mcp.json`。最外层的键是 `servers`，不是 `mcpServers`：
+
+```json
+{
+  "servers": {
     "okf-best-practices": {
       "type": "http",
       "url": "https://okf-best-practices.koeda.me/mcp"
@@ -44,7 +75,45 @@ claude mcp add --transport http okf-best-practices https://okf-best-practices.ko
 }
 ```
 
-服务器提供以下内容：
+Cursor 的 `~/.cursor/mcp.json`：
+
+```json
+{
+  "mcpServers": {
+    "okf-best-practices": {
+      "url": "https://okf-best-practices.koeda.me/mcp"
+    }
+  }
+}
+```
+
+Windsurf 的 `~/.codeium/windsurf/mcp_config.json`。Windsurf 把地址的键叫作 `serverUrl`：
+
+```json
+{
+  "mcpServers": {
+    "okf-best-practices": {
+      "serverUrl": "https://okf-best-practices.koeda.me/mcp"
+    }
+  }
+}
+```
+
+OpenCode 的 `opencode.jsonc`。放在项目里，或者放在 `~/.config/opencode/opencode.jsonc` 中对所有项目生效：
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "okf-best-practices": {
+      "type": "remote",
+      "url": "https://okf-best-practices.koeda.me/mcp"
+    }
+  }
+}
+```
+
+其他能按地址添加远程服务器的客户端，同样只需要这三项信息：地址、Streamable HTTP 传输方式、无需认证。文件名和地址所用的键因客户端而异，请查阅该客户端的文档。
 
 | 名称 | 类别 | 作用 |
 |---|---|---|
@@ -69,27 +138,29 @@ curl -s https://okf-best-practices.koeda.me/mcp \
 
 `okf-best-practices` Skill 告诉智能体如何创建、转换、修复和检查 OKF bundle：适用哪个版本的规则、哪些键是必需的、index 和更新日志怎么写、要检查什么，以及哪些事绝不能做。Skill 采用 [Agent Skills](https://agentskills.io/) 格式，能读取这种格式的智能体都可以使用。内容对应 OKF v0.3，文本采用 Apache-2.0 许可证。
 
-以 Claude Code 插件的形式安装时，在会话中输入：
+选择与你的智能体对应的一行。每种方法安装的都是本仓库中同一个 `skills/okf-best-practices/` 目录。
 
-```text
-/plugin marketplace add koedame/okf-best-practices
-/plugin install koedame@okf-best-practices
-```
+| 智能体 | 安装方法 |
+|---|---|
+| Claude Code | `/plugin marketplace add koedame/okf-best-practices`，然后执行 `/plugin install koedame@okf-best-practices` |
+| Codex（CLI 和 IDE 扩展） | `codex plugin marketplace add koedame/okf-best-practices`，然后执行 `codex plugin add okf-best-practices@koedame` |
+| Gemini CLI | `gemini extensions install https://github.com/koedame/okf-best-practices` 会同时安装 Skill 和 MCP 服务器 |
+| GitHub Copilot CLI | `copilot plugin marketplace add koedame/okf-best-practices`，然后执行 `copilot plugin install koedame@okf-best-practices` |
+| 可以使用 Skill CLI 的智能体 | 运行 `npx skills add koedame/okf-best-practices`，再选择你的智能体 |
+| Claude Desktop 和 claude.ai | 把 `okf-best-practices` 目录压缩成 zip，依次打开 Customize、Skills，上传这个 zip |
+| 以上都不是的智能体 | 按下面的方法手动复制目录 |
 
-也可以在 shell 中运行：
+在 shell 中安装 Claude Code 的插件时，先执行 `claude plugin marketplace add koedame/okf-best-practices`，再执行 `claude plugin install koedame@okf-best-practices`。
 
-```sh
-claude plugin marketplace add koedame/okf-best-practices
-claude plugin install koedame@okf-best-practices
-```
-
-手动安装时，把 Skill 目录复制到智能体查找 Skill 的位置。Claude Code 的位置是项目中的 `.claude/skills/`，或者对所有项目生效的 `~/.claude/skills/`：
+手动安装时，把 Skill 目录复制到智能体查找 Skill 的位置。项目中的 `.agents/skills/`，或者对所有项目生效的 `~/.agents/skills/`，会被 Codex、Gemini CLI、GitHub Copilot、Cursor、OpenCode 和 Windsurf 读取。Claude Code 读取的则是 `.claude/skills/` 和 `~/.claude/skills/`。
 
 ```sh
 git clone --depth 1 https://github.com/koedame/okf-best-practices.git
-mkdir -p ~/.claude/skills
-cp -R okf-best-practices/skills/okf-best-practices ~/.claude/skills/
+mkdir -p ~/.agents/skills
+cp -R okf-best-practices/skills/okf-best-practices ~/.agents/skills/
 ```
+
+单独复制这个目录，Skill 也能正常工作。其中的链接只指向目录内部，或者指向本指南页面的网址。
 
 本站的 `https://okf-best-practices.koeda.me/skills/okf-best-practices/` 下也有同样的文件，入口是 `SKILL.md`。
 

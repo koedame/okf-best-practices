@@ -5,7 +5,7 @@ what worked, what failed, and why.
 
 Read the guide at **<https://okf-best-practices.koeda.me>**, in English, Japanese, Simplified Chinese, Spanish and Korean.
 
-**For AI agents:** [add the MCP server or install the skill](#use-the-guide-from-an-agent) to use the guide from Claude Code and other agents.
+**For AI agents:** [add the MCP server or install the skill](#use-the-guide-from-an-agent) to use the guide from Claude Code, Codex, Gemini CLI, GitHub Copilot, Cursor and other agents.
 
 This is an unofficial guide, maintained by the Koedame developer community. It is not affiliated with or endorsed by the maintainers of the
 OKF specification. The specification itself lives in the
@@ -19,29 +19,46 @@ and more configuration examples.
 
 **MCP.** `https://okf-best-practices.koeda.me/mcp` is a read-only MCP server (Streamable HTTP, no sign-in, no
 session) with the tools `search`, `get_page` and `list_pages`, every page as a resource, and the skill through the MCP
-skills extension.
+skills extension. Add it to your agent:
 
-```sh
-claude mcp add --transport http okf-best-practices https://okf-best-practices.koeda.me/mcp
-```
+| Agent | Command or setting |
+|---|---|
+| Claude Code | `claude mcp add --transport http okf-best-practices https://okf-best-practices.koeda.me/mcp` |
+| Codex (CLI and IDE extension) | `codex mcp add okf-best-practices --url https://okf-best-practices.koeda.me/mcp` |
+| Gemini CLI | `gemini mcp add --scope user --transport http okf-best-practices https://okf-best-practices.koeda.me/mcp` |
+| GitHub Copilot CLI | `copilot mcp add --transport http okf-best-practices https://okf-best-practices.koeda.me/mcp` |
+| OpenCode | `opencode mcp add okf-best-practices --url https://okf-best-practices.koeda.me/mcp` |
+| GitHub Copilot in VS Code | the `servers` entry in `.vscode/mcp.json` |
+| Cursor | the `mcpServers` entry in `~/.cursor/mcp.json` or `.cursor/mcp.json` |
+| Windsurf | the `serverUrl` entry in `~/.codeium/windsurf/mcp_config.json` |
+| Claude Desktop and claude.ai | Customize, Connectors, Add custom connector; enter the URL and choose No sign-in |
+| ChatGPT | Plugins, Add custom MCP server; enter the URL and choose No authentication |
 
-**Skill as a Claude Code plugin.**
+The settings-file entries are on the [agent page](https://okf-best-practices.koeda.me/meta/use-with-agents/#connect-to-the-mcp-endpoint).
 
-```sh
-claude plugin marketplace add koedame/okf-best-practices
-claude plugin install koedame@okf-best-practices
-```
+**Skill.** Every route installs the same `skills/okf-best-practices/` directory.
 
-Inside a session, the same is `/plugin marketplace add koedame/okf-best-practices` followed by
-`/plugin install koedame@okf-best-practices`.
+| Agent | Install |
+|---|---|
+| Claude Code | `/plugin marketplace add koedame/okf-best-practices`, then `/plugin install koedame@okf-best-practices` |
+| Codex (CLI and IDE extension) | `codex plugin marketplace add koedame/okf-best-practices`, then `codex plugin add okf-best-practices@koedame` |
+| Gemini CLI | `gemini extensions install https://github.com/koedame/okf-best-practices` (the skill and the MCP server together) |
+| GitHub Copilot CLI | `copilot plugin marketplace add koedame/okf-best-practices`, then `copilot plugin install koedame@okf-best-practices` |
+| Any agent that has the skills CLI | `npx skills add koedame/okf-best-practices` |
+| Claude Desktop and claude.ai | zip the `okf-best-practices` directory; Customize, Skills, upload the zip |
+| Everything else | copy the directory by hand (below) |
 
-**Skill by hand.** Copy `skills/okf-best-practices/` to where your agent reads skills, for Claude Code
-`~/.claude/skills/` or `.claude/skills/` in a project:
+From a shell, the Claude Code route is `claude plugin marketplace add koedame/okf-best-practices` followed by
+`claude plugin install koedame@okf-best-practices`.
+
+By hand, copy `skills/okf-best-practices/` to where your agent reads skills: `.agents/skills/` in a project or
+`~/.agents/skills/` for every project (Codex, Gemini CLI, GitHub Copilot, Cursor, OpenCode and Windsurf read it), or
+`.claude/skills/` and `~/.claude/skills/` for Claude Code:
 
 ```sh
 git clone --depth 1 https://github.com/koedame/okf-best-practices.git
-mkdir -p ~/.claude/skills
-cp -R okf-best-practices/skills/okf-best-practices ~/.claude/skills/
+mkdir -p ~/.agents/skills
+cp -R okf-best-practices/skills/okf-best-practices ~/.agents/skills/
 ```
 
 The guide is also available as [`llms.txt`](https://okf-best-practices.koeda.me/llms.txt), as Markdown at every page's
@@ -54,7 +71,8 @@ address with `.md` instead of the trailing slash, and as one `.tar.gz` archive p
 | `bundle/` | The guide itself, kept as an OKF bundle (Markdown with YAML frontmatter). `bundle/en/` is the source; `ja`, `zh-hans`, `es` and `ko` are translations that mirror its paths. |
 | `site/` | The website: static pages plus a small Worker (`site/worker/`) that answers `/mcp`. The static part is built with [Astro](https://astro.build) and [Basecoat UI](https://basecoatui.com). It reads `bundle/` in place and builds one page per Markdown file in each language, plus the Markdown sources, `llms.txt`, `sitemap.xml`, `robots.txt`, `/.well-known/security.txt` and archives of each language. |
 | `skills/` | The `okf-best-practices` agent skill ([Agent Skills](https://agentskills.io/) format): steps for creating, converting, fixing and checking an OKF bundle, with the v0.3 rules, templates and checks under `references/`. |
-| `.claude-plugin/` | The plugin and marketplace manifests that let Claude Code install the skill from this repository. |
+| `.claude-plugin/` | The plugin and marketplace manifests that let Claude Code (and GitHub Copilot CLI) install the skill from this repository. |
+| `plugin.json`, `.agents/plugins/`, `gemini-extension.json` | The manifests that let Codex (and other agents that read the Agent Plugins format) and Gemini CLI install the skill from this repository. They point at the same `skills/` directory. |
 | `i18n/` | The glossary of the words each translation uses (`terms.yaml`) and the [guide for translators](./i18n/README.md). |
 | `tools/` | The checks this repository runs on itself. They are also a worked example for people who write a checker for their own bundle (not a supported tool; see the skill's `references/checks.md`). `check-bundle` validates the bundle and checks translations against the glossary; `stamp-translation` records which English version a translation was written against; `check-skill` checks the skill and the plugin manifests. |
 | `.github/` | Workflows (bundle checks, dependency audit, CodeQL) and Dependabot settings. |

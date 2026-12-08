@@ -14,6 +14,10 @@ export const GET: APIRoute = async () => {
     'Unofficial and community-maintained; the OKF specification is the normative source. ' +
       'Every page is available as Markdown at the same address with `.md` instead of the trailing slash.',
     '',
+    `To use the guide from an agent, add the read-only MCP server at ${absoluteUrl('/mcp')} (Streamable HTTP, no sign-in) ` +
+      'and install the okf-best-practices skill from https://github.com/koedame/okf-best-practices. ' +
+      `The commands for Claude Code, Codex, Gemini CLI, GitHub Copilot, Cursor, OpenCode, Windsurf, Claude Desktop and ChatGPT are at ${absoluteUrl('/meta/use-with-agents.md')}.`,
+    '',
   );
 
   const flatten = (items: any[]): any[] => items.flatMap((item) => [item, ...flatten(item.children)]);

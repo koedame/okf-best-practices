@@ -41,6 +41,41 @@ describe('the commands the home page shows for agents', () => {
   });
 });
 
+describe('the commands for agents other than Claude Code', () => {
+  // The commands verified against each agent's own CLI; the README and every language of the agent page show all of them.
+  const COMMANDS = [
+    `codex mcp add okf-best-practices --url ${MCP_URL}`,
+    `gemini mcp add --scope user --transport http okf-best-practices ${MCP_URL}`,
+    `copilot mcp add --transport http okf-best-practices ${MCP_URL}`,
+    `opencode mcp add okf-best-practices --url ${MCP_URL}`,
+    'codex plugin marketplace add koedame/okf-best-practices',
+    'codex plugin add okf-best-practices@koedame',
+    'gemini extensions install https://github.com/koedame/okf-best-practices',
+    'copilot plugin marketplace add koedame/okf-best-practices',
+    'copilot plugin install koedame@okf-best-practices',
+    'npx skills add koedame/okf-best-practices',
+  ];
+
+  test('when the README is read, it shows the install commands of the other agents', () => {
+    const readme = read('README.md');
+    for (const command of COMMANDS) assert.ok(readme.includes(command), command);
+  });
+
+  test('when the guide page about agents is read in any language, it shows the install commands of the other agents', () => {
+    for (const { dir } of LANGUAGES) {
+      const page = read(`bundle/${dir}/${AGENTS_PAGE}.md`);
+      for (const command of COMMANDS) assert.ok(page.includes(command), `${dir}: ${command}`);
+    }
+  });
+
+  test('when the guide page about agents is read in any language, it shows the address in every settings-file entry', () => {
+    for (const { dir } of LANGUAGES) {
+      const page = read(`bundle/${dir}/${AGENTS_PAGE}.md`);
+      for (const key of ['url = "', '"url": "', '"serverUrl": "']) assert.ok(page.includes(`${key}${MCP_URL}"`), `${dir}: ${key}`);
+    }
+  });
+});
+
 describe('the words around the agent entry', () => {
   const KEYS = ['agentsNav', 'agentHeading', 'agentLead', 'agentMcpLabel', 'agentPluginLabel', 'agentMore', 'agentCopy', 'agentCopied', 'agentCopyLabel'];
 

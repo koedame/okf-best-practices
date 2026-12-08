@@ -1,11 +1,11 @@
 ---
 type: Playbook
 title: Usar esta guía desde un agente
-description: Conectar un agente a esta guía a través de su endpoint MCP de solo lectura, instalar su skill okf-best-practices como plugin o a mano, o leer la guía como llms.txt, como Markdown por página o como un archivo comprimido por idioma, con una configuración que se puede copiar.
+description: Cómo conectar Claude Code, Codex, Gemini CLI, GitHub Copilot, Cursor, OpenCode, Windsurf, Claude Desktop o ChatGPT a esta guía mediante su endpoint MCP de solo lectura, cómo instalar su skill okf-best-practices y cómo leer la guía como llms.txt, como Markdown por página o como un archivo por idioma, con comandos que se pueden copiar.
 tags: [meta, agents, mcp, skills]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/use-with-agents.md
-x-okfbp-source-sha256: "3b086435696c8990e9183b21b917a1c497886eae73235235bb64a49bbeaef97c"
+x-okfbp-source-sha256: "8f8ebb8b485c748dde00e36d50e300d87448274d9cc5e23dc5559a6c9a33535e"
 ---
 
 # Usar esta guía desde un agente
@@ -25,17 +25,48 @@ La guía no es oficial. La [especificación de OKF](https://github.com/open-know
 
 El endpoint es `https://okf-best-practices.koeda.me/mcp`. Usa el transporte Streamable HTTP, no requiere iniciar sesión, no mantiene estado de sesión y es de solo lectura.
 
-En Claude Code:
+Se añade al agente con el comando o el ajuste de la tabla. Ninguno necesita una clave ni un token.
 
-```sh
-claude mcp add --transport http okf-best-practices https://okf-best-practices.koeda.me/mcp
+| Agente | Comando o ajuste |
+|---|---|
+| Claude Code | `claude mcp add --transport http okf-best-practices https://okf-best-practices.koeda.me/mcp` |
+| Codex (CLI y extensión para IDE) | `codex mcp add okf-best-practices --url https://okf-best-practices.koeda.me/mcp` |
+| Gemini CLI | `gemini mcp add --scope user --transport http okf-best-practices https://okf-best-practices.koeda.me/mcp` |
+| GitHub Copilot CLI | `copilot mcp add --transport http okf-best-practices https://okf-best-practices.koeda.me/mcp` |
+| OpenCode | `opencode mcp add okf-best-practices --url https://okf-best-practices.koeda.me/mcp` |
+| GitHub Copilot en VS Code | Añadir la entrada `servers` de abajo a `.vscode/mcp.json` |
+| Cursor | Añadir la entrada `mcpServers` de abajo a `~/.cursor/mcp.json` (todos los proyectos) o a `.cursor/mcp.json` (un proyecto) |
+| Windsurf | Añadir la entrada `serverUrl` de abajo a `~/.codeium/windsurf/mcp_config.json` |
+| Claude Desktop y claude.ai | Abrir Customize, después Connectors y después Add custom connector; introducir la URL y elegir No sign-in |
+| ChatGPT | Abrir Plugins y después Add custom MCP server; introducir la URL y elegir No authentication. El plan y los ajustes del espacio de trabajo deciden si se puede añadir |
+
+Los comandos escriben las entradas siguientes en el archivo de ajustes del propio agente, así que también se puede pegar la entrada a mano. Gemini CLI escribe en el proyecto si no se indica `--scope user`, e ignora la entrada de un proyecto en una carpeta que no se ha marcado como de confianza.
+
+Codex, `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.okf-best-practices]
+url = "https://okf-best-practices.koeda.me/mcp"
 ```
 
-La mayoría de los demás clientes admiten una entrada como esta en su archivo de configuración de MCP. El nombre del archivo y la clave de primer nivel dependen del cliente; conviene consultar su documentación.
+Gemini CLI, `~/.gemini/settings.json`:
 
 ```json
 {
   "mcpServers": {
+    "okf-best-practices": {
+      "url": "https://okf-best-practices.koeda.me/mcp",
+      "type": "http"
+    }
+  }
+}
+```
+
+GitHub Copilot en VS Code, `.vscode/mcp.json`. La clave de primer nivel es `servers`, no `mcpServers`:
+
+```json
+{
+  "servers": {
     "okf-best-practices": {
       "type": "http",
       "url": "https://okf-best-practices.koeda.me/mcp"
@@ -44,7 +75,45 @@ La mayoría de los demás clientes admiten una entrada como esta en su archivo d
 }
 ```
 
-Lo que ofrece el servidor:
+Cursor, `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "okf-best-practices": {
+      "url": "https://okf-best-practices.koeda.me/mcp"
+    }
+  }
+}
+```
+
+Windsurf, `~/.codeium/windsurf/mcp_config.json`. Windsurf llama `serverUrl` a la clave de la dirección:
+
+```json
+{
+  "mcpServers": {
+    "okf-best-practices": {
+      "serverUrl": "https://okf-best-practices.koeda.me/mcp"
+    }
+  }
+}
+```
+
+OpenCode, `opencode.jsonc` en un proyecto, o `~/.config/opencode/opencode.jsonc` para todos los proyectos:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "okf-best-practices": {
+      "type": "remote",
+      "url": "https://okf-best-practices.koeda.me/mcp"
+    }
+  }
+}
+```
+
+Cualquier otro cliente que acepte un servidor remoto por su dirección necesita los mismos tres datos: la dirección, el transporte Streamable HTTP y que no hay autenticación. El nombre del archivo y la clave de la dirección cambian de un cliente a otro, así que conviene consultar su documentación.
 
 | Nombre | Tipo | Qué hace |
 |---|---|---|
@@ -69,27 +138,29 @@ curl -s https://okf-best-practices.koeda.me/mcp \
 
 La skill `okf-best-practices` indica a un agente cómo crear, convertir, corregir y comprobar un bundle de OKF: qué reglas de versión se aplican, qué claves exigir, cómo escribir el índice y el registro de cambios, qué comprobar y qué no hacer nunca. Usa el formato [Agent Skills](https://agentskills.io/), así que cualquier agente que lea ese formato puede usarla. Cubre OKF v0.3. El texto de la skill está bajo la licencia Apache-2.0.
 
-Como plugin de Claude Code, dentro de una sesión:
+Se elige la fila del agente. Todas las vías instalan el mismo directorio `skills/okf-best-practices/` de este repositorio.
 
-```text
-/plugin marketplace add koedame/okf-best-practices
-/plugin install koedame@okf-best-practices
-```
+| Agente | Instalación |
+|---|---|
+| Claude Code | `/plugin marketplace add koedame/okf-best-practices` y después `/plugin install koedame@okf-best-practices` |
+| Codex (CLI y extensión para IDE) | `codex plugin marketplace add koedame/okf-best-practices` y después `codex plugin add okf-best-practices@koedame` |
+| Gemini CLI | `gemini extensions install https://github.com/koedame/okf-best-practices` instala la skill y el servidor MCP a la vez |
+| GitHub Copilot CLI | `copilot plugin marketplace add koedame/okf-best-practices` y después `copilot plugin install koedame@okf-best-practices` |
+| Cualquier agente con la CLI de skills | `npx skills add koedame/okf-best-practices` y elegir los agentes |
+| Claude Desktop y claude.ai | Comprimir el directorio `okf-best-practices` en un zip, abrir Customize, después Skills, y subir el zip |
+| Cualquier otro agente | Copiar el directorio a mano, como se explica abajo |
 
-o desde un shell:
+Desde una terminal, la vía de Claude Code es `claude plugin marketplace add koedame/okf-best-practices` seguido de `claude plugin install koedame@okf-best-practices`.
 
-```sh
-claude plugin marketplace add koedame/okf-best-practices
-claude plugin install koedame@okf-best-practices
-```
-
-Para instalarla a mano, se copia el directorio de la skill al lugar donde el agente busca las skills. En Claude Code es `.claude/skills/` dentro de un proyecto, o `~/.claude/skills/` para todos los proyectos:
+Para instalarla a mano, se copia el directorio de la skill al lugar donde el agente busca las skills. El directorio `.agents/skills/` de un proyecto, o `~/.agents/skills/` para todos los proyectos, lo leen Codex, Gemini CLI, GitHub Copilot, Cursor, OpenCode y Windsurf. Claude Code lee `.claude/skills/` y `~/.claude/skills/`.
 
 ```sh
 git clone --depth 1 https://github.com/koedame/okf-best-practices.git
-mkdir -p ~/.claude/skills
-cp -R okf-best-practices/skills/okf-best-practices ~/.claude/skills/
+mkdir -p ~/.agents/skills
+cp -R okf-best-practices/skills/okf-best-practices ~/.agents/skills/
 ```
+
+La skill funciona aunque se copie su directorio solo. Sus enlaces apuntan únicamente al interior del directorio o a páginas de esta guía por su dirección web.
 
 Los mismos archivos están en este sitio, en `https://okf-best-practices.koeda.me/skills/okf-best-practices/`, empezando por `SKILL.md`.
 
