@@ -5,7 +5,7 @@ description: Cómo habla esta guía. Para quién se escribe, los cinco rasgos de
 tags: [meta, writing]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/tone-of-voice.md
-x-okfbp-source-sha256: "8490ea6e5c4b5c97455a9d803c952d2aca06dd1dd80806d75ad4547f27df14fe"
+x-okfbp-source-sha256: "16eefdae31a25f9da15a49d98c6db717b27db2c09031b04e471b5227b2563156"
 ---
 
 # Tono de voz
@@ -88,6 +88,10 @@ Cuando lo importante es una estructura o un flujo, se usa un diagrama; cuando es
 Los encabezados son frases o sintagmas nominales que dicen a qué conclusión llega la sección: «Los enlaces no son dependencias», no «Sobre los enlaces».
 
 El título de una página es una frase así, y una frase no cabe donde las páginas se listan por nombre: la barra lateral, la ruta de navegación y los enlaces a la página anterior y a la siguiente. Cuando un título supera los 40 caracteres (20 en japonés, chino y coreano, cuyos caracteres son más o menos el doble de anchos), la página lleva además un nombre corto en `x-okfbp-nav-title`. Escríbelo como un sintagma nominal que nombre el tema, no como una frase cortada, y dentro del mismo límite. El encabezado de la propia página, su `<title>`, `llms.txt` y los resultados de MCP conservan el título completo. `tools/check-bundle` falla si un título largo no tiene nombre corto y si un nombre corto supera el límite.
+
+## Qué propósito cumple una página
+
+El sitio también lista las páginas según lo que el lector venía a hacer, con los cuatro propósitos de [Diátaxis](https://diataxis.fr/): tutoriales (aprender haciendo), guías prácticas (hacer una tarea), referencia (consultar un dato) y explicación (entender el porqué). Una página no elige su propósito: lo determina su `type`. `Playbook` es un tutorial, `Practice` es una guía práctica, `Reference` y `Policy` son referencia, y `Concept`, `Pitfall`, `Comparison` y `Overview` son explicación. La tabla está en `tools/lib/diataxis.js`, y `check-bundle` rechaza cualquier `type` que no figure en ella. Al añadir un tipo, conviene preguntarse qué busca el lector al abrir sus páginas: que lo lleven de cero a un resultado, terminar una tarea, comprobar una regla o conocer el motivo; el tipo se coloca bajo el propósito que responde a esa necesidad. Solo se asigna a una página un propósito distinto cuando se demuestra que un tipo contiene páginas que sirven con claridad a dos.
 
 ## Al traducir
 

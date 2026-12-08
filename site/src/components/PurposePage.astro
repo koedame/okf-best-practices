@@ -1,0 +1,80 @@
+---
+// The list of every page that serves one reader purpose (tutorial, how-to, reference, explanation), in one language.
+import Base from '../layouts/Base.astro';
+import { getNav, getPage } from '../lib/bundle';
+import { DEFAULT_LANGUAGE, LANGUAGES } from '../../site.config.mjs';
+import { absoluteUrl, pageUrl } from '../lib/urls.js';
+import { PURPOSES, getPurposeGroups, purposePath, type Purpose } from '../lib/purposes';
+import { pageCount, ui } from '../i18n.js';
+
+interface Props { lang: string; purpose: Purpose }
+const { lang, purpose } = Astro.props;
+
+const t = ui(lang);
+const info = t.purposes[purpose];
+const siteName = (await getPage(lang, 'index'))!.entry.data.title as string;
+const nav = await getNav(lang);
+const groups = await getPurposeGroups(lang, purpose);
+const total = groups.reduce((n, g) => n + g.pages.length, 0);
+const url = pageUrl(lang, purposePath(purpose));
+const title = `${info.name} · ${siteName}`;
+const footerPages = (await Promise.all(['meta/privacy', 'meta/third-party-notices', 'log'].map((path) => getPage(lang, path))))
+  .filter((p) => p !== undefined)
+  .map((p) => ({ url: p!.url, text: p!.shortTitle }));
+const languageLinks = LANGUAGES.map((l) => ({ ...l, href: pageUrl(l.dir, purposePath(purpose)), translated: true }));
+const alternates = [
+  ...LANGUAGES.map((l) => ({ hreflang: l.htmlLang, href: absoluteUrl(pageUrl(l.dir, purposePath(purpose))) })),
+  { hreflang: 'x-default', href: absoluteUrl(pageUrl(DEFAULT_LANGUAGE, purposePath(purpose))) },
+];
+const others = PURPOSES.filter((p: Purpose) => p !== purpose);
+---
+<Base
+  lang={lang}
+  title={title}
+  description={info.description}
+  canonical={absoluteUrl(url)}
+  homeUrl={pageUrl(lang, 'index')}
+  siteName={siteName}
+  alternates={alternates}
+  nav={nav}
+  currentUrl={url}
+  languageLinks={languageLinks}
+  footerPages={footerPages}
+>
+  <div class="min-w-0 max-w-[44rem]">
+    <nav aria-label={t.breadcrumb} class="breadcrumb mb-4">
+      <ol>
+        <li><a href={pageUrl(lang, 'index')}>{siteName}</a></li>
+        <li>{t.purposesHeading}</li>
+      </ol>
+    </nav>
+    <h1 class="page-title">{info.name}</h1>
+    <p class="mt-4 text-lg leading-relaxed text-muted-foreground">{info.description}</p>
+    <p class="page-facts"><span class="fact">{pageCount(lang, total)}</span></p>
+  </div>
+
+  {groups.map((group) => (
+    <div class="section-group">
+      <h2 class="text-sm font-semibold text-muted-foreground md:pt-[1.4rem]">{group.heading}</h2>
+      <ul class="section-list">
+        {group.pages.map((page) => (
+          <li>
+            <a href={page.url}>
+              <span class="name">{page.shortTitle}</span>
+              <span class="description">{page.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+
+  <nav aria-label={t.purposesOther} class="mt-14">
+    <h2 class="font-display text-lg font-bold tracking-tight">{t.purposesOther}</h2>
+    <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+      {others.map((other: Purpose) => (
+        <li><a class="underline underline-offset-4" href={pageUrl(lang, purposePath(other))}>{t.purposes[other].name}</a></li>
+      ))}
+    </ul>
+  </nav>
+</Base>

@@ -6,6 +6,7 @@ import Evidence from '../components/Evidence.astro';
 import { getNav, getPage, getPageContext, getPages } from '../lib/bundle';
 import { DEFAULT_LANGUAGE, LANGUAGES } from '../../site.config.mjs';
 import { absoluteUrl, pageUrl } from '../lib/urls.js';
+import { PURPOSES, countPurposePages, purposePath } from '../lib/purposes';
 import { EVIDENCE_LEVELS, evidenceLabel, evidenceMeaning, format, formatDate, pageCount, typeLabel, ui } from '../i18n.js';
 
 export const getStaticPaths = (async () => {
@@ -55,6 +56,7 @@ const title = isHome ? `${siteName} — ${t.homeTagline}` : page.title;
 // Home: where to begin reading, and the sections with how many pages each holds.
 const firstPage = nav.flatMap((g) => g.items)[0];
 const evidencePage = await getPage(page.lang, 'meta/evidence-levels');
+const purposeCounts = isHome ? await countPurposePages(page.lang) : null;
 
 // Article: "On this page" lists the second- and third-level headings when there are at least two.
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
@@ -101,6 +103,22 @@ const showBreadcrumb = !isHome && context.section && context.section.url !== pag
           </dl>
           {evidencePage && <a href={evidencePage.url}>{t.evidenceMore}</a>}
         </aside>
+      </section>
+
+      <section class="mt-16 sm:mt-20" aria-labelledby="purposes-heading">
+        <h2 id="purposes-heading" class="font-display text-2xl font-bold tracking-tight">{t.purposesHeading}</h2>
+        <p class="mt-2 max-w-[40rem] text-muted-foreground">{t.purposesLead}</p>
+        <ul class="purpose-grid">
+          {PURPOSES.map((purpose) => (
+            <li>
+              <a href={pageUrl(page.lang, purposePath(purpose))}>
+                <span class="name">{t.purposes[purpose].name}</span>
+                <span class="description">{t.purposes[purpose].description}</span>
+                <span class="count">{pageCount(page.lang, purposeCounts![purpose])}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section class="mt-20 sm:mt-24" aria-labelledby="sections-heading">

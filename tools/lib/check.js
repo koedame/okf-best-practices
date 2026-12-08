@@ -3,11 +3,12 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { parseFrontmatter } from './frontmatter.js';
 import { extractLinks, resolveLink } from './links.js';
+import { TYPES } from './diataxis.js';
 import { longSentences, MAX_SENTENCE_WORDS } from './sentences.js';
 import { validateTerms, checkTermsInFile, checkTermsInString, maskNonProse } from './terms.js';
 
 export const SOURCE_LANGUAGE = 'en';
-export const TYPES = ['Overview', 'Concept', 'Practice', 'Pitfall', 'Comparison', 'Playbook', 'Reference', 'Policy'];
+export { TYPES };
 export const EVIDENCE = ['measured', 'experienced', 'anticipated', 'reasoned'];
 const EVIDENCE_REQUIRED_FOR = ['Practice', 'Pitfall'];
 const ROOT_KEYS = ['okf_version', 'title', 'description', 'license'];
@@ -169,7 +170,7 @@ function checkConceptFrontmatter(lang, rel, data, add) {
     if (!isFilled(data[key])) add('error', 'missing-key', path, `Add a non-empty "${key}" to the frontmatter.`);
   }
   if (isFilled(data.type) && !TYPES.includes(data.type)) {
-    add('error', 'bad-type', path, `"type: ${data.type}" is not in the vocabulary; use one of ${TYPES.join(', ')}.`);
+    add('error', 'bad-type', path, `"type: ${data.type}" is not in the vocabulary, so it has no reader purpose (tools/lib/diataxis.js); use one of ${TYPES.join(', ')}.`);
   }
   if ('tags' in data && !(Array.isArray(data.tags) && data.tags.every((tag) => typeof tag === 'string'))) {
     add('error', 'bad-tags', path, '"tags" must be a YAML list of strings, for example [a, b].');

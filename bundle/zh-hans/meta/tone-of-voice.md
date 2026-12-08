@@ -5,7 +5,7 @@ description: 本指南的写作约定：为谁而写，文风的五个特点，�
 tags: [meta, writing]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/tone-of-voice.md
-x-okfbp-source-sha256: "8490ea6e5c4b5c97455a9d803c952d2aca06dd1dd80806d75ad4547f27df14fe"
+x-okfbp-source-sha256: "16eefdae31a25f9da15a49d98c6db717b27db2c09031b04e471b5227b2563156"
 ---
 
 # 语气与措辞
@@ -88,6 +88,10 @@ RAG、wiki、纯 Markdown、纯 YAML 和知识图谱，各自都解决了实实�
 标题写成能说明本节结论的句子或名词短语：写“链接不是依赖”，而不是“关于链接”。
 
 页面标题就是这样的句子，而句子放不进按名称列出页面的地方：侧边栏、面包屑和上一页、下一页的链接。标题超过 40 个字符（中文、日文、韩文的字符宽度约为两倍，所以是 20 个字符）时，页面还要在 `x-okfbp-nav-title` 中写一个短名称。短名称写成点明主题的名词短语，不要把句子截断，并且不超过同样的上限。页面自己的标题、`<title>`、`llms.txt` 和 MCP 的结果仍使用完整标题。长标题没有短名称，或短名称超过上限，`tools/check-bundle` 都会失败。
+
+## 页面服务的阅读目的
+
+网站还按读者的来意列出页面，分成 [Diátaxis](https://diataxis.fr/) 的四种目的：教程（边做边学）、操作指南（完成一项任务）、参考（查证）和说明（弄清原因）。目的不是逐页挑选的，而是由 `type` 决定：`Playbook` 属于教程，`Practice` 属于操作指南，`Reference` 和 `Policy` 属于参考，`Concept`、`Pitfall`、`Comparison` 和 `Overview` 属于说明。这张对应表放在 `tools/lib/diataxis.js`，`check-bundle` 会拒绝表中没有的 `type`。新增 `type` 时，先想读者打开这类页面想要什么：从零带到一个结果、把一件事做完、核对一条规定，还是了解原因，再把这个 `type` 放到对应的目的之下。只有确实发现某个 `type` 下有页面明显服务于两种目的时，才给单个页面指定不同的目的。
 
 ## 翻译时
 
