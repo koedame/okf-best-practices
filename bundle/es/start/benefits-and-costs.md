@@ -3,10 +3,11 @@ type: Concept
 title: OKF nos dio una forma uniforme y un índice legible, no mejor detección ni mejores respuestas
 description: Pasar nuestra documentación a OKF dio a cada página una misma forma y permitió usar el índice como tabla de consulta. No mejoró la detección de contenido desactualizado ni la exactitud de las respuestas de un LLM en nuestras pruebas, y costó una línea de índice por página, un checker y una migración página por página.
 tags: [adoption, costs, evidence]
+x-okfbp-nav-title: "Beneficios y costos"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/benefits-and-costs.md
-x-okfbp-source-sha256: "59d5e23aea4d05e3c92318484e93dbac0beaa1acab13e959bdcddf8897b1130d"
+x-okfbp-source-sha256: "9c0ab19aa2333924c9d512e1842631fd7ac062e5432e122ca0aa7adb2b3b85af"
 ---
 
 # OKF nos dio una forma uniforme y un índice legible, no mejor detección ni mejores respuestas

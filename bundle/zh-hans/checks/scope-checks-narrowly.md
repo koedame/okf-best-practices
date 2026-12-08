@@ -6,7 +6,7 @@ tags: [checks, staleness, scope]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/scope-checks-narrowly.md
-x-okfbp-source-sha256: "7a977a0384f23112b1c53536c9c913c92f29558635df419756f0bbee4a02e33e"
+x-okfbp-source-sha256: "12ef294e5a2aa82bd0403cae1557a3f0de4d29ede0398f3f1d4785f2cbb9e9ad"
 ---
 
 # 只在页面与文件紧密关联的地方运行检查

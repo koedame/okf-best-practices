@@ -3,10 +3,11 @@ type: Practice
 title: 인덱스가 조회표로 쓰이도록 설명을 쓰세요
 description: 독자가 찾을 법한 단어를 각 설명에 넣으면, 인덱스 하나만 읽고도 페이지를 열지 않은 채 "이 주제의 페이지가 있는가?"에 답할 수 있습니다. 약 1,000장의 참조 카드 라이브러리에서는 각 설명에 카드의 용도를 적습니다.
 tags: [index, description]
+x-okfbp-nav-title: "조회표가 되는 인덱스"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/descriptions-make-the-index-a-lookup.md
-x-okfbp-source-sha256: "cefe66ce28db523ac45368ebf1c042456c93998ae6dfc5141fc4a96f1ee943a9"
+x-okfbp-source-sha256: "a10d3f1b2f691d5b942c5d3e3ce3adff6a8e66d0417e5540632a1d28c777a102"
 ---
 
 # 인덱스가 조회표로 쓰이도록 설명을 쓰세요

@@ -3,6 +3,7 @@ type: Practice
 title: Keep Markdown that cannot take frontmatter in an exclusion table with reasons
 description: Some Markdown files break if you add OKF frontmatter. List each one, or a pattern, with a one-line reason, and have your checker report entries whose files no longer exist so the table does not rot.
 tags: [adoption, checks, exclusions]
+x-okfbp-nav-title: "Exclusion table with reasons"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

@@ -3,10 +3,11 @@ type: Overview
 title: 사람, LLM 에이전트, 도구는 각자 확실하게 해내는 일을 맡고, 셋 모두 같은 파일을 읽습니다
 description: 이 가이드에서는 정답이 하나뿐인 검사를 도구에, 읽기와 초안 작성을 LLM 에이전트에 맡기고, 결정과 검토는 사람이 합니다. OKF에서 이렇게 나눌 수 있는 것은 셋 모두 YAML frontmatter가 붙은 같은 Markdown 파일을 읽기 때문입니다.
 tags: [people, agents, checks, design]
+x-okfbp-nav-title: "하나의 파일, 세 독자"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/people-agents-and-tools-share-one-file.md
-x-okfbp-source-sha256: "4383f28e1122353f35753e6dcd8bfcc86237295a371ad8c8ba942d704995e7be"
+x-okfbp-source-sha256: "ed95be07e8807e6759d76eca3f943f5789932388a0e988c27a89f7672a6cb9cd"
 ---
 
 # 사람, LLM 에이전트, 도구는 각자 확실하게 해내는 일을 맡고, 셋 모두 같은 파일을 읽습니다

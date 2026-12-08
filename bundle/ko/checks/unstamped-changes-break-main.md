@@ -3,10 +3,11 @@ type: Pitfall
 title: 스탬프를 새로 찍지 않은 변경 때문에 main 브랜치가 2시간 39분 동안 실패 상태였습니다
 description: 커밋 두 개가 설정 파일을 바꾸면서 그 파일을 설명하는 페이지의 해시를 다시 기록하지 않았고, 전체 테스트 실행이 2시간 39분 동안 모두 실패했습니다. 어떤 테스트도 검사하지 않는 번들에서는 같은 실수가 며칠씩 남아 있어도 실패하는 것이 하나도 없었습니다. main에 푸시하는 단계에서 리베이스 뒤에 오래된 페이지 검사를 돌리고, 이번 변경이 건드린 파일에 관한 줄이 출력될 때만 멈추세요.
 tags: [checks, ci, staleness, incident]
+x-okfbp-nav-title: "스탬프 없는 변경과 main"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/unstamped-changes-break-main.md
-x-okfbp-source-sha256: "00fcb70c62e3696b599eb8660937f81ec3df754021353ba01970bf1f79e7dc26"
+x-okfbp-source-sha256: "a7ae252bf689a41a15678686703d3837959f82065b4ae276d9526fb8c75f6d04"
 ---
 
 # 스탬프를 새로 찍지 않은 변경 때문에 main 브랜치가 2시간 39분 동안 실패 상태였습니다

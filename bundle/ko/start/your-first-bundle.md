@@ -3,10 +3,11 @@ type: Playbook
 title: 첫 번들은 디렉터리 하나, 루트 인덱스, 첫날부터 지킬 다섯 가지 규칙으로 시작합니다
 description: 이미 관리하고 있는 디렉터리 하나로 시작합니다. okf_version이 있는 루트 index.md를 추가하고, 각 페이지를 읽은 뒤 type, title, description을 달고, 모든 페이지를 인덱스에 올리고, 첫날부터 다섯 가지 규칙을 적용합니다. 규칙 하나를 늦게 추가한 탓에 페이지 17개와 코드를 다시 써야 했습니다.
 tags: [getting-started, bundle, index]
+x-okfbp-nav-title: "첫 번들"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/your-first-bundle.md
-x-okfbp-source-sha256: "42944710ce4a34a203a567c3f7dc64390e44eb2fe5d4ebfede7dcadcd78d475a"
+x-okfbp-source-sha256: "db0aa59cc8b5d434d824d69aa15148d70b0f383e40a1fc18e51ec51a415e8d24"
 ---
 
 # 첫 번들은 디렉터리 하나, 루트 인덱스, 첫날부터 지킬 다섯 가지 규칙으로 시작합니다

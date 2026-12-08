@@ -3,10 +3,11 @@ type: Practice
 title: "Un checker se ejecuta mucho más a menudo de lo que parece, así que conviene hacerlo rápido"
 description: "Nuestro checker de bundles se ejecutó unas 660 veces en unas 1100 sesiones de trabajo de agentes, y también al final de cada turno de agente que cambiaba un archivo. El perfilado mostró que dominaban el análisis de YAML y el trabajo repetido, y tres rondas llevaron una comprobación de 4,0–4,9 segundos a 0,11 segundos."
 tags: [checks, performance, tools]
+x-okfbp-nav-title: "Un checker rápido"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/make-the-checker-fast.md
-x-okfbp-source-sha256: "ecf6475b3303e69fbf4eda7230d2ce51b30e8103571674b86c0cf8c826946a0e"
+x-okfbp-source-sha256: "9fdce6255e3dea6594886ee9d57ebc7c7712e9b7ad24051e29c3d59fbc2151b4"
 ---
 
 # Un checker se ejecuta mucho más a menudo de lo que parece, así que conviene hacerlo rápido

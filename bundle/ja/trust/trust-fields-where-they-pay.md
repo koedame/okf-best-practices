@@ -3,10 +3,11 @@ type: Practice
 title: 信頼フィールドは、出典に追従すべきページにだけ置く
 description: 約 215 ページすべてに sources とコンテンツのハッシュを付けても、バージョン履歴で分かること以外は何も見つからず、無作為に選んだ警告 40 件のうち 36 件は直す必要がありませんでした。sources・generated・verified を残したのは、11 個の設定ファイルを追う 17 ページの設計バンドルだけです。そこでは、設定ファイルが変わったのにページが変わらないと、テストが失敗します。
 tags: [trust, sources, staleness, measurement]
+x-okfbp-nav-title: "信頼フィールドの置き場所"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/trust-fields-where-they-pay.md
-x-okfbp-source-sha256: "f468e5641e689ff18f6d3e2c5aa798e83ce32f474f9a3b7bc9f615032439b4ee"
+x-okfbp-source-sha256: "cae2534fe3d002596de55944c5061eaaaaa6ae2a174dd50b1f0d8e3a826203fd"
 ---
 
 # 信頼フィールドは、出典に追従すべきページにだけ置く

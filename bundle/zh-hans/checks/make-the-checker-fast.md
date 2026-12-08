@@ -3,10 +3,11 @@ type: Practice
 title: "检查工具运行的次数远比你想的多，要让它跑得快"
 description: "我们的 bundle 检查工具在约 1,100 次智能体工作会话中运行了约 660 次，智能体每个改动了文件的回合结束时也会运行。性能分析显示，耗时主要花在 YAML 解析和重复工作上。经过三轮优化，一次检查从 4.0–4.9 秒降到 0.11 秒。"
 tags: [checks, performance, tools]
+x-okfbp-nav-title: "让检查工具跑得快"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/make-the-checker-fast.md
-x-okfbp-source-sha256: "ecf6475b3303e69fbf4eda7230d2ce51b30e8103571674b86c0cf8c826946a0e"
+x-okfbp-source-sha256: "9fdce6255e3dea6594886ee9d57ebc7c7712e9b7ad24051e29c3d59fbc2151b4"
 ---
 
 # 检查工具运行的次数远比你想的多，要让它跑得快

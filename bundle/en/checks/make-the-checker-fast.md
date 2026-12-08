@@ -3,6 +3,7 @@ type: Practice
 title: A checker runs far more often than you think, so make it fast
 description: Our bundle checker ran about 660 times in about 1,100 agent work sessions and at the end of every agent turn that changed a file. Profiling showed YAML parsing and repeated work dominated, and three rounds took one check from 4.0–4.9 seconds to 0.11 seconds.
 tags: [checks, performance, tools]
+x-okfbp-nav-title: "Make the checker fast"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

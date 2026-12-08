@@ -3,6 +3,7 @@ type: Comparison
 title: OKF와 RAG는 서로 다른 계층에서 동작합니다
 description: "RAG는 질문에 맞는 구절을 찾고, OKF는 어떤 지식이 있는지를 정해진 형태로, 검사할 수 있게 기록합니다. 둘은 경쟁 관계가 아니며, OKF 번들은 RAG의 입력이 될 수 있습니다. 작은 테스트에서 키워드 검색과 인덱스는 모두 사실 하나를 묻는 질문에 답했고, 목록을 묻는 질문에는 인덱스만 답했습니다. 임베딩 검색은 시험하지 않았습니다."
 tags: [rag, retrieval, agents, comparison]
+x-okfbp-nav-title: "OKF와 RAG"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-rag.md

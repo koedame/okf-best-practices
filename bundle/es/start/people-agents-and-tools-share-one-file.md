@@ -3,10 +3,11 @@ type: Overview
 title: Personas, agentes LLM y herramientas se reparten el trabajo según lo que cada uno hace con fiabilidad, y los tres leen el mismo archivo
 description: Las prácticas de esta guía dan a las herramientas las comprobaciones que tienen una sola respuesta correcta, dan a los agentes LLM la lectura y los borradores, y dejan las decisiones y las revisiones a las personas. OKF hace viable ese reparto porque los tres leen el mismo archivo Markdown con frontmatter YAML.
 tags: [people, agents, checks, design]
+x-okfbp-nav-title: "Personas, agentes y herramientas"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/people-agents-and-tools-share-one-file.md
-x-okfbp-source-sha256: "4383f28e1122353f35753e6dcd8bfcc86237295a371ad8c8ba942d704995e7be"
+x-okfbp-source-sha256: "ed95be07e8807e6759d76eca3f943f5789932388a0e988c27a89f7672a6cb9cd"
 ---
 
 # Personas, agentes LLM y herramientas se reparten el trabajo según lo que cada uno hace con fiabilidad, y los tres leen el mismo archivo

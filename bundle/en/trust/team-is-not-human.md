@@ -3,6 +3,7 @@ type: Practice
 title: A team actor is never a human review, so choose your actor names first
 description: Under OKF, only a human actor can make a page human-reviewed; a team actor stops at machine-confirmed. We sign routine work with one team actor, use a human actor only when that person checked that page, and settled the names before writing the first page.
 tags: [trust, actors, review]
+x-okfbp-nav-title: "A team is not a human"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 ---

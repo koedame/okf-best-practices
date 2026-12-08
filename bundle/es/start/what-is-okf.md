@@ -3,9 +3,10 @@ type: Overview
 title: OKF es un directorio de archivos Markdown con frontmatter en YAML
 description: Un bundle de OKF es un árbol de directorios de archivos Markdown, y un archivo pasa a ser un concepto cuando su frontmatter declara un tipo no vacío. La especificación exige poco más que eso, y su texto normativo es SPEC.md en el repositorio de la especificación.
 tags: [okf, specification, bundle]
+x-okfbp-nav-title: "Qué es OKF"
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-is-okf.md
-x-okfbp-source-sha256: "cf563f455b3aa62c6e46cf0c0b41888090953e92268e88c10bc207d0d296beba"
+x-okfbp-source-sha256: "25f07805a34e4af08fd6b10cbe712c2b846506aeb2740fd0c5aa7c269a2788c1"
 ---
 
 # OKF es un directorio de archivos Markdown con frontmatter en YAML

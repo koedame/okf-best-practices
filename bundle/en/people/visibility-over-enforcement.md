@@ -3,6 +3,7 @@ type: Practice
 title: Use the tooling to show problems before you use it to block work
 description: When our traceability tool blocked work, people and agents worked around it, and one workaround falsified the record it protected. Block only on facts a machine can verify; show everything that needs judgment, and let people act on it.
 tags: [people, review, checks, agents]
+x-okfbp-nav-title: "Visibility over enforcement"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 ---

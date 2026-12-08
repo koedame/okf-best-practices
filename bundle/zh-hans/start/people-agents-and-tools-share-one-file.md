@@ -3,10 +3,11 @@ type: Overview
 title: 人、LLM 智能体和工具各做自己能可靠完成的事，三者读同一个文件
 description: 本指南的实践把只有唯一正确答案的检查交给工具，把阅读和起草交给 LLM 智能体，把决策和评审留给人。三者读的是同一个带 YAML frontmatter 的 Markdown 文件，所以这种分工在 OKF 中行得通。
 tags: [people, agents, checks, design]
+x-okfbp-nav-title: "人、智能体和工具读同一文件"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/people-agents-and-tools-share-one-file.md
-x-okfbp-source-sha256: "4383f28e1122353f35753e6dcd8bfcc86237295a371ad8c8ba942d704995e7be"
+x-okfbp-source-sha256: "ed95be07e8807e6759d76eca3f943f5789932388a0e988c27a89f7672a6cb9cd"
 ---
 
 # 人、LLM 智能体和工具各做自己能可靠完成的事，三者读同一个文件

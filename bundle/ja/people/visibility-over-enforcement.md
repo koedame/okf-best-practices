@@ -3,10 +3,11 @@ type: Practice
 title: ツールで作業を止める前に、まず問題を見せる
 description: トレーサビリティツールで作業を止めたところ、人もエージェントも回避するようになり、回避のしかたの 1 つは守るはずだった記録を偽りにしました。止めるのは機械が検証できる事実だけにします。判断が要るものはすべて見せ、人が対処できるようにします。
 tags: [people, review, checks, agents]
+x-okfbp-nav-title: "阻止より可視化"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/visibility-over-enforcement.md
-x-okfbp-source-sha256: "b285e4276df6b337973afac0de2eeec9c2a8da50c100c7d4f039f94b1e81e4c1"
+x-okfbp-source-sha256: "1c6619ea14a6bdbc34d0914d6c26781fe55df7a32fb47dae5cd8dae765292552"
 ---
 
 # ツールで作業を止める前に、まず問題を見せる

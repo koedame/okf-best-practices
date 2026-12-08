@@ -3,10 +3,11 @@ type: Pitfall
 title: OKF ツールの多くは、仕様の最新バージョンに追いついていない
 description: v0.3 からドラフトの表記が外れた約 10 日後に約 40 個の OKF ツールを調べたところ、ほとんどのバリデーター、サーバー、ライブラリは、まだ v0.2 を対象にしていました。ツールをバンドルに使う前に、そのツールが読み書きするバージョンを確認してください。
 tags: [versions, tools, ecosystem]
+x-okfbp-nav-title: "ツールの仕様への遅れ"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/tools-lag-the-spec.md
-x-okfbp-source-sha256: "8962394906e5690919662e68bb8464614f4f3280d632bc310fce7d0589dad277"
+x-okfbp-source-sha256: "c7cee1cbf6cb152ba9bf6348947222686ad4a68be43a536208a4196772ebab3e"
 ---
 
 # OKF ツールの多くは、仕様の最新バージョンに追いついていない

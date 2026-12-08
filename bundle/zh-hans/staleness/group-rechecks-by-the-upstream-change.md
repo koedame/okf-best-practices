@@ -6,7 +6,7 @@ tags: [staleness, recheck, review]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/group-rechecks-by-the-upstream-change.md
-x-okfbp-source-sha256: "d3caabfa32d25c564af1de22f58d92ee1688ce2c744f0ad15b687ff5b1ea4a01"
+x-okfbp-source-sha256: "f7c2c9ea96fbacd0e89ca980da57c153421b72566314d74123a7d9cfb738869d"
 ---
 
 # 按引起复查请求的上游变更给请求分组

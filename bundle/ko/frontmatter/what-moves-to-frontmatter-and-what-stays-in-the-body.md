@@ -3,10 +3,11 @@ type: Practice
 title: 도구가 비교하는 값은 frontmatter에, 독자가 따져 볼 내용은 본문에 두세요
 description: 추적성 번들에서 문서 하나의 frontmatter는 중앙값 17줄이고 타입에 따라 크게 달라지지 않으므로, frontmatter가 본문보다 긴 것은 본문이 짧은 문서뿐입니다. 도구가 비교하고, 따라가고, 세는 값은 frontmatter에, 이유와 예시는 본문에 두고, 같은 사실은 한 곳에만 두세요.
 tags: [frontmatter, extensions, tools]
+x-okfbp-nav-title: "frontmatter와 본문의 구분"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/what-moves-to-frontmatter-and-what-stays-in-the-body.md
-x-okfbp-source-sha256: "668477966c3abd6c70d6008c7a72c7144a32fcdfb5c6382b1947d6bb9238d4e0"
+x-okfbp-source-sha256: "00e73f51d6d6aea0f9541845402720fd0810226dfb21e27a9399ac1bb9973b23"
 ---
 
 # 도구가 비교하는 값은 frontmatter에, 독자가 따져 볼 내용은 본문에 두세요

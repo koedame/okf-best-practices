@@ -3,6 +3,7 @@ type: Practice
 title: Write each description after reading the page
 description: Do not fill descriptions in bulk from text nobody read. A description is what an index reader uses to decide whether to open a page, so a wrong one sends them to the wrong place; we wrote about 360 of them one page at a time. Taking each page's first sentence instead would have described 179 of our 182 decision records with their status line.
 tags: [frontmatter, description, migration]
+x-okfbp-nav-title: "Write descriptions by reading"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 ---

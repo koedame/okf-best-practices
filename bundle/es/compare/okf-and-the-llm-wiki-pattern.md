@@ -3,10 +3,11 @@ type: Comparison
 title: Una LLM Wiki arranca con un solo prompt, y OKF fija su forma para que otras herramientas puedan contar con ella
 description: LLM Wiki es un patrón en el que un LLM escribe y mantiene una wiki en Markdown a partir de las fuentes que reúne una persona, y no necesita reglas para empezar. OKF convierte ese patrón en un formato con un tipo obligatorio, formas fijas para el índice y el registro de cambios y campos opcionales de procedencia, lo que compensa cuando herramientas, otras personas u otros bundles tienen que leer los mismos archivos.
 tags: [llm-wiki, agents, index, log, comparison]
+x-okfbp-nav-title: "OKF y el patrón LLM Wiki"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-the-llm-wiki-pattern.md
-x-okfbp-source-sha256: "eebbf1d314e49a067faed828d03bcddc6fac02cc1783bc8d79b4013230c5fe5f"
+x-okfbp-source-sha256: "1902500454ac80e830d8026e0bf388b9f1019674a8b0a91d4e43f6adfd02b82e"
 ---
 
 # Una LLM Wiki arranca con un solo prompt, y OKF fija su forma para que otras herramientas puedan contar con ella

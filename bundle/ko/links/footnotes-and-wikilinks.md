@@ -3,10 +3,11 @@ type: Pitfall
 title: 각주와 wikilink는 OKF에서 다른 의미입니다
 description: OKF는 각주 레이블을 sources 항목을 가리키는 포인터로 읽으므로, 일반 각주를 쓰면 유효성 검사 도구가 경고를 냅니다. [[wikilinks]]는 아예 링크로 취급하지 않으므로 어떤 검사도 보고하지 않습니다. 각주는 그대로 두었고, 위키에서 온 페이지에 남은 wikilink 약 650개를 찾았으며, 끊어진 본문 링크는 오류가 아니라 정보로 보고합니다.
 tags: [links, markdown, validation]
+x-okfbp-nav-title: "각주와 wikilink"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/footnotes-and-wikilinks.md
-x-okfbp-source-sha256: "ad6f4e4872252d353fd8d463f6cdd38f0eb20ea074202ddd62e7a0a54fc89c5e"
+x-okfbp-source-sha256: "67d0194b7edc0e6513f829f3997aa01aef94504d7dc28bb8a014075330d3cfd4"
 ---
 
 # 각주와 wikilink는 OKF에서 다른 의미입니다

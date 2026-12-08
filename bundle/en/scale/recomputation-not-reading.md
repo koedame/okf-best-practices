@@ -3,6 +3,7 @@ type: Pitfall
 title: Slowness came from recomputation, not from reading files
 description: In a bundle of about 1,300 documents, reading every file took about 1% of a slow lint run; the rest was results recomputed on every call. Cache results and narrow the scan before you move the bundle into a database or rewrite the tool.
 tags: [scale, performance, tooling]
+x-okfbp-nav-title: "Recomputation, not reading"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

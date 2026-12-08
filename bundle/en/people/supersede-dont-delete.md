@@ -3,6 +3,7 @@ type: Practice
 title: When a decision is replaced, keep the old record and mark it
 description: Deleting or rewriting an old decision record loses the reasoning that was in force. Keep it, set status to deprecated with superseded_by when the whole record is replaced, and say in one line which parts still stand when only some are.
 tags: [decisions, status, lifecycle, people]
+x-okfbp-nav-title: "Supersede, don't delete"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 ---

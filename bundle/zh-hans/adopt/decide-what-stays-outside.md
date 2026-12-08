@@ -3,10 +3,11 @@ type: Practice
 title: 把其他工具按自己的格式读取的文件留在 bundle 之外
 description: 智能体的规则文件、指令文件，以及其他由工具按固定格式读取的 Markdown，应保持原样，放在所有 bundle 之外。一次试验中，我们给智能体的规则文件加上 OKF frontmatter 和 index 后，智能体每次都要加载的上下文从约 65 KB 涨到了约 90 KB。
 tags: [adoption, scope, agents]
+x-okfbp-nav-title: "留在 bundle 之外的文件"
 x-okfbp-evidence: anticipated
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/decide-what-stays-outside.md
-x-okfbp-source-sha256: "6f176482a8d26de012344785406a88c4292b1a7a02ec2b06c34987fe9f2c1c72"
+x-okfbp-source-sha256: "35a5d9ab061fe3b3e757666feac6683279eac5ce6215f2968ec43ccd82e7417f"
 ---
 
 # 把其他工具按自己的格式读取的文件留在 bundle 之外

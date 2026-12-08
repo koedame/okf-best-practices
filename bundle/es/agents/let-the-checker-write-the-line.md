@@ -3,10 +3,11 @@ type: Practice
 title: "Que el checker imprima la línea exacta que hay que añadir"
 description: "Los agentes que escribían páginas OKF olvidaban líneas del índice, usaban nombres de tipo fuera de nuestro vocabulario y escribían rutas relativas desde la base equivocada. Nuestro checker imprime él mismo la línea que falta, de modo que la corrección es una copia y no un juicio."
 tags: [agents, checks, index]
+x-okfbp-nav-title: "El checker imprime la línea a añadir"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/let-the-checker-write-the-line.md
-x-okfbp-source-sha256: "3e6808fcf8d9bef0fb7326683101333e07bea09f9d206815828f95c03d936332"
+x-okfbp-source-sha256: "517043cbbeb2fca8a3022705e2a7ea51fb91fe3fbef4be36c32a81b1e72fe12e"
 ---
 
 # Que el checker imprima la línea exacta que hay que añadir

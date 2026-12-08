@@ -3,6 +3,7 @@ type: Pitfall
 title: Changes without a fresh stamp turned the main branch red for 2 hours 39 minutes
 description: Two commits changed a configuration file without re-recording the hash on the pages that describe it, and every full test run failed for 2 hours 39 minutes; in bundles that no test checked, the same miss turned nothing red for days. Run the staleness check after rebasing, at the step that pushes to main, and stop only on lines about files this change touched.
 tags: [checks, ci, staleness, incident]
+x-okfbp-nav-title: "Unstamped changes broke main"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 ---

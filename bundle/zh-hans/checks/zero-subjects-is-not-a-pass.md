@@ -3,10 +3,11 @@ type: Pitfall
 title: 没有检查对象的规则报告零错误，这不等于通过
 description: "在 12 个小 bundle 中，我们自己的 12 条规则各自适用的文档都是 0 份，检查工具保持绿色 8 天，却什么也没有确认。报告每条规则检查了多少份文档，把“0/0”当作“未检查”。"
 tags: [checks, coverage, small-bundles]
+x-okfbp-nav-title: "零错误不等于通过"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/zero-subjects-is-not-a-pass.md
-x-okfbp-source-sha256: "679f63f980f858d73273bda742e3c6c14dc65f130e37c272b7523c8bfef369fd"
+x-okfbp-source-sha256: "7b9fbda10bd3b5f8944400deb27782aa4513ead70798296250db4f441abb8c57"
 ---
 
 # 没有检查对象的规则报告零错误，这不等于通过

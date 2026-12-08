@@ -3,9 +3,10 @@ type: Policy
 title: どのプラクティスにも 4 つのエビデンスレベルのどれかを付け、根拠より高いレベルは付けない
 description: このガイドのプラクティスと落とし穴には、frontmatter と冒頭の数行で、measured、experienced、anticipated、reasoned のどれかのラベルを付けています。根拠が 2 つのレベルの中間にあるときは、弱いほうを選びます。
 tags: [meta, evidence]
+x-okfbp-nav-title: "エビデンスレベル"
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/evidence-levels.md
-x-okfbp-source-sha256: "ec1ccce040dbcaf372f4cd743d45656abb2b668b9e807a081c4b01dfd9f6c8b3"
+x-okfbp-source-sha256: "3f6c31446602d92edc30d2636d31ca7a7789274f6ead75ee36bc64dad926dbf2"
 ---
 
 # どのプラクティスにも 4 つのエビデンスレベルのどれかを付け、根拠より高いレベルは付けない

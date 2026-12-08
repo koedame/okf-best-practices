@@ -3,10 +3,11 @@ type: Pitfall
 title: "Varios agentes en paralelo en una misma copia de trabajo compiten por las mismas huellas digitales"
 description: "Cuando varios agentes trabajan en la misma copia de trabajo, una huella digital guardada en el frontmatter se convierte en un estado compartido que cada cambio concurrente reescribe. En nuestros documentos de diseño poco detallados, el 59 % de los cambios solo reescribía huellas digitales. Conviene mantener las huellas digitales de revisión fuera de los documentos poco detallados y hacer que el checker detecte los números de archivo duplicados, que los escritores en paralelo sí llegaron a crear."
 tags: [agents, concurrency, fingerprints]
+x-okfbp-nav-title: "Agentes en paralelo en un bundle"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/parallel-agents-share-one-bundle.md
-x-okfbp-source-sha256: "77a764264674e47ce118a79b9144a7074e25cbebda480e6e1ea689a46b7ae042"
+x-okfbp-source-sha256: "af493c7bb67fddbbe96d11bd7fc5088f64bc753c909754f6598a25f76cf44b01"
 ---
 
 # Varios agentes en paralelo en una misma copia de trabajo compiten por las mismas huellas digitales

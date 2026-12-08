@@ -13,6 +13,15 @@ export const EVIDENCE = ['measured', 'experienced', 'anticipated', 'reasoned'];
 const EVIDENCE_REQUIRED_FOR = ['Practice', 'Pitfall'];
 const ROOT_KEYS = ['okf_version', 'title', 'description', 'license'];
 
+/**
+ * The longest a page name may be where the site lists pages by name (sidebar, breadcrumb, previous and next page), in characters.
+ * Japanese, Chinese and Korean characters are about twice as wide as Latin ones, so they get half the count.
+ * A title longer than this needs a shorter "x-okfbp-nav-title"; a nav title is never longer than this.
+ */
+export const NAV_TITLE_LIMITS = { en: 40, es: 40, ja: 20, 'zh-hans': 20, ko: 20 };
+const NAV_TITLE_KEY = 'x-okfbp-nav-title';
+const charCount = (text) => [...text.trim()].length;
+
 export const sha256 = (buffer) => createHash('sha256').update(buffer).digest('hex');
 
 /**
@@ -174,8 +183,29 @@ function checkConceptFrontmatter(lang, rel, data, add) {
   } else if (!EVIDENCE.includes(evidence)) {
     add('error', 'bad-evidence', path, `"x-okfbp-evidence: ${evidence}" is not valid; use one of ${EVIDENCE.join(', ')}.`);
   }
+  checkNavTitle(lang, path, data, add);
   if ('x-okfbp-okf-version' in data && !isFilled(data['x-okfbp-okf-version'])) {
     add('error', 'bad-okf-version', path, 'Write "x-okfbp-okf-version" as a quoted string such as "0.3"; an unquoted 0.3 is read as a number.');
+  }
+}
+
+function checkNavTitle(lang, path, data, add) {
+  const limit = NAV_TITLE_LIMITS[lang];
+  const title = data.title;
+  const nav = data[NAV_TITLE_KEY];
+  if (nav !== undefined && nav !== null && !isFilled(nav)) {
+    add('error', 'bad-nav-title', path, `"${NAV_TITLE_KEY}" must be a non-empty string; remove it if the title is short enough to stand alone.`);
+    return;
+  }
+  if (limit === undefined) {
+    add('error', 'nav-title-no-limit', path, `NAV_TITLE_LIMITS in tools/lib/check.js has no entry for "${lang}"; add the longest name length for this language.`);
+    return;
+  }
+  if (isFilled(nav) && charCount(nav) > limit) {
+    add('error', 'long-nav-title', path, `"${NAV_TITLE_KEY}" is ${charCount(nav)} characters; shorten it to ${limit} or fewer.`);
+  }
+  if (!isFilled(nav) && isFilled(title) && charCount(title) > limit) {
+    add('error', 'missing-nav-title', path, `The title is ${charCount(title)} characters, more than the ${limit} a sidebar entry can hold; add "${NAV_TITLE_KEY}" with a name of ${limit} characters or fewer.`);
   }
 }
 

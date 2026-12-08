@@ -3,9 +3,10 @@ type: Overview
 title: OKF 是由带 YAML frontmatter 的 Markdown 文件组成的目录
 description: OKF bundle 是由 Markdown 文件组成的目录树，frontmatter 中声明了非空 type 的文件就是概念。除此之外规范几乎没有别的要求，规范全文是规范仓库中的 SPEC.md。
 tags: [okf, specification, bundle]
+x-okfbp-nav-title: "什么是 OKF"
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-is-okf.md
-x-okfbp-source-sha256: "cf563f455b3aa62c6e46cf0c0b41888090953e92268e88c10bc207d0d296beba"
+x-okfbp-source-sha256: "25f07805a34e4af08fd6b10cbe712c2b846506aeb2740fd0c5aa7c269a2788c1"
 ---
 
 # OKF 是由带 YAML frontmatter 的 Markdown 文件组成的目录

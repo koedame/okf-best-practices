@@ -3,6 +3,7 @@ type: Pitfall
 title: About a quarter of our log said nothing changed
 description: About a quarter of the entries in our structural log recorded a fingerprint refresh with no change in content, and 20 lines sat above the first date heading, where no check looked. Version-control history had the same noise at a larger scale; in about 20 project bundles, 58% to 96% of commits were automatic tool updates.
 tags: [log, fingerprints, checks]
+x-okfbp-nav-title: "Log noise"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

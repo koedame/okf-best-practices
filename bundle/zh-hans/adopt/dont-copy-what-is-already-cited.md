@@ -3,10 +3,11 @@ type: Practice
 title: 原件还在时，指向按编号引用的记录，不要复制
 description: 新的 bundle 要用到留在原处的已有编号记录 (例如被引用超过 1,000 次的决策记录) 时，从外部指向它们。复制会让两样东西共用一个 ID。原件必须删除时，复制就是移动：有一个 bundle 移入了约 130 条记录，并在同一天删除了原件。
 tags: [adoption, identifiers, decision-records]
+x-okfbp-nav-title: "指向已引用记录，不复制"
 x-okfbp-evidence: anticipated
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/dont-copy-what-is-already-cited.md
-x-okfbp-source-sha256: "f81374734104c47539210cbe49c9790c9a2564d6a5f01fbd037c475cdc7c09c8"
+x-okfbp-source-sha256: "3b03ea24ddcd68d0e804cf0eb7f6c4c30b1572d9df418367f41424050bd67375"
 ---
 
 # 原件还在时，指向按编号引用的记录，不要复制

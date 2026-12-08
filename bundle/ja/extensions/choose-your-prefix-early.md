@@ -3,10 +3,11 @@ type: Pitfall
 title: 拡張キーのプレフィックスを変えると、すべてのページとすべてのツールを書き換えることになる
 description: 最初の拡張キーにリポジトリ名を付け、2 日後に組織名に変えたところ、17 ページとチェッカー、そのテストを書き換えることになりました。x-<producer>-<name> のプロデューサー名は、最初のページで使う前に一度で決めてください。
 tags: [extensions, frontmatter, naming]
+x-okfbp-nav-title: "拡張キーのプレフィックス"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/choose-your-prefix-early.md
-x-okfbp-source-sha256: "5a1de870e809e283bb20bc6fdf3ca3deebeb905691cfb363650f2110e594d899"
+x-okfbp-source-sha256: "b7b546a229689644c2040ff0747ed46704387c455c97b0e78ecf994003b93874"
 ---
 
 # 拡張キーのプレフィックスを変えると、すべてのページとすべてのツールを書き換えることになる

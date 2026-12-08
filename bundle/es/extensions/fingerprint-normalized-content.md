@@ -3,10 +3,11 @@ type: Practice
 title: Calcular la huella digital sobre el contenido normalizado, no sobre el archivo en bruto
 description: Construir la huella digital de una página a partir de type, title, description y un cuerpo normalizado, de modo que los espacios en blanco, los finales de línea, las ediciones de enlaces y las secciones generadas no cuenten como cambio. Un hash del archivo en bruto señala ediciones que no cambiaron ningún significado y hace que todas las páginas dependientes parezcan desactualizadas.
 tags: [extensions, fingerprints, staleness]
+x-okfbp-nav-title: "Huella digital del contenido normalizado"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/fingerprint-normalized-content.md
-x-okfbp-source-sha256: "0215c810a2545af687233ff4d5add3037fda5ce19a84cb6fe5d80ef5a491233c"
+x-okfbp-source-sha256: "f45a029ac29a47c8c541be701d1b2bf4d2a6605d966e87e6876407edb31c3246"
 ---
 
 # Calcular la huella digital sobre el contenido normalizado, no sobre el archivo en bruto

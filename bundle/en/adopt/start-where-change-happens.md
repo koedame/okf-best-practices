@@ -3,6 +3,7 @@ type: Practice
 title: In an existing codebase, document where change happens first, then cover the rest coarsely
 description: Add detailed documents where code is changing, cover the rest with coarse overviews whose drift is listed rather than flagged, and leave records that do not follow code out of the code-tracking bundle. Twelve small bundles that started from what there was to copy instead gained 0 detailed documents while their code moved.
 tags: [adoption, scope, traceability]
+x-okfbp-nav-title: "Start where change happens"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

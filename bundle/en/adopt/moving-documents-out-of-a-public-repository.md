@@ -3,6 +3,7 @@ type: Practice
 title: Move documents out of a public repository in two stages, then clean up what still points back
 description: Copy the documents into the private bundle as mirrors, delete them from the public repository, confirm no original changed in between, and only then make the bundle the source of truth. Expect leftovers, such as 147 of 160 source fields still pointing at deleted files with no check reporting them.
 tags: [adoption, migration, public-repositories]
+x-okfbp-nav-title: "Moving documents out of a public repo"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 ---

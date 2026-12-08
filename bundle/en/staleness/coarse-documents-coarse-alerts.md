@@ -3,6 +3,7 @@ type: Practice
 title: Coarse documents get informational drift notices, not warnings
 description: When we covered about 720 undocumented files with coarse module overviews, about 540 of them had changed about 2,100 times in the previous 30 days. A replay of the next two weeks showed that drift warnings would have asked about 7 in 10 tasks for a recheck, and only about 2% of those rechecks came with an edit to the overview, so drift on coarse documents is informational and only detailed design pages block.
 tags: [staleness, drift, granularity]
+x-okfbp-nav-title: "Coarse documents, coarse alerts"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

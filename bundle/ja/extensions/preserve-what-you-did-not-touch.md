@@ -3,10 +3,11 @@ type: Practice
 title: 変更していないバイトはすべてそのまま残し、実際のバンドルで確かめる
 description: frontmatter を書き換えるツールは、変えるつもりの行だけを変え、それ以外はバイト単位でそのまま残すべきです。実際の 4 つのバンドル（約 450 文書）で全キーの往復テストをしたところ、テスト用のフィクスチャでは見つからなかった不具合が 3 つ見つかりました。
 tags: [extensions, frontmatter, tools, testing]
+x-okfbp-nav-title: "未変更バイトの保持"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/preserve-what-you-did-not-touch.md
-x-okfbp-source-sha256: "fa933703a549289126d40364241e7195a85120b5de167e9110615bf814a6b1e7"
+x-okfbp-source-sha256: "d9c197b4e976f43dbdde339b556e3a32ec42449fd54bd7ae2258288e4467eaca"
 ---
 
 # 変更していないバイトはすべてそのまま残し、実際のバンドルで確かめる

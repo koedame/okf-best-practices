@@ -3,10 +3,11 @@ type: Practice
 title: "Ejecutar una comprobación solo donde la página y el archivo están estrechamente ligados"
 description: "Aplicada a todas las páginas, una comprobación de contenido desactualizado acertaba, según una muestra, en una de cada diez advertencias. Mantuvimos el mismo mecanismo, pero lo limitamos a 11 archivos de configuración y a las 17 páginas de diseño que los describen. Allí, alrededor de uno de cada tres sellos vino acompañado de una edición de la página, unas cinco veces la tasa sobre todas las páginas."
 tags: [checks, staleness, scope]
+x-okfbp-nav-title: "Acotar las comprobaciones"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/scope-checks-narrowly.md
-x-okfbp-source-sha256: "7a977a0384f23112b1c53536c9c913c92f29558635df419756f0bbee4a02e33e"
+x-okfbp-source-sha256: "12ef294e5a2aa82bd0403cae1557a3f0de4d29ede0398f3f1d4785f2cbb9e9ad"
 ---
 
 # Ejecutar una comprobación solo donde la página y el archivo están estrechamente ligados

@@ -3,6 +3,7 @@ type: Pitfall
 title: A checker that reports an error protects nothing until someone reads the result
 description: Our checker ran in about 20 project bundles and printed errors, but the tests, the issue job and the upgrade gate each looked elsewhere, so one error stood for about seven and a half days. For every bundle, name the path that reads its checker errors.
 tags: [checks, ci, coverage, process]
+x-okfbp-nav-title: "Someone must read the result"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

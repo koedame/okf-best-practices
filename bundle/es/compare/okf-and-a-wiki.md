@@ -3,10 +3,11 @@ type: Comparison
 title: "Una wiki es más fácil de editar; un bundle de OKF, más fácil de revisar y comprobar"
 description: Una wiki es más fácil de editar y de buscar para quien no usa git. Un bundle de OKF da diffs, revisión antes de que un cambio entre, comprobaciones en CI y páginas que un agente lee sin una API de wiki. Al enviar páginas del bundle a una wiki, hay que quitar el frontmatter y reescribir los enlaces que solo funcionan dentro de otro sistema.
 tags: [wiki, review, agents, comparison]
+x-okfbp-nav-title: "OKF y una wiki"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-a-wiki.md
-x-okfbp-source-sha256: "35e8d866eb6e925dc6358199360bb5b38ff2916f3c5357adba493fdc986d3ae4"
+x-okfbp-source-sha256: "589cb2130e28899e4bea213924ab6d2cadbf942b9268f82bdcc96f44c5dcf6bc"
 ---
 
 # Una wiki es más fácil de editar; un bundle de OKF, más fácil de revisar y comprobar

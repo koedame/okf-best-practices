@@ -3,10 +3,11 @@ type: Concept
 title: OKF 0.3 se puede usar antes de la 1.0, se empieza con un solo directorio y, si se abandona, deja Markdown corriente
 description: Las dudas que plantean los equipos antes de adoptar OKF, respondidas con lo que esta guía ya ha contado, como los cuatro cambios importantes de dos actualizaciones, que no obligaron a editar ninguna página que solo llevaba type, title y description. Cuando algo no lo hemos probado, como abandonar OKF, la página lo dice.
 tags: [adoption, costs, versions, evidence]
+x-okfbp-nav-title: "Dudas antes de adoptar OKF"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/concerns-before-adopting.md
-x-okfbp-source-sha256: "621047f71da728b96314be2a993cafa8c10dd67f003be4da97c7c07985673583"
+x-okfbp-source-sha256: "aa9a829541166e59e50e0670b39cb130565d642421b63efc96053aa651824593"
 ---
 
 # OKF 0.3 se puede usar antes de la 1.0, se empieza con un solo directorio y, si se abandona, deja Markdown corriente

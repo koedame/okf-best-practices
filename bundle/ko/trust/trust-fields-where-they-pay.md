@@ -3,10 +3,11 @@ type: Practice
 title: 원본을 따라 갱신해야 하는 페이지에만 신뢰 필드를 두세요
 description: 페이지 약 215개 모두에 sources와 콘텐츠 해시를 넣어 보았지만, 버전 이력으로 이미 찾은 것 말고는 새로 찾은 것이 없었고, 무작위로 뽑은 경고 40건 중 36건은 고칠 필요가 없었습니다. sources, generated, verified는 설계 페이지 17개로 된 번들 하나에만 두었습니다. 이 페이지들은 설정 파일 11개를 추적하며, 그중 한 파일이 바뀌었는데 페이지가 그대로이면 테스트가 실패합니다.
 tags: [trust, sources, staleness, measurement]
+x-okfbp-nav-title: "신뢰 필드를 둘 곳"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/trust-fields-where-they-pay.md
-x-okfbp-source-sha256: "f468e5641e689ff18f6d3e2c5aa798e83ce32f474f9a3b7bc9f615032439b4ee"
+x-okfbp-source-sha256: "cae2534fe3d002596de55944c5061eaaaaa6ae2a174dd50b1f0d8e3a826203fd"
 ---
 
 # 원본을 따라 갱신해야 하는 페이지에만 신뢰 필드를 두세요

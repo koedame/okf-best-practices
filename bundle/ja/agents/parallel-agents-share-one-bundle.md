@@ -3,10 +3,11 @@ type: Pitfall
 title: 1 つの作業コピーでエージェントを並行して動かすと、同じフィンガープリントを取り合う
 description: 複数のエージェントが同じチェックアウトで作業すると、frontmatter に保存したフィンガープリントは、並行する変更がそれぞれ書き換える共有の状態になります。粗い設計ドキュメントでは、変更の 59% がフィンガープリントだけの書き換えでした。粗いドキュメントには再確認用のフィンガープリントを持たせず、並行作業で実際に起きたファイル番号の重複はチェッカーで見つけるようにしてください。
 tags: [agents, concurrency, fingerprints]
+x-okfbp-nav-title: "並行エージェントとフィンガープリント"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/parallel-agents-share-one-bundle.md
-x-okfbp-source-sha256: "77a764264674e47ce118a79b9144a7074e25cbebda480e6e1ea689a46b7ae042"
+x-okfbp-source-sha256: "af493c7bb67fddbbe96d11bd7fc5088f64bc753c909754f6598a25f76cf44b01"
 ---
 
 # 1 つの作業コピーでエージェントを並行して動かすと、同じフィンガープリントを取り合う

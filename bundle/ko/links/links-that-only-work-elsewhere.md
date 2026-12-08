@@ -3,10 +3,11 @@ type: Pitfall
 title: 다른 시스템 안에서만 동작하는 링크는 번들 밖을 가리킵니다
 description: 위키나 이슈 트래커를 위해 쓴 /issues/42 같은 링크는 OKF에서 번들 루트 기준으로 해석되어 존재하지 않는 파일을 가리킵니다. 그런 참조는 일반 텍스트로 쓰거나 스킴이 있는 전체 URL로 쓰세요.
 tags: [links, paths, migration]
+x-okfbp-nav-title: "다른 시스템 안의 링크"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/links-that-only-work-elsewhere.md
-x-okfbp-source-sha256: "c353c2405ac46278390431cb39ee172a02cc6e4f702e7d34bd6bfa78ede33d8b"
+x-okfbp-source-sha256: "4177def53849362fc2314a3694e731d332ea5d7152037bc72fe958bb5972304a"
 ---
 
 # 다른 시스템 안에서만 동작하는 링크는 번들 밖을 가리킵니다

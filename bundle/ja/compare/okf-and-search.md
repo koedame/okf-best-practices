@@ -3,10 +3,11 @@ type: Comparison
 title: 検索で答えが見つかる質問では、OKF の構造は役に立たなかった
 description: 同じ LLM が同じドキュメントを 3 つの形で読んで 24 問に答えたところ、どの形でも 24 問中 23 問が正解でした。トークンを最も多く使ったのは OKF の形です。キーワード検索で答えが見つかるなら、OKF は別の理由で採用するか、採用しないでください。
 tags: [search, agents, measurement, comparison]
+x-okfbp-nav-title: "OKF と検索"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-search.md
-x-okfbp-source-sha256: "c4b8565e4cae73eaa385f71d46954dce6cbcce335334b7465ba08e81e5374945"
+x-okfbp-source-sha256: "ffb0d105395a99935d38949cd27eb7c2c6fc5813b9204c7ee70b114074bacfc4"
 ---
 
 # 検索で答えが見つかる質問では、OKF の構造は役に立たなかった

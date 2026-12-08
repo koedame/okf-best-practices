@@ -3,10 +3,11 @@ type: Pitfall
 title: 인덱스를 항상 로드되는 컨텍스트에 두지 마세요
 description: 에이전트가 호출마다 로드하는 파일은 매번 비용이 듭니다. 시험에서 그 파일들을 인덱스가 있는 OKF 형태로 바꾸자 합계가 약 65 KB에서 약 90 KB로 늘어 65 KB 한도를 넘었습니다. 그래서 이 파일들은 번들 밖에 두고 인덱스도 두지 않았습니다.
 tags: [index, agents, context]
+x-okfbp-nav-title: "항상 로드되는 인덱스"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/indexes-in-always-loaded-context.md
-x-okfbp-source-sha256: "6801027eef3ed24be2113403717785da439c77a5ad42fdf1193f949cf99bc790"
+x-okfbp-source-sha256: "190dd637880e721c58e2fa719e455c071c6694f6baf2660818e0beed1be122ef"
 ---
 
 # 인덱스를 항상 로드되는 컨텍스트에 두지 마세요

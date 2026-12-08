@@ -3,6 +3,7 @@ type: Pitfall
 title: Frontmatter-only commits hide stale pages
 description: A staleness detector that dates a page by its last commit treats the commit that added frontmatter as an edit, so pages with outdated body text drop out of its candidates. Replaying our history, the old dating would have dropped 36% of the candidates on the day we migrated. Date each page by the last commit that changed its body.
 tags: [frontmatter, staleness, migration]
+x-okfbp-nav-title: "Frontmatter-only commits hide staleness"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

@@ -3,10 +3,11 @@ type: Practice
 title: "ツールが比べる値は frontmatter に、読み手が判断に使う内容は本文に置く"
 description: "私たちのトレーサビリティのバンドルでは、文書の frontmatter は中央値で 17 行あり、種類による差は小さいので、frontmatter が本文より長くなるのは本文が短い所だけです。ツールが比べる値、たどる値、数える値は frontmatter に、理由と例は本文に置き、どの事実もコピーは 1 つにします。"
 tags: [frontmatter, extensions, tools]
+x-okfbp-nav-title: "frontmatter と本文の分担"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/what-moves-to-frontmatter-and-what-stays-in-the-body.md
-x-okfbp-source-sha256: "668477966c3abd6c70d6008c7a72c7144a32fcdfb5c6382b1947d6bb9238d4e0"
+x-okfbp-source-sha256: "00e73f51d6d6aea0f9541845402720fd0810226dfb21e27a9399ac1bb9973b23"
 ---
 
 # ツールが比べる値は frontmatter に、読み手が判断に使う内容は本文に置く

@@ -6,7 +6,7 @@ tags: [decisions, review, people, checks]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/write-down-what-you-did-not-verify.md
-x-okfbp-source-sha256: "08f3ecf80004446896f9854bd86ef81effc46006ca1ba5678d6d2e72f19d8dd9"
+x-okfbp-source-sha256: "a0d180676c60c7897da9ac4c15e02b5fa8612756cd2ba4850466539603e0b100"
 ---
 
 # 给每份决策记录加一节“没有验证的内容”

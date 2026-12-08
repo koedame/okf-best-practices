@@ -3,10 +3,11 @@ type: Pitfall
 title: 핑거프린트 방식 두 개가 같은 일을 하게 되었습니다
 description: 설계 페이지에는 설명하는 설정 파일의 해시가 들어 있었고, 약 사흘 뒤에 도입한 추적성 도구도 같은 목적으로 자체 코드 핑거프린트를 관리했습니다. 그 결과 "이 페이지는 오래되었다"고 알리는 방법이 두 가지가 되었고, 한 시간 안에 페이지 17개 중 16개를 도구로 옮겼습니다.
 tags: [staleness, fingerprints, extensions]
+x-okfbp-nav-title: "핑거프린트 방식의 통합"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/one-fingerprint-mechanism.md
-x-okfbp-source-sha256: "eaa21149df3b769447bee2625ce988fc742b8bb2be5aef03880c7d0cba442612"
+x-okfbp-source-sha256: "2af779ca5f81ccb2785067ec9c31a8b0434ca7c089e1e72eb4769c57b90b2e5b"
 ---
 
 # 핑거프린트 방식 두 개가 같은 일을 하게 되었습니다

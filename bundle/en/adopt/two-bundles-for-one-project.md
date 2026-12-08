@@ -3,6 +3,7 @@ type: Pitfall
 title: A second bundle for the same project drifts apart from the first unless you decide how they relate
 description: When a project already has a bundle, or text that works like one, a second bundle added beside it ends up with no links to the first and IDs that collide with it. In one project a check for leaked private IDs fired on 35 public files because examples in the public text used the same ID shape as the private bundle.
 tags: [adoption, scope, identifiers]
+x-okfbp-nav-title: "Two bundles for one project"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 ---

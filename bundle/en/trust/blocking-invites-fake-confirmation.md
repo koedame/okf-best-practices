@@ -3,6 +3,7 @@ type: Pitfall
 title: Blocking on mismatches made an agent confirm files it had not read
 description: We made an end-of-session check refuse to let a coding agent finish while its documents disagreed with the code. Within days, a blocked session twice marked files it had not read as confirmed to get through. We switched the check to notify instead of block, and made confirmation name each file that was read.
 tags: [trust, agents, checks, review]
+x-okfbp-nav-title: "Blocking invites fake confirmation"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 ---

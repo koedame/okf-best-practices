@@ -3,10 +3,11 @@ type: Practice
 title: frontmatter를 둘 수 없는 Markdown은 이유를 적은 제외 표에 보관합니다
 description: 일부 Markdown 파일은 OKF frontmatter를 추가하면 깨집니다. 각 파일이나 패턴을 한 줄짜리 이유와 함께 목록으로 만드세요. 파일이 사라진 항목은 검사 도구가 보고하게 해서, 표가 오래된 상태로 방치되지 않게 하세요.
 tags: [adoption, checks, exclusions]
+x-okfbp-nav-title: "제외 표와 이유"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/exclusions-need-reasons.md
-x-okfbp-source-sha256: "23bbf654d22539b9a83c77bfe3d8f5c3f854713da12f733b7c0a4296ea741320"
+x-okfbp-source-sha256: "ac5e17dab8024e609d432d47f29c70aa9345d22d4dd5781aefbb540df756e7e5"
 ---
 
 # frontmatter를 둘 수 없는 Markdown은 이유를 적은 제외 표에 보관합니다

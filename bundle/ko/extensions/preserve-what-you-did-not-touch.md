@@ -3,10 +3,11 @@ type: Practice
 title: 건드리지 않은 바이트는 모두 그대로 두고, 실제 번들로 증명하세요
 description: frontmatter를 다시 쓰는 도구는 바꾸려는 줄만 바꾸고 나머지는 바이트 단위로 그대로 두어야 합니다. 문서 약 450개로 된 실제 번들 네 개에서 모든 키를 왕복시켜 보니, 테스트 픽스처로는 잡지 못한 결함 세 가지가 나왔습니다.
 tags: [extensions, frontmatter, tools, testing]
+x-okfbp-nav-title: "건드리지 않은 바이트 보존"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/preserve-what-you-did-not-touch.md
-x-okfbp-source-sha256: "fa933703a549289126d40364241e7195a85120b5de167e9110615bf814a6b1e7"
+x-okfbp-source-sha256: "d9c197b4e976f43dbdde339b556e3a32ec42449fd54bd7ae2258288e4467eaca"
 ---
 
 # 건드리지 않은 바이트는 모두 그대로 두고, 실제 번들로 증명하세요

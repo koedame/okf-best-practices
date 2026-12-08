@@ -3,10 +3,11 @@ type: Comparison
 title: Wiki は編集しやすく、OKF のバンドルはレビューとチェックがしやすい
 description: git を使わない人にとっては、Wiki のほうが編集も検索もしやすいです。OKF のバンドルでは、差分、変更が入る前のレビュー、CI のチェックが使え、エージェントは Wiki の API なしでページを読めます。バンドルのページを Wiki に送るなら、frontmatter を取り除き、別のシステムの中でしか通じないリンクを書き直してください。
 tags: [wiki, review, agents, comparison]
+x-okfbp-nav-title: "OKF と Wiki"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-a-wiki.md
-x-okfbp-source-sha256: "35e8d866eb6e925dc6358199360bb5b38ff2916f3c5357adba493fdc986d3ae4"
+x-okfbp-source-sha256: "589cb2130e28899e4bea213924ab6d2cadbf942b9268f82bdcc96f44c5dcf6bc"
 ---
 
 # Wiki は編集しやすく、OKF のバンドルはレビューとチェックがしやすい

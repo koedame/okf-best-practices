@@ -3,10 +3,11 @@ type: Pitfall
 title: superseded_by는 리포지토리가 아니라 페이지 기준 상대 경로로 쓰세요
 description: superseded_by를 리포지토리 루트 기준 경로로 썼더니 OKF 도구가 페이지가 있는 디렉터리를 기준으로 해석해 후속 페이지를 찾지 못했습니다. 경로는 페이지 기준 상대 경로로 쓰거나, 맨 앞에 슬래시를 붙여 번들 루트 기준으로 쓰세요.
 tags: [links, lifecycle, paths]
+x-okfbp-nav-title: "superseded_by의 경로"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/superseded-by-needs-bundle-paths.md
-x-okfbp-source-sha256: "ab367a4bb2fd6e663df8996850e13558351c2b382b49b119b3cfe3cddd82185e"
+x-okfbp-source-sha256: "1cbdbe4c178e7cb79837fa2efb41b66a00c27a44eb9658aaa35ad7112de0a9aa"
 ---
 
 # superseded_by는 리포지토리가 아니라 페이지 기준 상대 경로로 쓰세요

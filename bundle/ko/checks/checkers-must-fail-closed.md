@@ -3,10 +3,11 @@ type: Practice
 title: 검사 도구가 실행되지 못했을 때 답은 "통과"가 아닙니다
 description: 검사 도구가 다른 도구나 설정 스위치, 읽지 못하는 파일에 의존한다면, 그중 어느 것이 실패해도 "보고할 것 없음"으로 넘기지 말고 병합을 멈춰야 합니다. 고장 난 상태에서 통과하는 검사 도구는, 아무것도 찾지 못한 검사 도구와 겉으로 구별되지 않습니다.
 tags: [checks, ci, reliability]
+x-okfbp-nav-title: "검사 도구는 닫힌 채 실패"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/checkers-must-fail-closed.md
-x-okfbp-source-sha256: "417fdbf12c7956fc984320cc6c2120f0570cf8dd89ba8af4e3c5e5b592d02f24"
+x-okfbp-source-sha256: "54372fc9f29f79150de8aa38a1f0923c1bd24d611b067c18a17770fad551c8a0"
 ---
 
 # 검사 도구가 실행되지 못했을 때 답은 "통과"가 아닙니다

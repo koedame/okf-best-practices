@@ -3,10 +3,11 @@ type: Practice
 title: 批量创建文档时，不要每建一个就重新加载 bundle
 description: 创建约 1,900 个文档花了约一小时，原因是工具每创建一个文档，就重新加载并解析一遍整个 bundle。改为把新文件加入已加载的内容、不重复解析没变的文本之后，耗时降到 20 秒。
 tags: [scale, performance, tooling, migration]
+x-okfbp-nav-title: "批量创建文档"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /scale/bulk-creation.md
-x-okfbp-source-sha256: "a9401b2dc67ff9ea0154e189d657f2a8dd5f1b9d9f86866dad49adb1bd2639df"
+x-okfbp-source-sha256: "800d71f6c67c8999c5419ae60f9ced655d96bd00ad54b63343f5897eacfe29fa"
 ---
 
 # 批量创建文档时，不要每建一个就重新加载 bundle

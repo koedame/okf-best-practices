@@ -3,6 +3,7 @@ type: Concept
 title: frontmatter만으로는 할 수 없었던 일
 description: "YAML frontmatter에서 풀려 했으나 본문이나 도구의 도움 없이는 풀지 못한 다섯 가지 문제입니다. 콘텐츠 해시, 타입이 있는 관계, YAML이 다른 타입으로 읽는 값, 파싱 비용, 손으로 쓴 스타일을 다룹니다. 각각에 대해 시도한 것, 부족했던 것, 더한 것을 적었습니다."
 tags: [frontmatter, yaml, limits, tooling]
+x-okfbp-nav-title: "frontmatter만으로는"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-yaml-alone-cannot-do.md

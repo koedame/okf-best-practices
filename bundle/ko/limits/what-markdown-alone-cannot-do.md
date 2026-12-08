@@ -3,10 +3,11 @@ type: Concept
 title: Markdown 본문만으로는 할 수 없었던 일
 description: "산문과 Markdown 구조만으로는 frontmatter나 검사 없이 풀지 못한 여섯 가지 문제입니다. 무엇이 있는지 아는 일, 변경을 막지 못하는 체크리스트, 타입 없는 링크, 빠짐없이 채워야 하는 표, 경로로 추측한 의존성, 어느 페이지에도 없는 상태를 다룹니다. 각각에 대해 시도한 것, 부족했던 것, 더한 것을 적었습니다."
 tags: [markdown, limits, checks]
+x-okfbp-nav-title: "Markdown 본문만으로는"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-markdown-alone-cannot-do.md
-x-okfbp-source-sha256: "f7bec11d279d3217d20e076ea57106417857eeae40481f6ec27224e0ec813005"
+x-okfbp-source-sha256: "579b678063b083d19c9d312626bbed282a94fbfaa839dbec0048051c93b2b4b0"
 ---
 
 # Markdown 본문만으로는 할 수 없었던 일

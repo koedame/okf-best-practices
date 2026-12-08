@@ -3,6 +3,7 @@ type: Pitfall
 title: Write superseded_by relative to the page, not to the repository
 description: We wrote superseded_by as paths from the repository root, so OKF tools resolved them from the page's own directory and could not find the successor. Write the path relative to the page, or from the bundle root with a leading slash.
 tags: [links, lifecycle, paths]
+x-okfbp-nav-title: "superseded_by paths"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

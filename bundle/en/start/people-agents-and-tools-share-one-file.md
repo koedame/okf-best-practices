@@ -3,6 +3,7 @@ type: Overview
 title: People, LLM agents and tools each get the work they do reliably, and all three read the same file
 description: The practices in this guide give tools the checks that have one right answer, give LLM agents the reading and drafting, and leave decisions and reviews to people. OKF makes that split workable because all three read the same Markdown file with YAML frontmatter.
 tags: [people, agents, checks, design]
+x-okfbp-nav-title: "People, agents, tools, one file"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 ---

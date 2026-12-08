@@ -3,10 +3,11 @@ type: Practice
 title: Escribir la línea del registro de cambios en el mismo cambio que altera la estructura
 description: Mantener log.md como una línea de prosa por cada cambio de estructura, bajo encabezados de fecha con la más reciente primero, y escribir la línea en el propio cambio; aun así, solo el 29 % de nuestras entradas quedó bajo el encabezado del día en que se escribió. Ninguno de los unos 20 bundles de proyecto que también contamos mantenía un registro de cambios.
 tags: [log, checks]
+x-okfbp-nav-title: "Registro de cambios en el mismo cambio"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/write-the-log-in-the-same-change.md
-x-okfbp-source-sha256: "d5ba739a4efd8adcb3ce8316fadbedcb2975ca19c1f667e864d81fe63716e414"
+x-okfbp-source-sha256: "5fbdb9121a3241096ea2ab354dba1d8cc7006c0a9328806d50047afd1b0865c8"
 ---
 
 # Escribir la línea del registro de cambios en el mismo cambio que altera la estructura

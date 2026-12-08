@@ -3,10 +3,11 @@ type: Practice
 title: "チェッカーが動かないときの答えは「合格」ではない"
 description: "チェッカーが別のツールや設定のスイッチ、ファイルの読み込みに頼っているなら、そのどれが失敗してもマージを止めます。「報告なし」として扱ってはいけません。壊れたまま合格を返すチェッカーは、何も見つけなかったチェッカーと見分けがつきません。"
 tags: [checks, ci, reliability]
+x-okfbp-nav-title: "動かないチェッカーの扱い"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/checkers-must-fail-closed.md
-x-okfbp-source-sha256: "417fdbf12c7956fc984320cc6c2120f0570cf8dd89ba8af4e3c5e5b592d02f24"
+x-okfbp-source-sha256: "54372fc9f29f79150de8aa38a1f0923c1bd24d611b067c18a17770fad551c8a0"
 ---
 
 # チェッカーが動かないときの答えは「合格」ではない

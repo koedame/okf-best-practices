@@ -3,10 +3,11 @@ type: Practice
 title: Migrar un directorio cada vez y, cuando no se pueda, comprobar lo que generó el script
 description: Las páginas se mueven por tandas en las que alguien lee cada una y escribe su descripción. Cuando un plazo obliga a una sola pasada con un script, conviene comprobar que cada línea de origen acabó en algún documento y contar con que fallen las partes que inventó el script, como ocurrió con unas 640 descripciones de plantilla y unos 840 enlaces rotos en un traslado de unos 1000 documentos.
 tags: [adoption, migration, descriptions]
+x-okfbp-nav-title: "Migrar un directorio cada vez"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/migrate-one-directory-at-a-time.md
-x-okfbp-source-sha256: "316b8401e88c4b62828e4ddc7bf0a732801b428a5b40bc0820a50e35dbe78e0c"
+x-okfbp-source-sha256: "ba822d016ad2aa47f780a84556cf170017740b238e9f635da6445b84017dfd87"
 ---
 
 # Migrar un directorio cada vez y, cuando no se pueda, comprobar lo que generó el script

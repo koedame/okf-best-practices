@@ -3,10 +3,11 @@ type: Practice
 title: 형식은 문서에 적은 규칙이 아니라 검사로 강제하기
 description: "\"새 페이지는 OKF여야 한다\" 같은 문서상의 규칙은 페이지를 추가하는 순간에는 읽히지 않습니다. 검사 도구를 테스트 스위트에서 돌리고, 변경이 main 브랜치에 들어가기 전에 한 번 더 돌리세요. 고쳐야 할 줄을 그대로 출력하게 하고, 문서는 검사에 걸린 사람이 찾아보는 곳으로 남겨 두세요."
 tags: [checks, ci, adoption]
+x-okfbp-nav-title: "문서가 아닌 검사로 강제"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/enforce-with-checks-not-prose.md
-x-okfbp-source-sha256: "e9e280fbc97c671fd2bf8649331a00dc7de68db20ded0b538eb013d0d55019a6"
+x-okfbp-source-sha256: "fc7b3f4c0d3f6639533974033181e669b9b1ab9c8a8ca6aaa2a232b15af40854"
 ---
 
 # 형식은 문서에 적은 규칙이 아니라 검사로 강제하기

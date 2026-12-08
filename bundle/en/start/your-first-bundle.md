@@ -3,6 +3,7 @@ type: Playbook
 title: A first bundle is one directory, a root index, and five rules from day one
 description: Start with one directory you already maintain. Add a root index.md with okf_version, give each page type, title and description after reading it, list every page in an index, and adopt five rules on the first day. The one rule we added late cost us a rewrite of 17 pages and code.
 tags: [getting-started, bundle, index]
+x-okfbp-nav-title: "Your first bundle"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 ---

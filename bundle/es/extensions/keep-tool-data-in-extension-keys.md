@@ -3,10 +3,11 @@ type: Practice
 title: Poner bajo claves x- todo lo que es propio de una herramienta
 description: Guardar los datos de una herramienta en claves x-<producer>- y usar las claves estándar solo para lo que significan en la especificación. Así cualquier consumidor de OKF puede leer las páginas, y ninguna versión futura de la especificación puede chocar con las claves propias.
 tags: [extensions, frontmatter, tools]
+x-okfbp-nav-title: "Datos de herramienta bajo claves x-"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/keep-tool-data-in-extension-keys.md
-x-okfbp-source-sha256: "8fc60fd0bf4f902aed2219f429c4c04366fc03a9210a9dec3957985e0a63b9c9"
+x-okfbp-source-sha256: "74da101f0e4365f183ec7b400ac070622cbdb038427f1e6a6d181d6f1faab897"
 ---
 
 # Poner bajo claves x- todo lo que es propio de una herramienta

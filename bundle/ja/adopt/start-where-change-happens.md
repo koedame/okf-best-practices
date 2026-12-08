@@ -3,10 +3,11 @@ type: Practice
 title: "既存のコードベースでは、コードが変わっている所から文書化し、残りは粗い概要でカバーする"
 description: "詳細な文書はコードが変わっている所にだけ足し、残りは、ずれを警告せず一覧にするだけの粗い概要でカバーします。コードに追随しない記録は、コードを追跡するバンドルから外します。代わりにコピーできるものから始めた 12 の小さなバンドルでは、コードが変わっていくあいだに詳細な文書が 1 つも増えませんでした。"
 tags: [adoption, scope, traceability]
+x-okfbp-nav-title: "変更の多い所から文書化"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/start-where-change-happens.md
-x-okfbp-source-sha256: "10c273f7046f4748cc6351110a8e0a6e0ae838bc462a732b4b516929e55427c9"
+x-okfbp-source-sha256: "2b201696646ddcba03f06fbdcacb239074debb6c580abbcd9dc594776b1a613d"
 ---
 
 # 既存のコードベースでは、コードが変わっている所から文書化し、残りは粗い概要でカバーする

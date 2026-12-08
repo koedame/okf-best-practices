@@ -3,6 +3,7 @@ type: Pitfall
 title: A staleness warning that is right one time in ten must not block
 description: Only 4 of 40 sampled staleness warnings pointed at a page that had become wrong or incomplete. We stopped blocking commits on them and send them to a weekly judgement that reads at most 20 pages.
 tags: [staleness, precision, checks]
+x-okfbp-nav-title: "Low precision means no blocking"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

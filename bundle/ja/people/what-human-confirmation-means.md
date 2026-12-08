@@ -3,10 +3,11 @@ type: Practice
 title: 人による確認を記録するのは、その人がそのドキュメントを確認したときだけにする
 description: "`human:` の検証があるとコンセプトは「人がレビュー済み」に上がりますが、この行はどのツールでも書けます。書くのは、名前を記した本人がそのセッションでそのドキュメントを見たときだけにします。それ以外は、チーム名 1 つや、作業したツールとモデルなど、人ではない名前で署名し、「機械が確認」のままでよしとします。"
 tags: [trust, verification, people, agents]
+x-okfbp-nav-title: "人による確認の意味"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/what-human-confirmation-means.md
-x-okfbp-source-sha256: "da961a28eb5d2302e8a5f5eba01b6835eb6938d5f08d0b98acb1b3472f5231ae"
+x-okfbp-source-sha256: "40945046d27bffbc5957847730a04d3eedbb01e9047bfc73c78094abc79c9c5a"
 ---
 
 # 人による確認を記録するのは、その人がそのドキュメントを確認したときだけにする

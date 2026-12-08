@@ -3,6 +3,7 @@ type: Concept
 title: OKF 0.3 is usable before 1.0, starts in one directory, and leaves plain Markdown behind if you stop
 description: The worries teams raise before adopting OKF, answered with what this guide has already counted, such as four breaking changes in two upgrades that needed no edit to pages carrying only type, title and description. Where we have not tried something, such as leaving OKF, the page says so.
 tags: [adoption, costs, versions, evidence]
+x-okfbp-nav-title: "Concerns before adopting"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 ---

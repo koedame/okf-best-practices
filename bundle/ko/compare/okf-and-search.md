@@ -3,10 +3,11 @@ type: Comparison
 title: 검색으로 이미 답을 찾을 수 있는 질문에는 OKF 구조가 도움이 되지 않았습니다
 description: "같은 LLM이 같은 문서를 세 가지 형태로 보고 질문 24개에 답했을 때, 모든 형태에서 24개 중 23개를 맞혔고 토큰은 OKF 형태가 가장 많이 썼습니다. 키워드 검색으로 답을 찾을 수 있다면, OKF는 다른 이유가 있을 때 도입하고, 없으면 도입하지 마세요."
 tags: [search, agents, measurement, comparison]
+x-okfbp-nav-title: "OKF와 검색"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-search.md
-x-okfbp-source-sha256: "c4b8565e4cae73eaa385f71d46954dce6cbcce335334b7465ba08e81e5374945"
+x-okfbp-source-sha256: "ffb0d105395a99935d38949cd27eb7c2c6fc5813b9204c7ee70b114074bacfc4"
 ---
 
 # 검색으로 이미 답을 찾을 수 있는 질문에는 OKF 구조가 도움이 되지 않았습니다

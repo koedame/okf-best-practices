@@ -6,7 +6,7 @@ tags: [versions, tools, ecosystem]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/tools-lag-the-spec.md
-x-okfbp-source-sha256: "8962394906e5690919662e68bb8464614f4f3280d632bc310fce7d0589dad277"
+x-okfbp-source-sha256: "c7cee1cbf6cb152ba9bf6348947222686ad4a68be43a536208a4196772ebab3e"
 ---
 
 # 大多数 OKF 工具落后于当前规范版本

@@ -3,10 +3,11 @@ type: Practice
 title: Mientras los originales sigan en su sitio, apuntar a los registros citados por número en lugar de copiarlos
 description: Cuando un bundle nuevo necesita registros numerados que ya existen y que se quedan donde están, como registros de decisión citados más de 1000 veces, conviene referirse a ellos desde fuera. Una copia crea dos cosas con un mismo ID. Cuando hay que borrar los originales, copiar equivale a mover, y un bundle movió unos 130 registros y borró los originales el mismo día.
 tags: [adoption, identifiers, decision-records]
+x-okfbp-nav-title: "Apuntar a los registros citados"
 x-okfbp-evidence: anticipated
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/dont-copy-what-is-already-cited.md
-x-okfbp-source-sha256: "f81374734104c47539210cbe49c9790c9a2564d6a5f01fbd037c475cdc7c09c8"
+x-okfbp-source-sha256: "3b03ea24ddcd68d0e804cf0eb7f6c4c30b1572d9df418367f41424050bd67375"
 ---
 
 # Mientras los originales sigan en su sitio, apuntar a los registros citados por número en lugar de copiarlos

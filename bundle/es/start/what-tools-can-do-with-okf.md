@@ -3,10 +3,11 @@ type: Concept
 title: Con los tipos, el frontmatter y las claves x- de OKF, una herramienta de trazabilidad comprueba, rastrea y vuelve a revisar documentos
 description: Nuestra herramienta de trazabilidad guarda los tipos de documento, las relaciones con tipo y las huellas digitales en el frontmatter de OKF y en claves x-, y con ellos comprueba cada tipo de documento y pide nuevas revisiones; en una reproducción pidió 305 de las 305 revisiones necesarias. Los tipos de relación, las comprobaciones y las reglas de contenido desactualizado son de la propia herramienta.
 tags: [adoption, traceability, tools, extensions]
+x-okfbp-nav-title: "Qué pueden hacer las herramientas"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-tools-can-do-with-okf.md
-x-okfbp-source-sha256: "06f0a42312e37fe0c9b5db27877b7c59111bf081e65f8aec078e54443d76a267"
+x-okfbp-source-sha256: "50258cddd691155374d27ea38bbf3a46ec602f97eeab290042c709c02087e87c"
 ---
 
 # Con los tipos, el frontmatter y las claves x- de OKF, una herramienta de trazabilidad comprueba, rastrea y vuelve a revisar documentos

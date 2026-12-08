@@ -3,10 +3,11 @@ type: Practice
 title: 実機でのテストは、準備・実行・判定をそれぞれ誰がしたかを記録する
 description: "実機のデバイスを扱うプロジェクトで、12 件のテスト結果はすべてエージェントが判定していました。人が物理的な作業をした 2 件も同じです。そのため、15 件の要件のうち人がエンドツーエンドで確かめたものは 0 件でした。準備・操作・判定を分けて記録し、失敗した実行は置き換えた実行の隣に残し、試していない項目はスキップとして書きます。"
 tags: [trust, testing, hardware, agents]
+x-okfbp-nav-title: "実機テストの判定者の記録"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/record-who-judged-a-physical-test.md
-x-okfbp-source-sha256: "0154073d588811f272bfac0aa11ed04c7329a25124a34b5db4945aad551fe77c"
+x-okfbp-source-sha256: "19ee88a18b225dee03f2a6f4f4fca27877d002c7b252a1b26330035377c94b0a"
 ---
 
 # 実機でのテストは、準備・実行・判定をそれぞれ誰がしたかを記録する

@@ -3,6 +3,7 @@ type: Practice
 title: Keep file names and locations when you migrate
 description: A concept's ID is its path, and other files already point at your pages by path. Migrate by adding frontmatter and an index line, not by moving or renaming files.
 tags: [adoption, migration, paths]
+x-okfbp-nav-title: "Stable file names and paths"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

@@ -3,10 +3,11 @@ type: Practice
 title: Cuando se sustituye una decisión, conservar el registro antiguo y marcarlo
 description: Eliminar o reescribir un registro de decisión antiguo hace perder el razonamiento que estaba vigente. Conservarlo, poner status en deprecated con superseded_by cuando se sustituye el registro entero, e indicar en una línea qué partes siguen vigentes cuando solo se sustituyen algunas.
 tags: [decisions, status, lifecycle, people]
+x-okfbp-nav-title: "Sustituir sin borrar"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/supersede-dont-delete.md
-x-okfbp-source-sha256: "4df1e6d1473749643374084c84ab414120431dab6325e9fbe6f28eed161e4bad"
+x-okfbp-source-sha256: "9802b00da772e324fe5e4ea1a4948486fbaab3351f499db0d6bf345ad70b3c04"
 ---
 
 # Cuando se sustituye una decisión, conservar el registro antiguo y marcarlo

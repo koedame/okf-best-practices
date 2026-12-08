@@ -3,10 +3,11 @@ type: Pitfall
 title: "变更没有重新 stamp，主分支报红了 2 小时 39 分钟"
 description: "有两次提交改了一个配置文件，却没有在描述它的页面上重新记录哈希，之后 2 小时 39 分钟里，每次完整测试运行都失败。在没有任何测试检查的 bundle 里，同样的疏漏一连几天都没有引起任何报红。过时检查应当放在变基之后、推送到主分支的那一步，并且只在报告的行涉及本次变更改动的文件时才停下。"
 tags: [checks, ci, staleness, incident]
+x-okfbp-nav-title: "未 stamp 的变更与主分支"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/unstamped-changes-break-main.md
-x-okfbp-source-sha256: "00fcb70c62e3696b599eb8660937f81ec3df754021353ba01970bf1f79e7dc26"
+x-okfbp-source-sha256: "a7ae252bf689a41a15678686703d3837959f82065b4ae276d9526fb8c75f6d04"
 ---
 
 # 变更没有重新 stamp，主分支报红了 2 小时 39 分钟

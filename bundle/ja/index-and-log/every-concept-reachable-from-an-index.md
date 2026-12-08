@@ -3,10 +3,11 @@ type: Practice
 title: すべてのコンセプトがインデックスからたどれることをチェックし、足りない行を出力する
 description: 仕様はインデックスを必須にしていませんが、どのインデックスからもリンクされていないページは読み手に見つかりません。ルートのインデックスからたどれることをチェックし、足すべき行と足す先のインデックスファイルをチェックがそのまま出力するようにします。
 tags: [index, checks, agents]
+x-okfbp-nav-title: "コンセプトへの到達性チェック"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/every-concept-reachable-from-an-index.md
-x-okfbp-source-sha256: "1192b8c5ed849a3d86253e557fd009dcdf48c5b567a66334f9a47abc5d574883"
+x-okfbp-source-sha256: "a0f68b25240e7262b176656461ec9ccec379f16a290f5439508f8bbe59def66a"
 ---
 
 # すべてのコンセプトがインデックスからたどれることをチェックし、足りない行を出力する

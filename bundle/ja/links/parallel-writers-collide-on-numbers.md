@@ -3,10 +3,11 @@ type: Pitfall
 title: 並行して書くと、2 つのファイルに同じ連番が付く
 description: 複数の書き手がそれぞれディレクトリの一覧を見て次の空き番号を取ると、ファイル名が違うのに番号が同じレコードが 2 つでき、OKF のバリデーターはどれもこれに気づきません。自前のチェッカーで、番号が重複したら失敗させ、該当するファイルをすべて挙げるようにします。
 tags: [links, naming, agents, checks]
+x-okfbp-nav-title: "並行書き込みと連番の衝突"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/parallel-writers-collide-on-numbers.md
-x-okfbp-source-sha256: "818e50869a8a5784a365b31acc1066ff07e3eb084fff1cc6b44bad31809f4175"
+x-okfbp-source-sha256: "98ddc34dd1423c5e98d7b77bd79fab4e3389935e4df263d4839722b05817707e"
 ---
 
 # 並行して書くと、2 つのファイルに同じ連番が付く

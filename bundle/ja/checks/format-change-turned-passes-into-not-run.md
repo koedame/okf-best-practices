@@ -3,10 +3,11 @@ type: Pitfall
 title: "テストランナーの変更で、通っていたテストが 4 日間「未実行」になった"
 description: "コードのリポジトリがテストランナーを切り替えると、CI のログを読むスクリプトが結果を読めなくなり、テストは通り続けていたのに、結果のないテスト設計が 33 件から 329 件に増えました。取り込みで 1 行も読めなかったとき、または前回よりずっと少ないときは、取り込みを失敗させます。"
 tags: [checks, ci, evidence, tests]
+x-okfbp-nav-title: "テストランナー変更と未実行"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/format-change-turned-passes-into-not-run.md
-x-okfbp-source-sha256: "be4380db1e35b3c2a8cb43633340f5f4e1b9d0d9a015728540d3e2722ccd5ee6"
+x-okfbp-source-sha256: "b291e620c8b22d549838723bdb9f186ca2e5d18d8fd868bc10627ddb4d909da6"
 ---
 
 # テストランナーの変更で、通っていたテストが 4 日間「未実行」になった

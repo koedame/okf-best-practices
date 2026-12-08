@@ -3,10 +3,11 @@ type: Pitfall
 title: 느린 이유는 파일 읽기가 아니라 다시 계산하는 것이었습니다
 description: "문서 약 1,300개로 된 번들에서, 느린 린트 실행 시간 가운데 파일을 모두 읽는 데 든 시간은 약 1%였습니다. 나머지는 호출할 때마다 결과를 다시 계산하는 데 들었습니다. 번들을 데이터베이스로 옮기거나 도구를 다시 작성하기 전에, 결과를 캐시하고 스캔 범위를 좁히세요."
 tags: [scale, performance, tooling]
+x-okfbp-nav-title: "느린 이유는 재계산"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /scale/recomputation-not-reading.md
-x-okfbp-source-sha256: "fdc5283e89ae4a0f4fd4f3cd1c3663a4b7315f07fed6fbee39a3a9a7a4e44ecf"
+x-okfbp-source-sha256: "009efd6fe63153cb84bcd1d555405e4254305676a4b6a40950084f8ace1c4fd5"
 ---
 
 # 느린 이유는 파일 읽기가 아니라 다시 계산하는 것이었습니다

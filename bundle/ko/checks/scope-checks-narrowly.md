@@ -3,10 +3,11 @@ type: Practice
 title: 검사는 페이지와 파일이 긴밀하게 연결된 범위에서만 돌리기
 description: 오래된 페이지 검사를 모든 페이지에 돌리고 경고를 표본으로 확인해 보니, 맞는 경고는 열 건 중 한 건이었습니다. 검사 방식은 그대로 두고, 대상만 설정 파일 11개와 그 파일을 설명하는 설계 페이지 17개로 좁혔습니다. 이 범위에서는 스탬프 약 세 번에 한 번꼴로 페이지 수정이 함께 있었고, 이는 모든 페이지를 대상으로 했을 때의 약 다섯 배입니다.
 tags: [checks, staleness, scope]
+x-okfbp-nav-title: "검사 범위 좁히기"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/scope-checks-narrowly.md
-x-okfbp-source-sha256: "7a977a0384f23112b1c53536c9c913c92f29558635df419756f0bbee4a02e33e"
+x-okfbp-source-sha256: "12ef294e5a2aa82bd0403cae1557a3f0de4d29ede0398f3f1d4785f2cbb9e9ad"
 ---
 
 # 검사는 페이지와 파일이 긴밀하게 연결된 범위에서만 돌리기

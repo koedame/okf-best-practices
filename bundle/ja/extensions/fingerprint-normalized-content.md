@@ -3,10 +3,11 @@ type: Practice
 title: 生のファイルではなく、正規化した内容のフィンガープリントを取る
 description: ページのフィンガープリントを type・title・description と正規化した本文から作れば、空白・改行コード・リンクの編集・生成されたセクションは変更として扱われません。生のファイルのハッシュでは、意味の変わらない編集まで検出され、下流のページがすべて陳腐化したように見えてしまいます。
 tags: [extensions, fingerprints, staleness]
+x-okfbp-nav-title: "正規化内容のフィンガープリント"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/fingerprint-normalized-content.md
-x-okfbp-source-sha256: "0215c810a2545af687233ff4d5add3037fda5ce19a84cb6fe5d80ef5a491233c"
+x-okfbp-source-sha256: "f45a029ac29a47c8c541be701d1b2bf4d2a6605d966e87e6876407edb31c3246"
 ---
 
 # 生のファイルではなく、正規化した内容のフィンガープリントを取る

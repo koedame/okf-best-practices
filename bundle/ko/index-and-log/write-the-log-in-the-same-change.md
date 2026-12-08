@@ -3,10 +3,11 @@ type: Practice
 title: 구조를 바꾸는 변경에서 로그 줄을 함께 쓰세요
 description: log.md에는 구조 변경 하나당 산문 한 줄을 날짜 제목 아래에 최신순으로 적고, 그 줄은 해당 변경 안에서 함께 씁니다. 그래도 항목 가운데 쓴 날의 제목 아래에 들어간 것은 29%뿐이었습니다. 함께 집계한 프로젝트 번들 약 20개는 모두 로그를 두지 않았습니다.
 tags: [log, checks]
+x-okfbp-nav-title: "같은 변경에 로그 쓰기"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/write-the-log-in-the-same-change.md
-x-okfbp-source-sha256: "d5ba739a4efd8adcb3ce8316fadbedcb2975ca19c1f667e864d81fe63716e414"
+x-okfbp-source-sha256: "5fbdb9121a3241096ea2ab354dba1d8cc7006c0a9328806d50047afd1b0865c8"
 ---
 
 # 구조를 바꾸는 변경에서 로그 줄을 함께 쓰세요

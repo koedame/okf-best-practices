@@ -3,10 +3,11 @@ type: Practice
 title: "Cuando un checker no puede ejecutarse, la respuesta no es «correcto»"
 description: "Si un checker depende de otra herramienta, de un interruptor de configuración o de un archivo que no puede leer, cada uno de esos fallos debe detener la integración y no contar como «nada que informar». Un checker que pasa cuando está roto se ve exactamente igual que uno que no encontró nada."
 tags: [checks, ci, reliability]
+x-okfbp-nav-title: "Checkers que fallan en cerrado"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/checkers-must-fail-closed.md
-x-okfbp-source-sha256: "417fdbf12c7956fc984320cc6c2120f0570cf8dd89ba8af4e3c5e5b592d02f24"
+x-okfbp-source-sha256: "54372fc9f29f79150de8aa38a1f0923c1bd24d611b067c18a17770fad551c8a0"
 ---
 
 # Cuando un checker no puede ejecutarse, la respuesta no es «correcto»

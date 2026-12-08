@@ -3,10 +3,11 @@ type: Pitfall
 title: 대부분의 OKF 도구는 최신 명세 버전을 따라오지 못합니다
 description: v0.3에서 초안 표시가 빠지고 약 열흘 뒤에 OKF 도구 약 40개를 조사했더니, 유효성 검사 도구, 서버, 라이브러리 대부분이 아직 v0.2 기준이었습니다. 번들에 도구를 쓰기 전에, 그 도구가 어느 버전을 읽고 쓰는지 확인하세요.
 tags: [versions, tools, ecosystem]
+x-okfbp-nav-title: "명세를 못 따라오는 도구"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/tools-lag-the-spec.md
-x-okfbp-source-sha256: "8962394906e5690919662e68bb8464614f4f3280d632bc310fce7d0589dad277"
+x-okfbp-source-sha256: "c7cee1cbf6cb152ba9bf6348947222686ad4a68be43a536208a4196772ebab3e"
 ---
 
 # 대부분의 OKF 도구는 최신 명세 버전을 따라오지 못합니다

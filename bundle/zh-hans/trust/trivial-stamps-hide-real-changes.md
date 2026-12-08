@@ -3,10 +3,11 @@ type: Pitfall
 title: 真实变更用了 trivial stamp，信任层级和常规检查就都看不到它
 description: OKF 允许无实质意义的编辑不更新 generated.at，我们的工具更进一步：trivial stamp 之后，下游链接仍保持已确认。如果改变含义的编辑也用了 trivial stamp，旧的人工评审会继续有效，下游也不会被要求重新检查；只有那次变更的 diff 报告还能看到它。只有读者依赖的内容完全没变时才能用它，并且要审计用它记录过的页面。
 tags: [trust, review, traceability]
+x-okfbp-nav-title: "trivial stamp 隐藏真实变更"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/trivial-stamps-hide-real-changes.md
-x-okfbp-source-sha256: "f4b134cfe4ee00407dc0039228edbebcd65e2c90e85f172ec929036462203dc3"
+x-okfbp-source-sha256: "6730026d631b504f7ff5dc9f04e76e952a8a3330b8e10e475ca3b901ad347435"
 ---
 
 # 真实变更用了 trivial stamp，信任层级和常规检查就都看不到它

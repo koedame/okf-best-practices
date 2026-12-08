@@ -3,10 +3,11 @@ type: Pitfall
 title: "Dar forma OKF a los documentos no aumentó la exactitud de las respuestas de un agente"
 description: "Con 24 preguntas sobre hechos y tres condiciones de prueba, el mismo agente LLM acertó 23 en todas, y la condición con forma OKF fue la que más tokens usó. Conviene adoptar OKF por tener una forma coherente y un índice legible, no para que las respuestas sean más correctas en preguntas que la búsqueda ya resuelve."
 tags: [agents, accuracy, measurement]
+x-okfbp-nav-title: "La estructura no mejoró la exactitud"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/structure-did-not-raise-accuracy.md
-x-okfbp-source-sha256: "9ce84024ac19058aa689060ec47df69173bf4558c463abb6cb31a1cc150a5908"
+x-okfbp-source-sha256: "77ce45c46ea6e4d4a8fd0dc7d01d6a5c103f05857387246497a8bb41fcff1af7"
 ---
 
 # Dar forma OKF a los documentos no aumentó la exactitud de las respuestas de un agente

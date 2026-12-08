@@ -3,9 +3,10 @@ type: Policy
 title: Cada práctica indica uno de cuatro niveles de evidencia, y ninguna página afirma más de lo que tiene
 description: Cada práctica y cada trampa de esta guía lleva uno de cuatro niveles de evidencia, medido, vivido, previsto o razonado, en su frontmatter y en sus primeras líneas. Cuando el material queda entre dos niveles, la página toma el más bajo.
 tags: [meta, evidence]
+x-okfbp-nav-title: "Niveles de evidencia"
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/evidence-levels.md
-x-okfbp-source-sha256: "ec1ccce040dbcaf372f4cd743d45656abb2b668b9e807a081c4b01dfd9f6c8b3"
+x-okfbp-source-sha256: "3f6c31446602d92edc30d2636d31ca7a7789274f6ead75ee36bc64dad926dbf2"
 ---
 
 # Cada práctica indica uno de cuatro niveles de evidencia, y ninguna página afirma más de lo que tiene

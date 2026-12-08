@@ -3,6 +3,7 @@ type: Comparison
 title: A wiki is easier to edit, an OKF bundle easier to review and check
 description: A wiki is easier to edit and search for people who do not use git. An OKF bundle gives you diffs, review before a change lands, checks in CI, and pages an agent reads without a wiki API. If you send bundle pages to a wiki, strip the frontmatter and rewrite links that only work inside another system.
 tags: [wiki, review, agents, comparison]
+x-okfbp-nav-title: "OKF and a wiki"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 ---

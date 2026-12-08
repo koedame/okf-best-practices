@@ -3,10 +3,11 @@ type: Practice
 title: Conservar cada byte que no se tocó, y demostrarlo con bundles reales
 description: Una herramienta que reescribe frontmatter debería cambiar solo las líneas que pretende cambiar y conservar el resto byte a byte. Una prueba de ida y vuelta con todas las claves de cuatro bundles reales, unos 450 documentos, encontró tres defectos que nuestros fixtures de prueba no habían detectado.
 tags: [extensions, frontmatter, tools, testing]
+x-okfbp-nav-title: "Conservar lo que no se tocó"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/preserve-what-you-did-not-touch.md
-x-okfbp-source-sha256: "fa933703a549289126d40364241e7195a85120b5de167e9110615bf814a6b1e7"
+x-okfbp-source-sha256: "d9c197b4e976f43dbdde339b556e3a32ec42449fd54bd7ae2258288e4467eaca"
 ---
 
 # Conservar cada byte que no se tocó, y demostrarlo con bundles reales

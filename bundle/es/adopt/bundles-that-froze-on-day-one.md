@@ -3,10 +3,11 @@ type: Pitfall
 title: Los bundles llenados con lo que había para copiar se congelaron el día en que se crearon
 description: Doce bundles pequeños se escribieron de una vez a partir de incidencias y páginas de wiki y después se detuvieron. En seis de ellos, los 41 documentos se crearon en 11 horas y no se añadió ninguno en los 7,5 días siguientes, mientras su código seguía avanzando y algunos documentos se quedaban atrás.
 tags: [adoption, migration, staleness]
+x-okfbp-nav-title: "Bundles congelados desde el primer día"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/bundles-that-froze-on-day-one.md
-x-okfbp-source-sha256: "946008e678cccc34083498b149f15091a890ef7082a76ff81ded66ea92d0dd31"
+x-okfbp-source-sha256: "265516588d22aa6399a119dd94c6b0d6c4997f1ef03de9cd948435c23bd1f468"
 ---
 
 # Los bundles llenados con lo que había para copiar se congelaron el día en que se crearon

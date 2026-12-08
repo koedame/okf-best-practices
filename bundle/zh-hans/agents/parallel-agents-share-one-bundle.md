@@ -3,10 +3,11 @@ type: Pitfall
 title: "多个智能体并行使用同一份工作副本时，会争抢同一批指纹"
 description: "多个智能体在同一份工作副本里工作时，存放在 frontmatter 里的指纹就成了共享状态，每次并发变更都会重写它。在我们的粗粒度设计文档上，59% 的变更只重写了指纹。不要给粗粒度文档加复查指纹，并让检查工具找出重复的文件编号，并行写入者确实造成过这个问题。"
 tags: [agents, concurrency, fingerprints]
+x-okfbp-nav-title: "并行智能体共用 bundle"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/parallel-agents-share-one-bundle.md
-x-okfbp-source-sha256: "77a764264674e47ce118a79b9144a7074e25cbebda480e6e1ea689a46b7ae042"
+x-okfbp-source-sha256: "af493c7bb67fddbbe96d11bd7fc5088f64bc753c909754f6598a25f76cf44b01"
 ---
 
 # 多个智能体并行使用同一份工作副本时，会争抢同一批指纹

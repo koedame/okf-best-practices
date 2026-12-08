@@ -3,10 +3,11 @@ type: Practice
 title: type만이 아니라 title과 description도 필수로 합니다
 description: 명세가 필수로 정한 키는 type뿐이지만, 인덱스의 각 줄은 title과 description으로 만듭니다. 직접 만드는 번들에서는 세 키를 모두 필수로 하고, 키가 빠진 페이지는 거부하세요. 거부 메시지는 실패한 원인마다 다르게 쓰세요.
 tags: [frontmatter, index, checks]
+x-okfbp-nav-title: "필수 키 세 가지"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/require-three-keys.md
-x-okfbp-source-sha256: "5241477ac3ef07a477eb103caa5fa778822105eb7ecafd4aae6d3a7a31c4d609"
+x-okfbp-source-sha256: "1bcc2dba7ee5665bf475d15a368587ed04dff19c3f0140ee35f591f9683a4c15"
 ---
 
 # type만이 아니라 title과 description도 필수로 합니다

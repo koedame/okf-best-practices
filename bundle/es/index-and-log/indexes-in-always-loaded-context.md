@@ -3,10 +3,11 @@ type: Pitfall
 title: Mantener los índices fuera del contexto que se carga siempre
 description: Los archivos que un agente carga en cada llamada tienen un costo en cada llamada. En una prueba, dar a esos archivos la forma de OKF con índices los hizo pasar de unos 65 KB a unos 90 KB, por encima de nuestro límite de 65 KB, así que los mantuvimos fuera del bundle y no pusimos ningún índice allí.
 tags: [index, agents, context]
+x-okfbp-nav-title: "Índices y contexto siempre cargado"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/indexes-in-always-loaded-context.md
-x-okfbp-source-sha256: "6801027eef3ed24be2113403717785da439c77a5ad42fdf1193f949cf99bc790"
+x-okfbp-source-sha256: "190dd637880e721c58e2fa719e455c071c6694f6baf2660818e0beed1be122ef"
 ---
 
 # Mantener los índices fuera del contexto que se carga siempre

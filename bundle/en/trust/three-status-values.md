@@ -3,6 +3,7 @@ type: Practice
 title: Use only draft, stable and deprecated, and be strict only with stable
 description: OKF treats any status value other than its three as not current, so a custom value quietly removes a page from current knowledge. We keep the three values, mark undecided proposals with an extension key, let draft pages break rules with warnings, and turn those warnings into errors once a person reviews the page and it becomes stable.
 tags: [trust, lifecycle, status]
+x-okfbp-nav-title: "Three status values"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 ---

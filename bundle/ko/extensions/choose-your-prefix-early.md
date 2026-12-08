@@ -3,10 +3,11 @@ type: Pitfall
 title: 확장 접두사를 바꾸려면 모든 페이지와 모든 도구를 고쳐 써야 합니다
 description: 첫 확장 키에 리포지토리 이름을 붙였다가 이틀 뒤 조직 이름으로 바꾸느라, 페이지 17개와 검사 도구, 그 테스트를 고쳐야 했습니다. x-<producer>-<name>의 생산자 이름은 키가 첫 페이지에 들어가기 전에 한 번만 정해 두세요.
 tags: [extensions, frontmatter, naming]
+x-okfbp-nav-title: "확장 접두사 일찍 정하기"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/choose-your-prefix-early.md
-x-okfbp-source-sha256: "5a1de870e809e283bb20bc6fdf3ca3deebeb905691cfb363650f2110e594d899"
+x-okfbp-source-sha256: "b7b546a229689644c2040ff0747ed46704387c455c97b0e78ecf994003b93874"
 ---
 
 # 확장 접두사를 바꾸려면 모든 페이지와 모든 도구를 고쳐 써야 합니다

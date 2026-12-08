@@ -3,10 +3,11 @@ type: Practice
 title: 기존 코드베이스에서는 변화가 일어나는 곳을 먼저 자세히 문서화하고, 나머지는 개략적으로 다룹니다
 description: 코드가 바뀌고 있는 곳에만 상세 문서를 추가하세요. 나머지는 개략적인 개요로 다루고, 개요의 드리프트는 경고 대신 목록으로만 보여 주세요. 코드를 따라가지 않는 기록은 코드를 추적하는 번들에서 빼세요. 대신 복사할 수 있는 것에서 시작한 소규모 번들 12개에서는, 코드가 바뀌는 동안 상세 문서가 하나도 늘지 않았습니다.
 tags: [adoption, scope, traceability]
+x-okfbp-nav-title: "변화가 일어나는 곳부터"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/start-where-change-happens.md
-x-okfbp-source-sha256: "10c273f7046f4748cc6351110a8e0a6e0ae838bc462a732b4b516929e55427c9"
+x-okfbp-source-sha256: "2b201696646ddcba03f06fbdcacb239074debb6c580abbcd9dc594776b1a613d"
 ---
 
 # 기존 코드베이스에서는 변화가 일어나는 곳을 먼저 자세히 문서화하고, 나머지는 개략적으로 다룹니다

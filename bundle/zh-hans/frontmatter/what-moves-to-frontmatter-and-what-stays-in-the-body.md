@@ -3,10 +3,11 @@ type: Practice
 title: 工具要比对的值放进 frontmatter，读者要权衡的内容留在正文
 description: 在我们的可追溯性 bundle 中，一份文档的 frontmatter 中位数为 17 行，不同类型之间差别不大，所以只有正文很短时 frontmatter 才比正文长。工具要比对、追踪或计数的值放在 frontmatter，理由和示例放在正文，每个事实只保留一份。
 tags: [frontmatter, extensions, tools]
+x-okfbp-nav-title: "frontmatter 与正文的分工"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/what-moves-to-frontmatter-and-what-stays-in-the-body.md
-x-okfbp-source-sha256: "668477966c3abd6c70d6008c7a72c7144a32fcdfb5c6382b1947d6bb9238d4e0"
+x-okfbp-source-sha256: "00e73f51d6d6aea0f9541845402720fd0810226dfb21e27a9399ac1bb9973b23"
 ---
 
 # 工具要比对的值放进 frontmatter，读者要权衡的内容留在正文

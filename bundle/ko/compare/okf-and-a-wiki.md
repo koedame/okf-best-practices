@@ -3,10 +3,11 @@ type: Comparison
 title: 위키는 편집하기 쉽고, OKF 번들은 검토하고 검사하기 쉽습니다
 description: "git을 쓰지 않는 사람에게는 위키가 편집하고 검색하기 더 쉽습니다. OKF 번들에서는 diff, 반영 전 검토, CI 검사를 쓸 수 있고, 에이전트가 위키 API 없이 페이지를 읽을 수 있습니다. 번들의 페이지를 위키로 보낸다면 frontmatter를 제거하고, 다른 시스템 안에서만 동작하는 링크를 고쳐 쓰세요."
 tags: [wiki, review, agents, comparison]
+x-okfbp-nav-title: "OKF와 위키"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-a-wiki.md
-x-okfbp-source-sha256: "35e8d866eb6e925dc6358199360bb5b38ff2916f3c5357adba493fdc986d3ae4"
+x-okfbp-source-sha256: "589cb2130e28899e4bea213924ab6d2cadbf942b9268f82bdcc96f44c5dcf6bc"
 ---
 
 # 위키는 편집하기 쉽고, OKF 번들은 검토하고 검사하기 쉽습니다

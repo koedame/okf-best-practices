@@ -3,10 +3,11 @@ type: Practice
 title: Usar solo draft, stable y deprecated, y ser estricto solo con stable
 description: OKF trata cualquier valor de status distinto de los tres que define como no vigente, así que un valor propio saca la página del conocimiento vigente sin avisar. Conservamos los tres valores, marcamos las propuestas sin decidir con una clave de extensión, dejamos que las páginas draft incumplan reglas con advertencias, y convertimos esas advertencias en errores cuando una persona revisa la página y pasa a ser stable.
 tags: [trust, lifecycle, status]
+x-okfbp-nav-title: "Tres valores de estado"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/three-status-values.md
-x-okfbp-source-sha256: "bbcd3c73e690184ddded519b93e4355faf3260eef64bb4ad4d8ac4c1ec543d7e"
+x-okfbp-source-sha256: "e7a3080685af67a7b2906ae48a0d4a428e21d68873bac00c6afd8bc5b0f1b72c"
 ---
 
 # Usar solo draft, stable y deprecated, y ser estricto solo con stable

@@ -3,10 +3,11 @@ type: Practice
 title: 決定が置き換えられたら、古いレコードを残して印を付ける
 description: 古い決定レコードを削除したり書き換えたりすると、当時その決定を支えていた理由が失われます。レコードは残します。全体が置き換えられたときは status を deprecated にして superseded_by を付け、一部だけのときは、どの部分がまだ有効かを 1 行で書きます。
 tags: [decisions, status, lifecycle, people]
+x-okfbp-nav-title: "置き換えられた決定の扱い"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/supersede-dont-delete.md
-x-okfbp-source-sha256: "4df1e6d1473749643374084c84ab414120431dab6325e9fbe6f28eed161e4bad"
+x-okfbp-source-sha256: "9802b00da772e324fe5e4ea1a4948486fbaab3351f499db0d6bf345ad70b3c04"
 ---
 
 # 決定が置き換えられたら、古いレコードを残して印を付ける

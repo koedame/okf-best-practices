@@ -6,7 +6,7 @@ tags: [people, warnings, issue-tracker, automation]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/warnings-as-tickets.md
-x-okfbp-source-sha256: "6d5924408990d463694dcd8d999cd2d1b7e41d78fb34920b860628e194428e57"
+x-okfbp-source-sha256: "f1fba68fb5ff8a7abaa0a3b4740106fee6ec87229285bee24179ecd4821b03cd"
 ---
 
 # 自动转成议题的警告，来得不是时候

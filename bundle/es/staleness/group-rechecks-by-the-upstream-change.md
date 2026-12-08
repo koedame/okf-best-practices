@@ -3,10 +3,11 @@ type: Practice
 title: Agrupar las solicitudes de nueva revisión por el cambio ascendente que las provocó
 description: Al agruparlas por el último commit que tocó el archivo ascendente, unas 1500 solicitudes de nueva revisión quedaron en 84 grupos, con una mediana de 6 por grupo. Conviene leer cada cambio ascendente una sola vez, ordenar los grupos con datos que la herramienta ya tiene y confirmar cada grupo de una vez.
 tags: [staleness, recheck, review]
+x-okfbp-nav-title: "Agrupar revisiones por cambio ascendente"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/group-rechecks-by-the-upstream-change.md
-x-okfbp-source-sha256: "d3caabfa32d25c564af1de22f58d92ee1688ce2c744f0ad15b687ff5b1ea4a01"
+x-okfbp-source-sha256: "f7c2c9ea96fbacd0e89ca980da57c153421b72566314d74123a7d9cfb738869d"
 ---
 
 # Agrupar las solicitudes de nueva revisión por el cambio ascendente que las provocó

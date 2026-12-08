@@ -6,7 +6,7 @@ tags: [specification, conformance, conventions]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-the-spec-leaves-to-you.md
-x-okfbp-source-sha256: "1cf3b613495d31952417fb3a52f10d16b6b2647da0285741b5dc63e48e91e511"
+x-okfbp-source-sha256: "0b039851a0025d93faa39e91cfad5576d4981ddd3361c985a92ecc75dee4b8ec"
 ---
 
 # 適合の条件は 2 つで、規約は自分で足す

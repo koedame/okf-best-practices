@@ -3,10 +3,11 @@ type: Pitfall
 title: "更换测试运行器后，通过的测试被记成“未运行”长达四天"
 description: "代码仓库换了测试运行器后，我们读取 CI 日志的脚本再也读不出结果，没有结果的测试设计从 33 个增加到 329 个，而测试一直在通过。导入时如果一行都没认出来，或者认出的行数远少于上一次，就让导入失败。"
 tags: [checks, ci, evidence, tests]
+x-okfbp-nav-title: "通过被记成“未运行”"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/format-change-turned-passes-into-not-run.md
-x-okfbp-source-sha256: "be4380db1e35b3c2a8cb43633340f5f4e1b9d0d9a015728540d3e2722ccd5ee6"
+x-okfbp-source-sha256: "b291e620c8b22d549838723bdb9f186ca2e5d18d8fd868bc10627ddb4d909da6"
 ---
 
 # 更换测试运行器后，通过的测试被记成“未运行”长达四天

@@ -3,10 +3,11 @@ type: Pitfall
 title: Escritores en paralelo asignan el mismo número de secuencia a dos archivos
 description: Cuando varios escritores listan cada uno el directorio y toman el siguiente número libre, dos registros acaban con el mismo número bajo nombres de archivo distintos, y ningún validador de OKF lo detecta. Conviene hacer que el checker propio falle ante números duplicados y nombre todos los archivos implicados.
 tags: [links, naming, agents, checks]
+x-okfbp-nav-title: "Números de secuencia repetidos"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/parallel-writers-collide-on-numbers.md
-x-okfbp-source-sha256: "818e50869a8a5784a365b31acc1066ff07e3eb084fff1cc6b44bad31809f4175"
+x-okfbp-source-sha256: "98ddc34dd1423c5e98d7b77bd79fab4e3389935e4df263d4839722b05817707e"
 ---
 
 # Escritores en paralelo asignan el mismo número de secuencia a dos archivos

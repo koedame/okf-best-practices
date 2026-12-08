@@ -3,10 +3,11 @@ type: Practice
 title: 分两个阶段把文档移出公开仓库，再清理仍然指回原处的引用
 description: 先把文档作为镜像复制进私有 bundle，再从公开仓库删除，确认原件在此期间没有变化，然后才让 bundle 成为单一事实来源。要预料到会有遗留，例如 160 个来源字段中有 147 个仍然指向已删除的文件，却没有任何检查报告。
 tags: [adoption, migration, public-repositories]
+x-okfbp-nav-title: "把文档移出公开仓库"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/moving-documents-out-of-a-public-repository.md
-x-okfbp-source-sha256: "9cae05b0f41393e1d5a471d8b8a11e6325b71cf55f1a634c5ee1f221c012cd96"
+x-okfbp-source-sha256: "b7e23ffd7bb8f915201d13ef84326f0179a09f530c69d46c5337f1e369bee329"
 ---
 
 # 分两个阶段把文档移出公开仓库，再清理仍然指回原处的引用

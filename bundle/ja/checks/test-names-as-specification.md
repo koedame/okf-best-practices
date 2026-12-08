@@ -3,10 +3,11 @@ type: Practice
 title: チェッカーの各テストを「〜のとき、〜こと」と名付けると、名前が仕様になる
 description: バンドルのチェッカーのテストは、すべて「〜のとき、〜こと」の形で、条件と期待する動作を名前にしています。約 75 個のテスト名がそのままチェッカーのルール集として読め、レビューする人はテストの本体を読まなくても、変更がどの動作に関わるかが分かります。
 tags: [checks, testing, documentation]
+x-okfbp-nav-title: "仕様になるテスト名"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/test-names-as-specification.md
-x-okfbp-source-sha256: "b3f9b53e6552df529372f9f25a1f40fa9943d942861dc80e6f815fc4b9f3d776"
+x-okfbp-source-sha256: "91119fb422c17ce45e9fed7674a22cdcab783e7f1124ca6b9b98204082e48b82"
 ---
 
 # チェッカーの各テストを「〜のとき、〜こと」と名付けると、名前が仕様になる

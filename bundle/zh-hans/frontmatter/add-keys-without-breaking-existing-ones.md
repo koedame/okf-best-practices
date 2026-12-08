@@ -3,10 +3,11 @@ type: Practice
 title: 往已有的 frontmatter 里加上 OKF 键
 description: 如果已经有工具在读页面的 frontmatter，就把 type、title 和 description 加在顶部，已有的键一个也不动。验证器因此报出的提示照单全收；只有某个键和规范定义的键重名时，才给它改名。
 tags: [frontmatter, migration, extensions]
+x-okfbp-nav-title: "在已有 frontmatter 上加键"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/add-keys-without-breaking-existing-ones.md
-x-okfbp-source-sha256: "f9be9a6be40e59a6d17b268e44aabc43662aff5919270b4031aa5f422ab4fb94"
+x-okfbp-source-sha256: "a3413dfd7464b1bf789a9600798b859bb5b362f049e93e8a0cd4908f5df0fb55"
 ---
 
 # 往已有的 frontmatter 里加上 OKF 键

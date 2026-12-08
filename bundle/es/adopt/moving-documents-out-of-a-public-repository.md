@@ -3,10 +3,11 @@ type: Practice
 title: Sacar documentos de un repositorio público en dos etapas y después limpiar lo que aún apunta a ellos
 description: Los documentos se copian en el bundle privado como réplicas, se borran del repositorio público, se confirma que ningún original cambió entretanto y solo entonces el bundle pasa a ser la fuente de verdad. Conviene contar con restos, como 147 de 160 campos de origen que siguen apuntando a archivos borrados sin que ninguna comprobación informe de ellos.
 tags: [adoption, migration, public-repositories]
+x-okfbp-nav-title: "Sacar documentos del repositorio público"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/moving-documents-out-of-a-public-repository.md
-x-okfbp-source-sha256: "9cae05b0f41393e1d5a471d8b8a11e6325b71cf55f1a634c5ee1f221c012cd96"
+x-okfbp-source-sha256: "b7e23ffd7bb8f915201d13ef84326f0179a09f530c69d46c5337f1e369bee329"
 ---
 
 # Sacar documentos de un repositorio público en dos etapas y después limpiar lo que aún apunta a ellos

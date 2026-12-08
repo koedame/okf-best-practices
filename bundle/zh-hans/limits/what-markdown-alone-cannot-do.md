@@ -6,7 +6,7 @@ tags: [markdown, limits, checks]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-markdown-alone-cannot-do.md
-x-okfbp-source-sha256: "f7bec11d279d3217d20e076ea57106417857eeae40481f6ec27224e0ec813005"
+x-okfbp-source-sha256: "579b678063b083d19c9d312626bbed282a94fbfaa839dbec0048051c93b2b4b0"
 ---
 
 # 仅靠 Markdown 正文做不到的事

@@ -3,10 +3,11 @@ type: Practice
 title: 팀 행위자의 확인은 사람의 검토로 치지 않으니, 행위자 이름부터 정하세요
 description: OKF에서는 사람 행위자만 페이지를 human-reviewed로 올릴 수 있고, 팀 행위자는 machine-confirmed까지만 올라갑니다. 일상 작업에는 팀 행위자 하나로 서명하고, 사람 행위자는 그 사람이 그 페이지를 확인했을 때만 씁니다. 행위자 이름은 첫 페이지를 쓰기 전에 정했습니다.
 tags: [trust, actors, review]
+x-okfbp-nav-title: "팀은 사람이 아님"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/team-is-not-human.md
-x-okfbp-source-sha256: "48b25b0d4a8310804d0df4063825c2d4164eb8d222706f506afc8c5ba37b6b07"
+x-okfbp-source-sha256: "b38494c991c6bdd354f995f7c1327d1477d3782f838c470e1cd777740a539a2e"
 ---
 
 # 팀 행위자의 확인은 사람의 검토로 치지 않으니, 행위자 이름부터 정하세요

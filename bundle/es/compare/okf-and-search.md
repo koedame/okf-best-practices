@@ -3,10 +3,11 @@ type: Comparison
 title: Para las preguntas que la búsqueda ya resuelve, la estructura de OKF no ayudó
 description: En 24 preguntas respondidas por el mismo LLM sobre los mismos documentos en tres formas, todas las formas acertaron 23 de 24, y la forma OKF fue la que más tokens consumió. Si la búsqueda por palabras clave encuentra las respuestas, adoptar OKF por otras razones o no adoptarlo.
 tags: [search, agents, measurement, comparison]
+x-okfbp-nav-title: "OKF y la búsqueda"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-search.md
-x-okfbp-source-sha256: "c4b8565e4cae73eaa385f71d46954dce6cbcce335334b7465ba08e81e5374945"
+x-okfbp-source-sha256: "ffb0d105395a99935d38949cd27eb7c2c6fc5813b9204c7ee70b114074bacfc4"
 ---
 
 # Para las preguntas que la búsqueda ya resuelve, la estructura de OKF no ayudó

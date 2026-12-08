@@ -3,10 +3,11 @@ type: Practice
 title: "移行済みのページと未移行のページは同じバンドルに置ける"
 description: "type のない Markdown ファイルはコンセプトではなく、コンシューマーは読み飛ばします。そのため、移行の途中でもバンドルは仕様に適合したままです。これを利用して少しずつ移行し、例外の一覧はチェッカーの側に置いて、移行が終わったら削除してください。"
 tags: [adoption, migration, conformance]
+x-okfbp-nav-title: "移行済みと未移行の混在"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/mixed-bundles-are-valid.md
-x-okfbp-source-sha256: "495aa708cec3dca879a025f16c55be6546bd2e25f524df9e5bf70af9796c573a"
+x-okfbp-source-sha256: "6017108f483f41a9f515e99bc878825aca5548802b4e901afca356d07c10351e"
 ---
 
 # 移行済みのページと未移行のページは同じバンドルに置ける

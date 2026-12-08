@@ -3,10 +3,11 @@ type: Practice
 title: Dar a cada documento la versión de su forma
 description: Si la forma del frontmatter de una herramienta puede cambiar, conviene registrar en cada documento, en una clave x-, qué forma sigue. Así las actualizaciones migran solo los documentos que lo necesitan, y se sigue detectando un documento antiguo que llega desde otra rama después de la actualización.
 tags: [extensions, versions, tools, migration]
+x-okfbp-nav-title: "Versión de la forma del documento"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/version-your-document-shape.md
-x-okfbp-source-sha256: "6e9efc9c694be8ee5607c79b2332c091831fcd81d0fdf879def7fa67f3ec6644"
+x-okfbp-source-sha256: "de66bf0d8188a6b0f782c6576e3bab3ef10e9d73a45b4adf9e61c5f4434b86f9"
 ---
 
 # Dar a cada documento la versión de su forma

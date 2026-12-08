@@ -3,10 +3,11 @@ type: Practice
 title: 在已有代码库中，先给正在变化的代码写文档，其余只做粗粒度覆盖
 description: 在代码正在变化的地方加详细文档，其余部分用粗粒度概述覆盖，概述的漂移只列出、不作为警告；不跟随代码变化的记录，放在跟踪代码的 bundle 之外。另有 12 个小型 bundle 从手头现成的材料抄起，代码一直在变，详细文档却 1 份也没有增加。
 tags: [adoption, scope, traceability]
+x-okfbp-nav-title: "先写正在变化的代码"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/start-where-change-happens.md
-x-okfbp-source-sha256: "10c273f7046f4748cc6351110a8e0a6e0ae838bc462a732b4b516929e55427c9"
+x-okfbp-source-sha256: "2b201696646ddcba03f06fbdcacb239074debb6c580abbcd9dc594776b1a613d"
 ---
 
 # 在已有代码库中，先给正在变化的代码写文档，其余只做粗粒度覆盖

@@ -3,10 +3,11 @@ type: Pitfall
 title: 対象が 0 件のルールが出す「エラー 0 件」は合格ではない
 description: "12 の小さなバンドルで、12 個の独自ルールはどれも当てはまる文書が 0 件で、チェッカーは何も確かめないまま 8 日間緑のままでした。ルールごとにチェックした文書の数を報告し、「0 件中 0 件」は「チェックしていない」として扱います。"
 tags: [checks, coverage, small-bundles]
+x-okfbp-nav-title: "対象 0 件のルール"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/zero-subjects-is-not-a-pass.md
-x-okfbp-source-sha256: "679f63f980f858d73273bda742e3c6c14dc65f130e37c272b7523c8bfef369fd"
+x-okfbp-source-sha256: "7b9fbda10bd3b5f8944400deb27782aa4513ead70798296250db4f441abb8c57"
 ---
 
 # 対象が 0 件のルールが出す「エラー 0 件」は合格ではない

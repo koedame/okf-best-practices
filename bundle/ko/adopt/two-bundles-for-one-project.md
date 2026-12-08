@@ -3,10 +3,11 @@ type: Pitfall
 title: 같은 프로젝트에 두 번째 번들을 두면, 둘의 관계를 정하지 않는 한 첫 번째 번들과 어긋납니다
 description: 프로젝트에 이미 번들이나 번들처럼 동작하는 텍스트가 있는데 그 옆에 두 번째 번들을 더하면, 첫 번째 번들로 가는 링크가 없고 ID가 서로 겹치게 됩니다. 한 프로젝트에서는 공개 텍스트의 예시가 비공개 번들과 같은 형태의 ID를 써서, 비공개 ID 유출을 찾는 검사가 공개 파일 35개에서 울렸습니다.
 tags: [adoption, scope, identifiers]
+x-okfbp-nav-title: "한 프로젝트의 두 번들"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/two-bundles-for-one-project.md
-x-okfbp-source-sha256: "e89940e27f9b53afc7a99330f06fc0618e99ea4008775a585198792a0c321336"
+x-okfbp-source-sha256: "c294c6c118f4f0810fb6cc152904b1cbde80d12d78cde0d1a25c474620723a00"
 ---
 
 # 같은 프로젝트에 두 번째 번들을 두면, 둘의 관계를 정하지 않는 한 첫 번째 번들과 어긋납니다

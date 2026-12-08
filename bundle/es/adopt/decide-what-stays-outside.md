@@ -3,10 +3,11 @@ type: Practice
 title: Dejar fuera del bundle los archivos que otra herramienta lee en su propio formato
 description: Los archivos de reglas de agentes, los archivos de instrucciones y otro Markdown que una herramienta lee en una forma fija deben conservar esa forma y quedar fuera de todo bundle. En una prueba, el frontmatter de OKF y un índice sobre los archivos de reglas de nuestro agente hicieron pasar su contexto siempre cargado de unos 65 KB a unos 90 KB.
 tags: [adoption, scope, agents]
+x-okfbp-nav-title: "Qué archivos quedan fuera del bundle"
 x-okfbp-evidence: anticipated
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/decide-what-stays-outside.md
-x-okfbp-source-sha256: "6f176482a8d26de012344785406a88c4292b1a7a02ec2b06c34987fe9f2c1c72"
+x-okfbp-source-sha256: "35a5d9ab061fe3b3e757666feac6683279eac5ce6215f2968ec43ccd82e7417f"
 ---
 
 # Dejar fuera del bundle los archivos que otra herramienta lee en su propio formato

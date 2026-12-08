@@ -3,10 +3,11 @@ type: Practice
 title: 번들을 매번 다시 불러오지 않고 문서를 한꺼번에 만들기
 description: "문서 약 1,900개를 만드는 데 약 한 시간이 걸렸습니다. 도구가 문서를 하나 만들 때마다 번들 전체를 다시 불러와 파싱했기 때문입니다. 새 파일은 이미 불러온 데이터에 추가하고, 바뀌지 않은 텍스트는 다시 파싱하지 않게 하자 20초로 줄었습니다."
 tags: [scale, performance, tooling, migration]
+x-okfbp-nav-title: "문서 일괄 생성"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /scale/bulk-creation.md
-x-okfbp-source-sha256: "a9401b2dc67ff9ea0154e189d657f2a8dd5f1b9d9f86866dad49adb1bd2639df"
+x-okfbp-source-sha256: "800d71f6c67c8999c5419ae60f9ced655d96bd00ad54b63343f5897eacfe29fa"
 ---
 
 # 번들을 매번 다시 불러오지 않고 문서를 한꺼번에 만들기

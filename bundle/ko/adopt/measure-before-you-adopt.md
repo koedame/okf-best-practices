@@ -3,10 +3,11 @@ type: Practice
 title: OKF에 기대하는 것을 정한 다음 측정합니다
 description: OKF에 기대한 두 가지, 즉 오래된 페이지를 더 잘 찾아내는 것과 에이전트가 더 정확하게 답하는 것을 측정했습니다. 효과가 없어 도입하지 않기로 했습니다. 닷새 뒤에는 통일된 형태와 읽기 쉬운 인덱스라는 다른 이유로 도입했고, 측정에서 드러난 세 가지 비용마다 해결책을 하나씩 마련했습니다.
 tags: [adoption, measurement, costs]
+x-okfbp-nav-title: "도입 전 측정"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/measure-before-you-adopt.md
-x-okfbp-source-sha256: "a969c122a85f7e2aae1573e535844ca940b8cb0eecd076ef58f7da53cdddf1f7"
+x-okfbp-source-sha256: "8224d2cc1c28bd5cf5c16be1af391832b0d5ef5ac3f08349dfdf1fd546d6bb81"
 ---
 
 # OKF에 기대하는 것을 정한 다음 측정합니다

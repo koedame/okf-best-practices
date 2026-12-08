@@ -3,10 +3,11 @@ type: Pitfall
 title: Una página copiada de una plantilla conserva el tipo Template
 description: Si el archivo de plantilla es en sí un concepto con type Template, una página copiada de él empieza con el tipo equivocado y nada en la especificación se queja. Se asocia el tipo esperado al directorio y la comprobación indica la línea que hay que cambiar.
 tags: [frontmatter, type, templates]
+x-okfbp-nav-title: "El tipo Template que se queda"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/template-type-left-behind.md
-x-okfbp-source-sha256: "5f372e6dd1f99551c11b08c45d766b28e2e6738197e2e7b83691533acc4ec8e9"
+x-okfbp-source-sha256: "6fc9f2472595f5472b2df6256ff29e7f53060601b9d8ee20205df7fe6aa8b50c"
 ---
 
 # Una página copiada de una plantilla conserva el tipo Template

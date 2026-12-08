@@ -3,10 +3,11 @@ type: Pitfall
 title: "La mayoría de las herramientas de OKF van por detrás de la versión actual de la especificación"
 description: "Cuando examinamos unas 40 herramientas de OKF unos diez días después de que la v0.3 perdiera la etiqueta de borrador, la mayoría de los validadores, servidores y bibliotecas seguían apuntando a la v0.2. Antes de apuntar una herramienta a un bundle, conviene comprobar qué versión lee y escribe."
 tags: [versions, tools, ecosystem]
+x-okfbp-nav-title: "Herramientas que van por detrás"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/tools-lag-the-spec.md
-x-okfbp-source-sha256: "8962394906e5690919662e68bb8464614f4f3280d632bc310fce7d0589dad277"
+x-okfbp-source-sha256: "c7cee1cbf6cb152ba9bf6348947222686ad4a68be43a536208a4196772ebab3e"
 ---
 
 # La mayoría de las herramientas de OKF van por detrás de la versión actual de la especificación

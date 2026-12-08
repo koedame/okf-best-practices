@@ -3,10 +3,11 @@ type: Practice
 title: 사람의 판단은 검토가 아니라 미해결 질문에 대한 결정으로 들어왔습니다
 description: 프로젝트 약 20개의 번들에서 사람의 검토를 받은 문서는 하나도 없었고, 사람의 판단은 그 대신 미해결 질문에 대한 결정으로 들어왔습니다. 한 번들에서는 미해결 질문 38개 중 18개를 사람이 결정했습니다. 이 경로를 전제로 계획하고, 결정은 도구가 읽는 곳에 기록하고, 결정이 한 사람 앞에 쌓일 것을 예상하세요.
 tags: [people, review, decisions, agents]
+x-okfbp-nav-title: "결정으로 들어온 판단"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/judgment-entered-through-decisions.md
-x-okfbp-source-sha256: "f70ede3ea56d058cf759aaddd5398a95dcce06429ca9f5d41383f310d8a1a348"
+x-okfbp-source-sha256: "2fec7e8640128f1496eee357a182885279c3d323a6687d858e21060747d7828e"
 ---
 
 # 사람의 판단은 검토가 아니라 미해결 질문에 대한 결정으로 들어왔습니다

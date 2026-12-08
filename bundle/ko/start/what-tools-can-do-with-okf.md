@@ -3,10 +3,11 @@ type: Concept
 title: 추적성 도구는 OKF의 타입, frontmatter, x- 키를 바탕으로 문서를 검사하고 추적하고 재확인합니다
 description: 우리 추적성 도구는 문서의 종류, 타입이 있는 관계, 핑거프린트를 OKF의 frontmatter와 x- 키에 두고, 이를 써서 문서를 종류별로 검사하고 재확인을 요청합니다. 기록을 재현했을 때 필요한 재확인 305건을 모두 요청했습니다. 관계 타입, 검사, 오래된 페이지를 판단하는 규칙은 도구가 직접 정한 것입니다.
 tags: [adoption, traceability, tools, extensions]
+x-okfbp-nav-title: "OKF로 도구가 하는 일"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-tools-can-do-with-okf.md
-x-okfbp-source-sha256: "06f0a42312e37fe0c9b5db27877b7c59111bf081e65f8aec078e54443d76a267"
+x-okfbp-source-sha256: "50258cddd691155374d27ea38bbf3a46ec602f97eeab290042c709c02087e87c"
 ---
 
 # 추적성 도구는 OKF의 타입, frontmatter, x- 키를 바탕으로 문서를 검사하고 추적하고 재확인합니다

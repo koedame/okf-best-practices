@@ -6,7 +6,7 @@ tags: [checks, ci, adoption]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/enforce-with-checks-not-prose.md
-x-okfbp-source-sha256: "e9e280fbc97c671fd2bf8649331a00dc7de68db20ded0b538eb013d0d55019a6"
+x-okfbp-source-sha256: "fc7b3f4c0d3f6639533974033181e669b9b1ab9c8a8ca6aaa2a232b15af40854"
 ---
 
 # 用检查工具约束格式，不靠书面规则

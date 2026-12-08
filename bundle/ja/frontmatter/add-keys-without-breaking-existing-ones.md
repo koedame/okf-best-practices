@@ -3,10 +3,11 @@ type: Practice
 title: "既存の frontmatter の上に OKF のキーを足す"
 description: "ツールがすでにページの frontmatter を読んでいるなら、type、title、description を先頭に足し、既存のキーはそのままにします。そのせいで出るバリデーターの通知は受け入れ、キーの名前を変えるのは、仕様が定義するキーと衝突するときだけにします。"
 tags: [frontmatter, migration, extensions]
+x-okfbp-nav-title: "frontmatter へのキー追加"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/add-keys-without-breaking-existing-ones.md
-x-okfbp-source-sha256: "f9be9a6be40e59a6d17b268e44aabc43662aff5919270b4031aa5f422ab4fb94"
+x-okfbp-source-sha256: "a3413dfd7464b1bf789a9600798b859bb5b362f049e93e8a0cd4908f5df0fb55"
 ---
 
 # 既存の frontmatter の上に OKF のキーを足す

@@ -3,10 +3,11 @@ type: Practice
 title: 원본 파일이 아니라 정규화한 내용의 핑거프린트를 만드세요
 description: 페이지의 핑거프린트는 type, title, description과 정규화한 본문으로 만들어, 공백, 줄바꿈, 링크 수정, 생성된 절이 변경으로 취급되지 않게 하세요. 원본 파일 해시를 쓰면 의미가 바뀌지 않은 편집에도 표시가 붙고, 다운스트림 페이지가 모두 오래된 것처럼 보입니다.
 tags: [extensions, fingerprints, staleness]
+x-okfbp-nav-title: "정규화한 내용의 핑거프린트"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/fingerprint-normalized-content.md
-x-okfbp-source-sha256: "0215c810a2545af687233ff4d5add3037fda5ce19a84cb6fe5d80ef5a491233c"
+x-okfbp-source-sha256: "f45a029ac29a47c8c541be701d1b2bf4d2a6605d966e87e6876407edb31c3246"
 ---
 
 # 원본 파일이 아니라 정규화한 내용의 핑거프린트를 만드세요

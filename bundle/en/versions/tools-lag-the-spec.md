@@ -3,6 +3,7 @@ type: Pitfall
 title: Most OKF tools lag the current specification version
 description: When we surveyed about 40 OKF tools about ten days after v0.3 dropped its draft label, most validators, servers and libraries still targeted v0.2. Before pointing a tool at your bundle, check which version it reads and writes.
 tags: [versions, tools, ecosystem]
+x-okfbp-nav-title: "Tools lag the spec"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

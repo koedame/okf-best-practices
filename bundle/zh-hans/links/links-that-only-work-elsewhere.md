@@ -3,10 +3,11 @@ type: Pitfall
 title: 只在别的系统里有效的链接，在 bundle 里指向外面
 description: 为 wiki 或议题跟踪器写的链接，例如 /issues/42，在 OKF 中会从 bundle 根目录开始解析，指向一个不存在的文件。这类引用要写成纯文本，或写成带 scheme 的完整 URL。
 tags: [links, paths, migration]
+x-okfbp-nav-title: "只在别处有效的链接"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/links-that-only-work-elsewhere.md
-x-okfbp-source-sha256: "c353c2405ac46278390431cb39ee172a02cc6e4f702e7d34bd6bfa78ede33d8b"
+x-okfbp-source-sha256: "4177def53849362fc2314a3694e731d332ea5d7152037bc72fe958bb5972304a"
 ---
 
 # 只在别的系统里有效的链接，在 bundle 里指向外面

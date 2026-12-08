@@ -3,9 +3,10 @@ type: Overview
 title: "OKF は YAML frontmatter つきの Markdown ファイルのディレクトリ"
 description: "OKF のバンドルは Markdown ファイルのディレクトリツリーで、frontmatter に空でない type を宣言したファイルがコンセプトです。仕様がそれ以外に求めることはわずかで、規定となる本文は仕様のリポジトリの SPEC.md です。"
 tags: [okf, specification, bundle]
+x-okfbp-nav-title: "OKF とは"
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-is-okf.md
-x-okfbp-source-sha256: "cf563f455b3aa62c6e46cf0c0b41888090953e92268e88c10bc207d0d296beba"
+x-okfbp-source-sha256: "25f07805a34e4af08fd6b10cbe712c2b846506aeb2740fd0c5aa7c269a2788c1"
 ---
 
 # OKF は YAML frontmatter つきの Markdown ファイルのディレクトリ

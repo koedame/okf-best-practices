@@ -3,10 +3,11 @@ type: Practice
 title: 人の判断は、レビューではなく未決事項の決定として入った
 description: "約 20 のプロジェクトのバンドルには、人がレビューした文書が 1 つもありませんでした。人の判断は代わりに未決事項の決定として入っていて、あるバンドルでは 38 件中 18 件を人が決めていました。この経路を前提に計画してください。決定はツールが読む場所に記録し、決定が 1 人のところに溜まることを見込んでおきます。"
 tags: [people, review, decisions, agents]
+x-okfbp-nav-title: "決定を通した人の判断"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/judgment-entered-through-decisions.md
-x-okfbp-source-sha256: "f70ede3ea56d058cf759aaddd5398a95dcce06429ca9f5d41383f310d8a1a348"
+x-okfbp-source-sha256: "2fec7e8640128f1496eee357a182885279c3d323a6687d858e21060747d7828e"
 ---
 
 # 人の判断は、レビューではなく未決事項の決定として入った

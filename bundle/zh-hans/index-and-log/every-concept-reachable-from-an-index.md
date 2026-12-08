@@ -3,10 +3,11 @@ type: Practice
 title: 检查每个概念能否从 index 到达，并打印缺失的那一行
 description: 规范不要求 index，但没有任何 index 链接到的页面，读者就找不到。把“能否从根 index 到达”做成检查，并让检查打印出要添加的那一行，以及应该加到哪个 index 文件。
 tags: [index, checks, agents]
+x-okfbp-nav-title: "概念能从 index 到达"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/every-concept-reachable-from-an-index.md
-x-okfbp-source-sha256: "1192b8c5ed849a3d86253e557fd009dcdf48c5b567a66334f9a47abc5d574883"
+x-okfbp-source-sha256: "a0f68b25240e7262b176656461ec9ccec379f16a290f5439508f8bbe59def66a"
 ---
 
 # 检查每个概念能否从 index 到达，并打印缺失的那一行

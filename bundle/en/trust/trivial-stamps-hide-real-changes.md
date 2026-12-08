@@ -3,6 +3,7 @@ type: Pitfall
 title: A trivial stamp on a real change hides it from the trust tier and the standing check
 description: OKF lets a meaningless edit leave generated.at alone, and our tool goes further, keeping downstream links confirmed after a trivial stamp. Used on an edit that changes meaning, that stamp keeps the old human review and raises no re-check downstream; only the diff report for that change still shows it. Use it only when nothing a reader relies on has changed, and audit what was stamped this way.
 tags: [trust, review, traceability]
+x-okfbp-nav-title: "Trivial stamps hide real changes"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

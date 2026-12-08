@@ -3,6 +3,7 @@ type: Pitfall
 title: Bundles filled from what there was to copy froze on the day they were created
 description: Twelve small bundles were written in one batch from tickets and wiki pages and then stopped. In six of them all 41 documents were created within 11 hours and none was added in the next 7.5 days, while their code moved on and some documents fell behind it.
 tags: [adoption, migration, staleness]
+x-okfbp-nav-title: "Bundles frozen on day one"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

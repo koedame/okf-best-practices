@@ -35,6 +35,20 @@ const LANGUAGE_PREFIX = /^\/(ja|zh-hans|es|ko)\//;
 const languageOf = (url) => LANGUAGE_PREFIX.exec(url)?.[1] ?? 'en';
 const unescape = (value) => value.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
+/** The page names a page shows in its sidebar, its breadcrumb and its previous and next links. */
+function pageNames(html) {
+  const inside = (open, close) => html.slice(html.indexOf(open) + open.length).split(close)[0];
+  const texts = (part, pattern) => [...part.matchAll(pattern)].map((m) => unescape(m[1].trim()));
+  const hasPart = (open) => html.includes(open);
+  const sidebar = hasPart('id="site-nav"') ? inside('id="site-nav"', '</nav>') : '';
+  const breadcrumb = hasPart('class="breadcrumb') ? inside('class="breadcrumb', '</nav>') : '';
+  return [
+    ...texts(sidebar, /<a\b[^>]*>([\s\S]*?)<\/a>/g).map((text) => ({ where: 'sidebar', text })),
+    ...texts(breadcrumb, /<a\b[^>]*>([\s\S]*?)<\/a>/g).map((text) => ({ where: 'breadcrumb', text })),
+    ...texts(html, /<span class="title">([\s\S]*?)<\/span>/g).map((text) => ({ where: 'previous and next', text })),
+  ];
+}
+
 /**
  * What the built HTML of a page says about itself, read from the file without a browser: enough for the checks
  * that compare pages with each other and follow every link.
@@ -51,6 +65,7 @@ export function pageFacts(url) {
     // A page a language shows in English until it is translated; it is not indexed and repeats the English title.
     untranslated: /<meta name="robots" content="noindex"/.test(html),
     alternates: [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], new URL(m[2]).pathname]),
+    names: pageNames(html),
     links: [...html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map((m) => unescape(m[1])),
   };
 }

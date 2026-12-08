@@ -3,6 +3,7 @@ type: Comparison
 title: OKF over plain Markdown buys types, indexes, and checks
 description: An OKF page is a plain Markdown page with a few lines of frontmatter. The difference is that every page has a type, every directory can list its pages, and a checker can enforce both. If nobody will read the index or run the checker, plain Markdown is enough.
 tags: [markdown, index, checks, comparison]
+x-okfbp-nav-title: "OKF and plain Markdown"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 ---

@@ -3,6 +3,7 @@ type: Practice
 title: Give every decision record a section for what you did not verify
 description: A decision rests on assumptions, and a reader cannot see which were checked. List each one with either how it was checked and the result, or why you went ahead without checking and what would make you look again, and let a checker reject items that have neither.
 tags: [decisions, review, people, checks]
+x-okfbp-nav-title: "Write down what you did not verify"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 ---

@@ -3,10 +3,11 @@ type: Practice
 title: 関係は下流から上流へ向けて 1 回だけ書き、逆方向は計算する
 description: 関係を両方のページに書くと、いずれ食い違います。トレーサビリティ文書では、型付きリンクを下流のページにだけ書き、上流は変わらない ID で指します。逆方向は必要なときにツールが計算し、保存したリンクは通常の Markdown リンクとして本文にも書き出します。
 tags: [links, traceability, extensions]
+x-okfbp-nav-title: "関係を書く向き"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/write-links-in-one-direction.md
-x-okfbp-source-sha256: "e56d766da2ed15728a26e59688153bd0f1d5af47a69a68ae30ce4978eb19d8d6"
+x-okfbp-source-sha256: "d63ebe404077f6be6adc3d2896031ab9442d8c403f07e52c5728e22214958304"
 ---
 
 # 関係は下流から上流へ向けて 1 回だけ書き、逆方向は計算する

@@ -3,6 +3,7 @@ type: Practice
 title: While the originals stay, point to records cited by number instead of copying them
 description: When a new bundle needs existing numbered records that stay where they are, such as decision records cited more than 1,000 times, refer to them from outside. A copy creates two things with one ID. When the originals must be deleted, copying is moving, and one bundle moved about 130 records and deleted the originals the same day.
 tags: [adoption, identifiers, decision-records]
+x-okfbp-nav-title: "Cited records: point, don't copy"
 x-okfbp-evidence: anticipated
 x-okfbp-okf-version: "0.3"
 ---

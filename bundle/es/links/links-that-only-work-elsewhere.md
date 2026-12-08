@@ -3,10 +3,11 @@ type: Pitfall
 title: Los enlaces que solo funcionan dentro de otro sistema apuntan fuera del bundle
 description: Un enlace escrito para una wiki o un gestor de incidencias, como /issues/42, se resuelve en OKF desde la raíz del bundle y apunta a un archivo que no existe. Conviene escribir esas referencias como texto simple o como URL completa con esquema.
 tags: [links, paths, migration]
+x-okfbp-nav-title: "Enlaces que solo funcionan fuera"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/links-that-only-work-elsewhere.md
-x-okfbp-source-sha256: "c353c2405ac46278390431cb39ee172a02cc6e4f702e7d34bd6bfa78ede33d8b"
+x-okfbp-source-sha256: "4177def53849362fc2314a3694e731d332ea5d7152037bc72fe958bb5972304a"
 ---
 
 # Los enlaces que solo funcionan dentro de otro sistema apuntan fuera del bundle

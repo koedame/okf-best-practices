@@ -3,10 +3,11 @@ type: Comparison
 title: 相比纯 Markdown，OKF 换来类型、index 和检查
 description: OKF 页面就是多了几行 frontmatter 的纯 Markdown 页面。区别在于：每个页面都有类型，每个目录都可以列出自己的页面，检查工具可以强制执行这两点。如果没人会读 index，也没人会运行检查工具，纯 Markdown 就够了。
 tags: [markdown, index, checks, comparison]
+x-okfbp-nav-title: "OKF 与纯 Markdown"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-plain-markdown.md
-x-okfbp-source-sha256: "662deccae78ac18949f2050d1a38525fc96c8f727d9329c96a723a5957c5cdd1"
+x-okfbp-source-sha256: "9de67c94d1578e1e89636d114326ad4a4be81a6d7a385be147de39a1bb77e4a1"
 ---
 
 # 相比纯 Markdown，OKF 换来类型、index 和检查

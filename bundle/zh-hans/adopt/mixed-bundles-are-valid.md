@@ -3,10 +3,11 @@ type: Practice
 title: 已迁移和未迁移的页面可以共存于同一个 bundle
 description: 没有 type 的 Markdown 文件不是概念，消费者会跳过它，所以迁移到一半的 bundle 仍然符合规范。可以借此逐步迁移，但要在检查工具里保留一份例外清单，并在迁移结束时删掉。
 tags: [adoption, migration, conformance]
+x-okfbp-nav-title: "已迁移与未迁移页面共存"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/mixed-bundles-are-valid.md
-x-okfbp-source-sha256: "495aa708cec3dca879a025f16c55be6546bd2e25f524df9e5bf70af9796c573a"
+x-okfbp-source-sha256: "6017108f483f41a9f515e99bc878825aca5548802b4e901afca356d07c10351e"
 ---
 
 # 已迁移和未迁移的页面可以共存于同一个 bundle

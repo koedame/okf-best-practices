@@ -3,10 +3,11 @@ type: Pitfall
 title: superseded_by 要写成相对于页面的路径，而不是相对于仓库的路径
 description: 我们把 superseded_by 写成了从仓库根目录算起的路径，而 OKF 工具从页面所在的目录解析它，结果找不到后继页面。应写成相对于页面的路径，或以斜杠开头、从 bundle 根目录算起的路径。
 tags: [links, lifecycle, paths]
+x-okfbp-nav-title: "superseded_by 的路径写法"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/superseded-by-needs-bundle-paths.md
-x-okfbp-source-sha256: "ab367a4bb2fd6e663df8996850e13558351c2b382b49b119b3cfe3cddd82185e"
+x-okfbp-source-sha256: "1cbdbe4c178e7cb79837fa2efb41b66a00c27a44eb9658aaa35ad7112de0a9aa"
 ---
 
 # superseded_by 要写成相对于页面的路径，而不是相对于仓库的路径

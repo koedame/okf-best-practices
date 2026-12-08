@@ -3,10 +3,11 @@ type: Concept
 title: 搜索已经够用、页面很少或没人读 index 时，你可能不需要 OKF
 description: OKF 带来的是有类型、有 index 的文档形态。如果搜索已经能找到读者需要的内容，或者页面很少，或者人和智能体都不读 index，那么代价照付，却得不到这份回报。
 tags: [adoption, alternatives, costs]
+x-okfbp-nav-title: "何时不必用 OKF"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/when-not-to-use-okf.md
-x-okfbp-source-sha256: "3b84ed198a8cfbaf574b70a8aa040b574b960a14c81074c6ddbd7280c4d3d2e0"
+x-okfbp-source-sha256: "11c1c29408efeb4fa6ec70d7c288451890432a886f84fd12fe75a76f215bf168"
 ---
 
 # 搜索已经够用、页面很少或没人读 index 时，你可能不需要 OKF

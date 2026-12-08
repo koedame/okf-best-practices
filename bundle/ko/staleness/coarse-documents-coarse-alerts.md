@@ -3,10 +3,11 @@ type: Practice
 title: 개략적인 문서에는 경고가 아니라 정보성 드리프트 알림을 쓰기
 description: 문서가 없던 파일 약 720개를 개략적인 모듈 개요로 덮었더니, 그중 약 540개가 직전 30일 동안 약 2,100번 바뀌어 있었습니다. 이후 2주 치 이력에 적용해 보니, 드리프트를 경고로 냈다면 작업 10건 중 약 7건에 재확인을 요청했을 것이고, 그 재확인 가운데 개요 수정이 함께 이루어진 것은 약 2%뿐이었습니다. 그래서 개략적인 문서의 드리프트는 정보성으로만 알리고 상세한 설계 페이지만 차단합니다.
 tags: [staleness, drift, granularity]
+x-okfbp-nav-title: "개략적 문서의 알림"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/coarse-documents-coarse-alerts.md
-x-okfbp-source-sha256: "a48d3ede008bb6e40a933a7c58e11bef1bb478b78c4b732c386ccb8f93662ccf"
+x-okfbp-source-sha256: "d1a54d41de8a3b2a59f319c6e7fba7d7e187bdf45aa38790d040ff9c38f869e3"
 ---
 
 # 개략적인 문서에는 경고가 아니라 정보성 드리프트 알림을 쓰기

@@ -3,6 +3,7 @@ type: Practice
 title: When a checker cannot run, the answer is not "pass"
 description: If a checker depends on another tool, a config switch or a file it cannot read, every one of those failures should stop the merge, not count as "nothing to report". A checker that passes when it is broken looks exactly like a checker that found nothing.
 tags: [checks, ci, reliability]
+x-okfbp-nav-title: "Checkers must fail closed"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 ---

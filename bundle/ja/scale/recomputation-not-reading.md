@@ -3,10 +3,11 @@ type: Pitfall
 title: 遅さの原因はファイルの読み込みではなく、再計算だった
 description: 約 1,300 のドキュメントを持つバンドルで遅いリントの時間を測ると、すべてのファイルを読む時間は全体の約 1% でした。残りは、呼び出しのたびに結果を再計算していた時間です。バンドルをデータベースに移したり、ツールを書き直したりする前に、結果をキャッシュし、走査の範囲を絞ってください。
 tags: [scale, performance, tooling]
+x-okfbp-nav-title: "再計算による遅さ"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /scale/recomputation-not-reading.md
-x-okfbp-source-sha256: "fdc5283e89ae4a0f4fd4f3cd1c3663a4b7315f07fed6fbee39a3a9a7a4e44ecf"
+x-okfbp-source-sha256: "009efd6fe63153cb84bcd1d555405e4254305676a4b6a40950084f8ace1c4fd5"
 ---
 
 # 遅さの原因はファイルの読み込みではなく、再計算だった

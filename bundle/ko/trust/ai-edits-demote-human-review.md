@@ -3,10 +3,11 @@ type: Practice
 title: 에이전트가 페이지를 다시 쓰면 사람의 검토는 이력이 됩니다
 description: OKF v0.3에서는 마지막으로 의미가 바뀐 시점보다 앞선 검토는 인정되지 않으므로, 에이전트가 페이지를 다시 쓸 때마다 페이지는 unverified로 돌아갑니다. 이 규칙은 그대로 두고, 에이전트가 무효가 된 검토를 모두 목록으로 보고하게 했으며, 사람의 검토 대상을 요구와 요구사항으로 좁혔습니다. 하지만 다른 프로젝트 약 20개의 번들에는 무효가 될 검토가 아예 없었고, 좁힌 범위를 쓰는 번들 세 개에서도 번들마다 요구와 요구사항 18~22개 가운데 검토된 것은 하나도 없었습니다.
 tags: [trust, review, agents]
+x-okfbp-nav-title: "에이전트 수정과 검토"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/ai-edits-demote-human-review.md
-x-okfbp-source-sha256: "140eaa91c330618d81178253c68e15b15752e451aba875c8ca72c4fd12b15ab9"
+x-okfbp-source-sha256: "a972e7ad158493af329be004dfa8360fe91766534ce86ea28d9a590e5bc59f4c"
 ---
 
 # 에이전트가 페이지를 다시 쓰면 사람의 검토는 이력이 됩니다

@@ -3,6 +3,7 @@ type: Practice
 title: Run a check only where page and file are tightly linked
 description: A staleness check across all pages was right about one warning in ten when we sampled it. We kept the same mechanism but pointed it at 11 configuration files and the 17 design pages that describe them. There, about one stamp in three came with an edit to the page, about five times the rate across all pages.
 tags: [checks, staleness, scope]
+x-okfbp-nav-title: "Scope checks narrowly"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

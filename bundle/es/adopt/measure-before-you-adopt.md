@@ -3,10 +3,11 @@ type: Practice
 title: Decidir qué se espera de OKF y después medirlo
 description: Medimos OKF frente a las dos cosas que esperábamos, una mejor detección de contenido desactualizado y mejores respuestas de los agentes, no encontramos ninguna mejora y lo descartamos. Cinco días después lo adoptamos por otro motivo, una forma uniforme y un índice legible, con un remedio para cada uno de los tres costos que había dejado al descubierto la medición.
 tags: [adoption, measurement, costs]
+x-okfbp-nav-title: "Medir antes de adoptar"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/measure-before-you-adopt.md
-x-okfbp-source-sha256: "a969c122a85f7e2aae1573e535844ca940b8cb0eecd076ef58f7da53cdddf1f7"
+x-okfbp-source-sha256: "8224d2cc1c28bd5cf5c16be1af391832b0d5ef5ac3f08349dfdf1fd546d6bb81"
 ---
 
 # Decidir qué se espera de OKF y después medirlo

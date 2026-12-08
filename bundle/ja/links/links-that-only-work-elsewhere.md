@@ -3,10 +3,11 @@ type: Pitfall
 title: 別のシステムの中でしか動かないリンクは、バンドルの外を指す
 description: Wiki や課題追跡ツール向けに書いたリンク（/issues/42 など）は、OKF ではバンドルのルートから解決されるため、存在しないファイルを指します。そうした参照は、プレーンテキストか、スキーム付きの完全な URL で書きます。
 tags: [links, paths, migration]
+x-okfbp-nav-title: "別システム内でのみ動くリンク"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/links-that-only-work-elsewhere.md
-x-okfbp-source-sha256: "c353c2405ac46278390431cb39ee172a02cc6e4f702e7d34bd6bfa78ede33d8b"
+x-okfbp-source-sha256: "4177def53849362fc2314a3694e731d332ea5d7152037bc72fe958bb5972304a"
 ---
 
 # 別のシステムの中でしか動かないリンクは、バンドルの外を指す

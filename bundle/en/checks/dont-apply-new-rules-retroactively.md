@@ -3,6 +3,7 @@ type: Practice
 title: Apply a new rule to new pages, not to every page you already have
 description: When we required a "what we did not verify" section in decision records, the checker enforced it only on records that have the section and left older records alone. A new rule that fails every existing page turns one decision into a cleanup project, or into a rule nobody turns on.
 tags: [checks, rules, migration]
+x-okfbp-nav-title: "New rules apply to new pages"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 ---

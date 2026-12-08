@@ -3,6 +3,7 @@ type: Concept
 title: 파일이 약 3,000개일 때 달라진 것
 description: "여러 번들을 합쳐 Markdown 파일이 약 3,000개가 되어도 형식 자체는 문제없었습니다. 다만 검사 도구의 실행 시간, 인덱스의 길이, 번들 주변 도구의 오류라는 세 가지가 규모와 함께 늘었습니다. 디렉터리마다 번들을 하나씩 두고 전체를 한 번만 순회하는 방식으로 감당할 만한 수준을 유지했습니다."
 tags: [scale, performance, index]
+x-okfbp-nav-title: "파일 3,000개 규모"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /scale/at-three-thousand-files.md

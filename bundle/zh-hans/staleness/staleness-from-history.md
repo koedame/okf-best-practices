@@ -3,10 +3,11 @@ type: Practice
 title: "可以用版本历史检测过时，不必在 frontmatter 里存哈希"
 description: "我们回放了约 5 个月的提交：检测器只用版本控制历史和页面里写出的文件路径，就标记出了 54.2% 的真实修复；排除页面与依赖在同一次提交中一起改动的情况后，比例达到 89.1%。只有页面必须脱离历史单独检查时，才需要在 frontmatter 里存哈希。"
 tags: [staleness, history, sources]
+x-okfbp-nav-title: "从历史检测过时"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/staleness-from-history.md
-x-okfbp-source-sha256: "4b3d2bf3cdf51da8c2ab3ed172f7574cba7918c2782c6c9a5188e2098b96f207"
+x-okfbp-source-sha256: "7623a0e013fd8adf826c37d44d2e197d61a5bf45978e8bfe3bd4ddb51d7db4f0"
 ---
 
 # 可以用版本历史检测过时，不必在 frontmatter 里存哈希

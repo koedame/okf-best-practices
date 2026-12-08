@@ -3,10 +3,11 @@ type: Pitfall
 title: 로그의 약 4분의 1은 바뀐 것이 없다는 기록이었습니다
 description: 구조 로그 항목의 약 4분의 1은 내용 변화 없이 핑거프린트를 갱신했다는 기록이었고, 첫 날짜 제목 위에 있던 20줄은 어떤 검사도 확인하지 않았습니다. 버전 관리 이력에도 같은 노이즈가 더 큰 규모로 있었습니다. 프로젝트 번들 약 20개에서 커밋의 58~96%가 도구의 자동 갱신이었습니다.
 tags: [log, fingerprints, checks]
+x-okfbp-nav-title: "로그의 노이즈"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/log-noise.md
-x-okfbp-source-sha256: "4fbb3be670fef67bc89a681b253df134d11e18586aefc7027f3e00ccf0a1a1e2"
+x-okfbp-source-sha256: "a719572d633fd1b0041a9aafb78a1e059cd54991ce2ef7f71d3ee94dde9dd6cd"
 ---
 
 # 로그의 약 4분의 1은 바뀐 것이 없다는 기록이었습니다

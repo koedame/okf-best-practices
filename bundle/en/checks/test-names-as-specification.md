@@ -3,6 +3,7 @@ type: Practice
 title: Name each checker test "when X, Y" and the names become the specification
 description: We name every test of our bundle checker as a condition and an expected behavior. Its test names, about 75 of them, read as the checker's rulebook, and a reviewer can see which behavior a change affects without reading test bodies.
 tags: [checks, testing, documentation]
+x-okfbp-nav-title: "Test names as specification"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 ---

@@ -6,7 +6,7 @@ tags: [adoption, measurement, costs]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/measure-before-you-adopt.md
-x-okfbp-source-sha256: "a969c122a85f7e2aae1573e535844ca940b8cb0eecd076ef58f7da53cdddf1f7"
+x-okfbp-source-sha256: "8224d2cc1c28bd5cf5c16be1af391832b0d5ef5ac3f08349dfdf1fd546d6bb81"
 ---
 
 # OKF に期待することを決めてから、測る

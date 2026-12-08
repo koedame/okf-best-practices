@@ -6,7 +6,7 @@ tags: [checks, validation, conformance]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/the-official-validator-is-a-floor.md
-x-okfbp-source-sha256: "15abc33b54d50f7906f8ca7c27ffb7397bd501eb41a337bcd4984eb943acbe8c"
+x-okfbp-source-sha256: "3a66da6de37fad49164c7abfb0b9798a13000c76f4314a2cfb4057a65164e8ef"
 ---
 
 # 通过官方验证器只是起点

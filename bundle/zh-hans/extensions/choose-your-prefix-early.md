@@ -6,7 +6,7 @@ tags: [extensions, frontmatter, naming]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/choose-your-prefix-early.md
-x-okfbp-source-sha256: "5a1de870e809e283bb20bc6fdf3ca3deebeb905691cfb363650f2110e594d899"
+x-okfbp-source-sha256: "b7b546a229689644c2040ff0747ed46704387c455c97b0e78ecf994003b93874"
 ---
 
 # 重命名扩展前缀，要改遍所有页面和工具

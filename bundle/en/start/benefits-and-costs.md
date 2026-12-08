@@ -3,6 +3,7 @@ type: Concept
 title: OKF gave us one shape and a readable index, not better detection or answers
 description: Moving our documentation to OKF gave every page one shape and made the index work as a lookup. It did not improve staleness detection or LLM answer accuracy in our tests, and it cost one index line per page, a checker, and a page-by-page migration.
 tags: [adoption, costs, evidence]
+x-okfbp-nav-title: "Benefits and costs"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 ---

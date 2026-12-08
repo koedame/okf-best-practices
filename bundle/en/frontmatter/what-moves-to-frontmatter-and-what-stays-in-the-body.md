@@ -3,6 +3,7 @@ type: Practice
 title: Put what a tool compares in frontmatter and what a reader weighs in the body
 description: In our traceability bundles a document's frontmatter is a median of 17 lines and varies little by type, so it outweighs the body only where the body is short. Keep values a tool compares, follows or counts in frontmatter, keep reasons and examples in the body, and keep one copy of each fact.
 tags: [frontmatter, extensions, tools]
+x-okfbp-nav-title: "Frontmatter or body"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

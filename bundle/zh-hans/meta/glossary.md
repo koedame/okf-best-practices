@@ -5,7 +5,7 @@ description: 本指南用到的 OKF v0.3 术语及其定义，每条都注明规
 tags: [meta, glossary, specification]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/glossary.md
-x-okfbp-source-sha256: "03107587e10fd86070fdbab7d48ac755691ad7ede970b5801b15fbdb058d33bd"
+x-okfbp-source-sha256: "36695b905a4ba2cd876fb76a2cb90d6338f22b8741562a9283bf4e5eecb8ebd0"
 ---
 
 # OKF 术语表与本指南的用词表

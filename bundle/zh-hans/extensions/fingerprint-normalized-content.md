@@ -3,10 +3,11 @@ type: Practice
 title: 对规范化后的内容计算指纹，而不是对原始文件
 description: 页面的指纹由 type、title、description 和规范化后的正文计算得出，这样空白、换行符、链接修改和生成的小节都不算变更。对原始文件做哈希，连不改变含义的编辑也会被标出来，让所有下游页面都显得过时。
 tags: [extensions, fingerprints, staleness]
+x-okfbp-nav-title: "对规范化内容计算指纹"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/fingerprint-normalized-content.md
-x-okfbp-source-sha256: "0215c810a2545af687233ff4d5add3037fda5ce19a84cb6fe5d80ef5a491233c"
+x-okfbp-source-sha256: "f45a029ac29a47c8c541be701d1b2bf4d2a6605d966e87e6876407edb31c3246"
 ---
 
 # 对规范化后的内容计算指纹，而不是对原始文件

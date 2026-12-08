@@ -3,10 +3,11 @@ type: Pitfall
 title: 문서를 OKF 형태로 바꿔도 에이전트의 답변 정확도는 오르지 않았습니다
 description: 세 가지 시험 조건에서 사실 질문 24개를 물었을 때 같은 LLM 에이전트는 매번 23개를 맞혔고, 토큰은 OKF 형태의 조건이 가장 많이 썼습니다. OKF는 검색으로 이미 찾을 수 있는 질문의 정확도를 높이려고 도입하지 말고, 일관된 형태와 읽기 쉬운 인덱스를 얻으려고 도입하세요.
 tags: [agents, accuracy, measurement]
+x-okfbp-nav-title: "구조와 답변 정확도"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/structure-did-not-raise-accuracy.md
-x-okfbp-source-sha256: "9ce84024ac19058aa689060ec47df69173bf4558c463abb6cb31a1cc150a5908"
+x-okfbp-source-sha256: "77ce45c46ea6e4d4a8fd0dc7d01d6a5c103f05857387246497a8bb41fcff1af7"
 ---
 
 # 문서를 OKF 형태로 바꿔도 에이전트의 답변 정확도는 오르지 않았습니다

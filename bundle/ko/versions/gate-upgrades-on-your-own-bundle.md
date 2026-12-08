@@ -3,10 +3,11 @@ type: Practice
 title: 새 도구 버전은 자기 번들에서 통과할 때만 받기
 description: 의존하는 문서화 도구가 하루에 여러 버전을 릴리스하기도 합니다. 자동 작업은 도구 자체의 테스트가 통과하고, 새 버전의 검사 도구가 주 번들에서 새 오류를 보고하지 않을 때만 새 버전을 설치합니다. 그래서 이 검사 밖에 있던 소규모 번들은 오류를 안은 채 업그레이드를 106번 받았습니다.
 tags: [versions, tools, automation]
+x-okfbp-nav-title: "자기 번들로 버전 관문"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/gate-upgrades-on-your-own-bundle.md
-x-okfbp-source-sha256: "8cb44a19aa63c8ed9cadffe752601feaee07ab23639a0561508e7b583379b0ba"
+x-okfbp-source-sha256: "ae33e1238936104dec951462d40d976a9f4ef4431c7a5fae7f20f57092f2d8e5"
 ---
 
 # 새 도구 버전은 자기 번들에서 통과할 때만 받기

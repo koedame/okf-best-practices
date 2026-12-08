@@ -3,10 +3,11 @@ type: Practice
 title: 재확인 요청은 그 요청을 일으킨 업스트림 변경별로 묶으세요
 description: 업스트림 파일을 마지막으로 건드린 커밋을 키로 삼자, 재확인 요청 약 1,500건이 그룹 84개로 묶였고 그룹당 중앙값은 6건이었습니다. 업스트림 변경은 한 번만 읽고, 도구가 이미 가진 사실로 그룹의 순서를 정하고, 그룹 단위로 함께 확인하세요.
 tags: [staleness, recheck, review]
+x-okfbp-nav-title: "업스트림 변경별 재확인"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/group-rechecks-by-the-upstream-change.md
-x-okfbp-source-sha256: "d3caabfa32d25c564af1de22f58d92ee1688ce2c744f0ad15b687ff5b1ea4a01"
+x-okfbp-source-sha256: "f7c2c9ea96fbacd0e89ca980da57c153421b72566314d74123a7d9cfb738869d"
 ---
 
 # 재확인 요청은 그 요청을 일으킨 업스트림 변경별로 묶으세요

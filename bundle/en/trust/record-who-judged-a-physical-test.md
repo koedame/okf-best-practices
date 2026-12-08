@@ -3,6 +3,7 @@ type: Practice
 title: Record who set up, ran and judged each test on a physical device
 description: On a project with a physical device, an agent judged all 12 test results, including the 2 where a person did the physical work, so 0 of 15 requirements were checked end to end by a person. Record set-up, operation and judgment separately, keep failed runs next to the runs that replaced them, and write untried items as skipped.
 tags: [trust, testing, hardware, agents]
+x-okfbp-nav-title: "Who judged a physical test"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

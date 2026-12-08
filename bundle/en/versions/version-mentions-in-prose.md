@@ -3,6 +3,7 @@ type: Pitfall
 title: Version numbers written in prose go stale when you upgrade
 description: When we moved a bundle from OKF v0.2 to v0.3, a page still said in its text that the documents used v0.2. Search the prose for version mentions in the same change that raises okf_version.
 tags: [versions, prose, upgrades]
+x-okfbp-nav-title: "Version mentions in prose"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 ---

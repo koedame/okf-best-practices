@@ -3,6 +3,7 @@ type: Concept
 title: Lo que el frontmatter no pudo hacer por sí solo
 description: Cinco problemas que se intentó resolver en el frontmatter YAML y que no se pudieron resolver sin ayuda del cuerpo o de una herramienta - hashes de contenido, relaciones con tipo, valores que YAML interpreta como otro tipo, costo del análisis sintáctico y estilo escrito a mano. En cada uno, qué se intentó, qué faltaba y qué se añadió.
 tags: [frontmatter, yaml, limits, tooling]
+x-okfbp-nav-title: "Límites del frontmatter"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-yaml-alone-cannot-do.md

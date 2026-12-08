@@ -6,7 +6,7 @@ tags: [agents, checks, index]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/let-the-checker-write-the-line.md
-x-okfbp-source-sha256: "3e6808fcf8d9bef0fb7326683101333e07bea09f9d206815828f95c03d936332"
+x-okfbp-source-sha256: "517043cbbeb2fca8a3022705e2a7ea51fb91fe3fbef4be36c32a81b1e72fe12e"
 ---
 
 # 让检查工具打印出要添加的那一行

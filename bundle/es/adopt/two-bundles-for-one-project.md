@@ -3,10 +3,11 @@ type: Pitfall
 title: Un segundo bundle para el mismo proyecto se distancia del primero si no se decide cómo se relacionan
 description: Cuando un proyecto ya tiene un bundle, o un texto que funciona como tal, un segundo bundle añadido a su lado acaba sin enlaces al primero y con ID que chocan con los suyos. En un proyecto, una comprobación de ID privados filtrados saltó en 35 archivos públicos porque los ejemplos del texto público usaban la misma forma de ID que el bundle privado.
 tags: [adoption, scope, identifiers]
+x-okfbp-nav-title: "Dos bundles para un proyecto"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/two-bundles-for-one-project.md
-x-okfbp-source-sha256: "e89940e27f9b53afc7a99330f06fc0618e99ea4008775a585198792a0c321336"
+x-okfbp-source-sha256: "c294c6c118f4f0810fb6cc152904b1cbde80d12d78cde0d1a25c474620723a00"
 ---
 
 # Un segundo bundle para el mismo proyecto se distancia del primero si no se decide cómo se relacionan

@@ -3,10 +3,11 @@ type: Practice
 title: 追加すべき行は、チェッカーに正確に出力させる
 description: OKF のページを書くエージェントは、インデックスの行を書き忘れ、決めた語彙にない type 名を使い、相対パスを間違った起点から書きました。チェッカーが足りない行そのものを出力すれば、直す作業は判断ではなくコピーになります。
 tags: [agents, checks, index]
+x-okfbp-nav-title: "チェッカーに出力させる行"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/let-the-checker-write-the-line.md
-x-okfbp-source-sha256: "3e6808fcf8d9bef0fb7326683101333e07bea09f9d206815828f95c03d936332"
+x-okfbp-source-sha256: "517043cbbeb2fca8a3022705e2a7ea51fb91fe3fbef4be36c32a81b1e72fe12e"
 ---
 
 # 追加すべき行は、チェッカーに正確に出力させる

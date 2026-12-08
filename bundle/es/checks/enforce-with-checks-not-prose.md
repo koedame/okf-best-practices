@@ -3,10 +3,11 @@ type: Practice
 title: "Hacer cumplir el formato con comprobaciones, no con una regla escrita"
 description: "Una regla escrita como «las páginas nuevas deben ser OKF» no se lee en el momento en que alguien añade una página. Conviene ejecutar un checker en el conjunto de pruebas y otra vez antes de que los cambios entren en la rama principal, hacer que imprima la línea que hay que corregir, y dejar el texto como el lugar al que se acude cuando la comprobación detiene un cambio."
 tags: [checks, ci, adoption]
+x-okfbp-nav-title: "Comprobaciones, no reglas escritas"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/enforce-with-checks-not-prose.md
-x-okfbp-source-sha256: "e9e280fbc97c671fd2bf8649331a00dc7de68db20ded0b538eb013d0d55019a6"
+x-okfbp-source-sha256: "fc7b3f4c0d3f6639533974033181e669b9b1ab9c8a8ca6aaa2a232b15af40854"
 ---
 
 # Hacer cumplir el formato con comprobaciones, no con una regla escrita

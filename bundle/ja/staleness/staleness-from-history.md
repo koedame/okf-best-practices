@@ -3,10 +3,11 @@ type: Practice
 title: 陳腐化は、frontmatter にハッシュを持たせなくても履歴から検出できる
 description: 約 5 か月分のコミットを再生すると、バージョン管理の履歴と各ページに書かれたファイルパスだけを使った検出器は、実際の修正の 54.2% を見つけました。依存先と同じコミットで編集されたページを除くと 89.1% でした。ハッシュを frontmatter に保存するのは、ページを履歴から切り離してチェックする必要があるときだけにします。
 tags: [staleness, history, sources]
+x-okfbp-nav-title: "履歴からの陳腐化の検出"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/staleness-from-history.md
-x-okfbp-source-sha256: "4b3d2bf3cdf51da8c2ab3ed172f7574cba7918c2782c6c9a5188e2098b96f207"
+x-okfbp-source-sha256: "7623a0e013fd8adf826c37d44d2e197d61a5bf45978e8bfe3bd4ddb51d7db4f0"
 ---
 
 # 陳腐化は、frontmatter にハッシュを持たせなくても履歴から検出できる

@@ -3,10 +3,11 @@ type: Pitfall
 title: 열 번에 한 번만 맞는 오래된 페이지 경고로 차단해서는 안 됩니다
 description: 표본으로 뽑은 오래된 페이지 경고 40건 중, 실제로 틀리거나 불완전해진 페이지를 가리킨 경고는 4건뿐이었습니다. 이 경고로 커밋을 차단하는 것을 그만두고, 한 번에 최대 20페이지를 읽는 주간 판정으로 넘겼습니다.
 tags: [staleness, precision, checks]
+x-okfbp-nav-title: "정밀도가 낮으면 차단 금지"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/low-precision-means-no-blocking.md
-x-okfbp-source-sha256: "122ad7ce435cf678d857ce8189c55c6b09023afabe8646431cd993fd2421dbb7"
+x-okfbp-source-sha256: "8dcd3a6dc8b93c76bc133c80c0a08f467193a91d2e60feab3105d39fb7309977"
 ---
 
 # 열 번에 한 번만 맞는 오래된 페이지 경고로 차단해서는 안 됩니다

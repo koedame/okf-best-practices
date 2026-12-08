@@ -3,10 +3,11 @@ type: Playbook
 title: 第一个 bundle：一个目录、一个根 index，加上从第一天起遵守的五条规则
 description: 从一个你已经在维护的目录开始。添加带 okf_version 的根 index.md，读完每个页面后再给它写上 type、title 和 description，把每个页面列入某个 index，并从第一天起采用五条规则。其中有一条我们是后来才补上的，结果重写了 17 个页面和相关代码。
 tags: [getting-started, bundle, index]
+x-okfbp-nav-title: "第一个 bundle"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/your-first-bundle.md
-x-okfbp-source-sha256: "42944710ce4a34a203a567c3f7dc64390e44eb2fe5d4ebfede7dcadcd78d475a"
+x-okfbp-source-sha256: "db0aa59cc8b5d434d824d69aa15148d70b0f383e40a1fc18e51ec51a415e8d24"
 ---
 
 # 第一个 bundle：一个目录、一个根 index，加上从第一天起遵守的五条规则

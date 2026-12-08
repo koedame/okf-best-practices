@@ -3,6 +3,7 @@ type: Comparison
 title: For questions that search already reaches, OKF structure did not help
 description: In 24 questions answered by the same LLM over the same documents in three shapes, every shape scored 23 of 24, and the OKF shape used the most tokens. If keyword search finds your answers, adopt OKF for other reasons or not at all.
 tags: [search, agents, measurement, comparison]
+x-okfbp-nav-title: "OKF and search"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

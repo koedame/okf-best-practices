@@ -3,10 +3,11 @@ type: Pitfall
 title: 10 回に 1 回しか当たらない陳腐化の警告で、作業を止めない
 description: 無作為に抜き出した陳腐化の警告 40 件のうち、ページが実際に誤りや不完全な内容になっていたのは 4 件だけでした。警告でコミットを止めるのをやめ、週次の判定に回しました。1 回の判定で読むのは最大 20 ページです。
 tags: [staleness, precision, checks]
+x-okfbp-nav-title: "低精度の警告と作業停止"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/low-precision-means-no-blocking.md
-x-okfbp-source-sha256: "122ad7ce435cf678d857ce8189c55c6b09023afabe8646431cd993fd2421dbb7"
+x-okfbp-source-sha256: "8dcd3a6dc8b93c76bc133c80c0a08f467193a91d2e60feab3105d39fb7309977"
 ---
 
 # 10 回に 1 回しか当たらない陳腐化の警告で、作業を止めない

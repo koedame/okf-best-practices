@@ -3,10 +3,11 @@ type: Pitfall
 title: frontmatter만 바꾼 커밋은 오래된 페이지를 가립니다
 description: 오래된 페이지 탐지기가 페이지의 날짜를 마지막 커밋으로 정하면, frontmatter를 추가한 커밋도 편집으로 취급하므로 본문이 오래된 페이지가 후보에서 빠집니다. 기록을 재현해 보니, 예전 방식으로 날짜를 정했다면 마이그레이션한 날 후보의 36%가 빠졌을 것입니다. 페이지의 날짜는 본문을 바꾼 마지막 커밋으로 정하세요.
 tags: [frontmatter, staleness, migration]
+x-okfbp-nav-title: "frontmatter만 바꾼 커밋"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/frontmatter-only-commits-hide-stale-pages.md
-x-okfbp-source-sha256: "6612b841d564ab84d625b4c5b48fac0f75ab71938c8608cfd3bffcf835db8ce4"
+x-okfbp-source-sha256: "61e9d92ddd9ffa38eadda892649f61ad43d59194fa5930c399a20404284b4999"
 ---
 
 # frontmatter만 바꾼 커밋은 오래된 페이지를 가립니다

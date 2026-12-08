@@ -3,10 +3,11 @@ type: Practice
 title: 没有改动的字节一律保留，并用真实的 bundle 验证
 description: 重写 frontmatter 的工具应当只改打算改的那几行，其余部分逐字节保留。我们对四个真实 bundle (约 450 份文档) 里的每个键做了往返测试，发现了测试夹具漏掉的三个缺陷。
 tags: [extensions, frontmatter, tools, testing]
+x-okfbp-nav-title: "保留未改动的字节"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/preserve-what-you-did-not-touch.md
-x-okfbp-source-sha256: "fa933703a549289126d40364241e7195a85120b5de167e9110615bf814a6b1e7"
+x-okfbp-source-sha256: "d9c197b4e976f43dbdde339b556e3a32ec42449fd54bd7ae2258288e4467eaca"
 ---
 
 # 没有改动的字节一律保留，并用真实的 bundle 验证

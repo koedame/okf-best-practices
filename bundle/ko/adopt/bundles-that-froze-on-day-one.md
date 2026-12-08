@@ -3,10 +3,11 @@ type: Pitfall
 title: 복사할 수 있는 것으로 채운 번들은 만든 날 그대로 멈췄습니다
 description: 이슈와 위키 페이지를 바탕으로 소규모 번들 12개를 한꺼번에 만들었고, 그 뒤로 번들은 멈췄습니다. 그중 6개에서는 문서 41개가 모두 11시간 안에 만들어졌고, 이후 7.5일 동안 하나도 추가되지 않았습니다. 그사이 코드는 계속 바뀌었고, 일부 문서는 코드보다 뒤처졌습니다.
 tags: [adoption, migration, staleness]
+x-okfbp-nav-title: "만든 날 멈춘 번들"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/bundles-that-froze-on-day-one.md
-x-okfbp-source-sha256: "946008e678cccc34083498b149f15091a890ef7082a76ff81ded66ea92d0dd31"
+x-okfbp-source-sha256: "265516588d22aa6399a119dd94c6b0d6c4997f1ef03de9cd948435c23bd1f468"
 ---
 
 # 복사할 수 있는 것으로 채운 번들은 만든 날 그대로 멈췄습니다

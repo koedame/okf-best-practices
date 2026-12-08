@@ -3,10 +3,11 @@ type: Practice
 title: 再確認の依頼は、そのきっかけになった上流の変更ごとにまとめる
 description: 上流のファイルに最後に触れたコミットをキーにすると、約 1,500 件の再確認の依頼は 84 のグループに分かれ、1 グループあたりの中央値は 6 件でした。上流の変更は 1 回だけ読み、ツールがすでに持っている事実でグループに順位を付け、グループ単位でまとめて確認します。
 tags: [staleness, recheck, review]
+x-okfbp-nav-title: "上流の変更ごとの再確認"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/group-rechecks-by-the-upstream-change.md
-x-okfbp-source-sha256: "d3caabfa32d25c564af1de22f58d92ee1688ce2c744f0ad15b687ff5b1ea4a01"
+x-okfbp-source-sha256: "f7c2c9ea96fbacd0e89ca980da57c153421b72566314d74123a7d9cfb738869d"
 ---
 
 # 再確認の依頼は、そのきっかけになった上流の変更ごとにまとめる

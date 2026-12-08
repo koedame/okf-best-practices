@@ -3,6 +3,7 @@ type: Practice
 title: Create documents in bulk without reloading the bundle each time
 description: Creating about 1,900 documents took about an hour because the tool reloaded and reparsed the whole bundle after each one. Adding each new file to what was already loaded, and not reparsing unchanged text, brought it to 20 seconds.
 tags: [scale, performance, tooling, migration]
+x-okfbp-nav-title: "Bulk creation"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---

@@ -3,10 +3,11 @@ type: Practice
 title: Usar las herramientas para mostrar los problemas antes de usarlas para bloquear el trabajo
 description: Cuando nuestra herramienta de trazabilidad bloqueaba el trabajo, las personas y los agentes buscaban la manera de sortearlo, y una de esas maneras falseó el registro que se quería proteger. Bloquear solo por hechos que una máquina pueda verificar; mostrar todo lo que requiere criterio y dejar que las personas actúen.
 tags: [people, review, checks, agents]
+x-okfbp-nav-title: "Mostrar antes que bloquear"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/visibility-over-enforcement.md
-x-okfbp-source-sha256: "b285e4276df6b337973afac0de2eeec9c2a8da50c100c7d4f039f94b1e81e4c1"
+x-okfbp-source-sha256: "1c6619ea14a6bdbc34d0914d6c26781fe55df7a32fb47dae5cd8dae765292552"
 ---
 
 # Usar las herramientas para mostrar los problemas antes de usarlas para bloquear el trabajo

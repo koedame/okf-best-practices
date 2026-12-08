@@ -3,10 +3,11 @@ type: Comparison
 title: LLM Wiki 从一段提示词起步，OKF 把它的形态固定下来，让其他工具可以依赖
 description: LLM Wiki 是一种模式：你收集资料，由 LLM 据此编写并维护一个 Markdown wiki，起步时不需要任何规则。OKF 把这一模式形式化为一种格式，规定了必需的 type、固定的 index 和更新日志形式，以及可选的来源字段。当工具、其他人或其他 bundle 也要读同一批文件时，这些规定就有了回报。
 tags: [llm-wiki, agents, index, log, comparison]
+x-okfbp-nav-title: "OKF 与 LLM Wiki"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-the-llm-wiki-pattern.md
-x-okfbp-source-sha256: "eebbf1d314e49a067faed828d03bcddc6fac02cc1783bc8d79b4013230c5fe5f"
+x-okfbp-source-sha256: "1902500454ac80e830d8026e0bf388b9f1019674a8b0a91d4e43f6adfd02b82e"
 ---
 
 # LLM Wiki 从一段提示词起步，OKF 把它的形态固定下来，让其他工具可以依赖

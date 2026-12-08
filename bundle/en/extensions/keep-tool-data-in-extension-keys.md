@@ -3,6 +3,7 @@ type: Practice
 title: Put everything your tool owns under x- keys
 description: Keep a tool's data in x-<producer>- keys and use standard keys only for what they mean in the specification. Any OKF consumer can then read your pages, and no future version of the specification can collide with your keys.
 tags: [extensions, frontmatter, tools]
+x-okfbp-nav-title: "Tool data in x- keys"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 ---

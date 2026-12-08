@@ -3,10 +3,11 @@ type: Comparison
 title: LLM Wiki는 프롬프트 하나로 시작하고, OKF는 다른 도구가 기댈 수 있도록 그 형태를 고정합니다
 description: LLM Wiki는 직접 모은 자료를 바탕으로 LLM이 Markdown 위키를 쓰고 관리하는 패턴이며, 시작하는 데 규칙이 필요 없습니다. OKF는 이 패턴을 필수 타입, 정해진 인덱스와 로그의 형태, 선택적인 출처 필드를 갖춘 형식으로 정리했습니다. 도구나 다른 사람, 다른 번들이 같은 파일을 읽어야 한다면 이 형식은 비용을 들일 만합니다.
 tags: [llm-wiki, agents, index, log, comparison]
+x-okfbp-nav-title: "OKF와 LLM Wiki"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-the-llm-wiki-pattern.md
-x-okfbp-source-sha256: "eebbf1d314e49a067faed828d03bcddc6fac02cc1783bc8d79b4013230c5fe5f"
+x-okfbp-source-sha256: "1902500454ac80e830d8026e0bf388b9f1019674a8b0a91d4e43f6adfd02b82e"
 ---
 
 # LLM Wiki는 프롬프트 하나로 시작하고, OKF는 다른 도구가 기댈 수 있도록 그 형태를 고정합니다

@@ -5,7 +5,7 @@ description: Cómo habla esta guía. Para quién se escribe, los cinco rasgos de
 tags: [meta, writing]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/tone-of-voice.md
-x-okfbp-source-sha256: "3ac7ea2cef66622cd2950c06ac061194c9278977cd7e8a6bd409033ae6ff40ec"
+x-okfbp-source-sha256: "16eefdae31a25f9da15a49d98c6db717b27db2c09031b04e471b5227b2563156"
 ---
 
 # Tono de voz
@@ -86,6 +86,8 @@ Una página de práctica o de trampa responde, por este orden, a:
 Cuando lo importante es una estructura o un flujo, se usa un diagrama; cuando es un número que cambia, un gráfico. Un diagrama tiene que mostrar algo que el texto no transmite igual de rápido; si solo decora, se quita. Cada figura lleva un texto alternativo que dice a qué conclusión lleva, no qué aspecto tiene.
 
 Los encabezados son frases o sintagmas nominales que dicen a qué conclusión llega la sección: «Los enlaces no son dependencias», no «Sobre los enlaces».
+
+El título de una página es una frase así, y una frase no cabe donde las páginas se listan por nombre: la barra lateral, la ruta de navegación y los enlaces a la página anterior y a la siguiente. Cuando un título supera los 40 caracteres (20 en japonés, chino y coreano, cuyos caracteres son más o menos el doble de anchos), la página lleva además un nombre corto en `x-okfbp-nav-title`. Escríbelo como un sintagma nominal que nombre el tema, no como una frase cortada, y dentro del mismo límite. El encabezado de la propia página, su `<title>`, `llms.txt` y los resultados de MCP conservan el título completo. `tools/check-bundle` falla si un título largo no tiene nombre corto y si un nombre corto supera el límite.
 
 ## Qué propósito cumple una página
 

@@ -3,10 +3,11 @@ type: Pitfall
 title: 只改 frontmatter 的提交会让过时页面隐形
 description: 过时检测器如果按最后一次提交给页面定日期，就会把添加 frontmatter 的提交算作一次编辑，正文早已过时的页面也就从候选里消失了。拿我们的历史回放，旧的定日期方式在迁移当天会丢掉 36% 的候选。应当按最后一次修改正文的提交给每个页面定日期。
 tags: [frontmatter, staleness, migration]
+x-okfbp-nav-title: "只改 frontmatter 的提交"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/frontmatter-only-commits-hide-stale-pages.md
-x-okfbp-source-sha256: "6612b841d564ab84d625b4c5b48fac0f75ab71938c8608cfd3bffcf835db8ce4"
+x-okfbp-source-sha256: "61e9d92ddd9ffa38eadda892649f61ad43d59194fa5930c399a20404284b4999"
 ---
 
 # 只改 frontmatter 的提交会让过时页面隐形

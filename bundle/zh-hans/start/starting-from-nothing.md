@@ -3,10 +3,11 @@ type: Practice
 title: 从零开始的 bundle 先标为草稿，等代码和测试到位后再打开所有检查
 description: 在一个没有可迁移内容的新项目中，13 分钟内写了 84 份文档，54 条需求没有一条有测试设计。这样的 bundle 要标为草稿，在同一个变更中重建 index，并在代码和测试结果关联之后打开所有检查；有一个 bundle 在约 22 小时后做到了这一点。
 tags: [adoption, checks, drafting]
+x-okfbp-nav-title: "从零开始"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/starting-from-nothing.md
-x-okfbp-source-sha256: "969382f96a8f5391ec9587e67c4dbc0ab898efde812d82fc6c61a60b345910bb"
+x-okfbp-source-sha256: "9c36520e5ad5bc5f838980e1cc55c8fb0a5bc0724b9fd95fd79db562bd971b98"
 ---
 
 # 从零开始的 bundle 先标为草稿，等代码和测试到位后再打开所有检查

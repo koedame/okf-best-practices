@@ -3,10 +3,11 @@ type: Comparison
 title: OKF가 일반 Markdown에 더하는 것은 타입, 인덱스, 검사입니다
 description: "OKF 페이지는 frontmatter 몇 줄이 붙은 일반 Markdown 페이지입니다. 다른 점은 모든 페이지에 타입이 있고, 디렉터리마다 페이지 목록을 둘 수 있으며, 검사 도구로 이 둘을 강제할 수 있다는 것입니다. 인덱스를 읽는 사람도 검사 도구를 돌리는 사람도 없다면 일반 Markdown으로 충분합니다."
 tags: [markdown, index, checks, comparison]
+x-okfbp-nav-title: "OKF와 일반 Markdown"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-plain-markdown.md
-x-okfbp-source-sha256: "662deccae78ac18949f2050d1a38525fc96c8f727d9329c96a723a5957c5cdd1"
+x-okfbp-source-sha256: "9de67c94d1578e1e89636d114326ad4a4be81a6d7a385be147de39a1bb77e4a1"
 ---
 
 # OKF가 일반 Markdown에 더하는 것은 타입, 인덱스, 검사입니다

@@ -3,10 +3,11 @@ type: Practice
 title: "Una agent skill para una especificación que cambia mantiene separado el texto de cada versión"
 description: "Antes de la 1.0, OKF puede romper la compatibilidad entre versiones menores, así que un agente puede encontrarse con bundles escritos para versiones distintas. Una agent skill debería guardar el texto de la especificación de cada versión en su propio archivo de referencia y poner en su archivo de entrada solo la detección de versión, los pasos de migración y las prohibiciones del escritor."
 tags: [agents, skills, versions]
+x-okfbp-nav-title: "Agent skill para una especificación viva"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/a-skill-for-a-moving-spec.md
-x-okfbp-source-sha256: "07c20ef0b9cca45e85304a6c874e7f42a1e079b518dc9027c80e74c4c261f7b8"
+x-okfbp-source-sha256: "2e8df557b3310843b62c925a8fa08f920bbf425111a448d40f384b4021d5885c"
 ---
 
 # Una agent skill para una especificación que cambia mantiene separado el texto de cada versión

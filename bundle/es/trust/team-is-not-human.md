@@ -3,10 +3,11 @@ type: Practice
 title: Un actor team nunca es una revisión humana, así que conviene elegir antes los nombres de actor
 description: En OKF, solo un actor human puede hacer que una página esté revisada por una persona; un actor team se queda en «confirmado por una máquina». Firmamos el trabajo rutinario con un único actor team, usamos un actor human solo cuando esa persona comprobó esa página, y fijamos los nombres antes de escribir la primera página.
 tags: [trust, actors, review]
+x-okfbp-nav-title: "El actor team no es revisión humana"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/team-is-not-human.md
-x-okfbp-source-sha256: "48b25b0d4a8310804d0df4063825c2d4164eb8d222706f506afc8c5ba37b6b07"
+x-okfbp-source-sha256: "b38494c991c6bdd354f995f7c1327d1477d3782f838c470e1cd777740a539a2e"
 ---
 
 # Un actor team nunca es una revisión humana, así que conviene elegir antes los nombres de actor

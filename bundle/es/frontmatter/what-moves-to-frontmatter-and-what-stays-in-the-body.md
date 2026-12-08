@@ -3,10 +3,11 @@ type: Practice
 title: Poner en el frontmatter lo que compara una herramienta y en el cuerpo lo que sopesa quien lee
 description: En nuestros bundles de trazabilidad, el frontmatter de un documento tiene una mediana de 17 líneas y varía poco según el tipo, así que solo pesa más que el cuerpo cuando el cuerpo es corto. Conviene dejar en el frontmatter los valores que una herramienta compara, sigue o cuenta, dejar en el cuerpo los motivos y los ejemplos, y guardar una sola copia de cada dato.
 tags: [frontmatter, extensions, tools]
+x-okfbp-nav-title: "Frontmatter o cuerpo"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/what-moves-to-frontmatter-and-what-stays-in-the-body.md
-x-okfbp-source-sha256: "668477966c3abd6c70d6008c7a72c7144a32fcdfb5c6382b1947d6bb9238d4e0"
+x-okfbp-source-sha256: "00e73f51d6d6aea0f9541845402720fd0810226dfb21e27a9399ac1bb9973b23"
 ---
 
 # Poner en el frontmatter lo que compara una herramienta y en el cuerpo lo que sopesa quien lee

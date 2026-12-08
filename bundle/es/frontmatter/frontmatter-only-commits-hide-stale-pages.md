@@ -3,10 +3,11 @@ type: Pitfall
 title: Los commits que solo cambian el frontmatter ocultan las páginas desactualizadas
 description: Un detector de contenido desactualizado que fecha una página por su último commit trata como una edición el commit que añadió el frontmatter, de modo que las páginas con el cuerpo desfasado desaparecen de la lista de candidatas. Al reproducir nuestro historial, el fechado antiguo habría eliminado el 36 % de las candidatas el día en que migramos. Cada página debe fecharse por el último commit que cambió su cuerpo.
 tags: [frontmatter, staleness, migration]
+x-okfbp-nav-title: "Commits solo de frontmatter"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/frontmatter-only-commits-hide-stale-pages.md
-x-okfbp-source-sha256: "6612b841d564ab84d625b4c5b48fac0f75ab71938c8608cfd3bffcf835db8ce4"
+x-okfbp-source-sha256: "61e9d92ddd9ffa38eadda892649f61ad43d59194fa5930c399a20404284b4999"
 ---
 
 # Los commits que solo cambian el frontmatter ocultan las páginas desactualizadas

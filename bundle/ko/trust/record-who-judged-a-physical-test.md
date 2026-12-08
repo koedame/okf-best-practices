@@ -3,10 +3,11 @@ type: Practice
 title: 물리 장치 테스트마다 누가 준비하고, 실행하고, 판정했는지 기록하세요
 description: 물리 장치를 다루는 프로젝트에서, 사람이 물리 작업을 한 2개를 포함해 테스트 결과 12개를 모두 에이전트가 판정했으므로, 요구사항 15개 중 사람이 종단 간으로 확인한 것은 0개였습니다. 준비, 조작, 판정을 따로 기록하고, 실패한 실행은 그것을 대체한 실행 옆에 남기고, 시도하지 않은 항목은 건너뜀으로 기록하세요.
 tags: [trust, testing, hardware, agents]
+x-okfbp-nav-title: "물리 테스트의 판정자"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/record-who-judged-a-physical-test.md
-x-okfbp-source-sha256: "0154073d588811f272bfac0aa11ed04c7329a25124a34b5db4945aad551fe77c"
+x-okfbp-source-sha256: "19ee88a18b225dee03f2a6f4f4fca27877d002c7b252a1b26330035377c94b0a"
 ---
 
 # 물리 장치 테스트마다 누가 준비하고, 실행하고, 판정했는지 기록하세요

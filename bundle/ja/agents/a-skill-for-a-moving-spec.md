@@ -3,10 +3,11 @@ type: Practice
 title: 仕様が変わり続けている間の Agent Skills は、バージョンごとの本文を分けておく
 description: 1.0 より前の OKF はマイナーバージョンの間で互換性を壊すことがあり、エージェントは別々のバージョンで書かれたバンドルを扱うことがあります。Agent Skills では、バージョンごとの仕様の本文を別々の参照ファイルに置き、入口のファイルにはバージョンの判定、移行の手順、書き手の禁止事項だけを置きます。
 tags: [agents, skills, versions]
+x-okfbp-nav-title: "変わる仕様の Agent Skills"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/a-skill-for-a-moving-spec.md
-x-okfbp-source-sha256: "07c20ef0b9cca45e85304a6c874e7f42a1e079b518dc9027c80e74c4c261f7b8"
+x-okfbp-source-sha256: "2e8df557b3310843b62c925a8fa08f920bbf425111a448d40f384b4021d5885c"
 ---
 
 # 仕様が変わり続けている間の Agent Skills は、バージョンごとの本文を分けておく

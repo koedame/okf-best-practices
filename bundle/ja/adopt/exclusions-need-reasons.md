@@ -3,10 +3,11 @@ type: Practice
 title: "frontmatter を付けられない Markdown は、理由つきの除外表に置く"
 description: "Markdown ファイルの中には、OKF の frontmatter を足すと壊れるものがあります。そうしたファイルを 1 つずつ、またはパターンで、1 行の理由とともに表に載せます。ファイルがなくなった項目はチェッカーに報告させ、表に古い項目が溜まらないようにします。"
 tags: [adoption, checks, exclusions]
+x-okfbp-nav-title: "理由つきの除外表"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/exclusions-need-reasons.md
-x-okfbp-source-sha256: "23bbf654d22539b9a83c77bfe3d8f5c3f854713da12f733b7c0a4296ea741320"
+x-okfbp-source-sha256: "ac5e17dab8024e609d432d47f29c70aa9345d22d4dd5781aefbb540df756e7e5"
 ---
 
 # frontmatter を付けられない Markdown は、理由つきの除外表に置く

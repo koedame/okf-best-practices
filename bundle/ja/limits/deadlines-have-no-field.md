@@ -3,10 +3,11 @@ type: Concept
 title: 期限とマイルストーンを書くフィールドがなかったので、あるプロジェクトはメモに書いた
 description: あるプロジェクトは 1 日に 2 回計画を書き直し、粗い最初のリリースと、期限つきで先送りした作業の台帳に分けました。そして、OKF でもツールでも表せないことを 7 つ挙げました。日付、マイルストーン、「いまではないが、その日までに」は、メモと独自のフェーズと課題追跡ツールに置かれました。
 tags: [limits, planning, frontmatter]
+x-okfbp-nav-title: "期限とマイルストーン"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/deadlines-have-no-field.md
-x-okfbp-source-sha256: "139791285059976ece6b4e1542a1fcf09da398fd595b060002db6a3691e2fad2"
+x-okfbp-source-sha256: "30b0f9a8803428a9f5793a1b2bab2740d1f8a9de8df8630a7ac0b4a4fd95639c"
 ---
 
 # 期限とマイルストーンを書くフィールドがなかったので、あるプロジェクトはメモに書いた

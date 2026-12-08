@@ -3,10 +3,11 @@ type: Practice
 title: team 执行者不算人工评审，执行者名称要先定好
 description: 在 OKF 中，只有 human 执行者能让页面达到 human-reviewed，team 执行者最多到 machine-confirmed。日常工作我们统一用一个 team 执行者署名，只有当某人确实检查过某个页面时才用 human 执行者；这些名称在写第一个页面之前就定好了。
 tags: [trust, actors, review]
+x-okfbp-nav-title: "team 不算人工评审"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/team-is-not-human.md
-x-okfbp-source-sha256: "48b25b0d4a8310804d0df4063825c2d4164eb8d222706f506afc8c5ba37b6b07"
+x-okfbp-source-sha256: "b38494c991c6bdd354f995f7c1327d1477d3782f838c470e1cd777740a539a2e"
 ---
 
 # team 执行者不算人工评审，执行者名称要先定好

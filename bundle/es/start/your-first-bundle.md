@@ -3,10 +3,11 @@ type: Playbook
 title: Un primer bundle es un directorio, un índice en la raíz y cinco reglas desde el primer día
 description: Empezar con un directorio que ya se mantiene. Añadir un index.md raíz con okf_version, dar a cada página type, title y description después de leerla, listar todas las páginas en un índice y adoptar cinco reglas el primer día. La única regla que añadimos tarde nos costó reescribir 17 páginas y código.
 tags: [getting-started, bundle, index]
+x-okfbp-nav-title: "Un primer bundle"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/your-first-bundle.md
-x-okfbp-source-sha256: "42944710ce4a34a203a567c3f7dc64390e44eb2fe5d4ebfede7dcadcd78d475a"
+x-okfbp-source-sha256: "db0aa59cc8b5d434d824d69aa15148d70b0f383e40a1fc18e51ec51a415e8d24"
 ---
 
 # Un primer bundle es un directorio, un índice en la raíz y cinco reglas desde el primer día

@@ -3,10 +3,11 @@ type: Overview
 title: 人、LLM エージェント、ツールはそれぞれ確実にできる仕事を受け持ち、3 者とも同じファイルを読む
 description: このガイドのプラクティスは、答えが 1 つに決まるチェックをツールに、読むことと下書きを LLM エージェントに任せ、判断とレビューを人に残します。3 者とも YAML frontmatter つきの同じ Markdown ファイルを読むので、OKF ではこの分担が成り立ちます。
 tags: [people, agents, checks, design]
+x-okfbp-nav-title: "人・エージェント・ツールの分担"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/people-agents-and-tools-share-one-file.md
-x-okfbp-source-sha256: "4383f28e1122353f35753e6dcd8bfcc86237295a371ad8c8ba942d704995e7be"
+x-okfbp-source-sha256: "ed95be07e8807e6759d76eca3f943f5789932388a0e988c27a89f7672a6cb9cd"
 ---
 
 # 人、LLM エージェント、ツールはそれぞれ確実にできる仕事を受け持ち、3 者とも同じファイルを読む

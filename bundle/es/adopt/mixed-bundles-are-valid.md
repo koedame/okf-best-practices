@@ -3,10 +3,11 @@ type: Practice
 title: Las páginas migradas y las no migradas pueden compartir un bundle
 description: Un archivo Markdown sin type no es un concepto y los consumidores lo omiten, así que un bundle a medio migrar sigue siendo conforme. Eso permite migrar poco a poco, pero la lista de excepciones tiene que estar en el checker y borrarse cuando termine la migración.
 tags: [adoption, migration, conformance]
+x-okfbp-nav-title: "Bundles con páginas migradas y no"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/mixed-bundles-are-valid.md
-x-okfbp-source-sha256: "495aa708cec3dca879a025f16c55be6546bd2e25f524df9e5bf70af9796c573a"
+x-okfbp-source-sha256: "6017108f483f41a9f515e99bc878825aca5548802b4e901afca356d07c10351e"
 ---
 
 # Las páginas migradas y las no migradas pueden compartir un bundle

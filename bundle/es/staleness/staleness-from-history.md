@@ -3,10 +3,11 @@ type: Practice
 title: "El contenido desactualizado se puede detectar con el historial, sin hashes en el frontmatter"
 description: "Al reproducir unos cinco meses de commits, un detector que usaba solo el historial del control de versiones y las rutas de archivo escritas en cada página señaló el 54,2 % de las correcciones reales, y el 89,1 % una vez apartadas las páginas editadas en el mismo commit que su dependencia. Conviene guardar hashes en el frontmatter solo cuando una página debe comprobarse lejos de su historial."
 tags: [staleness, history, sources]
+x-okfbp-nav-title: "Desactualizado según el historial"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/staleness-from-history.md
-x-okfbp-source-sha256: "4b3d2bf3cdf51da8c2ab3ed172f7574cba7918c2782c6c9a5188e2098b96f207"
+x-okfbp-source-sha256: "7623a0e013fd8adf826c37d44d2e197d61a5bf45978e8bfe3bd4ddb51d7db4f0"
 ---
 
 # El contenido desactualizado se puede detectar con el historial, sin hashes en el frontmatter

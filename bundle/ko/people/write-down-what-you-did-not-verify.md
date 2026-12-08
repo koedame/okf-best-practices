@@ -3,10 +3,11 @@ type: Practice
 title: 모든 의사 결정 기록에 검증하지 않은 것을 적는 절을 두세요
 description: "결정은 가정을 바탕으로 내리지만, 독자는 그중 어느 가정을 확인했는지 알 수 없습니다. 가정마다 어떻게 확인했고 결과가 어땠는지, 또는 확인하지 않고 진행한 이유와 어떤 일이 생기면 다시 확인할지를 적게 하고, 둘 중 어느 것도 없는 항목은 검사 도구가 거부하게 하세요."
 tags: [decisions, review, people, checks]
+x-okfbp-nav-title: "검증하지 않은 것 적기"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/write-down-what-you-did-not-verify.md
-x-okfbp-source-sha256: "08f3ecf80004446896f9854bd86ef81effc46006ca1ba5678d6d2e72f19d8dd9"
+x-okfbp-source-sha256: "a0d180676c60c7897da9ac4c15e02b5fa8612756cd2ba4850466539603e0b100"
 ---
 
 # 모든 의사 결정 기록에 검증하지 않은 것을 적는 절을 두세요

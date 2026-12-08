@@ -3,10 +3,11 @@ type: Practice
 title: 实体设备上的每个测试，都要分别记录由谁准备、运行和判定
 description: "在一个带实体设备的项目里，12 个测试结果全部由智能体判定，包括由人完成实体操作的那 2 个，因此 15 条需求中没有一条由人做过端到端的检查。分别记录准备、操作和判定，把失败的运行留在取代它的运行旁边，并把没有尝试的项目记为跳过。"
 tags: [trust, testing, hardware, agents]
+x-okfbp-nav-title: "记录谁判定实体测试"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/record-who-judged-a-physical-test.md
-x-okfbp-source-sha256: "0154073d588811f272bfac0aa11ed04c7329a25124a34b5db4945aad551fe77c"
+x-okfbp-source-sha256: "19ee88a18b225dee03f2a6f4f4fca27877d002c7b252a1b26330035377c94b0a"
 ---
 
 # 实体设备上的每个测试，都要分别记录由谁准备、运行和判定

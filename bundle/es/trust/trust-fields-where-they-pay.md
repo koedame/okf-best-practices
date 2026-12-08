@@ -3,10 +3,11 @@ type: Practice
 title: Poner los campos de confianza solo en las páginas que deben mantenerse al día con una fuente
 description: Al añadir sources y un hash del contenido a todas las páginas (unas 215) no encontramos nada que el historial de versiones no detectara ya, y de una muestra aleatoria de 40 advertencias, 36 no necesitaban ninguna corrección. Conservamos sources, generated y verified en un solo bundle de 17 páginas de diseño que siguen 11 archivos de configuración, y una prueba falla cuando uno de esos archivos cambia y su página no.
 tags: [trust, sources, staleness, measurement]
+x-okfbp-nav-title: "Campos de confianza donde rinden"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/trust-fields-where-they-pay.md
-x-okfbp-source-sha256: "f468e5641e689ff18f6d3e2c5aa798e83ce32f474f9a3b7bc9f615032439b4ee"
+x-okfbp-source-sha256: "cae2534fe3d002596de55944c5061eaaaaa6ae2a174dd50b1f0d8e3a826203fd"
 ---
 
 # Poner los campos de confianza solo en las páginas que deben mantenerse al día con una fuente

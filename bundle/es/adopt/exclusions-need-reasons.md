@@ -3,10 +3,11 @@ type: Practice
 title: Guardar en una tabla de exclusiones, con motivos, el Markdown que no admite frontmatter
 description: Algunos archivos Markdown se rompen si se les añade frontmatter de OKF. Conviene listar cada uno, o un patrón, con un motivo de una línea, y hacer que el checker avise de las entradas cuyos archivos ya no existen, para que la tabla no se llene de entradas muertas.
 tags: [adoption, checks, exclusions]
+x-okfbp-nav-title: "Tabla de exclusiones con motivos"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/exclusions-need-reasons.md
-x-okfbp-source-sha256: "23bbf654d22539b9a83c77bfe3d8f5c3f854713da12f733b7c0a4296ea741320"
+x-okfbp-source-sha256: "ac5e17dab8024e609d432d47f29c70aa9345d22d4dd5781aefbb540df756e7e5"
 ---
 
 # Guardar en una tabla de exclusiones, con motivos, el Markdown que no admite frontmatter

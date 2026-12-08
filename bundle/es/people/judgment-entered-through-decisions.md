@@ -3,10 +3,11 @@ type: Practice
 title: Las personas juzgaron mediante decisiones sobre preguntas abiertas, no mediante revisiones
 description: En los bundles de unos 20 proyectos, ningún documento tenía una revisión humana, y el criterio de las personas entró en cambio como decisiones sobre preguntas abiertas, 18 de 38 en un bundle. Conviene contar con ese camino, registrar cada decisión donde la herramienta la lee y esperar que las decisiones se acumulen detrás de una sola persona.
 tags: [people, review, decisions, agents]
+x-okfbp-nav-title: "Juicio mediante decisiones"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/judgment-entered-through-decisions.md
-x-okfbp-source-sha256: "f70ede3ea56d058cf759aaddd5398a95dcce06429ca9f5d41383f310d8a1a348"
+x-okfbp-source-sha256: "2fec7e8640128f1496eee357a182885279c3d323a6687d858e21060747d7828e"
 ---
 
 # Las personas juzgaron mediante decisiones sobre preguntas abiertas, no mediante revisiones

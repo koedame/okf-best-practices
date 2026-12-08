@@ -3,10 +3,11 @@ type: Comparison
 title: wiki 更容易编辑，OKF bundle 更容易评审和检查
 description: 对不用 git 的人来说，wiki 更容易编辑和搜索。OKF bundle 提供 diff、合入前的评审、持续集成 (CI) 中的检查，以及智能体不需要 wiki API 就能读的页面。如果要把 bundle 的页面发到 wiki，先去掉 frontmatter，并改写只在别的系统里才有效的链接。
 tags: [wiki, review, agents, comparison]
+x-okfbp-nav-title: "OKF 与 wiki"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-a-wiki.md
-x-okfbp-source-sha256: "35e8d866eb6e925dc6358199360bb5b38ff2916f3c5357adba493fdc986d3ae4"
+x-okfbp-source-sha256: "589cb2130e28899e4bea213924ab6d2cadbf942b9268f82bdcc96f44c5dcf6bc"
 ---
 
 # wiki 更容易编辑，OKF bundle 更容易评审和检查

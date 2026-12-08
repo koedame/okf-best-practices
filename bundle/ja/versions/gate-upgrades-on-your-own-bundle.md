@@ -3,10 +3,11 @@ type: Practice
 title: 新しいツールのバージョンは、自分のバンドルで通ったときだけ採用する
 description: 依存しているドキュメントツールは、1 日に何度も新しいバージョンを出すことがあります。自動ジョブは、ツール自身のテストが通り、新しいチェッカーがメインのバンドルで新しいエラーを報告しなかったときだけ、新しいバージョンをインストールします。そのため、そのチェックの外にある小さなバンドルは、エラーを抱えたまま 106 回のアップグレードを受けました。
 tags: [versions, tools, automation]
+x-okfbp-nav-title: "自バンドルでのアップグレード判定"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/gate-upgrades-on-your-own-bundle.md
-x-okfbp-source-sha256: "8cb44a19aa63c8ed9cadffe752601feaee07ab23639a0561508e7b583379b0ba"
+x-okfbp-source-sha256: "ae33e1238936104dec951462d40d976a9f4ef4431c7a5fae7f20f57092f2d8e5"
 ---
 
 # 新しいツールのバージョンは、自分のバンドルで通ったときだけ採用する

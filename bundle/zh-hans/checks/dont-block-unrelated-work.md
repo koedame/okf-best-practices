@@ -6,7 +6,7 @@ tags: [checks, ci, traceability]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/dont-block-unrelated-work.md
-x-okfbp-source-sha256: "ea96857362172f5ba174282f1e8b0f4a8f92bf0a56cff8944b90384e95497ccb"
+x-okfbp-source-sha256: "46c191f5fbbe5cf0b4017d533db3625a5011562fa623194812ba1ea233aa82da"
 ---
 
 # 一个没有关联的测试，不该拦住所有人的工作

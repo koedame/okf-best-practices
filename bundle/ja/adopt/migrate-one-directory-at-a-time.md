@@ -3,10 +3,11 @@ type: Practice
 title: "ディレクトリを 1 つずつ移行し、それができないときはスクリプトが生成したものを確かめる"
 description: "ページはバッチに分けて移し、誰かが 1 つずつ読んで description を書きます。期限があってスクリプト 1 回で移すしかないときは、元のすべての行がどこかの文書に入ったことを確かめ、スクリプトが作り出した部分は壊れるものと考えてください。約 1,000 文書を移したある移行では、テンプレートの description が約 640 件、リンク切れが約 840 件出ました。"
 tags: [adoption, migration, descriptions]
+x-okfbp-nav-title: "ディレクトリ単位の移行"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/migrate-one-directory-at-a-time.md
-x-okfbp-source-sha256: "316b8401e88c4b62828e4ddc7bf0a732801b428a5b40bc0820a50e35dbe78e0c"
+x-okfbp-source-sha256: "ba822d016ad2aa47f780a84556cf170017740b238e9f635da6445b84017dfd87"
 ---
 
 # ディレクトリを 1 つずつ移行し、それができないときはスクリプトが生成したものを確かめる

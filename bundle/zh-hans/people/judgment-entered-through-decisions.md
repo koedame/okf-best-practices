@@ -3,10 +3,11 @@ type: Practice
 title: 人做判断，靠的是决定待解决问题，而不是评审
 description: "在约 20 个项目的 bundle 中，没有一份文档经过人工评审；人的判断是以决定待解决问题的形式进来的，在其中一个 bundle 里，38 个问题中有 18 个由人决定。要为这条途径做好准备：把每个决定记在工具会读的地方，并且料到决定会在一个人那里排起队。"
 tags: [people, review, decisions, agents]
+x-okfbp-nav-title: "通过决定来判断"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/judgment-entered-through-decisions.md
-x-okfbp-source-sha256: "f70ede3ea56d058cf759aaddd5398a95dcce06429ca9f5d41383f310d8a1a348"
+x-okfbp-source-sha256: "2fec7e8640128f1496eee357a182885279c3d323a6687d858e21060747d7828e"
 ---
 
 # 人做判断，靠的是决定待解决问题，而不是评审

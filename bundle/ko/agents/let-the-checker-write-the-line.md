@@ -3,10 +3,11 @@ type: Practice
 title: 검사 도구가 추가할 줄을 정확히 출력하게 하기
 description: OKF 페이지를 쓰는 에이전트는 인덱스 줄을 빠뜨리고, 정해 둔 타입 어휘에 없는 타입 이름을 쓰고, 상대 경로를 잘못된 기준으로 썼습니다. 검사 도구가 빠진 줄을 직접 출력하게 했으므로, 고칠 때는 판단할 필요 없이 복사하면 됩니다.
 tags: [agents, checks, index]
+x-okfbp-nav-title: "검사 도구가 줄을 출력"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/let-the-checker-write-the-line.md
-x-okfbp-source-sha256: "3e6808fcf8d9bef0fb7326683101333e07bea09f9d206815828f95c03d936332"
+x-okfbp-source-sha256: "517043cbbeb2fca8a3022705e2a7ea51fb91fe3fbef4be36c32a81b1e72fe12e"
 ---
 
 # 검사 도구가 추가할 줄을 정확히 출력하게 하기
