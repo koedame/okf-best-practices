@@ -5,24 +5,12 @@ what worked, what failed, and why.
 
 Read the guide at **<https://okf-best-practices.koeda.me>**, in English, Japanese, Simplified Chinese, Spanish and Korean.
 
+**For AI agents:** [add the MCP server or install the skill](#use-the-guide-from-an-agent) to use the guide from Claude Code and other agents.
+
 This is an unofficial guide, maintained by the Koedame developer community. It is not affiliated with or endorsed by the maintainers of the
 OKF specification. The specification itself lives in the
 [open-knowledge-format](https://github.com/open-knowledge-format/open-knowledge-format) repository and is the
 normative source; where this guide and the specification disagree, the specification wins.
-
-## What is here
-
-| Path | Contents |
-|---|---|
-| `bundle/` | The guide itself, kept as an OKF bundle (Markdown with YAML frontmatter). `bundle/en/` is the source; `ja`, `zh-hans`, `es` and `ko` are translations that mirror its paths. |
-| `site/` | The website: static pages plus a small Worker (`site/worker/`) that answers `/mcp`. The static part is built with [Astro](https://astro.build) and [Basecoat UI](https://basecoatui.com). It reads `bundle/` in place and builds one page per Markdown file in each language, plus the Markdown sources, `llms.txt`, `sitemap.xml`, `robots.txt`, `/.well-known/security.txt` and archives of each language. |
-| `skills/` | The `okf-best-practices` agent skill ([Agent Skills](https://agentskills.io/) format): steps for creating, converting, fixing and checking an OKF bundle, with the v0.3 rules, templates and checks under `references/`. |
-| `.claude-plugin/` | The plugin and marketplace manifests that let Claude Code install the skill from this repository. |
-| `i18n/` | The glossary of the words each translation uses (`terms.yaml`) and the [guide for translators](./i18n/README.md). |
-| `tools/` | The checks this repository runs on itself. They are also a worked example for people who write a checker for their own bundle (not a supported tool; see the skill's `references/checks.md`). `check-bundle` validates the bundle and checks translations against the glossary; `stamp-translation` records which English version a translation was written against; `check-skill` checks the skill and the plugin manifests. |
-| `.github/` | Workflows (bundle checks, dependency audit, CodeQL) and Dependabot settings. |
-
-More will be listed here as it lands.
 
 ## Use the guide from an agent
 
@@ -58,6 +46,20 @@ cp -R okf-best-practices/skills/okf-best-practices ~/.claude/skills/
 
 The guide is also available as [`llms.txt`](https://okf-best-practices.koeda.me/llms.txt), as Markdown at every page's
 address with `.md` instead of the trailing slash, and as one `.tar.gz` archive per language.
+
+## What is here
+
+| Path | Contents |
+|---|---|
+| `bundle/` | The guide itself, kept as an OKF bundle (Markdown with YAML frontmatter). `bundle/en/` is the source; `ja`, `zh-hans`, `es` and `ko` are translations that mirror its paths. |
+| `site/` | The website: static pages plus a small Worker (`site/worker/`) that answers `/mcp`. The static part is built with [Astro](https://astro.build) and [Basecoat UI](https://basecoatui.com). It reads `bundle/` in place and builds one page per Markdown file in each language, plus the Markdown sources, `llms.txt`, `sitemap.xml`, `robots.txt`, `/.well-known/security.txt` and archives of each language. |
+| `skills/` | The `okf-best-practices` agent skill ([Agent Skills](https://agentskills.io/) format): steps for creating, converting, fixing and checking an OKF bundle, with the v0.3 rules, templates and checks under `references/`. |
+| `.claude-plugin/` | The plugin and marketplace manifests that let Claude Code install the skill from this repository. |
+| `i18n/` | The glossary of the words each translation uses (`terms.yaml`) and the [guide for translators](./i18n/README.md). |
+| `tools/` | The checks this repository runs on itself. They are also a worked example for people who write a checker for their own bundle (not a supported tool; see the skill's `references/checks.md`). `check-bundle` validates the bundle and checks translations against the glossary; `stamp-translation` records which English version a translation was written against; `check-skill` checks the skill and the plugin manifests. |
+| `.github/` | Workflows (bundle checks, dependency audit, CodeQL) and Dependabot settings. |
+
+More will be listed here as it lands.
 
 ## Issues and pull requests
 
