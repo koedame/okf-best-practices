@@ -5,14 +5,14 @@ what worked, what failed, and why.
 
 Read the guide at **<https://okf-best-practices.koeda.me>**, in English, Japanese, Simplified Chinese, Spanish and Korean.
 
-**For AI agents:** [add the MCP server or install the skill](#use-the-guide-from-an-agent) to use the guide from Claude Code, Codex, Gemini CLI, GitHub Copilot, Cursor and other agents.
+**For AI agents:** [add the MCP server or install the skill](#for-ai-agents) to use the guide from Claude Code, Codex, Gemini CLI, GitHub Copilot, Cursor and other agents.
 
 This is an unofficial guide, maintained by the Koedame developer community. It is not affiliated with or endorsed by the maintainers of the
 OKF specification. The specification itself lives in the
 [open-knowledge-format](https://github.com/open-knowledge-format/open-knowledge-format) repository and is the
 normative source; where this guide and the specification disagree, the specification wins.
 
-## Use the guide from an agent
+## For AI agents
 
 The page [Use this guide from an agent](https://okf-best-practices.koeda.me/meta/use-with-agents/) has the details
 and more configuration examples.
