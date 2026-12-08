@@ -36,6 +36,27 @@ const MARKETPLACE = JSON.stringify({
   plugins: [{ name: 'sample-plugin', source: './', description: 'A plugin.' }],
 });
 
+const DESCRIPTION = 'A plugin.';
+const AGENT_PLUGIN = JSON.stringify({
+  $schema: 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
+  name: 'sample-plugin',
+  description: DESCRIPTION,
+});
+const AGENT_MARKETPLACE = JSON.stringify({
+  name: 'sample-market',
+  plugins: [{
+    name: 'sample-plugin',
+    source: { source: 'local', path: './' },
+    policy: { installation: 'AVAILABLE', authentication: 'ON_INSTALL' },
+  }],
+});
+const GEMINI = JSON.stringify({
+  name: 'sample-plugin',
+  version: '1.0.0',
+  description: DESCRIPTION,
+  mcpServers: { guide: { url: 'https://okf-best-practices.koeda.me/mcp', type: 'http' } },
+});
+
 /** A repository with one skill, a plugin manifest and one bundle page, all valid. */
 function validRepo() {
   return {
@@ -43,6 +64,9 @@ function validRepo() {
     'skills/sample-skill/references/rules.md': RULES,
     '.claude-plugin/plugin.json': PLUGIN,
     '.claude-plugin/marketplace.json': MARKETPLACE,
+    'plugin.json': AGENT_PLUGIN,
+    '.agents/plugins/marketplace.json': AGENT_MARKETPLACE,
+    'gemini-extension.json': GEMINI,
     'bundle/en/index.md': '---\nokf_version: "0.3"\n---\n# Guide\n',
     'bundle/en/start/what-is-okf.md': '---\ntype: Overview\n---\n# What\n',
   };
@@ -175,6 +199,80 @@ describe('plugin manifests', () => {
 
   test('when a manifest sets version, it reports plugin-version', () => {
     assert.deepEqual(codes({ ...validRepo(), '.claude-plugin/plugin.json': JSON.stringify({ ...JSON.parse(PLUGIN), version: '1.0.0' }) }), ['plugin-version']);
+  });
+});
+
+/** validRepo() with the JSON file at `path` replaced by `change(parsed)`. */
+const changed = (path, change) => {
+  const files = validRepo();
+  const data = JSON.parse(files[path]);
+  change(data);
+  return { ...files, [path]: JSON.stringify(data) };
+};
+
+describe('manifests for Codex and other agents that read the Agent Plugins format', () => {
+  test('when plugin.json is missing, it reports agent-manifest', () => {
+    const files = validRepo();
+    delete files['plugin.json'];
+    assert.ok(codes(files).includes('agent-manifest'));
+  });
+
+  test('when plugin.json names a different schema, it reports agent-manifest', () => {
+    assert.deepEqual(codes(changed('plugin.json', (d) => { d.$schema = 'https://example.com/schema.json'; })), ['agent-manifest']);
+  });
+
+  test('when plugin.json sets version, it reports plugin-version', () => {
+    assert.deepEqual(codes(changed('plugin.json', (d) => { d.version = '1.0.0'; })), ['plugin-version']);
+  });
+
+  test('when the Codex marketplace is missing, it reports agent-marketplace', () => {
+    const files = validRepo();
+    delete files['.agents/plugins/marketplace.json'];
+    assert.deepEqual(codes(files), ['agent-marketplace']);
+  });
+
+  test('when the Codex marketplace entry names a different plugin, it reports agent-marketplace', () => {
+    assert.deepEqual(codes(changed('.agents/plugins/marketplace.json', (d) => { d.plugins[0].name = 'other'; })), ['agent-marketplace']);
+  });
+
+  test('when the Codex marketplace entry does not point at the repository root, it reports agent-marketplace', () => {
+    assert.deepEqual(codes(changed('.agents/plugins/marketplace.json', (d) => { d.plugins[0].source.path = './plugins/sample'; })), ['agent-marketplace']);
+  });
+
+  test('when the Codex marketplace entry has no installation policy, it reports agent-marketplace', () => {
+    assert.deepEqual(codes(changed('.agents/plugins/marketplace.json', (d) => { delete d.plugins[0].policy.installation; })), ['agent-marketplace']);
+  });
+});
+
+describe('the Gemini CLI extension', () => {
+  test('when gemini-extension.json is missing, it reports agent-manifest', () => {
+    const files = validRepo();
+    delete files['gemini-extension.json'];
+    assert.ok(codes(files).includes('agent-manifest'));
+  });
+
+  test('when the extension has no version, it reports agent-manifest because Gemini CLI refuses it', () => {
+    assert.deepEqual(codes(changed('gemini-extension.json', (d) => { delete d.version; })), ['agent-manifest']);
+  });
+
+  test('when the extension name differs from plugin.json, it reports agent-manifest', () => {
+    assert.deepEqual(codes(changed('gemini-extension.json', (d) => { d.name = 'other-name'; })), ['agent-manifest']);
+  });
+
+  test('when the extension lists no MCP server, it reports agent-mcp', () => {
+    assert.deepEqual(codes(changed('gemini-extension.json', (d) => { delete d.mcpServers; })), ['agent-mcp']);
+  });
+
+  test('when the MCP server uses the deprecated httpUrl, it reports agent-mcp', () => {
+    assert.deepEqual(codes(changed('gemini-extension.json', (d) => { d.mcpServers.guide = { httpUrl: d.mcpServers.guide.url }; })), ['agent-mcp']);
+  });
+
+  test('when the MCP server points at another address, it reports agent-mcp', () => {
+    assert.deepEqual(codes(changed('gemini-extension.json', (d) => { d.mcpServers.guide.url = 'https://example.com/mcp'; })), ['agent-mcp']);
+  });
+
+  test('when the descriptions of the manifests differ, it reports agent-description', () => {
+    assert.deepEqual(codes(changed('gemini-extension.json', (d) => { d.description = 'Something else.'; })), ['agent-description']);
   });
 });
 

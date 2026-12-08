@@ -6,8 +6,8 @@ import { checkSkills } from './lib/skill.js';
 
 const USAGE = `Usage: check-skill [<repository dir>]
 
-Checks the agent skills under skills/ and the plugin manifests in .claude-plugin/ (default: the repository
-that holds this script). Prints one line per finding: <severity> <code> <path>: <message>
+Checks the agent skills under skills/ and the manifests that install them (.claude-plugin/, plugin.json,
+.agents/plugins/ and gemini-extension.json) (default: the repository that holds this script). Prints one line per finding: <severity> <code> <path>: <message>
 Exit status: 0 = no findings, 1 = findings, 2 = bad usage.`;
 
 const args = process.argv.slice(2);

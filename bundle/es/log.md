@@ -1,5 +1,6 @@
 # Registro de cambios
 
+- 2026-12-08: En la página del agente se explica, con una tabla para cada caso, cómo conectar el endpoint MCP e instalar la skill desde Codex, Gemini CLI, GitHub Copilot, Cursor, OpenCode, Windsurf, Claude Desktop y ChatGPT.
 - 2026-12-08: Se añadieron listas de páginas según lo que el lector venía a hacer (tutoriales, guías prácticas, referencia, explicación), determinadas por el `type` de cada página, y la página de tono de voz explica cómo un tipo obtiene su propósito.
 - 2026-12-08: Se limitaron las frases en inglés a 50 palabras y se dividieron las 17 que las superaban, y la traducción al japonés se comprueba ahora con textlint según la guía de estilo de JTF. Ambas comprobaciones hacen fallar la compilación.
 - 2026-12-07: La página de agentes ahora dice que ni el endpoint MCP ni la skill comprueban un bundle y que no se distribuye ningún verificador, y se escribió qué debe hacer un verificador propio.

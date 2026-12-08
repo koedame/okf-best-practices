@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "okf-best-practices",
+  "description": "Create, convert, fix and check Open Knowledge Format (OKF) bundles, following the OKF Best Practices guide.",
+  "author": { "name": "koedame" },
+  "homepage": "https://okf-best-practices.koeda.me/",
+  "repository": "https://github.com/koedame/okf-best-practices",
+  "license": "Apache-2.0",
+  "keywords": ["okf", "open-knowledge-format", "documentation", "markdown"]
+}
