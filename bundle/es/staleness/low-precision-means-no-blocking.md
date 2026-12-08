@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Baja precisión, sin bloqueo"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/low-precision-means-no-blocking.md
-x-okfbp-source-sha256: "e6ae4af66bbfc6f5235165ac07f673ef802b665e35726211f2c714e414e715cb"
+x-okfbp-source-sha256: "8dcd3a6dc8b93c76bc133c80c0a08f467193a91d2e60feab3105d39fb7309977"
 ---
 
 # Una advertencia de contenido desactualizado que acierta una de cada diez veces no debe bloquear

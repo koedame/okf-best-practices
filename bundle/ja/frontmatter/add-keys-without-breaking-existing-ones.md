@@ -24,7 +24,7 @@ x-okfbp-source-sha256: "a3413dfd7464b1bf789a9600798b859bb5b362f049e93e8a0cd4908f
 
 ![足すのは 3 行だけで、既存のツールが読むキーは 1 バイトも変わりません。](add-keys-without-breaking-existing-ones.svg)
 
-前:
+前：
 
 ```markdown
 ---
@@ -36,7 +36,7 @@ sources:
 ---
 ```
 
-後:
+後：
 
 ```markdown
 ---
@@ -71,7 +71,7 @@ sources:
 既存のキーを残して足すより、名前を変えたほうがよいのは次のときです。
 
 - 既存のキーが仕様のキーと名前で衝突し、意味が違う。
-- キーを読むツールを安く変えられる。データを `x-` キーに移すと、バンドルが整理されます。[ツールのデータは拡張キーに置く](../extensions/keep-tool-data-in-extension-keys.md)を参照してください。プレフィックスは、[プレフィックスは早めに決める](../extensions/choose-your-prefix-early.md)で説明しているとおり、一度で決めてください。
+- キーを読むツールを安く変えられます。データを `x-` キーに移すと、バンドルが整理されます。[ツールのデータは拡張キーに置く](../extensions/keep-tool-data-in-extension-keys.md)を参照してください。プレフィックスは、[プレフィックスは早めに決める](../extensions/choose-your-prefix-early.md)で説明しているとおり、一度で決めてください。
 
 ## 根拠
 

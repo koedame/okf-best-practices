@@ -7,7 +7,7 @@ x-okfbp-nav-title: "脚注与 wikilink"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/footnotes-and-wikilinks.md
-x-okfbp-source-sha256: "a9a43f5659996d77ca20e5d70373ce1d3657743b57f721d5349919adbf3c4de2"
+x-okfbp-source-sha256: "67d0194b7edc0e6513f829f3997aa01aef94504d7dc28bb8a014075330d3cfd4"
 ---
 
 # 脚注和 wikilink 在 OKF 中另有含义

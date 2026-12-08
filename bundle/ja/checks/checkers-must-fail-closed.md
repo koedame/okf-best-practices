@@ -7,7 +7,7 @@ x-okfbp-nav-title: "動かないチェッカーの扱い"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/checkers-must-fail-closed.md
-x-okfbp-source-sha256: "a7376912a516a4df6f53e5cc8dc609d0c0cfcc5cbec7184143b7d0008174c6a0"
+x-okfbp-source-sha256: "54372fc9f29f79150de8aa38a1f0923c1bd24d611b067c18a17770fad551c8a0"
 ---
 
 # チェッカーが動かないときの答えは「合格」ではない

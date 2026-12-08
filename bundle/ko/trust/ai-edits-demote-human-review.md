@@ -7,7 +7,7 @@ x-okfbp-nav-title: "에이전트 수정과 검토"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/ai-edits-demote-human-review.md
-x-okfbp-source-sha256: "a3d64a8c0db031a7547d4220a0685c274564c1542e70fcb13dc67ff759431f84"
+x-okfbp-source-sha256: "a972e7ad158493af329be004dfa8360fe91766534ce86ea28d9a590e5bc59f4c"
 ---
 
 # 에이전트가 페이지를 다시 쓰면 사람의 검토는 이력이 됩니다

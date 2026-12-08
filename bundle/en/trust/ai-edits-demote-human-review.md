@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: When an agent rewrites a page, the human review becomes history
-description: Under OKF v0.3, a review older than the last meaningful change no longer counts, so every agent rewrite drops a page back to unverified. We kept that rule, made every agent list the reviews it dropped, and narrowed human review to needs and requirements, but in the bundles of about 20 other projects there was no review to drop, and in three bundles that use the narrower range, none of the 18 to 22 needs and requirements in each was reviewed.
+description: Under OKF v0.3, a review older than the last meaningful change no longer counts, so every agent rewrite drops a page back to unverified. We kept that rule, made every agent list the reviews it dropped, and narrowed human review to needs and requirements. But in the bundles of about 20 other projects there was no review to drop. In three bundles that use the narrower range, none of the 18 to 22 needs and requirements in each was reviewed.
 tags: [trust, review, agents]
 x-okfbp-nav-title: "AI edits demote human review"
 x-okfbp-evidence: measured

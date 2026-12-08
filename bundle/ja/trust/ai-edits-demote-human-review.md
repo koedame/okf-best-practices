@@ -7,7 +7,7 @@ x-okfbp-nav-title: "エージェントの書き換えとレビュー"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/ai-edits-demote-human-review.md
-x-okfbp-source-sha256: "a3d64a8c0db031a7547d4220a0685c274564c1542e70fcb13dc67ff759431f84"
+x-okfbp-source-sha256: "a972e7ad158493af329be004dfa8360fe91766534ce86ea28d9a590e5bc59f4c"
 ---
 
 # エージェントがページを書き換えると、人によるレビューは履歴になる

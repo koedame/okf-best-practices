@@ -7,7 +7,7 @@ x-okfbp-nav-title: "stale_after와 이력"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/stale-after-or-history.md
-x-okfbp-source-sha256: "bf7ee36332072ecaaac961b6be10cbe106d5d29a31659bb4b4107342840552d2"
+x-okfbp-source-sha256: "fb7282b851cad3d1a37b26bc0bf0822ce17da2742c090326ba3983c6fdaa435d"
 ---
 
 # 검토 날짜가 실제로 정해져 있을 때만 stale_after를 쓰고, 오래된 페이지는 이력으로 찾아내세요

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "OKF가 필요 없을 때"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/when-not-to-use-okf.md
-x-okfbp-source-sha256: "415ce60d8dee79399b4f364cb6e231c00b2df234699c898be010c14f0fb96c63"
+x-okfbp-source-sha256: "11c1c29408efeb4fa6ec70d7c288451890432a886f84fd12fe75a76f215bf168"
 ---
 
 # 검색이 이미 답을 주거나, 페이지가 적거나, 인덱스를 읽는 사람이 없다면 OKF가 필요 없을 수 있습니다

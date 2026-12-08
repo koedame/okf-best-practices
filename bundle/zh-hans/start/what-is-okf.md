@@ -6,7 +6,7 @@ tags: [okf, specification, bundle]
 x-okfbp-nav-title: "什么是 OKF"
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-is-okf.md
-x-okfbp-source-sha256: "2a8d06ba094962eb6ddc2370d739b51890a07323eefe43811dff409b29ca0b26"
+x-okfbp-source-sha256: "25f07805a34e4af08fd6b10cbe712c2b846506aeb2740fd0c5aa7c269a2788c1"
 ---
 
 # OKF 是由带 YAML frontmatter 的 Markdown 文件组成的目录

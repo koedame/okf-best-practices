@@ -22,12 +22,12 @@ OKF はまだ 1.0 に達していません。v0.1 から v0.3 までのアップ
 
 1. **`timestamp` が `generated.at` に置き換わった**。`generated` がない場合、コンシューマーは古い `timestamp` にフォールバックしてもかまいません。
 
-   ```yaml
-   # v0.1
-   timestamp: "<when the content last changed>"
-   # v0.2 and later
-   generated: { by: writer-agent/1.0, at: "<when the content last changed>" }
-   ```
+```yaml
+# v0.1
+timestamp: "<when the content last changed>"
+# v0.2 and later
+generated: { by: writer-agent/1.0, at: "<when the content last changed>" }
+```
 
 2. **本文の `# Citations` リストが、frontmatter の `sources` に置き換わった**。コンシューマーは、古い `# Citations` の節を引き続きパースしてもかまいません。
 
@@ -35,13 +35,13 @@ v0.2 から v0.3 への変更（OKF v0.3 §13.1）は次のとおりです。
 
 3. **先頭に `/` のないパスフィールドは、そのフィールドを書いたファイルのディレクトリを起点に解決するようになった**。v0.2 の例のようにバンドルのルートを起点にして `/` なしで書いたパスは、もう解決されません。バージョンを 0.2 以前と宣言しているバンドルや、バージョンを宣言していないバンドルでは、コンシューマーがフォールバックとしてバンドルのルートから試してもかまいません（OKF v0.3 §6.2）。
 
-   ```yaml
-   # in the file guides/deploy.md
-   superseded_by: guides/deploy-v2.md     # v0.2 reading: from the bundle root
-                                          # v0.3 reading: guides/guides/deploy-v2.md
-   superseded_by: deploy-v2.md            # v0.3: from this file's directory
-   superseded_by: /guides/deploy-v2.md    # both versions: a leading / means the bundle root
-   ```
+```yaml
+# in the file guides/deploy.md
+superseded_by: guides/deploy-v2.md     # v0.2 reading: from the bundle root
+                                       # v0.3 reading: guides/guides/deploy-v2.md
+superseded_by: deploy-v2.md            # v0.3: from this file's directory
+superseded_by: /guides/deploy-v2.md    # both versions: a leading / means the bundle root
+```
 
 4. **信頼レベルは、いま有効な検証だけで決まるようになった**。`verified` イベントが有効なのは、その時刻が `generated.at` 以降の場合だけです（OKF v0.3 §5.3）。人がレビューしたあとで編集されたページは、人がレビューしたページとして扱われなくなります。フォールバックはありません。
 

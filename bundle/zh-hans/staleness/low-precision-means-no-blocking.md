@@ -6,7 +6,7 @@ tags: [staleness, precision, checks]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/low-precision-means-no-blocking.md
-x-okfbp-source-sha256: "e6ae4af66bbfc6f5235165ac07f673ef802b665e35726211f2c714e414e715cb"
+x-okfbp-source-sha256: "8dcd3a6dc8b93c76bc133c80c0a08f467193a91d2e60feab3105d39fb7309977"
 ---
 
 # 十次只对一次的过时警告不该阻断

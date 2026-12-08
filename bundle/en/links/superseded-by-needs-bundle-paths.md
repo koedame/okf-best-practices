@@ -25,7 +25,7 @@ superseded_by: docs/decisions/0042-cache-by-route.md   # from the repository roo
 ---
 ```
 
-[The specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) lists `superseded_by` as a path field (OKF v0.3 §6.2) and resolves every in-bundle path the same way: a value with a scheme is an absolute URL, a value starting with `/` is resolved from the bundle root, and anything else is resolved from the directory of the file that contains it (OKF v0.3 §6). Our value had no leading slash, so a tool looked for `docs/decisions/docs/decisions/0042-cache-by-route.md`.
+[The specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) lists `superseded_by` as a path field (OKF v0.3 §6.2) and resolves every in-bundle path the same way (OKF v0.3 §6). A value with a scheme is an absolute URL, a value starting with `/` is resolved from the bundle root, and anything else is resolved from the directory of the file that contains it. Our value had no leading slash, so a tool looked for `docs/decisions/docs/decisions/0042-cache-by-route.md`.
 
 The specification has a fallback for older bundles: if a bundle declares `okf_version` 0.2 or earlier, or no version, a consumer MAY try such a value from the bundle root (OKF v0.3 §6.2). It would not have saved us. The fallback starts at the bundle root, not at the repository root, so it looks for `docs/decisions/docs/decisions/0042-cache-by-route.md` too. We tried it: with the bundle's `okf_version` changed to `"0.2"`, the validator reported the same warning. Resolving bare paths from the file's directory is one of the two breaking changes from v0.2 to v0.3 (OKF v0.3 §13.1), but the mistake is older than that change.
 

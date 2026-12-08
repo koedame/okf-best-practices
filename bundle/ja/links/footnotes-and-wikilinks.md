@@ -1,13 +1,13 @@
 ---
 type: Pitfall
 title: OKF では脚注とウィキリンクの意味が違う
-description: OKF は脚注のラベルを sources への参照として読むため、通常の脚注にはバリデーターが警告を出します。[[wikilink]] はそもそもリンクとして扱わないので、どのチェックも報告しません。脚注はそのまま残し、Wiki から来たページに残っていた約 650 個のウィキリンクを見つけ、本文中のリンク切れはエラーではなく情報として報告しています。
+description: OKF は脚注のラベルを sources への参照として読むため、通常の脚注にはバリデーターが警告を出します。`[[wikilink]]` はそもそもリンクとして扱わないので、どのチェックも報告しません。脚注はそのまま残し、Wiki から来たページに残っていた約 650 個のウィキリンクを見つけ、本文中のリンク切れはエラーではなく情報として報告しています。
 tags: [links, markdown, validation]
 x-okfbp-nav-title: "脚注とウィキリンク"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/footnotes-and-wikilinks.md
-x-okfbp-source-sha256: "a9a43f5659996d77ca20e5d70373ce1d3657743b57f721d5349919adbf3c4de2"
+x-okfbp-source-sha256: "67d0194b7edc0e6513f829f3997aa01aef94504d7dc28bb8a014075330d3cfd4"
 ---
 
 # OKF では脚注とウィキリンクの意味が違う

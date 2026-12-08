@@ -7,7 +7,7 @@ x-okfbp-nav-title: "OKF 的收益与代价"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/benefits-and-costs.md
-x-okfbp-source-sha256: "9a81453e206dc7a6f6d3f571705fac50d5908681bce4bac2dacb5f5a32fce4a5"
+x-okfbp-source-sha256: "9c0ab19aa2333924c9d512e1842631fd7ac062e5432e122ca0aa7adb2b3b85af"
 ---
 
 # OKF 带来的是统一的页面形态和好查的 index，而不是更好的检测或回答

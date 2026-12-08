@@ -7,7 +7,7 @@ x-okfbp-nav-title: "stale_after o historial"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/stale-after-or-history.md
-x-okfbp-source-sha256: "bf7ee36332072ecaaac961b6be10cbe106d5d29a31659bb4b4107342840552d2"
+x-okfbp-source-sha256: "fb7282b851cad3d1a37b26bc0bf0822ce17da2742c090326ba3983c6fdaa435d"
 ---
 
 # Dejar stale_after vacío salvo que la fecha de revisión sea real, y detectar el contenido desactualizado a partir del historial

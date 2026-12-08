@@ -88,8 +88,20 @@ After you update a translation to match the English page, record that with
 `./stamp-translation ../bundle/ja/start/what-is-okf.md`. It rewrites only the `x-okfbp-source-sha256` line.
 
 Translations are also checked against `i18n/terms.yaml`: a word the glossary tells that language to avoid is an
-error, another spelling of a glossary word is a warning. How to translate, and how to add a term or a language, is
-in [i18n/README.md](./i18n/README.md).
+error, another spelling of a glossary word is a warning.
+
+`check-bundle` also checks the prose itself, and fails on either of these:
+
+- **English sentence length.** No sentence in `bundle/en` runs past 50 words (`long-sentence`). A list item counts as one
+  sentence, a code span as one word; headings, tables and fenced code are skipped. Split the sentence or cut it. The
+  limit and the reason for it are on the [tone of voice](./bundle/en/meta/tone-of-voice.md) page.
+- **Japanese style.** Every file in `bundle/ja` goes through [textlint](https://textlint.org/) with the rules of
+  the [JTF Japanese style guide](https://www.jtf.jp/pdf/jtf_style_guide.pdf)
+  (`textlint-rule-preset-jtf-style`, MIT). Each finding is an error (`ja-style`) that names the line and the rule. The
+  settings are in `tools/.textlintrc.yml`; a rule is switched off there only with the reason beside it. To see the
+  findings with textlint's own output, run `npx textlint "../bundle/ja/**/*.md"` in `tools/`.
+
+How to translate, and how to add a term or a language, is in [i18n/README.md](./i18n/README.md).
 
 ## Working on the site
 

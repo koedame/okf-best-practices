@@ -375,3 +375,48 @@ describe('unrendered emphasis', () => {
     assert.deepEqual(found('See (**this**) and "**that**".'), []);
   });
 });
+
+describe('the limit on English sentences, as the bundle check reports it', () => {
+  const longText = (n) => `${Array.from({ length: n }, () => 'word').join(' ')}.`;
+  const withBody = (body) => {
+    const files = validBundle();
+    files['en/practices/keep-required-keys-small.md'] = PRACTICE.replace('Body of the practice.', body);
+    return files;
+  };
+
+  test('when an English sentence is over 50 words, it reports long-sentence as an error', () => {
+    const result = check(withBody(longText(51)));
+    assert.ok(codes(result).includes('error long-sentence en/practices/keep-required-keys-small.md'));
+    assert.equal(result.summary.errors, 1);
+  });
+
+  test('when an English sentence has 50 words, it reports nothing', () => {
+    assert.deepEqual(codes(check(withBody(longText(50)))), []);
+  });
+
+  test('when only a translation has a long sentence, it is not reported', () => {
+    const files = translatedBundle();
+    files['ja/practices/keep-required-keys-small.md'] += longText(80);
+    assert.deepEqual(codes(check(files)).filter((c) => c.includes('long-sentence')), []);
+  });
+});
+
+describe('the Japanese style check, as the command reports it', () => {
+  const run = (files) => spawnSync(process.execPath, [CLI, writeBundle(files), '--terms', REAL_TERMS], { encoding: 'utf8' });
+  const jaWith = (body) => {
+    const files = translatedBundle();
+    files['ja/practices/keep-required-keys-small.md'] = files['ja/practices/keep-required-keys-small.md'].replace('Translated body.', body);
+    return files;
+  };
+
+  test('when a Japanese file departs from the style guide, the command prints ja-style and exits 1', () => {
+    const r = run(jaWith('測定: 1 回です。'));
+    assert.equal(r.status, 1);
+    assert.match(r.stdout, /^error ja-style ja\/practices\/keep-required-keys-small\.md: Line \d+, column \d+: 4\.2\.7/m);
+  });
+
+  test('when the Japanese files follow the style guide, the command exits 0', () => {
+    const r = run(jaWith('測定：1 回です。'));
+    assert.equal(r.status, 0, r.stdout);
+  });
+});

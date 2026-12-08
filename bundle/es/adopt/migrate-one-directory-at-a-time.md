@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Migrar un directorio cada vez"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/migrate-one-directory-at-a-time.md
-x-okfbp-source-sha256: "6f113ffdee5979bd26e545701c32121abd8034baaf45e5b0fd58ffe9117336e2"
+x-okfbp-source-sha256: "ba822d016ad2aa47f780a84556cf170017740b238e9f635da6445b84017dfd87"
 ---
 
 # Migrar un directorio cada vez y, cuando no se pueda, comprobar lo que generó el script

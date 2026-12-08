@@ -7,7 +7,7 @@ x-okfbp-nav-title: "superseded_by 的路径写法"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/superseded-by-needs-bundle-paths.md
-x-okfbp-source-sha256: "5c6dbceb0db1903839d7c765740f2f643f35454cc2954fdb4027b96a33af5e93"
+x-okfbp-source-sha256: "1cbdbe4c178e7cb79837fa2efb41b66a00c27a44eb9658aaa35ad7112de0a9aa"
 ---
 
 # superseded_by 要写成相对于页面的路径，而不是相对于仓库的路径

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "得たものと得なかったもの"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/benefits-and-costs.md
-x-okfbp-source-sha256: "9a81453e206dc7a6f6d3f571705fac50d5908681bce4bac2dacb5f5a32fce4a5"
+x-okfbp-source-sha256: "9c0ab19aa2333924c9d512e1842631fd7ac062e5432e122ca0aa7adb2b3b85af"
 ---
 
 # OKF で得たのは統一された形と読めるインデックスで、検出や回答の改善ではなかった

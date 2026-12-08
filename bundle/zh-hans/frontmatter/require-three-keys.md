@@ -7,7 +7,7 @@ x-okfbp-nav-title: "必填的三个键"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/require-three-keys.md
-x-okfbp-source-sha256: "628aa373f11e0ecbbff6a7d3d6a3fdc5bc52b005d690cc6775ac88e6ae5ed4f1"
+x-okfbp-source-sha256: "1bcc2dba7ee5665bf475d15a368587ed04dff19c3f0140ee35f591f9683a4c15"
 ---
 
 # 除了 type，还要求 title 和 description

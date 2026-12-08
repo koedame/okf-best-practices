@@ -7,7 +7,7 @@ x-okfbp-nav-title: "公開リポジトリからの文書の移動"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/moving-documents-out-of-a-public-repository.md
-x-okfbp-source-sha256: "72eb01847f10357e765762f2d0a766b5feefe7fab52e0e78d39f7d213a470c87"
+x-okfbp-source-sha256: "b7e23ffd7bb8f915201d13ef84326f0179a09f530c69d46c5337f1e369bee329"
 ---
 
 # 公開リポジトリから文書を移すときは 2 段階で進め、そのあと元の場所を指したままのものを片付ける

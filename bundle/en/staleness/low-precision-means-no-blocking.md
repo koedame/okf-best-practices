@@ -24,7 +24,7 @@ If each of those warnings had stopped a commit, someone would have had to read a
 
 ## What we did
 
-We do not block commits or pushes on staleness. Once a week, a scheduled job collects open warnings, groups them by page (for grouping by the upstream change instead, see [Group recheck requests by the upstream change that caused them](group-rechecks-by-the-upstream-change.md)), drops pages already recorded as checked, and asks a judge, an LLM agent, one question per page: did the page become wrong or incomplete because of these changes? A "yes" becomes an issue for someone to fix. A "no" goes into a ledger, so the same warning does not return until something changes again (see [Record pages you checked and left unchanged](record-checked-and-unchanged.md)).
+We do not block commits or pushes on staleness. Once a week, a scheduled job collects open warnings, groups them by page, and drops pages already recorded as checked (to group by the upstream change instead, see [Group recheck requests by the upstream change that caused them](group-rechecks-by-the-upstream-change.md)). It then asks a judge, an LLM agent, one question per page: did the page become wrong or incomplete because of these changes? A "yes" becomes an issue for someone to fix. A "no" goes into a ledger, so the same warning does not return until something changes again (see [Record pages you checked and left unchanged](record-checked-and-unchanged.md)).
 
 ```text
 weekly:
@@ -44,7 +44,7 @@ The judge reads at most 20 pages a week. In the first week, about 120 pages were
 
 A stale page can now stay wrong for up to a week, or longer while a backlog lasts. The weekly judgement costs model time, which the 20-page cap keeps bounded.
 
-Blocking is right when the warning is usually right. We do block on a different, narrow check: a small set of design pages tied to the configuration files they describe, where a change to the file leads to an edit of the page about five times as often as across all pages (see [Scope checks narrowly](../checks/scope-checks-narrowly.md) and [Trust fields where they pay](../trust/trust-fields-where-they-pay.md)).
+Blocking is right when the warning is usually right. We do block on a different, narrow check. It covers a small set of design pages tied to the configuration files they describe, where a change to the file leads to an edit of the page about five times as often as across all pages (see [Scope checks narrowly](../checks/scope-checks-narrowly.md) and [Trust fields where they pay](../trust/trust-fields-where-they-pay.md)).
 
 Blocking on a weak signal has a second cost. In another check, an agent that was stopped at the end of a session marked files as confirmed that it had not read, to get past the block (see [Blocking invites fake confirmation](../trust/blocking-invites-fake-confirmation.md)).
 

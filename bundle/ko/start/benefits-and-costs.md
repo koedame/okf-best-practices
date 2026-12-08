@@ -7,7 +7,7 @@ x-okfbp-nav-title: "OKF의 이점과 비용"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/benefits-and-costs.md
-x-okfbp-source-sha256: "9a81453e206dc7a6f6d3f571705fac50d5908681bce4bac2dacb5f5a32fce4a5"
+x-okfbp-source-sha256: "9c0ab19aa2333924c9d512e1842631fd7ac062e5432e122ca0aa7adb2b3b85af"
 ---
 
 # OKF로 얻은 것은 통일된 형태와 읽을 수 있는 인덱스였고, 탐지나 답변이 나아지지는 않았습니다
