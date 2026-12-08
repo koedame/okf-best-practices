@@ -6,7 +6,7 @@ tags: [frontmatter, type, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/fix-the-type-vocabulary.md
-x-okfbp-source-sha256: "d152717ee6d51b31a6bc3614352276364f87ad6a324cac892e92d890cbd5e8fc"
+x-okfbp-source-sha256: "6fdab6d94b7edd586cb8809abd27f60c1ff2864a6874dd8dc075f56d237e2533"
 ---
 
 # Fijar el vocabulario de tipos en una tabla pequeña

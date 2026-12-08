@@ -54,6 +54,8 @@ Do not promote a level. An `anticipated` problem is not written as if it bit us.
 
 Short sentences. Common words. One idea per paragraph. Second person ("you") for advice, first person plural ("we") for what we did. Active voice. Present tense for rules, past tense for events.
 
+No English sentence runs past 50 words, and `tools/check-bundle` fails one that does. A list item counts as one sentence, and a code span counts as one word. The median sentence in the guide is 15 words and 90% have 28 or fewer, so the limit cuts only the sentences that stack several findings into one. The English page is the source of four translations, and a short original is the easiest to translate the same way each time.
+
 Technical terms keep their established names: frontmatter, bundle, concept, index, RAG, embedding. We do not coin words. A term from the OKF specification is used exactly as the specification uses it, and linked to the specification on first use in a page.
 
 ### 5. Fair to the alternatives
@@ -94,6 +96,7 @@ English is the source. A translation carries the same claims at the same strengt
 - Translate meaning, not words. Use the term a practitioner in that language actually types. Where the community keeps the English term (frontmatter, bundle, RAG), keep it.
 - Keys, type names, file paths and code stay in English in every language.
 - Politeness follows the norm of technical writing in that language, at its plain end: Japanese in です・ます without honorific padding, Korean in 합니다 style, Spanish with "tú" avoided in favor of neutral or infinitive constructions where natural, Chinese in concise written style.
+- The Japanese translation is also checked with textlint against the JTF Japanese style guide, and `tools/check-bundle` fails it on any finding. One rule is switched off because it contradicts the glossary's house style; the reason is in `tools/.textlintrc.yml`.
 - A translation that falls behind the English page says so at the top and links to the English page. A stale page that looks current is worse than a page that admits its age.
 
 ## Words we use the same way everywhere

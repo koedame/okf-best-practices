@@ -62,5 +62,5 @@ OKF を使い続けて分かったことを、新しいページか既存のペ�
 
 ## 公開している場所
 
-- リポジトリ: https://github.com/koedame/okf-best-practices
-- ウェブサイト: https://okf-best-practices.koeda.me
+- リポジトリ：https://github.com/koedame/okf-best-practices
+- ウェブサイト：https://okf-best-practices.koeda.me

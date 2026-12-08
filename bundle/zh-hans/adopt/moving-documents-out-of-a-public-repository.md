@@ -6,7 +6,7 @@ tags: [adoption, migration, public-repositories]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/moving-documents-out-of-a-public-repository.md
-x-okfbp-source-sha256: "460878056eb136030a1f892c520f1f118d3ba14fb58647811236d2934584edb4"
+x-okfbp-source-sha256: "9cae05b0f41393e1d5a471d8b8a11e6325b71cf55f1a634c5ee1f221c012cd96"
 ---
 
 # 分两个阶段把文档移出公开仓库，再清理仍然指回原处的引用

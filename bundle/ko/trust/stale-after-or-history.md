@@ -6,7 +6,7 @@ tags: [trust, staleness, lifecycle]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/stale-after-or-history.md
-x-okfbp-source-sha256: "19417732b5d95155d46ab6792531f091a641cda1e15357cbaa5d8b78a465661c"
+x-okfbp-source-sha256: "1e471b83c32a63488be118b30f7d220495cd0733e741828f3dcb025c9cd299a2"
 ---
 
 # 검토 날짜가 실제로 정해져 있을 때만 stale_after를 쓰고, 오래된 페이지는 이력으로 찾아내세요

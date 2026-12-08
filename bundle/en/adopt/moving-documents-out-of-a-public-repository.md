@@ -9,7 +9,7 @@ x-okfbp-okf-version: "0.3"
 
 # Move documents out of a public repository in two stages, then clean up what still points back
 
-When internal documents must leave a public code repository for a private bundle, do it in two stages: copy them in as mirrors of the public files, and switch each copy to being the source of truth only after the public file is gone and you have confirmed it did not change in between. The move itself can be done within hours. What remains afterwards is a set of references that still point at the old place, and most checks do not report them.
+When internal documents must leave a public code repository for a private bundle, do it in two stages. First copy them in as mirrors of the public files. Then switch each copy to being the source of truth, but only after the public file is gone and you have confirmed it did not change in between. The move itself can be done within hours. What remains afterwards is a set of references that still point at the old place, and most checks do not report them.
 
 ## What happened
 

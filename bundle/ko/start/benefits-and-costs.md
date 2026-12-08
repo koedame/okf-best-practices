@@ -6,7 +6,7 @@ tags: [adoption, costs, evidence]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/benefits-and-costs.md
-x-okfbp-source-sha256: "6fae55aa88e004b2e0cb36d53d983c487974d18b04e27bc3c2abf4b18f6d812f"
+x-okfbp-source-sha256: "59d5e23aea4d05e3c92318484e93dbac0beaa1acab13e959bdcddf8897b1130d"
 ---
 
 # OKF로 얻은 것은 통일된 형태와 읽을 수 있는 인덱스였고, 탐지나 답변이 나아지지는 않았습니다

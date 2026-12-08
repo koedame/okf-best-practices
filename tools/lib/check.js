@@ -4,6 +4,7 @@ import { join, posix } from 'node:path';
 import { parseFrontmatter } from './frontmatter.js';
 import { extractLinks, resolveLink } from './links.js';
 import { TYPES } from './diataxis.js';
+import { longSentences, MAX_SENTENCE_WORDS } from './sentences.js';
 import { validateTerms, checkTermsInFile, checkTermsInString, maskNonProse } from './terms.js';
 
 export const SOURCE_LANGUAGE = 'en';
@@ -44,6 +45,7 @@ export function checkBundle(root, { strictTranslations = false, terms, ui } = {}
     }
     if (lang !== SOURCE_LANGUAGE) checkTranslations(lang, bundle, source, add, translationSeverity);
   }
+  checkSentenceLength(source, add);
   if (terms) checkTerms(bundles, terms, add, ui);
   return finish(findings);
 }
@@ -75,7 +77,17 @@ export function unrenderedBold(text) {
   return bad;
 }
 
-function finish(findings) {
+/** English is the source of every translation, so its sentences are kept short enough to translate the same way four times. */
+function checkSentenceLength(source, add) {
+  for (const [rel, { buffer, frontmatter }] of source.files) {
+    for (const s of longSentences(buffer.toString('utf8'), frontmatter.data?.description)) {
+      const start = s.text.length > 70 ? `${s.text.slice(0, 70)}...` : s.text;
+      add('error', 'long-sentence', `${SOURCE_LANGUAGE}/${rel}`, `Line ${s.line}: a sentence of ${s.words} words, over the limit of ${MAX_SENTENCE_WORDS}; split it or cut it. It starts "${start}"`);
+    }
+  }
+}
+
+export function finish(findings) {
   const order = { error: 0, warning: 1 };
   findings.sort((a, b) => order[a.severity] - order[b.severity] || a.path.localeCompare(b.path) || a.code.localeCompare(b.code));
   const errors = findings.filter((f) => f.severity === 'error').length;
