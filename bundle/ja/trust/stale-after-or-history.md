@@ -6,7 +6,7 @@ tags: [trust, staleness, lifecycle]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/stale-after-or-history.md
-x-okfbp-source-sha256: "19417732b5d95155d46ab6792531f091a641cda1e15357cbaa5d8b78a465661c"
+x-okfbp-source-sha256: "1e471b83c32a63488be118b30f7d220495cd0733e741828f3dcb025c9cd299a2"
 ---
 
 # 見直しの日付が決まっているときだけ stale_after を書き、陳腐化は履歴から検出する
@@ -15,7 +15,7 @@ x-okfbp-source-sha256: "19417732b5d95155d46ab6792531f091a641cda1e15357cbaa5d8b78
 
 ## 仕様の定め
 
-[仕様](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)は、`stale_after` を絶対的な時刻と定義しています。現在時刻がそれと同じか、それより後なら、ページは陳腐化しています。「陳腐化とは、人またはプロセスが内容をもう一度確認しなければならないという意味です。内容が偽であるという意味ではありません。」コンシューマーは、解析できない値を最新のものとして扱ってはなりません（OKF v0.3 §5.5）。
+[仕様](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)は、`stale_after` を絶対的な時刻と定義しています。現在時刻がそれと同じか、それより後なら、ページは陳腐化しています。「陳腐化とは、人またはプロセスが内容をもう一度確認しなければならないという意味です。内容が偽であるという意味ではありません」。コンシューマーは、解析できない値を最新のものとして扱ってはなりません（OKF v0.3 §5.5）。
 
 値は、オフセット付きの RFC 3339 の日時か、その日の UTC の午前 0 時を意味する完全な日付です（OKF v0.3 §5）。出自とライフサイクルのほかのキーと同じく、これも任意です（OKF v0.3 §5）。
 

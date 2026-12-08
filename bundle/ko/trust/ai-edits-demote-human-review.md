@@ -6,7 +6,7 @@ tags: [trust, review, agents]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/ai-edits-demote-human-review.md
-x-okfbp-source-sha256: "69f9150c171d2f1dec3d5eef067e5a50b4e4c2f8585a1e8dcf7b518526b8ea31"
+x-okfbp-source-sha256: "140eaa91c330618d81178253c68e15b15752e451aba875c8ca72c4fd12b15ab9"
 ---
 
 # 에이전트가 페이지를 다시 쓰면 사람의 검토는 이력이 됩니다

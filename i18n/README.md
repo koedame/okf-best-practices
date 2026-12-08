@@ -41,6 +41,8 @@ Whoever translates, a person or a tool, follows the same steps.
    - `warning term-variant`: the page writes a term in another form the glossary lists under `variants` (a
      spelling with or without a long vowel mark, or a second word in use for the same thing). Write the `use` form.
    - `error bad-terms`: `terms.yaml` itself is broken; the message says where.
+   - `error ja-style` (Japanese only): textlint found a departure from the JTF style guide. The message gives the line,
+     the column and the rule; the settings, and the one rule that is switched off, are in `tools/.textlintrc.yml`.
 
    Code blocks, inline code, link targets and URLs are not checked, nor are frontmatter keys. The `title` and
    `description` values are.

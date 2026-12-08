@@ -6,7 +6,7 @@ tags: [adoption, migration, descriptions]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/migrate-one-directory-at-a-time.md
-x-okfbp-source-sha256: "35c8bb7eff0b7732de654464ec4d78e06f0f135329bef3ed2f676ea263a9be5d"
+x-okfbp-source-sha256: "316b8401e88c4b62828e4ddc7bf0a732801b428a5b40bc0820a50e35dbe78e0c"
 ---
 
 # ディレクトリを 1 つずつ移行し、それができないときはスクリプトが生成したものを確かめる

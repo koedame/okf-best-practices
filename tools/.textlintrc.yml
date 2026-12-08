@@ -1,0 +1,8 @@
+# Style check for the Japanese translation (bundle/ja), run by ./check-bundle.
+# The rules come from the JTF Japanese style guide (textlint-rule-preset-jtf-style).
+# A rule is turned off only where it contradicts the house style in i18n/terms.yaml or the guide's tone page.
+rules:
+  preset-jtf-style:
+    # Off: the guide puts a half-width space between Japanese and half-width letters or digits (Markdown ファイル, 3 つ),
+    # following the Microsoft Japanese style guide, as the "ja" style rules in i18n/terms.yaml say. JTF writes them without one.
+    3.1.1.全角文字と半角文字の間: false

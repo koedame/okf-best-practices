@@ -6,7 +6,7 @@ tags: [adoption, migration, public-repositories]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/moving-documents-out-of-a-public-repository.md
-x-okfbp-source-sha256: "460878056eb136030a1f892c520f1f118d3ba14fb58647811236d2934584edb4"
+x-okfbp-source-sha256: "9cae05b0f41393e1d5a471d8b8a11e6325b71cf55f1a634c5ee1f221c012cd96"
 ---
 
 # 공개 리포지토리의 문서는 두 단계로 옮기고, 아직 옛 위치를 가리키는 것을 정리합니다

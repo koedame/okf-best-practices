@@ -5,7 +5,7 @@ description: Cómo habla esta guía. Para quién se escribe, los cinco rasgos de
 tags: [meta, writing]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/tone-of-voice.md
-x-okfbp-source-sha256: "1c50e8311021ed8ab0ad471dcc2b272ace3fcb51df83ea4372cfec9d3e77fd17"
+x-okfbp-source-sha256: "2f95abdf4da350353da88c834e39098a2e61708db683e894a26db7ed5de533e6"
 ---
 
 # Tono de voz
@@ -56,6 +56,8 @@ Nunca se presenta algo con un nivel más alto del que tiene. Un problema `antici
 
 Frases cortas, palabras comunes y una idea por párrafo. Los consejos se escriben con formas impersonales o infinitivos, y lo que hicimos, en primera persona del plural. Voz activa, presente para las reglas y pasado para lo que sucedió.
 
+Ninguna frase en inglés pasa de 50 palabras, y `tools/check-bundle` falla si alguna lo hace. Un elemento de lista cuenta como una frase y un fragmento de código cuenta como una palabra. La frase mediana de la guía tiene 15 palabras y el 90 % tiene 28 o menos, así que el límite solo recorta las frases que amontonan varios hallazgos en una. La página en inglés es el original de cuatro traducciones, y un original corto es el más fácil de traducir igual cada vez.
+
 Los términos técnicos conservan sus nombres establecidos: frontmatter, bundle, concepto, índice, RAG, embedding. No inventamos palabras. Los términos de la especificación de OKF se usan con el mismo sentido que les da la especificación, y la primera vez que aparecen en una página se enlazan a ella.
 
 ### 5. Justa con las alternativas
@@ -92,6 +94,7 @@ El texto original es el inglés. Al traducir no cambia ni lo que se afirma ni la
 - Se traduce el significado, no las palabras. Se usa el término que de verdad escribe un profesional de ese idioma. Cuando la comunidad conserva el término en inglés (frontmatter, bundle, RAG), se conserva.
 - Las claves, los nombres de tipo, las rutas de archivo y el código se quedan en inglés en todos los idiomas.
 - La cortesía sigue la norma de la escritura técnica de cada idioma, en su extremo más llano: el japonés en です・ます sin adornos honoríficos, el coreano en estilo 합니다, el español evitando «tú» en favor de construcciones neutras o de infinitivo cuando resulta natural, y el chino en estilo escrito conciso.
+- La traducción al japonés se comprueba además con textlint según la guía de estilo japonesa de JTF, y `tools/check-bundle` falla ante cualquier hallazgo. Una regla está desactivada porque contradice el estilo de la casa del glosario; el motivo está en `tools/.textlintrc.yml`.
 - Si una traducción no está al día con la página en inglés, lo avisa al principio y enlaza al original. Es peor una página desactualizada que parece vigente que una que reconoce que se ha quedado atrás.
 
 ## Términos que usamos siempre igual

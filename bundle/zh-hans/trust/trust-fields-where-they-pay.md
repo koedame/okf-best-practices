@@ -6,7 +6,7 @@ tags: [trust, sources, staleness, measurement]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/trust-fields-where-they-pay.md
-x-okfbp-source-sha256: "fdf6dcc1db84e61b0b003cd13135a89e739b55dabd059aca9f093ad0bc46fb9b"
+x-okfbp-source-sha256: "f468e5641e689ff18f6d3e2c5aa798e83ce32f474f9a3b7bc9f615032439b4ee"
 ---
 
 # 信任字段只写在必须与来源同步的页面上

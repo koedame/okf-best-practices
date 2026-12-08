@@ -1,6 +1,6 @@
 ---
 type: Practice
-title: team アクターは人によるレビューにならない。アクター名は先に決める
+title: team アクターは人によるレビューにならないので、アクター名は先に決める
 description: OKF でページを human-reviewed にできるのは human アクターだけで、team アクターでは machine-confirmed が上限です。日常の作業には team アクターを 1 つ使い、human アクターは、その人がそのページを確認したときだけ使います。アクター名は最初のページを書く前に決めました。
 tags: [trust, actors, review]
 x-okfbp-evidence: reasoned
@@ -9,7 +9,7 @@ x-okfbp-translation-of: /trust/team-is-not-human.md
 x-okfbp-source-sha256: "48b25b0d4a8310804d0df4063825c2d4164eb8d222706f506afc8c5ba37b6b07"
 ---
 
-# team アクターは人によるレビューにならない。アクター名は先に決める
+# team アクターは人によるレビューにならないので、アクター名は先に決める
 
 `generated` と `verified` に誰の名前で記録するかで、ページの信頼レベルの上限が決まります。`team:` アクターは人を指さないので、ページを `human-reviewed` にすることはありません。アクター名は、最初のページに書き込む前によく考えて決めてください。
 
