@@ -485,11 +485,10 @@ describe('MCP endpoint, response headers', () => {
 });
 
 describe('MCP endpoint, shared lists', () => {
-  test('when the bundle checker changes its list of page types, the search filter follows it', async () => {
+  test('when the table of page types and purposes changes its list of types, the search filter follows it', async () => {
     const { TYPES } = await import('../../worker/catalog.js');
-    // Read as text: importing the checker would need the tools/ dependencies, which the site job does not install.
-    const source = readFileSync(new URL('../../../tools/lib/check.js', import.meta.url), 'utf8');
-    const checked = JSON.parse(source.match(/export const TYPES = (\[[^\]]*\]);/)[1].replaceAll("'", '"'));
+    // diataxis.js imports nothing, so the site job can read it without the tools/ dependencies.
+    const { TYPES: checked } = await import('../../../tools/lib/diataxis.js');
     assert.deepEqual(TYPES, checked);
   });
 });

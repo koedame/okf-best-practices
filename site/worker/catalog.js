@@ -4,7 +4,7 @@
 import { DEFAULT_LANGUAGE, LANGUAGES, SITE_URL } from '../site.config.mjs';
 
 export const LANGUAGE_CODES = LANGUAGES.map((l) => l.dir);
-// The page types a bundle page may declare; tools/lib/check.js holds the same list and a unit test keeps them equal.
+// The page types a bundle page may declare; tools/lib/diataxis.js holds the same list and a unit test keeps them equal.
 export const TYPES = ['Overview', 'Concept', 'Practice', 'Pitfall', 'Comparison', 'Playbook', 'Reference', 'Policy'];
 
 const MANIFEST_PATH = '/mcp-data/manifest.json';

@@ -338,6 +338,15 @@
   .evidence-card [data-level="measured"] .meter > span { background: #7aa5ff; }
   .evidence-card a { @apply mt-6 inline-block text-sm font-medium text-[#a9c4ff] underline underline-offset-4 hover:text-white; }
 
+  /* The four reader purposes on the home page: one box each, four across when there is room. */
+  .purpose-grid { @apply mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4; }
+  .purpose-grid a { @apply grid h-full content-start gap-1.5 rounded-xl border p-5 transition-colors hover:border-[var(--link)]; }
+  .purpose-grid .name { @apply text-[1.0625rem] font-semibold leading-snug; font-family: var(--font-display); }
+  :lang(ja) .purpose-grid .name, :lang(zh-Hans) .purpose-grid .name, :lang(ko) .purpose-grid .name { font-family: inherit; }
+  .purpose-grid a:hover .name { @apply text-[var(--link)] underline decoration-1 underline-offset-4; }
+  .purpose-grid .description { @apply text-sm leading-relaxed text-muted-foreground; }
+  .purpose-grid .count { @apply mt-1 text-xs font-medium text-muted-foreground; }
+
   /* One row per group: its heading beside a single column of sections, so a one-section group leaves no hole. */
   .section-group { @apply mt-6 grid gap-1 md:mt-8 md:grid-cols-[11rem_minmax(0,46rem)] md:gap-10; }
   .section-group > h3 { @apply text-sm font-semibold text-muted-foreground md:pt-[1.4rem]; }

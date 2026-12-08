@@ -85,6 +85,10 @@ Use a diagram when the point is a structure or a flow, and a chart when the poin
 
 Headings are sentences or noun phrases that say what the section concludes: "Links are not dependencies", not "About links".
 
+## Which purpose a page serves
+
+The site also lists the pages by what the reader came to do, in the four purposes of [Diátaxis](https://diataxis.fr/): tutorials (learn by doing), how-to guides (do a task), reference (look something up) and explanation (understand why). A page does not choose its own purpose; its `type` does. `Playbook` is a tutorial, `Practice` is a how-to guide, `Reference` and `Policy` are reference, and `Concept`, `Pitfall`, `Comparison` and `Overview` are explanation. The table lives in `tools/lib/diataxis.js`, and `check-bundle` rejects any `type` that is not in it. When you add a type, ask what a reader wants when they open its pages: to be led from nothing to a result, to get a job done, to check a rule, or to learn the reason. Put the type under the purpose that answers. Give a single page a different purpose only when a type is shown to hold pages that clearly serve two.
+
 ## Across languages
 
 English is the source. A translation carries the same claims at the same strength: no added enthusiasm, no softened failure.

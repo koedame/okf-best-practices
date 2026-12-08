@@ -5,7 +5,7 @@ description: Cómo habla esta guía. Para quién se escribe, los cinco rasgos de
 tags: [meta, writing]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/tone-of-voice.md
-x-okfbp-source-sha256: "2f95abdf4da350353da88c834e39098a2e61708db683e894a26db7ed5de533e6"
+x-okfbp-source-sha256: "3ac7ea2cef66622cd2950c06ac061194c9278977cd7e8a6bd409033ae6ff40ec"
 ---
 
 # Tono de voz
@@ -86,6 +86,10 @@ Una página de práctica o de trampa responde, por este orden, a:
 Cuando lo importante es una estructura o un flujo, se usa un diagrama; cuando es un número que cambia, un gráfico. Un diagrama tiene que mostrar algo que el texto no transmite igual de rápido; si solo decora, se quita. Cada figura lleva un texto alternativo que dice a qué conclusión lleva, no qué aspecto tiene.
 
 Los encabezados son frases o sintagmas nominales que dicen a qué conclusión llega la sección: «Los enlaces no son dependencias», no «Sobre los enlaces».
+
+## Qué propósito cumple una página
+
+El sitio también lista las páginas según lo que el lector venía a hacer, con los cuatro propósitos de [Diátaxis](https://diataxis.fr/): tutoriales (aprender haciendo), guías prácticas (hacer una tarea), referencia (consultar un dato) y explicación (entender el porqué). Una página no elige su propósito: lo determina su `type`. `Playbook` es un tutorial, `Practice` es una guía práctica, `Reference` y `Policy` son referencia, y `Concept`, `Pitfall`, `Comparison` y `Overview` son explicación. La tabla está en `tools/lib/diataxis.js`, y `check-bundle` rechaza cualquier `type` que no figure en ella. Al añadir un tipo, conviene preguntarse qué busca el lector al abrir sus páginas: que lo lleven de cero a un resultado, terminar una tarea, comprobar una regla o conocer el motivo; el tipo se coloca bajo el propósito que responde a esa necesidad. Solo se asigna a una página un propósito distinto cuando se demuestra que un tipo contiene páginas que sirven con claridad a dos.
 
 ## Al traducir
 
