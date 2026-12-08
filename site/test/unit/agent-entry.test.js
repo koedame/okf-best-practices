@@ -27,6 +27,14 @@ describe('the commands the home page shows for agents', () => {
     }
   });
 
+  test('when the README is read, a link near the top leads to the agent section, which comes before the description of the repository', () => {
+    const headings = [...readme.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
+    assert.equal(headings[0], 'Use the guide from an agent');
+    assert.ok(headings.includes('What is here') && headings.indexOf('Use the guide from an agent') < headings.indexOf('What is here'));
+    const linkAt = readme.indexOf('(#use-the-guide-from-an-agent)');
+    assert.ok(linkAt > 0 && linkAt < readme.indexOf('## '), 'the link row is above the first section');
+  });
+
   test('when the MCP command is read, it points at the /mcp endpoint of the site', () => {
     assert.ok(MCP_ADD_COMMAND.endsWith(` ${MCP_URL}`));
     assert.equal(new URL(MCP_URL).pathname, '/mcp');
