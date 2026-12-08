@@ -25,15 +25,6 @@ Read it at **<https://okf-best-practices.koeda.me>**, in English, Japanese, Simp
 
 **For AI agents:** [add the MCP server or install the skill](#for-ai-agents) to use the guide from Claude Code, Codex, Gemini CLI, GitHub Copilot, Cursor and other agents.
 
-## Highlights
-
-- **Every page says how we know.** Each practice and pitfall carries one of four levels of evidence: measured, experienced, anticipated or reasoned.
-- **Five languages.** English is the source; Japanese, Simplified Chinese, Spanish and Korean mirror its paths and are checked against a glossary.
-- **Made for agents.** A read-only MCP server with 3 tools (`search`, `get_page`, `list_pages`), an agent skill, `llms.txt`, and Markdown at every page's address.
-- **Nothing loaded from outside.** No CDN, no third-party fonts and no analytics; the site serves everything itself.
-- **Checked on itself.** Sentence length, Japanese style, translations and the skill are checked in CI, and the checks are a worked example for your own bundle.
-- **The specification wins.** The guide is not the normative source; where it disagrees with the OKF specification, the specification is right.
-
 ## For AI agents
 
 The page [Use this guide from an agent](https://okf-best-practices.koeda.me/meta/use-with-agents/) has the details
@@ -85,6 +76,15 @@ cp -R okf-best-practices/skills/okf-best-practices ~/.agents/skills/
 
 The guide is also available as [`llms.txt`](https://okf-best-practices.koeda.me/llms.txt), as Markdown at every page's
 address with `.md` instead of the trailing slash, and as one `.tar.gz` archive per language.
+
+## Highlights
+
+- **Every page says how we know.** Each practice and pitfall carries one of four levels of evidence: measured, experienced, anticipated or reasoned.
+- **Five languages.** English is the source; Japanese, Simplified Chinese, Spanish and Korean mirror its paths and are checked against a glossary.
+- **Made for agents.** A read-only MCP server with 3 tools (`search`, `get_page`, `list_pages`), an agent skill, `llms.txt`, and Markdown at every page's address.
+- **Nothing loaded from outside.** No CDN, no third-party fonts and no analytics; the site serves everything itself.
+- **Checked on itself.** Sentence length, Japanese style, translations and the skill are checked in CI, and the checks are a worked example for your own bundle.
+- **The specification wins.** The guide is not the normative source; where it disagrees with the OKF specification, the specification is right.
 
 ## What is here
 
