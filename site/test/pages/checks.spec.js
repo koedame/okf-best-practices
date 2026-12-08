@@ -74,7 +74,9 @@ test.describe('every page', () => {
       expect(head.ogUrl).toBe(head.canonical);
       expect(head.ogImage).toMatch(/\/og\.png$/);
       expect(head.twitterCard).toBe('summary_large_image');
-      expect(head.markdown).toMatch(/\.md$/);
+      // The by-purpose lists are built from the pages' types and have no Markdown source of their own.
+      if (url.includes('/by-purpose/')) expect(head.markdown).toBeUndefined();
+      else expect(head.markdown).toMatch(/\.md$/);
       expect(head.h1).toBe(1);
       expect(head.main).toBe(1);
 
