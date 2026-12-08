@@ -17,3 +17,13 @@ export const LANGUAGES = [
 ];
 
 export const DEFAULT_LANGUAGE = 'en';
+
+/** Where agents connect, and the commands the home page and the README show for it. The agent page and the README must show the same values. */
+export const MCP_URL = `${SITE_URL}/mcp`;
+export const MCP_ADD_COMMAND = `claude mcp add --transport http okf-best-practices ${MCP_URL}`;
+export const PLUGIN_COMMANDS = [
+  'claude plugin marketplace add koedame/okf-best-practices',
+  'claude plugin install koedame@okf-best-practices',
+];
+/** The page that explains every way to use the guide from an agent, as a bundle path. */
+export const AGENTS_PAGE = 'meta/use-with-agents';

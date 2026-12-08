@@ -13,4 +13,21 @@
       menu.querySelector('summary').focus();
     });
   });
+
+  // The copy buttons are in the page hidden; they only appear when there is a clipboard to copy to.
+  // Without script, the commands stay readable and can be selected by hand.
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    document.querySelectorAll('button[data-copy]').forEach(function (button) {
+      var label = button.textContent;
+      var timer;
+      button.hidden = false;
+      button.addEventListener('click', function () {
+        navigator.clipboard.writeText(button.getAttribute('data-copy')).then(function () {
+          button.textContent = button.getAttribute('data-copied');
+          clearTimeout(timer);
+          timer = setTimeout(function () { button.textContent = label; }, 2000);
+        });
+      });
+    });
+  }
 })();
