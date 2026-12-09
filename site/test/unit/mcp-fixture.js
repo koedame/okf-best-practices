@@ -44,6 +44,7 @@ export function buildFixture() {
         description: field('description'),
         ...(field('type') ? { type: field('type') } : {}),
         tags,
+        ...(lang === 'ja' && path === 'start/what-is-okf' ? { stale: true } : {}),
         url: `${ORIGIN}${htmlPath(lang, path)}`,
         markdownUrl: `${ORIGIN}${prefix(lang)}/${path}.md`,
         size: size(text),
