@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="t d">
+<title id="t">합치면 안 되는 도입률 세 가지</title>
+<desc id="d">한 번들에서 범위 안의 코드 파일 74.9%가 문서에 매핑되어 있었지만, 사람이 검토한 문서는 2.2%뿐이었고, 검증율은 상태 출력에서 읽을 수 없었습니다. 수치 하나로 합쳤다면 이 차이가 가려졌을 것입니다.</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
+.ti{font-size:16px;font-weight:600}
+.b{font-weight:600}
+.m{fill:#475569}
+</style>
+<rect x="0" y="0" width="720" height="300" rx="12" fill="#f8fafc"/>
+<text class="ti" x="24" y="30">한 번들, 세 가지 비율</text>
+<text class="b" x="24" y="76">문서화율</text>
+<text class="m" x="24" y="96">문서에 매핑된 코드 파일</text>
+<rect x="260" y="64" width="400" height="32" rx="6" fill="#e2e8f0"/>
+<rect x="260" y="64" width="299.6" height="32" rx="6" fill="#2563eb"/>
+<text class="b" x="568" y="80">74.9%</text>
+<text class="m" x="260" y="112" font-size="12">1,281개 중 959개 파일</text>
+<text class="b" x="24" y="156">검토율</text>
+<text class="m" x="24" y="176">사람이 검토한 문서</text>
+<rect x="260" y="144" width="400" height="32" rx="6" fill="#e2e8f0"/>
+<rect x="260" y="144" width="8.8" height="32" rx="3" fill="#059669"/>
+<text class="b" x="278" y="160">2.2%</text>
+<text class="m" x="260" y="192" font-size="12">365개 중 8개 문서</text>
+<text class="b" x="24" y="236">검증율</text>
+<text class="m" x="24" y="256">테스트를 통과하는 요구사항</text>
+<rect x="260" y="224" width="400" height="32" rx="6" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="m" x="272" y="240">읽을 수 없음: 상태 출력에는 모자라는 수만 나옵니다</text>
+</svg>

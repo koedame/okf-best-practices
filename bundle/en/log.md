@@ -1,5 +1,6 @@
 # Log
 
+- 2026-12-09: Added six pages on bringing OKF into work that already exists: what documents written from code can and cannot say, keeping existing tests and numbers, reporting three adoption rates, one bundle across repositories, spreadsheet edits, and bundles for papers.
 - 2026-12-09: Added five pages on what is not decided yet and what is hard to change. They cover a provisional answer and a closing day for open questions, and reading by what an item holds up. They also cover suspecting a page confirmed after its code, flagging hard-to-change things built early, and checking declared dependencies against imports.
 - 2026-12-09: Added six pages on maintaining a checking tool. They cover freezing existing violations, looking inside a package before shipping it, keeping the loosening of checks for a human, and listing what a tool version asks of projects. They also cover handing back inputs a fast port cannot read, and the review cost of document layers.
 - 2026-12-09: Added four pages on what a passing test means (a pass counted only at the commit and files it ran, quarantining flaky tests, numbered acceptance criteria, tests that never touch the property) and one on saying how far a check reached.

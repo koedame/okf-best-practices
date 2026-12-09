@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="t d">
+<title id="t">Three adoption rates that must not be merged</title>
+<desc id="d">In one bundle, 74.9 percent of in-scope code files were mapped to a document, but a person had reviewed only 2.2 percent of the documents, and the verification rate could not be read from the status output. One combined figure would have hidden the gap.</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
+.ti{font-size:16px;font-weight:600}
+.b{font-weight:600}
+.m{fill:#475569}
+</style>
+<rect x="0" y="0" width="720" height="300" rx="12" fill="#f8fafc"/>
+<text class="ti" x="24" y="30">One bundle, three rates</text>
+<text class="b" x="24" y="76">Documented</text>
+<text class="m" x="24" y="96">code files mapped to a document</text>
+<rect x="260" y="64" width="400" height="32" rx="6" fill="#e2e8f0"/>
+<rect x="260" y="64" width="299.6" height="32" rx="6" fill="#2563eb"/>
+<text class="b" x="568" y="80">74.9%</text>
+<text class="m" x="260" y="112" font-size="12">959 of 1,281 files</text>
+<text class="b" x="24" y="156">Reviewed</text>
+<text class="m" x="24" y="176">documents a person has reviewed</text>
+<rect x="260" y="144" width="400" height="32" rx="6" fill="#e2e8f0"/>
+<rect x="260" y="144" width="8.8" height="32" rx="3" fill="#059669"/>
+<text class="b" x="278" y="160">2.2%</text>
+<text class="m" x="260" y="192" font-size="12">8 of 365 documents</text>
+<text class="b" x="24" y="236">Verified</text>
+<text class="m" x="24" y="256">requirements with passing tests</text>
+<rect x="260" y="224" width="400" height="32" rx="6" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="m" x="272" y="240">not readable: the status output lists only the shortfall</text>
+</svg>
