@@ -1,5 +1,6 @@
 # Registro de cambios
 
+- 2026-12-09: Se añadió una página sobre ocultar el frontmatter, dejar que una IA lea solo el cuerpo y comparar sus deducciones con el frontmatter: 153 discrepancias en cuatro bundles, 30 de ellas reales, 25 de estas se podían encontrar sin una IA, y por qué no debe detener el trabajo.
 - 2026-12-09: Se añadió una página sobre el reparto entre lo que una máquina puede comprobar y lo que queda en prosa: el Markdown sin más, los datos estructurados por sí solos y OKF comparados en una sola tabla, con los argumentos a favor de usar solo datos estructurados y los casos en que ellos, o el Markdown sin más, son la mejor opción.
 - 2026-12-09: Se añadió una página que compara qué queda de un bundle de OKF, de los datos estructurados por sí solos y de una wiki cuando se quitan el checker, los generadores, el visor y git, y qué desaparece junto con las herramientas.
 - 2026-12-09: Se añadieron seis páginas sobre cómo incorporar OKF a un trabajo que ya existe: lo que pueden y no pueden decir los documentos escritos a partir del código, conservar las pruebas y los números existentes, informar de tres tasas de adopción, un bundle para varios repositorios, las ediciones desde hojas de cálculo y los bundles para artículos.
