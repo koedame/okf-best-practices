@@ -11,7 +11,7 @@ export default defineConfig({
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: { baseURL: `http://127.0.0.1:${PORT}`, ...devices['Desktop Chrome'] },
   projects: [
-    { name: 'checks', testMatch: /checks\.spec\.js/ },
+    { name: 'checks', testMatch: /(checks|search)\.spec\.js/ },
     { name: 'screenshots', testMatch: /screenshots\.spec\.js/ },
   ],
   webServer: {

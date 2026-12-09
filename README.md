@@ -82,6 +82,7 @@ address with `.md` instead of the trailing slash, and as one `.tar.gz` archive p
 - **Every page says how we know.** Each practice and pitfall carries one of four levels of evidence: measured, experienced, anticipated or reasoned.
 - **Five languages.** English is the source; Japanese, Simplified Chinese, Spanish and Korean mirror its paths and are checked against a glossary.
 - **Made for agents.** A read-only MCP server with 3 tools (`search`, `get_page`, `list_pages`), an agent skill, `llms.txt`, and Markdown at every page's address.
+- **Search on the site.** A search form (press `/`) looks through the pages of the language you are reading, in the browser, so the words you type are not sent anywhere.
 - **Nothing loaded from outside.** No CDN, no third-party fonts and no analytics; the site serves everything itself.
 - **Checked on itself.** Sentence length, Japanese style, translations and the skill are checked in CI, and the checks are a worked example for your own bundle.
 - **The specification wins.** The guide is not the normative source; where it disagrees with the OKF specification, the specification is right.
@@ -183,6 +184,15 @@ After changing either, run `node scripts/make-og.mjs` (needs the Chromium from P
 errors, Content-Security-Policy violations, requests to other hosts, the head elements, unique titles and
 descriptions, reciprocal `hreflang` links, working internal links, a real 404 status, keyboard access and
 axe-core (WCAG 2.2 AA) in both light and dark themes.
+
+### Search
+
+The search form is `site/public/search.js`. `astro build` writes one index per language to `dist/search-index/<lang>.json`
+(title, description, tags and text of every page written in that language, from `site/src/lib/search-index.js`), and the script
+fetches the index of the page's language the first time the form is opened. Matching is by part of a word, so Japanese and
+Chinese, which have no spaces, are found by any part of a phrase. The index is loaded and searched in the browser, which the
+Content-Security-Policy requires: a search library that compiles WebAssembly (Pagefind) would need `wasm-unsafe-eval`, and a search
+endpoint would send what readers type to a server.
 
 ### The MCP endpoint
 

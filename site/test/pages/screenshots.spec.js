@@ -35,3 +35,22 @@ test('the contents opened on a phone', async ({ browser }) => {
   await page.screenshot({ path: 'screenshots/contents-open-light-phone.png' });
   await context.close();
 });
+
+// The search open with results, in English and Japanese, on a desktop and on a phone.
+const SEARCHES = [
+  { name: 'search-en-light-desktop', url: '/', query: 'frontmatter', viewport: SIZES.desktop, scheme: 'light' },
+  { name: 'search-ja-light-desktop', url: '/ja/', query: 'ディレクトリ', viewport: SIZES.desktop, scheme: 'light' },
+  { name: 'search-ja-dark-phone', url: '/ja/', query: '確かめ', viewport: SIZES.phone, scheme: 'dark' },
+];
+for (const { name, url, query, viewport, scheme } of SEARCHES) {
+  test(`the search with results: ${name}`, async ({ browser }) => {
+    const context = await browser.newContext({ viewport, colorScheme: scheme, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    await page.goto(url, { waitUntil: 'networkidle' });
+    await page.locator('[data-search-open]').click();
+    await page.locator('#search-dialog input').fill(query);
+    await page.locator('[data-search-results] a').first().waitFor();
+    await page.screenshot({ path: `screenshots/${name}.png` });
+    await context.close();
+  });
+}

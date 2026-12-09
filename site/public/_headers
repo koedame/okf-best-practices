@@ -29,3 +29,7 @@
 # Data the MCP endpoint reads; not pages for search engines.
 /mcp-data/*
   X-Robots-Tag: noindex
+
+# Text the search form reads; not pages for search engines.
+/search-index/*
+  X-Robots-Tag: noindex
