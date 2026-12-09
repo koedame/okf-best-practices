@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Cuando las herramientas se detienen"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/what-remains-when-the-tools-stop.md
-x-okfbp-source-sha256: "85404e3414d0cc9ad67a29b68383515a3b0af8828de8c06e7dc83833411f9113"
+x-okfbp-source-sha256: "d4a9f89f38a0375c009349e897c2a2ffd043b0e812b5523b4cc2e4b661030470"
 ---
 
 # Si se quitan las herramientas, un bundle de OKF sigue leyéndose; una fuente de datos estructurados necesita su renderizador
@@ -77,7 +77,7 @@ Ambas opciones no son excluyentes. Un bundle puede convivir con un almacén de d
 
 Por razonamiento. La comparación se deduce de lo que define la especificación (un bundle es un directorio de Markdown; los consumidores deben aceptar enlaces rotos) y de cómo están construidos nuestros propios bundles. No hemos guardado documentos solo como datos estructurados, así que lo que decimos sobre ellos es un argumento, y lo mismo vale para lo que decimos sobre la respuesta del resultado renderizado. La publicación se cita como una postura, resumida con nuestras palabras.
 
-Una pequeña comprobación respalda la primera fila. En el propio bundle en inglés de esta guía, con solo `grep` y un paginador, no hace falta ninguna herramienta nuestra para enumerar las cinco páginas de comparación:
+Una pequeña comprobación respalda la primera fila. En el propio bundle en inglés de esta guía, con solo `grep` y un paginador, no hace falta ninguna herramienta nuestra para enumerar las páginas de comparación:
 
 ```sh
 grep -l '^type: Comparison' compare/*.md

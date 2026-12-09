@@ -7,7 +7,7 @@ x-okfbp-nav-title: "工具停摆之后"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/what-remains-when-the-tools-stop.md
-x-okfbp-source-sha256: "85404e3414d0cc9ad67a29b68383515a3b0af8828de8c06e7dc83833411f9113"
+x-okfbp-source-sha256: "d4a9f89f38a0375c009349e897c2a2ffd043b0e812b5523b4cc2e4b661030470"
 ---
 
 # 工具没了，OKF bundle 仍然读得了；只用结构化数据的方式则离不开渲染器
@@ -77,7 +77,7 @@ OKF bundle 采取相反的顺序。可读的形式就是文件本身，结构化
 
 靠推理。这个比较来自规范的定义（bundle 是一个 Markdown 目录；消费者必须接受损坏的链接）以及我们自己的 bundle 的构造方式。我们没有只用结构化数据保存过文档，所以关于它的说法是论证，关于渲染输出这一回应的说法也是。帖子是作为一种立场引用的，并用我们自己的话作了概括。
 
-有一个小检查支持第一行。在本指南自己的英文 bundle 里，只用 `grep` 和分页器，不需要我们的任何工具，就能列出五个对比页面：
+有一个小检查支持第一行。在本指南自己的英文 bundle 里，只用 `grep` 和分页器，不需要我们的任何工具，就能列出对比页面：
 
 ```sh
 grep -l '^type: Comparison' compare/*.md
