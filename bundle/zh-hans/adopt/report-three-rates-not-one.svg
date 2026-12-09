@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="t d">
+<title id="t">不能合并的三个采用比率</title>
+<desc id="d">在一个 bundle 中，范围内 74.9% 的代码文件对应到了文档，但只有 2.2% 的文档经过人工评审，已验证的比率则无法从 status 输出中读出。只报一个合并的数字，就会把缺口藏起来。</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a;dominant-baseline:central}
+.ti{font-size:16px;font-weight:600}
+.b{font-weight:600}
+.m{fill:#475569}
+</style>
+<rect x="0" y="0" width="720" height="300" rx="12" fill="#f8fafc"/>
+<text class="ti" x="24" y="30">一个 bundle，三个比率</text>
+<text class="b" x="24" y="76">已写文档</text>
+<text class="m" x="24" y="96">对应到文档的代码文件</text>
+<rect x="260" y="64" width="400" height="32" rx="6" fill="#e2e8f0"/>
+<rect x="260" y="64" width="299.6" height="32" rx="6" fill="#2563eb"/>
+<text class="b" x="568" y="80">74.9%</text>
+<text class="m" x="260" y="112" font-size="12">1,281 个文件中的 959 个</text>
+<text class="b" x="24" y="156">已评审</text>
+<text class="m" x="24" y="176">有人评审过的文档</text>
+<rect x="260" y="144" width="400" height="32" rx="6" fill="#e2e8f0"/>
+<rect x="260" y="144" width="8.8" height="32" rx="3" fill="#059669"/>
+<text class="b" x="278" y="160">2.2%</text>
+<text class="m" x="260" y="192" font-size="12">365 份文档中的 8 份</text>
+<text class="b" x="24" y="236">已验证</text>
+<text class="m" x="24" y="256">测试通过的需求</text>
+<rect x="260" y="224" width="400" height="32" rx="6" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="m" x="272" y="240">读不出来：status 输出只列出不足的部分</text>
+</svg>
