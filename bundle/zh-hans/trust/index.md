@@ -10,3 +10,4 @@ OKF 允许在页面上写明：内容来自哪里、谁检查过、是否仍是�
 * [真实变更用了 trivial stamp，信任层级和常规检查就都看不到它](trivial-stamps-hide-real-changes.md) - OKF 允许无实质意义的编辑不更新 generated.at，我们的工具更进一步：trivial stamp 之后，下游链接仍保持已确认。如果改变含义的编辑也用了 trivial stamp，旧的人工评审会继续有效，下游也不会被要求重新检查；只有那次变更的 diff 报告还能看到它。只有读者依赖的内容完全没变时才能用它，并且要审计用它记录过的页面。
 * [只用 draft、stable 和 deprecated，只对 stable 从严](three-status-values.md) - 这三个以外的 status 值，OKF 一律视为非当前，所以只要用了自定义值，页面就会悄无声息地从当前知识中消失。我们只用这三个值，尚未决定的提案用扩展键标记；draft 页面违反规则只给警告，页面经人评审变为 stable 之后，这些警告升级为错误。
 * [复查日期确定时才写 stale_after，是否过时从历史判断](stale-after-or-history.md) - OKF 的 stale_after 是一个固定日期，过了这个日期页面就必须重新检查。我们的页面都没有写它，而是根据版本历史和指纹检测过时；只有某项决策的复查确实落在某个日期上时，才会使用 stale_after。
+* [为每个页面声明：与所述对象不一致时，修正哪一方](declare-which-side-gets-fixed.md) - 一个 bundle 并没有唯一的事实来源。我们把每个页面标为手写、从外部镜像而来或由代码生成，这个标记说明两者不一致时该修正哪一方。在约 2,800 个声明了来源的页面中，约三分之二是手写的，三分之一来自代码。
