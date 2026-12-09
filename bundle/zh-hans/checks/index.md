@@ -24,3 +24,4 @@
 * [隔离不稳定的测试时写明原因和期限，绝不隐藏它的失败](quarantine-flaky-tests-with-a-reason-and-a-deadline.md) - 一个在同一份代码上时而通过、时而失败的测试，会在通过的那几次运行中让需求看起来已经验证。我们的可追溯性工具用三种方式找出这样的测试，并允许设计隔离它们，但要写明原因和结束日期，而且不改变失败的计法。
 * [给验收标准编号，让每个测试用例写明它检查哪几条](number-acceptance-criteria-and-let-cases-name-them.md) - “5 条验收标准、3 个测试设计”这样的计数，说不出哪条标准没人检查。验收标准有了编号、用例引用这些编号之后，检查工具就能找出没人检查的标准、不存在的编号，以及点名超过 3 条标准的用例。
 * [把设计里的依赖方向与代码里的 import 相对照，并说明哪些语言没有读](check-declared-dependencies-against-imports.md) - 智能体会照抄文件里已有的 import，所以一条违反既定方向的 import 就会扩散。把设计声明的依赖与代码实际的 import 相比较，例外必须写明理由，并报告检查读不了的语言和情形。
+* [把 frontmatter 藏起来，让 AI 只读正文，并把不一致当作该去看的地方](read-the-body-blind-and-compare-with-frontmatter.md) - 我们把四个 bundle 中 176 份文档的 frontmatter 藏起来，让 AI 只根据正文猜测类型、status 和链接，再与 frontmatter 比对。在三次运行中有两次以上不一致的 153 处里，30 处是真正的过时，其中 25 处不用 AI 也能找到。把它当作偶尔递给读者看的发现来用，不要当作卡住工作的关卡。
