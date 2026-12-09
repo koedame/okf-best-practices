@@ -1,6 +1,7 @@
 # Log
 
 - 2026-12-09: Added six pages on bringing OKF into work that already exists: what documents written from code can and cannot say, keeping existing tests and numbers, reporting three adoption rates, one bundle across repositories, spreadsheet edits, and bundles for papers.
+- 2026-12-09: Added six pages on maintaining a checking tool. They cover freezing existing violations, looking inside a package before shipping it, keeping the loosening of checks for a human, and listing what a tool version asks of projects. They also cover handing back inputs a fast port cannot read, and the review cost of document layers.
 - 2026-12-09: Added four pages on what a passing test means (a pass counted only at the commit and files it ran, quarantining flaky tests, numbered acceptance criteria, tests that never touch the property) and one on saying how far a check reached.
 - 2026-12-09: Added four pages on words, values and links between bundles (one name per thing in a table, a counted value written once, a merge that leaves an unchecked pair of link records, pointing to another bundle by ID), and one page on checking deliverables outside a bundle.
 - 2026-12-09: Added four pages from running migrations and checks: moving a source of truth into the bundle, deciding what may stay in history before an import, checking path strings outside the bundle, and giving each checklist item a real miss. The two pages on migration exceptions now say that a backlog refilled about 3.5 hours after it first reached zero.
