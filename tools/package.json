@@ -11,6 +11,7 @@
   "bin": {
     "check-bundle": "./check-bundle",
     "check-skill": "./check-skill",
+    "stamp-skill": "./stamp-skill",
     "stamp-translation": "./stamp-translation"
   },
   "scripts": {

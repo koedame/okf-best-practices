@@ -7,7 +7,7 @@ import { join, posix } from 'node:path';
 import { parseFrontmatter } from './frontmatter.js';
 import { stripCode } from './links.js';
 
-const SITE = 'https://okf-best-practices.koeda.me/';
+export const SITE = 'https://okf-best-practices.koeda.me/';
 const TRANSLATIONS = ['ja', 'zh-hans', 'es', 'ko'];
 // Addresses on the site that are not bundle pages.
 const SITE_FILES = new Set(['llms.txt']);
@@ -19,7 +19,7 @@ const AGENT_PLUGINS_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/plugin.sch
 const CODEX_INSTALLATION = new Set(['AVAILABLE', 'INSTALLED_BY_DEFAULT', 'NOT_AVAILABLE']);
 
 /** Lists the files under `dir` as paths relative to it, skipping dot-files. */
-function walk(dir, prefix = '') {
+export function walk(dir, prefix = '') {
   const files = [];
   for (const entry of readdirSync(join(dir, prefix), { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
     if (entry.name.startsWith('.')) continue;
@@ -31,7 +31,7 @@ function walk(dir, prefix = '') {
 }
 
 /** Inline links and autolinks of a Markdown text, outside code. */
-function links(markdown) {
+export function links(markdown) {
   const text = stripCode(markdown);
   const found = [];
   for (const match of text.matchAll(/!?\[[^\]]*\]\(\s*(<[^>]*>|[^)\s]+)(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/g)) {
@@ -51,7 +51,7 @@ function anchors(markdown) {
 }
 
 /** Maps a guide URL to the bundle file it is built from, or null for a known non-page address. */
-function bundleFileFor(url) {
+export function bundleFileFor(url) {
   let path = decodeURI(url.slice(SITE.length).replace(/[?#].*$/, ''));
   if (SITE_FILES.has(path)) return null;
   let lang = 'en';

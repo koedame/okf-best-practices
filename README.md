@@ -96,7 +96,7 @@ address with `.md` instead of the trailing slash, and as one `.tar.gz` archive p
 | `.claude-plugin/` | The plugin and marketplace manifests that let Claude Code (and GitHub Copilot CLI) install the skill from this repository. |
 | `plugin.json`, `.agents/plugins/`, `gemini-extension.json` | The manifests that let Codex (and other agents that read the Agent Plugins format) and Gemini CLI install the skill from this repository. They point at the same `skills/` directory. |
 | `i18n/` | The glossary of the words each translation uses (`terms.yaml`) and the [guide for translators](./i18n/README.md). |
-| `tools/` | The checks this repository runs on itself. They are also a worked example for people who write a checker for their own bundle (not a supported tool; see the skill's `references/checks.md`). `check-bundle` validates the bundle and checks translations against the glossary; `stamp-translation` records which English version a translation was written against; `check-skill` checks the skill and the plugin manifests. |
+| `tools/` | The checks this repository runs on itself. They are also a worked example for people who write a checker for their own bundle (not a supported tool; see the skill's `references/checks.md`). `check-bundle` validates the bundle and checks translations against the glossary; `stamp-translation` records which English version a translation was written against; `check-skill` checks the skill and the plugin manifests, and that the skill still agrees with the pages and specification it was written from; `stamp-skill` records that it was checked. |
 | `.github/` | Workflows (bundle checks, dependency audit, CodeQL) and Dependabot settings. |
 
 More will be listed here as it lands.
@@ -126,6 +126,15 @@ warnings; add `--strict-translations` to make them errors, or `--json` for machi
 `./check-skill` checks the skill under `skills/` and the manifests in `.claude-plugin/`: the `SKILL.md` frontmatter,
 relative links and heading anchors, links to guide pages (each must have a page in `bundle/en/`), files that no link
 reaches, and that neither manifest sets `version` (so every commit reaches users as an update).
+
+It also checks that the skill still agrees with what it was written from. `tools/skill-sources.json` records the SHA-256
+of every guide page a skill file links to, and of the OKF specification for files that cite it. A page that changed since
+is a warning (an error with `--strict-sources`). `--fetch` compares the specification on its main branch with the
+recorded one, and treats a specification it cannot read as an error. After you read what changed and update the skill
+file, run `./stamp-skill --spec-from-upstream skills/okf-best-practices/SKILL.md` (without the option if the
+specification did not change; with no file name, every skill file is stamped). The check that runs on every pull request
+is the plain `./check-skill`, which only warns about a changed page. Run `./check-skill --fetch --strict-sources` to
+see everything that has drifted, including the specification.
 
 After you update a translation to match the English page, record that with
 `./stamp-translation ../bundle/ja/start/what-is-okf.md`. It rewrites only the `x-okfbp-source-sha256` line.

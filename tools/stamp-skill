@@ -1,0 +1,43 @@
+#!/usr/bin/env node
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { fetchSpecFingerprint, fingerprintOfFile, stampSkill } from './lib/skill-sources.js';
+
+const USAGE = `Usage: stamp-skill [--spec-from-upstream | --spec-file <SPEC.md> --spec-commit <sha>] [<skill file>...]
+
+Records, in tools/skill-sources.json, the SHA-256 of every guide page the given skill files link to and, for files
+that cite the OKF specification, of the specification text they were written from. Without file names it stamps every
+Markdown file of every skill. File names are paths from the repository root, such as skills/okf-best-practices/SKILL.md.
+Run it after reading what changed and updating the files: a stamp says that someone checked. It prints each source whose
+recorded hash changed.`;
+
+const args = process.argv.slice(2);
+const files = [];
+let specFile = null;
+let specCommit = null;
+let fromUpstream = false;
+for (let i = 0; i < args.length; i += 1) {
+  if (args[i] === '--help') { console.log(USAGE); process.exit(0); }
+  else if (args[i] === '--spec-from-upstream') fromUpstream = true;
+  else if (args[i] === '--spec-file') specFile = args[++i];
+  else if (args[i] === '--spec-commit') specCommit = args[++i];
+  else if (args[i].startsWith('--')) { console.error(USAGE); process.exit(2); }
+  else files.push(args[i]);
+}
+if ((specFile === null) !== (specCommit === null) || (fromUpstream && specFile !== null)) {
+  console.error(USAGE);
+  process.exit(2);
+}
+
+try {
+  const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
+  let spec;
+  if (fromUpstream) spec = await fetchSpecFingerprint();
+  else if (specFile) spec = { sha256: fingerprintOfFile(resolve(specFile)), commit: specCommit };
+  const changes = stampSkill(root, { only: files, spec });
+  for (const c of changes) console.log(`${c.was ? 'updated' : 'added'} ${c.file}: ${c.source} ${(c.was ?? '').slice(0, 8)}${c.was ? ' -> ' : ''}${c.now.slice(0, 8)}`);
+  if (changes.length === 0) console.log('stamp-skill: nothing changed');
+} catch (error) {
+  console.error(error.message);
+  process.exit(1);
+}
