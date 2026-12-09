@@ -1,6 +1,7 @@
 # Log
 
 - 2026-12-09: Added a page on the split between what a machine can check and what stays prose: plain Markdown, structured data alone and OKF compared in one table, with the case for structured data alone and when it, or plain Markdown, is the better choice.
+- 2026-12-09: Added a page comparing what remains of an OKF bundle, structured data alone and a wiki as the checker, the generators, the viewer and git are taken away, and what disappears with the tools.
 - 2026-12-09: Added six pages on bringing OKF into work that already exists: what documents written from code can and cannot say, keeping existing tests and numbers, reporting three adoption rates, one bundle across repositories, spreadsheet edits, and bundles for papers.
 - 2026-12-09: Added five pages on what is not decided yet and what is hard to change. They cover a provisional answer and a closing day for open questions, and reading by what an item holds up. They also cover suspecting a page confirmed after its code, flagging hard-to-change things built early, and checking declared dependencies against imports.
 - 2026-12-09: Added six pages on maintaining a checking tool. They cover freezing existing violations, looking inside a package before shipping it, keeping the loosening of checks for a human, and listing what a tool version asks of projects. They also cover handing back inputs a fast port cannot read, and the review cost of document layers.
