@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Bundles con páginas migradas y no"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/mixed-bundles-are-valid.md
-x-okfbp-source-sha256: "6017108f483f41a9f515e99bc878825aca5548802b4e901afca356d07c10351e"
+x-okfbp-source-sha256: "a5186b75232d79e822f7d0c9118f11357286452f93a7611d07f63e8a56959816"
 ---
 
 # Las páginas migradas y las no migradas pueden compartir un bundle
@@ -42,7 +42,9 @@ reference-cards/cards/*.md
 
 Cualquier ficha que coincidiera con ella pasaba sin `type`. Cuando todas tenían uno, borramos la línea y las fichas quedaron sujetas a la comprobación completa ese mismo día. Fue la única línea con patrón que tuvo nunca la lista de pendientes.
 
-**Eliminar la vía de escape.** Cuando la lista de pendientes llegó a cero, borramos el archivo, el código que lo leía y el comando auxiliar que sacaba una página de él. Una lista de pendientes que sobrevive a la migración se convierte en el lugar al que van las páginas nuevas para evitar las reglas. Sin ese código, una página nueva sin frontmatter falla la comprobación.
+**Eliminar la vía de escape.** Borramos juntas tres cosas: el archivo de pendientes, el código que lo leía y el comando auxiliar que sacaba una página de él. Una lista de pendientes que sobrevive a la migración se convierte en el lugar al que van las páginas nuevas para evitar las reglas. Sin ese código, una página nueva sin frontmatter falla la comprobación.
+
+No las borramos cuando la lista de pendientes llegó a cero por primera vez. Unas 3,5 horas después se incorporó otro directorio al bundle y el archivo volvió a llenarse, con 26 líneas: una línea con patrón para unas 1000 fichas de referencia y 25 líneas para otras páginas. Las 25 páginas estuvieron listas en unos 40 minutos y las fichas, unos 35 minutos después. La línea con patrón había estado ahí 1 hora y 13 minutos. Borramos el mecanismo unos 20 minutos más tarde, unas 5 horas después del primer cero. Fue un solo commit: 8 archivos, unas 20 líneas añadidas y unas 350 eliminadas, entre ellas unas 150 líneas del checker y unas 180 de sus pruebas. La lista de pendientes fue una excepción segura solo mientras pensábamos mover algo. El día de borrarla es el día en que todos los lugares que se pensaba mover están terminados, no el primer día en que la lista queda vacía. No podemos decir si borrar el archivo en el primer cero nos habría costado algo, porque no lo hicimos.
 
 ## Qué costó y cuándo no conviene hacerlo
 
@@ -63,4 +65,4 @@ Nivel de evidencia: `measured`, sobre una copia de nuestra documentación: 11 bu
 
 Los niveles del 25 % y del 90 % siguieron el mismo patrón, y las tres selecciones aleatorias dieron recuentos idénticos en todos los niveles. Los bundles siguieron siendo conformes en todos los niveles, como establecen OKF v0.3 §3.2 y §11. El script de listado listó menos conceptos, y gracias a la lista de pendientes nuestras propias reglas no fallaron en cada página sin migrar.
 
-El resto sale del historial de nuestro archivo de pendientes: unas 360 entradas el día en que decidimos, cero seis días después, unas 1400 páginas incluidas las fichas de referencia, y una línea con patrón. Estas cifras corresponden a nuestros bundles y a una versión de las herramientas oficiales; otro validador puede redactar o contar sus advertencias de otra manera. La migración en sí se describe en [Migrar un directorio cada vez](migrate-one-directory-at-a-time.md).
+El resto sale del historial de nuestro archivo de pendientes: unas 360 entradas el día en que decidimos, cero seis días después, unas 1400 páginas incluidas las fichas de referencia, y una línea con patrón. Estas cifras corresponden a nuestros bundles y a una versión de las herramientas oficiales; otro validador puede redactar o contar sus advertencias de otra manera. La migración en sí se describe en [Migrar un directorio cada vez](migrate-one-directory-at-a-time.md). El nuevo llenado de la lista de pendientes y su eliminación salen de los commits que tocaron el archivo de pendientes, en los que contamos sus líneas, y del commit que borró el mecanismo.

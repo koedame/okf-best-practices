@@ -40,7 +40,9 @@ reference-cards/cards/*.md
 
 Any card matching it passed without a `type`. When every card had one, we deleted the line and the cards became subject to the full check on the same day. It was the only pattern line the backlog ever held.
 
-**Removing the escape route.** When the backlog reached zero, we deleted the backlog file, the code that read it, and the helper command that moved a page out of it. A backlog that outlives the migration becomes the place new pages go to avoid the rules. With the code gone, a new page without frontmatter fails the check.
+**Removing the escape route.** We deleted three things together: the backlog file, the code that read it, and the helper command that moved a page out of it. A backlog that outlives the migration becomes the place new pages go to avoid the rules. With the code gone, a new page without frontmatter fails the check.
+
+We did not delete them when the backlog first reached zero. About 3.5 hours later another directory joined the bundle, and the file filled again with 26 lines: one pattern line for about 1,000 reference cards and 25 lines for other pages. The 25 pages were done within about 40 minutes, and the cards about 35 minutes after that. The pattern line had been there for 1 hour 13 minutes. We deleted the mechanism about 20 minutes after that, about 5 hours after the first zero. It was one commit: 8 files, about 20 lines added and about 350 removed, among them about 150 lines of the checker and about 180 lines of its tests. The backlog was a safe exception only while we planned to move something. The day to delete it is the day every place you plan to move is done, not the first day the list is empty. We cannot say whether deleting the file at the first zero would have cost us anything, because we did not do it.
 
 ## What it cost, and when not to do this
 
@@ -61,4 +63,4 @@ Measured, on a copy of our documentation: 11 bundles with about 1,700 concepts. 
 
 The 25% and 90% levels followed the same pattern, and the three random selections gave identical counts at every level. The bundles stayed conformant at every level, as OKF v0.3 §3.2 and §11 say they should; the listing script listed fewer concepts; and the backlog was what kept our own rules from failing on every unmigrated page.
 
-The rest comes from the history of our backlog file: about 360 entries on the day we decided, zero six days later, about 1,400 pages including the reference cards, and one pattern line. These numbers are for our bundles and one version of the official tools; another validator may word or count its warnings differently. The migration itself is on [Migrate one directory at a time](migrate-one-directory-at-a-time.md).
+The rest comes from the history of our backlog file: about 360 entries on the day we decided, zero six days later, about 1,400 pages including the reference cards, and one pattern line. These numbers are for our bundles and one version of the official tools; another validator may word or count its warnings differently. The migration itself is on [Migrate one directory at a time](migrate-one-directory-at-a-time.md). The refilling of the backlog and its removal come from the commits that touched the backlog file, where we counted its lines at each one, and from the commit that deleted the mechanism.

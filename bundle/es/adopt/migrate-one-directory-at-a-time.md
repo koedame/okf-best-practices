@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Migrar un directorio cada vez"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/migrate-one-directory-at-a-time.md
-x-okfbp-source-sha256: "ba822d016ad2aa47f780a84556cf170017740b238e9f635da6445b84017dfd87"
+x-okfbp-source-sha256: "83034f4b092387ced5c245b7ea3162571334866eb0477628628a3a28484c0d9a"
 ---
 
 # Migrar un directorio cada vez y, cuando no se pueda, comprobar lo que generó el script
@@ -61,7 +61,9 @@ decisions/0007-use-a-queue.md
 
 La lista de pendientes apenas se movió durante cinco días y luego se vació en unas 2 horas y 20 minutos, cuando apareció capacidad sobrante. Las 1000 fichas terminaron el mismo día: entre la primera y la última de sus 8 tandas pasaron unos 20 minutos. La migración entera duró seis días desde la decisión. Mantuvimos los nombres y las ubicaciones de los archivos como estaban (véase [Mantener estables las rutas](keep-paths-stable.md)).
 
-Cuando la lista de pendientes llegó a cero, borramos el archivo y el código que lo leía, para que ninguna página nueva pudiera aparcarse ahí.
+La longitud de la lista de pendientes, contada a partir de su historial, pasó de unas 360 a unas 355 líneas en cinco días, luego a unas 175 en tres tandas en media hora (60, 60 y 61 páginas) y a 0 en cinco tandas más en cinco minutos (33, 36, 40, 38 y 28 páginas).
+
+No borramos el archivo en el primer cero. Unas 3,5 horas después se incorporó otro directorio al bundle y el archivo volvió a llenarse. Borramos juntos el archivo, el código que lo leía y el comando que sacaba páginas de él cuando estuvieron terminados todos los lugares que pensábamos mover, unas 5 horas después del primer cero. Desde entonces ninguna página nueva puede aparcarse ahí. Los detalles están en [Los bundles mixtos son válidos](mixed-bundles-are-valid.md).
 
 ## Cuando una sola pasada es la única opción
 
@@ -99,4 +101,4 @@ Una sola pasada se elige cuando la ubicación antigua tiene que quedar vacía pr
 
 Nivel de evidencia: `experienced` para la migración directorio por directorio, que no se midió como experimento. Las cifras de páginas salen del historial del archivo de pendientes: unas 360 líneas el día en que decidimos, todavía unas 360 cinco días después y cero seis días después. Las ocho tandas de páginas, de 28 a 61 páginas cada una, se confirmaron en commits en unas 2 horas y 20 minutos de una misma tarde, contadas desde la primera hasta la última, y las ocho tandas de fichas, de unas 125, en unos 20 minutos. Los commits de la migración no renombraron ningún archivo ni borraron ninguna línea del cuerpo.
 
-La parte de una sola pasada es `measured`, en otros bundles. Examinamos unos 20 bundles de proyecto de la misma organización y contamos, a partir de los archivos de los bundles y de su historial: las descripciones de plantilla encontradas con una búsqueda de texto, los títulos que terminan en puntos suspensivos, los enlaces rotos en los cuerpos según la salida del checker y el commit que los corrigió y, para los registros de incidencias, cuántos commits tocaron cada documento después de crearse. El resultado de la asignación de líneas es lo que informó la propia comprobación de la importación; leímos ese informe y no volvimos a ejecutar la comprobación. No comparamos descripciones escritas leyendo y generadas con script sobre las mismas páginas, así que no podemos decir cuántas descripciones generadas habrían sido erróneas en un traslado directorio por directorio. Las cifras de otros casos dependerán de cuánto de cada documento tenga que inventar un script.
+La parte de una sola pasada es `measured`, en otros bundles. Examinamos unos 20 bundles de proyecto de la misma organización y contamos, a partir de los archivos de los bundles y de su historial: las descripciones de plantilla encontradas con una búsqueda de texto, los títulos que terminan en puntos suspensivos, los enlaces rotos en los cuerpos según la salida del checker y el commit que los corrigió y, para los registros de incidencias, cuántos commits tocaron cada documento después de crearse. El resultado de la asignación de líneas es lo que informó la propia comprobación de la importación; leímos ese informe y no volvimos a ejecutar la comprobación. No comparamos descripciones escritas leyendo y generadas con script sobre las mismas páginas, así que no podemos decir cuántas descripciones generadas habrían sido erróneas en un traslado directorio por directorio. Las cifras de otros casos dependerán de cuánto de cada documento tenga que inventar un script. Los tamaños y las horas de las tandas en el historial de la lista de pendientes salen de contar sus líneas en cada commit que la cambió.

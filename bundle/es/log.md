@@ -1,5 +1,6 @@
 # Registro de cambios
 
+- 2026-12-09: Se añadieron cuatro páginas sobre migraciones y comprobaciones en la práctica: llevar una fuente de verdad al bundle, decidir qué puede quedarse en el historial antes de una importación, comprobar las cadenas de ruta fuera del bundle y dar a cada punto de una lista de comprobación un fallo real. Las dos páginas sobre excepciones de migración dicen ahora que una lista de pendientes volvió a llenarse unas 3,5 horas después de llegar por primera vez a cero.
 - 2026-12-09: Se añadieron tres páginas sobre fuentes externas: reflejar una fuente con su huella digital, declarar en cada página qué lado se corrige y ligar los requisitos al texto de una norma en lugar de a notas sobre ella. La página sobre registros citados por número ahora indica cuándo un espejo es mejor que un puntero.
 - 2026-12-08: En la página del agente se explica, con una tabla para cada caso, cómo conectar el endpoint MCP e instalar la skill desde Codex, Gemini CLI, GitHub Copilot, Cursor, OpenCode, Windsurf, Claude Desktop y ChatGPT.
 - 2026-12-08: Se añadieron listas de páginas según lo que el lector venía a hacer (tutoriales, guías prácticas, referencia, explicación), determinadas por el `type` de cada página, y la página de tono de voz explica cómo un tipo obtiene su propósito.
