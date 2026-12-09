@@ -1,5 +1,6 @@
 # Log
 
+- 2026-12-09: Added three pages on outside sources: mirroring a source with its fingerprint, declaring per page which side gets fixed, and binding requirements to the text of a rule instead of notes about it. The page on records cited by number now says when a mirror is better than a pointer.
 - 2026-12-08: Said on the agent page how to connect the MCP endpoint and install the skill from Codex, Gemini CLI, GitHub Copilot, Cursor, OpenCode, Windsurf, Claude Desktop and ChatGPT, with a table for each.
 - 2026-12-08: Added lists of the pages by what the reader came to do (tutorials, how-to guides, reference, explanation), chosen by each page's type, and said in the tone-of-voice page how a type gets its purpose.
 - 2026-12-08: Capped English sentences at 50 words and split the 17 that ran longer, and started checking the Japanese translation with textlint against the JTF style guide; both checks fail the build.

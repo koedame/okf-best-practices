@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Apuntar a los registros citados"
 x-okfbp-evidence: anticipated
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/dont-copy-what-is-already-cited.md
-x-okfbp-source-sha256: "3b03ea24ddcd68d0e804cf0eb7f6c4c30b1572d9df418367f41424050bd67375"
+x-okfbp-source-sha256: "e612915626432756781a9b6b1461993e69c282e2978d83d59978a823d336ff29"
 ---
 
 # Mientras los originales sigan en su sitio, apuntar a los registros citados por número en lugar de copiarlos
@@ -61,7 +61,7 @@ En [Sacar documentos de un repositorio público](moving-documents-out-of-a-publi
 - **Solo detección de cambios.** La referencia externa avisa de que el original cambió. No dice qué cambió ni si importa; alguien tiene que leer el original.
 - **Una protección que mantener.** Hay que conservar la prueba que prohíbe el tipo duplicado cada vez que cambia la configuración de la herramienta.
 
-Si los registros existentes no se citan en ninguna parte, o sus números no coinciden con ningún prefijo que use la herramienta nueva, moverlos sale más barato que mantener referencias externas a ellos. Si se mueven, las rutas antiguas deben seguir funcionando; véase [Mantener estables las rutas](keep-paths-stable.md). Si los originales se van a borrar, como en la sección anterior, conviene copiarlos, cambiar el prefijo en lugar de los números y terminar el traslado en el mismo día.
+Si el original se queda pero no se puede descargar en cada comprobación, o cambia sin aviso, es mejor un espejo con ID propio y una huella digital guardada; véase [Reflejar una fuente externa con su huella digital y dejar que el checker avise cuando la fuente cambió](../staleness/mirror-outside-sources-with-a-fingerprint.md). Si los registros existentes no se citan en ninguna parte, o sus números no coinciden con ningún prefijo que use la herramienta nueva, moverlos sale más barato que mantener referencias externas a ellos. Si se mueven, las rutas antiguas deben seguir funcionando; véase [Mantener estables las rutas](keep-paths-stable.md). Si los originales se van a borrar, como en la sección anterior, conviene copiarlos, cambiar el prefijo en lugar de los números y terminar el traslado en el mismo día.
 
 ## Cómo lo sabemos
 

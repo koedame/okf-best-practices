@@ -59,7 +59,7 @@ How to do such a move without a window where neither copy is in charge is on [Mo
 - **Change detection only.** The external reference tells you the original changed. It does not tell you what changed or whether it matters; someone has to read the original.
 - **A guard to maintain.** The test that forbids the duplicate type has to be kept when the tool's configuration changes.
 
-If your existing records are not cited anywhere, or their numbers do not overlap any prefix the new tool uses, moving them is cheaper than mirroring them. If you do move them, keep the old paths working; see [Keep paths stable](keep-paths-stable.md). If the originals are being deleted, as in the section above, copy them, change the prefix rather than the numbers, and finish the move within the day.
+If the original stays but you cannot fetch it on every check, or it changes without notice, a mirror with its own ID and a stored fingerprint is the better choice; see [Mirror an outside source with its fingerprint](../staleness/mirror-outside-sources-with-a-fingerprint.md). If your existing records are not cited anywhere, or their numbers do not overlap any prefix the new tool uses, moving them is cheaper than mirroring them. If you do move them, keep the old paths working; see [Keep paths stable](keep-paths-stable.md). If the originals are being deleted, as in the section above, copy them, change the prefix rather than the numbers, and finish the move within the day.
 
 ## How we know
 
