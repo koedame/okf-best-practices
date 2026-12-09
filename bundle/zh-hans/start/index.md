@@ -6,6 +6,7 @@
 * [符合性只有两个条件，约定由你来补充](what-the-spec-leaves-to-you.md) - frontmatter 能解析、index.md 和 log.md 格式正确，bundle 就符合 OKF v0.3。type 的名称、必需的键、index 的覆盖范围、过时和关系类型都由你决定，而 bundle 好不好用，取决于这些选择。
 * [借助 OKF 的 type、frontmatter 和 x- 键，可追溯性工具得以检查、追溯和复查文档](what-tools-can-do-with-okf.md) - 我们的可追溯性工具把文档种类、带类型的关系和指纹存放在 OKF 的 frontmatter 和 x- 键中，并据此按种类检查文档、发出复查请求；在一次回放中，需要的 305 次复查全部发出。关系类型、检查和过时规则都是这个工具自己定的。
 * [人、LLM 智能体和工具各做自己能可靠完成的事，三者读同一个文件](people-agents-and-tools-share-one-file.md) - 本指南的实践把只有唯一正确答案的检查交给工具，把阅读和起草交给 LLM 智能体，把决策和评审留给人。三者读的是同一个带 YAML frontmatter 的 Markdown 文件，所以这种分工在 OKF 中行得通。
+* [OKF 把机器能检查的部分放进结构，其余留作文字](what-a-machine-checks-and-what-stays-prose.md) - 纯 Markdown 没有任何可供机器检查的东西，只用结构化数据又没有地方安放文字。OKF 把可检查的部分放在 frontmatter、链接和 index 里，把需要判断的部分放在正文里，于是工具、LLM 智能体和人各自承担自己擅长的工作。文中也说明了什么时候只用结构化数据更合适，什么时候纯 Markdown 就够了。
 * [OKF 带来的是统一的页面形态和好查的 index，而不是更好的检测或回答](benefits-and-costs.md) - 文档迁移到 OKF 后，每个页面有了统一的形态，index 也能当作查找表使用。在我们的测试中，过时检测没有改善，大语言模型 (LLM) 的回答准确率也没有提高。代价是每个页面要在 index 中写一行、要维护一个检查工具、要逐页迁移。
 * [OKF 0.3 不必等到 1.0 就能用，可以从一个目录开始，停用后留下的仍是普通 Markdown](concerns-before-adopting.md) - 团队在采用 OKF 之前提出的顾虑，用本指南已经统计过的结果来回答。例如，两次升级中出现了四项不兼容变更，而只带 type、title 和 description 的页面一页都不用改。像停用 OKF 这样我们没有试过的事，页面会直接说明。
 * [搜索已经够用、页面很少或没人读 index 时，你可能不需要 OKF](when-not-to-use-okf.md) - OKF 带来的是有类型、有 index 的文档形态。如果搜索已经能找到读者需要的内容，或者页面很少，或者人和智能体都不读 index，那么代价照付，却得不到这份回报。
