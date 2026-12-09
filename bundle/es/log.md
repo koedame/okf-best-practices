@@ -1,5 +1,6 @@
 # Registro de cambios
 
+- 2026-12-09: Se añadieron cinco páginas sobre lo que aún no está decidido y lo que es difícil de cambiar. Tratan de dar a las preguntas abiertas una respuesta provisional y un día de cierre, y de leer según lo que bloquea cada elemento. También tratan de sospechar de una página confirmada después de su código, de señalar lo difícil de cambiar construido antes de tiempo y de comprobar las dependencias declaradas frente a los imports.
 - 2026-12-09: Se añadieron tres páginas sobre fuentes externas: reflejar una fuente con su huella digital, declarar en cada página qué lado se corrige y ligar los requisitos al texto de una norma en lugar de a notas sobre ella. La página sobre registros citados por número ahora indica cuándo un espejo es mejor que un puntero.
 - 2026-12-08: En la página del agente se explica, con una tabla para cada caso, cómo conectar el endpoint MCP e instalar la skill desde Codex, Gemini CLI, GitHub Copilot, Cursor, OpenCode, Windsurf, Claude Desktop y ChatGPT.
 - 2026-12-08: Se añadieron listas de páginas según lo que el lector venía a hacer (tutoriales, guías prácticas, referencia, explicación), determinadas por el `type` de cada página, y la página de tono de voz explica cómo un tipo obtiene su propósito.
