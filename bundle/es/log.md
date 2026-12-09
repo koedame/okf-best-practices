@@ -1,6 +1,7 @@
 # Registro de cambios
 
 - 2026-12-09: Se añadieron cuatro páginas sobre palabras, valores y enlaces entre bundles (un nombre por cosa en una tabla, un valor contado escrito una sola vez, una fusión que deja un par de registros de enlace sin comprobar, apuntar a otro bundle por ID) y una página sobre comprobar los entregables fuera de un bundle.
+- 2026-12-09: Se añadieron seis páginas sobre quién confirmó qué: tres cosas distintas que se llaman «confirmado», las decisiones que un agente tomó por una persona, por qué el visto bueno humano es autodeclarado, qué devuelven los agentes a una persona, el lector ajeno tras redactar y los riesgos aceptados como decisiones.
 - 2026-12-09: Se añadieron tres páginas sobre fuentes externas: reflejar una fuente con su huella digital, declarar en cada página qué lado se corrige y ligar los requisitos al texto de una norma en lugar de a notas sobre ella. La página sobre registros citados por número ahora indica cuándo un espejo es mejor que un puntero.
 - 2026-12-08: En la página del agente se explica, con una tabla para cada caso, cómo conectar el endpoint MCP e instalar la skill desde Codex, Gemini CLI, GitHub Copilot, Cursor, OpenCode, Windsurf, Claude Desktop y ChatGPT.
 - 2026-12-08: Se añadieron listas de páginas según lo que el lector venía a hacer (tutoriales, guías prácticas, referencia, explicación), determinadas por el `type` de cada página, y la página de tono de voz explica cómo un tipo obtiene su propósito.
