@@ -1,7 +1,9 @@
 # Log
 
 - 2026-12-09: Added five pages on what is not decided yet and what is hard to change. They cover a provisional answer and a closing day for open questions, and reading by what an item holds up. They also cover suspecting a page confirmed after its code, flagging hard-to-change things built early, and checking declared dependencies against imports.
+- 2026-12-09: Added four pages on what a passing test means (a pass counted only at the commit and files it ran, quarantining flaky tests, numbered acceptance criteria, tests that never touch the property) and one on saying how far a check reached.
 - 2026-12-09: Added four pages on words, values and links between bundles (one name per thing in a table, a counted value written once, a merge that leaves an unchecked pair of link records, pointing to another bundle by ID), and one page on checking deliverables outside a bundle.
+- 2026-12-09: Added four pages from running migrations and checks: moving a source of truth into the bundle, deciding what may stay in history before an import, checking path strings outside the bundle, and giving each checklist item a real miss. The two pages on migration exceptions now say that a backlog refilled about 3.5 hours after it first reached zero.
 - 2026-12-09: Added three pages on outside sources: mirroring a source with its fingerprint, declaring per page which side gets fixed, and binding requirements to the text of a rule instead of notes about it. The page on records cited by number now says when a mirror is better than a pointer.
 - 2026-12-08: Said on the agent page how to connect the MCP endpoint and install the skill from Codex, Gemini CLI, GitHub Copilot, Cursor, OpenCode, Windsurf, Claude Desktop and ChatGPT, with a table for each.
 - 2026-12-08: Added lists of the pages by what the reader came to do (tutorials, how-to guides, reference, explanation), chosen by each page's type, and said in the tone-of-voice page how a type gets its purpose.
