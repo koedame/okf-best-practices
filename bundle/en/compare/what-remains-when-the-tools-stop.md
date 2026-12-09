@@ -75,7 +75,7 @@ The two are not exclusive. A bundle can sit beside a data store, and a data stor
 
 Reasoned. The comparison follows from what the specification defines (a bundle is a directory of Markdown; consumers must accept broken links) and from how our own bundles are built. We have not stored documents as structured data alone, so what we say about it is an argument, and so is the claim about the rendered-output reply. The post is cited as a position, summarized in our words.
 
-One small check supports the first row. In this guide's own English bundle, with only `grep` and a pager, no tool of ours is needed to list the five comparison pages:
+One small check supports the first row. In this guide's own English bundle, with only `grep` and a pager, no tool of ours is needed to list the comparison pages:
 
 ```sh
 grep -l '^type: Comparison' compare/*.md
