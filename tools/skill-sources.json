@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "files": {
+    "skills/okf-best-practices/references/checks.md": {
+      "pages": {},
+      "spec": {
+        "sha256": "a1fcc51be23fce5c1e4e198f0a71af6046a5286503959caa4009311f74fac3f1",
+        "commit": "527e81aff55992be21507e97004286789126f88c"
+      }
+    },
+    "skills/okf-best-practices/references/okf-v0.3.md": {
+      "pages": {},
+      "spec": {
+        "sha256": "a1fcc51be23fce5c1e4e198f0a71af6046a5286503959caa4009311f74fac3f1",
+        "commit": "527e81aff55992be21507e97004286789126f88c"
+      }
+    },
+    "skills/okf-best-practices/references/templates.md": {
+      "pages": {},
+      "spec": {
+        "sha256": "a1fcc51be23fce5c1e4e198f0a71af6046a5286503959caa4009311f74fac3f1",
+        "commit": "527e81aff55992be21507e97004286789126f88c"
+      }
+    },
+    "skills/okf-best-practices/SKILL.md": {
+      "pages": {
+        "en/adopt/decide-what-stays-outside.md": "35a5d9ab061fe3b3e757666feac6683279eac5ce6215f2968ec43ccd82e7417f",
+        "en/adopt/frontmatter-breaks-exports.md": "33e172b111c923d1853e6d7593337288c0c5b0e758669ea1637b4d9c51e18524",
+        "en/adopt/keep-paths-stable.md": "6e5bf4bacc26ea52c92e3cde4fbd8c5dae0067d45e8a19eae3722f9cbeea3a0b",
+        "en/adopt/migrate-one-directory-at-a-time.md": "ba822d016ad2aa47f780a84556cf170017740b238e9f635da6445b84017dfd87",
+        "en/adopt/mixed-bundles-are-valid.md": "6017108f483f41a9f515e99bc878825aca5548802b4e901afca356d07c10351e",
+        "en/agents/a-skill-for-a-moving-spec.md": "2e8df557b3310843b62c925a8fa08f920bbf425111a448d40f384b4021d5885c",
+        "en/agents/let-the-checker-write-the-line.md": "517043cbbeb2fca8a3022705e2a7ea51fb91fe3fbef4be36c32a81b1e72fe12e",
+        "en/agents/never-confirm-what-you-did-not-read.md": "180389c1238e7c02158eadb04fab1890b0bf18e55c76b1c8656ad18f80af3eed",
+        "en/checks/checkers-must-fail-closed.md": "54372fc9f29f79150de8aa38a1f0923c1bd24d611b067c18a17770fad551c8a0",
+        "en/checks/scope-checks-narrowly.md": "12ef294e5a2aa82bd0403cae1557a3f0de4d29ede0398f3f1d4785f2cbb9e9ad",
+        "en/checks/the-official-validator-is-a-floor.md": "3a66da6de37fad49164c7abfb0b9798a13000c76f4314a2cfb4057a65164e8ef",
+        "en/compare/okf-and-search.md": "ffb0d105395a99935d38949cd27eb7c2c6fc5813b9204c7ee70b114074bacfc4",
+        "en/extensions/choose-your-prefix-early.md": "b7b546a229689644c2040ff0747ed46704387c455c97b0e78ecf994003b93874",
+        "en/extensions/preserve-what-you-did-not-touch.md": "d9c197b4e976f43dbdde339b556e3a32ec42449fd54bd7ae2258288e4467eaca",
+        "en/frontmatter/add-keys-without-breaking-existing-ones.md": "a3413dfd7464b1bf789a9600798b859bb5b362f049e93e8a0cd4908f5df0fb55",
+        "en/frontmatter/fix-the-type-vocabulary.md": "9f76f65b4ef036b9b9c57af4ecdbeeb234e3b0958939ba9cc4a4f086336e5335",
+        "en/frontmatter/require-three-keys.md": "1bcc2dba7ee5665bf475d15a368587ed04dff19c3f0140ee35f591f9683a4c15",
+        "en/frontmatter/write-descriptions-by-reading.md": "35d8c7aa2d5ce62d3c639d3c19c8ae883d6d11fa82f3a01117bcdd0f0e78654c",
+        "en/index-and-log/every-concept-reachable-from-an-index.md": "a0f68b25240e7262b176656461ec9ccec379f16a290f5439508f8bbe59def66a",
+        "en/index-and-log/indexes-grow.md": "982b565d18d4c4bc1e3a5b261bbb90f3648fce90977729f842655b918498167d",
+        "en/index-and-log/write-the-log-in-the-same-change.md": "5fbdb9121a3241096ea2ab354dba1d8cc7006c0a9328806d50047afd1b0865c8",
+        "en/links/footnotes-and-wikilinks.md": "67d0194b7edc0e6513f829f3997aa01aef94504d7dc28bb8a014075330d3cfd4",
+        "en/links/links-are-not-dependencies.md": "e4a987dae07c976b6db70cf5eaa77c3bb53dab5fd9063cf44fa84030ef42ea32",
+        "en/links/links-that-only-work-elsewhere.md": "4177def53849362fc2314a3694e731d332ea5d7152037bc72fe958bb5972304a",
+        "en/links/superseded-by-needs-bundle-paths.md": "1cbdbe4c178e7cb79837fa2efb41b66a00c27a44eb9658aaa35ad7112de0a9aa",
+        "en/people/supersede-dont-delete.md": "9802b00da772e324fe5e4ea1a4948486fbaab3351f499db0d6bf345ad70b3c04",
+        "en/people/what-human-confirmation-means.md": "40945046d27bffbc5957847730a04d3eedbb01e9047bfc73c78094abc79c9c5a",
+        "en/staleness/low-precision-means-no-blocking.md": "8dcd3a6dc8b93c76bc133c80c0a08f467193a91d2e60feab3105d39fb7309977",
+        "en/start/when-not-to-use-okf.md": "11c1c29408efeb4fa6ec70d7c288451890432a886f84fd12fe75a76f215bf168",
+        "en/start/your-first-bundle.md": "db0aa59cc8b5d434d824d69aa15148d70b0f383e40a1fc18e51ec51a415e8d24",
+        "en/trust/ai-edits-demote-human-review.md": "a972e7ad158493af329be004dfa8360fe91766534ce86ea28d9a590e5bc59f4c",
+        "en/trust/blocking-invites-fake-confirmation.md": "85470e91f06dd984f86216ab010da95542057ff37f99d9eb86786f37b46412ac",
+        "en/trust/stale-after-or-history.md": "fb7282b851cad3d1a37b26bc0bf0822ce17da2742c090326ba3983c6fdaa435d",
+        "en/trust/team-is-not-human.md": "b38494c991c6bdd354f995f7c1327d1477d3782f838c470e1cd777740a539a2e",
+        "en/trust/three-status-values.md": "e7a3080685af67a7b2906ae48a0d4a428e21d68873bac00c6afd8bc5b0f1b72c",
+        "en/trust/trust-fields-where-they-pay.md": "cae2534fe3d002596de55944c5061eaaaaa6ae2a174dd50b1f0d8e3a826203fd",
+        "en/versions/four-breaking-changes-in-two-upgrades.md": "a17f01cb85c1045942a10b8d0c2585c221c986a99c4ed84802451a1dd0c2d0e2",
+        "en/versions/tools-lag-the-spec.md": "c7cee1cbf6cb152ba9bf6348947222686ad4a68be43a536208a4196772ebab3e",
+        "en/versions/version-mentions-in-prose.md": "757b0ffb3733d8e5840b7ff4fac8151360b1a68c468aee717eb78c529fcfa2d8"
+      },
+      "spec": {
+        "sha256": "a1fcc51be23fce5c1e4e198f0a71af6046a5286503959caa4009311f74fac3f1",
+        "commit": "527e81aff55992be21507e97004286789126f88c"
+      }
+    }
+  }
+}

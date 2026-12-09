@@ -2,6 +2,7 @@
 // /mcp-data/pages-<lang>.json. Both are written by `npm run build` (src/pages/mcp-data/). Asset paths are only ever
 // fixed strings or values taken from the manifest, never text from a request.
 import { DEFAULT_LANGUAGE, LANGUAGES, SITE_URL } from '../site.config.mjs';
+import { echo } from './echo.js';
 
 export const LANGUAGE_CODES = LANGUAGES.map((l) => l.dir);
 // The page types a bundle page may declare; tools/lib/diataxis.js holds the same list and a unit test keeps them equal.
@@ -93,7 +94,7 @@ async function skillText(env, assetPath) {
 export async function readResource(env, uri) {
   const { readers } = await loadCatalog(env);
   const reader = readers.get(uri);
-  if (!reader) throw new NotFound(`Resource not found: ${uri}`);
+  if (!reader) throw new NotFound(`Resource not found: ${echo(uri)}`);
   return { uri, mimeType: reader.mimeType, text: await reader.read() };
 }
 
@@ -106,6 +107,7 @@ const pageSummary = (p) => ({
   description: p.description ?? '',
   ...(p.type ? { type: p.type } : {}),
   tags: p.tags ?? [],
+  ...(p.stale ? { stale: true } : {}),
   url: p.url,
   markdownUrl: p.markdownUrl,
 });
@@ -119,6 +121,7 @@ const PAGE_SUMMARY_SCHEMA = {
     description: { type: 'string' },
     type: { type: 'string' },
     tags: { type: 'array', items: { type: 'string' } },
+    stale: { type: 'boolean', description: 'Present on a translation whose English page changed after the translation was written.' },
     url: { type: 'string', description: 'The page on the website.' },
     markdownUrl: { type: 'string', description: 'The Markdown source of the page.' },
   },
@@ -258,7 +261,7 @@ const listText = (items) =>
   items.length === 0
     ? 'No pages matched.'
     : items
-        .map((p, i) => `${i + 1}. ${p.title}${p.type ? ` (${p.type})` : ''}: path "${p.path}", ${p.markdownUrl}${p.description ? `\n   ${p.description}` : ''}${p.snippet ? `\n   ${p.snippet}` : ''}`)
+        .map((p, i) => `${i + 1}. ${p.title}${p.type ? ` (${p.type})` : ''}${p.stale ? ' [translation behind the English page]' : ''}: path "${p.path}", ${p.markdownUrl}${p.description ? `\n   ${p.description}` : ''}${p.snippet ? `\n   ${p.snippet}` : ''}`)
         .join('\n');
 
 const toolError = (text) => ({ content: [{ type: 'text', text }], isError: true });
@@ -283,6 +286,7 @@ export async function callTool(env, name, rawArgs) {
 
   if (name === 'search') {
     const terms = [...new Set(fold(args.query).split(/\s+/).filter(Boolean))];
+    if (terms.length === 0) return toolError('Invalid arguments for search: "query" must contain a word to look for.');
     const scored = [];
     for (const page of filterPages(catalog.pages, { ...args, lang })) {
       const body = stripFrontmatter(await pageText(env, lang, page.path));
@@ -318,9 +322,14 @@ export async function callTool(env, name, rawArgs) {
     const english = pageLang !== DEFAULT_LANGUAGE && catalog.pagesByKey.get(`${DEFAULT_LANGUAGE}:${path}`);
     return toolError(
       english
-        ? `There is no ${pageLang} version of "${path}" yet. The English page is available with lang "${DEFAULT_LANGUAGE}".`
-        : `No page "${path}" in ${pageLang}. Find pages with search or list_pages.`,
+        ? `There is no ${pageLang} version of "${echo(path)}" yet. The English page is available with lang "${DEFAULT_LANGUAGE}".`
+        : `No page "${echo(path)}" in ${pageLang}. Find pages with search or list_pages.`,
     );
   }
-  return { content: [{ type: 'text', text: await pageText(env, page.lang, page.path) }] };
+  const content = [{ type: 'text', text: await pageText(env, page.lang, page.path) }];
+  if (page.stale) {
+    const english = catalog.pagesByKey.get(`${DEFAULT_LANGUAGE}:${page.path}`);
+    content.unshift({ type: 'text', text: `Notice: the English page changed after this translation was written, so this text may be out of date. Read the current English page: ${english?.markdownUrl ?? SITE_URL}` });
+  }
+  return { content };
 }

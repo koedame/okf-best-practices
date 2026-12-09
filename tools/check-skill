@@ -3,28 +3,41 @@ import { existsSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkSkills } from './lib/skill.js';
+import { checkSkillSources } from './lib/skill-sources.js';
 
-const USAGE = `Usage: check-skill [<repository dir>]
+const USAGE = `Usage: check-skill [--fetch] [--strict-sources] [<repository dir>]
 
 Checks the agent skills under skills/ and the manifests that install them (.claude-plugin/, plugin.json,
-.agents/plugins/ and gemini-extension.json) (default: the repository that holds this script). Prints one line per finding: <severity> <code> <path>: <message>
-Exit status: 0 = no findings, 1 = findings, 2 = bad usage.`;
+.agents/plugins/ and gemini-extension.json) (default: the repository that holds this script).
+Also checks that each skill file still agrees with what it was written from, as recorded in tools/skill-sources.json:
+a guide page that changed since the file was reviewed is a warning (an error with --strict-sources).
+With --fetch, the OKF specification on its main branch is compared with the one the files were written from; a change,
+or a specification that cannot be read, is an error. After reading what changed, run tools/stamp-skill.
+Prints one line per finding: <severity> <code> <path>: <message>
+Exit status: 0 = no errors, 1 = errors found, 2 = bad usage. Warnings do not change the exit status.`;
 
 const args = process.argv.slice(2);
 if (args.includes('--help')) {
   console.log(USAGE);
   process.exit(0);
 }
-if (args.length > 1 || args.some((arg) => arg.startsWith('--'))) {
+const flags = new Set(args.filter((arg) => arg.startsWith('--')));
+const positional = args.filter((arg) => !arg.startsWith('--'));
+const known = new Set(['--fetch', '--strict-sources']);
+if (positional.length > 1 || [...flags].some((flag) => !known.has(flag))) {
   console.error(USAGE);
   process.exit(2);
 }
-const root = resolve(args[0] ?? fileURLToPath(new URL('..', import.meta.url)));
+const root = resolve(positional[0] ?? fileURLToPath(new URL('..', import.meta.url)));
 if (!existsSync(root) || !statSync(root).isDirectory()) {
   console.error(`Not a directory: ${root}`);
   process.exit(2);
 }
-const findings = checkSkills(root);
+const findings = [
+  ...checkSkills(root),
+  ...(await checkSkillSources(root, { strictSources: flags.has('--strict-sources'), fetch: flags.has('--fetch') })),
+];
 for (const f of findings) console.log(`${f.severity} ${f.code} ${f.path}: ${f.message}`);
+const errors = findings.filter((f) => f.severity === 'error').length;
 if (findings.length === 0) console.log('check-skill: no findings');
-process.exit(findings.length === 0 ? 0 : 1);
+process.exit(errors === 0 ? 0 : 1);

@@ -345,6 +345,117 @@ describe('MCP endpoint, tool arguments', () => {
   test('when tool arguments are not an object, it returns a tool error', async () => {
     assert.equal((await callTool('list_pages', 'all')).isError, true);
   });
+
+  test('when search gets a query of exactly 200 characters, it answers; a query of 1 character answers too', async () => {
+    assert.equal((await callTool('search', { query: 'x'.repeat(200) })).isError, undefined);
+    assert.equal((await callTool('search', { query: 'a' })).isError, undefined);
+  });
+
+  test('when search gets limit at its lowest and highest value, it answers; just outside, it returns a tool error', async () => {
+    assert.equal((await callTool('search', { query: 'okf', limit: 1 })).structuredContent.results.length, 1);
+    assert.equal((await callTool('search', { query: 'okf', limit: 25 })).isError, undefined);
+    assert.equal((await callTool('search', { query: 'okf', limit: 0 })).isError, true);
+    assert.equal((await callTool('search', { query: 'okf', limit: 26 })).isError, true);
+  });
+
+  test('when search gets limit that is not a whole number, it returns a tool error', async () => {
+    for (const limit of [1.5, '5', null, true]) assert.equal((await callTool('search', { query: 'okf', limit })).isError, true, String(limit));
+  });
+
+  test('when search gets an empty or whitespace-only query, it returns a tool error instead of every page', async () => {
+    for (const query of ['', ' ', '\t\n  ']) {
+      const result = await callTool('search', { query });
+      assert.equal(result.isError, true, JSON.stringify(query));
+    }
+  });
+
+  test('when search gets a query that is not a string, it returns a tool error', async () => {
+    for (const query of [42, null, ['okf'], { a: 1 }]) assert.equal((await callTool('search', { query })).isError, true, JSON.stringify(query));
+  });
+
+  test('when get_page gets no path or an empty path, it returns a tool error', async () => {
+    assert.equal((await callTool('get_page', {})).isError, true);
+    assert.equal((await callTool('get_page', { path: '' })).isError, true);
+  });
+
+  test('when get_page gets the same page written four ways, it returns the same text', async () => {
+    const spellings = ['start/what-is-okf', '/start/what-is-okf', 'start/what-is-okf.md', `${ORIGIN}/start/what-is-okf.md`];
+    const texts = [];
+    for (const path of spellings) texts.push((await callTool('get_page', { path })).content[0].text);
+    assert.equal(new Set(texts).size, 1);
+    assert.match(texts[0], /A bundle is a directory/);
+  });
+
+  test('when get_page gets a path with a null byte, a backslash or dot segments, it returns a tool error', async () => {
+    for (const path of ['start/what-is-okf\u0000', 'start\\what-is-okf', 'start/../start/what-is-okf', '%2e%2e/index']) {
+      const result = await callTool('get_page', { path });
+      assert.equal(result.isError, true, JSON.stringify(path));
+    }
+  });
+
+  test('when get_page is asked for the index page of the guide, it returns it', async () => {
+    const result = await callTool('get_page', { path: 'index' });
+    assert.equal(result.isError, undefined);
+    assert.match(result.content[0].text, /OKF Best Practices/);
+  });
+
+  test('when list_pages gets a section that matches nothing, it returns an empty list and not an error', async () => {
+    const result = await callTool('list_pages', { section: 'no-such-section' });
+    assert.equal(result.isError, undefined);
+    assert.deepEqual(result.structuredContent.pages, []);
+  });
+
+  test('when list_pages gets a section with a leading slash, dot segments or capitals, it returns a tool error', async () => {
+    for (const section of ['/links', '../links', 'Links', 'links/']) assert.equal((await callTool('list_pages', { section })).isError, true, section);
+  });
+
+  test('when search or list_pages gets a type outside the list, it returns a tool error', async () => {
+    assert.equal((await callTool('search', { query: 'okf', type: 'Deprecated' })).isError, true);
+    assert.equal((await callTool('list_pages', { type: 'practice' })).isError, true);
+  });
+
+  test('when the same word is repeated in the query, it ranks like the word once', async () => {
+    const once = await callTool('search', { query: 'okf' });
+    const repeated = await callTool('search', { query: 'okf okf okf' });
+    assert.deepEqual(repeated.structuredContent.results.map((r) => r.path), once.structuredContent.results.map((r) => r.path));
+  });
+
+  test('when a tool name has control characters, the error does not repeat them', async () => {
+    const { body } = await legacy('tools/call', { name: 'bad\u0007name\u001b[31m', arguments: {} });
+    assert.equal(body.error.code, -32602);
+    assert.doesNotMatch(body.error.message, /[\u0000-\u001f]/);
+  });
+
+  test('when a tool name is very long, the error repeats only the first part', async () => {
+    const { body } = await legacy('tools/call', { name: 'n'.repeat(5000), arguments: {} });
+    assert.ok(body.error.message.length < 200, String(body.error.message.length));
+  });
+
+  test('when a path in get_page has control characters, the error does not repeat them', async () => {
+    const result = await callTool('get_page', { path: 'no\u0007such\u001b[31m' });
+    assert.equal(result.isError, true);
+    assert.doesNotMatch(result.content[0].text, /[\u0000-\u001f]/);
+  });
+
+  test('when a page is marked as behind its English page, search, list_pages and get_page say so', async () => {
+    const found = await callTool('search', { query: 'OKF', lang: 'ja' });
+    assert.equal(found.structuredContent.results[0].stale, true);
+    assert.match(found.content[0].text, /behind the English page/);
+    const listed = await callTool('list_pages', { lang: 'ja' });
+    assert.equal(listed.structuredContent.pages[0].stale, true);
+    const page = await callTool('get_page', { path: 'start/what-is-okf', lang: 'ja' });
+    assert.equal(page.content.length, 2);
+    assert.match(page.content[0].text, /^Notice: .*English page changed/);
+    assert.match(page.content[0].text, /what-is-okf\.md/);
+    assert.match(page.content[1].text, /バンドル/);
+  });
+
+  test('when a page is up to date, nothing marks it as behind and get_page returns the page alone', async () => {
+    const page = await callTool('get_page', { path: 'start/what-is-okf' });
+    assert.equal(page.content.length, 1);
+    const listed = await callTool('list_pages', {});
+    assert.ok(listed.structuredContent.pages.every((p) => p.stale === undefined));
+  });
 });
 
 describe('MCP endpoint, HTTP limits', () => {

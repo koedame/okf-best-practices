@@ -17,8 +17,8 @@ Run these after every batch of changes, from the bundle root. Section numbers re
 | 9 | In-bundle links and path fields resolve. | no, report | §6.1 |
 | 10 | `.md` files without `type` are intended (README, AGENTS and so on). | no, report | §3.2 |
 
-Block only on findings that are almost always right. Report the rest as a list for a person to read: a check that
-blocks on guesses gets switched off.
+Block on findings that are usually right, and above all on those that only a fix can clear. Report the rest as a list
+for a person to read: a check that blocks on guesses gets switched off.
 
 ## Commands
 
@@ -26,7 +26,7 @@ Files with frontmatter whose first line is not exactly `---` (catches a BOM, lea
 
 ```sh
 find . -name '*.md' -not -path '*/.*' -print0 |
-  xargs -0 awk 'FNR==1 && $0!="---" && index($0, "---") {print FILENAME": first line is not exactly ---"}'
+  xargs -0 awk 'FNR==1 && $0!="---" && $0 ~ /^[^A-Za-z0-9#*`]*---[ \t\r]*$/ {print FILENAME": first line is not exactly ---"}'
 ```
 
 `log.md` or subdirectory `index.md` files that start with frontmatter:
@@ -40,9 +40,9 @@ Log headings that are not dates, and dates out of order:
 
 ```sh
 find . -name log.md -not -path '*/.*' -exec awk '
-  /^## / { if ($0 !~ /^## [0-9]{4}-[0-9]{2}-[0-9]{2}$/) print FILENAME": bad heading: "$0
-           else { d=substr($0,4); if (prev!="" && d>prev) print FILENAME": "d" is above an older date "prev; prev=d } }
-  FNR==1 { prev="" }' {} +
+  FNR==1 { prev="" }
+  /^## / { if ($0 !~ /^## [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]$/) print FILENAME": bad heading: "$0
+           else { d=substr($0,4); if (prev!="" && d>prev) print FILENAME": "d" is above an older date "prev; prev=d } }' {} +
 ```
 
 Frontmatter that does not parse, has duplicate keys, lacks required keys or uses an unknown type. This needs Python 3
@@ -72,6 +72,9 @@ for path in sorted(pathlib.Path(".").rglob("*.md")):
         continue
     lines = path.read_text(encoding="utf-8").split("\n")
     if lines[0] != "---":
+        if lines[0].strip("\ufeff \t\r") == "---":
+            print(f"{path}: first line is not exactly ---")
+            failed = True
         continue
     try:
         end = lines.index("---", 1)
@@ -99,12 +102,113 @@ sys.exit(1 if failed else 0)
 PyYAML implements YAML 1.1, which reads unquoted `yes`, `no`, `on` and `off` as booleans; YAML 1.2 does not. Quoting
 such values (check 3) avoids the difference.
 
-Concepts that no index lists (check 6). List the link targets of every `index.md`, then compare with the concepts. A
-missing page should be reported with the line to add, for example:
+Concepts that no index lists, and the other structure checks (6, 7, 9). Follow the links of every `index.md` from the
+root, then compare with the concepts. A missing page is reported with the line to add, for example:
 
 ```text
-start/glossary.md is not listed. Add to start/index.md:
+error not-reachable start/glossary.md: not listed. Add to start/index.md:
 * [Glossary](glossary.md) - Terms used in this bundle and what they mean.
+```
+
+This needs Python 3 with PyYAML. Run it from the bundle root; it exits `1` on errors and `2` when the root has no
+`index.md`:
+
+```python
+import pathlib, re, sys, yaml
+
+ROOT = pathlib.Path(".").resolve()
+LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
+STATUSES = {"draft", "stable", "deprecated"}
+
+files = {}
+for p in sorted(ROOT.rglob("*.md")):
+    rel = p.relative_to(ROOT)
+    if not any(part.startswith(".") for part in rel.parts):
+        files[rel.as_posix()] = p
+
+def frontmatter(path):
+    lines = files[path].read_text(encoding="utf-8").split("\n")
+    if lines[0] != "---" or "---" not in lines[1:]:
+        return None
+    try:
+        data = yaml.safe_load("\n".join(lines[1:lines.index("---", 1)]))
+    except yaml.YAMLError:
+        return None
+    return data if isinstance(data, dict) else None
+
+def resolve(base, target):
+    target = target.split("#")[0]
+    if not target or SCHEME.match(target):
+        return None
+    start = [] if target.startswith("/") else list(pathlib.PurePosixPath(base).parent.parts)
+    for part in target.split("/"):
+        if part == "..":
+            if start:
+                start.pop()
+        elif part not in ("", "."):
+            start.append(part)
+    return "/".join(start)
+
+errors = warnings = 0
+def report(severity, code, path, message):
+    global errors, warnings
+    print(f"{severity} {code} {path}: {message}")
+    if severity == "error":
+        errors += 1
+    else:
+        warnings += 1
+
+if "index.md" not in files:
+    print("error no-root-index .: there is no index.md at the bundle root")
+    sys.exit(2)
+
+concepts = {}
+for path in files:
+    data = frontmatter(path)
+    if data and data.get("type") and path.rsplit("/", 1)[-1] not in ("index.md", "log.md"):
+        concepts[path] = data
+
+listed, seen, queue = set(), set(), ["index.md"]
+while queue:
+    index = queue.pop()
+    if index in seen:
+        continue
+    seen.add(index)
+    for target in LINK.findall(files[index].read_text(encoding="utf-8")):
+        resolved = resolve(index, target)
+        if resolved is None:
+            continue
+        if resolved not in files:
+            report("warning", "broken-link", index, f"{target} points at nothing")
+        elif resolved.rsplit("/", 1)[-1] == "index.md":
+            queue.append(resolved)
+        else:
+            listed.add(resolved)
+
+for path, data in sorted(concepts.items()):
+    if path not in listed:
+        folder = path.rsplit("/", 1)[0] if "/" in path else ""
+        index = f"{folder}/index.md" if folder and f"{folder}/index.md" in seen else "index.md"
+        relative = path[len(index) - len("index.md"):] if index != "index.md" else path
+        report("error", "not-reachable", path, f"not listed. Add to {index}:\n* [{data.get('title', path)}]({relative}) - {data.get('description', '')}")
+    status = data.get("status")
+    if status is not None and status not in STATUSES:
+        report("error", "bad-status", path, f"status {status!r} is not draft, stable or deprecated")
+    if data.get("superseded_by") and status != "deprecated":
+        report("error", "superseded-without-deprecated", path, "superseded_by is set but status is not deprecated")
+    for key in ("superseded_by", "resource"):
+        value = data.get(key)
+        if isinstance(value, str):
+            resolved = resolve(path, value)
+            if resolved is not None and resolved not in files:
+                report("warning", "broken-path-field", path, f"{key}: {value} points at nothing (paths start from this file's directory, or from the bundle root with a leading /)")
+
+for index in sorted(p for p in files if p.rsplit("/", 1)[-1] == "index.md" and p not in seen):
+    report("error", "index-not-reachable", index, "no index above it links to it")
+
+print(f"{errors} errors, {warnings} warnings")
+sys.exit(1 if errors else 0)
 ```
 
 ## The official validator
@@ -114,10 +218,15 @@ The specification repository ships a validator with its `okf-generate` skill:
 and PyYAML. Ask the user before downloading and running code, then run it against the bundle root:
 
 ```sh
-python3 validate.py <bundle-root>
+python3 -I validate.py <bundle-root> --strict
 ```
 
-It checks conformance (§11.1). Run your own rules (types, required keys, reachability) as well.
+It checks conformance (§11.1). Without `--strict`, warnings (for example a `.md` file without `type`, or a timestamp it
+does not accept) leave the exit status at `0`; with it, they give `1`. It reports a link that points at nothing (W115)
+as a warning, and keys such as `layout` or `date` that have no `x-` prefix as information (I203); both are expected in a
+bundle that another tool also reads, so leave those keys and links alone. It reports an unquoted `okf_version` (check 3)
+as a warning, where this checklist blocks. Add `--json` for a list a script can read. Run
+your own rules (types, required keys, reachability) as well.
 
 ## Writing a checker of your own
 
@@ -126,6 +235,9 @@ from project to project, so a shared tool would either ignore those rules or car
 own. Each project or team writes the small checker its bundle needs. A skill can carry scripts (an Agent Skills
 directory may hold a `scripts/` folder), but this one deliberately holds none, so installing it never puts code on a
 reader's machine that the reader did not choose to write or read.
+
+Check 3 needs the raw text, because a YAML parser has already lost the quotes: match the `okf_version:` line (and any
+other key you know looks like a number) with a regular expression before you parse.
 
 What to build, in the order it works best:
 
@@ -158,7 +270,7 @@ Do not send a bundle to a remote service to be checked. Run the checker where th
 ## Running checks for a team
 
 - Run the checks in the test suite and again before a change reaches the main branch.
-- Make the checker fail when it cannot run (a missing tool, an unreadable file, zero files found). A checker that
-  passes when it reads nothing hides every later mistake.
+- Make a checker that gates a change fail when it cannot run (a missing tool, an unreadable file, zero files found). A
+  checker that passes when it reads nothing hides every later mistake. A report nobody gates on may fail open.
 - Print the exact fix with each failure: the line to add, the key to quote, the index to edit.
 - Keep the checker fast enough to run on every save; a slow one is skipped.

@@ -5,6 +5,7 @@
 //   request is answered on its own.
 // https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning#backward-compatibility
 import { callTool, loadCatalog, NotFound, readResource, TOOLS } from './catalog.js';
+import { echo } from './echo.js';
 
 export const MODERN_VERSIONS = ['2026-07-28'];
 export const LEGACY_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26'];
@@ -83,10 +84,10 @@ function selectEra(message, headers) {
     if (typeof bodyVersion !== 'string') throw new RpcError(INVALID_PARAMS, `${META_VERSION} must be a string`, { status: 400 });
     if (headerVersion === null) throw new RpcError(HEADER_MISMATCH, 'MCP-Protocol-Version header is missing', { status: 400 });
     if (headerVersion !== bodyVersion) {
-      throw new RpcError(HEADER_MISMATCH, `MCP-Protocol-Version header '${headerVersion}' does not match the body '${bodyVersion}'`, { status: 400 });
+      throw new RpcError(HEADER_MISMATCH, `MCP-Protocol-Version header '${echo(headerVersion)}' does not match the body '${echo(bodyVersion)}'`, { status: 400 });
     }
     if (!MODERN_VERSIONS.includes(bodyVersion)) {
-      throw new RpcError(UNSUPPORTED_PROTOCOL_VERSION, `Unsupported protocol version: ${bodyVersion}`, {
+      throw new RpcError(UNSUPPORTED_PROTOCOL_VERSION, `Unsupported protocol version: ${echo(bodyVersion)}`, {
         status: 400,
         data: { supported: MODERN_VERSIONS, requested: bodyVersion },
       });
@@ -95,7 +96,7 @@ function selectEra(message, headers) {
     if (message.id !== undefined) {
       const method = headers.get('Mcp-Method');
       if (method === null) throw new RpcError(HEADER_MISMATCH, 'Mcp-Method header is missing', { status: 400 });
-      if (method !== message.method) throw new RpcError(HEADER_MISMATCH, `Mcp-Method header '${method}' does not match the body '${message.method}'`, { status: 400 });
+      if (method !== message.method) throw new RpcError(HEADER_MISMATCH, `Mcp-Method header '${echo(method)}' does not match the body '${echo(message.method)}'`, { status: 400 });
       const nameSource = { 'tools/call': 'name', 'resources/read': 'uri', 'prompts/get': 'name' }[message.method];
       if (nameSource) {
         const raw = headers.get('Mcp-Name');
@@ -112,7 +113,7 @@ function selectEra(message, headers) {
     throw new RpcError(INVALID_PARAMS, `${META_VERSION} is required in params._meta`, { status: 400 });
   }
   if (headerVersion === null || LEGACY_VERSIONS.includes(headerVersion)) return { era: 'legacy', version: headerVersion ?? '2025-03-26' };
-  throw new RpcError(UNSUPPORTED_PROTOCOL_VERSION, `Unsupported protocol version: ${headerVersion}`, {
+  throw new RpcError(UNSUPPORTED_PROTOCOL_VERSION, `Unsupported protocol version: ${echo(headerVersion)}`, {
     status: 400,
     data: { supported: [...MODERN_VERSIONS, ...LEGACY_VERSIONS], requested: headerVersion },
   });
@@ -161,7 +162,7 @@ const METHODS = {
     handler: async (params, env) => {
       const name = stringParam(params, 'name');
       const result = await callTool(env, name, params.arguments);
-      if (!result) throw new RpcError(INVALID_PARAMS, `Unknown tool: ${name}`);
+      if (!result) throw new RpcError(INVALID_PARAMS, `Unknown tool: ${echo(name)}`);
       return result;
     },
   },
@@ -191,7 +192,7 @@ const METHODS = {
     handler: async (params, env) => {
       const uri = stringParam(params, 'uri');
       const skill = (await loadCatalog(env)).skills.find((s) => s.uri === uri);
-      if (!skill) throw new RpcError(INVALID_PARAMS, `Unknown skill: ${uri}`);
+      if (!skill) throw new RpcError(INVALID_PARAMS, `Unknown skill: ${echo(uri)}`);
       return { skill };
     },
   },
@@ -227,7 +228,7 @@ export async function handleMessage(message, headers, env) {
   const id = message.id;
   const method = Object.hasOwn(METHODS, message.method) ? METHODS[message.method] : undefined;
   if (!method || (method.eras && !method.eras.includes(era))) {
-    return { status: era === 'modern' ? 404 : 200, body: errorBody(id, new RpcError(METHOD_NOT_FOUND, `Method not found: ${message.method}`)) };
+    return { status: era === 'modern' ? 404 : 200, body: errorBody(id, new RpcError(METHOD_NOT_FOUND, `Method not found: ${echo(message.method)}`)) };
   }
 
   try {

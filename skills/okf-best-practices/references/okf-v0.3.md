@@ -103,6 +103,13 @@ broken links or missing index files (§11.2). Null, empty string and empty list 
 single value where a list is expected counts as a one-item list; a scalar `tags` value is one tag, not split at commas
 (§11.2).
 
+## Not covered here
+
+| Topic | Where to read it |
+|---|---|
+| Attested Computation concepts (`type: Attested Computation`, with `runtime`, `parameters`, `computation`, `executor` and `attester`): a sanctioned way to compute a value, which a consumer can confirm. | §10 and Appendix A of the specification. This skill does not tell you how to write one. |
+| The details of how a consumer resolves, filters and ranks concepts. | §11 and §12 of the specification. |
+
 ## Reading and upgrading older bundles
 
 OKF is before 1.0, so a minor version may break the previous one (§12). A consumer that does not know a declared

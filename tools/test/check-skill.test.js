@@ -1,6 +1,7 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -57,9 +58,19 @@ const GEMINI = JSON.stringify({
   mcpServers: { guide: { url: 'https://okf-best-practices.koeda.me/mcp', type: 'http' } },
 });
 
+const PAGE = '---\ntype: Overview\n---\n# What\n';
+const SOURCES = JSON.stringify({
+  formatVersion: 1,
+  files: {
+    'skills/sample-skill/SKILL.md': { pages: { 'en/start/what-is-okf.md': createHash('sha256').update(PAGE).digest('hex') } },
+    'skills/sample-skill/references/rules.md': { pages: {} },
+  },
+});
+
 /** A repository with one skill, a plugin manifest and one bundle page, all valid. */
 function validRepo() {
   return {
+    'tools/skill-sources.json': SOURCES,
     'skills/sample-skill/SKILL.md': SKILL,
     'skills/sample-skill/references/rules.md': RULES,
     '.claude-plugin/plugin.json': PLUGIN,
@@ -68,7 +79,7 @@ function validRepo() {
     '.agents/plugins/marketplace.json': AGENT_MARKETPLACE,
     'gemini-extension.json': GEMINI,
     'bundle/en/index.md': '---\nokf_version: "0.3"\n---\n# Guide\n',
-    'bundle/en/start/what-is-okf.md': '---\ntype: Overview\n---\n# What\n',
+    'bundle/en/start/what-is-okf.md': PAGE,
   };
 }
 
