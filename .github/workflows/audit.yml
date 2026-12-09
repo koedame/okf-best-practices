@@ -34,3 +34,21 @@ jobs:
       - name: Audit site/package-lock.json
         run: npm audit --package-lock-only --audit-level=high
         working-directory: site
+
+  skill-sources:
+    name: Skill against its sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci
+        working-directory: tools
+      # On pull requests a changed guide page is a warning; on main and on the weekly run it is an error.
+      - name: Check the skill against the pages and the specification it summarizes
+        run: ./check-skill --fetch ${{ github.event_name != 'pull_request' && '--strict-sources' || '' }}
+        working-directory: tools
