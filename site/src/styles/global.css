@@ -136,6 +136,27 @@
   .lang-menu .lang-list a[aria-current] { @apply bg-accent font-semibold; }
   .lang-menu .lang-list .hint { @apply text-xs font-normal text-muted-foreground; }
 
+  [data-search-open][hidden] { display: none; }
+  .search-dialog {
+    @apply fixed inset-x-0 top-16 m-auto flex max-h-[calc(100dvh-6rem)] w-[min(42rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-xl border bg-popover p-0 text-popover-foreground shadow-2xl;
+  }
+  .search-dialog:not([open]) { display: none; }
+  .search-dialog::backdrop { background: color-mix(in srgb, var(--foreground) 45%, transparent); }
+  .search-head { @apply flex items-center gap-1 border-b p-2; }
+  .search-head input {
+    @apply min-w-0 flex-1 rounded-md bg-transparent px-2 py-2 text-base text-foreground placeholder:text-muted-foreground;
+    outline-offset: 0;
+  }
+  /* The box has its own close button; the browser's clear button would be a second, different "x". */
+  .search-head input::-webkit-search-cancel-button { appearance: none; }
+  .search-status { @apply px-4 py-2 text-sm text-muted-foreground; }
+  .search-status:empty { display: none; }
+  .search-results { @apply overflow-y-auto overscroll-contain px-2 pb-2; }
+  .search-results:empty { display: none; }
+  .search-results a { @apply flex flex-col gap-0.5 rounded-md px-3 py-2 hover:bg-accent focus-visible:bg-accent; }
+  .search-results .result-title { @apply font-semibold text-foreground; }
+  .search-results .result-description { @apply line-clamp-2 text-sm text-muted-foreground; }
+
   .theme-toggle .icon-moon { display: none; }
   .dark .theme-toggle .icon-sun { display: none; }
   .dark .theme-toggle .icon-moon { display: block; }
