@@ -47,6 +47,8 @@ skills extension. Add it to your agent:
 | Claude Desktop and claude.ai | Customize, Connectors, Add custom connector; enter the URL and choose No sign-in |
 | ChatGPT | Plugins, Add custom MCP server; enter the URL and choose No authentication |
 
+The server is also listed in the official MCP Registry as `io.github.koedame/okf-best-practices`.
+
 The settings-file entries are on the [agent page](https://okf-best-practices.koeda.me/meta/use-with-agents/#connect-to-the-mcp-endpoint).
 
 **Skill.** Every route installs the same `skills/okf-best-practices/` directory.

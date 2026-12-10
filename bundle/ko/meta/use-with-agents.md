@@ -5,7 +5,7 @@ description: Claude Code, Codex, Gemini CLI, GitHub Copilot, Cursor, OpenCode, W
 tags: [meta, agents, mcp, skills]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/use-with-agents.md
-x-okfbp-source-sha256: "8f8ebb8b485c748dde00e36d50e300d87448274d9cc5e23dc5559a6c9a33535e"
+x-okfbp-source-sha256: "4124a24ba29174cc9147734b6fb67b052029c4bfe0237c9e4404d430f6db59de"
 ---
 
 # 에이전트에서 이 가이드 사용하기
@@ -39,6 +39,8 @@ x-okfbp-source-sha256: "8f8ebb8b485c748dde00e36d50e300d87448274d9cc5e23dc5559a6c
 | Windsurf | 아래의 `serverUrl` 항목을 `~/.codeium/windsurf/mcp_config.json`에 추가합니다 |
 | Claude Desktop과 claude.ai | Customize, Connectors, Add custom connector 순서로 열고 URL을 입력한 다음 No sign-in을 선택합니다 |
 | ChatGPT | Plugins, Add custom MCP server 순서로 열고 URL을 입력한 다음 No authentication을 선택합니다. 추가할 수 있는지는 요금제와 워크스페이스 설정에 따라 다릅니다 |
+
+이 서버는 공식 MCP Registry에도 `io.github.koedame/okf-best-practices`로 등록되어 있습니다. MCP Registry에서 서버를 찾는 클라이언트가 이를 이용할 수 있습니다.
 
 명령은 아래 항목을 에이전트 자체의 설정 파일에 씁니다. 항목을 직접 붙여 넣어도 같습니다. Gemini CLI는 `--scope user`를 붙이지 않으면 프로젝트에 쓰고, 신뢰하지 않은 폴더에서는 프로젝트의 항목을 무시합니다.
 

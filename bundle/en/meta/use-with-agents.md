@@ -41,6 +41,8 @@ Add it to your agent with the command or setting in the table. None of them need
 | Claude Desktop and claude.ai | Open Customize, then Connectors, then Add custom connector. Enter the URL and choose No sign-in. |
 | ChatGPT | Open Plugins, then Add custom MCP server. Enter the URL and choose No authentication. Your plan and workspace settings decide whether you can add one. |
 
+The server is also listed in the official MCP Registry as `io.github.koedame/okf-best-practices`, for clients that look servers up there.
+
 The commands write the entries below into the agent's own settings file, so you can also paste an entry yourself.
 Gemini CLI writes to the project unless you pass `--scope user`, and it ignores a project entry in a folder you have not
 trusted.

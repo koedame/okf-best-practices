@@ -5,7 +5,7 @@ description: 说明如何让 Claude Code、Codex、Gemini CLI、GitHub Copilot�
 tags: [meta, agents, mcp, skills]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/use-with-agents.md
-x-okfbp-source-sha256: "8f8ebb8b485c748dde00e36d50e300d87448274d9cc5e23dc5559a6c9a33535e"
+x-okfbp-source-sha256: "4124a24ba29174cc9147734b6fb67b052029c4bfe0237c9e4404d430f6db59de"
 ---
 
 # 在智能体中使用本指南
@@ -39,6 +39,8 @@ x-okfbp-source-sha256: "8f8ebb8b485c748dde00e36d50e300d87448274d9cc5e23dc5559a6c
 | Windsurf | 把下面的 `serverUrl` 条目加入 `~/.codeium/windsurf/mcp_config.json` |
 | Claude Desktop 和 claude.ai | 依次打开 Customize、Connectors、Add custom connector，输入 URL，然后选择 No sign-in |
 | ChatGPT | 依次打开 Plugins、Add custom MCP server，输入 URL，然后选择 No authentication。能否添加取决于你的套餐和工作区设置 |
+
+该服务器也已作为 `io.github.koedame/okf-best-practices` 登记在官方 MCP Registry 中，供在那里查找服务器的客户端使用。
 
 这些命令会把下面的条目写入智能体自己的设置文件，你也可以自己粘贴条目。Gemini CLI 不加 `--scope user` 时会写入当前项目，而且在你没有信任的文件夹里会忽略项目中的条目。
 
