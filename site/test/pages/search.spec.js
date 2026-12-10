@@ -99,6 +99,26 @@ test.describe('how the search is used', () => {
     await expect(page).toHaveURL(`${ORIGIN}${target}`);
   });
 
+  // A browser cannot be made to run a real input method, so the keydown an input method produces is sent by hand: isComposing is
+  // true while a word is being composed, and Safari sends the confirming Enter with keyCode 229 and isComposing already false.
+  for (const [name, init] of [
+    ['isComposing is true', { isComposing: true }],
+    ['keyCode is 229', { keyCode: 229 }],
+  ]) {
+    test(`when Enter confirms a word being composed (${name}), no result is opened and the search stays open`, async ({ page }) => {
+      const dialog = await openSearch(page, '/');
+      const box = dialog.getByRole('searchbox');
+      await box.fill('what is okf');
+      await expect(dialog.locator('[data-search-results] a').first()).toBeVisible();
+      await box.evaluate((el, eventInit) => {
+        el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true, ...eventInit }));
+      }, init);
+      await expect(page).toHaveURL(`${ORIGIN}/`);
+      await expect(dialog).toBeVisible();
+      await expect(box).toBeFocused();
+    });
+  }
+
   test('when the search is opened with the button and closed with the close button or Escape, focus returns to the button', async ({ page }) => {
     const dialog = await openSearch(page, '/');
     const opener = page.getByRole('button', { name: 'Search' });

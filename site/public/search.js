@@ -125,6 +125,10 @@
 
   // Escape closes the search. Down arrow goes from the box to the first result and moves along the list; Up arrow returns to the box. Enter in the box opens the best result.
   dialog.addEventListener('keydown', function (event) {
+    // While a Japanese, Chinese or Korean word is being composed, Enter confirms the word and the arrows and Escape pick or cancel a
+    // candidate; they belong to the input method, not to the search. Safari reports the Enter that confirms with isComposing already
+    // false, but with keyCode 229.
+    if (event.isComposing || event.keyCode === 229) return;
     var links = Array.prototype.slice.call(list.querySelectorAll('a'));
     var at = links.indexOf(document.activeElement);
     // The browser's own Escape would first clear a search box that has words in it; here one press closes the search.
