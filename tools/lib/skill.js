@@ -1,6 +1,6 @@
 // Checks for the agent skills under skills/ and the manifests that let each agent install them from this repository:
 // .claude-plugin/ (Claude Code, GitHub Copilot CLI), plugin.json and .agents/plugins/ (Codex, and agents that read the
-// Agent Plugins format) and gemini-extension.json (Gemini CLI).
+// Agent Plugins format), gemini-extension.json (Gemini CLI) and server.json (the MCP Registry listing).
 // The skill rules follow the Agent Skills format: https://agentskills.io/specification
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, posix } from 'node:path';
@@ -16,6 +16,11 @@ const KEYS = new Set(['name', 'description', 'license', 'compatibility', 'metada
 const MAX_BODY_LINES = 500;
 const MCP_URL = `${SITE}mcp`;
 const AGENT_PLUGINS_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json';
+const REGISTRY_SCHEMA = 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json';
+// The name the guide is listed under in the MCP Registry. io.github.<organization> is proved by the publish workflow
+// running in a repository of that organization.
+const REGISTRY_NAME = 'io.github.koedame/okf-best-practices';
+const REGISTRY_DESCRIPTION_MAX = 100;
 const CODEX_INSTALLATION = new Set(['AVAILABLE', 'INSTALLED_BY_DEFAULT', 'NOT_AVAILABLE']);
 
 /** Lists the files under `dir` as paths relative to it, skipping dot-files. */
@@ -214,6 +219,30 @@ function checkAgentManifests(root, report, claudePlugin) {
   }
 }
 
+/** server.json, the listing in the MCP Registry (https://modelcontextprotocol.io/registry/remote-servers). */
+function checkRegistryListing(root, report) {
+  const path = 'server.json';
+  const listing = readJson(root, path, report, 'registry-listing');
+  if (!listing) return;
+  if (listing.$schema !== REGISTRY_SCHEMA) report('registry-listing', path, `$schema must be ${REGISTRY_SCHEMA}`);
+  if (listing.name !== REGISTRY_NAME) report('registry-listing', path, `name must be ${REGISTRY_NAME}`);
+  if (typeof listing.description !== 'string' || listing.description === '' || listing.description.length > REGISTRY_DESCRIPTION_MAX) {
+    report('registry-listing', path, `description must be 1-${REGISTRY_DESCRIPTION_MAX} characters`);
+  }
+  const gemini = readJson(root, 'gemini-extension.json', () => {}, 'agent-manifest');
+  // gemini-extension.json holds the one version number of this repository, which Gemini CLI requires.
+  if (gemini && typeof gemini.version === 'string' && listing.version !== gemini.version) {
+    report('registry-listing', path, `version "${listing.version}" must equal the version in gemini-extension.json ("${gemini.version}")`);
+  }
+  if ('packages' in listing) report('registry-listing', path, 'the guide is a remote server: leave packages out');
+  const remotes = Array.isArray(listing.remotes) ? listing.remotes : [];
+  if (remotes.length !== 1 || remotes[0]?.type !== 'streamable-http' || remotes[0]?.url !== MCP_URL) {
+    report('registry-listing', path, `remotes must be exactly [{"type": "streamable-http", "url": "${MCP_URL}"}]`);
+  } else if (Object.keys(remotes[0]).some((key) => !['type', 'url'].includes(key))) {
+    report('registry-listing', path, 'the endpoint needs no headers or variables: leave them out');
+  }
+}
+
 function checkPlugin(root, report) {
   const pluginPath = '.claude-plugin/plugin.json';
   const marketPath = '.claude-plugin/marketplace.json';
@@ -225,6 +254,7 @@ function checkPlugin(root, report) {
   // Without a version, every commit is a new version, so users get updates without a manual bump.
   if (plugin && 'version' in plugin) report('plugin-version', pluginPath, 'leave version out so that each commit is a new version');
   checkAgentManifests(root, report, plugin);
+  checkRegistryListing(root, report);
   if (!market) return;
   const entries = Array.isArray(market.plugins) ? market.plugins : [];
   if (typeof market.name !== 'string' || typeof market.owner?.name !== 'string') {
