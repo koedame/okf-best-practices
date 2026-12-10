@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.koedame/okf-best-practices",
+  "title": "OKF Best Practices",
+  "description": "Read-only server for the OKF Best Practices guide: search, get_page, list_pages and a skill.",
+  "version": "1.0.0",
+  "websiteUrl": "https://okf-best-practices.koeda.me/",
+  "repository": {
+    "url": "https://github.com/koedame/okf-best-practices",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://okf-best-practices.koeda.me/mcp"
+    }
+  ]
+}

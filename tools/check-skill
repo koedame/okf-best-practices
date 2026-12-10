@@ -7,7 +7,7 @@ import { checkSkillSources } from './lib/skill-sources.js';
 
 const USAGE = `Usage: check-skill [--fetch] [--strict-sources] [<repository dir>]
 
-Checks the agent skills under skills/ and the manifests that install them (.claude-plugin/, plugin.json,
+Checks the agent skills under skills/ and the manifests that install them (.claude-plugin/, plugin.json, server.json,
 .agents/plugins/ and gemini-extension.json) (default: the repository that holds this script).
 Also checks that each skill file still agrees with what it was written from, as recorded in tools/skill-sources.json:
 a guide page that changed since the file was reviewed is a warning (an error with --strict-sources).

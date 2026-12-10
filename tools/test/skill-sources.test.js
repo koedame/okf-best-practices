@@ -315,7 +315,7 @@ describe('the check-skill command', () => {
 
   function copyOfRepo() {
     const root = mkdtempSync(join(tmpdir(), 'okfbp-copy-'));
-    for (const path of ['skills', 'bundle/en', '.claude-plugin', '.agents', 'plugin.json', 'gemini-extension.json', SOURCES_FILE]) {
+    for (const path of ['skills', 'bundle/en', '.claude-plugin', '.agents', 'plugin.json', 'gemini-extension.json', 'server.json', SOURCES_FILE]) {
       if (existsSync(join(REPO, path))) cpSync(join(REPO, path), join(root, path), { recursive: true });
     }
     return root;

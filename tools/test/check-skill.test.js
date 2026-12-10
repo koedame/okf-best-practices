@@ -67,6 +67,14 @@ const SOURCES = JSON.stringify({
   },
 });
 
+const SERVER = JSON.stringify({
+  $schema: 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json',
+  name: 'io.github.koedame/okf-best-practices',
+  description: 'A server.',
+  version: '1.0.0',
+  remotes: [{ type: 'streamable-http', url: 'https://okf-best-practices.koeda.me/mcp' }],
+});
+
 /** A repository with one skill, a plugin manifest and one bundle page, all valid. */
 function validRepo() {
   return {
@@ -78,6 +86,7 @@ function validRepo() {
     'plugin.json': AGENT_PLUGIN,
     '.agents/plugins/marketplace.json': AGENT_MARKETPLACE,
     'gemini-extension.json': GEMINI,
+    'server.json': SERVER,
     'bundle/en/index.md': '---\nokf_version: "0.3"\n---\n# Guide\n',
     'bundle/en/start/what-is-okf.md': PAGE,
   };
@@ -306,5 +315,47 @@ describe('the command', () => {
     const run = spawnSync(process.execPath, [CLI, writeRepo(files)], { encoding: 'utf8' });
     assert.equal(run.status, 1);
     assert.match(run.stdout, /skill-none/);
+  });
+});
+
+describe('the MCP Registry listing (server.json)', () => {
+  const changed = (edit) => {
+    const data = JSON.parse(SERVER);
+    edit(data);
+    return { ...validRepo(), 'server.json': JSON.stringify(data) };
+  };
+
+  test('when server.json is missing, it reports registry-listing', () => {
+    const files = validRepo();
+    delete files['server.json'];
+    assert.deepEqual(codes(files), ['registry-listing']);
+  });
+
+  test('when server.json is not valid JSON, it reports registry-listing', () => {
+    assert.deepEqual(codes({ ...validRepo(), 'server.json': '{' }), ['registry-listing']);
+  });
+
+  test('when the version differs from the one in gemini-extension.json, it reports registry-listing', () => {
+    assert.deepEqual(codes(changed((d) => { d.version = '1.0.1'; })), ['registry-listing']);
+  });
+
+  test('when the name is not the one the guide is listed under, it reports registry-listing', () => {
+    assert.deepEqual(codes(changed((d) => { d.name = 'io.github.someone/okf-best-practices'; })), ['registry-listing']);
+  });
+
+  test('when the description is longer than 100 characters, it reports registry-listing', () => {
+    assert.deepEqual(codes(changed((d) => { d.description = 'x'.repeat(101); })), ['registry-listing']);
+  });
+
+  test('when the endpoint is not the guide\'s MCP address, it reports registry-listing', () => {
+    assert.deepEqual(codes(changed((d) => { d.remotes[0].url = 'https://example.com/mcp'; })), ['registry-listing']);
+  });
+
+  test('when the endpoint is listed as a package, it reports registry-listing', () => {
+    assert.deepEqual(codes(changed((d) => { d.packages = [{ registryType: 'npm', identifier: 'x', version: '1.0.0', transport: { type: 'stdio' } }]; })), ['registry-listing']);
+  });
+
+  test('when the endpoint asks for a header, it reports registry-listing', () => {
+    assert.deepEqual(codes(changed((d) => { d.remotes[0].headers = [{ name: 'X-Key' }]; })), ['registry-listing']);
   });
 });
