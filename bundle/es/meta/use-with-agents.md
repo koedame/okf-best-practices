@@ -5,7 +5,7 @@ description: Cómo conectar Claude Code, Codex, Gemini CLI, GitHub Copilot, Curs
 tags: [meta, agents, mcp, skills]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/use-with-agents.md
-x-okfbp-source-sha256: "8f8ebb8b485c748dde00e36d50e300d87448274d9cc5e23dc5559a6c9a33535e"
+x-okfbp-source-sha256: "4124a24ba29174cc9147734b6fb67b052029c4bfe0237c9e4404d430f6db59de"
 ---
 
 # Usar esta guía desde un agente
@@ -39,6 +39,8 @@ Se añade al agente con el comando o el ajuste de la tabla. Ninguno necesita una
 | Windsurf | Añadir la entrada `serverUrl` de abajo a `~/.codeium/windsurf/mcp_config.json` |
 | Claude Desktop y claude.ai | Abrir Customize, después Connectors y después Add custom connector; introducir la URL y elegir No sign-in |
 | ChatGPT | Abrir Plugins y después Add custom MCP server; introducir la URL y elegir No authentication. El plan y los ajustes del espacio de trabajo deciden si se puede añadir |
+
+El servidor también está registrado en el MCP Registry oficial como `io.github.koedame/okf-best-practices`, para los clientes que buscan servidores allí.
 
 Los comandos escriben las entradas siguientes en el archivo de ajustes del propio agente, así que también se puede pegar la entrada a mano. Gemini CLI escribe en el proyecto si no se indica `--scope user`, e ignora la entrada de un proyecto en una carpeta que no se ha marcado como de confianza.
 
