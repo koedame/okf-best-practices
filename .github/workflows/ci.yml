@@ -37,6 +37,18 @@ jobs:
       - name: Check the skill and plugin manifests
         run: ./check-skill
 
+  registry-listing:
+    name: Check the MCP Registry entry
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/install-mcp-publisher
+      - name: Validate server.json
+        run: ./mcp-publisher validate
+
   site:
     name: Build the site
     runs-on: ubuntu-latest
