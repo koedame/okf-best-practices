@@ -106,9 +106,18 @@ More will be listed here as it lands.
 
 ## Contributing
 
-This repository does not take issues or pull requests; both are turned off. The guide records what the Koedame
-developer community measured and experienced, so every claim has to trace back to its own evidence.
-Security problems are the exception: report them privately as described in [SECURITY.md](./SECURITY.md).
+This repository does not take issues or pull requests; both are turned off. Questions, corrections to a page, and
+what you found while using OKF go to [Discussions](https://github.com/koedame/okf-best-practices/discussions): use
+**Q&A** for a question or a mistake in the guide, **Ideas** for a page or a change you would like, and **Show and tell**
+for what happened when you tried something from the guide.
+
+The guide records what the Koedame developer community measured and experienced, so every claim has to trace back to
+its own evidence. A finding from a discussion is added to the guide only after the maintainers have checked it
+themselves and given it its level of evidence, and the text of a post is not copied into the guide. Please do not
+put anything in a discussion that you cannot share publicly.
+
+Security problems are the exception: report them privately as described in [SECURITY.md](./SECURITY.md), not in
+Discussions.
 
 <details>
 <summary><b>Working on the bundle</b></summary>
