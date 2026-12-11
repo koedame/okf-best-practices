@@ -7,7 +7,7 @@ x-okfbp-nav-title: "结构没有提高准确率"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/structure-did-not-raise-accuracy.md
-x-okfbp-source-sha256: "77ce45c46ea6e4d4a8fd0dc7d01d6a5c103f05857387246497a8bb41fcff1af7"
+x-okfbp-source-sha256: "29d7a61f21a5aaba0dae286f8ca16a7486ac5404e3f344432076151078c41328"
 ---
 
 # 把文档整理成 OKF 形态，没有提高智能体回答的准确率
@@ -61,7 +61,7 @@ OKF 形态还有一项代价，智能体每次调用都要付。我们的智能�
 
 这个结果能说明的范围，比“OKF 对智能体没有帮助”窄。它只适用于以下情况：
 
-- **搜索能找到答案的问题**。每道题只问一个事实，拿题目里一个有辨识度的词 grep 一下就能找到答案。结构可能更能派上用场的问题没有测，例如“有哪几类文档？”，或者要综合好几个页面才能回答的问题。参见 [OKF 与搜索](../compare/okf-and-search.md)。
+- **搜索能找到答案的问题**。每道题只问一个事实，拿题目里一个有辨识度的词 grep 一下就能找到答案。结构可能更能派上用场的问题这次没有测，例如“有哪几类文档？”，或者要综合好几个页面才能回答的问题。后来我们测了这些问题，结果相同，见[需要综合多个页面、需要列表或需要承认没写的问题，OKF 形态同样没有提高准确率](structure-and-harder-questions.md)。另请参见 [OKF 与搜索](../compare/okf-and-search.md)。
 - **一次运行、一个模型、24 道题**。相差一两道题都在噪声范围内。实际差异是零，所以按我们定的门槛，这个结论不受噪声左右；不过，更小的效果仍有可能存在。
 - **一个团队、一套文档**。如果页面是写给别的读者的，或者文档集大得多，结果可能不一样。
 - **没有检索系统**。我们没有与基于嵌入的检索作比较。参见 [OKF 与 RAG](../compare/okf-and-rag.md)。

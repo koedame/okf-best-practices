@@ -63,7 +63,7 @@ We decided against OKF after this test, then adopted it within a week for differ
 ## Limits of this measurement
 
 - **One run.** We did not repeat it, so we cannot say how much the counts would vary. With a difference of zero correct answers, more runs are unlikely to reach the bar of three. We cannot tell whether the tool-call and token differences would hold.
-- **One kind of question.** All 24 asked for one fact reachable by keyword. We had no questions that needed a list, a comparison across pages, or a judgment about freshness.
+- **One kind of question.** All 24 asked for one fact reachable by keyword. We had no questions that needed a list, a comparison across pages, or a judgment about freshness. We tested lists and several-page questions in a later run, with the same result: see [Structure and harder questions](../agents/structure-and-harder-questions.md). Freshness is still untested.
 - **One collection.** About 220 pages written by a small team for its own system.
 - **Search only.** The agent searched files. We did not test embedding search; see [OKF and RAG](okf-and-rag.md).
 - **Earlier version of the specification.** Version 0.2, as described above.
