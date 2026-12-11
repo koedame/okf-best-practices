@@ -6,7 +6,7 @@ import '../styles/global.css';
 // The Latin faces the first screen is set in. Preloading them lets the text be drawn once, in its final font, instead of in the fallback and then again (a layout shift on slow connections).
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import jakartaLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
-import { AGENTS_PAGE, LANGUAGES, SECURITY_REPORT_URL, SOURCE_REPO_URL } from '../../site.config.mjs';
+import { AGENTS_PAGE, DISCUSSIONS_URL, LANGUAGES, SECURITY_REPORT_URL, SOURCE_REPO_URL } from '../../site.config.mjs';
 import { absoluteUrl, pageUrl } from '../lib/urls.js';
 import { ui } from '../i18n.js';
 import type { NavGroup, NavItem } from '../lib/bundle';
@@ -200,6 +200,7 @@ const isOpen = (item: NavItem) => item.url === currentUrl || item.children.some(
         </div>
         <ul class="grid content-start gap-2 md:text-right">
           <li><a href={SOURCE_REPO_URL}>{t.footerSource}</a></li>
+          <li><a href={DISCUSSIONS_URL}>{t.footerDiscussions}</a></li>
           <li><a href={SECURITY_REPORT_URL}>{t.footerSecurity}</a></li>
           {footerPages.map((p) => <li><a href={p.url}>{p.text}</a></li>)}
         </ul>
