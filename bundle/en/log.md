@@ -1,5 +1,6 @@
 # Log
 
+- 2026-12-11: Added a page on making the loops around an agent trustworthy before automating it: the inner loop where it writes and checks, the outer loop that starts and reads a run, and the order for enforcing a rule (shape of the interface, machine check, test, prose).
 - 2026-12-09: Added a page on promoting a repeated body phrase to a frontmatter key later. In three bundles the share of items a check reads stayed flat while the kinds of keys grew. It also covers where to stop, how to measure the move in your own history, and how it differs from deciding the schema first.
 - 2026-12-09: Added a page on hiding the frontmatter, letting an AI read only the body and comparing its guesses with the frontmatter: 153 disagreements in four bundles, 30 of them real, 25 of those findable without an AI, and why it should not stop work.
 - 2026-12-09: Added a page on the split between what a machine can check and what stays prose: plain Markdown, structured data alone and OKF compared in one table, with the case for structured data alone and when it, or plain Markdown, is the better choice.
