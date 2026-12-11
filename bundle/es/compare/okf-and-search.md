@@ -7,7 +7,7 @@ x-okfbp-nav-title: "OKF y la búsqueda"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-search.md
-x-okfbp-source-sha256: "ffb0d105395a99935d38949cd27eb7c2c6fc5813b9204c7ee70b114074bacfc4"
+x-okfbp-source-sha256: "c8236208d0cb94d46bc883decd11a94c6adee3f40d6461e599eb9abec50d9967"
 ---
 
 # Para las preguntas que la búsqueda ya resuelve, la estructura de OKF no ayudó
@@ -65,7 +65,7 @@ Tras esta prueba descartamos OKF, pero en menos de una semana lo adoptamos por o
 ## Límites de esta medición
 
 - **Una sola ejecución.** No la repetimos, así que no podemos decir cuánto variarían los recuentos. Con una diferencia de cero respuestas correctas, es improbable que más ejecuciones alcancen el umbral de tres. No podemos saber si las diferencias en llamadas a herramientas y en tokens se mantendrían.
-- **Un solo tipo de pregunta.** Las 24 pedían un dato que se alcanza por palabra clave. No teníamos preguntas que necesitaran una lista, una comparación entre páginas o un juicio sobre si el contenido está al día.
+- **Un solo tipo de pregunta.** Las 24 pedían un dato que se alcanza por palabra clave. No teníamos preguntas que necesitaran una lista, una comparación entre páginas o un juicio sobre si el contenido está al día. En una ejecución posterior probamos las listas y las preguntas que necesitan varias páginas, con el mismo resultado: véase [Estructura y preguntas más difíciles](../agents/structure-and-harder-questions.md). Lo de si el contenido está al día sigue sin probarse.
 - **Una sola colección.** Unas 220 páginas escritas por un equipo pequeño para su propio sistema.
 - **Solo búsqueda.** El agente buscó en archivos. No probamos la búsqueda por embeddings; véase [OKF y RAG](okf-and-rag.md).
 - **Una versión anterior de la especificación.** La versión 0.2, como se describe más arriba.

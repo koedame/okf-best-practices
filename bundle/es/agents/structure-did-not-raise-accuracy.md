@@ -7,7 +7,7 @@ x-okfbp-nav-title: "La estructura no mejoró la exactitud"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/structure-did-not-raise-accuracy.md
-x-okfbp-source-sha256: "77ce45c46ea6e4d4a8fd0dc7d01d6a5c103f05857387246497a8bb41fcff1af7"
+x-okfbp-source-sha256: "29d7a61f21a5aaba0dae286f8ca16a7486ac5404e3f344432076151078c41328"
 ---
 
 # Dar forma OKF a los documentos no aumentó la exactitud de las respuestas de un agente
@@ -61,7 +61,7 @@ No adoptamos OKF por la exactitud. Unos días después sí lo adoptamos, por otr
 
 Este resultado no llega a decir que «OKF no ayuda a los agentes». Lo que cubre es esto:
 
-- **Preguntas que la búsqueda podía resolver.** Cada pregunta pedía un solo hecho, y una palabra distintiva de ella permitía encontrar la respuesta con grep. No se probaron las preguntas en las que la estructura podría importar más, como «¿qué tipos de documentos existen?», ni las que necesitan varias páginas. Véase [OKF y la búsqueda](../compare/okf-and-search.md).
+- **Preguntas que la búsqueda podía resolver.** Cada pregunta pedía un solo hecho, y una palabra distintiva de ella permitía encontrar la respuesta con grep. Las preguntas en las que la estructura podría importar más, como «¿qué tipos de documentos existen?», o las que necesitan varias páginas, no se probaron en esta ejecución. Las probamos más adelante y obtuvimos lo mismo: véase [Las preguntas que necesitan varias páginas, una lista o admitir que falta la respuesta tampoco hicieron que la forma OKF aumentara la exactitud](structure-and-harder-questions.md). Véase también [OKF y la búsqueda](../compare/okf-and-search.md).
 - **Una ejecución, un modelo, 24 preguntas.** Una diferencia de una o dos preguntas estaría dentro del ruido. La diferencia fue nula, así que la conclusión respecto a nuestro umbral no depende del ruido, pero podría existir un efecto menor.
 - **Un equipo, un conjunto de documentación.** Las páginas escritas para otro público, o un conjunto mucho mayor, pueden comportarse de otra manera.
 - **Sin sistema de recuperación.** No comparamos con la recuperación basada en embeddings. Véase [OKF y RAG](../compare/okf-and-rag.md).
