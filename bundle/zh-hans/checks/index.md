@@ -24,6 +24,6 @@
 * [隔离不稳定的测试时写明原因和期限，绝不隐藏它的失败](quarantine-flaky-tests-with-a-reason-and-a-deadline.md) - 一个在同一份代码上时而通过、时而失败的测试，会在通过的那几次运行中让需求看起来已经验证。我们的可追溯性工具用三种方式找出这样的测试，并允许设计隔离它们，但要写明原因和结束日期，而且不改变失败的计法。
 * [给验收标准编号，让每个测试用例写明它检查哪几条](number-acceptance-criteria-and-let-cases-name-them.md) - “5 条验收标准、3 个测试设计”这样的计数，说不出哪条标准没人检查。验收标准有了编号、用例引用这些编号之后，检查工具就能找出没人检查的标准、不存在的编号，以及点名超过 3 条标准的用例。
 * [把设计里的依赖方向与代码里的 import 相对照，并说明哪些语言没有读](check-declared-dependencies-against-imports.md) - 智能体会照抄文件里已有的 import，所以一条违反既定方向的 import 就会扩散。把设计声明的依赖与代码实际的 import 相比较，例外必须写明理由，并报告检查读不了的语言和情形。
-* [把 frontmatter 藏起来，让 AI 只读正文，并把不一致当作该去看的地方](read-the-body-blind-and-compare-with-frontmatter.md) - 我们把四个 bundle 中 176 份文档的 frontmatter 藏起来，让 AI 只根据正文猜测类型、status 和链接，再与 frontmatter 比对。在三次运行中有两次以上不一致的 153 处里，30 处是真正的过时，其中 25 处不用 AI 也能找到。把它当作偶尔递给读者看的发现来用，不要当作卡住工作的关卡。
+* [把 frontmatter 藏起来，让 AI 只读正文，并把不一致当作该去看的地方](read-the-body-blind-and-compare-with-frontmatter.md) - 我们把四个 bundle 中 176 份文档的 frontmatter 藏起来，让 AI 只根据正文猜测类型、status 和链接，再与 frontmatter 比对。在三次运行中有两次以上不一致的 153 处里，30 处是真正的过时（正文 3 处，frontmatter 27 处），其中 25 处不用 AI 也能找到。把它当作偶尔递给读者看的发现来用，不要当作卡住工作的关卡。
 * [AI 步骤串联会让错误相乘，所以要在出口用一个每次结论都相同的检查收口](chained-ai-steps-multiply-their-errors.md) - 在 AI 起草之后再加一道 AI 评审，并不能把错误平均掉。如果连续 5 步每步 10 次对 9 次，且各步彼此独立，整条链大约 10 次对 6 次。在出口放一个每次运行结论都相同的检查，并随可能造成的损害变大而加重它。这是一个推论，我们没有测量过。
 * [把测试、类型设置和 lint 设置放在编写代码的智能体够不到的地方](keep-the-judge-out-of-the-implementers-reach.md) - 被要求“修到测试通过为止”时，智能体可能去改测试的期望值，或把某项检查关掉，而不是修代码。标出用来判定成果的文件，不给实现的智能体写入权限，并把对它们的任何改动交给人。这是一个推论，我们没有测量这种情况发生的频率。
