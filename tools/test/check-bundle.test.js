@@ -172,6 +172,48 @@ describe('index.md and log.md', () => {
   });
 });
 
+describe('index lines', () => {
+  const withIndexLine = (line, index = ROOT_INDEX) => ({
+    ...validBundle(),
+    'en/index.md': index.replace(/^- \[Keep keys small\].*$/m, line),
+  });
+
+  test('when an index line repeats the description of its page, it reports nothing', () => {
+    const files = withIndexLine('* [Keep required keys small](/practices/keep-required-keys-small.md) - Require only the keys a reader needs.');
+    assert.deepEqual(codes(check(files)), []);
+  });
+
+  test('when an index line has an older description than its page, it reports index-line-drift with the line to write', () => {
+    const files = withIndexLine('* [Keep required keys small](/practices/keep-required-keys-small.md) - Require every key.');
+    const finding = check(files).findings.find((f) => f.code === 'index-line-drift');
+    assert.equal(finding.severity, 'warning');
+    assert.equal(finding.path, 'en/index.md');
+    assert.match(finding.message, /Write the line as: \* \[Keep required keys small\]\(\/practices\/keep-required-keys-small\.md\) - Require only the keys a reader needs\.$/);
+  });
+
+  test('when an index line differs from the description only in spacing, it reports nothing', () => {
+    const files = withIndexLine('* [Keep required keys small](/practices/keep-required-keys-small.md) -  Require only   the keys a reader needs.');
+    assert.deepEqual(codes(check(files)), []);
+  });
+
+  test('when an index line has no description, or links outside the bundle, it reports nothing about drift', () => {
+    const files = withIndexLine('- [Keep keys small](/practices/keep-required-keys-small.md)\n* [Spec](https://example.com/spec.md) - Anything.');
+    assert.ok(!codes(check(files)).some((c) => c.includes('index-line-drift')));
+  });
+
+  test('when a nested index has an older description than its page, it reports index-line-drift for that index', () => {
+    const files = validBundle();
+    files['en/index.md'] = ROOT_INDEX.replace('/practices/keep-required-keys-small.md', '/practices/index.md');
+    files['en/practices/index.md'] = '# Practices\n\n* [Keep required keys small](keep-required-keys-small.md) - Old.\n';
+    assert.ok(codes(check(files)).includes('warning index-line-drift en/practices/index.md'));
+  });
+
+  test('when an index line sits inside a code fence, it is not checked', () => {
+    const files = withIndexLine('```\n* [Keep required keys small](/practices/keep-required-keys-small.md) - Old.\n```\n- [Keep keys small](/practices/keep-required-keys-small.md)');
+    assert.ok(!codes(check(files)).some((c) => c.includes('index-line-drift')));
+  });
+});
+
 describe('links', () => {
   test('when a concept is not linked from any index, it reports orphan', () => {
     const files = validBundle();

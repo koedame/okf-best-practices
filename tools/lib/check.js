@@ -162,6 +162,35 @@ function checkBundleFiles(lang, bundle, add, source) {
   }
 
   checkLinks(lang, bundle, conceptPaths, add, source);
+  checkIndexLines(lang, bundle, conceptPaths, add);
+}
+
+const INDEX_LINE = /^\s*[*-]\s+\[(.+?)\]\(([^)\s]+)\)\s+-\s+(.*?)\s*$/;
+const squash = (text) => text.trim().replace(/\s+/g, ' ');
+
+/**
+ * An index line repeats the page's description (`* [Title](page.md) - description`). When the page's description is
+ * edited and the line is not, a reader who only reads the index gets the old summary. Report each line whose text
+ * differs from the description of the concept it links to, with the line to write instead.
+ */
+function checkIndexLines(lang, bundle, conceptPaths, add) {
+  for (const [rel, { buffer }] of bundle.files) {
+    if (posix.basename(rel) !== 'index.md') continue;
+    let inFence = false;
+    buffer.toString('utf8').split('\n').forEach((line, i) => {
+      if (/^\s*(```|~~~)/.test(line)) inFence = !inFence;
+      if (inFence) return;
+      const match = INDEX_LINE.exec(line);
+      if (!match) return;
+      const [, label, target, text] = match;
+      const resolved = resolveLink(target, rel);
+      if (resolved === null || !conceptPaths.includes(resolved)) return;
+      const description = bundle.files.get(resolved).frontmatter.data?.description;
+      if (!isFilled(description) || squash(description) === squash(text)) return;
+      add('warning', 'index-line-drift', `${lang}/${rel}`,
+        `Line ${i + 1}: the text after the link differs from the description of ${resolved}. Write the line as: * [${label}](${target}) - ${squash(description)}`);
+    });
+  }
 }
 
 function checkConceptFrontmatter(lang, rel, data, add) {
