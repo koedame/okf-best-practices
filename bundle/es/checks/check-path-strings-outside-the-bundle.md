@@ -39,7 +39,7 @@ error broken-path-string
 
 ## Qué medimos
 
-**Renombrar páginas en una copia.** Tomamos una copia desechable del repositorio, elegimos al azar 40 de las unas 620 páginas escritas a mano y las renombramos todas a la vez. Después ejecutamos nuestro checker tres veces y obtuvimos los mismos hallazgos cada vez. Antes de renombrarlas, no informaba de nada.
+**Renombrar páginas en una copia.** Tomamos una copia temporal del repositorio, elegimos al azar 40 de las unas 620 páginas escritas a mano y las renombramos todas a la vez. Después ejecutamos nuestro checker tres veces y obtuvimos los mismos hallazgos cada vez. Antes de renombrarlas, no informaba de nada.
 
 | Dónde estaba la referencia rota | Cantidad | La ve una comprobación solo de enlaces |
 |---|---|---|
@@ -75,7 +75,7 @@ Al renombrar un archivo, la comprobación enumera ahora las cadenas que hay que 
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `measured`, en un repositorio. Renombramos 40 páginas elegidas al azar, aproximadamente una de cada dieciséis de las páginas escritas a mano, en una copia desechable, y ejecutamos el checker tres veces. 59 de las 112 referencias rotas, el 53 %, eran cadenas de ruta que una comprobación solo de enlaces no vería. También reprodujimos la comprobación de rutas, como un script que coincidía con el checker en una instantánea, sobre nueve instantáneas semanales de antes de que existiera la comprobación. Cada una contenía de 4 a 12 cadenas de ruta rotas.
+Nivel de evidencia: `measured`, en un repositorio. Renombramos 40 páginas elegidas al azar, aproximadamente una de cada dieciséis de las páginas escritas a mano, en una copia temporal, y ejecutamos el checker tres veces. 59 de las 112 referencias rotas, el 53 %, eran cadenas de ruta que una comprobación solo de enlaces no vería. También reprodujimos la comprobación de rutas, como un script que coincidía con el checker en una instantánea, sobre nueve instantáneas semanales de antes de que existiera la comprobación. Cada una contenía de 4 a 12 cadenas de ruta rotas.
 
 La proporción depende de cómo se haga referencia a las páginas. En nuestro repositorio, las reglas y los archivos de instrucciones nombran páginas por su ruta a menudo, y dos páginas de entrada tenían cada una más de diez menciones así. Un repositorio cuyos scripts nunca nombren una página verá menos. Nuestro checker también omite algunos lugares a propósito, como los datos de prueba y los registros de decisión. En el repositorio entero, unos 350 archivos rastreados nombran alguna de las 40 rutas antiguas, sobre todo en otros bundles que esta comprobación no lee. Esa cifra cuenta menciones en lugares fuera del alcance de la comprobación, no roturas.
 
