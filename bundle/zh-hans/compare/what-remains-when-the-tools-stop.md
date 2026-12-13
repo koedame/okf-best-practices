@@ -7,7 +7,7 @@ x-okfbp-nav-title: "工具停摆之后"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/what-remains-when-the-tools-stop.md
-x-okfbp-source-sha256: "2b00d27698d431dc85a47906bf269f7f28299775aebd397433242a6cdb0798fa"
+x-okfbp-source-sha256: "2c396c92514a8d4ca1e451cef930ae70fa53874b942e3268e8a213fea2020a3f"
 ---
 
 # 工具没了，OKF bundle 仍然读得了；结构化数据离不开渲染器的是人，不是智能体
@@ -77,7 +77,7 @@ OKF bundle 采取相反的顺序。可读的形式就是文件本身，结构化
 | OKF bundle | 36 次中 36 次 | 4.0 |
 | YAML 记录 | 36 次中 36 次 | 4.0 |
 
-两种形式得分相同，花费也相同。对智能体来说，读记录、顺着引用找下去、找出缺了什么，都不需要渲染器。运行之前我们就写明：如果得分相同，就说明这个主张对智能体不成立，所以本页现在把标题的后半句限定在人身上。我们没有测试人类读者，而且这份规范很小，写成 YAML 约 550 个英文单词。记录多到几千条，或者引用链更深时，结果可能不同。
+两种形式得分相同，花费也相同。对智能体来说，读记录、顺着引用找下去、找出缺了什么，都不需要渲染器。运行之前我们就写明：如果得分相同，就说明这个主张对智能体不成立，所以本页现在把标题的后半句限定在人身上。我们没有测试人类读者，而且这份规范很小，写成 YAML 约 550 个英文单词。记录多到几千条，或者引用链更深时，结果可能不同。关于以 JSON 或 YAML 的一个字段保存的长篇 Markdown 正文，参见[在 JSON 字符串里，Markdown 正文对 grep 和 diff 来说只有一行；YAML 块标量保留各行](markdown-body-in-json-or-yaml.md)。
 
 ## 什么时候选哪一种
 

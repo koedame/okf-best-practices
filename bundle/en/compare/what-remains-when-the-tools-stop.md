@@ -75,7 +75,7 @@ An LLM agent answered 9 questions about it, four runs on each form, with a file 
 | OKF bundle | 36 of 36 | 4.0 |
 | YAML records | 36 of 36 | 4.0 |
 
-Both forms scored the same, at the same cost. For an agent, the renderer was not needed to read the records, follow their references or find what was missing. Before the runs we wrote down that an equal score would mean the claim does not hold for agents, so this page now limits that half of the title to people. We did not test human readers, and the specification was small, about 550 words as YAML. With thousands of records or deeper chains of references the result may differ.
+Both forms scored the same, at the same cost. For an agent, the renderer was not needed to read the records, follow their references or find what was missing. Before the runs we wrote down that an equal score would mean the claim does not hold for agents, so this page now limits that half of the title to people. We did not test human readers, and the specification was small, about 550 words as YAML. With thousands of records or deeper chains of references the result may differ. For long Markdown bodies stored as one field of JSON or YAML, see [a Markdown body in JSON or YAML](markdown-body-in-json-or-yaml.md).
 
 ## When to pick which
 

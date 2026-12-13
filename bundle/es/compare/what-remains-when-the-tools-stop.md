@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Cuando las herramientas se detienen"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/what-remains-when-the-tools-stop.md
-x-okfbp-source-sha256: "2b00d27698d431dc85a47906bf269f7f28299775aebd397433242a6cdb0798fa"
+x-okfbp-source-sha256: "2c396c92514a8d4ca1e451cef930ae70fa53874b942e3268e8a213fea2020a3f"
 ---
 
 # Si se quitan las herramientas, un bundle de OKF sigue leyéndose; los datos estructurados necesitan su renderizador para las personas, no para los agentes
@@ -77,7 +77,7 @@ Un agente LLM respondió a 9 preguntas sobre ella, con cuatro ejecuciones en cad
 | Bundle de OKF | 36 de 36 | 4,0 |
 | Registros YAML | 36 de 36 | 4,0 |
 
-Las dos formas obtuvieron la misma puntuación, con el mismo costo. Para un agente, el renderizador no hizo falta para leer los registros, seguir sus referencias ni encontrar lo que faltaba. Antes de las ejecuciones dejamos escrito que una puntuación igual significaría que la afirmación no se sostiene para los agentes, así que esta página limita ahora esa mitad del título a las personas. No hicimos pruebas con lectores humanos, y la especificación era pequeña, unas 550 palabras en YAML. Con miles de registros o cadenas de referencias más largas, el resultado puede ser distinto.
+Las dos formas obtuvieron la misma puntuación, con el mismo costo. Para un agente, el renderizador no hizo falta para leer los registros, seguir sus referencias ni encontrar lo que faltaba. Antes de las ejecuciones dejamos escrito que una puntuación igual significaría que la afirmación no se sostiene para los agentes, así que esta página limita ahora esa mitad del título a las personas. No hicimos pruebas con lectores humanos, y la especificación era pequeña, unas 550 palabras en YAML. Con miles de registros o cadenas de referencias más largas, el resultado puede ser distinto. Para los cuerpos largos en Markdown guardados como un solo campo de JSON o YAML, véase [En una cadena JSON, el cuerpo en Markdown es una sola línea para grep y diff; un escalar de bloque de YAML conserva sus líneas](markdown-body-in-json-or-yaml.md).
 
 ## Cuándo elegir cada una
 
