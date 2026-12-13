@@ -7,7 +7,7 @@ x-okfbp-nav-title: "在已有 frontmatter 上加键"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/add-keys-without-breaking-existing-ones.md
-x-okfbp-source-sha256: "f6b69b77f1d6d36db66260506a77e92c46b4959f339ada93085956301f9695dc"
+x-okfbp-source-sha256: "341213645de55c144e3c4aa7542c797d7a4d873c547e90830b80b063d03bd810"
 ---
 
 # 往已有的 frontmatter 里加上 OKF 键
@@ -51,7 +51,7 @@ sources:
 ---
 ```
 
-要直接插入行，不要把 YAML 读进来再写回去。YAML 库重新序列化这个块时，可能会打乱键的顺序、改变引号，还会丢掉注释。我们事后在迁移前的卡片上试过：用一个常用的 Python YAML 库读入每个 frontmatter 块，再用默认设置写出，每张卡片的字节都变了，主要是长行被重新折行，这还会带来[句子中间的换行会让按行搜索找不到短语](../agents/wrapped-lines-hide-phrases-from-search.md)所讲的问题。关掉折行之后，仍有 36% 的卡片发生了变化，少数带注释的卡片丢了注释。[规范](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)规定，生产者修改现有文件时，不应当重新格式化没有改动的值，并且必须保留不认识的键 (OKF v0.3 §4, §4.1)。见[保留你没有动过的内容](../extensions/preserve-what-you-did-not-touch.md)。
+要直接插入行，不要把 YAML 读进来再写回去。YAML 库重新序列化这个块时，可能会打乱键的顺序、改变引号，还会丢掉注释。我们事后在迁移前的卡片上试过：用一个常用的 Python YAML 库读入每个 frontmatter 块，再用默认设置写出，每张卡片的字节都变了，主要是长行被重新折行，这还会带来[句子中间的换行会让按行搜索找不到短语](../agents/wrapped-lines-hide-phrases-from-search.md)所讲的问题。关掉折行之后，仍有 36% 的卡片发生了变化，少数带注释的卡片丢了注释。有些库改变的不只是排版，还有值本身：[读入 frontmatter 再写回，会改写你没有动过的键](yaml-round-trips-rewrite-untouched-keys.md)比较了其中五个库。[规范](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)规定，生产者修改现有文件时，不应当重新格式化没有改动的值，并且必须保留不认识的键 (OKF v0.3 §4, §4.1)。见[保留你没有动过的内容](../extensions/preserve-what-you-did-not-touch.md)。
 
 ## 验证器报了什么，我们为什么接受
 
