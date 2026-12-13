@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Registro de cambios en el mismo cambio"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/write-the-log-in-the-same-change.md
-x-okfbp-source-sha256: "5fbdb9121a3241096ea2ab354dba1d8cc7006c0a9328806d50047afd1b0865c8"
+x-okfbp-source-sha256: "2ac112926d650e8370c617d22d7753342beaf4a4ae7abe06b241d3d57bb51d23"
 ---
 
 # Escribir la línea del registro de cambios en el mismo cambio que altera la estructura
@@ -98,7 +98,7 @@ Puede que no haga falta un registro de cambios si todos los lectores del bundle 
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`, en el argumento principal: quien hace un cambio es la persona más indicada para decir por qué se hizo. No medimos con qué frecuencia los lectores leen el registro de cambios, ni si las entradas escritas en el mismo cambio son más exactas que las escritas después. Por eso esta página se queda en ese nivel.
+Nivel de evidencia: `reasoned`, en el argumento principal: quien hace un cambio es la persona más indicada para decir por qué se hizo. No medimos con qué frecuencia los lectores leen el registro de cambios. Intentamos medir si las entradas escritas en el mismo cambio conservan el motivo mejor que las escritas después, y no pudimos. Más tarde, en el mismo registro de cambios se habían añadido unas 680 entradas, y el 98 % de ellas llegó en un commit que también cambiaba otros archivos. Solo 12 llegaron en un commit que cambiaba únicamente el registro de cambios, demasiado pocas para comparar; antes de contar habíamos fijado 20 como mínimo. Por eso esta página se queda en ese nivel.
 
 Medimos dos partes, en un solo registro de cambios que mantiene un equipo pequeño (unas 280 entradas a lo largo de unos 18 días):
 

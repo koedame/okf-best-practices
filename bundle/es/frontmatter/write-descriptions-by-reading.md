@@ -4,15 +4,15 @@ title: Escribir cada descripción después de leer la página
 description: No hay que rellenar las descripciones en bloque a partir de un texto que nadie ha leído. Una descripción es lo que usa quien lee un índice para decidir si abre una página, así que una descripción errónea lo lleva al lugar equivocado; escribimos unas 360, página por página. Tomar en su lugar la primera frase de cada página habría descrito 179 de nuestros 182 registros de decisión con su línea de estado.
 tags: [frontmatter, description, migration]
 x-okfbp-nav-title: "Escribir descripciones tras leer"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/write-descriptions-by-reading.md
-x-okfbp-source-sha256: "35d8c7aa2d5ce62d3c639d3c19c8ae883d6d11fa82f3a01117bcdd0f0e78654c"
+x-okfbp-source-sha256: "f6e261cb8d457f9174437eb86eeb637651f356fe97c08c4930ca6b1415f5e67b"
 ---
 
 # Escribir cada descripción después de leer la página
 
-Una `description` es una promesa sobre lo que contiene una página. Decidimos no generar descripciones en bloque y escribimos cada una después de leer la página que describe. Esa regla la fijamos antes de migrar. Después contamos lo que habría escrito en su lugar un conversor, e hicimos una pequeña prueba de búsqueda; no hemos demostrado que se engañara a los lectores.
+Una `description` es una promesa sobre lo que contiene una página. Decidimos no generar descripciones en bloque y escribimos cada una después de leer la página que describe. Esa regla la fijamos antes de migrar. Más tarde medimos lo que evita. En un índice de 17 bundles de proyecto cuyos títulos son nombres en clave, un lector LLM eligió el bundle correcto en el 89 % de las preguntas cuando las descripciones se habían escrito después de leer. Cuando 12 de ellas llevaban la misma frase de plantilla, acertó en el 71 %, más o menos lo mismo que sin ninguna descripción (65 %).
 
 ## Por qué hay que leer la página antes de escribir su descripción
 
@@ -75,6 +75,20 @@ La regla se cumplió en el bundle descrito arriba. No se cumplió en unos 20 bun
 
 La descripción raíz es la frase que lee un agente para elegir entre bundles (OKF v0.3 §8.1). Con 16 bundles que la comparten, solo sus títulos los distinguen.
 
+## Qué le hizo la frase de plantilla a un lector
+
+Más tarde, las 16 frases de plantilla se reescribieron en un solo cambio, cada una después de leer el bundle. Eso nos dio los mismos bundles, con los mismos títulos, y dos clases de descripción: rellenada en bloque y escrita después de leer. Los títulos son nombres en clave de proyectos, así que dicen poco de lo que contiene cada bundle.
+
+Construimos un índice raíz con 17 de los bundles y dejamos 4 fuera. En la versión en bloque, 12 de las 17 líneas llevaban la frase de plantilla. Otro redactor, que no vio ninguno de los dos índices, leyó dos documentos de cada bundle reescrito y escribió una pregunta por documento, como un problema que alguien podría plantear: 32 preguntas. Las preguntas de los 4 bundles que quedaron fuera no tenían respuesta correcta en el índice. Un lector LLM recibía un índice y las preguntas, y nombraba un bundle por pregunta o decía que no había ninguno. Cada versión se ejecutó tres veces.
+
+| Línea de índice | Bundle correcto (72 respuestas) | Otro bundle | Dijo «ninguno» cuando el bundle había quedado fuera (24 respuestas) |
+|---|---|---|---|
+| Título y descripción escrita después de leer | 64 (89 %) | 8 (11 %) | 7 |
+| Título y descripción rellenada en bloque | 51 (71 %) | 17 (24 %) | 2 |
+| Solo el título | 47 (65 %) | 25 (35 %) | 0 |
+
+Las descripciones escritas después de leer llevaron al bundle correcto más a menudo que la plantilla (p = 0,01, prueba exacta de Fisher). Pregunta por pregunta, salieron mejor en 7 preguntas y peor en ninguna. La plantilla no lo hizo mejor que no tener ninguna descripción. El lector envió la mayoría de sus fallos a los pocos bundles cuyas líneas sí decían algo concreto. La diferencia en las respuestas que señalaban otro bundle apunta en la misma dirección, pero con este tamaño podría deberse al azar (p = 0,08).
+
 El mismo traslado en bloque generó también los títulos. Cada título era el principio del texto del requisito, cortado a una longitud fija. Unos 200 terminaban a mitad de frase con «…», y en 5 el corte cayó dentro de un enlace de Markdown. Nuestra herramienta reutiliza el título como texto del enlace en el índice y en las secciones generadas de otros documentos, así que esos enlaces quedaron anidados y se rompieron. Cinco líneas del índice de requisitos quedaron en una forma que no se lee como un enlace a la página, y el checker informó de 8 enlaces rotos en las secciones generadas. No comprueba las líneas de índice, así que de esas líneas no informó. Cuando hicimos el recuento, seguían sin corregir.
 
 Hubo un motivo para hacer ese traslado en bloque: los documentos tenían que salir de otro repositorio el mismo día. Su script comprobó que cada línea de las tablas de origen acabara exactamente en un documento, y copió byte a byte los demás documentos, unos 200. No se perdió nada del cuerpo, hasta donde llega esa comprobación. Lo que salió mal fue lo que creó el traslado, no lo que copió: las descripciones, los títulos y unos 840 enlaces relativos que se rompieron al cambiar las rutas. Los enlaces se repararon cinco días después, en un solo commit sobre unos 500 documentos.
@@ -89,10 +103,12 @@ No hemos tenido este caso, pero el mismo razonamiento permite relajar la regla c
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`, para la regla en sí. La fijamos antes de migrar, a partir del uso que la especificación da a `description` (OKF v0.3 §4.1, §8, §8.1).
+Nivel de evidencia: `measured`, en la forma descrita arriba. Fijamos la regla antes de migrar, a partir del uso que la especificación da a `description` (OKF v0.3 §4.1, §8, §8.1). Su afirmación central la medimos después, con el índice raíz de los bundles de proyecto.
 
 Estas partes las medimos después. A partir del historial del paso a OKF, contamos las descripciones que escribimos y las comparamos con la primera frase de prosa de cada página tal como estaba antes del paso, en unas 360 páginas, con dos conversores: uno que toma la primera frase tal cual y otro que se salta la sección de estado. Además comparamos cinco registros a mano. La prueba de búsqueda se ejecutó 18 veces: tres versiones del índice, dos disposiciones, tres ejecuciones de cada una y 15 preguntas en cada ejecución. Otro conjunto de páginas, otros títulos o un lector humano podrían cambiar todas estas cifras.
 
-La afirmación central, que las descripciones que nadie leyó engañan a los lectores lo bastante como para que el índice deje de ser fiable, sigue siendo razonada. Con nuestros títulos en el índice, las descripciones del conversor no engañaron al lector en nuestra prueba. No tenemos un recuento de lectores reales enviados a la página equivocada. Si se prueba esto con las propias páginas, conviene usar un índice cuyos títulos también sean débiles o generados, y juzgar por la frecuencia con que el índice lleva al lector a la página equivocada, no por lo fluidas que parezcan las frases.
+La afirmación central, que las descripciones que nadie leyó impiden a los lectores llegar a la página correcta, la probamos donde los títulos son débiles: el índice raíz de 17 bundles de proyecto, antes y después de reescribir las frases de plantilla. Antes de las ejecuciones dejamos escrito qué resultado contaría en contra de la afirmación: una mejora de menos de 10 puntos porcentuales, o una p de 0,05 o más. La mejora fue de 18 puntos, con p = 0,01. El lector fue un solo modelo LLM, con 32 preguntas y tres ejecuciones por versión del índice. Las preguntas las escribió un redactor que no había visto ninguno de los dos índices, y comprobamos con un script que no contuvieran nombres de proyecto. Todas las respuestas se puntuaron por coincidencia exacta. La versión en bloque es el caso extremo, una sola frase repetida, y un lector humano u otro modelo podrían comportarse de otra manera.
+
+Con nuestros títulos en el índice, las descripciones del conversor no engañaron al lector en la primera prueba. Así que la regla importa sobre todo donde los títulos no dicen qué contiene una página. No tenemos un recuento de lectores reales enviados a la página equivocada. Si se prueba esto con las propias páginas, conviene juzgar por la frecuencia con que el índice lleva al lector a la página equivocada, no por lo fluidas que parezcan las frases.
 
 En los bundles de proyecto contamos en un momento dado: las descripciones de los índices raíz de los 21 bundles, comparadas como texto; las descripciones de un bundle que siguen el patrón de frase del traslado; los títulos que terminan en «…»; y los enlaces rotos que encontró el checker. Con un analizador de CommonMark confirmamos que una de las 5 líneas de índice no funciona como enlace; las otras cuatro tienen la misma forma y no se analizaron. No contamos lectores engañados por nada de esto.

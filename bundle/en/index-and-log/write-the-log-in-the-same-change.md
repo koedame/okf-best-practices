@@ -96,7 +96,7 @@ You may not need a log if every reader of the bundle also has its version-contro
 
 ## How we know
 
-The main argument is reasoned: the writer of a change is the best person to say why it was made. We did not measure how often readers use the log, or whether entries written in the same change are more accurate than entries written later. That is why this page stays at that level.
+The main argument is reasoned: the writer of a change is the best person to say why it was made. We did not measure how often readers use the log. We tried to measure whether entries written in the same change keep the reason better than entries written later, and could not. Later in the same log, about 680 entries had been added, and 98% of them came in a commit that also changed other files. Only 12 came in a commit that changed the log alone, too few to compare; we had set 20 as the minimum before counting. That is why this page stays at that level.
 
 Two parts we did measure, on one log kept by a small team (about 280 entries over about 18 days):
 

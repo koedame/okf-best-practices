@@ -4,13 +4,13 @@ title: Write each description after reading the page
 description: Do not fill descriptions in bulk from text nobody read. A description is what an index reader uses to decide whether to open a page, so a wrong one sends them to the wrong place; we wrote about 360 of them one page at a time. Taking each page's first sentence instead would have described 179 of our 182 decision records with their status line.
 tags: [frontmatter, description, migration]
 x-okfbp-nav-title: "Write descriptions by reading"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
 # Write each description after reading the page
 
-A `description` is a promise about what a page contains. We decided not to generate descriptions in bulk, and wrote each one after reading the page it describes. This is a rule we set before migrating. Afterwards we counted what a converter would have written instead, and ran a small lookup test; we have not shown that readers were misled.
+A `description` is a promise about what a page contains. We decided not to generate descriptions in bulk, and wrote each one after reading the page it describes. This is a rule we set before migrating. We later measured what it prevents. In an index of 17 project bundles whose titles are code names, an LLM reader chose the right bundle for 89% of questions when the descriptions had been written by reading. When 12 of them carried the same template sentence, it chose right for 71%, about as often as with no descriptions at all (65%).
 
 ## Why the page has to be read before its description is written
 
@@ -73,6 +73,20 @@ The rule held in the bundle described above. It did not hold in about 20 bundles
 
 The root description is the sentence an agent reads to choose between bundles (OKF v0.3 §8.1). With 16 bundles sharing it, only their titles tell them apart.
 
+## What the template sentence did to a reader
+
+Later, all 16 template sentences were rewritten in one change, each after reading the bundle. That gave us the same bundles and the same titles with two kinds of description: filled in bulk, and written by reading. The titles are project code names, so they say little about what a bundle holds.
+
+We built a root index of 17 of the bundles and left 4 out. In the bulk version, 12 of the 17 lines carried the template sentence. Another writer, who saw neither index, read two documents from each rewritten bundle and wrote one question per document, as a problem someone might bring: 32 questions. Questions from the 4 bundles left out had no right answer in the index. An LLM reader got one index and the questions, and named one bundle per question or said there was none. Each version ran three times.
+
+| Index line | Right bundle (72 answers) | Sent to another bundle | Said "none" when the bundle was left out (24 answers) |
+|---|---|---|---|
+| Title and description written by reading | 64 (89%) | 8 (11%) | 7 |
+| Title and description filled in bulk | 51 (71%) | 17 (24%) | 2 |
+| Title only | 47 (65%) | 25 (35%) | 0 |
+
+The descriptions written by reading found the right bundle more often than the template (p = 0.01, Fisher's exact test). Question by question, they did better on 7 questions and worse on none. The template did no better than having no description at all. The reader sent most of its misses to the few bundles whose lines did say something specific. The difference in wrong-bundle answers points the same way, but at this size it could be chance (p = 0.08).
+
 The same bulk move also generated titles. Each title was the start of the requirement's text, cut off at a fixed length. About 200 ended mid-sentence with "…", and in 5 the cut fell inside a Markdown link. Our tool reuses a title as the link text in the index and in generated sections of other documents, so those links nested and broke. Five lines in the requirements index were left in a form that does not read as a link to the page, and the checker reported 8 broken links in the generated sections. It does not check index lines, so the index lines went unreported. At the time we counted, they were not fixed.
 
 That move had a reason to be done in bulk: the documents had to leave another repository on the same day. Its script checked that every line of the source tables landed in exactly one document, and copied the other documents, about 200, byte for byte. Nothing in the body was lost, as far as that check reaches. What went wrong was what the move created, not what it copied: descriptions, titles and about 840 relative links that broke when paths changed. The links were repaired five days later in one commit across about 500 documents.
@@ -87,10 +101,12 @@ We have not had this case, but the same reasoning lets you relax the rule when t
 
 ## How we know
 
-The rule itself is reasoned. We set it before migrating, based on what the specification uses `description` for (OKF v0.3 §4.1, §8, §8.1).
+This is measured, in the form described above. We set the rule before migrating, based on what the specification uses `description` for (OKF v0.3 §4.1, §8, §8.1). We measured its central claim afterwards, with the project bundles' root index.
 
 These parts we measured afterwards. From the history of the move, we counted the descriptions we wrote. For about 360 pages we compared them with the first prose sentence of each page as it was before the move, using two converters: one that takes the first sentence as it is, and one that skips the status section. Five records were compared by hand. The lookup test ran 18 times: three index versions, two layouts, three runs each, 15 questions each. A different set of pages, different titles or a human reader could change all of these numbers.
 
-The central claim, that descriptions nobody read mislead readers enough to make an index untrustworthy, is still reasoned. When our titles were present, the converter descriptions did not mislead the reader in our test. We have no count of real readers sent to the wrong page. If you test this on your own pages, use an index whose titles are weak or generated too. Judge by how often the index sends a reader to the wrong page, not by how fluent the sentences look.
+The central claim, that descriptions nobody read keep readers from the right page, we tested where titles are weak: the root index of 17 project bundles, before and after the template sentences were rewritten. We wrote down before the runs what result would count against the claim: a gain under 10 points, or p of 0.05 or more. The gain was 18 points, with p = 0.01. One LLM model was the reader, with 32 questions and three runs per index version. The questions came from a writer who had not seen either index, and we checked them by script for project names. All answers were scored by exact match. The bulk version is the extreme case, one sentence repeated, and a human reader or another model could do differently.
+
+When our titles were present, the converter descriptions did not mislead the reader in the first test. So the rule matters most where titles do not say what a page holds. We have no count of real readers sent to the wrong page. If you test this on your own pages, judge by how often the index sends a reader to the wrong page, not by how fluent the sentences look.
 
 For the project bundles, we counted at one point in time: root index descriptions across all 21 bundles, compared as text; descriptions in one bundle that match the move's sentence pattern; titles that end in "…"; and the checker's broken-link findings. We confirmed with a CommonMark parser that one of the 5 index lines fails as a link; the other four have the same shape and were not parsed. We did not count readers misled by any of these.
