@@ -1,10 +1,10 @@
 ---
 type: Concept
 title: OKF's types, frontmatter and x- keys let a traceability tool check, trace and re-check documents
-description: Our traceability tool keeps document kinds, typed relations and fingerprints in OKF frontmatter and x- keys, and uses them to check each kind of document and ask for re-checks; in a replay it raised 305 of 305 needed re-checks. The relation types, checks and staleness rules are the tool's own.
+description: Our traceability tool keeps document kinds, typed relations and fingerprints in OKF frontmatter and x- keys, and uses them to check each kind of document and ask for re-checks; in a replay it raised 305 of 305 needed re-checks. Removing any one of the three parts stopped the matching job. The relation types, checks and staleness rules are the tool's own.
 tags: [adoption, traceability, tools, extensions]
 x-okfbp-nav-title: "What tools can do with OKF"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -12,7 +12,7 @@ x-okfbp-okf-version: "0.3"
 
 Our traceability tool links needs, requirements, designs, test designs, code and test results, and tells you what a change reaches. Each thing it does rests on one part of the [specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md), and the files stay readable to anyone who does not run the tool.
 
-This page is `experienced`: it describes a tool we built and run on its own documents and on about 20 project bundles. The numbers come from the linked pages, each with its own evidence level. Your numbers may differ.
+This page is `measured`: we removed each part from a copy of one small project bundle and counted what the tool still did. The other numbers come from the linked pages, each with its own evidence level. Your numbers may differ.
 
 ![Each of seven parts of the OKF specification gives the traceability tool one job, from rules per document kind to per-document migrations.](what-tools-can-do-with-okf.svg)
 
@@ -109,6 +109,20 @@ x-acme-shape-version: "3"
 
 In 23 of 24 traceability bundles, documents carry between 2 and 94 version values. For one migration, the check listed about 160 of the tool's about 650 documents ([Give each document the version of its shape](../extensions/version-your-document-shape.md)).
 
+## Remove one part and the job stops
+
+We copied one project bundle of 33 documents and removed one part at a time from every document. Then we counted what the tool did. Each run gave the same output twice.
+
+| Removed from every document | Documents it knew | Rule targets | Documents and tests a change reaches | Re-checks after we edited all 33 |
+|---|---|---|---|---|
+| Nothing | 33 | 50 | 21 | 27 |
+| `type` | 0 | 0 | no answer | 0 |
+| The relations in an `x-` key | 33 | 50 | 0 | 0 |
+| The fingerprints in `x-` keys | 33 | 50 | 21 | 0 |
+| The whole frontmatter | 0 | 0 | no answer | 0 |
+
+Without `type`, the tool did not count a file as a document, even with its ID key still there. Without the relation key, it found no reach, although the body still listed the same relations as links. Without fingerprints, it flagged all 33 documents and about 70 links as unchecked. It could no longer pick the 27 that a change reached.
+
 ## Before OKF, a format of our own
 
 We first kept this information in a YAML format of our own, checked by our own code. What we wanted turned out to be possible in OKF, so we moved. A format of your own needs every reader written by you; anything that reads Markdown and YAML reads an OKF bundle. The tool's own requirements give the reason in one line: documents conform to OKF so they share one format with documents written for other purposes. We kept no counts from the earlier format, so this page does not compare the two.
@@ -124,4 +138,6 @@ What is left to you is on [What the specification leaves to you](what-the-spec-l
 
 ## How we know
 
-The page is `experienced`. The mapping comes from reading the tool's documentation, settings and code; the other numbers from the linked pages. The replay comes from the tool's own record of one run, early in its life; we did not rerun it. It detects only changes to files some document points at (12 of 221 commits that touched code touched no such file), and its document part covers only the tool's own documents, written by one team. We did not count whether a team without these parts of the specification gets less, how often people use the impact lists, or anything about the earlier format.
+The page is `measured` for its title. We removed `type`, the relation key, the fingerprints, or the whole frontmatter from a copy of one bundle of 33 documents. We counted known documents, rule targets, reach from the two top-level needs, and re-checks after editing every document. Each removal took its job to zero. This is one tool and one bundle; another tool could read other keys.
+
+The mapping in the first table comes from reading the tool's documentation, settings and code; the other numbers from the linked pages. The replay comes from the tool's own record of one run, early in its life; we did not rerun it. It detects only changes to files some document points at (12 of 221 commits that touched code touched no such file), and its document part covers only the tool's own documents, written by one team. We did not count whether a team without these parts of the specification gets less, how often people use the impact lists, or anything about the earlier format.
