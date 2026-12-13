@@ -7,7 +7,7 @@ x-okfbp-nav-title: "stale_after 与历史"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/stale-after-or-history.md
-x-okfbp-source-sha256: "456b8ed671503158ae7092bad7175dfb0a0e6fed7589ada969028a42ac718c1c"
+x-okfbp-source-sha256: "481e95809a347a81c4aa2f3411ff2d088dfa366cc2a6f71e47a3d57d17c51414"
 ---
 
 # 复查日期确定时才写 stale_after，是否过时从历史判断
@@ -18,7 +18,7 @@ x-okfbp-source-sha256: "456b8ed671503158ae7092bad7175dfb0a0e6fed7589ada969028a42
 
 [规范](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)把 `stale_after` 定义为一个绝对时间，当前时间等于或晚于它时，页面即为过时。“过时的意思是，必须有人或某个流程再次检查内容。它并不表示内容是错的。”无法解析的值，消费者不得当作新鲜 (OKF v0.3 §5.5)。
 
-值写成带时区偏移的 RFC 3339 日期时间，或者写成完整日期，表示当天 UTC 零点 (OKF v0.3 §5)。与其他来源信息和生命周期键一样，它是可选的 (OKF v0.3 §5)。
+值写成带时区偏移的 RFC 3339 日期时间，或者写成完整日期，表示当天 UTC 零点 (OKF v0.3 §5)。许多解析器和智能体对完整日期的读法不同，所以要写时区偏移；参见[只写日期的 stale_after 在每个读取方眼里都是不同的时刻，所以要写时区偏移](date-only-deadlines.md)。与其他来源信息和生命周期键一样，它是可选的 (OKF v0.3 §5)。
 
 ```yaml
 ---
