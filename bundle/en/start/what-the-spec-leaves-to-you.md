@@ -44,7 +44,7 @@ The specification fixes the shape of files and what a consumer must tolerate:
 | Who counts as a human reviewer? | `human:` must be used for content a person wrote or checked (OKF v0.3 §7); trust tiers are advisory, not access control (OKF v0.3 §5.3) | [team: is not human](../trust/team-is-not-human.md), [What human confirmation means](../people/what-human-confirmation-means.md) |
 | Which `.md` files stay out? | Files without `type` are skipped and do not affect conformance (OKF v0.3 §3.2) | [Decide what stays outside](../adopt/decide-what-stays-outside.md), [Exclusions need reasons](../adopt/exclusions-need-reasons.md) |
 | Which trust fields to fill? | All of §5 is optional | [Trust fields where they pay](../trust/trust-fields-where-they-pay.md) |
-| How are your rules enforced? | The specification defines no enforcement beyond conformance | [Enforce with checks, not prose](../checks/enforce-with-checks-not-prose.md) |
+| How are your rules enforced? | The specification defines no enforcement beyond conformance | [Enforce with a check, not only prose](../checks/enforce-with-checks-not-prose.md) |
 
 ## A conformant bundle can still be hard to use
 

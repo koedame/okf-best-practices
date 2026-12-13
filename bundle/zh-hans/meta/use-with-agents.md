@@ -5,7 +5,7 @@ description: 说明如何让 Claude Code、Codex、Gemini CLI、GitHub Copilot�
 tags: [meta, agents, mcp, skills]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/use-with-agents.md
-x-okfbp-source-sha256: "4124a24ba29174cc9147734b6fb67b052029c4bfe0237c9e4404d430f6db59de"
+x-okfbp-source-sha256: "0d9a03d3efa0949017bc88ed3e456702b3160ac56ab9df74ee4a04cbfb5e572c"
 ---
 
 # 在智能体中使用本指南
@@ -172,7 +172,7 @@ cp -R okf-best-practices/skills/okf-best-practices ~/.agents/skills/
 
 MCP 端点和 skill 都不会检查你的 bundle，本指南也没有可安装的检查工具。端点只读，所以你的文件不会离开你的机器。skill 里放的是规则和可以试的命令，不是程序。bundle 必须满足什么（`type` 的取值、必填键）因项目而异，所以请由各个项目或团队自己写一个适合自己 bundle 的小型检查工具。
 
-这类检查工具的设计和规范写在 skill 的 `references/checks.md` 中，位于 “Writing a checker of your own” 一节：读什么、输出的一行长什么样、退出码和测试。需要可运行的示例时，请阅读或复制并修改[本指南仓库](https://github.com/koedame/okf-best-practices)的 `tools/` 目录。它用 Node.js 编写，绑定了本指南自己的规则，不是受支持的工具。另见[用检查工具约束格式，不靠书面规则](../checks/enforce-with-checks-not-prose.md)。
+这类检查工具的设计和规范写在 skill 的 `references/checks.md` 中，位于 “Writing a checker of your own” 一节：读什么、输出的一行长什么样、退出码和测试。需要可运行的示例时，请阅读或复制并修改[本指南仓库](https://github.com/koedame/okf-best-practices)的 `tools/` 目录。它用 Node.js 编写，绑定了本指南自己的规则，不是受支持的工具。另见[用检查工具约束格式，不只靠书面规则](../checks/enforce-with-checks-not-prose.md)。
 
 ## 直接阅读 Markdown
 

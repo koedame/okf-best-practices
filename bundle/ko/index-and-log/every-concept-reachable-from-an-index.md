@@ -7,7 +7,7 @@ x-okfbp-nav-title: "인덱스에서 닿는 개념"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/every-concept-reachable-from-an-index.md
-x-okfbp-source-sha256: "a0f68b25240e7262b176656461ec9ccec379f16a290f5439508f8bbe59def66a"
+x-okfbp-source-sha256: "9d35c15c4ab83f6a87e8006c722e4341e6e272ce452ea3798d4fc42662f2e08f"
 ---
 
 # 모든 개념을 인덱스에서 찾아갈 수 있는지 검사하고, 빠진 줄을 출력하세요
@@ -63,7 +63,7 @@ for page in concepts(bundle):
 
 지금은 어느 검사 대상 번들에서도 찾아갈 수 없는 페이지가 보고되지 않습니다.
 
-검사에 막힌 작성자가 참고하는 규칙은 검사와 같은 메시지와 해결 방법을 담은 표로 두어, 검사와 문서가 어긋나지 않게 합니다. [검사 도구가 추가할 줄을 정확히 출력하게 하기](../agents/let-the-checker-write-the-line.md)와 [형식은 문서에 적은 규칙이 아니라 검사로 강제하기](../checks/enforce-with-checks-not-prose.md)를 참고하세요.
+검사에 막힌 작성자가 참고하는 규칙은 검사와 같은 메시지와 해결 방법을 담은 표로 두어, 검사와 문서가 어긋나지 않게 합니다. [검사 도구가 추가할 줄을 정확히 출력하게 하기](../agents/let-the-checker-write-the-line.md)와 [형식은 문서에 적은 규칙만이 아니라 검사로도 강제하기](../checks/enforce-with-checks-not-prose.md)를 참고하세요.
 
 ## 비용과 적용하지 말아야 할 경우
 

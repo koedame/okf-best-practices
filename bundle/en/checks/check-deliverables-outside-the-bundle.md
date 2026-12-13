@@ -61,4 +61,6 @@ The rule underneath is the one in [When a checker cannot run, the answer is not 
 
 This is `reasoned`. We added it in two steps and wrote tests for each: 28 for the text check and 33 for the figure check, including the cases that keep 100% and 0 from passing by rounding.
 
-We have not seen it used. None of the pages in our bundles declares an audience or a list of figures, so no deliverable has been checked this way. We do not know how many mistakes it would find, whether the rounding rule helps customers read figures correctly, or how much effort the declarations take.
+We have not seen it used. We looked through about 25 project bundles, and none of their pages declares an audience or a list of figures. So no real deliverable has been checked this way. We do not know how many mistakes it would find, whether the rounding rule helps customers read figures correctly, or how much effort the declarations take.
+
+We also ran it once on a small made-up bundle. We put the same five mistakes into one report saved in eight formats: an ID the bundle lacks, a retired ID, an internal ID in a customer report, a wrong figure, and 99.96 written as 100%. In the six readable formats the checker reported all 30 mistakes. With the same files present but no declaration, it reported none. The PDF was reported as not read. So was the spreadsheet, because the machine lacked the library that opens spreadsheets. Neither looked like a pass. This shows the checker works as built. It does not show how often real deliverables go wrong, so the page stays `reasoned`.

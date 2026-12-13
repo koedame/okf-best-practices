@@ -28,7 +28,7 @@ The evidence is mixed: some items are measured, some happened to us, and some ar
 
 **What we wrote, and what it could not do.** We wrote a checklist for configuration changes, and made each item's example one of those real mistakes. A checklist works only when someone opens it at the right moment. Prose rules had already gone unread at the wrong moment elsewhere in our work, so we did not expect this one to be different.
 
-**What we added.** The design pages that describe the configuration keep a hash of each configuration file they cover, and the test run fails when a file changes and its page does not. The checklist is now the place you go when the test stops you. Our order for any rule is: change the design so the mistake cannot happen, then an automated check that blocks the change, then a test, and prose last. Evidence: the misses happened to us; pairing the checklist with a check was a decision, so we cannot show what the checklist alone would have caught. See [enforce with checks, not prose](../checks/enforce-with-checks-not-prose.md).
+**What we added.** The design pages that describe the configuration keep a hash of each configuration file they cover, and the test run fails when a file changes and its page does not. The checklist is now the place you go when the test stops you. Our order for any rule is: change the design so the mistake cannot happen, then an automated check that blocks the change, then a test, and prose last. Evidence: the misses happened to us; pairing the checklist with a check was a decision, so we cannot show what the checklist alone would have caught. See [enforce with a check, not only prose](../checks/enforce-with-checks-not-prose.md).
 
 ## A Markdown link cannot say what kind of relation it is
 

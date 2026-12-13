@@ -51,7 +51,7 @@ We measured this cost for unlinked tests. Of the test files that existed when we
 Block anyway when:
 
 - the check is cheap, deterministic and almost never wrong, such as "this file is not valid YAML";
-- the fix is one a machine can print, such as the exact index line to add (see [enforce with checks, not prose](../checks/enforce-with-checks-not-prose.md));
+- the fix is one a machine can print, such as the exact index line to add (see [enforce with a check, not only prose](../checks/enforce-with-checks-not-prose.md));
 - letting the problem through would break something outside the documents, such as a release.
 
 We wrote down how to return to blocking: change the one setting back and record the decision that replaces this one. A switch that is easy to find makes "not yet" an honest answer instead of a permanent one.

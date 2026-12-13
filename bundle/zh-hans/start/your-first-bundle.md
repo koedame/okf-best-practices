@@ -7,7 +7,7 @@ x-okfbp-nav-title: "第一个 bundle"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/your-first-bundle.md
-x-okfbp-source-sha256: "db0aa59cc8b5d434d824d69aa15148d70b0f383e40a1fc18e51ec51a415e8d24"
+x-okfbp-source-sha256: "692b7cf91dcee63d7d345e28c119cf6839bc7ce3f41641136525edb0b7f68fcf"
 ---
 
 # 第一个 bundle：一个目录、一个根 index，加上从第一天起遵守的五条规则
@@ -89,7 +89,7 @@ description: The accounts, shadowing sessions and reading a new support engineer
 2. **用一张小表固定 type 的取值**。type 没有集中登记 (OKF v0.3 §4.1)，所以要由你来定。修改这张表和修改检查工具要放在同一次变更里。从模板复制的页面可能还留着模板的 type，这一点也要检查。见[固定 type 词表](../frontmatter/fix-the-type-vocabulary.md)和[遗留的模板 type](../frontmatter/template-type-left-behind.md)。
 3. **每个概念都要能从某个 index 到达，检查工具会打印出缺少的那一行**。见[每个概念都能从 index 到达](../index-and-log/every-concept-reachable-from-an-index.md)。
 4. **现在就定好扩展前缀**。规范要求使用 `x-<producer>-<name>` (OKF v0.3 §4.1)。我们在第一次使用前缀两天后就改了名，这次改名涉及那个 bundle 里的 18 个文件 (17 个页面和它的更新日志)、别处的两份决策记录，以及检查工具和它的测试。见[尽早选定前缀](../extensions/choose-your-prefix-early.md)。
-5. **用检查来强制执行规则，而不是靠书面规定**。在测试中运行检查，变更合并前也运行。书面规定不是每次都有人读。见[用检查来强制执行，而不是靠文字规定](../checks/enforce-with-checks-not-prose.md)。
+5. **用检查来强制执行规则，不只靠书面规定**。在测试中运行检查，变更合并前也运行。只有书面规定的话，会漏掉在做别的事时顺手做出的修改。见[用检查工具约束格式，不只靠书面规则](../checks/enforce-with-checks-not-prose.md)。
 
 我们是在迁移已有页面时采用这些规则的。有一个项目 bundle 开始时既没有代码也没有测试，做法就不同：它一开始处于放宽检查的模式，约 22 小时后，等代码和测试结果关联好、检查也不再报告警告，才打开了所有规则。新 bundle 刚开始时，有些规则几乎没有东西可查；见[从零开始的 bundle 先标为草稿，等代码和测试到位后再打开所有检查](starting-from-nothing.md)。
 

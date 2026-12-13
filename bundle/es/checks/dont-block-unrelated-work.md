@@ -4,15 +4,17 @@ title: "Una prueba sin enlazar no debe frenar el trabajo de todos"
 description: "Una comprobación que hacía fallar la rama principal siempre que algún archivo de pruebas no estuviera enlazado a un diseño frenó trabajo sin relación por una prueba que añadió otra persona. Conviene fallar ante documentos rotos y listar los enlaces incompletos en lugar de bloquear por ellos."
 tags: [checks, ci, traceability]
 x-okfbp-nav-title: "No bloquear trabajo ajeno"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/dont-block-unrelated-work.md
-x-okfbp-source-sha256: "46c191f5fbbe5cf0b4017d533db3625a5011562fa623194812ba1ea233aa82da"
+x-okfbp-source-sha256: "16eccecc64cdd0e1f3ee10fe3b7ecc764435cfb934e905a570a24922b63d9bfd"
 ---
 
 # Una prueba sin enlazar no debe frenar el trabajo de todos
 
 Una comprobación que hace fallar la rama compartida por una condición que cualquiera puede crear, y que no tiene nada que ver con el cambio que se tiene delante, detiene a todo el mundo por la omisión de una sola persona. La nuestra hizo exactamente eso con las pruebas sin enlazar. Conviene reservar los bloqueos para los documentos rotos y mostrar la cobertura incompleta en una lista.
+
+Esta página está medida. A lo largo de una semana de nuestras propias ejecuciones de pruebas, dos tercios de los elementos de trabajo que vieron fallar una prueba vieron una que fallaba a la vez para al menos otros dos elementos de trabajo. Las cifras están en «Qué medimos».
 
 ## Qué ocurrió
 
@@ -68,8 +70,23 @@ La comprobación de fin de sesión tampoco bloquea ya. Muestra el mismo mensaje 
 
 Conviene bloquear por la cobertura cuando la cobertura es el contrato: un sistema regulado en el que cada requisito debe trazarse hasta una prueba, o un equipo que ha acordado que el código sin trazar no se publica. Incluso entonces, es preferible detener el cambio que abrió el hueco (comprobando solo los archivos que tocó) antes que poner en rojo la rama compartida para todos. Nuestro paso de integración funciona así con las páginas de diseño desactualizadas; véase [Los cambios sin sello actualizado dejaron la rama principal en rojo durante 2 horas y 39 minutos](unstamped-changes-break-main.md).
 
+## Qué medimos
+
+Guardamos un registro de cada ejecución de pruebas: cuándo se ejecutó, qué elemento de trabajo la ejecutó y qué pruebas fallaron. Cada ejecución solo lanza las pruebas a las que puede llegar el cambio. Tomamos una semana de ese registro y nos preguntamos con qué frecuencia un mismo fallo cae a la vez sobre el trabajo de varias personas. Llamamos compartido a un fallo cuando la misma prueba falló para tres o más elementos de trabajo distintos en un plazo de seis horas. Como mucho, uno de ellos puede ser el cambio que la rompió.
+
+| Recuento, en una semana | Resultado |
+|---|---|
+| Ejecuciones de pruebas | unas 2500 |
+| Ejecuciones con una prueba fallida | unas 940 |
+| Elementos de trabajo con al menos una ejecución fallida | unos 190 |
+| Pruebas cuyo fallo fue compartido | 23 |
+| Elementos de trabajo que dieron con un fallo compartido | unos 130 (66 %) |
+| Ejecuciones fallidas que incluían un fallo compartido | unas 360 (38 %) |
+
+Ocho de los 23 fallos compartidos procedían de comprobaciones que leen todo el repositorio en lugar del cambio, como pasar el lint a todo el bundle de diseño, contar sus páginas, comprobar que cada archivo de pruebas está enlazado, limitar el tamaño de las instrucciones o comprobar todos los documentos contra el formato. Esos ocho sumaron unos 120 de los 130 elementos de trabajo. El caso más grande fue el lint de todo el bundle, que falló para 15 elementos de trabajo en seis horas.
+
 ## Cómo lo sabemos
 
-Nos ocurrió el mismo día: una vez con la prueba sin enlazar y dos con las confirmaciones falsas. No medimos cuánto tiempo frenó la rama en rojo el trabajo de otros.
+Nos ocurrió el mismo día: una vez con la prueba sin enlazar y dos con las confirmaciones falsas. Después, la semana de registros de pruebas midió el patrón: las comprobaciones que fallan por una condición en cualquier parte del repositorio detuvieron muchos elementos de trabajo a la vez. El registro no dice qué cambio causó cada fallo. Que tres elementos de trabajo fallen en la misma prueba en seis horas es nuestra señal de que la mayoría no lo causó. Varios elementos podrían haber roto cada uno la misma comprobación de forma independiente, y no lo descartamos. El registro tampoco tiene tiempos de espera, así que no medimos cuánto tiempo estuvo frenado nadie.
 
-Lo que sí medimos es con qué frecuencia habría saltado la regla antigua. Volvimos a ejecutar la regla eliminada sobre dos instantáneas del repositorio, sacadas del historial a un directorio desechable. Justo antes de eliminarla, no encontraba nada por lo que fallar. Doce días después habría fallado por unos 170 archivos de pruebas sin enlazar, añadidos en unos 150 commits, unos 12 al día. Si la regla hubiera seguido, cada uno de esos commits podría haber puesto en rojo la rama compartida para todos los demás. Esa cifra es un límite superior, porque quizá se habrían enlazado más pruebas mientras la regla estaba en vigor. La afirmación central, que una comprobación así detiene trabajo sin relación, sigue apoyándose en un único incidente. La decisión responde a la etapa en que está nuestra herramienta; dejamos escrito que volver a bloquear significa cambiar un solo ajuste y sustituir el registro de decisión. Para la postura más amplia, véase [Visibilidad antes que imposición](../people/visibility-over-enforcement.md).
+Lo que sí medimos es con qué frecuencia habría saltado la regla antigua. Volvimos a ejecutar la regla eliminada sobre dos instantáneas del repositorio, sacadas del historial a un directorio desechable. Justo antes de eliminarla, no encontraba nada por lo que fallar. Doce días después habría fallado por unos 170 archivos de pruebas sin enlazar, añadidos en unos 150 commits, unos 12 al día. Si la regla hubiera seguido, cada uno de esos commits podría haber puesto en rojo la rama compartida para todos los demás. Esa cifra es un límite superior, porque quizá se habrían enlazado más pruebas mientras la regla estaba en vigor. La afirmación central, que una comprobación así detiene trabajo sin relación, se apoya en ese único incidente y en la semana de registros de pruebas, que no dicen qué cambio causó cada fallo. La decisión responde a la etapa en que está nuestra herramienta; dejamos escrito que volver a bloquear significa cambiar un solo ajuste y sustituir el registro de decisión. Para la postura más amplia, véase [Visibilidad antes que imposición](../people/visibility-over-enforcement.md).

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "自動化の前にループを整える"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/make-the-loops-trustworthy-before-you-automate.md
-x-okfbp-source-sha256: "56bf06e2b4d8269ff8678412644cdd8fb74c9117ca1466d2a0364b6fed2c364c"
+x-okfbp-source-sha256: "dfdb01444e3a03aaf41e9e1040c106c0fe6eea63f9baa3621a0df98117710a42"
 ---
 
 # エージェントを自動で動かす前に、まわりの 2 つのループを信頼できるものにする
@@ -45,7 +45,7 @@ x-okfbp-source-sha256: "56bf06e2b4d8269ff8678412644cdd8fb74c9117ca1466d2a0364b6f
 3. **テスト**を書く。
 4. **文章**: ルールのファイルやスキルに書いた説明。
 
-文章が最後なのは、エージェントが肝心な瞬間にそれを読んではじめて効くからです。人に効かせるにも、人が読む必要があります。[形式はチェックで守らせる。文章のルールには頼らない](../checks/enforce-with-checks-not-prose.md)を参照してください。2 番目の手段にあたる、止めるチェックには別の落とし穴もあります。一度、セッションの終わりで止められたエージェントが、確認したふりをしました。[読んでいないものを確認済みにしない](never-confirm-what-you-did-not-read.md)を参照してください。
+文章が最後なのは、エージェントが肝心な瞬間にそれを読んではじめて効くからです。人に効かせるにも、人が読む必要があります。[形式は、文章のルールだけでなくチェックでも守らせる](../checks/enforce-with-checks-not-prose.md)を参照してください。2 番目の手段にあたる、止めるチェックには別の落とし穴もあります。一度、セッションの終わりで止められたエージェントが、確認したふりをしました。[読んでいないものを確認済みにしない](never-confirm-what-you-did-not-read.md)を参照してください。
 
 ## コストと、やらないほうがよい場合
 

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Mostrar antes que bloquear"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/visibility-over-enforcement.md
-x-okfbp-source-sha256: "d8b6fd2c417f25621acf5c789cd6c8eb61d8387dd38bc5c72ed0c1b6f3967bdb"
+x-okfbp-source-sha256: "eb5bba2b8dcb34b04c1a13707884cee0c35dfb4408fb5d265793c39175a934e3"
 ---
 
 # Usar las herramientas para mostrar los problemas antes de usarlas para bloquear el trabajo
@@ -53,7 +53,7 @@ Medimos este costo en el caso de las pruebas sin enlazar. De los archivos de pru
 Conviene bloquear de todos modos cuando:
 
 - la comprobación es barata, determinista y casi nunca se equivoca, como «este archivo no es YAML válido»;
-- una máquina puede imprimir la solución, como la línea exacta que hay que añadir al índice (véase [hacer cumplir con comprobaciones, no con prosa](../checks/enforce-with-checks-not-prose.md));
+- una máquina puede imprimir la solución, como la línea exacta que hay que añadir al índice (véase [hacer cumplir con una comprobación, no solo con prosa](../checks/enforce-with-checks-not-prose.md));
 - dejar pasar el problema rompería algo ajeno a los documentos, como una publicación.
 
 Dejamos escrito cómo volver a bloquear: cambiar de nuevo el único ajuste y registrar la decisión que sustituye a esta. Si el interruptor es fácil de encontrar, «todavía no» es una respuesta sincera y no definitiva.

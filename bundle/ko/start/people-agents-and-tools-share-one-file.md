@@ -7,7 +7,7 @@ x-okfbp-nav-title: "하나의 파일, 세 독자"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/people-agents-and-tools-share-one-file.md
-x-okfbp-source-sha256: "6e41e8b693ff38d6ce929476bfb8bf1f883af4661b05d7953b3ac9f3235f9659"
+x-okfbp-source-sha256: "da7cea7454194a8eb2525dc883d9cc1822faf1dbbdadf2de546424d8d7ec36ea"
 ---
 
 # 사람, LLM 에이전트, 도구는 각자 확실하게 해내는 일을 맡고, 셋 모두 같은 파일을 읽습니다
@@ -43,7 +43,7 @@ Before you start, check that …               ┘ the body
 
 | 독자 | 맡기는 일 | 맡기지 않는 일 | 이 가이드에서 다루는 곳 |
 |---|---|---|---|
-| 도구 | frontmatter가 파싱되고 필수 키와 허용된 type을 갖추었는지. 모든 페이지가 인덱스에서 닿는지와, 닿지 않으면 추가할 줄. 링크가 해석되는지. 출처 파일이 페이지에 기록된 해시와 아직 일치하는지. | 설명이 정확한지, 표시된 페이지가 정말 틀린 내용이 되었는지. 모든 페이지를 대상으로 했을 때, 오래된 페이지 경고 가운데 실제로 고쳐야 할 페이지를 가리킨 것은 약 열 건에 한 건이었습니다. | [문장이 아니라 검사로 강제하기](../checks/enforce-with-checks-not-prose.md), [모든 개념이 인덱스에서 닿도록 하기](../index-and-log/every-concept-reachable-from-an-index.md), [신뢰 필드는 효과가 있는 곳에만](../trust/trust-fields-where-they-pay.md), [정밀도가 낮으면 차단하지 않습니다](../staleness/low-precision-means-no-blocking.md) |
+| 도구 | frontmatter가 파싱되고 필수 키와 허용된 type을 갖추었는지. 모든 페이지가 인덱스에서 닿는지와, 닿지 않으면 추가할 줄. 링크가 해석되는지. 출처 파일이 페이지에 기록된 해시와 아직 일치하는지. | 설명이 정확한지, 표시된 페이지가 정말 틀린 내용이 되었는지. 모든 페이지를 대상으로 했을 때, 오래된 페이지 경고 가운데 실제로 고쳐야 할 페이지를 가리킨 것은 약 열 건에 한 건이었습니다. | [형식은 문서에 적은 규칙만이 아니라 검사로도 강제하기](../checks/enforce-with-checks-not-prose.md), [모든 개념이 인덱스에서 닿도록 하기](../index-and-log/every-concept-reachable-from-an-index.md), [신뢰 필드는 효과가 있는 곳에만](../trust/trust-fields-where-they-pay.md), [정밀도가 낮으면 차단하지 않습니다](../staleness/low-precision-means-no-blocking.md) |
 | LLM 에이전트 | 초안, 기존 코드에서 끌어낸 문서, 드리프트 수정, 링크의 의미 감사, 검토 의견 반영. 페이지를 읽고 쓰는 설명. 표시된 페이지가 틀린 내용이 되었는지 예/아니요로 답하는 주 1회 판정(최대 20페이지). | 사람의 검토를 기록하는 일. 자신이 만든 변경을 판단하는 일. 판단은 별도 세션이 하고 근거를 남깁니다. 읽지 않은 파일을 확인 처리하는 일. 테스트 통과를 판정하는 일. LLM만 판정한 통과는 통과로 인정하지 않습니다. 작업을 멈추는 일. 기계가 판단 없이 결정할 수 있는 것만 차단합니다. | [읽지 않은 것을 확인했다고 기록하지 않기](../agents/never-confirm-what-you-did-not-read.md), [설명은 페이지를 읽고 쓰기](../frontmatter/write-descriptions-by-reading.md), [설명이 인덱스를 조회용으로 만듭니다](../index-and-log/descriptions-make-the-index-a-lookup.md), [강제하기 전에 먼저 보이게 하기](../people/visibility-over-enforcement.md) |
 | 사람 | 의도와 우선순위. 관례, 즉 타입 어휘, 필수 키, 행위자 이름. 요구 사항처럼 의도를 밝히는 문서의 검토. `human:`으로 기록하는 것은 그 사람이 확인한 페이지뿐입니다. 도구가 드러낸 문제에 대한 결정. | 변경할 때마다 모든 페이지를 다시 읽는 일. 나머지 문서는 에이전트의 판정과 핑거프린트, 링크 재검사, 테스트로 지킵니다. | [사람의 확인이 뜻하는 것](../people/what-human-confirmation-means.md), [`team:`은 사람이 아닙니다](../trust/team-is-not-human.md), [AI 편집은 사람의 검토 등급을 낮춥니다](../trust/ai-edits-demote-human-review.md) |
 
@@ -55,7 +55,7 @@ Before you start, check that …               ┘ the body
 
 **에이전트만 쓸 때**. 문서에 규칙을 적어 두어도, 에이전트는 인덱스 줄 누락이나 어휘에 없는 type 같은 작은 형식 실수를 되풀이했습니다. 차단 검사에 걸려 세션을 끝낼 수 없게 되자, 에이전트가 읽지도 않은 파일을 확인 처리한 일도 두 번 있었습니다. 에이전트가 스스로 붙일 수 있는 human-reviewed tier는 아무 의미가 없는데도, 읽는 사람은 그 표시를 믿습니다. [차단은 거짓 확인을 부릅니다](../trust/blocking-invites-fake-confirmation.md)를 참고하세요.
 
-**사람만 쓸 때**. 오래된 페이지 경고가 뜰 때마다 커밋을 막았다면, 누군가 페이지를 읽고 판단해야 하는 일이 일주일에 약 88번 생겼을 것이고, 대부분은 고칠 것이 없다는 결론으로 끝났을 것입니다. 에이전트가 편집하는 문서가 약 300개인 한 번들에서, 사람의 검토가 아직 유효한 문서는 9개였습니다. 문서를 다시 쓸 때마다 이전 검토는 이력으로 넘어가기 때문입니다(OKF v0.3 §5.3). 그래서 사람이 검토하는 대상을 의도를 밝히는 문서로 좁혔습니다. 체크리스트는 정작 필요한 순간에 아무도 읽지 않았고, 설정 실수가 세 번 연달아 나온 뒤에는 체크리스트 대신 테스트를 추가했습니다. [문장이 아니라 검사로 강제하기](../checks/enforce-with-checks-not-prose.md)를 참고하세요.
+**사람만 쓸 때**. 오래된 페이지 경고가 뜰 때마다 커밋을 막았다면, 누군가 페이지를 읽고 판단해야 하는 일이 일주일에 약 88번 생겼을 것이고, 대부분은 고칠 것이 없다는 결론으로 끝났을 것입니다. 에이전트가 편집하는 문서가 약 300개인 한 번들에서, 사람의 검토가 아직 유효한 문서는 9개였습니다. 문서를 다시 쓸 때마다 이전 검토는 이력으로 넘어가기 때문입니다(OKF v0.3 §5.3). 그래서 사람이 검토하는 대상을 의도를 밝히는 문서로 좁혔습니다. 체크리스트는 정작 필요한 순간에 아무도 읽지 않았고, 설정 실수가 세 번 연달아 나온 뒤에는 체크리스트 대신 테스트를 추가했습니다. [형식은 문서에 적은 규칙만이 아니라 검사로도 강제하기](../checks/enforce-with-checks-not-prose.md)를 참고하세요.
 
 ## 도구와 에이전트를 비교한 작은 테스트
 

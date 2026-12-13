@@ -7,7 +7,7 @@ x-okfbp-nav-title: "El validador oficial como mínimo"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/the-official-validator-is-a-floor.md
-x-okfbp-source-sha256: "3a66da6de37fad49164c7abfb0b9798a13000c76f4314a2cfb4057a65164e8ef"
+x-okfbp-source-sha256: "2d51b7b6add8eb4aaf4e249cc02aa0b815a998ac8fb4f64d941a13d0e83f9b1f"
 ---
 
 # Pasar el validador oficial es el punto de partida
@@ -72,7 +72,7 @@ Ejecutar el validador oficial exige un entorno de Python con una biblioteca de Y
 
 Si el equipo no añade reglas más allá de la especificación, el validador es toda la comprobación, y con eso basta.
 
-Las reglas propias solo garantizan un mínimo allí donde tienen algo que comprobar. En doce bundles de proyecto pequeños (de 4 a 11 documentos cada uno), el validador oficial encontró conformes todos los bundles, y cada una de nuestras 12 reglas propias tenía 0 documentos a los que aplicarse, porque los bundles solo contenían notas y registros de seguridad. En seis de ellos, las dos comprobaciones siguieron en verde durante 8 días sin confirmar nada ([Cero documentos comprobados no es un «correcto»](zero-subjects-is-not-a-pass.md)). En otro bundle pequeño, una página llevaba un `status` fuera de los tres valores de la especificación (OKF v0.3 §5.4), y nuestro propio checker no informó de nada al respecto.
+Las reglas propias solo garantizan un mínimo allí donde tienen algo que comprobar. En doce bundles de proyecto pequeños (de 4 a 11 documentos cada uno), el validador oficial encontró conformes todos los bundles, y cada una de nuestras 12 reglas propias tenía 0 documentos a los que aplicarse, porque los bundles solo contenían notas y registros de seguridad. En seis de ellos, las dos comprobaciones siguieron en verde durante 8 días sin confirmar nada ([Cero documentos comprobados no es un «correcto»](zero-subjects-is-not-a-pass.md)). En otro bundle pequeño, una página llevaba un `status` fuera de los tres valores de la especificación (OKF v0.3 §5.4), y nuestro propio checker no informó de nada al respecto en aquel momento; desde entonces emite una advertencia ante esos valores.
 
 ## Cómo lo sabemos
 

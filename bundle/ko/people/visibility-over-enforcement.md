@@ -7,7 +7,7 @@ x-okfbp-nav-title: "차단보다 가시화"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/visibility-over-enforcement.md
-x-okfbp-source-sha256: "d8b6fd2c417f25621acf5c789cd6c8eb61d8387dd38bc5c72ed0c1b6f3967bdb"
+x-okfbp-source-sha256: "eb5bba2b8dcb34b04c1a13707884cee0c35dfb4408fb5d265793c39175a934e3"
 ---
 
 # 도구는 작업을 막기 전에 먼저 문제를 보여 주는 데 쓰세요
@@ -53,7 +53,7 @@ x-okfbp-source-sha256: "d8b6fd2c417f25621acf5c789cd6c8eb61d8387dd38bc5c72ed0c1b6
 그래도 막아야 하는 경우는 다음과 같습니다.
 
 - 검사 비용이 낮고, 결과가 결정적이며, 거의 틀리지 않는 경우입니다. "이 파일은 올바른 YAML이 아니다"가 그렇습니다.
-- 고치는 방법을 기계가 출력할 수 있는 경우입니다. 추가할 인덱스 줄을 그대로 출력하는 것이 그렇습니다 ([문장이 아니라 검사로 강제하기](../checks/enforce-with-checks-not-prose.md) 참고).
+- 고치는 방법을 기계가 출력할 수 있는 경우입니다. 추가할 인덱스 줄을 그대로 출력하는 것이 그렇습니다 ([형식은 문서에 적은 규칙만이 아니라 검사로도 강제하기](../checks/enforce-with-checks-not-prose.md) 참고).
 - 문제를 통과시키면 릴리스처럼 문서 밖의 무언가가 깨지는 경우입니다.
 
 막는 방식으로 되돌리는 방법도 적어 두었습니다. 설정 하나를 되돌리고, 이 결정을 대체하는 결정을 기록하면 됩니다. 되돌리는 스위치를 쉽게 찾을 수 있어야 "아직은 아니다"가 사실상 "앞으로도 안 한다"로 굳지 않고, 말 그대로의 답으로 남습니다.

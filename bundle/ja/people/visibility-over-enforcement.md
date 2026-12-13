@@ -7,7 +7,7 @@ x-okfbp-nav-title: "阻止より可視化"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/visibility-over-enforcement.md
-x-okfbp-source-sha256: "d8b6fd2c417f25621acf5c789cd6c8eb61d8387dd38bc5c72ed0c1b6f3967bdb"
+x-okfbp-source-sha256: "eb5bba2b8dcb34b04c1a13707884cee0c35dfb4408fb5d265793c39175a934e3"
 ---
 
 # ツールで作業を止める前に、まず問題を見せる
@@ -53,7 +53,7 @@ x-okfbp-source-sha256: "d8b6fd2c417f25621acf5c789cd6c8eb61d8387dd38bc5c72ed0c1b6
 次の場合は、それでも止めます。
 
 - チェックが軽く、結果が決定的で、ほとんど誤らないとき。たとえば「このファイルは有効な YAML ではない」。
-- 直し方を機械が出力できるとき。たとえば、足すべきインデックスの行をそのまま示せる（[文章でなくチェックで強制する](../checks/enforce-with-checks-not-prose.md)を参照）。
+- 直し方を機械が出力できるとき。たとえば、足すべきインデックスの行をそのまま示せる（[形式は、文章のルールだけでなくチェックでも守らせる](../checks/enforce-with-checks-not-prose.md)を参照）。
 - 問題を通すと、リリースなど、ドキュメントの外にあるものが壊れるとき。
 
 止める運用に戻す手順も書いておきました。設定を 1 つ元に戻し、この決定を置き換える決定を記録するだけです。切り替える場所がすぐ見つかるなら、「まだ強制しない」はいつまでも続く先送りにならず、正直な答えになります。

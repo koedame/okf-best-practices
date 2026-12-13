@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Límites del cuerpo en Markdown"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-markdown-alone-cannot-do.md
-x-okfbp-source-sha256: "62b7085c68009bfbd5e607ce4b77ddf0fbf710e05323aa0663e6d972a440c367"
+x-okfbp-source-sha256: "e690e8abd3d9819323cd539018fa4812640c1f7355f0386f0042808a10223c29"
 ---
 
 # Lo que el cuerpo en Markdown no pudo hacer por sí solo
@@ -30,7 +30,7 @@ La evidencia es mixta: algunos casos están medidos, otros nos ocurrieron y otro
 
 **Qué escribimos y qué no pudo hacer.** Escribimos una lista de verificación para los cambios de configuración y convertimos en ejemplo de cada punto uno de esos errores reales. Una lista de verificación solo funciona si alguien la abre en el momento oportuno. En otras partes de nuestro trabajo ya habíamos visto que nadie leía las reglas en prosa justo cuando hacían falta, así que no esperábamos que esta fuera distinta.
 
-**Qué añadimos.** Las páginas de diseño que describen la configuración guardan un hash de cada archivo de configuración que cubren, y la ejecución de las pruebas falla cuando un archivo cambia y su página no. La lista de verificación es ahora el lugar al que se acude cuando la prueba detiene el cambio. Nuestro orden para cualquier regla es: cambiar el diseño para que el error no pueda ocurrir, después una comprobación automática que bloquee el cambio, después una prueba y, al final, la prosa. Evidencia: las omisiones nos ocurrieron; emparejar la lista de verificación con una comprobación fue una decisión, así que no podemos mostrar qué habría detectado la lista por sí sola. Véase [hacer cumplir con comprobaciones, no con prosa](../checks/enforce-with-checks-not-prose.md).
+**Qué añadimos.** Las páginas de diseño que describen la configuración guardan un hash de cada archivo de configuración que cubren, y la ejecución de las pruebas falla cuando un archivo cambia y su página no. La lista de verificación es ahora el lugar al que se acude cuando la prueba detiene el cambio. Nuestro orden para cualquier regla es: cambiar el diseño para que el error no pueda ocurrir, después una comprobación automática que bloquee el cambio, después una prueba y, al final, la prosa. Evidencia: las omisiones nos ocurrieron; emparejar la lista de verificación con una comprobación fue una decisión, así que no podemos mostrar qué habría detectado la lista por sí sola. Véase [hacer cumplir con una comprobación, no solo con prosa](../checks/enforce-with-checks-not-prose.md).
 
 ## Un enlace Markdown no puede decir qué tipo de relación es
 
