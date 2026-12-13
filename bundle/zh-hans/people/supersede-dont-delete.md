@@ -6,7 +6,7 @@ tags: [decisions, status, lifecycle, people]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/supersede-dont-delete.md
-x-okfbp-source-sha256: "873632d1f70f3cd2348dbfa6071e74d60dcadff6876c7c6d85700daa9a1aa2f0"
+x-okfbp-source-sha256: "d16e56a5ed98aa5e766baa715841602ca4aff5ec236cfc3e1b0da43317a50621"
 ---
 
 # 决策被取代时，保留旧记录并标记
@@ -56,7 +56,7 @@ Accepted. Decision 1 (do not move documents to OKF) is replaced by
 
 ### 移动或删除概念
 
-这个思路适用于所有概念，不限于决策。按照规范，移动或删除概念时，要在原路径留下一个简短的 deprecated 概念 (OKF v0.3 §5.4)。这样，指向原路径的链接仍然能打开一个页面，说明发生了什么。
+这个思路适用于所有概念，不限于决策。按照规范，移动或删除概念时，要在原路径留下一个简短的 deprecated 概念 (OKF v0.3 §5.4)。这样，指向原路径的链接仍然能打开一个页面，说明发生了什么。简短的页面用于移动的情况，那时内容在新路径上继续存在。已停用的概念要保留整个正文，见[停用概念不等于移动概念，要保留它的定义和历史](../agents/retiring-is-not-moving.md)。
 
 测试记录也遵循同样的思路。在一个带实体设备的项目中，有一项修复本意是让设备在网络上更容易被找到，但在设备上做的前后对比测试没有显示任何改善。这次运行记为失败，保留了下来。原因写了下来，修复撤掉了，下一个版本通过的那次运行就记在失败的那次旁边。任何人读这些测试记录，都能看到试过什么、为什么失败、换成了什么。见[实体设备上的每个测试，都要分别记录由谁准备、运行和判定](../trust/record-who-judged-a-physical-test.md)。
 

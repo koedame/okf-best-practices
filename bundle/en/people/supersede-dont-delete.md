@@ -55,7 +55,7 @@ The new record names, in its own status section, exactly which earlier decision 
 
 ### Moving or deleting a concept
 
-The same idea applies to any concept, not only decisions. When you move or delete a concept, the specification says to leave a short deprecated concept at the old path (OKF v0.3 §5.4), so links that point there still land somewhere that explains what happened.
+The same idea applies to any concept, not only decisions. When you move or delete a concept, the specification says to leave a short deprecated concept at the old path (OKF v0.3 §5.4), so links that point there still land somewhere that explains what happened. A short page is for a move, where the content lives on at the new path. A retired concept keeps its whole body; see [Retiring a concept is not moving it](../agents/retiring-is-not-moving.md).
 
 Test records follow the same idea. In one project with a physical device, a fix was meant to make the device easier to find on the network, and the before-and-after test on the device showed no improvement. The run was recorded as a fail and kept. The cause was written down, the fix was taken out, and the next version's passing run was recorded beside the failed one. Anyone reading the test records sees what was tried, why it failed and what replaced it. See [Record who set up, ran and judged each test on a physical device](../trust/record-who-judged-a-physical-test.md).
 
