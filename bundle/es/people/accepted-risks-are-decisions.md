@@ -14,7 +14,7 @@ x-okfbp-source-sha256: "aef7dc5be2e25faa25aefe3911977554818f497266a8bfdb91ca622d
 
 No todos los defectos se corrigen. Cuando se deja uno sin corregir a propósito, conviene registrarlo como una decisión: por qué se dejó, qué día y quién lo decidió. Un defecto que solo queda abierto no se distingue de uno que nadie ha visto.
 
-## Qué pasó
+## Qué ocurrió
 
 Nuestra herramienta guarda los defectos y los daños como páginas. Un defecto tiene un resultado: corregido o aceptado. Un daño es una forma en que el producto puede perjudicar a alguien o a algo, que se encuentra con un análisis de peligros o de amenazas, y tiene un resultado parecido. Un defecto sin corregir se ve igual que uno que nadie ha atendido, así que quien lo lea después no puede distinguir una decisión deliberada de un descuido.
 
