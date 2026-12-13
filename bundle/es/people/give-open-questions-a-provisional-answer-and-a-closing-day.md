@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Respuesta provisional y día de cierre"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/give-open-questions-a-provisional-answer-and-a-closing-day.md
-x-okfbp-source-sha256: "542d1467940196a1bef3aa37ae1ff23636af518ee3638fbac72578b9063173cc"
+x-okfbp-source-sha256: "c26a3791c4a3bd0556f982b2edc0a199907fc4d9f8a5413ad683ee4d60e3da7d"
 ---
 
 # Dar a una pregunta abierta una respuesta provisional, un día de cierre y un responsable
@@ -74,4 +74,4 @@ También comprobamos, en una copia de un bundle, que la herramienta se comporta 
 
 La advertencia por decisiones que las páginas no han leído lleva funcionando algo más de tiempo. Cuando contamos, no encontró nada de qué avisar en ninguno de los seis bundles que tienen preguntas: todas las páginas a las que apunta una pregunta resuelta habían registrado su lectura. No hemos contado cuánto tiempo siguieron abiertas las advertencias antes de eso.
 
-Véase [Las personas juzgaron mediante decisiones sobre preguntas abiertas, no mediante revisiones](judgment-entered-through-decisions.md) para saber cómo las decisiones hacen cola detrás de una sola persona, y [Los plazos y los hitos no tenían campo, así que un proyecto los guardó en una nota](../limits/deadlines-have-no-field.md) para conocer los límites de las fechas en OKF.
+Véase [Las personas juzgaron mediante decisiones sobre preguntas abiertas, no mediante revisiones](judgment-entered-through-decisions.md) para saber cómo las decisiones hacen cola detrás de una sola persona, y [Los plazos y los hitos no tenían campo, así que un proyecto los guardó en una nota](../limits/deadlines-have-no-field.md) para conocer los límites de las fechas en OKF. [Los agentes no rellenaron las incógnitas con suposiciones, así que conviene elegir dónde registrarlas pensando en el formato](../agents/where-to-record-unknowns.md) trata de qué lugares, dentro y fuera de un bundle, pueden ver los lectores y los validadores de OKF.

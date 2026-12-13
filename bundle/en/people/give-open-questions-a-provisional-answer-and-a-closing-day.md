@@ -72,4 +72,4 @@ We also checked that the tool behaves as described, on a copy of one bundle. A q
 
 The warning for decisions that pages have not read has been running a little longer. When we counted, it found nothing to report in any of the six bundles that have questions: every page that a settled question points at had recorded reading it. We have not counted how long the warnings stayed open before that.
 
-See [People judged through decisions on open questions, not through reviews](judgment-entered-through-decisions.md) for how decisions queue behind one person, and [Deadlines and milestones had no field](../limits/deadlines-have-no-field.md) for the limits of dates in OKF.
+See [People judged through decisions on open questions, not through reviews](judgment-entered-through-decisions.md) for how decisions queue behind one person, and [Deadlines and milestones had no field](../limits/deadlines-have-no-field.md) for the limits of dates in OKF. [Where to record unknowns](../agents/where-to-record-unknowns.md) covers which places inside and outside a bundle OKF readers and validators can see.

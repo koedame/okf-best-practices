@@ -4,6 +4,7 @@
 
 * [除了 type，还要求 title 和 description](require-three-keys.md) - 规范只要求 type，可 index 的每一行要用到 title 和 description。在自己的 bundle 里把这三个键都定为必填，缺键的页面一律拒绝，每种出错情形各给一条不同的提示。
 * [往已有的 frontmatter 里加上 OKF 键](add-keys-without-breaking-existing-ones.md) - 如果已经有工具在读页面的 frontmatter，就把 type、title 和 description 加在顶部，已有的键一个也不动。验证器因此报出的提示照单全收；只有某个键和规范定义的键重名时，才给它改名。
+* [读入 frontmatter 再写回，会改写你没有动过的键](yaml-round-trips-rewrite-untouched-keys.md) - 用 YAML 库读入页面的 frontmatter、加一个键再写回去，我们试过的全部 158 个页面上，其他键的引号、折行或顺序都有变化；YAML 1.1 的库还改变了时间戳、yes 和 no，以及带前导零的数字。要改一个键，就插入或替换那一行；YAML 1.2 的往返 API 保住了值，但没有保住字节。
 * [读完页面再写描述](write-descriptions-by-reading.md) - 不要拿没人读过的文字批量填写描述。index 的读者靠描述决定要不要打开页面，写错一条，就会把读者带到错误的页面；我们一页一页写了约 360 条。要是改取每个页面的第一句，182 份决策记录中有 179 份的描述会变成状态行。
 * [用一张小表固定 type 的取值](fix-the-type-vocabulary.md) - 规范不登记 type 的取值，所以 bundle 之外没有什么能拦住意思相近的不同 type。列表要自己定。把允许的 type 列在一张表里，表外的一律拒绝，并在提示里附上这张表；改表、改写作规则、改检查，都放在同一次变更里。
 * [从模板复制的页面，type 仍是 Template](template-type-left-behind.md) - 如果模板文件本身是 type 为 Template 的概念，从它复制出来的页面一开始 type 就是错的，而规范里没有任何规定会因此报错。把应有的 type 与目录绑定，并让检查指出要改的那一行。

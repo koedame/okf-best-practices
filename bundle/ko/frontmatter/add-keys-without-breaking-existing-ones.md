@@ -7,7 +7,7 @@ x-okfbp-nav-title: "기존 키 위에 키 더하기"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/add-keys-without-breaking-existing-ones.md
-x-okfbp-source-sha256: "f6b69b77f1d6d36db66260506a77e92c46b4959f339ada93085956301f9695dc"
+x-okfbp-source-sha256: "341213645de55c144e3c4aa7542c797d7a4d873c547e90830b80b063d03bd810"
 ---
 
 # 이미 있는 frontmatter 위에 OKF 키를 얹습니다
@@ -51,7 +51,7 @@ sources:
 ---
 ```
 
-키는 줄을 끼워 넣어서 추가하고, YAML을 불러온 뒤 다시 써서 저장하지 마세요. YAML 라이브러리로 블록을 다시 직렬화하면 키 순서와 따옴표가 바뀌고 주석이 사라질 수 있습니다. 나중에 마이그레이션 전 상태의 카드로 시험해 보았습니다. 널리 쓰이는 Python YAML 라이브러리로 frontmatter 블록을 불러와 기본 설정으로 다시 쓰자, 모든 카드의 바이트가 바뀌었고 대부분은 긴 줄의 줄바꿈 위치가 달라진 것이었습니다. 이렇게 줄바꿈 위치가 바뀌면 [문장 안의 줄바꿈은 줄 단위 검색에서 구절을 숨깁니다](../agents/wrapped-lines-hide-phrases-from-search.md)에서 다루듯 검색에서 구절이 숨기도 합니다. 줄바꿈을 끄고 다시 해도 카드의 36%가 바뀌었고, 주석이 있던 몇 안 되는 카드에서는 주석이 사라졌습니다. [명세](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)에 따르면, 기존 파일을 수정하는 생산자는 바꾸지 않은 값을 다시 포맷하지 않아야 하고(SHOULD NOT), 알지 못하는 키는 유지해야 합니다(MUST)(OKF v0.3 §4, §4.1). [건드리지 않은 바이트는 그대로 두기](../extensions/preserve-what-you-did-not-touch.md)를 참고하세요.
+키는 줄을 끼워 넣어서 추가하고, YAML을 불러온 뒤 다시 써서 저장하지 마세요. YAML 라이브러리로 블록을 다시 직렬화하면 키 순서와 따옴표가 바뀌고 주석이 사라질 수 있습니다. 나중에 마이그레이션 전 상태의 카드로 시험해 보았습니다. 널리 쓰이는 Python YAML 라이브러리로 frontmatter 블록을 불러와 기본 설정으로 다시 쓰자, 모든 카드의 바이트가 바뀌었고 대부분은 긴 줄의 줄바꿈 위치가 달라진 것이었습니다. 이렇게 줄바꿈 위치가 바뀌면 [문장 안의 줄바꿈은 줄 단위 검색에서 구절을 숨깁니다](../agents/wrapped-lines-hide-phrases-from-search.md)에서 다루듯 검색에서 구절이 숨기도 합니다. 줄바꿈을 끄고 다시 해도 카드의 36%가 바뀌었고, 주석이 있던 몇 안 되는 카드에서는 주석이 사라졌습니다. 값의 모양만이 아니라 값 자체를 바꾸는 라이브러리도 있습니다. [frontmatter를 불러와 다시 쓰면 건드리지 않은 키까지 바뀝니다](yaml-round-trips-rewrite-untouched-keys.md)에서 그런 라이브러리 다섯 개를 비교합니다. [명세](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)에 따르면, 기존 파일을 수정하는 생산자는 바꾸지 않은 값을 다시 포맷하지 않아야 하고(SHOULD NOT), 알지 못하는 키는 유지해야 합니다(MUST)(OKF v0.3 §4, §4.1). [건드리지 않은 바이트는 그대로 두기](../extensions/preserve-what-you-did-not-touch.md)를 참고하세요.
 
 ## 유효성 검사 도구의 결과를 그대로 받아들인 이유
 

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "待解决问题的临时答案"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/give-open-questions-a-provisional-answer-and-a-closing-day.md
-x-okfbp-source-sha256: "542d1467940196a1bef3aa37ae1ff23636af518ee3638fbac72578b9063173cc"
+x-okfbp-source-sha256: "c26a3791c4a3bd0556f982b2edc0a199907fc4d9f8a5413ad683ee4d60e3da7d"
 ---
 
 # 给待解决问题一个临时答案、一个截止日期和一个负责人
@@ -74,4 +74,4 @@ warn  decision-unheard  design/queue.md
 
 针对“页面尚未读过决定”的警告运行得稍久一些。我们统计时，在有待解决问题的六个 bundle 里，它都没有发现要报告的内容：每个被已解决问题指向的页面，都已记录读过它。在那之前这些警告保持了多久，我们没有统计。
 
-关于决定怎样在一个人那里排起队，见[人做判断，靠的是决定待解决问题，而不是评审](judgment-entered-through-decisions.md)；关于 OKF 里日期的局限，见[截止日期和里程碑没有对应的字段，所以一个项目把它们记在了笔记里](../limits/deadlines-have-no-field.md)。
+关于决定怎样在一个人那里排起队，见[人做判断，靠的是决定待解决问题，而不是评审](judgment-entered-through-decisions.md)；关于 OKF 里日期的局限，见[截止日期和里程碑没有对应的字段，所以一个项目把它们记在了笔记里](../limits/deadlines-have-no-field.md)。[智能体没有用猜测填补未知事项，所以要从格式的角度选择记录位置](../agents/where-to-record-unknowns.md)讲的是 bundle 内外哪些位置是 OKF 的读者和验证器看得到的。
