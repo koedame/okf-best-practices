@@ -4,10 +4,10 @@ title: Mientras los originales sigan en su sitio, apuntar a los registros citado
 description: Cuando un bundle nuevo necesita registros numerados que ya existen y que se quedan donde están, como registros de decisión citados más de 1000 veces, conviene referirse a ellos desde fuera. Una copia crea dos cosas con un mismo ID. Cuando hay que borrar los originales, copiar equivale a mover, y un bundle movió unos 130 registros y borró los originales el mismo día.
 tags: [adoption, identifiers, decision-records]
 x-okfbp-nav-title: "Apuntar a los registros citados"
-x-okfbp-evidence: anticipated
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/dont-copy-what-is-already-cited.md
-x-okfbp-source-sha256: "e612915626432756781a9b6b1461993e69c282e2978d83d59978a823d336ff29"
+x-okfbp-source-sha256: "8528c8f9a67f5642e8e93af5b9185fc7ee8728fcaa25a1fb5fa78eea226aa33d"
 ---
 
 # Mientras los originales sigan en su sitio, apuntar a los registros citados por número en lugar de copiarlos
@@ -65,8 +65,14 @@ Si el original se queda pero no se puede descargar en cada comprobación, o camb
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `anticipated`. Nunca copiamos los registros, así que no llegamos a ver las colisiones. Las cifras de referencias salen de una búsqueda en el repositorio hecha en el momento de la decisión. El riesgo de ID mal interpretados lo describen las propias indicaciones de la herramienta de trazabilidad para códigos base existentes. La regla sobre las rutas que salen de la raíz del bundle está en la especificación (OKF v0.3 §6).
+Nivel de evidencia: `measured`, sobre una copia del repositorio; en nuestro trabajo real nunca copiamos los registros. Las cifras de referencias salen de una búsqueda en el repositorio hecha en el momento de la decisión. El riesgo de ID mal interpretados lo describen las propias indicaciones de la herramienta de trazabilidad para códigos base existentes. La regla sobre las rutas que salen de la raíz del bundle está en la especificación (OKF v0.3 §6).
 
-El tamaño del riesgo lo medimos más tarde. Hoy hay unos 220 registros, citados unas 3200 veces en unos 760 archivos. Dentro del propio bundle de trazabilidad, unas 180 menciones en 56 documentos usan el prefijo de decisión, y hay unas 210 más en unos 120 archivos de prueba. Cada una de ellas es una mención que la herramienta leería como uno de sus propios documentos si su tipo de decisión estuviera activado. Intentamos provocar la colisión en una copia, activando el tipo y copiando dentro los registros, pero la herramienta no cargó las copias en esa forma, así que no pudimos observarla. La afirmación central sigue siendo `anticipated`.
+El tamaño del riesgo lo medimos más tarde. Hoy hay unos 220 registros, citados unas 3200 veces en unos 760 archivos. Dentro del propio bundle de trazabilidad, unas 180 menciones en 56 documentos usan el prefijo de decisión, y hay unas 210 más en unos 120 archivos de prueba. Cada una de ellas es una mención que la herramienta leería como uno de sus propios documentos si su tipo de decisión estuviera activado. Después provocamos la colisión en una copia desechable del repositorio. Activamos el tipo de decisión con el prefijo antiguo y copiamos unos 230 registros dentro del bundle, con su cuerpo completo, cada uno con los campos de ID de la herramienta puestos a su número antiguo. La herramienta los cargó todos. Entonces:
+
+- **Un número, dos documentos.** En 59 documentos ya existentes del bundle, la herramienta leyó 114 menciones de un número de decisión como si nombraran su propia copia nueva, y propuso enlazar con esa copia. Antes de las copias no leía ninguna de ellas así.
+- **Un cambio en el original pasó inadvertido.** Cambiamos el título de un registro original. La herramienta no informó de nada nuevo, porque nada le decía que la copia procedía de allí.
+- **Los nombres de las pruebas no se malinterpretaron.** Los hallazgos sobre las pruebas no cambiaron, así que el segundo riesgo que esperábamos, ID mal interpretados en los nombres de las pruebas, no apareció en esta prueba.
+
+Las copias añadieron también hallazgos sobre la propia copia: 232 documentos sin sellar, 232 copias sin una fuente nombrada y unas 260 diferencias de redacción. Estos desaparecen con una copia cuidadosa; los dos resultados de arriba, no. Fue un solo bundle y una sola forma de copiar. La herramienta también puede avisar cuando una copia se desfasa, si la copia nombra su fuente; eso no lo probamos.
 
 Los otros bundles no ponen a prueba esa afirmación, porque en ninguno de los dos se quedó el original. Muestran lo que ocurre en el caso contrario. Los tiempos proceden del historial del bundle y del historial del repositorio público. Las decisiones sobre los prefijos y su motivo están escritas como comentarios en la configuración de cada bundle. En los dos bundles, la comprobación de ID mal interpretados no informa de nada hoy, y en el más grande una búsqueda en el código encuentra 0 menciones a ID de documentos. No contamos cuántos falsos positivos habría producido el prefijo antiguo; el comentario de configuración del bundle más pequeño calcula que cientos.

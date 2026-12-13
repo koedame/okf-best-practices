@@ -1,13 +1,13 @@
 ---
 type: Practice
 title: Sacar documentos de un repositorio público en dos etapas y después limpiar lo que aún apunta a ellos
-description: Los documentos se copian en el bundle privado como réplicas, se borran del repositorio público, se confirma que ningún original cambió entretanto y solo entonces el bundle pasa a ser la fuente de verdad. Conviene contar con restos, como 147 de 160 campos de origen que siguen apuntando a archivos borrados sin que ninguna comprobación informe de ellos.
+description: Los documentos se copian en el bundle privado como réplicas, se borran del repositorio público, se confirma que ningún original cambió entretanto y solo entonces el bundle pasa a ser la fuente de verdad. Conviene contar con restos, como 143 de 165 campos de origen que siguen apuntando a archivos borrados sin que ninguna comprobación informe de ellos.
 tags: [adoption, migration, public-repositories]
 x-okfbp-nav-title: "Sacar documentos del repositorio público"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/moving-documents-out-of-a-public-repository.md
-x-okfbp-source-sha256: "b7e23ffd7bb8f915201d13ef84326f0179a09f530c69d46c5337f1e369bee329"
+x-okfbp-source-sha256: "cc6a5b8d993bb1136108884843e96861c7d8e69064df784980cef9922d903268"
 ---
 
 # Sacar documentos de un repositorio público en dos etapas y después limpiar lo que aún apunta a ellos
@@ -51,7 +51,7 @@ En el proyecto más pequeño, el cambio hizo desaparecer 136 advertencias de «e
 
 ## Lo que aún apunta al lugar antiguo
 
-**Campos de origen que apuntan a archivos borrados.** En el proyecto más pequeño, 147 de 160 campos de origen siguen nombrando archivos que el repositorio público borró, y el checker no informa de ninguno. Se conservaron a propósito: quitar los hashes registrados obligaría a una nueva comprobación de unos 310 enlaces. En el bundle más grande, unos 640 campos de origen apuntan a archivos borrados. Estos campos ya no vigilan nada.
+**Campos de origen que apuntan a archivos borrados.** En el proyecto más pequeño, 143 de 165 campos de origen siguen nombrando archivos que el repositorio público borró, y el checker no informa de ninguno. Se conservaron a propósito: quitar los hashes registrados obligaría a una nueva comprobación de unos 310 enlaces. En el bundle más grande, unos 640 campos de origen apuntan a archivos borrados. Estos campos ya no vigilan nada.
 
 **Código que ya no nombra sus documentos.** Antes de borrar, el proyecto más grande listó cada línea del código que mencionaba un ID o una ruta de documento, unas 3300 líneas, y después las eliminó todas. Hoy una búsqueda en el código encuentra 0 menciones. La única conexión que queda es a través de las pruebas: unos 400 diseños de pruebas apuntan a unas 2350 pruebas. Un cambio en el código no genera nada en el lado de los documentos, y unos 47 de 155 archivos de pruebas no están ligados a ningún diseño de pruebas.
 
@@ -76,3 +76,5 @@ Si los documentos pueden seguir siendo públicos, lo mejor es dejarlos donde est
 ## Cómo lo sabemos
 
 Nivel de evidencia: `experienced`. Los tiempos salen del historial de commits de los bundles y de los repositorios públicos. Los recuentos de campos de origen colgantes, de advertencias y de archivos de pruebas sin ligar salen de la salida del checker y de la lectura del frontmatter de los bundles, en un momento dado, aproximadamente una semana después de los traslados. La cifra de unos 310 enlaces es la estimación escrita en las reglas del proyecto más pequeño, que no volvimos a calcular. Las menciones en el código salen de la lista que escribió el script de importación y de una búsqueda en el código actual. No medimos con qué frecuencia alguien necesitó ir del código a un documento después de eliminarse las menciones.
+
+Unas dos semanas y media después de los traslados volvimos a contar los campos de origen, comprobando cada ruta registrada contra el último commit del repositorio público. En el proyecto más pequeño hay 165 entradas en 156 documentos; 143 apuntan al repositorio público y ninguno de esos archivos existe ya, y las otras 22 apuntan a otros sitios. En el bundle más grande, 641 de 806 entradas apuntan a archivos borrados. El checker de la herramienta de trazabilidad, ejecutado sobre los dos bundles, no dio ningún hallazgo sobre ninguna de ellas. La página sigue en `experienced`: contamos lo que queda de restos, pero no hicimos un traslado en una sola etapa para compararlo con las dos etapas.

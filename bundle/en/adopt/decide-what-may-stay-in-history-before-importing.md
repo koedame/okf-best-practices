@@ -37,11 +37,11 @@ x-acme-source-kind: video
 Full transcript not kept here. Fetch it again from the source URL if you need it.
 ```
 
-We recounted the result. The decision named 71 videos. The bundle has 71 notes with the "transcript not kept" remark, so the numbers agree. The bundle has 75 notes whose source kind is video or television. Four of them have no remark but are in the same summary-and-quotes form. The largest of the video notes is about 1.3 KB.
+We recounted the result. The decision named 71 videos. The bundle has 71 notes with the "transcript not kept" remark, so the numbers agree. The bundle has 75 notes whose source kind is video or television. Four of them have no remark but are in the same summary-and-quotes form. Half of the video notes are under about 0.8 KB. The largest, about 11 KB, is a long summary with quotes.
 
 ## Where the line was not drawn
 
-The same bundle keeps full article text. Our procedure says to store the article itself when the source is an article, and the largest article note is about 21 KB, about 16 times the largest video note. The decision gave a reason for the videos and none for articles. The procedure only tells you to check the source's terms in a separate register. Nothing we wrote says whether a full article may stay in the history.
+The same bundle keeps full article text. Our procedure says to store the article itself when the source is an article, and the largest article note is about 21 KB, about 26 times the median video note. Interview notes, a kind the decision did not name either, reach about 32 KB. The decision gave a reason for the videos and none for articles. The procedure only tells you to check the source's terms in a separate register. Nothing we wrote says whether a full article or interview may stay in the history.
 
 So we drew a line for one kind of source, and the other kinds stayed as they were. We did not write down that this was a choice. A reader of the decision could think that every kind had been considered. If you do the import, write the line per kind (video, article, book, other) before you start, and say for each one what is kept and what is fetched again from the source.
 
@@ -53,4 +53,6 @@ So we drew a line for one kind of source, and the other kinds stayed as they wer
 
 ## How we know
 
-Anticipated. The decision was made before the import, from a reasoned worry and not from an incident. We recounted the result: 71 notes with the remark, 75 notes of the video kind, and the sizes of the largest video and article notes. We did not find, and did not look for, any case in which keeping more would have hurt us. We did not examine whether the articles we hold may stay in the history.
+Anticipated. The decision was made before the import, from a reasoned worry and not from an incident. We recounted the result: 71 notes with the remark, 75 notes of the video kind, and the sizes of the video, article and interview notes. An earlier version of this page gave the largest video note as about 1.3 KB and the ratio to articles as about 16 times; the recount gives about 11 KB and, against the median video note, about 26 times.
+
+We also counted what undoing the import would touch, without doing it. The import was one commit, and no later commit changed the source notes. But about 4,400 commits were made on top of it in the two and a half weeks after, and removing a file from history changes the ID of every one of them. At the time we counted, 58 working copies of the repository were checked out on one machine alone. We did not run the rewrite, so we have no time or effort figure for it. We did not find, and did not look for, any case in which keeping more would have hurt us. We did not examine whether the articles we hold may stay in the history.

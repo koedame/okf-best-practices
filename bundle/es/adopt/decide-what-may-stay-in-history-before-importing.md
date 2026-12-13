@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Qué puede quedarse en el historial"
 x-okfbp-evidence: anticipated
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/decide-what-may-stay-in-history-before-importing.md
-x-okfbp-source-sha256: "4c91d3d850c63c85e2f417d1b6cd754df1e53705ec4c5fc9880aa473f3560209"
+x-okfbp-source-sha256: "4953c63e30ef06495abfd87595e7c3cfa99a1e34fd23c210b5836842e0a0b78f"
 ---
 
 # Antes de importar el trabajo de otras personas, decidir qué puede quedarse en el historial
@@ -39,11 +39,11 @@ x-acme-source-kind: video
 Full transcript not kept here. Fetch it again from the source URL if you need it.
 ```
 
-Recontamos el resultado. La decisión nombraba 71 vídeos. El bundle tiene 71 notas con la observación «transcripción no conservada», así que las cifras coinciden. El bundle tiene 75 notas cuyo tipo de fuente es vídeo o televisión. Cuatro de ellas no llevan la observación, pero tienen la misma forma de resumen y citas. La mayor de las notas de vídeo ocupa unos 1,3 KB.
+Recontamos el resultado. La decisión nombraba 71 vídeos. El bundle tiene 71 notas con la observación «transcripción no conservada», así que las cifras coinciden. El bundle tiene 75 notas cuyo tipo de fuente es vídeo o televisión. Cuatro de ellas no llevan la observación, pero tienen la misma forma de resumen y citas. La mitad de las notas de vídeo ocupa menos de unos 0,8 KB. La mayor, de unos 11 KB, es un resumen largo con citas.
 
 ## Dónde no se trazó la línea
 
-El mismo bundle conserva el texto completo de artículos. Nuestro procedimiento dice que, cuando la fuente es un artículo, se guarde el artículo mismo, y la mayor nota de artículo ocupa unos 21 KB, unas 16 veces la mayor nota de vídeo. La decisión daba un motivo para los vídeos y ninguno para los artículos. El procedimiento solo indica comprobar los términos de la fuente en un registro aparte. Nada de lo que escribimos dice si un artículo completo puede quedarse en el historial.
+El mismo bundle conserva el texto completo de artículos. Nuestro procedimiento dice que, cuando la fuente es un artículo, se guarde el artículo mismo, y la mayor nota de artículo ocupa unos 21 KB, unas 26 veces la mediana de las notas de vídeo. Las notas de entrevistas, otro tipo que la decisión tampoco nombraba, llegan a unos 32 KB. La decisión daba un motivo para los vídeos y ninguno para los artículos. El procedimiento solo indica comprobar los términos de la fuente en un registro aparte. Nada de lo que escribimos dice si un artículo o una entrevista completos pueden quedarse en el historial.
 
 Es decir, trazamos una línea para un solo tipo de fuente y los demás tipos quedaron como estaban. No dejamos escrito que aquello fuera una elección. Quien leyera la decisión podría pensar que se habían considerado todos los tipos. Al hacer la importación, conviene escribir la línea por tipo (vídeo, artículo, libro, otro) antes de empezar, y decir para cada uno qué se conserva y qué se vuelve a obtener de la fuente.
 
@@ -55,4 +55,6 @@ Es decir, trazamos una línea para un solo tipo de fuente y los demás tipos que
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `anticipated`. La decisión se tomó antes de la importación, a partir de una preocupación razonada y no de un incidente. Recontamos el resultado: 71 notas con la observación, 75 notas del tipo vídeo y los tamaños de las mayores notas de vídeo y de artículo. No encontramos, ni buscamos, ningún caso en que conservar más nos hubiera perjudicado. No examinamos si los artículos que conservamos pueden quedarse en el historial.
+Nivel de evidencia: `anticipated`. La decisión se tomó antes de la importación, a partir de una preocupación razonada y no de un incidente. Recontamos el resultado: 71 notas con la observación, 75 notas del tipo vídeo y los tamaños de las notas de vídeo, de artículo y de entrevista. Una versión anterior de esta página daba unos 1,3 KB para la mayor nota de vídeo y unas 16 veces para la proporción con los artículos; el recuento da unos 11 KB y, frente a la mediana de las notas de vídeo, unas 26 veces.
+
+También contamos, sin hacerlo, lo que tocaría deshacer la importación. La importación fue un solo commit, y ningún commit posterior cambió las notas de fuente. Pero en las dos semanas y media siguientes se hicieron encima unos 4400 commits, y quitar un archivo del historial cambia el ID de todos ellos. Cuando contamos, solo en una máquina había 58 copias de trabajo del repositorio. No ejecutamos la reescritura, así que no tenemos cifras de tiempo ni de esfuerzo para ella. No encontramos, ni buscamos, ningún caso en que conservar más nos hubiera perjudicado. No examinamos si los artículos que conservamos pueden quedarse en el historial.

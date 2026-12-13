@@ -4,10 +4,10 @@ title: Usar un solo bundle para un producto repartido en varios repositorios, es
 description: Cuando un cliente y un servidor viven en repositorios distintos, los requisitos siguen siendo un único conjunto. Conviene un bundle fuera de ambos repositorios, cada interfaz entre ellos descrita en un documento, las implementaciones paralelas marcadas con un origen común y las correspondencias de pruebas y los resultados separados para cada repositorio.
 tags: [adoption, repositories, traceability]
 x-okfbp-nav-title: "Un bundle para varios repositorios"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/one-bundle-across-repositories.md
-x-okfbp-source-sha256: "cd18d58861281de75f26972d4523ed6b0eb589a45541b1da74f31e3b0cb19f61"
+x-okfbp-source-sha256: "7168138d69df52e4038374d88b28b3a4442e81c1343ffb4c89d6a7bff7bbbc96"
 ---
 
 # Usar un solo bundle para un producto repartido en varios repositorios, escribir cada acuerdo compartido una vez y llevar los resultados por repositorio
@@ -16,7 +16,7 @@ Un producto cuyo cliente y servidor son repositorios separados tiene un solo con
 
 ## Qué decidimos
 
-Razonamos sobre dos problemas y elegimos una organización para evitar ambos. No hemos visto ocurrir ninguno, así que esta página es un argumento, no una medición.
+Razonamos sobre dos problemas y elegimos una organización para evitar ambos. No hemos visto ocurrir ninguno en un producto real. Más tarde ejecutamos las dos organizaciones en nuestra herramienta y contamos lo que informaba; los resultados están en «Cómo lo sabemos».
 
 - **Acuerdos duplicados.** El formato de los mensajes entre un cliente y un servidor importa a los dos. Escrito en los documentos de cada repositorio, existiría en dos versiones que nadie compara.
 - **El historial de un repositorio marca como desactualizados los resultados del otro.** Nuestra herramienta de trazabilidad decide que un resultado de prueba está caducado mirando los commits posteriores. Si los resultados de dos repositorios se juzgaran con un solo historial, un commit en el cliente haría que los resultados del servidor parecieran viejos.
@@ -50,9 +50,14 @@ repos: [client-repo, server-repo]
 
 - **Un tercer lugar.** Alguien tiene que responsabilizarse del repositorio del bundle, y un cambio en un acuerdo necesita un commit allí y commits en los repositorios de código.
 - **Nada en el cambio de un repositorio de código recuerda a su autor que debe actualizar el bundle.** Los documentos están en otra parte, así que el vínculo tiene que venir de las comprobaciones de la herramienta, no del pull request.
-- **Funciones sin usar.** No encontramos ningún bundle que usara de verdad la marca de paralelo, y no ejecutamos en la práctica la lista de impacto ni los archivos de resultados por repositorio. Antes de apoyarse en ello, conviene comprobar en una copia pequeña que la herramienta hace lo que dice su documentación.
+- **Funciones sin usar.** No encontramos ningún bundle que usara de verdad la marca de paralelo; nuestro bundle de varios repositorios tiene 8 documentos de interfaz y ninguno la lleva. Antes de apoyarse en ello, conviene comprobar en una copia pequeña que la herramienta hace lo que dice su documentación, como hicimos más abajo.
 - **No compensa con un solo repositorio, ni con repositorios que no comparten nada.** La situación contraria, dos bundles para un proyecto, tiene sus propios problemas; véase [Un segundo bundle para el mismo proyecto se distancia del primero si no se decide cómo se relacionan](two-bundles-for-one-project.md).
 
 ## Cómo lo sabemos
 
-Razonado (`reasoned`). Elegimos esta organización a partir de lo que dice la guía de la herramienta y de cómo funciona su comprobación de caducidad, y un producto de varios repositorios de nuestro propio trabajo la usa: un cliente y un servidor comparten un bundle, que apunta a ambos repositorios. No medimos si evitó cambios omitidos, y no contamos el costo del repositorio adicional. Otro conjunto de herramientas puede necesitar otra división.
+Medido (`measured`), en cuanto a lo que informa la herramienta con cada organización. Primero elegimos esta organización a partir de lo que dice la guía de la herramienta y de cómo funciona su comprobación de caducidad. Después comprobamos los dos problemas.
+
+- **Un acuerdo o dos copias.** En una carpeta temporal montamos un repositorio de cliente, uno de servidor y un bundle, con un documento de diseño por lado. En una organización, el formato de los mensajes era un único documento de interfaz con la marca de paralelo, y los dos documentos de diseño derivaban de él. En la otra, cada lado tenía su propia copia. Cambiamos el código de mensajes del cliente y preguntamos a la herramienta qué tocaba el cambio. Con un solo documento, enumeró el diseño del servidor como el otro lado del mismo acuerdo. Con dos copias, enumeró solo los documentos del cliente. La herramienta se comporta igual cada vez, así que ejecutamos cada organización una sola vez.
+- **Resultados por repositorio.** Un producto de varios repositorios de nuestro propio trabajo usa esta organización: un cliente y un servidor comparten un bundle de unos 1400 documentos. Su estado enumeró 3 archivos de resultados, unas 5400 pruebas, y juzgó cada uno con el último commit de su propio repositorio. Los 3 estaban al día, aunque los resultados del servidor eran unas 8 horas más antiguos que los del cliente y el repositorio del cliente tenía 2 commits entre medias.
+
+No vimos desfasarse un par real de acuerdos copiados, porque no tenemos ningún producto organizado así, y no contamos el costo del repositorio adicional. Otro conjunto de herramientas puede necesitar otra división.
