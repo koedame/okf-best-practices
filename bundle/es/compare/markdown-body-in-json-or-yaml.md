@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Cuerpo Markdown en JSON o YAML"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/markdown-body-in-json-or-yaml.md
-x-okfbp-source-sha256: "43e38550d88a16dd1161eb55ef48976538b225b99e69c21cadf4d22056b2fb75"
+x-okfbp-source-sha256: "a5179cfd0a7fd68ac33619d6460515b6754f548e073f21f16561c95b2e530f39"
 ---
 
 # En una cadena JSON, el cuerpo en Markdown es una sola línea para grep y diff; un escalar de bloque de YAML conserva sus líneas
@@ -110,7 +110,7 @@ Pocas personas escriben estos archivos a mano. Serializamos todas las páginas c
 | `dump` de js-yaml | Un bloque plegado, con las líneas reajustadas a unas 80 columnas, en todas las páginas menos una |
 | `stringify` de yaml | Un bloque literal en cerca de un tercio de las páginas y un bloque plegado en el resto |
 
-Ninguno de los serializadores de YAML produjo la línea larga única, así que la objeción de los escapes se refiere a JSON. Pero el YAML plegado tiene su propio costo. El plegado corta las frases al final de las líneas. En la salida de PyYAML, que además escapa las comillas y los caracteres no ASCII, 15 de 32 términos dejaron páginas sin encontrar. En los bloques plegados de js-yaml, que no escapan nada, 9 términos dejaron páginas sin encontrar solo por el plegado. Al añadir dos palabras, el reajuste de líneas movió también las líneas siguientes: 25 líneas cambiadas en la mediana con PyYAML, y hasta 114. Si hace falta YAML, hay que encargarse de escribir el cuerpo como escalar de bloque literal.
+Ninguno de los serializadores de YAML produjo la línea larga única, así que la objeción de los escapes se refiere a JSON. Pero el YAML plegado tiene su propio costo. El plegado corta las frases al final de las líneas. [Los saltos de línea dentro de una oración ocultan frases a la búsqueda por líneas](../agents/wrapped-lines-hide-phrases-from-search.md) explica por qué y lo mide. En la salida de PyYAML, que además escapa las comillas y los caracteres no ASCII, 15 de 32 términos dejaron páginas sin encontrar. En los bloques plegados de js-yaml, que no escapan nada, 9 términos dejaron páginas sin encontrar solo por el plegado. Al añadir dos palabras, el reajuste de líneas movió también las líneas siguientes: 25 líneas cambiadas en la mediana con PyYAML, y hasta 114. Si hace falta YAML, hay que encargarse de escribir el cuerpo como escalar de bloque literal.
 
 ## Qué medimos: un agente LLM con herramientas de búsqueda
 
