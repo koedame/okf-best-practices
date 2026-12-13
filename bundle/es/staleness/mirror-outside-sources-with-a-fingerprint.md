@@ -14,7 +14,7 @@ x-okfbp-source-sha256: "b581737d371c8fa937242c940dba7ad188ee1aa4dd35927826f538b1
 
 Cuando una página depende de algo que no se escribe en el propio proyecto, como un README, una licencia, una página de términos o una respuesta de API grabada, conviene añadir al bundle un espejo de esa fuente. Un espejo es una página que nombra la fuente y guarda su huella digital en el momento en que se leyó. Un checker compara en cada ejecución la huella guardada con la fuente. Si difieren, la razón la tiene la fuente y el espejo está desactualizado: se regenera el espejo, nunca se edita, y las páginas que dependen de él vuelven a revisión. Lo medimos cambiando cada fuente que vigilan nuestros espejos: el checker señaló cada cambio en el espejo, y nada cuando la misma página no se declaraba espejo.
 
-## Qué pasó
+## Qué ocurrió
 
 Mantenemos 25 bundles. Tres de ellos contienen espejos de fuentes externas, 22 en total: 8 en un bundle y 7 en cada uno de los otros dos. Todas las fuentes son archivos: un README, una licencia, unos términos de uso, una guía de contribución, guías de usuario, respuestas de API grabadas que se usan como datos de prueba y copias guardadas de páginas de términos descargadas de la web. Un espejo es una página de `type: External Reference`.
 
@@ -97,7 +97,7 @@ Conviene conservar texto de la fuente, y no solo su huella digital, cuando:
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `measured`. Copiamos cada uno de los tres bundles, junto con los archivos que vigilan sus espejos, en un directorio desechable, pusimos al día allí todos los espejos y después rompimos las entradas de fuente de una en una: 42 entradas en 22 espejos.
+Nivel de evidencia: `measured`. Copiamos cada uno de los tres bundles, junto con los archivos que vigilan sus espejos, en un directorio temporal, pusimos al día allí todos los espejos y después rompimos las entradas de fuente de una en una: 42 entradas en 22 espejos.
 
 | Cambio en la fuente | Espejo señalado | La misma página declarada como página corriente |
 |---|---|---|

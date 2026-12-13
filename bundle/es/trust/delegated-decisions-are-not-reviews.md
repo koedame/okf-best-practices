@@ -14,7 +14,7 @@ x-okfbp-source-sha256: "4112c4f89eea7ce13df66ef78125e293ed05dc57c9d2447fb06545df
 
 A veces el dueño dice «decide tú» y un agente resuelve una pregunta abierta. Esa decisión no es la del dueño ni la revisión de nadie. Conviene darle un registro propio que diga quién la dejó, quién decidió y cuándo. Si ninguna persona la dejó, la decisión no se registra.
 
-## Qué pasó
+## Qué ocurrió
 
 En nuestros bundles las preguntas abiertas son páginas. Al principio, una pregunta quedaba decidida cuando alguien ponía a mano su `status` en stable. Nada registraba quién decidió, cuándo, ni si una persona se lo había pedido a un agente. Quien leía no podía distinguir una pregunta que respondió el dueño de otra que respondió un agente por él.
 
@@ -57,7 +57,7 @@ Ese recuento no demuestra que el comando rechazara nada en el uso real. No guard
 
 Hay dos partes medidas, y no llegan a la afirmación del título, así que la página sigue en `experienced`.
 
-- **El comando mantiene separados los registros.** En proyectos desechables, dimos al comando la decisión de un agente de 3 formas que debía rechazar: sin `delegated-by`, con `delegated-by: "human:"` y sin id, y con un actor `team:`. Rechazó las 3 y no escribió nada. Aceptó una delegación correcta. La herramienta la contó como delegada, no como revisada por una persona, y el script de escaneo oficial siguió calificando la página como sin verificar. Cada caso se ejecutó una vez.
+- **El comando mantiene separados los registros.** En proyectos temporales, dimos al comando la decisión de un agente de 3 formas que debía rechazar: sin `delegated-by`, con `delegated-by: "human:"` y sin id, y con un actor `team:`. Rechazó las 3 y no escribió nada. Aceptó una delegación correcta. La herramienta la contó como delegada, no como revisada por una persona, y el script de escaneo oficial siguió calificando la página como sin verificar. Cada caso se ejecutó una vez.
 - **Los lectores sin el registro no adivinaron.** Dimos a un agente LLM 6 preguntas resueltas, 3 por el dueño y 3 por un agente, y le preguntamos quién decidió y si una persona lo aprobó. Con el registro, nombró a quien decidió en 18 de 18 respuestas. Con solo `status: stable` y una línea «Decision:», respondió «desconocido» a las 36 preguntas. Nunca afirmó que decidiera el dueño ni que lo aprobara una persona. Esperábamos que los lectores sobreinterpretaran una decisión sin más datos, y fijamos un umbral para eso antes de las ejecuciones. No lo hicieron, así que no podemos decir que el registro evite una confusión. Sí da al lector una respuesta que la página de otro modo no tiene. Fueron 3 ejecuciones por forma, con un solo modelo.
 
 Las cifras de otros equipos pueden ser distintas.

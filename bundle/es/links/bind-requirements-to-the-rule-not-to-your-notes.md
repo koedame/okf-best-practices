@@ -16,7 +16,7 @@ Algunos requisitos existen por una norma que no se escribe en el propio proyecto
 
 Esta página es `measured`. Construimos las dos formas en un bundle de prueba pequeño, cambiamos la norma y otras cuatro cosas, y contamos las advertencias. Las cifras están en «Cómo lo sabemos».
 
-## Qué pasó
+## Qué ocurrió
 
 Uno de nuestros bundles tiene cuatro páginas que representan normas externas y condicionan requisitos: una ley y los términos de tres proveedores. Un requisito que una norma condiciona enlaza a la página de esa norma. La página da los números de cláusula y un resumen, y un campo de cada página indica quién puede cambiar la norma.
 

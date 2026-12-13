@@ -14,7 +14,7 @@ x-okfbp-source-sha256: "8b73f1939e70b545094c6ce3bc062aa1d41736718a2a84ef98cece08
 
 Una línea `human:alex` en `verified` dice que alguien registró una revisión con ese nombre. No dice que Alex hiciera la revisión. Cualquier cosa que pueda ejecutar el comando puede escribirla, y una herramienta que la lea como prueba se equivocará. Conviene avisar desde el principio a quien lea el bundle de que el nivel es una afirmación.
 
-## Qué pasó
+## Qué ocurrió
 
 Leímos cómo registra una revisión nuestra herramienta. El comando recibe el nombre de quien revisó y comprueba solo su forma: `human:<id>`, `team:<id>`, `process:<id>` o `<tool>/<version>`. No comprueba que un nombre `human:` pertenezca a una persona, ni quién ejecutó el comando. La propia guía de la herramienta dice que la revisión es autodeclarada por defecto y que eso basta mientras la práctica no esté en marcha.
 
@@ -47,7 +47,7 @@ En un equipo pequeño cuyos miembros hablan entre sí, conviene dejar la comprob
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `measured`. Ejecutamos el comando de revisión una vez con cada uno de 8 nombres, cada vez en un proyecto desechable nuevo en el que todos los commits venían del correo de un agente. Se aceptaron los 5 nombres con la forma `human:`, incluidos `human:ai-agent` y `human:12345`. El script de escaneo oficial calificó cada una de esas páginas como revisada por una persona, y el checker con la configuración por defecto no notificó ninguna. Se rechazaron los 3 nombres mal formados: `human:` sin id, un nombre sin prefijo y un nombre con un espacio. Se aceptó un nombre `team:`, y la página se quedó en «confirmado por una máquina».
+Nivel de evidencia: `measured`. Ejecutamos el comando de revisión una vez con cada uno de 8 nombres, cada vez en un proyecto temporal nuevo en el que todos los commits venían del correo de un agente. Se aceptaron los 5 nombres con la forma `human:`, incluidos `human:ai-agent` y `human:12345`. El script de escaneo oficial calificó cada una de esas páginas como revisada por una persona, y el checker con la configuración por defecto no notificó ninguna. Se rechazaron los 3 nombres mal formados: `human:` sin id, un nombre sin prefijo y un nombre con un espacio. Se aceptó un nombre `team:`, y la página se quedó en «confirmado por una máquina».
 
 Después activamos `verify-author: error` con una lista de correos para una persona. El checker notificó las 5 revisiones registradas en los commits del agente. Cuando el agente puso el correo de la persona en su propio commit, el checker no notificó nada y la página siguió revisada por una persona. Es una ejecución por caso en un proyecto sintético. No probamos las revisiones firmadas.
 
