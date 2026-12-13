@@ -7,7 +7,7 @@ x-okfbp-nav-title: "첫 번들"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/your-first-bundle.md
-x-okfbp-source-sha256: "db0aa59cc8b5d434d824d69aa15148d70b0f383e40a1fc18e51ec51a415e8d24"
+x-okfbp-source-sha256: "692b7cf91dcee63d7d345e28c119cf6839bc7ce3f41641136525edb0b7f68fcf"
 ---
 
 # 첫 번들은 디렉터리 하나, 루트 인덱스, 첫날부터 지킬 다섯 가지 규칙으로 시작합니다
@@ -89,7 +89,7 @@ description: The accounts, shadowing sessions and reading a new support engineer
 2. **타입 어휘를 작은 표로 정합니다**. 타입을 등록하는 중앙 목록이 없으므로(OKF v0.3 §4.1) 직접 정해야 합니다. 표와 검사 도구는 같은 변경에서 바꾸세요. 템플릿에서 복사한 페이지에는 템플릿의 타입이 그대로 남을 수 있으므로 그것도 검사하세요. [타입 어휘를 정하기](../frontmatter/fix-the-type-vocabulary.md)와 [템플릿의 type이 그대로 남은 경우](../frontmatter/template-type-left-behind.md)를 참고하세요.
 3. **모든 개념에 인덱스로 닿을 수 있게 하고, 검사가 빠진 줄을 출력하게 합니다**. [모든 개념이 인덱스에서 닿도록 하기](../index-and-log/every-concept-reachable-from-an-index.md)를 참고하세요.
 4. **확장 접두사를 지금 정합니다**. 명세는 `x-<producer>-<name>` 형식을 권장합니다(OKF v0.3 §4.1). 접두사를 쓰기 시작한 지 이틀 만에 바꾸었더니, 해당 번들의 파일 18개(페이지 17개와 로그), 다른 곳의 의사 결정 기록 두 개, 검사 도구와 그 테스트까지 고쳐야 했습니다. [접두사를 일찍 정하기](../extensions/choose-your-prefix-early.md)를 참고하세요.
-5. **규칙은 문장이 아니라 검사로 강제합니다**. 검사는 테스트에서, 그리고 변경을 병합하기 전에 돌리세요. 문장으로 적어 둔 규칙은 읽히지 않을 때가 있습니다. [문장이 아니라 검사로 강제하기](../checks/enforce-with-checks-not-prose.md)를 참고하세요.
+5. **규칙은 문장만이 아니라 검사로도 강제합니다**. 검사는 테스트에서, 그리고 변경을 병합하기 전에 돌리세요. 문장으로 적어 둔 규칙만으로는 다른 일을 하는 도중에 한 편집을 놓칩니다. [형식은 문서에 적은 규칙만이 아니라 검사로도 강제하기](../checks/enforce-with-checks-not-prose.md)를 참고하세요.
 
 이 규칙들은 이미 있던 페이지를 마이그레이션하면서 도입한 것입니다. 코드도 테스트도 없이 시작한 한 프로젝트 번들은 다르게 했습니다. 검사를 완화하는 모드로 시작했다가, 약 22시간 뒤 코드와 테스트 결과가 연결되고 검사가 경고를 하나도 보고하지 않게 되었을 때 모든 규칙을 켰습니다. 새 번들은 처음에는 일부 규칙이 검사할 대상 자체가 별로 없습니다. [아무것도 없이 시작하는 번들은 초안으로 표시하고, 코드와 테스트가 생기면 모든 검사를 켭니다](starting-from-nothing.md)를 참고하세요.
 

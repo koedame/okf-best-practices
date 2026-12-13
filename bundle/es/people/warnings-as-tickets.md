@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Advertencias como incidencias"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/warnings-as-tickets.md
-x-okfbp-source-sha256: "f1fba68fb5ff8a7abaa0a3b4740106fee6ec87229285bee24179ecd4821b03cd"
+x-okfbp-source-sha256: "8e12c772953fcbdd5b419ea552c92e7d122bba903694f3cad6189b6fe61db106"
 ---
 
 # Las advertencias que se registran automáticamente como incidencias llegan en el momento equivocado
@@ -72,7 +72,7 @@ Si un proceso convierte los hallazgos del checker en incidencias, conviene decid
 
 ## Qué cuesta y cuándo no registrar nada
 
-- **Las advertencias esperan más.** Un problema real puede quedar hasta una semana sin atender, o más mientras el proyecto siga activo. Para las advertencias que anticipan una rotura, una semana es demasiado tiempo; conviene convertirlas en una comprobación que falle (véase [hacer cumplir con comprobaciones, no con prosa](../checks/enforce-with-checks-not-prose.md)).
+- **Las advertencias esperan más.** Un problema real puede quedar hasta una semana sin atender, o más mientras el proyecto siga activo. Para las advertencias que anticipan una rotura, una semana es demasiado tiempo; conviene convertirlas en una comprobación que falle (véase [hacer cumplir con una comprobación, no solo con prosa](../checks/enforce-with-checks-not-prose.md)).
 - **El indicador puede olvidarse.** Un proyecto que se quede con el indicador activo no registra nada. Quien lo active debería encargarse de quitarlo.
 - **Las reglas de actividad son aproximadas.** Los treinta minutos y los siete días fueron elecciones nuestras. El recuento anterior respalda una suspensión tras commits recientes, pero no probamos otros márgenes y todavía no hemos medido las reglas en funcionamiento: desde que se añadieron solo se ha registrado una incidencia de advertencias.
 

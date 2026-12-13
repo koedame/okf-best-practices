@@ -71,3 +71,10 @@ The repository that holds the code also needs a rule about when full runs happen
 ## How we know
 
 This is `experienced`. The three mistakes were found while the import was new, and each was noticed in the output, not counted by a script. The rules came afterwards, and the rule that counts the worst result came about a week after the others. We read the code to confirm that results are counted once per test, by the worst result found. We have not counted how many "old results" findings the rules raise in a week, or how many wrong passes they would have let through. The numbers 3 and 0 to 42 come from the project's own records and were not measured again.
+
+We did count two things once, across about a dozen of our projects that keep test results.
+
+- **Old passes at one moment.** In eleven projects the results had been taken at the latest commit, so no pass was old. In our busiest project, the last full run was about 100 commits behind. Those commits had changed about 1,500 files and reached all of the roughly 120 designs that had passed. A rule that keeps a pass forever would have shown all of them as verified.
+- **Tests a loose match could tie to the wrong file.** Of about 37,000 distinct tests in the result files, 9% share their name with a test in another file. In 0.2% the name is part of another test's name. About 10% sit in a file whose name is also used in another directory. So the first and third mistakes above could each reach about one test in ten, and the second far fewer. Most of the shared names come from one project.
+
+These counts show how often the rules have something to stop, at one moment. They are not a count of wrong passes stopped over time, so this page stays `experienced`.

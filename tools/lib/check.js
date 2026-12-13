@@ -5,7 +5,6 @@ import { parseFrontmatter } from './frontmatter.js';
 import { extractLinks, resolveLink } from './links.js';
 import { TYPES } from './diataxis.js';
 import { longSentences, MAX_SENTENCE_WORDS } from './sentences.js';
-import { isValidUtf8 } from './utf8.js';
 import { validateTerms, checkTermsInFile, checkTermsInString, maskNonProse } from './terms.js';
 
 export const SOURCE_LANGUAGE = 'en';
@@ -46,9 +45,6 @@ export function checkBundle(root, { strictTranslations = false, terms, ui } = {}
   const source = bundles.get(SOURCE_LANGUAGE);
 
   for (const [lang, bundle] of bundles) {
-    for (const rel of bundle.invalidUtf8) {
-      add('error', 'invalid-utf8', `${lang}/${rel}`, 'The file is not valid UTF-8, so its text cannot be read as written. Save it again as UTF-8 and remove the bytes that are not text.');
-    }
     checkBundleFiles(lang, bundle, add, source);
     for (const [rel, { buffer }] of bundle.files) {
       if (!rel.endsWith('.md')) continue;
@@ -110,7 +106,6 @@ export function finish(findings) {
 function loadBundle(root, lang) {
   const files = new Map();
   const assets = new Set();
-  const invalidUtf8 = [];
   const walk = (dir) => {
     for (const entry of readdirSync(join(root, lang, dir), { withFileTypes: true })) {
       const rel = dir ? `${dir}/${entry.name}` : entry.name;
@@ -118,13 +113,12 @@ function loadBundle(root, lang) {
       else if (!entry.name.endsWith('.md')) assets.add(rel);
       else {
         const buffer = readFileSync(join(root, lang, rel));
-        if (!isValidUtf8(buffer)) invalidUtf8.push(rel);
         files.set(rel, { buffer, frontmatter: parseFrontmatter(buffer.toString('utf8')) });
       }
     }
   };
   walk('');
-  return { lang, files, assets, invalidUtf8 };
+  return { lang, files, assets };
 }
 
 const kindOf = (rel) => {

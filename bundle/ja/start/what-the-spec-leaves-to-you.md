@@ -6,7 +6,7 @@ tags: [specification, conformance, conventions]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-the-spec-leaves-to-you.md
-x-okfbp-source-sha256: "b2477de03f5bf2a6c40f627a51aad455458fbc4e4072d3554bb13c04e218595f"
+x-okfbp-source-sha256: "7ae82d8371cf5226ffd3dfe4e765623963091fa768eb7a19b7001f862aaf09b4"
 ---
 
 # 適合の条件は 2 つで、規約は自分で足す
@@ -45,7 +45,7 @@ x-okfbp-source-sha256: "b2477de03f5bf2a6c40f627a51aad455458fbc4e4072d3554bb13c04
 | 誰を人のレビュアーとみなすか | `human:` は、人が書いた、または確認した内容に使わなければならない（OKF v0.3 §7）。信頼レベルは参考にする目安で、アクセス制御ではない（OKF v0.3 §5.3） | [`team:` は人ではない](../trust/team-is-not-human.md)、[人による確認が意味するもの](../people/what-human-confirmation-means.md) |
 | どの `.md` ファイルをバンドルの外に置くか | `type` のないファイルは読み飛ばされ、適合に影響しない（OKF v0.3 §3.2） | [ほかのツールが固有の形式で読むファイルは、バンドルの外に置く](../adopt/decide-what-stays-outside.md)、[frontmatter を付けられない Markdown は、理由つきの除外表に置く](../adopt/exclusions-need-reasons.md) |
 | どの信頼フィールドを埋めるか | §5 はすべて任意 | [信頼フィールドは効く場所に書く](../trust/trust-fields-where-they-pay.md) |
-| 独自のルールをどう守らせるか | 仕様は、適合のほかに守らせる仕組みを定めていない | [文章でなくチェックで強制する](../checks/enforce-with-checks-not-prose.md) |
+| 独自のルールをどう守らせるか | 仕様は、適合のほかに守らせる仕組みを定めていない | [形式は、文章のルールだけでなくチェックでも守らせる](../checks/enforce-with-checks-not-prose.md) |
 
 ## 適合したバンドルでも、使いにくいことはある
 

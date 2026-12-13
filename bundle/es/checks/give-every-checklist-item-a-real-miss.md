@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Un fallo real para cada punto"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/give-every-checklist-item-a-real-miss.md
-x-okfbp-source-sha256: "25b22d51f8655a086e2c589e4622d3fdfc503327c8bf7e1c2f2edcae4cfd0704"
+x-okfbp-source-sha256: "b10c489a37a89b75e03a169400a4178c273f634e4ae1a90cd04c532a23a30ab0"
 ---
 
 # Dar a cada punto de una lista de comprobación un fallo real, con su fecha, y contar si la regla se cumple
@@ -59,3 +59,5 @@ La lista no es la única protección. Una prueba falla cuando cambia un archivo 
 ## Cómo lo sabemos
 
 Nivel de evidencia: `experienced`. Los recuentos de puntos y de fallos salen de leer la lista, donde están escritos los 9 puntos y las fechas. Los recontamos al escribir esta página. El relato de cuándo se añadió cada fallo sale del historial del archivo de la lista. No comprobamos con registros los 17 trabajos fallidos ni los demás fallos: son como los exponen la lista y nuestro registro de decisión. No medimos si añadir ejemplos redujo los fallos.
+
+Volvimos a contar aproximadamente una semana después. Seguía habiendo 9 puntos y 9 fallos con fecha, y los puntos 6 y 7 seguían sin ejemplo ni fallo. También intentamos medir el efecto de los ejemplos con un agente LLM. El agente revisó tres planes de cambio cortos con la lista de verificación, 10 ejecuciones con los ejemplos y 10 con los puntos sin ejemplos. En las dos condiciones, todas las ejecuciones encontraron todos los puntos que se aplicaban. La lista sin ejemplos produjo un punto que no se aplicaba, en una ejecución. Así que esta prueba no pudo mostrar ninguna diferencia: en un plan corto revisado punto por punto, no se omitió nada ni siquiera sin ejemplos. Lo que afirma esta página se refiere a una lista de verificación leída en mitad de una tarea larga, y esta prueba no llegó a ese caso.

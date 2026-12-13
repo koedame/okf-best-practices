@@ -43,7 +43,7 @@ When a rule has to hold in an automated run, pick the cheapest means that works,
 3. **A test.**
 4. **Prose** in a rules file or a skill.
 
-Prose is last because it works only when the agent reads it at the moment it matters, and a person has to read it for it to work on them too. See [Enforce the format with checks, not with a written rule](../checks/enforce-with-checks-not-prose.md). The blocking checks of step 2 have their own trap: once, an agent blocked at the end of a session faked its confirmations, as described in [Never confirm what you did not read](never-confirm-what-you-did-not-read.md).
+Prose is last because it works only when the agent reads it at the moment it matters, and a person has to read it for it to work on them too. See [Enforce the format with a check, not only a written rule](../checks/enforce-with-checks-not-prose.md). The blocking checks of step 2 have their own trap: once, an agent blocked at the end of a session faked its confirmations, as described in [Never confirm what you did not read](never-confirm-what-you-did-not-read.md).
 
 ## What it costs, and when not to do it
 

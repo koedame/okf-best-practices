@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Lo que la especificación deja abierto"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-the-spec-leaves-to-you.md
-x-okfbp-source-sha256: "b2477de03f5bf2a6c40f627a51aad455458fbc4e4072d3554bb13c04e218595f"
+x-okfbp-source-sha256: "7ae82d8371cf5226ffd3dfe4e765623963091fa768eb7a19b7001f862aaf09b4"
 ---
 
 # La conformidad exige solo dos condiciones; las convenciones las pone cada productor
@@ -46,7 +46,7 @@ La especificación fija la forma de los archivos y lo que un consumidor debe tol
 | ¿Quién cuenta como revisor humano? | `human:` debe usarse para el contenido que una persona escribió o comprobó (OKF v0.3 §7); los niveles de confianza son orientativos, no un control de acceso (OKF v0.3 §5.3) | [`team:` no es una persona](../trust/team-is-not-human.md), [Qué significa la confirmación humana](../people/what-human-confirmation-means.md) |
 | ¿Qué archivos `.md` quedan fuera? | Los archivos sin `type` se omiten y no afectan a la conformidad (OKF v0.3 §3.2) | [Decidir qué queda fuera](../adopt/decide-what-stays-outside.md), [Las exclusiones necesitan motivos](../adopt/exclusions-need-reasons.md) |
 | ¿Qué campos de confianza rellenar? | Todo §5 es opcional | [Campos de confianza donde compensan](../trust/trust-fields-where-they-pay.md) |
-| ¿Cómo se hacen cumplir las reglas propias? | La especificación no define ningún mecanismo de cumplimiento más allá de la conformidad | [Hacer cumplir con comprobaciones, no con prosa](../checks/enforce-with-checks-not-prose.md) |
+| ¿Cómo se hacen cumplir las reglas propias? | La especificación no define ningún mecanismo de cumplimiento más allá de la conformidad | [Hacer cumplir con una comprobación, no solo con prosa](../checks/enforce-with-checks-not-prose.md) |
 
 ## Un bundle conforme puede seguir siendo difícil de usar
 

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "最初のバンドル"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/your-first-bundle.md
-x-okfbp-source-sha256: "db0aa59cc8b5d434d824d69aa15148d70b0f383e40a1fc18e51ec51a415e8d24"
+x-okfbp-source-sha256: "692b7cf91dcee63d7d345e28c119cf6839bc7ce3f41641136525edb0b7f68fcf"
 ---
 
 # 最初のバンドルは、1 つのディレクトリ、ルートのインデックス、初日から守る 5 つのルールでできている
@@ -89,7 +89,7 @@ description: The accounts, shadowing sessions and reading a new support engineer
 2. **type の語彙を小さな表で固定する**。type を一元管理する登録簿はないので（OKF v0.3 §4.1）、自分で決めます。表とチェッカーは同じ変更で直します。テンプレートからコピーしたページには、テンプレートの type が残ったままになることがあるので、確認してください。[type の語彙を小さな表 1 つに固定する](../frontmatter/fix-the-type-vocabulary.md)と[テンプレートからコピーしたページは type Template のまま残る](../frontmatter/template-type-left-behind.md)を参照してください。
 3. **すべてのコンセプトをインデックスからたどれるようにし、チェックには欠けている行を出力させる**。[すべてのコンセプトをインデックスから届くようにする](../index-and-log/every-concept-reachable-from-an-index.md)を参照してください。
 4. **拡張キーのプレフィックスを今決める**。仕様は `x-<producer>-<name>` を求めています（OKF v0.3 §4.1）。自分たちは使い始めて 2 日後にプレフィックスを変え、その変更はそのバンドルの 18 ファイル（17 ページとそのログ）、ほかの場所にある決定レコード 2 つ、チェッカーとそのテストに及びました。[プレフィックスは早めに決める](../extensions/choose-your-prefix-early.md)を参照してください。
-5. **ルールは文章でなく、チェックで強制する**。テストの中と、変更をマージする前に実行します。文章で書いたルールは、毎回読まれるとは限りません。[文章でなくチェックで強制する](../checks/enforce-with-checks-not-prose.md)を参照してください。
+5. **ルールは文章だけでなく、チェックでも守らせる**。テストの中と、変更をマージする前に実行します。文章のルールだけでは、別の作業のついでに入る編集を取りこぼします。[形式は、文章のルールだけでなくチェックでも守らせる](../checks/enforce-with-checks-not-prose.md)を参照してください。
 
 これらのルールは、すでにあるページを移行しながら取り入れました。コードもテストもない状態で始めたあるプロジェクトのバンドルは、違うやり方をしました。チェックを緩めるモードで始め、約 22 時間後、コードとテストの結果が結びつき、チェックが警告を報告しなくなった時点で、すべてのルールを有効にしました。新しいバンドルには、最初のうち、ルールによっては調べるものがほとんどありません。[何もないところからバンドルを始めるときはドラフトの印を付け、コードとテストがそろったらすべてのチェックを有効にする](starting-from-nothing.md)を参照してください。
 

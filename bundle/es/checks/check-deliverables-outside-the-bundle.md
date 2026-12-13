@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Comprobar entregables fuera del bundle"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/check-deliverables-outside-the-bundle.md
-x-okfbp-source-sha256: "02695a75600bc957275af0252ca8baa8eebd6c7ef7fcd3e66e071d0a04b94e1a"
+x-okfbp-source-sha256: "4553d73837d97a099e0d001a6308044fc6de1aa8e70c1fb18dd5d32f9a6c1c57"
 ---
 
 # Leer también los entregables fuera del bundle y decir lo que no se pudo leer
@@ -63,4 +63,6 @@ La regla de fondo es la de [Cuando un checker no puede ejecutarse, la respuesta 
 
 Esto es `reasoned`. Lo añadimos en dos pasos y escribimos pruebas para cada uno: 28 para la comprobación del texto y 33 para la comprobación de cifras, incluidos los casos que impiden que 100 % y 0 pasen por redondeo.
 
-No lo hemos visto usado. Ninguna de las páginas de nuestros bundles declara un público o una lista de cifras, así que ningún entregable se ha comprobado de este modo. No sabemos cuántos errores encontraría, si la regla de redondeo ayuda a los clientes a leer bien las cifras, ni cuánto esfuerzo llevan las declaraciones.
+No lo hemos visto usado. Revisamos unos 25 bundles de proyecto, y ninguna de sus páginas declara un público o una lista de cifras. Por eso ningún entregable real se ha comprobado de este modo. No sabemos cuántos errores encontraría, si la regla de redondeo ayuda a los clientes a leer bien las cifras, ni cuánto esfuerzo llevan las declaraciones.
+
+También lo ejecutamos una vez sobre un bundle pequeño inventado. Pusimos los mismos cinco errores en un informe guardado en ocho formatos: un ID que el bundle no tiene, un ID retirado, un ID interno en un informe para clientes, una cifra equivocada y 99,96 escrito como 100 %. En los seis formatos legibles, el checker informó de los 30 errores. Con los mismos archivos presentes pero sin declaración, no informó de ninguno. El PDF se marcó como no leído. Lo mismo ocurrió con la hoja de cálculo, porque a la máquina le faltaba la biblioteca que abre hojas de cálculo. Ninguno de los dos pareció un resultado correcto. Esto demuestra que el checker funciona tal como se construyó. No demuestra con qué frecuencia fallan los entregables reales, así que la página sigue en `reasoned`.

@@ -6,7 +6,7 @@ tags: [specification, conformance, conventions]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-the-spec-leaves-to-you.md
-x-okfbp-source-sha256: "b2477de03f5bf2a6c40f627a51aad455458fbc4e4072d3554bb13c04e218595f"
+x-okfbp-source-sha256: "7ae82d8371cf5226ffd3dfe4e765623963091fa768eb7a19b7001f862aaf09b4"
 ---
 
 # 符合性只有两个条件，约定由你来补充
@@ -45,7 +45,7 @@ x-okfbp-source-sha256: "b2477de03f5bf2a6c40f627a51aad455458fbc4e4072d3554bb13c04
 | 谁算人工评审者？ | 由人编写或检查的内容必须用 `human:` (OKF v0.3 §7)；信任层级只是参考，不是访问控制 (OKF v0.3 §5.3) | [`team:` 不是人](../trust/team-is-not-human.md)、[人工确认意味着什么](../people/what-human-confirmation-means.md) |
 | 哪些 `.md` 文件放在 bundle 之外？ | 没有 `type` 的文件会被跳过，不影响符合性 (OKF v0.3 §3.2) | [决定哪些留在外面](../adopt/decide-what-stays-outside.md)、[排除要有理由](../adopt/exclusions-need-reasons.md) |
 | 填哪些信任字段？ | §5 的内容全部可选 | [在值得的地方填写信任字段](../trust/trust-fields-where-they-pay.md) |
-| 自己的规则如何强制执行？ | 除符合性之外，规范没有定义任何强制手段 | [用检查来强制执行，而不是靠文字规定](../checks/enforce-with-checks-not-prose.md) |
+| 自己的规则如何强制执行？ | 除符合性之外，规范没有定义任何强制手段 | [用检查工具约束格式，不只靠书面规则](../checks/enforce-with-checks-not-prose.md) |
 
 ## 符合规范的 bundle 仍然可能不好用
 

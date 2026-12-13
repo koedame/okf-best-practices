@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Un resultado tiene commit y archivos"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/a-pass-only-counts-for-the-commit-and-files-it-ran.md
-x-okfbp-source-sha256: "46ee787ed6be40c2892ae797ff8c7f81a8101f0449c59943e7ce60adaa941103"
+x-okfbp-source-sha256: "45338895295c05e3a480c78eb29e95412296fda6fa12549f9785c4c937af23f2"
 ---
 
 # Un resultado superado cuenta solo para el commit en el que se ejecutó y los archivos a los que apunta su diseño
@@ -73,3 +73,10 @@ El repositorio que contiene el código también necesita una regla sobre cuándo
 ## Cómo lo sabemos
 
 Nivel de evidencia: `experienced`. Los tres errores se encontraron cuando la importación era nueva, y cada uno se advirtió en la salida, no lo contó un script. Las reglas llegaron después, y la que cuenta el peor resultado llegó aproximadamente una semana después de las demás. Leímos el código para confirmar que los resultados se cuentan una vez por prueba, por el peor resultado encontrado. No hemos contado cuántos hallazgos de «resultados antiguos» emiten las reglas en una semana, ni cuántos resultados superados erróneos habrían dejado pasar. Las cifras 3 y de 0 a 42 proceden de los propios registros del proyecto y no se volvieron a medir.
+
+Sí contamos dos cosas una vez, en aproximadamente una docena de nuestros proyectos que guardan resultados de pruebas.
+
+- **Resultados superados antiguos en un momento dado.** En once proyectos, los resultados se habían tomado en el último commit, así que ninguno era antiguo. En nuestro proyecto con más actividad, la última ejecución completa estaba unos 100 commits por detrás. Esos commits habían cambiado unos 1500 archivos y alcanzaban a todos los diseños que habían pasado, unos 120. Una regla que conservara para siempre un resultado superado los habría mostrado todos como verificados.
+- **Pruebas que una coincidencia laxa podría atar al archivo equivocado.** De unas 37 000 pruebas distintas en los archivos de resultados, el 9 % comparte nombre con una prueba de otro archivo. En el 0,2 %, el nombre forma parte del nombre de otra prueba. Alrededor del 10 % está en un archivo cuyo nombre también se usa en otro directorio. Así que el primer y el tercer error de arriba podrían alcanzar cada uno a una de cada diez pruebas, y el segundo a muchas menos. La mayoría de los nombres compartidos proceden de un solo proyecto.
+
+Estos recuentos muestran con qué frecuencia las reglas tienen algo que detener, en un momento dado. No cuentan los resultados superados erróneos detenidos a lo largo del tiempo, así que esta página sigue en `experienced`.

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Un primer bundle"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/your-first-bundle.md
-x-okfbp-source-sha256: "db0aa59cc8b5d434d824d69aa15148d70b0f383e40a1fc18e51ec51a415e8d24"
+x-okfbp-source-sha256: "692b7cf91dcee63d7d345e28c119cf6839bc7ce3f41641136525edb0b7f68fcf"
 ---
 
 # Un primer bundle es un directorio, un índice en la raíz y cinco reglas desde el primer día
@@ -89,7 +89,7 @@ Se ejecuta el validador que se publica en el repositorio de la especificación y
 2. **Fijar el vocabulario de tipos en una tabla pequeña.** Los tipos no se registran de forma central (OKF v0.3 §4.1), así que los decide cada productor. La tabla y el checker se cambian en el mismo cambio. Las páginas copiadas de una plantilla pueden quedarse con el tipo de la plantilla, así que también hay que comprobarlo. Véase [Fijar el vocabulario de tipos](../frontmatter/fix-the-type-vocabulary.md) y [El tipo de la plantilla que se queda atrás](../frontmatter/template-type-left-behind.md).
 3. **Todo concepto es accesible desde un índice, y la comprobación imprime la línea que falta.** Véase [Todo concepto accesible desde un índice](../index-and-log/every-concept-reachable-from-an-index.md).
 4. **Elegir ya el prefijo de extensión.** La especificación pide `x-<producer>-<name>` (OKF v0.3 §4.1). Cambiamos el nuestro dos días después de usarlo por primera vez, y el cambio afectó a 18 archivos de ese bundle (17 páginas y su registro de cambios), a dos registros de decisión de otro lugar y al checker y su prueba. Véase [Elegir el prefijo pronto](../extensions/choose-your-prefix-early.md).
-5. **Hacer cumplir las reglas con una comprobación, no con una regla escrita.** Se ejecuta en las pruebas y antes de que los cambios se fusionen. Una regla escrita no se lee cada vez. Véase [Hacer cumplir con comprobaciones, no con prosa](../checks/enforce-with-checks-not-prose.md).
+5. **Hacer cumplir las reglas con una comprobación, no solo con una regla escrita.** Se ejecuta en las pruebas y antes de que los cambios se fusionen. Una regla escrita sola no detecta las ediciones hechas mientras se trabaja en otra cosa. Véase [Hacer cumplir con una comprobación, no solo con prosa](../checks/enforce-with-checks-not-prose.md).
 
 Adoptamos estas reglas mientras migrábamos páginas que ya existían. Un bundle de proyecto que empezó sin código y sin pruebas lo hizo de otra manera: empezó en un modo que relajaba sus comprobaciones y activó todas las reglas unas 22 horas después, en cuanto estuvieron vinculados su código y los resultados de sus pruebas y las comprobaciones no informaban de ninguna advertencia. Al principio, un bundle nuevo tiene poco que comprobar para algunas reglas; véase [Empezar un bundle desde cero como borrador marcado y activar todas las comprobaciones cuando lleguen el código y las pruebas](starting-from-nothing.md).
 

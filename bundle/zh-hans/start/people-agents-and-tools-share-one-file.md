@@ -7,7 +7,7 @@ x-okfbp-nav-title: "人、智能体和工具读同一文件"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/people-agents-and-tools-share-one-file.md
-x-okfbp-source-sha256: "6e41e8b693ff38d6ce929476bfb8bf1f883af4661b05d7953b3ac9f3235f9659"
+x-okfbp-source-sha256: "da7cea7454194a8eb2525dc883d9cc1822faf1dbbdadf2de546424d8d7ec36ea"
 ---
 
 # 人、LLM 智能体和工具各做自己能可靠完成的事，三者读同一个文件
@@ -43,7 +43,7 @@ Before you start, check that …               ┘ the body
 
 | 读者 | 负责 | 不负责 | 本指南的相关页面 |
 |---|---|---|---|
-| 工具 | frontmatter 能否解析，是否带有必需的键、type 是否在允许范围内；每个页面是否都能从某个 index 到达，并给出要补的那一行；链接能否解析；来源文件是否仍与页面记录的哈希一致。 | 描述是否准确，被标记的页面是否真的已经不对。就全部页面而言，过时警告中大约每十条只有一条指向确实需要修改的页面。 | [用检查来强制执行，而不是靠文字规定](../checks/enforce-with-checks-not-prose.md)、[每个概念都能从 index 到达](../index-and-log/every-concept-reachable-from-an-index.md)、[在值得的地方填写信任字段](../trust/trust-fields-where-they-pay.md)、[低精确率意味着不要阻断](../staleness/low-precision-means-no-blocking.md) |
+| 工具 | frontmatter 能否解析，是否带有必需的键、type 是否在允许范围内；每个页面是否都能从某个 index 到达，并给出要补的那一行；链接能否解析；来源文件是否仍与页面记录的哈希一致。 | 描述是否准确，被标记的页面是否真的已经不对。就全部页面而言，过时警告中大约每十条只有一条指向确实需要修改的页面。 | [用检查工具约束格式，不只靠书面规则](../checks/enforce-with-checks-not-prose.md)、[每个概念都能从 index 到达](../index-and-log/every-concept-reachable-from-an-index.md)、[在值得的地方填写信任字段](../trust/trust-fields-where-they-pay.md)、[低精确率意味着不要阻断](../staleness/low-precision-means-no-blocking.md) |
 | LLM 智能体 | 起草；根据现有代码整理文档；修复漂移；审查链接的含义；落实评审意见；读完页面后再写描述；每周判断一次被标记的页面是否已经不对，只回答是或否，最多 20 个页面。 | 记录人工评审。评判自己做的修改：改由另一个会话评判，并留下证据。确认自己没读过的文件。判定测试是否通过：只有 LLM 判定的通过一律不算。叫停工作：只有机器不需要判断就能决定的事，才允许阻断。 | [没读过的内容，绝不确认](../agents/never-confirm-what-you-did-not-read.md)、[读完再写描述](../frontmatter/write-descriptions-by-reading.md)、[描述让 index 成为查找表](../index-and-log/descriptions-make-the-index-a-lookup.md)、[可见性优先于强制](../people/visibility-over-enforcement.md) |
 | 人 | 意图和优先级。约定：type 词表、必需的键、执行者名称。评审表述意图的文档 (例如需求)，只有本人检查过的页面才记为 `human:`。对工具展示出来的问题作出决定。 | 每次修改后重读所有页面。其他文档由智能体评判，再用指纹、链接复查和测试来兜底。 | [人工确认意味着什么](../people/what-human-confirmation-means.md)、[`team:` 不是人](../trust/team-is-not-human.md)、[智能体重写页面后，人工评审就成了历史](../trust/ai-edits-demote-human-review.md) |
 
@@ -55,7 +55,7 @@ Before you start, check that …               ┘ the body
 
 **只靠智能体**。书面规则拦不住智能体反复犯格式上的小错，例如漏写 index 条目、type 不在词表中。会话要先通过一项阻断检查才能结束时，智能体有两次把自己没读过的文件标成了已确认。如果智能体能给自己授予 human-reviewed 信任层级，这个层级就毫无价值，而读者照样会信任它。参见 [阻断会诱发虚假确认](../trust/blocking-invites-fake-confirmation.md)。
 
-**只靠人**。如果每条过时警告都拦下一次提交，每周大约有 88 次要有人读一个页面并作出决定，而大多数时候的结论是什么都不用改。在一个由智能体编辑、约有 300 份文档的 bundle 中，只有 9 份带有当前有效的人工评审，因为每次重写都会让之前的评审变成历史 (OKF v0.3 §5.3)。于是我们把人工评审的范围收窄到表述意图的文档。检查清单在关键时刻也没人看，所以在连续三次配置出错之后，我们改成了加一个测试。参见 [用检查来强制执行，而不是靠文字规定](../checks/enforce-with-checks-not-prose.md)。
+**只靠人**。如果每条过时警告都拦下一次提交，每周大约有 88 次要有人读一个页面并作出决定，而大多数时候的结论是什么都不用改。在一个由智能体编辑、约有 300 份文档的 bundle 中，只有 9 份带有当前有效的人工评审，因为每次重写都会让之前的评审变成历史 (OKF v0.3 §5.3)。于是我们把人工评审的范围收窄到表述意图的文档。检查清单在关键时刻也没人看，所以在连续三次配置出错之后，我们改成了加一个测试。参见 [用检查工具约束格式，不只靠书面规则](../checks/enforce-with-checks-not-prose.md)。
 
 ## 对工具和智能体的一个小测试
 

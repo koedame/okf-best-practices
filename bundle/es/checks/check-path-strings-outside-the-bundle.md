@@ -1,18 +1,20 @@
 ---
 type: Practice
 title: "Comprobar las cadenas de ruta fuera del bundle, y no solo los enlaces de las páginas"
-description: Los scripts, las reglas y los archivos de configuración apuntan a las páginas escribiendo su ruta como texto plano. Nuestro checker también busca esas cadenas, las comprueba contra los archivos que git rastrea y evita las falsas alarmas escribiendo los archivos de otros repositorios de otra forma. No medimos cuánto tarda.
+description: Los scripts, las reglas y los archivos de configuración apuntan a las páginas escribiendo su ruta como texto plano. Al renombrar 40 páginas en una copia, 59 de 112 referencias rotas eran cadenas de este tipo, que una comprobación solo de enlaces no ve. Nuestro checker las comprueba contra los archivos que git rastrea.
 tags: [checks, links, paths]
 x-okfbp-nav-title: "Cadenas de ruta fuera del bundle"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/check-path-strings-outside-the-bundle.md
-x-okfbp-source-sha256: "72e2a6af24197662d1a429e5ffe456ba046070434ea0377a2ad99579ff481474"
+x-okfbp-source-sha256: "4977ee06c48a6381714203c8772125dacc556d90fda36fcc9fd69e3a71a0fa63"
 ---
 
 # Comprobar las cadenas de ruta fuera del bundle, y no solo los enlaces de las páginas
 
 A una página no apuntan solo los enlaces de Markdown de otras páginas. Los scripts, las reglas de agentes, los archivos de configuración y los archivos de instrucciones nombran las páginas por su ruta, en texto plano. Una comprobación que lea únicamente los enlaces relativos dentro del bundle no ve nada de esto. Conviene añadir una segunda comprobación que encuentre las cadenas de ruta fuera del bundle y compruebe adónde apuntan.
+
+Esta página está medida. Renombramos páginas en una copia de nuestro repositorio y contamos qué referencias rotas vería una comprobación solo de enlaces, y reprodujimos la comprobación de rutas sobre instantáneas pasadas.
 
 ## Qué ocurrió
 
@@ -35,6 +37,27 @@ error broken-path-string
 
 (Salida inventada; la forma es la misma que la nuestra.)
 
+## Qué medimos
+
+**Renombrar páginas en una copia.** Tomamos una copia desechable del repositorio, elegimos al azar 40 de las unas 620 páginas escritas a mano y las renombramos todas a la vez. Después ejecutamos nuestro checker tres veces y obtuvimos los mismos hallazgos cada vez. Antes de renombrarlas, no informaba de nada.
+
+| Dónde estaba la referencia rota | Cantidad | La ve una comprobación solo de enlaces |
+|---|---|---|
+| Un enlace relativo en una página | 52 | sí |
+| Una cadena de ruta en un archivo fuera del bundle: una regla, un hook, un archivo de configuración, un script | 35 | no |
+| Una cadena de ruta en el texto de una página, no escrita como enlace | 24 | no |
+| Una ruta relativa en un valor de `superseded_by` | 1 | depende de la comprobación |
+
+Así que 59 de las 112 referencias rotas, el 53 %, eran cadenas de ruta. Cada página renombrada tenía al menos un enlace roto, porque todas figuran en un índice. Pero 16 de las 40 páginas, el 40 %, también se nombraban como texto plano en algún sitio, de 1 a 15 veces cada una. Para esas páginas, una comprobación solo de enlaces habría informado de algunas roturas y habría pasado por alto el resto.
+
+**Reproducir la comprobación de rutas sobre el pasado.** Copiamos las reglas de coincidencia de la comprobación de rutas en un script corto, confirmamos que da los mismos hallazgos que el checker en una instantánea y lo ejecutamos sobre nueve instantáneas semanales de antes de que existiera la comprobación. Todas las instantáneas tenían entre 4 y 12 cadenas de ruta rotas. Después de que entrara la comprobación, la cifra bajó a 0 en dos días y se quedó ahí. Las 14 cadenas rotas distintas eran de tres tipos:
+
+- 6 nombraban archivos que nunca existieron en este repositorio: frases sobre los archivos de otro repositorio y rutas de ejemplo.
+- 7 nombraban una página que todavía no existía. Siete archivos apuntaron a ella durante unas cuatro semanas antes de que se escribiera.
+- 1 era un script que siguió nombrando una página durante unas dos semanas después de que se borrara.
+
+Ninguna de las 14 era un enlace, así que una comprobación solo de enlaces no habría informado de ninguna.
+
 ## Qué hicimos con las falsas alarmas
 
 La primera ejecución encontró 6 lugares. Los corregimos en un commit, y leyendo el diff se ve qué eran. Cada corrección fue un cambio de redacción de una línea. Algunas cambiaron una frase que nombraba un archivo de un repositorio distinto, que el patrón leía como una ruta de este. Las demás sustituyeron por un marcador de posición una ruta de ejemplo que parecía real. En ese diff no encontramos ningún cambio que reparase un puntero a una página que no existía, aunque no comprobamos cómo contaba el mensaje del commit los hallazgos «reales».
@@ -52,4 +75,8 @@ Al renombrar un archivo, la comprobación enumera ahora las cadenas que hay que 
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. La comprobación se añadió en un commit y encontró 6 lugares en su primera ejecución. Leímos el diff de las correcciones y encontramos cambios de redacción. No volvimos a ejecutar la comprobación al escribir esta página, así que no tenemos una medición de su tiempo ni un recuento posterior de hallazgos. El resto sale de leer el código, la configuración y la regla que describe la convención.
+Nivel de evidencia: `measured`, en un repositorio. Renombramos 40 páginas elegidas al azar, aproximadamente una de cada dieciséis de las páginas escritas a mano, en una copia desechable, y ejecutamos el checker tres veces. 59 de las 112 referencias rotas, el 53 %, eran cadenas de ruta que una comprobación solo de enlaces no vería. También reprodujimos la comprobación de rutas, como un script que coincidía con el checker en una instantánea, sobre nueve instantáneas semanales de antes de que existiera la comprobación. Cada una contenía de 4 a 12 cadenas de ruta rotas.
+
+La proporción depende de cómo se haga referencia a las páginas. En nuestro repositorio, las reglas y los archivos de instrucciones nombran páginas por su ruta a menudo, y dos páginas de entrada tenían cada una más de diez menciones así. Un repositorio cuyos scripts nunca nombren una página verá menos. Nuestro checker también omite algunos lugares a propósito, como los datos de prueba y los registros de decisión. En el repositorio entero, unos 350 archivos rastreados nombran alguna de las 40 rutas antiguas, sobre todo en otros bundles que esta comprobación no lee. Esa cifra cuenta menciones en lugares fuera del alcance de la comprobación, no roturas.
+
+La primera ejecución de la comprobación encontró 6 lugares, y leímos el diff de las correcciones: cada una era un cambio de redacción de una línea. La reproducción muestra que al mismo tiempo existía una rotura real, el script que seguía nombrando una página borrada, y que se corrigió dos días después. No hemos medido cuánto tarda la comprobación, ni hemos contado cuántas veces una cadena de ruta rota confundió a un lector o a un agente.

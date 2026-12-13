@@ -5,7 +5,7 @@ description: Cómo conectar Claude Code, Codex, Gemini CLI, GitHub Copilot, Curs
 tags: [meta, agents, mcp, skills]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/use-with-agents.md
-x-okfbp-source-sha256: "4124a24ba29174cc9147734b6fb67b052029c4bfe0237c9e4404d430f6db59de"
+x-okfbp-source-sha256: "0d9a03d3efa0949017bc88ed3e456702b3160ac56ab9df74ee4a04cbfb5e572c"
 ---
 
 # Usar esta guía desde un agente
@@ -172,7 +172,7 @@ Por MCP, un cliente que admita la extensión skills enumera la skill con `skills
 
 Ni el endpoint MCP ni la skill comprueban tu bundle, y la guía no incluye ningún verificador para instalar. El endpoint solo lee, así que tus archivos no salen de tu máquina. La skill contiene las reglas y los comandos que se pueden probar, no un programa. Lo que un bundle debe cumplir (sus valores de `type`, sus claves obligatorias) cambia de un proyecto a otro, así que cada proyecto o equipo construye su propio verificador pequeño.
 
-El diseño y la especificación de ese verificador están en `references/checks.md` de la skill, en «Writing a checker of your own»: qué leer, la línea de salida, los códigos de salida y las pruebas. Como ejemplo que funciona, lee o copia y ajusta el directorio `tools/` del [repositorio de la guía](https://github.com/koedame/okf-best-practices). Está escrito en Node.js, atado a las reglas propias de esta guía, y no es una herramienta con soporte. Véase también [Hacer cumplir con comprobaciones, no con prosa](../checks/enforce-with-checks-not-prose.md).
+El diseño y la especificación de ese verificador están en `references/checks.md` de la skill, en «Writing a checker of your own»: qué leer, la línea de salida, los códigos de salida y las pruebas. Como ejemplo que funciona, lee o copia y ajusta el directorio `tools/` del [repositorio de la guía](https://github.com/koedame/okf-best-practices). Está escrito en Node.js, atado a las reglas propias de esta guía, y no es una herramienta con soporte. Véase también [Hacer cumplir con una comprobación, no solo con prosa](../checks/enforce-with-checks-not-prose.md).
 
 ## Leer el Markdown directamente
 

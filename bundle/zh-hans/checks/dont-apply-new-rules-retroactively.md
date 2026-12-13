@@ -6,7 +6,7 @@ tags: [checks, rules, migration]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/dont-apply-new-rules-retroactively.md
-x-okfbp-source-sha256: "6f8d256ba1c1f1e7ae99a0d11b066a3d3ffd0eaabf53af6ef1db2c8609c32a0b"
+x-okfbp-source-sha256: "c304aa0422667767f7bf924ec8a1c8296e6ffb03c019e9c25cd5c54626f75bea"
 ---
 
 # 新规则只用于新页面，不追溯已有页面
@@ -74,4 +74,4 @@ decisions/adopt-queue.md: "What we did not verify", item 1:
 
 证据等级：推论 (`reasoned`)。这是一项设计决定，依据是追溯适用需要的工作量。我们没有试过追溯的做法，也没有测量结果。
 
-下面这部分根据提交历史做过测量。规则加入时约有 210 条决策记录，没有一条带这一节，所以追溯适用的规则第一次运行就会让每一条都失败。一周后约有 220 条记录；其中 6 条带这一节（新增的 8 条中有 5 条，另有 1 条旧记录），全部通过了检查，而规则生效后写的 8 条记录中，有 3 条没有这一节，因而从未被检查。本页的核心主张是“让每个旧页面都失败的规则，会变成一项清理工程，或者被关掉”，这一点仍然属于推论。这一节本身以及它为什么值得写，见[写下你没有验证的内容](../people/write-down-what-you-did-not-verify.md)。在采用阶段用同样思路对待旧内容的做法，见[混合 bundle 也符合规范](../adopt/mixed-bundles-are-valid.md)。
+下面这部分根据提交历史做过测量。规则加入时约有 210 条决策记录，没有一条带这一节，所以追溯适用的规则第一次运行就会让每一条都失败。一周后约有 220 条记录；其中 6 条带这一节（新增的 8 条中有 5 条，另有 1 条旧记录），全部通过了检查，而规则生效后写的 8 条记录中，有 3 条没有这一节，因而从未被检查。我们还在使用同一个可追溯性工具的约 25 个项目 bundle 里，统计了每一次把某项发现关掉或降为提示信息的改动。约三周里共有 8 次。其中 3 次的原因，是一项新检查让它加入之前写的内容失败了。这 3 次中有 2 次是同一项新检查，被两个 bundle 相隔一天各自关掉。这个数太小，排除不了偶然。本页的核心主张是“让每个旧页面都失败的规则，会变成一项清理工程，或者被关掉”，这一点仍然属于推论。这一节本身以及它为什么值得写，见[写下你没有验证的内容](../people/write-down-what-you-did-not-verify.md)。在采用阶段用同样思路对待旧内容的做法，见[混合 bundle 也符合规范](../adopt/mixed-bundles-are-valid.md)。

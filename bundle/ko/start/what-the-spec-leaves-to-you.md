@@ -7,7 +7,7 @@ x-okfbp-nav-title: "명세가 맡기는 것"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-the-spec-leaves-to-you.md
-x-okfbp-source-sha256: "b2477de03f5bf2a6c40f627a51aad455458fbc4e4072d3554bb13c04e218595f"
+x-okfbp-source-sha256: "7ae82d8371cf5226ffd3dfe4e765623963091fa768eb7a19b7001f862aaf09b4"
 ---
 
 # 적합성의 조건은 두 가지이고, 관례는 직접 더해야 합니다
@@ -46,7 +46,7 @@ x-okfbp-source-sha256: "b2477de03f5bf2a6c40f627a51aad455458fbc4e4072d3554bb13c04
 | 누가 사람 검토자로 인정되는가? | `human:`은 사람이 쓰거나 확인한 콘텐츠에 써야 합니다(OKF v0.3 §7). trust tier는 참고용이며 접근 제어가 아닙니다(OKF v0.3 §5.3) | [`team:`은 사람이 아닙니다](../trust/team-is-not-human.md), [사람의 확인이 뜻하는 것](../people/what-human-confirmation-means.md) |
 | 어떤 `.md` 파일을 제외하는가? | `type`이 없는 파일은 건너뛰며 적합성에 영향을 주지 않습니다(OKF v0.3 §3.2) | [번들 바깥에 둘 것을 정하기](../adopt/decide-what-stays-outside.md), [제외에는 이유가 필요합니다](../adopt/exclusions-need-reasons.md) |
 | 어떤 신뢰 필드를 채우는가? | §5는 모두 선택 사항입니다 | [신뢰 필드는 효과가 있는 곳에만](../trust/trust-fields-where-they-pay.md) |
-| 규칙은 어떻게 강제하는가? | 명세는 적합성 외의 강제를 정의하지 않습니다 | [문장이 아니라 검사로 강제하기](../checks/enforce-with-checks-not-prose.md) |
+| 규칙은 어떻게 강제하는가? | 명세는 적합성 외의 강제를 정의하지 않습니다 | [형식은 문서에 적은 규칙만이 아니라 검사로도 강제하기](../checks/enforce-with-checks-not-prose.md) |
 
 ## 적합한 번들도 쓰기 어려울 수 있습니다
 

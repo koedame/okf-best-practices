@@ -6,7 +6,7 @@ tags: [people, review, checks, agents]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/visibility-over-enforcement.md
-x-okfbp-source-sha256: "d8b6fd2c417f25621acf5c789cd6c8eb61d8387dd38bc5c72ed0c1b6f3967bdb"
+x-okfbp-source-sha256: "eb5bba2b8dcb34b04c1a13707884cee0c35dfb4408fb5d265793c39175a934e3"
 ---
 
 # 先用工具展示问题，再考虑用它拦下工作
@@ -52,7 +52,7 @@ x-okfbp-source-sha256: "d8b6fd2c417f25621acf5c789cd6c8eb61d8387dd38bc5c72ed0c1b6
 以下情况仍然应当拦截：
 
 - 检查开销小、结果确定、几乎不会出错，例如“这个文件不是有效的 YAML”；
-- 机器可以直接给出修复内容，例如 index 里需要补上的那一行 (参见[用检查来强制执行，而不是靠文字规定](../checks/enforce-with-checks-not-prose.md))；
+- 机器可以直接给出修复内容，例如 index 里需要补上的那一行 (参见[用检查工具约束格式，不只靠书面规则](../checks/enforce-with-checks-not-prose.md))；
 - 放过问题会损坏文档以外的东西，例如一次发布。
 
 我们把恢复拦截的方法也写了下来：把那一项设置改回去，再记录一项取代本决策的决策。开关好找，“暂时不拦”才是一句实话，而不会拖成永远不拦。

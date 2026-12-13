@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Cuarentena de pruebas inestables"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/quarantine-flaky-tests-with-a-reason-and-a-deadline.md
-x-okfbp-source-sha256: "1e464fd9401d59254cf3cc5793681dcb8a10eeb8d35accc29491f196acf96840"
+x-okfbp-source-sha256: "193afab85161e6dfd885dd611331c5b7f4622b3434eba9fc3f5dd4c63fb6969a"
 ---
 
 # Poner en cuarentena una prueba inestable con un motivo y una fecha límite, sin ocultar nunca sus fallos
@@ -69,3 +69,5 @@ for design in test_designs:
 ## Cómo lo sabemos
 
 Nivel de evidencia: `reasoned`. El razonamiento es que un resultado superado en una ejecución, seguido de un fallo en la siguiente ejecución del mismo código, no dice nada sobre el código. Escribimos las reglas a partir de eso, y el requisito que hay detrás dice lo mismo con palabras: quien ve la ejecución fallida la ignora, y quien ve una ejecución superada se la cree. No encontramos ningún caso de que ocurriera en nuestros propios proyectos, y todavía no hay ninguna cuarentena en uso. No hemos contado cuántas pruebas inestables encontrarían las tres reglas en nuestro historial, cuántas se corrigieron porque venció un plazo, ni si los umbrales son adecuados.
+
+Más tarde comprobamos dos cosas, y ninguna sube el nivel. Primero, ejecutamos las pruebas propias de la herramienta para esta función sobre una copia limpia: 56 pasaron y 4 se omitieron. Cada regla de esta página tiene una prueba que pasa: las tres formas de encontrar una prueba inestable, que los fallos se sigan contando y el plazo. Las 4 pruebas omitidas cubren la marca en la vista de trazabilidad, porque no había ningún navegador instalado, así que esa marca queda sin comprobar. Estas pruebas las escribieron las mismas personas que escribieron la herramienta. Segundo, buscamos pruebas inestables en los archivos de resultados que dejaron las comprobaciones de publicación de la propia herramienta: 10 ejecuciones sobre 7 commits, 3 de ellos ejecutados más de una vez, con unas 2400 a 5000 pruebas por ejecución. No falló ninguna prueba, así que ninguna quedó dividida entre superada y fallida en el mismo commit. Solo pudieron contarse las ejecuciones cuyos archivos se conservaron. Lo que afirma el título, que un motivo y un plazo consiguen que se corrija una prueba en cuarentena, sigue sin ningún caso que contar.

@@ -1,13 +1,13 @@
 ---
 type: Practice
 title: "Nombrar cada prueba del checker «cuando X, Y» convierte los nombres en la especificación"
-description: "Nombramos cada prueba de nuestro checker de bundles como una condición y un comportamiento esperado. Sus nombres de prueba, unos 75, se leen como el reglamento del checker, y quien revisa puede ver qué comportamiento afecta un cambio sin leer el cuerpo de las pruebas."
+description: "Nombramos cada prueba de nuestro checker de bundles como una condición y un comportamiento esperado. Con solo esos nombres, unos 75, un LLM respondió 24 de 24 preguntas sobre casos límite en 10 de 10 ejecuciones; sin ellos, acertó 21 de media. Los beneficios para la revisión no están medidos."
 tags: [checks, testing, documentation]
 x-okfbp-nav-title: "Nombres de prueba como especificación"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/test-names-as-specification.md
-x-okfbp-source-sha256: "91119fb422c17ce45e9fed7674a22cdcab783e7f1124ca6b9b98204082e48b82"
+x-okfbp-source-sha256: "a74513ec231bf44ff5da214b0a4e13b2751313820a4b14a59719a9e53c4c572b"
 ---
 
 # Nombrar cada prueba del checker «cuando X, Y» convierte los nombres en la especificación
@@ -79,6 +79,8 @@ Si el checker tiene tres reglas y ningún caso límite, bastan nombres de prueba
 
 ## Cómo lo sabemos
 
-Es nuestra práctica, usada en todas las pruebas del checker, unas 75. No hemos medido si reduce el tiempo de revisión o los defectos. Al escribir esta guía, consultamos cómo se comporta el checker cuando se rompe una herramienta auxiliar ([Los checkers deben fallar de forma segura](checkers-must-fail-closed.md)) leyendo nombres de prueba, no cuerpos de prueba.
+Es `measured` para lo que afirma el título: que la lista de nombres se puede leer como la especificación. Es nuestra práctica en todas las pruebas del checker, unas 75. No hemos medido si reduce el tiempo de revisión o los defectos. Al escribir esta guía, consultamos cómo se comporta el checker cuando se rompe una herramienta auxiliar ([Los checkers deben fallar de forma segura](checkers-must-fail-closed.md)) leyendo nombres de prueba, no cuerpos de prueba.
 
-Lo que sí medimos: contamos los nombres con un script (las cifras de arriba) e hicimos una pequeña prueba de lectura. Un modelo de lenguaje sin herramientas respondió 11 preguntas sobre el comportamiento del checker, tres veces con solo la lista de nombres de prueba y tres veces sin ella. Con los nombres acertó 10 de 11 todas las veces; sin ellos, 9 de 11. La mayoría de las preguntas resultaron adivinables con sentido común, así que la prueba dice poco del valor de los nombres. Un resultado es claro: ante la pregunta de qué hace una opción desconocida, las seis ejecuciones respondieron «termina con 2», a partir del nombre de arriba, y las seis se equivocaron. Quien confía en los nombres hereda sus errores. La afirmación central, que los nombres funcionan como especificación en la revisión, sigue siendo nuestra experiencia.
+Lo que sí medimos: contamos los nombres con un script (las cifras de arriba) e hicimos una pequeña prueba de lectura. Un modelo de lenguaje sin herramientas respondió 11 preguntas sobre el comportamiento del checker, tres veces con solo la lista de nombres de prueba y tres veces sin ella. Con los nombres acertó 10 de 11 todas las veces; sin ellos, 9 de 11. La mayoría de las preguntas resultaron adivinables con sentido común, así que la prueba dice poco del valor de los nombres. Un resultado es claro: ante la pregunta de qué hace una opción desconocida, las seis ejecuciones respondieron «termina con 2», a partir del nombre de arriba, y las seis se equivocaron. Quien confía en los nombres hereda sus errores. Una segunda prueba de lectura se diseñó para evitar esa debilidad. Escribimos 24 preguntas de sí o no sobre casos límite en los que el sentido común podía inclinarse a cualquiera de los dos lados. Por ejemplo: ¿una página excluida sigue necesitando frontmatter?, y ¿ejecuta el checker el lint por su cuenta cuando los resultados de lint que recibe están vacíos? Cada condición se ejecutó 10 veces con la misma descripción breve del checker. Con la lista de nombres, el modelo respondió 24 de 24 en las 10 ejecuciones. Sin ella, la media fue de 21 de 24, entre 19 y 24. Cinco preguntas marcaron la diferencia. En ellas, las ejecuciones sin nombres acertaron aproximadamente la mitad de las veces o menos, y en dos eligieron casi siempre la respuesta equivocada. Las otras 19 preguntas seguían siendo adivinables sin los nombres.
+
+Quedan dos límites. Tomamos las respuestas correctas de los nombres de prueba y solo comprobamos 3 de ellas con el código, así que esto mide lo que dicen los nombres, no si es cierto. El caso de la opción desconocida muestra que pueden equivocarse. Y mide a un lector que responde preguntas, no a un revisor que lee un cambio. Que los nombres agilizan la revisión sigue siendo nuestra experiencia.

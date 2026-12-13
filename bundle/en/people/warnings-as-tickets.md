@@ -70,7 +70,7 @@ If a job turns checker findings into issues, decide what happens to errors in ev
 
 ## What it costs, and when not to file at all
 
-- **Warnings wait longer.** A real problem can sit for up to a week, or longer while a project stays active. For warnings that predict breakage, a week is too slow; make those a failing check instead (see [enforce with checks, not prose](../checks/enforce-with-checks-not-prose.md)).
+- **Warnings wait longer.** A real problem can sit for up to a week, or longer while a project stays active. For warnings that predict breakage, a week is too slow; make those a failing check instead (see [enforce with a check, not only prose](../checks/enforce-with-checks-not-prose.md)).
 - **The flag can be forgotten.** A project left with the flag set files nothing. Whoever sets it should own removing it.
 - **Activity rules are rough.** Thirty minutes and seven days were our choices. The count above supports a hold after recent commits, but we did not try other windows, and we have not yet measured the rules in operation: only one warning issue has been filed since they were added.
 

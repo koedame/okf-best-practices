@@ -1,16 +1,18 @@
 ---
 type: Practice
 title: Check the path strings outside the bundle, not only the links in the pages
-description: Scripts, rules and settings point at pages by writing their path as plain text. Our checker also looks for those strings, tests them against the files git tracks, and avoids false alarms by writing other repositories' files in a different form. We did not time it.
+description: Scripts, rules and settings point at pages by writing their path as plain text. When we renamed 40 pages on a copy, 59 of 112 broken references were such strings, which a check of links alone does not see. Our checker tests them against the files git tracks.
 tags: [checks, links, paths]
 x-okfbp-nav-title: "Check path strings outside the bundle"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
 # Check the path strings outside the bundle, not only the links in the pages
 
 A page is pointed at by more than the Markdown links in other pages. Scripts, agent rules, settings files and instruction files name pages by their path in plain text. A check that reads only relative links in the bundle will not see any of these. Add a second check that finds the path strings outside the bundle and tests where they point.
+
+This page is measured. We renamed pages on a copy of our repository and counted which broken references a check of links alone would see, and we replayed the path check on past snapshots.
 
 ## What happened
 
@@ -33,6 +35,27 @@ error broken-path-string
 
 (Made-up output; the form is the same as ours.)
 
+## What we measured
+
+**Renaming pages on a copy.** We took a throwaway copy of the repository, picked 40 of the about 620 hand-written pages at random and renamed them all at once. Then we ran our checker three times and got the same findings each time. Before the renames it reported nothing.
+
+| Where the broken reference was | Count | Seen by a check of links alone |
+|---|---|---|
+| A relative link in a page | 52 | yes |
+| A path string in a file outside the bundle: a rule, a hook, a setting, a script | 35 | no |
+| A path string in a page's text, not written as a link | 24 | no |
+| A relative path in a `superseded_by` value | 1 | depends on the check |
+
+So 59 of the 112 broken references, 53%, were path strings. Every renamed page had at least one broken link, because each is listed in an index. But 16 of the 40 pages, 40%, were also named as plain text somewhere, from 1 to 15 times each. For those pages, a check of links alone would have reported some of the breaks and passed over the rest.
+
+**Replaying the path check on the past.** We copied the path check's matching rules into a short script, confirmed that it gives the same findings as the checker on one snapshot, and ran it on nine weekly snapshots from before the check existed. Every snapshot had between 4 and 12 broken path strings. After the check went in, the count fell to 0 within two days and stayed there. The 14 distinct broken strings were of three kinds:
+
+- 6 named files that never existed in this repository: sentences about another repository's files, and example paths.
+- 7 named one page that did not exist yet. Seven files pointed at it for about four weeks before it was written.
+- 1 was a script that kept naming a page for about two weeks after the page was deleted.
+
+None of the 14 was a link, so a check of links alone would have reported none of them.
+
 ## What we did about false alarms
 
 The first run found 6 places. We fixed them in one commit, and reading the diff shows what they were. Each fix was a one-line rewording. Some changed a sentence that named a file in a different repository, which the pattern read as a path in this one. The others replaced an example path that looked real with a placeholder. We found no change in that diff that repaired a pointer to a page that did not exist, though we did not check how the commit message counted "real" findings.
@@ -50,4 +73,8 @@ When you rename a file, the check now lists the strings to change, and you chang
 
 ## How we know
 
-Experienced. The check was added in one commit and found 6 places on its first run. We read the diff of the fixes and found rewordings. We did not run the check again while writing this page, so we have no timing for it and no later count of findings. The rest comes from reading the code, the settings and the rule that describes the convention.
+This is `measured`, in one repository. We renamed 40 randomly chosen pages, about one in sixteen of the hand-written pages, on a throwaway copy and ran the checker three times. 59 of the 112 broken references, 53%, were path strings that a check of links alone would not see. We also replayed the path check, as a script that matched the checker on one snapshot, over nine weekly snapshots from before the check existed. Each held 4 to 12 broken path strings.
+
+The share depends on how your pages are referred to. In our repository, rules and instruction files name pages by path often, and two entry-point pages each had more than ten such mentions. A repository whose scripts never name a page will see fewer. Our checker also skips some places on purpose, such as test fixtures and decision records. In the whole repository, about 350 tracked files name one of the 40 old paths, mostly in other bundles that this check does not read. That number counts mentions in places outside the check's scope, not breaks.
+
+The first run of the check found 6 places, and we read the diff of the fixes: each was a one-line rewording. The replay shows that a real break existed at the same time, the script that still named a deleted page, and that it was fixed two days later. We have not timed the check, and we have not counted how often a broken path string misled a reader or an agent.
