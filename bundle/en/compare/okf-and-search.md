@@ -18,6 +18,8 @@ This is one run by one small team, on one set of documents. Your numbers may dif
 
 Search over plain files needs no setup and no upkeep, works on any page, and is exact for names, error messages and identifiers. For single-fact lookups in a collection where every answer contains a distinctive word, search is enough, and OKF adds work without adding accuracy. The measurement below is a case of exactly that.
 
+Search also reaches what frontmatter does not. Most values in our pages are stated only in page bodies, so a check for conflicting values has to search body text as well as titles and descriptions. See [Searching only frontmatter for a conflicting value misses values stated in page bodies](../agents/frontmatter-search-misses-conflicts-in-bodies.md).
+
 ## What we measured
 
 **The documents.** About 220 how-to and rule pages that describe a working system: its scripts, configuration, and procedures.

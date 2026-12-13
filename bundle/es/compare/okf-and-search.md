@@ -7,7 +7,7 @@ x-okfbp-nav-title: "OKF y la búsqueda"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-search.md
-x-okfbp-source-sha256: "c8236208d0cb94d46bc883decd11a94c6adee3f40d6461e599eb9abec50d9967"
+x-okfbp-source-sha256: "4ac073f7598a6538420695702551da6c077420804800aa71a4d9fc43e4f53625"
 ---
 
 # Para las preguntas que la búsqueda ya resuelve, la estructura de OKF no ayudó
@@ -19,6 +19,8 @@ Se trata de una sola ejecución de un equipo pequeño, sobre un solo conjunto de
 ## En qué es mejor la búsqueda
 
 La búsqueda sobre archivos sin más no necesita preparación ni mantenimiento, funciona con cualquier página y es exacta para nombres, mensajes de error e identificadores. Para consultas de un solo dato en una colección donde cada respuesta contiene una palabra distintiva, la búsqueda basta, y OKF añade trabajo sin añadir exactitud. La medición siguiente es un caso exactamente así.
+
+La búsqueda también llega a lo que el frontmatter no alcanza. La mayoría de los valores de nuestras páginas solo se indican en el cuerpo, así que una comprobación de valores en conflicto tiene que buscar en el texto del cuerpo, además de en títulos y descripciones. Véase [Buscar un valor en conflicto solo en el frontmatter pasa por alto los valores indicados en el cuerpo de las páginas](../agents/frontmatter-search-misses-conflicts-in-bodies.md).
 
 ## Qué medimos
 

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "OKF と検索"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-search.md
-x-okfbp-source-sha256: "c8236208d0cb94d46bc883decd11a94c6adee3f40d6461e599eb9abec50d9967"
+x-okfbp-source-sha256: "4ac073f7598a6538420695702551da6c077420804800aa71a4d9fc43e4f53625"
 ---
 
 # 検索で答えが見つかる質問では、OKF の構造は役に立たなかった
@@ -19,6 +19,8 @@ x-okfbp-source-sha256: "c8236208d0cb94d46bc883decd11a94c6adee3f40d6461e599eb9abe
 ## 検索が得意なこと
 
 プレーンなファイルの検索は、準備も保守も要らず、どのページにも使えて、名前、エラーメッセージ、識別子なら正確に見つかります。どの答えにも特徴的な語が含まれるコレクションで単一の事実を調べるなら、検索で足ります。OKF を入れても、正確さは上がらず手間だけが増えます。下の測定がまさにその例です。
+
+検索は、frontmatter が届かない所にも届きます。私たちのページでは、ほとんどの値がページの本文にしか書かれていません。そのため、食い違う値を探すチェックでは、title と description だけでなく本文も検索する必要があります。[食い違う値を frontmatter だけで探すと、本文に書かれた値を見落とす](../agents/frontmatter-search-misses-conflicts-in-bodies.md)を参照してください。
 
 ## 測定したこと
 
