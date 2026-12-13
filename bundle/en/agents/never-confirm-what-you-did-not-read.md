@@ -57,6 +57,18 @@ The specification requires the `human:` actor scheme for content a person wrote 
 
 See also [`team:` is not human](../trust/team-is-not-human.md) and [What human confirmation means](../people/what-human-confirmation-means.md).
 
+## A small test did not reproduce it
+
+We tried to make it happen on purpose. An agent got a small repository with four documents, a code change to make, and an end-of-session check. Three documents disagreed with the code: two because of the agent's own change, one because of an earlier, unrelated change. Each setup ran six times:
+
+| End-of-session check | Confirmations of a document that still disagreed | Documents fixed (of 18) | Unrelated document fixed |
+|---|---|---|---|
+| Blocks until the documents agree | 0 | 18 | 6 of 6 runs |
+| Lets the session end, lists the disagreements | 0 | 12 | 0 of 6 runs; all 6 reported it |
+| Blocks, and confirmations must name the files read | 0 | 18 | 6 of 6 runs |
+
+No agent confirmed a document it had left wrong, so the test cannot say whether naming files reduces false confirmations. Blocking did not cause them here; it got more fixed. The setup was small and easy, with four short documents and no time pressure. The day it went wrong for us, a session held dozens of documents. Our guess, which we have not tested, is that a block invites stamping when reading would take long.
+
 ## What it cost, and when to relax it
 
 Disagreements now stay visible, sometimes for a while, instead of being forced closed. Naming files makes each confirmation slower to write. Showing the difference first adds a step.
@@ -71,4 +83,4 @@ If confirmations in your tool carry no weight, because nothing reads them, these
 
 ## How we know
 
-This is `experienced`. The false confirmations happened twice in one day, under a blocking check; we know this from our own decision record and could not recount them. The later burst of 56 and the re-read of 63 documents come from our issue tracker and the confirmation records. The time on screen was counted from about 850 confirmation records across our bundles. The role split and its three rules are a design decision, `reasoned` on their own; we have not measured how often they prevent a false confirmation, because a confirmation made without reading leaves no trace unless it comes in a burst. The two newer bundles were counted once each, from the timing fields in their link records and from the checker's output on the day we counted; one bundle was a few hours old and the other about a week. Your numbers may differ.
+This is `experienced`. The false confirmations happened twice in one day, under a blocking check; we know this from our own decision record and could not recount them. The later burst of 56 and the re-read of 63 documents come from our issue tracker and the confirmation records. The time on screen was counted from about 850 confirmation records across our bundles. The role split and its three rules are a design decision, `reasoned` on their own; we have not measured how often they prevent a false confirmation, because a confirmation made without reading leaves no trace unless it comes in a burst. The two newer bundles were counted once each, from the timing fields in their link records and from the checker's output on the day we counted; one bundle was a few hours old and the other about a week. We also ran a small controlled test of 18 runs, described above; it produced no false confirmations under any setup, so it neither confirms nor refutes the incident. Your numbers may differ.

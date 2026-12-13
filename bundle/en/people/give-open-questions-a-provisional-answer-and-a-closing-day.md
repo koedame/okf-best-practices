@@ -66,6 +66,10 @@ The provisional key is an extension key (OKF v0.3 §4.1), so a generic tool will
 
 Reasoned. We built the provisional fields only recently, and none of our bundles contains a provisional answer yet. We have not seen the `adopt` command used. We cannot say that the practice makes work faster or reduces rework.
 
-The warning for decisions that pages have not read has been running a little longer. In one bundle it cleared as people recorded their reads. We have not re-counted that, so no figure is given here.
+We did count how much waiting there is to relieve. Across our project bundles, about 20 of them, 13 of 91 open questions are still open, and they hold up 13 of about 620 requirements, about 2%. That is little blocking for the practice to remove in our bundles today.
+
+We also checked that the tool behaves as described, on a copy of one bundle. A question that held two requirements stopped holding them once it had a provisional answer section, with or without a closing day in the future. With a closing day in the past, both requirements waited again and the tool printed one warning for the question, not one per requirement. The fields without the section changed nothing: the answer is the section.
+
+The warning for decisions that pages have not read has been running a little longer. When we counted, it found nothing to report in any of the six bundles that have questions: every page that a settled question points at had recorded reading it. We have not counted how long the warnings stayed open before that.
 
 See [People judged through decisions on open questions, not through reviews](judgment-entered-through-decisions.md) for how decisions queue behind one person, and [Deadlines and milestones had no field](../limits/deadlines-have-no-field.md) for the limits of dates in OKF.

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Respuesta provisional y día de cierre"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/give-open-questions-a-provisional-answer-and-a-closing-day.md
-x-okfbp-source-sha256: "d6daabf61a2b0fb7d3ec3b0f9c12d642035683a4d5abb53a83cc37534b723b4e"
+x-okfbp-source-sha256: "542d1467940196a1bef3aa37ae1ff23636af518ee3638fbac72578b9063173cc"
 ---
 
 # Dar a una pregunta abierta una respuesta provisional, un día de cierre y un responsable
@@ -68,6 +68,10 @@ La clave provisional es una clave de extensión (OKF v0.3 §4.1), de modo que un
 
 Es `reasoned`. Los campos provisionales los construimos hace poco y ninguno de nuestros bundles contiene todavía una respuesta provisional. Tampoco hemos visto usar el comando `adopt`. No podemos afirmar que la práctica acelere el trabajo ni que reduzca el retrabajo.
 
-La advertencia por decisiones que las páginas no han leído lleva funcionando algo más de tiempo. En un bundle desapareció a medida que las personas registraban sus lecturas. No lo hemos vuelto a contar, así que aquí no se da ninguna cifra.
+Sí contamos cuánta espera hay que aliviar. En nuestros bundles de proyecto, que son unos 20, 13 de 91 preguntas abiertas siguen abiertas, y bloquean 13 de unos 620 requisitos, cerca del 2 %. En nuestros bundles, hoy, la práctica tiene poco bloqueo que quitar.
+
+También comprobamos, en una copia de un bundle, que la herramienta se comporta como se describe. Una pregunta que bloqueaba dos requisitos dejó de bloquearlos en cuanto tuvo una sección de respuesta provisional, con o sin un día de cierre futuro. Con un día de cierre ya pasado, los dos requisitos volvieron a esperar y la herramienta imprimió una sola advertencia para la pregunta, no una por requisito. Los campos sin la sección no cambiaron nada: la respuesta es la sección.
+
+La advertencia por decisiones que las páginas no han leído lleva funcionando algo más de tiempo. Cuando contamos, no encontró nada de qué avisar en ninguno de los seis bundles que tienen preguntas: todas las páginas a las que apunta una pregunta resuelta habían registrado su lectura. No hemos contado cuánto tiempo siguieron abiertas las advertencias antes de eso.
 
 Véase [Las personas juzgaron mediante decisiones sobre preguntas abiertas, no mediante revisiones](judgment-entered-through-decisions.md) para saber cómo las decisiones hacen cola detrás de una sola persona, y [Los plazos y los hitos no tenían campo, así que un proyecto los guardó en una nota](../limits/deadlines-have-no-field.md) para conocer los límites de las fechas en OKF.

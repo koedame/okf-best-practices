@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Relaciones escritas en un solo sentido"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/write-links-in-one-direction.md
-x-okfbp-source-sha256: "d63ebe404077f6be6adc3d2896031ab9442d8c403f07e52c5728e22214958304"
+x-okfbp-source-sha256: "bb2d16ebd2e8b03e27cf5b5063191fce6e40025817fc85a3898bdc709abb70c7"
 ---
 
 # Escribir cada relación una sola vez, de descendente a ascendente, y calcular la inversa
@@ -87,3 +87,7 @@ Si las páginas solo necesitan enlaces de «véase también» para los lectores,
 Nivel de evidencia: `reasoned`. Es una regla de diseño que adoptamos desde el principio, con el argumento de que dos copias mantenidas a mano de un mismo hecho acaban desajustándose. Nunca usamos enlaces con tipo escritos en los dos lados, así que no tenemos una tasa de desajuste para ellos. Las partes que se apoyan en la especificación (enlaces sin tipo, relaciones con tipo aplazadas, ID de concepto basados en rutas, el grafo del bundle) se citan más arriba.
 
 El argumento sí lo medimos en una relación parecida. En nuestros registros de decisión, «este registro fue sustituido» se escribe a mano en hasta tres lugares: el `status` del registro antiguo, el párrafo de estado del registro antiguo y el texto del registro nuevo. En unos 220 registros, 16 párrafos de estado decían que el registro estaba retirado, pero solo 14 bloques de frontmatter decían `status: deprecated`, así que 2 de los 16 registros retirados siguen pareciendo vigentes para un consumidor de OKF. De los 6 registros cuyo texto dice que sustituyen por completo a otro registro, en 1 la sustitución no se refleja en el frontmatter del registro antiguo. Las copias que escribe nuestra herramienta no se desajustaron: en unas 1700 páginas de trazabilidad con unos 2500 enlaces guardados, todas las secciones generadas coincidían con los enlaces guardados. Hicimos estos recuentos una sola vez, en un solo repositorio, y los registros de decisión son una relación distinta de los enlaces con tipo de esta página.
+
+En una segunda ronda, buscamos de nuevo la propia afirmación central y no la encontramos. Contamos cada clave de frontmatter de nuestros bundles, unos 20. Aparte de la clave de enlaces en una sola dirección de la propia herramienta, las únicas claves de relación eran 31 entradas de «sustituido por» y una de «bloqueado por», y ningún bundle escribe una relación en las dos páginas. Por eso la afirmación sigue en `reasoned`.
+
+Sí añadimos un segundo conjunto de registros de decisión, de otro proyecto con unos 100 registros. De los 9 registros sustituidos por completo, 2 seguían diciendo «Accepted» en su línea de estado mientras su frontmatter decía que estaban retirados. Los 9 registros más nuevos nombraban el registro al que sustituían. Es un caso más de dos copias escritas a mano que discrepan, en la misma relación parecida.

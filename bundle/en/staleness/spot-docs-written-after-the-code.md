@@ -4,13 +4,13 @@ title: Suspect a page that was last confirmed after the code it describes last c
 description: A design written after the code cannot check the code, and a staleness detector will not see it because nothing is out of date. Compare the page's last confirmation with the last change to its code, report it at the lowest severity, and let an author silence it with a reason that expires when the page is next confirmed.
 tags: [staleness, after-the-fact, code, stamps]
 x-okfbp-nav-title: "Docs written after the code"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
 # Suspect a page that was last confirmed after the code it describes last changed
 
-If a design page was last confirmed after the code it covers last changed, the page may have been written to match the code. That is the opposite of staleness, and it is easy to miss. We report it, quietly, and leave the decision to a person.
+If a design page was last confirmed after the code it covers last changed, the page may have been written to match the code. That is the opposite of staleness, and it is easy to miss. We report it, quietly, and leave the decision to a person. We measured the finding across our bundles: every page it reported had been written or rewritten after its code.
 
 ## What happened
 
@@ -31,7 +31,7 @@ for each page P with a stamp and a list of code files:
 
 - **It is informational.** The finding appears only in the verbose listing and never blocks. We did not want to stop work over a suspicion.
 - **A page without its own code uses the code of the pages it derives from.**
-- **Some pages are exempt:** test designs, pages marked as derived from code, proposals, deprecated pages, and pages whose code has not been committed yet.
+- **Some pages are exempt:** pages marked as derived from code, proposals, deprecated pages, and pages whose code has not been committed yet. Test designs are not exempt; more than half of the pages it reported were test designs.
 - **An author who meant it says so.** The page carries a reason and the stamp time it was written for.
 
 ```yaml
@@ -46,12 +46,21 @@ When the finding appears, read the page as a design. If the code does something 
 
 ## What it costs, and when not to use it
 
-- **False suspicion.** If your stamp moves when someone re-confirms a page, it can also move past the code for innocent reasons. Our check does not tell the two apart.
+- **False suspicion.** If your stamp moves when someone re-confirms a page, it can also move past the code for innocent reasons. Our check does not tell the two apart. In our count below this did not happen, but a team that re-confirms often should expect it.
 - **It cannot see intent.** The comparison finds the order of two timestamps and nothing else.
 - **Only code is covered.** Writing test designs before the implementation is a rule we keep as a procedure; no check enforces it.
 
 ## How we know
 
-Reasoned. We decided on this rule. We ran the check once on one bundle of about 360 concepts. It reported one page. We did not check whether that page was actually written after its code, so we do not know how precise the finding is or how many it misses. We have no evidence that pages written afterwards produce worse designs or more defects.
+Measured, for how precise the finding is. We ran the check on all 25 of our bundles, about 2,900 concepts, and it reported 48 pages in eight bundles. For each one we read the page file's git history against the time of the last code change that the finding named.
+
+- 32 of the 48 pages (67%) did not exist until after that code change. They were written from scratch after the code.
+- The other 16 existed earlier, but their body text changed after the code did. We did not read whether the edit made the page fit the code.
+- None of the 48 had only a new stamp or other frontmatter after the code change, so none came from a re-confirmation alone.
+- None of the 48 pages also had a staleness finding in the same run. A detector that looks for sources newer than the page did not see them.
+
+We set the bar before counting: at least 10 findings, at least 70% of them pages whose text was written or changed after the code, and at most 20% that a staleness check also caught. All three held.
+
+We did not measure what the check misses, because we have no list of every page that was written after its code. We have no evidence that pages written afterwards produce worse designs or more defects. The decision to report it at the lowest severity and to accept a reason is ours and is not measured.
 
 See also [Declare for each page which side gets fixed when it disagrees with what it describes](../trust/declare-which-side-gets-fixed.md).

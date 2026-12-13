@@ -6,7 +6,7 @@ tags: [extensions, versions, tools, migration]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/version-your-document-shape.md
-x-okfbp-source-sha256: "de66bf0d8188a6b0f782c6576e3bab3ef10e9d73a45b4adf9e61c5f4434b86f9"
+x-okfbp-source-sha256: "b87bc3782f984402cc3cb522b01c26c26ed099b354a8dee04f2283ed1d04d502"
 ---
 
 # 文書ごとに、形のバージョンを記録する
@@ -59,7 +59,7 @@ run `acme-trace upgrade` to migrate them
 
 ツールが書く形が変わらない場合、文書を毎回ゼロから生成し直す場合、文書を書くブランチが 1 つしかない場合は、文書ごとのバージョンは足さないでください。バンドル単位の設定で足ります。
 
-同じ問題は 1 つ上の階層にもあります。仕様自身がまだ 1.0 より前で、マイナーバージョンに破壊的変更が入ることがあります（OKF v0.3 §12）。バンドルのルートで `okf_version` を宣言し、ページがどの規則に従っているかをコンシューマーが判断できるようにしてください（[2 回のアップグレードで、破壊的変更が 4 つあった](../versions/four-breaking-changes-in-two-upgrades.md)）。
+同じ問題は 1 つ上の階層にもあります。仕様自身がまだ 1.0 より前で、マイナーバージョンに破壊的変更が入ることがあります（OKF v0.3 §12）。バンドルのルートで `okf_version` を宣言し、ページがどの規則に従っているかをコンシューマーが判断できるようにしてください（[2 回のアップグレードで、一覧に載った破壊的変更が 4 つ、載っていないものが 1 つあった](../versions/four-breaking-changes-in-two-upgrades.md)）。
 
 ## 根拠
 

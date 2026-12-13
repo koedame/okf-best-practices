@@ -1,13 +1,13 @@
 ---
 type: Practice
 title: Después de redactar, hacer que un lector que no escribió los documentos lea el conjunto entero
-description: Un checker sin hallazgos no dice que un ID apunte a la página que debe, ni que dos páginas coincidan en un valor. Entregamos el conjunto terminado a otro agente, sin ninguna petición escrita por el autor. En un bundle de unos 210 documentos, esos lectores encontraron 24 de los 25 defectos registrados.
+description: Un checker sin errores no dice que un ID apunte a la página que debe, ni que dos páginas coincidan en un valor. Entregamos el conjunto terminado a otro agente, sin ninguna petición escrita por el autor. En un bundle, el checker no informó de ningún error mientras esos lectores registraban 226 hallazgos, 32 de ellos sobre a qué apuntan los ID y sobre valores compartidos.
 tags: [agents, review, drafting, defects]
 x-okfbp-nav-title: "Lector ajeno tras redactar"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/fresh-reader-after-drafting.md
-x-okfbp-source-sha256: "69612ee7a9cbe299093d70951242e8e4879e880502119a344f467d0003c74512"
+x-okfbp-source-sha256: "22dd82d5eeeee3a42b92db573d70dbcff9aff73af5c1b1413e5228b72e2eef8c"
 ---
 
 # Después de redactar, hacer que un lector que no escribió los documentos lea el conjunto entero
@@ -26,7 +26,7 @@ Cuando un borrador está terminado, y antes de pasarlo a la implementación, ini
 
 Tres reglas mantienen independiente la lectura.
 
-- **El autor no escribe la petición.** Una petición escrita por el autor lleva los supuestos del autor. El lector recibe los puntos estándar y los documentos, y nada más.
+- **El autor no escribe la petición.** Una petición escrita por el autor lleva los supuestos del autor. El lector recibe los puntos estándar y los documentos, y nada más. En una prueba pequeña esta regla no cambió nada (véase abajo); la mantenemos porque no cuesta nada.
 - **El lector lee los documentos, no la conversación.** Si la respuesta solo está en la cabeza del autor, es una laguna de los documentos.
 - **Los hallazgos se tratan según su tipo.** El hallazgo que el agente puede corregir, lo corrige. El hallazgo que toca lo que quiere una persona va a una pregunta abierta. Véase [Hacer que los agentes devuelvan a una persona las necesidades, los requisitos y los criterios de aceptación](agents-hand-back-intent-documents.md).
 
@@ -51,6 +51,10 @@ El informe indica hasta dónde llegó el lector. Un lector que leyó la mitad de
 
 ## Cómo lo sabemos
 
-Es `experienced`. En un bundle de unos 210 documentos hay 25 defectos registrados con quién los encontró. Un agente lector que no había escrito los documentos encontró 21 en un día. Un segundo agente lector encontró 3 más unos días después. Una persona encontró 1. De los 25, 18 se corrigieron y 7 se aceptaron, y 15 son de gravedad baja y 10 de gravedad media. Ninguno es más grave.
+Es `experienced`, con dos partes medidas.
 
-No registramos lo que informaba el checker antes de cada lectura, así que no podemos afirmar que no tuviera hallazgos y que los lectores aun así encontraran defectos. No tenemos ningún recuento de los defectos que un lector pasó por alto, ni una comparación con el mismo conjunto leído por su autor. Las cifras de otros equipos pueden ser distintas.
+**Lo que dijo el checker y lo que encontraron los lectores.** Volvimos al estado de un bundle, entonces de unos 140 documentos, justo antes de que unos lectores que no lo habían escrito leyeran el conjunto entero. Nuestro checker, ejecutado sobre ese estado, informó de 0 errores. Sus 69 advertencias trataban de pruebas aún no automatizadas y del desfase respecto al código o a las pruebas. Ninguna trataba de a qué apunta un ID ni de si los valores coinciden. Después, dos agentes lectores leyeron 95 de los documentos, unos 870 pares de documentos en total, y registraron 226 hallazgos sobre 64 documentos. 32 trataban de un ID que apuntaba a la página equivocada, de un valor compartido entre páginas o de un valor copiado. Ese mismo día se corrigieron 131 de los hallazgos sobre diseño y diseño de pruebas, y 28 hallazgos de una segunda lectura. Los registros no dicen cuántos hallazgos eran erróneos.
+
+**Una prueba pequeña con defectos sembrados.** Escribimos un bundle de 16 archivos con seis defectos sembrados: tres ID que apuntaban a una página que no dice lo que afirma la página que la cita, y tres valores que no coincidían entre páginas. El validador oficial informó de 0 errores y 0 advertencias. Dimos el bundle a un agente lector cinco veces solo con los puntos de revisión estándar, y cinco veces con una petición en la voz del autor que repetía los supuestos erróneos del autor. En ambos casos encontró los 30 defectos sembrados. Así que, en esta prueba, el checker pasó por alto todos los defectos y un lector los encontró todos. La petición del autor no ocultó ninguno.
+
+No hemos comparado a un lector con el agente que de verdad escribió los documentos. En la prueba, la petición solo decía venir del autor. No tenemos ningún recuento de los defectos que los lectores pasaron por alto en bundles reales. Una versión anterior de esta página citaba 25 defectos registrados como encontrados por lectores; eran defectos del producto de una revisión previa a una versión, no hallazgos de la lectura de documentos, así que ya no los usamos aquí. Las cifras de otros equipos pueden ser distintas.

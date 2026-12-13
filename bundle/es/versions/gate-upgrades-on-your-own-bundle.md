@@ -1,13 +1,13 @@
 ---
 type: Practice
 title: "Adoptar una versión nueva de una herramienta solo si funciona con el propio bundle"
-description: "Una herramienta de documentación de la que dependemos a veces publica varias versiones en un día. Un trabajo automatizado instala una versión nueva solo después de que pasen las pruebas de la propia herramienta y de que su checker no informe de errores nuevos sobre nuestro bundle principal, así que un bundle pequeño que quedaba fuera de esa comprobación recibió 106 actualizaciones mientras arrastraba un error."
+description: "Una herramienta de documentación de la que dependemos a veces publica varias versiones en un día. Un trabajo automatizado instala una versión nueva solo después de que pasen las pruebas de la propia herramienta y de que su checker no informe de errores nuevos sobre nuestro bundle principal, así que un bundle pequeño que quedaba fuera de esa comprobación recibió 106 actualizaciones mientras arrastraba un error. En una semana de registros de ejecución, la comprobación del bundle detuvo 9 versiones que habían superado sus pruebas, todas porque la copia de nuestro entorno que usaba la barrera difería del real."
 tags: [versions, tools, automation]
 x-okfbp-nav-title: "Actualizar según el propio bundle"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/gate-upgrades-on-your-own-bundle.md
-x-okfbp-source-sha256: "ae33e1238936104dec951462d40d976a9f4ef4431c7a5fae7f20f57092f2d8e5"
+x-okfbp-source-sha256: "d67774fc1848417c365c762a3ac71cf83801b6f9c96fc2965169b1a3849cb88d"
 ---
 
 # Adoptar una versión nueva de una herramienta solo si funciona con el propio bundle
@@ -50,6 +50,17 @@ Importan dos detalles:
 - **Las pruebas omitidas no son una barrera.** Algunas pruebas de la herramienta se omiten cuando falta algo que necesitan, como un navegador para las pruebas de extremo a extremo o un validador externo. En una versión se omitieron seis pruebas. Las omisiones pasan en silencio, así que el trabajo escribe su recuento en el registro, donde un aumento repentino se nota.
 - **Un cambio de huellas digitales necesita a una persona o una tarea.** Si una versión calcula las huellas digitales de otra manera, todas las huellas digitales almacenadas parecerían desactualizadas a la vez. Esas versiones esperan hasta que alguien migre los documentos.
 
+### Qué detuvo de verdad la barrera
+
+Más adelante, el trabajo empezó a escribir una línea por ejecución. En cerca de una semana se ejecutó unas 260 veces y vio 80 versiones. Detuvo 7 versiones porque fallaron las pruebas de la propia herramienta, y 9 (el 11 %) en la comprobación del bundle, después de que hubieran superado sus pruebas.
+
+Ninguna de las 9 se detuvo porque nuestros documentos tuvieran un error nuevo. En cada ocasión, la versión nueva no llegó a producir ningún resultado, y la causa estaba en la barrera, no en el bundle:
+
+- **Una vez, la barrera pasó el bundle con una ruta fuera de su directorio temporal.** Una comprobación nueva de la versión calculaba las rutas de forma relativa a ese directorio y se caía. Copiar el bundle dentro del directorio lo resolvió, y la misma versión entró unos 45 minutos después.
+- **Una vez, la barrera puso el directorio de resultados fuera del directorio temporal.** Una versión empezó a rechazar cualquier configuración que escribiera fuera de la raíz del proyecto, lo que cierra una vía por la que la configuración de otra persona podría sobrescribir archivos. Nuestra configuración real escribe dentro de la raíz y nunca se rechazó. Ocho versiones esperaron unas 14 horas, hasta que se cambió la copia de la barrera.
+
+Así que, en esa semana, la comprobación del bundle nos dijo más sobre la barrera que sobre la herramienta. Conviene ejecutar la versión nueva sobre el bundle exactamente como se ejecuta cada día, con la misma estructura y la misma configuración. Una copia que solo difiere en dónde está cada cosa pone a prueba la copia.
+
 ### Asegurarse de que el trabajo vea todos los bundles
 
 Esto nos ocurrió de verdad. El trabajo actualizaba los bundles de una parte de nuestro repositorio, pero los bundles guardados en otro sitio no estaban en su lista. Uno de ellos se quedó muchas versiones por detrás antes de que alguien lo notara.
@@ -80,8 +91,10 @@ Si la herramienta publica pocas veces, conviene leer las notas de cada versión 
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned` para la barrera, que diseñamos a partir del ritmo de publicación y del commit con una prueba fallida que vimos en el repositorio de la herramienta; no hemos contado cuántas versiones retuvo. El caso del bundle que el actualizador dejó atrás tiene nivel `experienced`: ocurrió una vez, y la lista única de bundles es nuestra corrección.
+Nivel de evidencia: `reasoned` para la barrera, que diseñamos a partir del ritmo de publicación y del commit con una prueba fallida que vimos en el repositorio de la herramienta. Ahora hemos contado lo que retuvo durante una semana, y ese recuento no muestra que la comprobación del bundle detectara ningún problema en nuestros documentos, así que el nivel se mantiene. El caso del bundle que el actualizador dejó atrás tiene nivel `experienced`: ocurrió una vez, y la lista única de bundles es nuestra corrección.
 
-Hay dos partes medidas, una vez cada una, a partir de registros. El ritmo de publicación de arriba es un recuento de los encabezados del registro de cambios de la herramienta. Cómo instalaba las versiones el trabajo sale de los commits que hizo: unas 170 instalaciones, todas el mismo día en que se publicó la versión salvo 4, que fueron al día siguiente. La mayoría de las instalaciones avanzaron una versión. Unas 40 avanzaron de dos a ocho versiones de golpe, y unas 90 de esas versiones nunca se instalaron por sí solas. El trabajo no guarda un registro de cada ejecución, así que no podemos saber cuántos de esos saltos se debieron a la barrera y cuántos a que varias versiones se publicaron dentro de un mismo intervalo de 15 minutos.
+Hay dos partes medidas, una vez cada una, a partir de registros. El ritmo de publicación de arriba es un recuento de los encabezados del registro de cambios de la herramienta. Cómo instalaba las versiones el trabajo sale de los commits que hizo: unas 170 instalaciones, todas el mismo día en que se publicó la versión salvo 4, que fueron al día siguiente. La mayoría de las instalaciones avanzaron una versión. Unas 40 avanzaron de dos a ocho versiones de golpe, y unas 90 de esas versiones nunca se instalaron por sí solas. Esas instalaciones son anteriores al registro de ejecuciones del trabajo, así que, para ellas, no podemos saber cuántos de esos saltos se debieron a la barrera y cuántos a que varias versiones se publicaron dentro de un mismo intervalo de 15 minutos.
+
+La semana de registros de ejecución está medida: unas 260 ejecuciones, 80 versiones vistas, 7 detenidas por las pruebas de la herramienta y 9 por la comprobación del bundle. Leímos el motivo de cada parada en la comprobación del bundle y atribuimos las dos causas a la copia de nuestro entorno que usaba la barrera, a partir del historial del código del trabajo y del registro de cambios de la herramienta. Una semana es poco tiempo, y tanto el ritmo de la herramienta como nuestros documentos cambian, así que otra semana podría verse distinta.
 
 El alcance de la barrera sale de leer el código del trabajo, que compara los errores de la versión nueva con los de la versión instalada solo sobre el bundle principal. Lo que ocurrió fuera de la barrera está medido, una vez, en los bundles de proyecto: las 106 actualizaciones son commits del historial del bundle pequeño, y la antigüedad del error sale de ejecutar siete versiones de la herramienta sobre la página. El error de tres días sale de reproducir cada commit que cambió el cuerpo de un documento en seis bundles pequeños y ejecutar sobre él el checker actual; sobre esos commits pasados ejecutamos la versión actual, no la de aquel día. Las 109 actualizaciones y los 133 documentos reescritos son recuentos del historial del bundle más reciente. No contamos cuánto esperó cada advertencia generada por una actualización antes de resolverse.

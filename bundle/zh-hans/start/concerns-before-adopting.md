@@ -1,13 +1,13 @@
 ---
 type: Concept
 title: OKF 0.3 不必等到 1.0 就能用，可以从一个目录开始，停用后留下的仍是普通 Markdown
-description: 团队在采用 OKF 之前提出的顾虑，用本指南已经统计过的结果来回答。例如，两次升级中出现了四项不兼容变更，而只带 type、title 和 description 的页面一页都不用改。像停用 OKF 这样我们没有试过的事，页面会直接说明。
+description: 团队在采用 OKF 之前提出的顾虑，用本指南已经统计过的结果来回答。例如，两次升级中列出了四项不兼容变更，而只带 type、title 和 description 的页面一页都不用改。像停用 OKF 这样我们没有试过的事，页面会直接说明。
 tags: [adoption, costs, versions, evidence]
 x-okfbp-nav-title: "采用前的顾虑"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/concerns-before-adopting.md
-x-okfbp-source-sha256: "07558c4afc763f13598f417232507054ea346d4c06508c4bb0a4f6c662a5c83e"
+x-okfbp-source-sha256: "e1251c8dad1a4dabe82436d3355d5ba63efb50de0a70dce72c2d470d24e217e3"
 ---
 
 # OKF 0.3 不必等到 1.0 就能用，可以从一个目录开始，停用后留下的仍是普通 Markdown
@@ -18,7 +18,7 @@ x-okfbp-source-sha256: "07558c4afc763f13598f417232507054ea346d4c06508c4bb0a4f6c6
 
 | 顾虑 | 简短回答 | 详见 |
 |---|---|---|
-| 0.3 版还不是 1.0 | 我们有约 3,000 个文件用的就是它。升级确实弄坏过东西，但只带三个键的页面一页都不用改 | [两次升级里的四处不兼容变更](../versions/four-breaking-changes-in-two-upgrades.md) |
+| 0.3 版还不是 1.0 | 我们有约 3,000 个文件用的就是它。升级确实弄坏过东西，但只带三个键的页面一页都不用改 | [两次升级里列出的四处不兼容变更，以及一处未列出的](../versions/four-breaking-changes-in-two-upgrades.md) |
 | 能从小处开始吗？ | 能。一个目录就行，转换多少页面都可以，照样符合规范 | [混合 bundle 也符合规范](../adopt/mixed-bundles-are-valid.md) |
 | 停用了会怎样？ | 文件仍是 Markdown。OKF 给每个页面加了 3 到 5 行，一个很短的函数就能去掉。在一次模拟的退出中，99.8% 的链接仍然有效 | [frontmatter 会破坏导出](../adopt/frontmatter-breaks-exports.md) |
 | 需要买产品吗？ | 不需要。规范是采用 Apache-2.0 许可的公开文本，检查由你自己来写。可能把你绑在自己工具上的，是你自己的扩展键 | [用检查来强制执行，而不是靠文字规定](../checks/enforce-with-checks-not-prose.md) |
@@ -30,7 +30,7 @@ x-okfbp-source-sha256: "07558c4afc763f13598f417232507054ea346d4c06508c4bb0a4f6c6
 
 [OKF 规范](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)对符合性只要求两件事：每个 `.md` 文件的 frontmatter 都能解析为 YAML 映射；`index.md` 和 `log.md` 遵守各自的章节 (OKF v0.3 §11)。其余全由你选择，所以版本变化能波及的，只有你选择使用的部分 ([规范留给你的事项](what-the-spec-leaves-to-you.md))。
 
-规范确实在次版本之间破坏过兼容性。从 v0.1 到 v0.3 共有四项不兼容变更，每次升级两项；1.0 之前这是允许的 (OKF v0.3 §12)。这些变更落在 `generated`、`sources`、路径字段和信任层级上。我们手写的页面只带 `type`、`title` 和 `description`，一页都不用改。事后统计，约 4,200 个页面中有约 830 个 (20%) 用到了 v0.2 到 v0.3 的变更可能波及的内容，几乎都集中在由我们的可追溯性工具写出的两个 bundle 里。有一个页面在正文里写了 "v0.2"，需要手动修改 ([正文里的版本号](../versions/version-mentions-in-prose.md))。
+规范确实在次版本之间破坏过兼容性。从 v0.1 到 v0.3，规范列出了四项不兼容变更，每次升级两项；1.0 之前这是允许的 (OKF v0.3 §12)。我们还找到一项它没有列出的。列出的那几项落在 `generated`、`sources`、路径字段和信任层级上。我们手写的页面只带 `type`、`title` 和 `description`，一页都不用改。事后统计，约 4,200 个页面中有约 830 个 (20%) 用到了 v0.2 到 v0.3 的变更可能波及的内容，几乎都集中在由我们的可追溯性工具写出的两个 bundle 里。有一个页面在正文里写了 "v0.2"，需要手动修改 ([正文里的版本号](../versions/version-mentions-in-prose.md))。
 
 版本变化真的波及你的页面时，迁移就是修改文本文件。四项变更中有三项可以用脚本改写：给键改名；把一个列表从正文移到 frontmatter；给路径加上开头的 `/`，或者改写成相对于所在文件的路径。第四项改变的是消费者如何读取 `verified`，不要求修改文件。
 

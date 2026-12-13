@@ -7,7 +7,7 @@ x-okfbp-nav-title: "OKF 的收益与代价"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/benefits-and-costs.md
-x-okfbp-source-sha256: "fe81d3dd756fba59f81e590e5845be749b332791d9c6cbe992a5107fa002a3eb"
+x-okfbp-source-sha256: "189021b7fe66b01713f469795816b5bdcec71972e4e84e2768a85a54a05412d5"
 ---
 
 # OKF 带来的是统一的页面形态和好查的 index，而不是更好的检测或回答
@@ -37,7 +37,7 @@ OKF 带给我们的，是统一的页面形态，以及一份能说明有哪些�
 - **要维护一个检查工具**。规范不会替你执行你自己定的规则，所以我们写了一个检查工具，在测试中和合并前运行。见[用检查来强制执行，而不是靠文字规定](../checks/enforce-with-checks-not-prose.md)。它运行得很频繁，我们只好把它改快：在约 1,700 个页面上，耗时从 4.0 到 4.9 秒降到 1.4 到 1.9 秒。见[让检查工具变快](../checks/make-the-checker-fast.md)。
 - **迁移刻意放慢**。约 360 个页面，从做出决定到迁完用了六天。原因是每个 `description` 都要读完页面才写，而且各批迁移只在有空闲产能时运行：排队等了五天，各批本身则在约 2 小时 20 分钟内全部完成。约 1,000 张参考卡片分八批迁移，每批约 125 张。见[一次迁移一个目录](../adopt/migrate-one-directory-at-a-time.md)。
 - **对其他工具的副作用**。把页面发布到 wiki 时，frontmatter 变成了散乱的几行，还占用了行数上限。见 [frontmatter 会破坏导出](../adopt/frontmatter-breaks-exports.md)。有些文件根本加不了 frontmatter，所以需要一张排除表。见[排除要有理由](../adopt/exclusions-need-reasons.md)。
-- **规范仍在变化**。OKF 在最初的两次升级 (v0.1 到 v0.3) 中有四项不兼容变更 (1.0 之前，OKF v0.3 §12 允许次版本包含不兼容变更)。我们只要求三个稳定的键，把受到的影响控制在小范围内。见[两次升级里的四处不兼容变更](../versions/four-breaking-changes-in-two-upgrades.md)。
+- **规范仍在变化**。OKF 为最初的两次升级 (v0.1 到 v0.3) 列出了四项不兼容变更，我们还找到一项它没有列出的 (1.0 之前，OKF v0.3 §12 允许次版本包含不兼容变更)。我们只要求三个稳定的键，把受到的影响控制在小范围内。见[两次升级里列出的四处不兼容变更，以及一处未列出的](../versions/four-breaking-changes-in-two-upgrades.md)。
 - **index 放错位置会撑大上下文**。在一次试验中，我们把智能体每次调用都会加载的文件改成 OKF 形态，其中包含一个 index，这部分文本从约 65,000 字节增加到约 90,000 字节。见[始终加载的上下文中的 index](../index-and-log/indexes-in-always-loaded-context.md)。
 
 | | 我们看到的情况 |

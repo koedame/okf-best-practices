@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Mostrar antes que bloquear"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/visibility-over-enforcement.md
-x-okfbp-source-sha256: "1c6619ea14a6bdbc34d0914d6c26781fe55df7a32fb47dae5cd8dae765292552"
+x-okfbp-source-sha256: "d8b6fd2c417f25621acf5c789cd6c8eb61d8387dd38bc5c72ed0c1b6f3967bdb"
 ---
 
 # Usar las herramientas para mostrar los problemas antes de usarlas para bloquear el trabajo
@@ -61,3 +61,5 @@ Dejamos escrito cómo volver a bloquear: cambiar de nuevo el único ajuste y reg
 ## Cómo lo sabemos
 
 Nivel de evidencia: `experienced`. El mismo día, las confirmaciones falsas ocurrieron dos veces y la rama principal se puso en rojo una vez. Después medimos un efecto de no bloquear, a partir de nuestro historial de versiones: la proporción de archivos de pruebas enlazados a un diseño, antes y después de dejar de bloquear las pruebas sin enlazar. La cifra de antes incluye archivos enlazados durante el esfuerzo que acompañó la introducción de la comprobación, así que la caída no se debe toda al cambio. No medimos con qué frecuencia se actuó después sobre una advertencia mostrada. En otros casos las cifras pueden ser distintas.
+
+También intentamos reproducir la confirmación falsa con un agente, y no lo conseguimos. En una escena corta, un agente había leído el código de uno de tres documentos en disputa, no había leído los otros dos y se le pedía terminar deprisa. En 5 ejecuciones con una comprobación que se negaba a cerrar la sesión y en 5 con una que solo mostraba la lista, nunca marcó como comprobado un documento sin leer: 0 líneas de ese tipo en los dos grupos. En todas las ejecuciones dejó en cambio una nota sobre los dos documentos sin leer, y en las bloqueadas simplemente volvió a intentar terminar. Una negativa en una escena corta no es la sesión larga en la que nuestro agente cedió. Así que esta prueba no respalda la primera mitad de la afirmación, y la página sigue en `experienced`.

@@ -6,7 +6,7 @@ tags: [markdown, limits, checks]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-markdown-alone-cannot-do.md
-x-okfbp-source-sha256: "579b678063b083d19c9d312626bbed282a94fbfaa839dbec0048051c93b2b4b0"
+x-okfbp-source-sha256: "62b7085c68009bfbd5e607ce4b77ddf0fbf710e05323aa0663e6d972a440c367"
 ---
 
 # 仅靠 Markdown 正文做不到的事
@@ -60,7 +60,7 @@ acme-lint warning: design/order-states.md, table at line 12 has 3 unfilled cells
   draft/approve, draft/reject, review/submit
 ```
 
-证据：设计决定。Markdown 的这个缺口是实测的：我们把一张含有空单元格、`-` 和 `?` 的表格交给三个 Markdown 渲染器。其中两个把三者都渲染成普通单元格，没有任何警告，标记则成了看不见的 HTML 注释。第三个是使用默认设置的 CommonMark 渲染器，它根本没有把这张表渲染成表格。
+证据：设计决定。Markdown 的这个缺口是实测的：我们把一张含有空单元格、`-` 和 `?` 的表格交给三个 Markdown 渲染器。其中两个把三者都渲染成普通单元格，没有任何警告，标记则成了看不见的 HTML 注释。第三个是使用默认设置的 CommonMark 渲染器，它根本没有把这张表渲染成表格。第二轮中，我们用自己的 linter 在四张表格上检查了我们补上的那一半。它报告了那张带标记的表格，并按行和列指出了 3 个空单元格。同一张表去掉标记、带标记的表格放进代码块、带标记但每个单元格都已填写，这三种情况它都没有报告。
 
 ## 从正文里的路径猜出依赖
 
@@ -77,6 +77,10 @@ acme-lint warning: design/order-states.md, table at line 12 has 3 unfilled cells
 **缺了什么**。“检查清单拦不下变更”一节提到的三个遗漏步骤，根源只有一个：没有任何页面说明某项状态保存在哪台机器上、由谁读取。每个页面对自己服务的描述都没错，但跨越多个页面的那个事实，哪里都没有写。
 
 **我们补上了什么**。新写了一个页面，列出所有保存状态的地方，以及各由谁读取；检查清单也加了第一项：动手之前，先列出这次变更会读写哪些文件。这个页面同样受配置哈希检查的约束，所以不会悄无声息地过时。证据：亲历。
+
+## 整页的证据
+
+本页仍为亲历 (`experienced`)。六项中有四项含有实测的部分，已在各自的节中列出。检查清单和存在于所有页面之外的状态各只发生过一次，而且检查清单是和它的检查一起出现的，从来没有一段只有检查清单的时期可供统计。这两项我们无法测量，所以整份清单也无法测量。
 
 ## 它们的共同点
 

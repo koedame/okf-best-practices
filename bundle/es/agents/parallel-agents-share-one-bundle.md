@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Agentes en paralelo en un bundle"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/parallel-agents-share-one-bundle.md
-x-okfbp-source-sha256: "af493c7bb67fddbbe96d11bd7fc5088f64bc753c909754f6598a25f76cf44b01"
+x-okfbp-source-sha256: "91ef13240f20ff7aa33e4a1c69d42f3d9614ee7dcb43f908a0ea5d321d1d4e66"
 ---
 
 # Varios agentes en paralelo en una misma copia de trabajo compiten por las mismas huellas digitales
@@ -61,4 +61,6 @@ Si en una copia de trabajo solo escribe una persona o un agente cada vez, o cada
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. Los dos problemas nos ocurrieron, y los contamos en nuestro historial de versiones. La colisión de numeración apareció tres veces en nuestros registros de decisión. La disputa por las huellas digitales apareció en nuestros documentos de diseño a nivel de sistema, que llevan las huellas digitales que el plan descartado habría extendido por todas partes: unos 240 commits en unas dos semanas, con las proporciones de arriba. No ejecutamos el plan descartado, así que no podemos decir cuánto peor habría sido. Nuestro historial muestra los cambios una vez resueltos, así que no pudimos contar los conflictos de integración en sí; la cifra de «menos de una hora después de otra tarea» mide con qué frecuencia los escritores coincidieron en el mismo documento, no con qué frecuencia chocaron. En otros casos las cifras pueden ser distintas.
+Nivel de evidencia: `experienced`. Los dos problemas nos ocurrieron, y los contamos en nuestro historial de versiones. La colisión de numeración apareció tres veces en nuestros registros de decisión. La disputa por las huellas digitales apareció en nuestros documentos de diseño a nivel de sistema, que llevan las huellas digitales que el plan descartado habría extendido por todas partes: unos 240 commits en unas dos semanas, con las proporciones de arriba. No ejecutamos el plan descartado, así que no podemos decir cuánto peor habría sido. Nuestro historial muestra los cambios una vez resueltos, así que no pudimos contar los conflictos de integración en sí; la cifra de «menos de una hora después de otra tarea» mide con qué frecuencia los escritores coincidieron en el mismo documento, no con qué frecuencia chocaron.
+
+Más adelante contamos también a qué cambio seguía cada actualización de una huella digital, sobre unas 1200 actualizaciones en los documentos poco detallados durante unas tres semanas y media. El 57 % se hizo en el mismo commit que el cambio de código, y el 30 %, en la misma tarea justo después. El 9 %, unas 110, reescribió una huella digital para un código que había cambiado otra tarea, con una mediana de unas 12 horas después. En los resúmenes de módulo, donde el desfase solo informa, lo hizo el 42 % de unas 510 actualizaciones, normalmente más de medio día después. Así que los documentos que bloquean hacen que cada tarea limpie su propio desfase, y los que solo informan lo dejan para quien pase después. En otros casos las cifras pueden ser distintas.

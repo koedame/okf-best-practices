@@ -1,18 +1,20 @@
 ---
 type: Practice
 title: "Fijar las palabras en una tabla y hacer que una prueba lea la columna «no usar»"
-description: "El manual de nuestra herramienta mantiene una tabla de 70 términos, 39 de ellos con palabras que no deben usarse, y una prueba lee esa columna. Una palabra añadida a la columna se hace cumplir en todo lo que imprime la herramienta, sin tocar la prueba. Cuando una palabra significa dos cosas, cada significado tiene su propia entrada."
+description: "El manual de nuestra herramienta mantiene una tabla de 70 términos, 39 de ellos con palabras que no deben usarse, y una prueba lee esa columna. En una prueba, cada una de 5 palabras añadidas a la columna se detectó en la salida de la herramienta sin cambiar la prueba; escritas solo en la guía de estilo, no se detectó ninguna. Cuando una palabra significa dos cosas, cada significado tiene su propia entrada."
 tags: [links, terminology, glossary, checks]
 x-okfbp-nav-title: "Un nombre por cosa, en una tabla"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/one-name-per-thing-in-a-table.md
-x-okfbp-source-sha256: "30bef5fcdf35ef574e5f3e696db51a7933965fa5fa8f05bca50ba23df9808963"
+x-okfbp-source-sha256: "5e274913049fac408cb0b052ab479c479b5d1abe3c134913411af5761c9a2a05"
 ---
 
 # Fijar las palabras en una tabla y hacer que una prueba lea la columna «no usar»
 
 Conviene dar una sola palabra a cada cosa que se nombra y anotar la elección en una tabla que recoja la palabra que se usa y las palabras que no. Después, una prueba lee la segunda columna. Una regla que vive solo en una guía de estilo depende de que cada redactor la recuerde. Una regla que lee una prueba se hace cumplir en cada página y en cada mensaje desde el momento en que se añade.
+
+Esta página es `measured`. En una copia de la herramienta añadimos palabras a la columna y a la guía de estilo, después pusimos cada palabra en un mensaje y contamos lo que detectó la prueba. Las cifras están en «Cómo lo sabemos».
 
 ## Qué pasó
 
@@ -61,6 +63,17 @@ Una sustitución que sigue la tabla y conserva el significado cuenta como edici�
 
 ## Cómo lo sabemos
 
-Esto es `experienced`. La tabla, la prueba y los cambios de nombre existen, y contamos las filas de la tabla y los archivos que tocó cada cambio. No medimos si las palabras coherentes confundían menos a los lectores. No tenemos un recuento de cuántas palabras incorrectas detectó la prueba, porque la herramienta no guarda ese recuento. No contamos con qué frecuencia un nombre inglés dividido nos llevó a separar dos conceptos.
+Nivel de evidencia: `measured` para la afirmación del título: una palabra añadida a la columna se detecta sin tocar la prueba, y una palabra escrita solo en prosa no. Antes de medir, anotamos qué contaría en contra: que alguna de las palabras no se detectara, que una palabra se marcara antes de usarse o que hiciera falta cambiar la prueba.
+
+Hicimos una copia del repositorio de la herramienta y elegimos cinco palabras inventadas que no aparecían en ningún lugar de él. Para cada palabra, partiendo de una copia limpia, la añadimos a la columna «no usar» de la tabla y ejecutamos la comprobación que ejecuta la prueba. Después pusimos la palabra en un mensaje que imprime la herramienta y volvimos a ejecutar la comprobación. Repetimos lo mismo con la palabra escrita solo como una frase en la guía de estilo, y no en la tabla.
+
+| Dónde se escribió la palabra | Marcada antes de que el mensaje la usara | Marcada después |
+|---|---|---|
+| La columna «no usar» de la tabla | 0 de 5 | 5 de 5 |
+| Una frase de la guía de estilo | 0 de 5 | 0 de 5 |
+
+Los archivos de la prueba no se cambiaron en ninguna ejecución. También añadimos a la columna tres palabras corrientes que la herramienta ya usa, para ver hasta dónde llega una sola palabra añadida. Se marcaron de 71 a 192 veces cada una, en 23 a 51 archivos. Cada ejecución se hizo una vez; la comprobación lee archivos y da el mismo resultado cada vez.
+
+El resto es `experienced`. La tabla, los cambios de nombre y los recuentos de archivos son reales, y contamos las filas de la tabla y los archivos que tocó cada cambio. La tabla ha crecido desde entonces: ahora tiene 77 filas, 42 de ellas con palabras que no deben usarse. No medimos si las palabras coherentes confundían menos a los lectores. No tenemos un recuento de cuántas palabras incorrectas ha detectado la prueba con el tiempo, porque la herramienta no guarda ese recuento. No contamos con qué frecuencia un nombre inglés dividido nos llevó a separar dos conceptos, y no probamos la comprobación de los nombres en el código.
 
 Para otras formas de mantener un dato en un solo lugar, véase [Escribir un valor contado una vez y apuntar a la página que lo posee](write-a-value-once-and-point-to-it.md).

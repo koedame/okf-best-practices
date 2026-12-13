@@ -7,12 +7,12 @@ x-okfbp-nav-title: "Un solo mecanismo de huella digital"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/one-fingerprint-mechanism.md
-x-okfbp-source-sha256: "2af779ca5f81ccb2785067ec9c31a8b0434ca7c089e1e72eb4769c57b90b2e5b"
+x-okfbp-source-sha256: "e2d4c2e6c9f1928e51070dac8e98c4e0a96c43a180cc5f0f3b50bd306bb5f391"
 ---
 
 # Dos mecanismos de huella digital acabaron haciendo el mismo trabajo
 
-Si en un repositorio dos mecanismos responden a «¿está este documento atrasado respecto a lo que describe?», habrá que acabar manteniendo, sellando y explicando los dos. Conviene elegir uno antes de que se extienda el segundo.
+Si en un repositorio dos mecanismos responden a «¿está este documento atrasado respecto a lo que describe?», habrá que acabar manteniendo y explicando los dos, y sellando los dos cada vez que cambie lo que describen. Conviene elegir uno antes de que se extienda el segundo.
 
 ## Qué ocurrió
 
@@ -60,7 +60,7 @@ Descartamos una alternativa. La herramienta tiene un tipo de documento para arqu
 
 ## Qué costó y cuándo tiene sentido tener dos
 
-El cambio supuso tocar 16 páginas, modificar el interior de la comprobación y cambiar el formato de la huella digital. Además, no fue completo: otra página más, una lista de comprobación, también llevaba el hash antiguo y se quedó con él. Dos semanas después sigue teniendo el hash antiguo, y la comprobación sigue leyendo los dos formatos. Cuando se piensa retirar un segundo mecanismo, sus últimos usuarios tienden a mantenerlo vivo. El cambio también ató las páginas de diseño a la versión de la herramienta: una versión que cambie cómo se calculan las huellas digitales debe esperar hasta que las páginas estén migradas (véase [Adoptar una versión nueva de una herramienta solo si funciona con el propio bundle](../versions/gate-upgrades-on-your-own-bundle.md)).
+El cambio supuso tocar 16 páginas, modificar el interior de la comprobación y cambiar el formato de la huella digital. Además, no fue completo: otra página más, una lista de comprobación, también llevaba el hash antiguo y se quedó con él. El mecanismo antiguo siguió unas dos semanas solo por esa página. En ese tiempo reescribimos la comprobación en otro lenguaje y tuvimos que portar también el código del hash antiguo. Además, añadimos una entrada en el formato antiguo a una prueba que se ejecuta antes de las integraciones. Retirar al final el mecanismo antiguo eliminó unas 220 líneas: código de la comprobación, pruebas y una biblioteca de hash que no usaba nada más. Cuando se piensa retirar un segundo mecanismo, sus últimos usuarios tienden a mantenerlo vivo, y mientras tanto hay que seguir manteniéndolo. El cambio también ató las páginas de diseño a la versión de la herramienta: una versión que cambie cómo se calculan las huellas digitales debe esperar hasta que las páginas estén migradas (véase [Adoptar una versión nueva de una herramienta solo si funciona con el propio bundle](../versions/gate-upgrades-on-your-own-bundle.md)).
 
 Tener dos mecanismos está bien cuando responden a preguntas distintas. Mantuvimos a la vez un detector de contenido desactualizado basado en el historial, que avisa cada semana (véase [El contenido desactualizado se puede detectar con el historial, sin hashes en el frontmatter](staleness-from-history.md)), y una huella digital que bloquea integraciones en unas pocas páginas de diseño: hacen trabajos distintos con distinta fuerza. El problema era tener dos mecanismos para las mismas páginas, con la misma fuerza y para la misma pregunta.
 
@@ -70,4 +70,4 @@ Antes de añadir un hash o una huella digital al frontmatter, conviene enumerar 
 
 Nivel de evidencia: `experienced`. Ocurrió una vez, con un conjunto de unas 16 páginas. No medimos cuánto habría costado mantener ambos.
 
-Lo que sigue se midió en el historial de commits: el esquema de hash funcionó durante 2,7 días antes de que la herramienta de trazabilidad llegara al repositorio, y las páginas se pasaron 36 minutos después de la herramienta, de modo que los dos mecanismos convivieron en la rama principal mucho menos de una hora. Justo antes del cambio, diecisiete páginas llevaban el hash antiguo; 16 se pasaron y una se quedó. Durante esos 2,7 días, alrededor de 1 de cada 5 commits de la rama principal, unos 90 de unos 430, tocaron las páginas de diseño. La afirmación central, que dos mecanismos para un mismo trabajo obligan a mantener los dos, sigue siendo una experiencia, no una medición.
+Lo que sigue se midió en el historial de commits: el esquema de hash funcionó durante 2,7 días antes de que la herramienta de trazabilidad llegara al repositorio, y las páginas se pasaron 36 minutos después de la herramienta, de modo que los dos mecanismos convivieron en la rama principal mucho menos de una hora. Justo antes del cambio, diecisiete páginas llevaban el hash antiguo; 16 se pasaron y una se quedó. Durante esos 2,7 días, alrededor de 1 de cada 5 commits de la rama principal, unos 90 de unos 430, tocaron las páginas de diseño. También contamos las dos semanas en que solo la lista de comprobación siguió con el hash antiguo. Entre unos 3300 commits de la rama principal, dos cambiaron el mecanismo antiguo solo para que siguiera funcionando: el paso a otro lenguaje y la entrada de prueba en el formato antiguo. El archivo fuente de la lista de comprobación no cambió en ese tiempo, así que nunca hubo que volver a sellar su hash. Después buscamos la misma situación en otros sitios. Ninguno de nuestros otros bundles, unas dos docenas, tiene una página con una segunda clave de huella digital, ni ahora ni en su historial. Con un solo caso, la afirmación central, que dos mecanismos para un mismo trabajo obligan a mantener los dos, sigue siendo una experiencia, no una medición.

@@ -20,7 +20,7 @@ This page is `measured` for the checks: we planted 60 writer mistakes in a copy 
 
 - **No overhead.** A new page is a new file. There is no frontmatter to write, no index line to add, no check to pass.
 - **Every tool reads it the same way.** Renderers, wikis, site generators and size limits all expect a page to start with its content. Frontmatter is the first thing that breaks when you send a file somewhere else (see [frontmatter breaks exports](../adopt/frontmatter-breaks-exports.md)).
-- **No version churn.** Markdown does not change under you. OKF is before 1.0, and a minor version may contain breaking changes (OKF v0.3 §12). See [four breaking changes in two upgrades](../versions/four-breaking-changes-in-two-upgrades.md).
+- **No version churn.** Markdown does not change under you. OKF is before 1.0, and a minor version may contain breaking changes (OKF v0.3 §12). See [four listed breaking changes in two upgrades, and one unlisted](../versions/four-breaking-changes-in-two-upgrades.md).
 - **Search works as well.** In our test, an agent answered the same 24 questions equally well over plain and OKF-shaped pages (see [OKF and search](okf-and-search.md)).
 
 For a handful of pages that one person maintains, these points usually win.

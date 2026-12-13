@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Juicio mediante decisiones"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/judgment-entered-through-decisions.md
-x-okfbp-source-sha256: "2fec7e8640128f1496eee357a182885279c3d323a6687d858e21060747d7828e"
+x-okfbp-source-sha256: "8f56d889fe0d62c290b9f7734b930ade15145461e50abdcd891e46870da79bcd"
 ---
 
 # Las personas juzgaron mediante decisiones sobre preguntas abiertas, no mediante revisiones
@@ -20,7 +20,7 @@ Cuando contamos los bundles de trazabilidad de unos 20 proyectos, las personas n
 
 **Decisiones: muchas.** En un bundle de unos 210 documentos, el responsable decidió directamente 18 de 38 preguntas abiertas y dejó 14 a un agente, que registró cada una con el nombre de su propio modelo. En un bundle de unos 90 documentos, una persona tomó 10 decisiones y ninguna revisión. Esas decisiones cambiaron requisitos y diseños, y los agentes llevaron los cambios a los documentos descendentes.
 
-**Quién encontró los defectos: los agentes.** En el bundle de unos 210 documentos, agentes revisores independientes hicieron varias rondas. Una ronda leyó 867 pares de documentos y planteó 226 hallazgos. De los 25 defectos registrados en ese bundle, 24 los encontraron agentes y 1 una persona.
+**Quién encontró los defectos: los agentes.** En el bundle de unos 210 documentos, agentes revisores independientes hicieron varias rondas. Una ronda leyó 867 pares de documentos y planteó 226 hallazgos. De los 25 defectos registrados en ese bundle cuando hicimos el recuento, 24 los encontraron agentes y 1 una persona.
 
 **La cola de revisiones no se movió.** En el mismo bundle, una necesidad de nivel superior esperaba una revisión humana, con 171 elementos descendentes: 24 documentos, 95 pruebas y 52 archivos de código. El veredicto de publicación se quedó en «no se puede publicar».
 

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "OKF와 일반 Markdown"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-plain-markdown.md
-x-okfbp-source-sha256: "1fc60075de2dc086efa803a2c2d7b1b408b4e976add848aaa94b818db988c900"
+x-okfbp-source-sha256: "259141037f024dca4c85e03027c18a2e52be89520fb21b2974282c6268ec17a3"
 ---
 
 # OKF가 일반 Markdown에 더하는 것은 타입, 인덱스, 검사입니다
@@ -22,7 +22,7 @@ OKF는 Markdown을 대체하지 않습니다. 개념은 `type`을 선언하는 Y
 
 - **부담이 없습니다**. 새 페이지는 그냥 새 파일입니다. 쓸 frontmatter도, 추가할 인덱스 줄도, 통과해야 할 검사도 없습니다.
 - **모든 도구가 똑같이 읽습니다**. 렌더러, 위키, 사이트 생성기, 크기 제한은 모두 페이지가 본문으로 시작한다고 가정합니다. 파일을 다른 곳으로 보낼 때 가장 먼저 깨지는 것이 frontmatter입니다 ([frontmatter는 내보내기를 깨뜨립니다](../adopt/frontmatter-breaks-exports.md) 참고).
-- **형식이 바뀌지 않습니다**. 쓰는 도중에 Markdown이 바뀔 일은 없습니다. OKF는 1.0 이전이어서 마이너 버전에도 호환성이 손상되는 변경이 들어갈 수 있습니다 (OKF v0.3 §12). [업그레이드 두 번에 호환성이 손상되는 변경 네 건](../versions/four-breaking-changes-in-two-upgrades.md)을 참고하세요.
+- **형식이 바뀌지 않습니다**. 쓰는 도중에 Markdown이 바뀔 일은 없습니다. OKF는 1.0 이전이어서 마이너 버전에도 호환성이 손상되는 변경이 들어갈 수 있습니다 (OKF v0.3 §12). [업그레이드 두 번에 나열된 호환성이 손상되는 변경 네 건과 나열되지 않은 한 건](../versions/four-breaking-changes-in-two-upgrades.md)을 참고하세요.
 - **검색이 똑같이 동작합니다**. 테스트에서 에이전트는 같은 질문 24개에 일반 페이지와 OKF 형태의 페이지 모두에서 똑같이 잘 답했습니다 ([OKF와 검색](okf-and-search.md) 참고).
 
 한 사람이 관리하는 페이지 몇 개라면 보통은 이 장점이 더 큽니다.

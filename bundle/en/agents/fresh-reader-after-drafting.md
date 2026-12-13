@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: After drafting, have a reader who did not write the documents read the whole set
-description: A checker with no findings does not say that an ID points at the page it should, or that two pages agree on a value. We hand the finished set to a different agent, with no request written by the author. In one bundle of about 210 documents, such readers found 24 of the 25 recorded defects.
+description: A checker with no errors does not say that an ID points at the page it should, or that two pages agree on a value. We hand the finished set to a different agent, with no request written by the author. In one bundle, the checker reported no errors while such readers recorded 226 findings, 32 of them on what IDs point at and on shared values.
 tags: [agents, review, drafting, defects]
 x-okfbp-nav-title: "Fresh reader after drafting"
 x-okfbp-evidence: experienced
@@ -24,7 +24,7 @@ When a draft is finished, and before it goes to implementation, we start a diffe
 
 Three rules keep the reading independent.
 
-- **The author does not write the request.** A request written by the author carries the author's assumptions. The reader gets the standard items and the documents, and nothing else.
+- **The author does not write the request.** A request written by the author carries the author's assumptions. The reader gets the standard items and the documents, and nothing else. In a small test this rule made no difference (see below); we keep it because it costs nothing.
 - **The reader reads the documents, not the conversation.** If the answer is only in the author's head, it is a gap in the documents.
 - **Findings are handled by kind.** A finding the agent may fix, it fixes. A finding that touches what a person wants goes into an open question. See [Have agents hand needs, requirements and acceptance criteria back to a person](agents-hand-back-intent-documents.md).
 
@@ -49,6 +49,10 @@ The report says how far the reader got. A reader that read half the documents sa
 
 ## How we know
 
-Experienced. In one bundle of about 210 documents, 25 defects are recorded with who found them. A reading agent that had not written the documents found 21 on one day. A second reading agent found 3 more a few days later. A person found 1. Of the 25, 18 were fixed and 7 accepted, and 15 are low and 10 are medium in severity. None is higher.
+Experienced, with two parts measured.
 
-We did not record what the checker reported before each reading, so we cannot say that it had no findings and the readers still found defects. We have no count of defects that a reader missed, and no comparison with the same set read by its author. Your numbers may differ.
+**What the checker said, and what the readers found.** We went back to the state of one bundle, then about 140 documents, just before readers who had not written it read the whole set. Our checker, run on that state, reported 0 errors. Its 69 warnings were about tests not yet automated and about drift from code or tests. None was about what an ID points at or whether values agree. Two reading agents then read 95 of the documents, about 870 document pairs in all, and recorded 226 findings on 64 documents. 32 were about an ID pointing at the wrong page, a value shared between pages, or a copied value. The same day, 131 of the design and test-design findings and 28 findings from a second reading were fixed. The records do not say how many findings were wrong.
+
+**A small test with planted defects.** We wrote a bundle of 16 files with six planted defects: three IDs pointing at a page that does not say what the citing page claims, and three values that disagree between pages. The official validator reported 0 errors and 0 warnings. A reading agent was given the bundle five times with only the standard review items, and five times with a request in the author's voice that repeated the author's wrong assumptions. Both found all 30 planted defects. So in this test the checker missed every defect and a reader found every one. The author's request did not hide any of them.
+
+We have not compared a reader with the agent that actually wrote the documents. In the test, the request only claimed to come from the author. We have no count of defects that readers missed in real bundles. An earlier version of this page cited 25 recorded defects as found by readers; those were product defects from a review before a release, not findings from reading documents, so we no longer use them here. Your numbers may differ.

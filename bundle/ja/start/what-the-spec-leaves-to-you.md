@@ -6,7 +6,7 @@ tags: [specification, conformance, conventions]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-the-spec-leaves-to-you.md
-x-okfbp-source-sha256: "306658ab39e9d7910275e7675cddcabfbf485becb7090b5a0fc1bcbaf743c83a"
+x-okfbp-source-sha256: "b2477de03f5bf2a6c40f627a51aad455458fbc4e4072d3554bb13c04e218595f"
 ---
 
 # 適合の条件は 2 つで、規約は自分で足す
@@ -80,7 +80,7 @@ x-okfbp-source-sha256: "306658ab39e9d7910275e7675cddcabfbf485becb7090b5a0fc1bcba
 
 ## 規約を足すコスト
 
-規約を 1 つ足すたびに、チェックが 1 つ要ります。チェックがなければ、ページが増えるにつれて規約は守られなくなります。規約は少なく抑えてください。1.0 より前のマイナーバージョンには破壊的変更が含まれることがあります（OKF v0.3 §12）。そのため、`type`、`title`、`description` のように長く変わっていないキーを土台にした規約は、新しいフィールドを土台にした規約より、維持のコストが低く済みます。バージョンの変更の記録は、[2 回のアップグレードで、破壊的変更が 4 つあった](../versions/four-breaking-changes-in-two-upgrades.md)にあります。
+規約を 1 つ足すたびに、チェックが 1 つ要ります。チェックがなければ、ページが増えるにつれて規約は守られなくなります。規約は少なく抑えてください。1.0 より前のマイナーバージョンには破壊的変更が含まれることがあります（OKF v0.3 §12）。そのため、`type`、`title`、`description` のように長く変わっていないキーを土台にした規約は、新しいフィールドを土台にした規約より、維持のコストが低く済みます。バージョンの変更の記録は、[2 回のアップグレードで、一覧に載った破壊的変更が 4 つ、載っていないものが 1 つあった](../versions/four-breaking-changes-in-two-upgrades.md)にあります。
 
 規約が要らないなら、OKF も要らないかもしれません。[OKF を使わなくてよい場合](when-not-to-use-okf.md)を参照してください。
 

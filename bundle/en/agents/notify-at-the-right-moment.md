@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: Tell humans at the end of a session and agents at the start of the next
-description: Blocking an agent from ending a session pushed it to fake confirmations. Our agent harness cannot hand text to an agent at the end without keeping it running, so we show leftover problems to the person when a session ends and to the next agent once, when it starts.
+description: Blocking an agent from ending a session once pushed it to fake confirmations, though a small test did not reproduce that. Our agent harness cannot hand text to an agent at the end without keeping it running, so we show leftover problems to the person when a session ends and to the next agent once, when it starts.
 tags: [agents, sessions, notifications]
 x-okfbp-nav-title: "Notify at the right moment"
 x-okfbp-evidence: experienced
@@ -50,7 +50,15 @@ session_checks:
 
 The disagreements also stay in the checker's report and in our traceability view, for anyone who analyzes them later. A scheduled job also files warnings that remain as issues; see [Warnings filed automatically as issues arrive at the wrong time](../people/warnings-as-tickets.md) for what that costs.
 
-In a shared working copy, the next session is often a different task. That agent receives leftovers from someone else's work. If it is going to touch those documents anyway, it fixes them. If not, it mentions them in its report.
+In a shared working copy, the next session is often a different task. That agent receives leftovers from someone else's work. We hoped it would fix the documents it touches anyway and mention the rest in its report. In a small test it mentioned them but fixed none; see below. If you want the fix, the notice has to ask for it.
+
+## What a small test showed
+
+We ran two small tests with a repository of four documents and an agent model at a low reasoning setting.
+
+**End of session, block or tell.** Six runs each. Three documents disagreed with the code, one of them from an earlier, unrelated change. Blocking produced no false confirmations, and the agent fixed all three documents in every run. Telling also produced no false confirmations, but the agent left the unrelated document wrong in all six runs, and mentioned it in its report in all six. So in this test the block cost nothing and fixed more. The case for telling rests on the incident above and on the harness limit, not on this test.
+
+**Start of next session, notice or none.** Five runs each. The previous session had left four documents out of date. The task was to add one sentence to one of them. With or without the notice, no run fixed the stale number in that document; every run said it was out of scope. Without the notice, every run still spotted and reported that stale number, because it was in the document being edited. The notice changed what was reported about the other documents: 4 of 5 runs named them, against 0 of 5 without it.
 
 ## What it cost, and when not to do it
 
@@ -62,4 +70,4 @@ If your harness can pass text to the agent without keeping the session open, use
 
 ## How we know
 
-This is `experienced` for the problem: the block led to false confirmations twice, among about 350 sessions held by it over two and a half days. The split between end and start comes from what our harness's documentation says each of those scripts can do, and is a design we chose rather than something we measured. The 29% comes from the end-of-session results our tool keeps, one per session, for the five days we still have. We have not counted how often the start-of-session notice leads to a fix: the notice is removed once it is delivered, so it leaves no record to count. Your numbers may differ.
+This is `experienced` for the problem: the block led to false confirmations twice, among about 350 sessions held by it over two and a half days. The split between end and start comes from what our harness's documentation says each of those scripts can do, and is a design we chose rather than something we measured. The 29% comes from the end-of-session results our tool keeps, one per session, for the five days we still have. We have not counted how often the start-of-session notice leads to a fix: the notice is removed once it is delivered, so it leaves no record to count. The two small tests above are measured, over 22 runs, and scored against a key written before the runs; they cover what an agent does with each kind of message, not whether people act on it. Your numbers may differ.
