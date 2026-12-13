@@ -4,10 +4,10 @@ title: Declarar en cada página qué lado se corrige cuando no coincide con lo q
 description: Un bundle no tiene una sola fuente de verdad. Marcamos cada página como escrita a mano, reflejada de una fuente externa o generada a partir del código, y esa marca indica qué lado corregir cuando los dos no coinciden. De unas 2800 páginas que declaran un origen, unas dos de cada tres están escritas a mano y una de cada tres procede del código.
 tags: [trust, source-of-truth, mirrors, extensions]
 x-okfbp-nav-title: "Declarar qué lado se corrige"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/declare-which-side-gets-fixed.md
-x-okfbp-source-sha256: "2ddfd9649de2f01ba53d0d4901cb11eec8016de5e79800a026135b3230f999fb"
+x-okfbp-source-sha256: "d7ee2b3e8dffa0959696dcec2acdc819d70e746e9f3dbcad6b6fd1ea389110ad"
 ---
 
 # Declarar en cada página qué lado se corrige cuando no coincide con lo que describe
@@ -67,6 +67,15 @@ Si se nombra un solo lugar como fuente de verdad de todo el bundle, ocurre una d
 
 ## Cómo lo sabemos
 
-Esto es `reasoned`. El argumento es el de arriba: la misma advertencia exige actuaciones distintas según dónde esté la verdad, y una sola fuente de verdad no describe un bundle con páginas externas y generadas. Los recuentos salen de buscar en nuestros 23 bundles las páginas que declaran un origen.
+Nivel de evidencia: `measured`. Dimos a un agente LLM seis discrepancias entre una página y el archivo que describe, cada una un ajuste con dos números distintos, y le preguntamos qué lado corregir en ese momento: la página, el archivo, o ninguno hasta preguntar al dueño. Cada ejecución tenía 2 páginas escritas a mano, 2 reflejadas y 2 generadas, en un orden distinto cada vez. Lo ejecutamos 4 veces con la clave de origen y una leyenda de tres líneas, y 4 veces sin ellas.
 
-Una parte es experiencia. Un proyecto pasó unos 140 documentos de `mirrored` a `authored` cuando se borraron sus originales. No contamos cuántas páginas `derived` pasaron a `authored` tras una revisión. No medimos si declarar el origen redujo las correcciones equivocadas, y no tenemos un recuento de las discusiones que la declaración evitó.
+| | Lado correcto elegido | Páginas escritas a mano | Páginas reflejadas y generadas |
+|---|---|---|---|
+| Con la clave de origen | 24 de 24 (100 %) | preguntó al dueño, 8 de 8 | corrigió la página, 16 de 16 |
+| Sin ella | 16 de 24 (66,7 %) | cambió la página para que coincidiera con el archivo, 8 de 8 | corrigió la página, 16 de 16 |
+
+Sin la clave, el agente nunca preguntó. Tomó el archivo como la verdad todas las veces, también en las páginas que registraban la decisión de una persona. Con la clave, preguntó solo por esas. Fue un solo modelo con un nivel de esfuerzo bajo, con páginas pequeñas y una leyenda corta, así que las cifras de otros equipos pueden ser distintas. El umbral que fijamos antes de las ejecuciones era una diferencia de al menos 20 puntos porcentuales y al menos un 80 % con la clave.
+
+El argumento de arriba sigue en pie: la misma advertencia exige actuaciones distintas según dónde esté la verdad. Los recuentos de orígenes declarados salen de buscar en nuestros 23 bundles las páginas que declaran uno.
+
+Una parte es experiencia. Un proyecto pasó unos 140 documentos de `mirrored` a `authored` cuando se borraron sus originales. No contamos cuántas páginas `derived` pasaron a `authored` tras una revisión. No medimos si declarar el origen redujo las correcciones equivocadas en nuestros propios bundles, y no tenemos un recuento de las discusiones que evitó allí. No probamos qué cuesta una declaración equivocada.

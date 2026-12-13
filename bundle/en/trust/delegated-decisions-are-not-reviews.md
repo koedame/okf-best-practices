@@ -51,6 +51,13 @@ If one person owns every decision and an agent never decides in their place, you
 
 Experienced. We counted the decision records in the bundles of our projects once, with a search over the frontmatter of the open questions. Of 58 recorded decisions, 36 are people's own decisions and 22 name a person in `delegated-by`. Those 22 are in three bundles: 14, 7 and 1. In 21 of them an agent decided, within about a week; the other was recorded under a team name. We found no agent decision without `delegated-by`.
 
-That count does not show the command refused anything. We keep no record of how often it did, and we have not compared the quality of delegated decisions with the owner's own. Your numbers may differ.
+That count does not show the command refused anything in real use. We keep no record of how often it did, and we have not compared the quality of delegated decisions with the owner's own.
+
+Two parts are measured, and they do not reach the claim in the title, so the page stays experienced.
+
+- **The command keeps the records apart.** In throwaway projects, we gave the command an agent's decision 3 ways it should refuse: with no `delegated-by`, with `delegated-by: "human:"` and no id, and with a `team:` actor. It refused all 3 and wrote nothing. A correct delegation was accepted. The tool counted it as delegated, not as human-reviewed, and the official scan script still rated the page unverified. Each case ran once.
+- **Readers without the record did not guess.** We gave an LLM agent 6 settled questions, 3 settled by the owner and 3 by an agent, and asked who decided and whether a person had approved it. With the record, it named who decided in 18 of 18 answers. With only `status: stable` and a "Decision:" line, it answered "unknown" to all 36 questions. It never claimed the owner decided or a person approved. We had expected readers to over-read a bare decision, and set a line for that before the runs. They did not, so we cannot say the record prevents a mix-up. It does give the reader an answer the page otherwise lacks. That was 3 runs per form, with one model.
+
+Your numbers may differ.
 
 See also [People judged through decisions on open questions, not through reviews](../people/judgment-entered-through-decisions.md) for how decisions reached our bundles at all.

@@ -4,7 +4,7 @@ title: Declare for each page which side gets fixed when it disagrees with what i
 description: A bundle does not have one source of truth. We mark each page as written by hand, mirrored from outside or generated from code, and that mark says which side to fix when the two disagree. Of about 2,800 pages that state an origin, about two in three are written by hand and one in three come from code.
 tags: [trust, source-of-truth, mirrors, extensions]
 x-okfbp-nav-title: "Declare which side gets fixed"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -65,6 +65,15 @@ If you name one place as the source of truth for the whole bundle, one of two th
 
 ## How we know
 
-This is `reasoned`. The argument is the one above: the same warning calls for different action depending on where the truth sits, and a single source of truth does not describe a bundle with outside and generated pages. The counts come from searching our 23 bundles for pages that state an origin.
+Measured. We gave an LLM agent six disagreements between a page and the file it describes, each a setting with two different numbers, and asked which side to fix now: the page, the file, or neither until it asked the owner. Each run had 2 pages written by hand, 2 mirrored and 2 generated, in a different order each time. We ran it 4 times with the origin key and a three-line legend, and 4 times without them.
 
-Part of this is experience. One project moved about 140 documents from `mirrored` to `authored` when their originals were deleted. We have not counted how many `derived` pages were switched to `authored` after review. We did not measure whether declaring the origin reduced wrong fixes, and we have no count of the arguments the declaration prevented.
+| | Right side chosen | Pages written by hand | Mirrored and generated pages |
+|---|---|---|---|
+| With the origin key | 24 of 24 (100%) | asked the owner, 8 of 8 | fixed the page, 16 of 16 |
+| Without it | 16 of 24 (66.7%) | changed the page to match the file, 8 of 8 | fixed the page, 16 of 16 |
+
+Without the key, the agent never asked. It made the file the truth every time, including for the pages that recorded a person's decision. With the key, it asked only about those. This was one model at low effort, with small pages and a short legend, so your numbers may differ. Our line, set before the runs, was a gap of at least 20 points and at least 80% with the key.
+
+The argument above still holds: the same warning calls for different action depending on where the truth sits. The counts of declared origins come from searching our 23 bundles for pages that state one.
+
+Part of this is experience. One project moved about 140 documents from `mirrored` to `authored` when their originals were deleted. We have not counted how many `derived` pages were switched to `authored` after review. We did not measure whether declaring the origin reduced wrong fixes in our own bundles, and we have no count of the arguments it prevented there. We did not test what a wrong declaration costs.

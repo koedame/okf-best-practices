@@ -4,10 +4,10 @@ title: 팀 행위자의 확인은 사람의 검토로 치지 않으니, 행위�
 description: OKF에서는 사람 행위자만 페이지를 human-reviewed로 올릴 수 있고, 팀 행위자는 machine-confirmed까지만 올라갑니다. 일상 작업에는 팀 행위자 하나로 서명하고, 사람 행위자는 그 사람이 그 페이지를 확인했을 때만 씁니다. 행위자 이름은 첫 페이지를 쓰기 전에 정했습니다.
 tags: [trust, actors, review]
 x-okfbp-nav-title: "팀은 사람이 아님"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/team-is-not-human.md
-x-okfbp-source-sha256: "b38494c991c6bdd354f995f7c1327d1477d3782f838c470e1cd777740a539a2e"
+x-okfbp-source-sha256: "a2eac89e543a7c7c6461b7b80ceb87a170a5ab522d02fdd9130be3da7d727b1e"
 ---
 
 # 팀 행위자의 확인은 사람의 검토로 치지 않으니, 행위자 이름부터 정하세요
@@ -60,6 +60,6 @@ verified:
 
 ## 근거
 
-근거 수준은 `reasoned`(추론)입니다. tier 규칙은 명세에서 가져왔습니다(OKF v0.3 §5.3, §7). 행위자를 어떻게 정할지는 측정이 아니라 결정입니다.
+근거 수준은 `measured`(측정)입니다. tier 규칙은 명세에서 가져왔고(OKF v0.3 §5.3, §7), 도구가 그 규칙을 따르는지 확인했습니다. 행위자마다 페이지를 하나씩 두고 각 페이지에 유효한 `verified` 이벤트를 하나씩 단 작은 번들을 만들어, 명세와 함께 배포되는 소비자 스크립트를 한 번 실행했습니다. 사람이 아닌 행위자 6개는 모두 machine-confirmed가 되었습니다. `team:acme`, `team:docs-lead`, `process:ci`, 에이전트 `<producer>/<version>`, 정의되지 않은 스킴 `org:acme`, 대문자로 시작하는 `Human:alex`입니다. `human:` 행위자 2개는 모두 human-reviewed가 되었습니다. 오래된 `human:` 이벤트와 유효한 `team:` 이벤트가 함께 있는 페이지도 machine-confirmed에서 멈췄습니다. 명세의 유효성 검사 도구는 잘못 쓴 것을 포함해 9개 페이지 어디의 행위자에도 경고를 내지 않았습니다. 형식만 검사하기 때문입니다. 추적성 도구는 이 도구로 기록한 사람이 아닌 행위자 4개를 모두 machine-confirmed로 계산했고, 그 페이지를 사람의 검토를 기다리는 페이지로 계속 나열했습니다. 행위자를 어떻게 정할지는 측정이 아니라 결정입니다.
 
-"대응"의 수치는 번들의 현재 상태에서 한 번 측정했습니다. 모든 `generated.by`와 `verified` 항목을 읽고, 명세와 함께 배포되는 소비자 스크립트로 페이지마다 tier를 계산했습니다. 별도 리포지토리에서 자체 관례로 관리하는 도구 자체 문서는 이 수치에 들어 있지 않습니다. 그쪽에서는 도구가 `generated.by`에 에이전트 제품 이름을 적으며, 페이지 약 650개 중 15개가 human-reviewed이고 machine-confirmed는 하나도 없습니다. 이 수치는 규칙이 얼마나 지켜졌는지를 보여 줄 뿐, 명세의 정의인 핵심 주장을 검증하지는 않습니다.
+"대응"의 수치는 번들의 현재 상태에서 한 번 측정했습니다. 모든 `generated.by`와 `verified` 항목을 읽고, 명세와 함께 배포되는 소비자 스크립트로 페이지마다 tier를 계산했습니다. 별도 리포지토리에서 자체 관례로 관리하는 도구 자체 문서는 이 수치에 들어 있지 않습니다. 그쪽에서는 도구가 `generated.by`에 에이전트 제품 이름을 적으며, 페이지 약 650개 중 15개가 human-reviewed이고 machine-confirmed는 하나도 없습니다. 그 수치는 규칙이 얼마나 지켜졌는지를 보여 줍니다. 핵심 주장은 위의 도구 실행으로 검증했습니다. 경우마다 합성한 번들에서 한 번씩 실행했습니다.

@@ -4,10 +4,10 @@ title: 人工签署只是自行声明，谁输入命令都会被记下
 description: 名字的格式正确，我们的工具就会记下一次人工评审。它不检查这个名字是不是真人，也不检查是谁输入的命令。有一项可选的检查，把提交作者与邮箱列表比对，默认关闭。我们的 bundle 都没有开启它。
 tags: [trust, verification, actors, review]
 x-okfbp-nav-title: "人工签署是自行声明"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/human-claims-are-self-declared.md
-x-okfbp-source-sha256: "1f4a4354e5c625bb17e72b40878833ca30c74c2c73fdd7c190a9c88629be227a"
+x-okfbp-source-sha256: "8b73f1939e70b545094c6ce3bc062aa1d41736718a2a84ef98cece08549dd246"
 ---
 
 # 人工签署只是自行声明，谁输入命令都会被记下
@@ -45,8 +45,12 @@ checks:
 
 对于互相交流的小团队，不开这项检查，并写明信任层级是自行声明的。当团队之外的人要依赖这个信任层级时，再把它打开。
 
-## 我们怎么知道
+## 证据
 
-这是 `reasoned`，依据是对命令和检查工具的阅读，以及工具的指南。在约 20 个 bundle 的配置里，没有一个有 `identities` 或 `verify-author`。我们找到的 25 条 `human:` 验证全都在同一个 bundle 里，都是自行声明的。我们没有对它们运行这项检查，所以说不出有多少条能对上。我们没有发现签署错误或虚假的案例，也没有去找。你的数字可能不同。
+证据等级：实测 (`measured`)。我们对 8 个名字各运行了一次评审命令，每次都在一个新的临时项目里，项目中每个提交都来自智能体的邮箱。5 个 `human:` 形式的名字全部被接受，包括 `human:ai-agent` 和 `human:12345`。官方的扫描脚本把这些页面都评为 human-reviewed，默认的检查工具一个也没有报告。3 个格式不对的名字被拒绝了：不带 id 的 `human:`、不带前缀的名字，以及含空格的名字。一个 `team:` 名字被接受，页面停留在 machine-confirmed。
+
+然后我们打开 `verify-author: error`，并给一个人配置了邮箱列表。检查工具报告了智能体提交中记录的全部 5 次评审。智能体在自己的提交上用了这个人的邮箱后，检查工具什么也没报告，页面仍是 human-reviewed。这是在一个合成项目中、每种情况运行一次的结果。我们没有试过签名的评审。
+
+我们第一次统计时，约 20 个 bundle 的配置里都没有 `identities` 或 `verify-author`；我们找到的 25 条 `human:` 验证全都在同一个 bundle 里，都是自行声明的。后来对 24 份配置再统计一次，仍然没有哪个 bundle 开启这项检查，不过 `human:` 评审现在已分布在好几个 bundle 里。我们没有对这些评审运行这项检查，所以说不出有多少条能对上。在实际使用中，我们没有发现签署错误或虚假的案例，也没有去找。你的数字可能不同。
 
 我们转而遵循的规则，见[只有本人检查过该文档，才记录人工确认](../people/what-human-confirmation-means.md)；始终停留在 machine-confirmed 的那些名字，见[team 执行者不算人工评审，执行者名称要先定好](team-is-not-human.md)。
