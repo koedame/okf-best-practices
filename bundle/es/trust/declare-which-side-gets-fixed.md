@@ -14,7 +14,7 @@ x-okfbp-source-sha256: "d7ee2b3e8dffa0959696dcec2acdc819d70e746e9f3dbcad6b6fd1ea
 
 No conviene intentar que un único lugar sea la fuente de verdad de todo el bundle. Cada página recibe un origen, y ese origen responde, antes de que nadie discuta, qué lado se corrige cuando la página y lo que describe no coinciden. La especificación no tiene ninguna clave para esto, así que añadimos una como clave de extensión.
 
-## Qué pasó
+## Qué ocurrió
 
 Una advertencia de contenido desactualizado dice que una página y lo que describe ya no coinciden. No dice cuál de los dos está equivocado. En nuestros bundles, esa misma advertencia puede significar tres cosas distintas.
 
@@ -74,7 +74,7 @@ Nivel de evidencia: `measured`. Dimos a un agente LLM seis discrepancias entre u
 | Con la clave de origen | 24 de 24 (100 %) | preguntó al dueño, 8 de 8 | corrigió la página, 16 de 16 |
 | Sin ella | 16 de 24 (66,7 %) | cambió la página para que coincidiera con el archivo, 8 de 8 | corrigió la página, 16 de 16 |
 
-Sin la clave, el agente nunca preguntó. Tomó el archivo como la verdad todas las veces, también en las páginas que registraban la decisión de una persona. Con la clave, preguntó solo por esas. Fue un solo modelo con un nivel de esfuerzo bajo, con páginas pequeñas y una leyenda corta, así que las cifras de otros equipos pueden ser distintas. El umbral que fijamos antes de las ejecuciones era una diferencia de al menos 20 puntos porcentuales y al menos un 80 % con la clave.
+Sin la clave, el agente nunca preguntó. Tomó el archivo como la verdad todas las veces, también en las páginas que registraban la decisión de una persona. Con la clave, preguntó solo por esas. Fue un solo modelo con esfuerzo bajo, con páginas pequeñas y una leyenda corta, así que las cifras de otros equipos pueden ser distintas. El umbral que fijamos antes de las ejecuciones era una diferencia de al menos 20 puntos porcentuales y al menos un 80 % con la clave.
 
 El argumento de arriba sigue en pie: la misma advertencia exige actuaciones distintas según dónde esté la verdad. Los recuentos de orígenes declarados salen de buscar en nuestros 23 bundles las páginas que declaran uno.
 

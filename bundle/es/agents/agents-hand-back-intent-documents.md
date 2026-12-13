@@ -16,7 +16,7 @@ Un agente que lee documentos contrastándolos entre sí encontrará lugares dond
 
 Esta página describe una regla que decidimos. Probamos cómo se comporta un agente con la tabla y sin ella, pero no si la regla reduce los errores en el trabajo real.
 
-## Qué pasó
+## Qué ocurrió
 
 Nuestra herramienta de trazabilidad tiene un modo de revisión en el que un agente lee cada documento con una lista de puntos y registra lo que encontró. Cada punto tiene una forma de resolverse. O bien el agente edita la página (`fix`), o bien archiva una pregunta abierta para una persona (`raise`). Cuál se aplica depende de lo que se edita.
 

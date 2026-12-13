@@ -1,13 +1,13 @@
 ---
 type: Practice
 title: 용어는 표 하나에 정해 두고, 테스트가 "쓰지 않을 말" 열을 읽게 하세요
-description: 우리 도구의 매뉴얼에는 용어 70개를 적은 표가 있고, 그중 39개에 쓰지 않을 말이 있으며, 테스트가 그 열을 읽습니다. 시험에서 열에 추가한 말 5개는 테스트를 고치지 않아도 모두 도구의 출력에서 잡혔고, 스타일 가이드에만 적은 말은 하나도 잡히지 않았습니다. 한 단어가 두 가지를 가리키면 의미마다 항목을 따로 두세요.
+description: 우리 도구의 매뉴얼에는 용어 77개를 적은 표가 있고, 그중 42개에 쓰지 않을 말이 있으며, 테스트가 그 열을 읽습니다. 시험에서 열에 추가한 말 5개는 테스트를 고치지 않아도 모두 도구의 출력에서 잡혔고, 스타일 가이드에만 적은 말은 하나도 잡히지 않았습니다. 한 단어가 두 가지를 가리키면 의미마다 항목을 따로 두세요.
 tags: [links, terminology, glossary, checks]
 x-okfbp-nav-title: "한 대상에 이름 하나, 표로"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/one-name-per-thing-in-a-table.md
-x-okfbp-source-sha256: "5e274913049fac408cb0b052ab479c479b5d1abe3c134913411af5761c9a2a05"
+x-okfbp-source-sha256: "08f1c077c30a8d5d8f236b12bf15b949c327827735526395714495cc3c746502"
 ---
 
 # 용어는 표 하나에 정해 두고, 테스트가 "쓰지 않을 말" 열을 읽게 하세요

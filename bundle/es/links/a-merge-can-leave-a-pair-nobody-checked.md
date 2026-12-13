@@ -63,7 +63,7 @@ No hicimos obligatorio el `seal`. Un enlace sin `seal` se comprueba como antes, 
 
 Nivel de evidencia: `measured`, en bundles de prueba. Construimos el `seal` antes de encontrarnos con el problema; el diseño procede de leer cómo se escriben los registros. Las pruebas de la propia herramienta son cuatro, y una de ellas reproduce el caso de la fusión.
 
-Más tarde medimos el propio hueco. Construimos un bundle de dos páginas en un repositorio de Git desechable: una página ascendente que había cambiado y una página descendente con un enlace a ella. La rama A confirmó el enlace. La rama B hizo una de cinco clases de edición del cuerpo y selló la página. Fusionamos en los dos órdenes, con el `seal` de la herramienta y quitando todos los `seal`, y ejecutamos el checker sobre el resultado. Cada caso se ejecutó una vez; la herramienta es determinista.
+Más tarde medimos el propio hueco. Construimos un bundle de dos páginas en un repositorio de Git temporal: una página ascendente que había cambiado y una página descendente con un enlace a ella. La rama A confirmó el enlace. La rama B hizo una de cinco clases de edición del cuerpo y selló la página. Fusionamos en los dos órdenes, con el `seal` de la herramienta y quitando todos los `seal`, y ejecutamos el checker sobre el resultado. Cada caso se ejecutó una vez; la herramienta es determinista.
 
 | Disposición | Sin `seal` | Con `seal` |
 |---|---|---|

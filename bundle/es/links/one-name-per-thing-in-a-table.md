@@ -1,13 +1,13 @@
 ---
 type: Practice
 title: "Fijar las palabras en una tabla y hacer que una prueba lea la columna «no usar»"
-description: "El manual de nuestra herramienta mantiene una tabla de 70 términos, 39 de ellos con palabras que no deben usarse, y una prueba lee esa columna. En una prueba, cada una de 5 palabras añadidas a la columna se detectó en la salida de la herramienta sin cambiar la prueba; escritas solo en la guía de estilo, no se detectó ninguna. Cuando una palabra significa dos cosas, cada significado tiene su propia entrada."
+description: "El manual de nuestra herramienta mantiene una tabla de 77 términos, 42 de ellos con palabras que no deben usarse, y una prueba lee esa columna. En una prueba, cada una de 5 palabras añadidas a la columna se detectó en la salida de la herramienta sin cambiar la prueba; escritas solo en la guía de estilo, no se detectó ninguna. Cuando una palabra significa dos cosas, cada significado tiene su propia entrada."
 tags: [links, terminology, glossary, checks]
 x-okfbp-nav-title: "Un nombre por cosa, en una tabla"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/one-name-per-thing-in-a-table.md
-x-okfbp-source-sha256: "5e274913049fac408cb0b052ab479c479b5d1abe3c134913411af5761c9a2a05"
+x-okfbp-source-sha256: "08f1c077c30a8d5d8f236b12bf15b949c327827735526395714495cc3c746502"
 ---
 
 # Fijar las palabras en una tabla y hacer que una prueba lea la columna «no usar»
@@ -16,7 +16,7 @@ Conviene dar una sola palabra a cada cosa que se nombra y anotar la elección en
 
 Esta página es `measured`. En una copia de la herramienta añadimos palabras a la columna y a la guía de estilo, después pusimos cada palabra en un mensaje y contamos lo que detectó la prueba. Las cifras están en «Cómo lo sabemos».
 
-## Qué pasó
+## Qué ocurrió
 
 El manual de una herramienta de trazabilidad que escribimos tiene una tabla de términos. Tiene 70 filas, y 39 de ellas nombran palabras que no deben usarse. Contamos las filas al escribir esta página. Cada fila contiene cinco datos: qué nombra el término, la palabra que se usa, su nombre en inglés, las palabras que no se usan y el identificador que no debe cambiar.
 

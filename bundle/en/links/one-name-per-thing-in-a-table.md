@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: Fix the words in one table, and let a test read the "do not use" column
-description: Our tool's manual keeps a table of 70 terms, 39 of them with words not to use, and a test reads that column. In a test, each of 5 words added to the column was caught in the tool's output with no change to the test; written only in the style guide, none was. Where one word means two things, give each meaning its own entry.
+description: Our tool's manual keeps a table of 77 terms, 42 of them with words not to use, and a test reads that column. In a test, each of 5 words added to the column was caught in the tool's output with no change to the test; written only in the style guide, none was. Where one word means two things, give each meaning its own entry.
 tags: [links, terminology, glossary, checks]
 x-okfbp-nav-title: "One name per thing, in a table"
 x-okfbp-evidence: measured

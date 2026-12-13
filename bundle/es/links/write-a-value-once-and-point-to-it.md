@@ -16,7 +16,7 @@ Cuando dos páginas indican el mismo número, rango o nombre, una de ellas será
 
 Esta página es `measured`. Pedimos a un agente LLM que editara 32 veces un bundle de prueba pequeño y contamos qué páginas quedaron incorrectas. Las cifras están en «Cómo lo sabemos».
 
-## Qué pasó
+## Qué ocurrió
 
 El manual de nuestra herramienta de trazabilidad da dos ejemplos de este desfase. Una tabla de estados pasa de 30 a 42 celdas, mientras un diseño de pruebas sigue diciendo «las 30 celdas». Un control de velocidad ofrece 0,5, 1 y 2, y la página de la notación admite de 0,25 a 4. Son ejemplos del manual, no recuentos de nuestros bundles.
 

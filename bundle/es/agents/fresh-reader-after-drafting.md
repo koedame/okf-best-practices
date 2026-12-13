@@ -14,7 +14,7 @@ x-okfbp-source-sha256: "22dd82d5eeeee3a42b92db573d70dbcff9aff73af5c1b1413e5228b7
 
 Al terminar de escribir un conjunto de documentos, conviene dárselo a un lector que no lo escribió y que no sabe por qué dice lo que dice. El checker no puede hacer esa lectura, y quien lo escribió tampoco.
 
-## Qué pasó
+## Qué ocurrió
 
 Un checker mira la estructura: que el frontmatter se analice, que los enlaces se resuelvan, que cada ID exista. No mira a qué apunta un ID. Una página puede citar el requisito 14 para una afirmación que el requisito 14 nunca hace, y el enlace es válido. Dos páginas pueden dar el mismo límite como 30 y como 300, y cada página es válida. Un checker sin hallazgos deja las dos cosas como están.
 

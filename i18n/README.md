@@ -21,6 +21,9 @@ Whoever translates, a person or a tool, follows the same steps.
 2. Translate the English page at the same path. Translate meaning, not words. Keep in English: frontmatter keys,
    `type` values (`Practice`, `Pitfall`, ...), evidence levels where they appear as values (`measured`), file
    paths, URLs and code. Set `x-okfbp-translation-of` to the English page's bundle path.
+   `x-okfbp-nav-title` is needed only when the translated title is longer than the limit for the language (20
+   characters for Japanese, Chinese and Korean, 40 for Spanish; see `NAV_TITLE_LIMITS` in `tools/lib/check.js`). A
+   translation whose title fits leaves it out, even if the English page has one.
 3. Where a term has an entry, write its `use` word. Where a recurring term has no entry, do not decide by feel:
    find how practitioners write it (see "Adding or changing a term") and add the entry in the same change.
 4. Record which English version you translated:
