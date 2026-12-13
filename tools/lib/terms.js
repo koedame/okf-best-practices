@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { decodeUtf8 } from './utf8.js';
 import { parse } from 'yaml';
 import { locateFrontmatter } from './frontmatter.js';
 
@@ -29,7 +30,7 @@ const NOT_LATIN_AFTER = '(?![\\p{Script=Latin}\\p{N}])';
 export function loadTerms(file, label = file) {
   let data;
   try {
-    data = parse(readFileSync(file, 'utf8'));
+    data = parse(decodeUtf8(readFileSync(file)));
   } catch (error) {
     return { label, error: error.message.split('\n')[0] };
   }

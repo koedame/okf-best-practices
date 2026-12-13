@@ -420,3 +420,39 @@ describe('the Japanese style check, as the command reports it', () => {
     assert.equal(r.status, 0, r.stdout);
   });
 });
+
+describe('a file that is not valid UTF-8', () => {
+  const BAD = Buffer.concat([Buffer.from(`${PRACTICE}Broken byte: `), Buffer.from([0xff, 0xfe]), Buffer.from('\n')]);
+  const PAGE = 'practices/keep-required-keys-small.md';
+
+  test('when an English page has bytes that are not UTF-8, it reports invalid-utf8', () => {
+    const files = validBundle();
+    files[`en/${PAGE}`] = BAD;
+    assert.ok(codes(check(files)).includes(`error invalid-utf8 en/${PAGE}`));
+  });
+
+  test('when a translated page has bytes that are not UTF-8, it reports invalid-utf8', () => {
+    const files = translatedBundle();
+    files[`ja/${PAGE}`] = Buffer.concat([Buffer.from(files[`ja/${PAGE}`]), Buffer.from([0xc3, 0x28])]);
+    assert.ok(codes(check(files)).includes(`error invalid-utf8 ja/${PAGE}`));
+  });
+
+  test('when a page is valid UTF-8 with Japanese text, it does not report invalid-utf8', () => {
+    const files = validBundle();
+    files[`en/${PAGE}`] = `${PRACTICE}日本語の本文。\n`;
+    assert.ok(!codes(check(files)).some((c) => c.includes('invalid-utf8')));
+  });
+
+  test('when the command checks a page that is not UTF-8, it prints invalid-utf8 and exits 1', () => {
+    const files = validBundle();
+    files[`en/${PAGE}`] = BAD;
+    const r = spawnSync(process.execPath, [CLI, writeBundle(files), '--terms', REAL_TERMS], { encoding: 'utf8' });
+    assert.equal(r.status, 1, r.stdout);
+    assert.match(r.stdout, /error invalid-utf8 en\/practices\/keep-required-keys-small\.md/);
+  });
+
+  test('when the glossary is not UTF-8, loading it reports an error instead of reading replacement characters', () => {
+    const file = `${writeBundle({ 'terms.yaml': Buffer.from([0x76, 0x65, 0x72, 0x73, 0x69, 0x6f, 0x6e, 0x3a, 0x20, 0xff, 0x0a]) })}/terms.yaml`;
+    assert.match(loadTerms(file).error, /UTF-8/);
+  });
+});
