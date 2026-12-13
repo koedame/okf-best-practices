@@ -6,7 +6,7 @@ tags: [log, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/write-the-log-in-the-same-change.md
-x-okfbp-source-sha256: "2ac112926d650e8370c617d22d7753342beaf4a4ae7abe06b241d3d57bb51d23"
+x-okfbp-source-sha256: "4bf9db53a3782db6bb9d4be1c1875daaef0187ef3b07be06a1042fdd21ae36f3"
 ---
 
 # 改动结构时，在同一次变更里写好更新日志
@@ -94,6 +94,8 @@ design/log.md: headings must be YYYY-MM-DD dates, newest first (OKF v0.3 §9)
 每次结构变更写一行。机械性的变更一多，代价就会上升。在我们的更新日志里，约四分之一的条目记录的是指纹刷新，内容并无变化；参见[我们的更新日志里，约四分之一的行记录的是“没有变化”](log-noise.md)。
 
 如果 bundle 的每个读者都能看到版本控制历史，而且确实会去看，你也许不需要更新日志。规范允许 bundle 以 tar 或 zip 归档的形式分发，或者作为更大仓库的子目录存在 (OKF v0.3 §3)。这些情况下，历史不一定会随 bundle 一起分发，读者手里就只有更新日志。
+
+更新日志记录的是做了什么，而不是还剩什么。对于智能体可能无法在一次会话里做完的变更，见[在智能体的工作可能被打断之前，先写下剩余步骤](../agents/tasks-md-for-interrupted-work.md)。
 
 ## 证据
 

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Lector ajeno tras redactar"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/fresh-reader-after-drafting.md
-x-okfbp-source-sha256: "22dd82d5eeeee3a42b92db573d70dbcff9aff73af5c1b1413e5228b72e2eef8c"
+x-okfbp-source-sha256: "d66a292c22a0b32a620c06a5bbe350d6157f168573b187ad20916849dfa77421"
 ---
 
 # Después de redactar, hacer que un lector que no escribió los documentos lea el conjunto entero
@@ -56,5 +56,7 @@ Es `experienced`, con dos partes medidas.
 **Lo que dijo el checker y lo que encontraron los lectores.** Volvimos al estado de un bundle, entonces de unos 140 documentos, justo antes de que unos lectores que no lo habían escrito leyeran el conjunto entero. Nuestro checker, ejecutado sobre ese estado, informó de 0 errores. Sus 69 advertencias trataban de pruebas aún no automatizadas y del desfase respecto al código o a las pruebas. Ninguna trataba de a qué apunta un ID ni de si los valores coinciden. Después, dos agentes lectores leyeron 95 de los documentos, unos 870 pares de documentos en total, y registraron 226 hallazgos sobre 64 documentos. 32 trataban de un ID que apuntaba a la página equivocada, de un valor compartido entre páginas o de un valor copiado. Ese mismo día se corrigieron 131 de los hallazgos sobre diseño y diseño de pruebas, y 28 hallazgos de una segunda lectura. Los registros no dicen cuántos hallazgos eran erróneos.
 
 **Una prueba pequeña con defectos sembrados.** Escribimos un bundle de 16 archivos con seis defectos sembrados: tres ID que apuntaban a una página que no dice lo que afirma la página que la cita, y tres valores que no coincidían entre páginas. El validador oficial informó de 0 errores y 0 advertencias. Dimos el bundle a un agente lector cinco veces solo con los puntos de revisión estándar, y cinco veces con una petición en la voz del autor que repetía los supuestos erróneos del autor. En ambos casos encontró los 30 defectos sembrados. Así que, en esta prueba, el checker pasó por alto todos los defectos y un lector los encontró todos. La petición del autor no ocultó ninguno.
+
+Una búsqueda puede encontrar algunos desacuerdos entre valores antes que un lector, si lee el cuerpo de las páginas y muestra la línea que coincidió. Aun así, pasa por alto un valor escrito con otras palabras. Véase [Buscar un valor en conflicto solo en el frontmatter pasa por alto los valores indicados en el cuerpo de las páginas](frontmatter-search-misses-conflicts-in-bodies.md).
 
 No hemos comparado a un lector con el agente que de verdad escribió los documentos. En la prueba, la petición solo decía venir del autor. No tenemos ningún recuento de los defectos que los lectores pasaron por alto en bundles reales. Una versión anterior de esta página citaba 25 defectos registrados como encontrados por lectores; eran defectos del producto de una revisión previa a una versión, no hallazgos de la lectura de documentos, así que ya no los usamos aquí. Las cifras de otros equipos pueden ser distintas.

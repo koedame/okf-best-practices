@@ -7,7 +7,7 @@ x-okfbp-nav-title: "OKF와 검색"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-search.md
-x-okfbp-source-sha256: "c8236208d0cb94d46bc883decd11a94c6adee3f40d6461e599eb9abec50d9967"
+x-okfbp-source-sha256: "4ac073f7598a6538420695702551da6c077420804800aa71a4d9fc43e4f53625"
 ---
 
 # 검색으로 이미 답을 찾을 수 있는 질문에는 OKF 구조가 도움이 되지 않았습니다
@@ -19,6 +19,8 @@ LLM 에이전트에게 같은 문서를 세 가지 형태로 주고 같은 질�
 ## 검색이 더 잘하는 것
 
 일반 파일 검색은 설정도 유지 관리도 필요 없고, 어떤 페이지에든 쓸 수 있으며, 이름, 오류 메시지, 식별자를 찾을 때 정확합니다. 모든 답에 눈에 띄는 단어가 들어 있는 컬렉션에서 사실 하나를 찾을 때는 검색으로 충분하고, OKF는 정확도를 높이지 못한 채 일만 늘립니다. 아래의 측정이 바로 그런 경우입니다.
+
+검색은 frontmatter가 닿지 않는 곳에도 닿습니다. 우리 페이지의 값은 대부분 페이지 본문에만 적혀 있으므로, 충돌하는 값을 검사하려면 제목과 설명뿐 아니라 본문 텍스트도 검색해야 합니다. 이에 대해서는 [충돌하는 값을 frontmatter에서만 검색하면 페이지 본문에 적힌 값을 놓칩니다](../agents/frontmatter-search-misses-conflicts-in-bodies.md)에서 다룹니다.
 
 ## 측정 방법
 

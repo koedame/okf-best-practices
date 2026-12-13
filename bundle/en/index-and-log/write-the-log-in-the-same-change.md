@@ -94,6 +94,8 @@ One line per structural change. The cost rises when many changes are mechanical.
 
 You may not need a log if every reader of the bundle also has its version-control history and reads it. The specification lets a bundle travel as a tar or zip archive or as a subdirectory of a larger repository (OKF v0.3 §3). In those forms the history may not travel with it, and the log is what a reader has.
 
+A log records what was done, not what is left. For changes an agent may not finish in one session, see [Write down the remaining steps before an agent's work can be cut off](../agents/tasks-md-for-interrupted-work.md).
+
 ## How we know
 
 The main argument is reasoned: the writer of a change is the best person to say why it was made. We did not measure how often readers use the log. We tried to measure whether entries written in the same change keep the reason better than entries written later, and could not. Later in the same log, about 680 entries had been added, and 98% of them came in a commit that also changed other files. Only 12 came in a commit that changed the log alone, too few to compare; we had set 20 as the minimum before counting. That is why this page stays at that level.

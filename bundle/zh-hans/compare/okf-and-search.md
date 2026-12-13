@@ -7,7 +7,7 @@ x-okfbp-nav-title: "OKF 与搜索"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-search.md
-x-okfbp-source-sha256: "c8236208d0cb94d46bc883decd11a94c6adee3f40d6461e599eb9abec50d9967"
+x-okfbp-source-sha256: "4ac073f7598a6538420695702551da6c077420804800aa71a4d9fc43e4f53625"
 ---
 
 # 对于搜索本来就能找到答案的问题，OKF 的结构没有帮助
@@ -19,6 +19,8 @@ x-okfbp-source-sha256: "c8236208d0cb94d46bc883decd11a94c6adee3f40d6461e599eb9abe
 ## 搜索更擅长什么
 
 在纯文件上搜索不需要任何设置，也不需要维护，对任何页面都有效，查名称、错误信息和标识符时也很精确。如果集合里每个答案都带有一个有辨识度的词，查单个事实时搜索就够了，OKF 只会增加工作量，不会提高准确率。下面的测量就是这种情况。
+
+搜索还能触及 frontmatter 覆盖不到的内容。我们页面中的大多数值只写在页面正文里，所以检查冲突的值时，除了标题和描述，还必须搜索正文。参见[只在 frontmatter 中搜索冲突的值，会漏掉写在页面正文里的值](../agents/frontmatter-search-misses-conflicts-in-bodies.md)。
 
 ## 测量内容
 
