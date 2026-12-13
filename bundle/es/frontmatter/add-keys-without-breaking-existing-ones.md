@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Añadir claves al frontmatter existente"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/add-keys-without-breaking-existing-ones.md
-x-okfbp-source-sha256: "a3413dfd7464b1bf789a9600798b859bb5b362f049e93e8a0cd4908f5df0fb55"
+x-okfbp-source-sha256: "f6b69b77f1d6d36db66260506a77e92c46b4959f339ada93085956301f9695dc"
 ---
 
 # Añadir las claves de OKF sobre el frontmatter que ya existe
@@ -51,7 +51,7 @@ sources:
 ---
 ```
 
-Hay que insertar líneas, no cargar el YAML y volver a escribirlo. Una biblioteca de YAML que vuelve a serializar el bloque puede reordenar las claves, cambiar las comillas y perder los comentarios. Más tarde lo probamos con las fichas tal como estaban antes de la migración. Cargamos el bloque de frontmatter de cada una con una biblioteca de YAML habitual de Python y lo volvimos a volcar con la configuración por defecto: cambiaron los bytes de todas las fichas, sobre todo porque se volvían a partir las líneas largas. Con el ajuste de líneas desactivado, siguió cambiando el 36 % de ellas, y las pocas fichas con comentarios los perdieron. La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) dice que un productor que modifica un archivo existente NO DEBERÍA reformatear los valores que no cambió, y DEBE conservar las claves que no conoce (OKF v0.3 §4, §4.1). Véase [conservar lo que no se tocó](../extensions/preserve-what-you-did-not-touch.md).
+Hay que insertar líneas, no cargar el YAML y volver a escribirlo. Una biblioteca de YAML que vuelve a serializar el bloque puede reordenar las claves, cambiar las comillas y perder los comentarios. Más tarde lo probamos con las fichas tal como estaban antes de la migración. Cargamos el bloque de frontmatter de cada una con una biblioteca de YAML habitual de Python y lo volvimos a volcar con la configuración por defecto: cambiaron los bytes de todas las fichas, sobre todo porque se volvían a partir las líneas largas, algo que además oculta frases a la búsqueda (véase [Los saltos de línea dentro de una oración ocultan frases a la búsqueda por líneas](../agents/wrapped-lines-hide-phrases-from-search.md)). Con el ajuste de líneas desactivado, siguió cambiando el 36 % de ellas, y las pocas fichas con comentarios los perdieron. La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) dice que un productor que modifica un archivo existente NO DEBERÍA reformatear los valores que no cambió, y DEBE conservar las claves que no conoce (OKF v0.3 §4, §4.1). Véase [conservar lo que no se tocó](../extensions/preserve-what-you-did-not-touch.md).
 
 ## Qué dijo el validador y por qué lo aceptamos
 

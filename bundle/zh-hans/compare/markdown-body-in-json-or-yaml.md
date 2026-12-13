@@ -7,7 +7,7 @@ x-okfbp-nav-title: "JSON 或 YAML 里的正文"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/markdown-body-in-json-or-yaml.md
-x-okfbp-source-sha256: "43e38550d88a16dd1161eb55ef48976538b225b99e69c21cadf4d22056b2fb75"
+x-okfbp-source-sha256: "a5179cfd0a7fd68ac33619d6460515b6754f548e073f21f16561c95b2e530f39"
 ---
 
 # 在 JSON 字符串里，Markdown 正文对 grep 和 diff 来说只有一行；YAML 块标量保留各行
@@ -110,7 +110,7 @@ markdown: |
 | js-yaml `dump` | 折叠块，在约 80 列处重新折行，除一个页面外的所有页面都是如此 |
 | yaml `stringify` | 约三分之一的页面是字面块，其余是折叠块 |
 
-没有一个 YAML 序列化工具写出那种一整行，所以关于转义的说法针对的是 JSON。但折叠的 YAML 有它自己的代价。折行会在行末把短语拆开。PyYAML 的输出还会转义引号和非 ASCII 字符，在这种输出上，32 个搜索词中有 15 个漏掉了页面。js-yaml 的折叠块不做任何转义，仅因折行就有 9 个词漏掉了页面。我们加入两个词时，重新折行也改动了后面的行：PyYAML 变更行数的中位数是 25 行，最多 114 行。如果需要 YAML，就自己把正文写成字面块标量。
+没有一个 YAML 序列化工具写出那种一整行，所以关于转义的说法针对的是 JSON。但折叠的 YAML 有它自己的代价。折行会在行末把短语拆开。[句子中间的换行会让按行搜索找不到短语](../agents/wrapped-lines-hide-phrases-from-search.md)一页解释了原因，并做了测量。PyYAML 的输出还会转义引号和非 ASCII 字符，在这种输出上，32 个搜索词中有 15 个漏掉了页面。js-yaml 的折叠块不做任何转义，仅因折行就有 9 个词漏掉了页面。我们加入两个词时，重新折行也改动了后面的行：PyYAML 变更行数的中位数是 25 行，最多 114 行。如果需要 YAML，就自己把正文写成字面块标量。
 
 ## 测量内容：带搜索工具的 LLM 智能体
 

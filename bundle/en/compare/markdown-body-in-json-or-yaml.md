@@ -108,7 +108,7 @@ Few people write these files by hand. We serialized every page with the default 
 | js-yaml `dump` | A folded block, re-wrapped at about 80 columns, in all but one page |
 | yaml `stringify` | A literal block in about a third of the pages, a folded block in the rest |
 
-None of the YAML writers produced the one long line, so the escape claim is about JSON. But the folded YAML has its own cost. Folding breaks phrases at line ends. In PyYAML's output, which also escapes quotes and non-ASCII characters, 15 of 32 terms missed pages. In js-yaml's folded blocks, which escape nothing, 9 terms missed pages from folding alone. When we added two words, the re-wrapping moved later lines too: 25 changed lines at the median for PyYAML, and up to 114. If you need YAML, write the body as a literal block scalar yourself.
+None of the YAML writers produced the one long line, so the escape claim is about JSON. But the folded YAML has its own cost. Folding breaks phrases at line ends. [Line breaks inside a sentence hide phrases from line-based search](../agents/wrapped-lines-hide-phrases-from-search.md) explains why and measures it. In PyYAML's output, which also escapes quotes and non-ASCII characters, 15 of 32 terms missed pages. In js-yaml's folded blocks, which escape nothing, 9 terms missed pages from folding alone. When we added two words, the re-wrapping moved later lines too: 25 changed lines at the median for PyYAML, and up to 114. If you need YAML, write the body as a literal block scalar yourself.
 
 ## What we measured: an LLM agent with search tools
 
