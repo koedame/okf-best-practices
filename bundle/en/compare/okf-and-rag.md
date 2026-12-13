@@ -1,24 +1,25 @@
 ---
 type: Comparison
-title: OKF and RAG work at different layers
-description: RAG finds passages that match a question; OKF records what exists, in a fixed and checkable shape. They are not competitors, and an OKF bundle can be the input to RAG. In a small test, keyword retrieval (BM25 and TF-IDF) and an index both found single facts, and only the index answered list questions. We have not tested embedding search.
+title: "OKF and RAG: retrieval found single facts, and only reading the index answered list questions"
+description: RAG finds passages that match a question; OKF records what exists, in a fixed and checkable shape. An OKF bundle can be the input to RAG. In a test on one bundle of about 110 pages, keyword retrieval and embedding retrieval both found single facts. Only an agent that read the index and opened pages gave exact answers to list questions; embedding retrieval often returned the section index, and the answers were still not exact.
 tags: [rag, retrieval, agents, comparison]
-x-okfbp-evidence: reasoned
+x-okfbp-nav-title: "OKF and RAG"
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# OKF and RAG work at different layers
+# OKF and RAG: retrieval found single facts, and only reading the index answered list questions
 
 Retrieval-augmented generation (RAG) is a way to find text. OKF is a way to keep text in a known shape. You can use either one alone, and you can feed an OKF bundle to a RAG pipeline.
 
-**We have measured only a narrow part of this comparison:** reading an index against two kinds of keyword retrieval, on one bundle of about 110 pages, with 15 questions. We have not tested embedding search. That measurement is described below with its limits; the rest of the page is reasoned from the specification and from what RAG is widely known to do.
+**What we measured is narrow:** reading an index against two keyword retrievers and two small embedding models, on one bundle of about 110 pages, with 15 questions. Those measurements are described below with their limits. The statement that the two work at different layers is about design; it is reasoned from the specification and from what RAG is widely known to do, not measured.
 
 ## What RAG is good at
 
 RAG splits documents into chunks, turns each chunk into an embedding, and at question time retrieves the chunks closest to the question and hands them to the model. That design has real strengths:
 
 - **No change to your documents.** RAG works on the pages you already have, in whatever shape they are in. Nobody has to add frontmatter or maintain an index.
-- **Questions in the reader's words.** Embedding search can match a question to a passage that uses different words. Keyword search cannot.
+- **Questions in the reader's words.** Embedding search can match a question to a passage that uses different words. Keyword search cannot. In our test, both embedding models found one reworded fact in their top 5 that both keyword retrievers missed there.
 - **Large and mixed collections.** It works the same on a hundred pages or on a pile of exports, tickets and PDFs that nobody will ever restructure.
 - **Sources you do not control.** You can index material owned by other teams without asking them to change how they write.
 
@@ -51,7 +52,7 @@ None of this needs the specification to know about RAG, and RAG does not need th
 
 We measured something narrower: 24 questions about our own configuration and scripts, answered by the same LLM over our documents in three shapes, one of them OKF-shaped. Answers were the same: 23 of 24 in every condition. Structure did not help, and the OKF shape used slightly more tokens. The questions were single facts that a keyword search reaches, so there was little for structure to do. Details are on [OKF and search](okf-and-search.md).
 
-That result says OKF structure does not improve answers to questions that keyword search already reaches. It says nothing about embedding search, and nothing about questions that need a list or an inventory. The measurement below adds list questions.
+That result says OKF structure does not improve answers to questions that keyword search already reaches. It says nothing about retrieval that returns a few passages, and nothing about questions that need a list or an inventory. The measurements below add both.
 
 ## How to choose
 
@@ -94,15 +95,44 @@ Later we ran the same 15 questions through a second keyword method, TF-IDF with 
 - **Both always returned something.** For the three topics the guide does not cover, each returned a full set of passages.
 - **A score cutoff worked for one retriever and not the other.** With BM25, the best score for each missing topic was lower than the best score for every answerable question, so a cutoff would have flagged all three. With TF-IDF the scores overlapped, and no cutoff separated them. Three missing topics are too few to rely on either result.
 
+## Embedding retrieval on the same questions
+
+Later still we ran the same 15 questions and the same 548 passages through two small English embedding models, `bge-small-en-v1.5` and `all-MiniLM-L6-v2`, with cosine similarity. They ran locally through the fastembed library. A second run gave the same ranking for every question.
+
+| | bge-small | MiniLM | BM25 | TF-IDF |
+|---|---|---|---|---|
+| Fact questions with the answer in the top 5 (9 questions) | 9 | 9 | 8 | 8 |
+| Expected pages for the list questions in the top 10 (11 pages) | 3 | 5 | 1 | 0 |
+| Expected pages for the list questions in the top 20 | 6 | 8 | 3 | 2 |
+| List questions with the section `index.md` in the top 5 (3 questions) | 2 | 2 | 0 | 0 |
+
+- **Embedding retrieval found the reworded fact.** Both models had the answer to all nine fact questions in their top 5, including the one that both keyword retrievers missed there.
+- **It often returned the section index.** For two of the three list questions, both models put the section's `index.md` passage in the top 5. Neither keyword retriever returned such a passage in its top 20. For the third list question, neither model returned it within the top 20.
+- **It still always returned something, and a score cutoff did not help.** For the three topics the guide does not cover, each model returned a full set of passages. With each model, the best score for at least one missing topic was higher than the best score for some answerable question, so no cutoff separated them.
+
+We then gave the LLM only the passages one model returned for one list question, as in the isolated runs above: two models, top 5 and top 10, three questions, 12 runs.
+
+| List question | Expected | What the four runs answered | Exact |
+|---|---|---|---|
+| Every page in one section | 4 pages | The same 3 pages each time, and no wrong page. The index was not among the passages; one page's body linked to two siblings. | 0 of 4 |
+| Pages in one section whose evidence level is `measured` | 2 pages | Both expected pages and one extra page, each time | 0 of 4 |
+| Pages in one section whose type is `Pitfall` | 5 pages | One page each time | 0 of 4 |
+
+- **No run gave an exact list, including the eight runs that had the section index.** An index line names a page and describes it. It does not carry the page's `type` or its evidence level, and the two questions that reached an index asked about those.
+- **With the index but not the field, the agent guessed or held back.** For evidence level it said the field was not shown, then picked the pages whose index descriptions contained numbers; that added a page that is not `measured`. For type it listed only the one page whose type appeared in a passage, and said it could not see the others.
+- **Nothing was reported as missing.** No run answered "not covered". With keyword retrieval, 2 of 6 isolated runs did.
+- **The agent that read the index did one more thing: it opened the pages.** It followed the index to each page and read the frontmatter, which a fixed set of passages does not let a reader do. We did not run retrieval followed by opening pages, so we cannot say how that combination would score.
+
 ## What we still have not measured
 
-- Embedding search, and an index combined with search, on the same questions.
+- Retrieval followed by opening the pages it points to, and an index combined with search, on the same questions.
+- Larger embedding models, reranking, and hybrid search. The two models we ran are small, and one of them cut off 162 of the 548 passages at its input limit (the other cut off 34).
 - A larger bundle. At about 110 pages an agent can read the index cheaply; we do not know where that stops being true.
 - Questions written by someone other than the person who built the test, and questions from real users.
 - Cost. We recorded tokens and time, but each run includes a large fixed overhead, so we do not compare them here.
 
-A fair next experiment would keep list and absence questions, and compare three conditions on them: reading the index, embedding search over the same bundle, and both.
+A fair next experiment would keep list and absence questions, and let the agent open pages after retrieval, so that retrieval and the index are compared on the same footing.
 
 ## How we know
 
-Reasoned. The main claim of this page, that OKF and RAG work at different layers, is a statement about design and cannot be measured. We measured one part of the comparison: one bundle of about 110 pages, 15 questions written by one person, one LLM, five runs per condition plus six runs of the list questions alone, scored by a script. One scoring pattern for an "other words" question was too narrow at first; we widened it after reading the answers, and every answer it had missed was correct. Six isolated runs are too few for a rate, so we describe what happened instead of giving a percentage. The TF-IDF comparison used the same questions and passages and no LLM; we could not test embedding search because no local embedding model was available to us, and we did not use a paid service. Your numbers may differ with another bundle, another model, or embedding search.
+Measured, for the claim in the title. The statement that OKF and RAG work at different layers is about design, and we did not measure it. What we measured: one bundle of about 110 pages, 15 questions written by one person, one LLM, five runs per condition plus six runs of the list questions alone, scored by a script. One scoring pattern for an "other words" question was too narrow at first; we widened it after reading the answers, and every answer it had missed was correct. Six isolated runs are too few for a rate, so we describe what happened instead of giving a percentage. The TF-IDF comparison used the same questions and passages and no LLM. The embedding comparison used two small English models run locally on the same passages, scored by the same script, plus 12 isolated runs of the list questions, one per condition. The four runs for each list question gave the same pages, so the result is consistent, but it is three questions on one bundle. Your numbers may differ with another bundle, another LLM, or a larger embedding model.

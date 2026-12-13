@@ -7,7 +7,7 @@ x-okfbp-nav-title: "OKF 与 LLM Wiki"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-the-llm-wiki-pattern.md
-x-okfbp-source-sha256: "a6ba32ab7dd6ef53878aed974ce5486674fdb148f92d220976c509628115bc57"
+x-okfbp-source-sha256: "44451cd5faaad1cccdd30715f05a827dc91a95f8c5937cdc7212c5865d8be214"
 ---
 
 # LLM Wiki 从一段提示词起步，OKF 把它的形态固定下来，让其他工具可以依赖
@@ -95,7 +95,7 @@ LLM Wiki 是一种工作方式：你收集资料，由 LLM 围绕这些资料编
 
 **只追加的更新日志：写作者确实在追加，日期却乱了**。我们唯一的那份更新日志在约 18 天内增长到约 280 条。新条目中有 60% 被追加到文件末尾、落在最早那个日期的标题下，只有 29% 落在当天的标题下。约四分之一的条目记录的是没有改动内容的复查。见[在同一次变更中写更新日志](../index-and-log/write-the-log-in-the-same-change.md)和[更新日志里的噪声](../index-and-log/log-noise.md)。gist 的更新日志还会记录查询和 lint；我们没有维护过这样的日志，但我们的统计说明，最好早点决定哪些事件值得记一行。另外约 20 个项目 bundle 根本没有更新日志，依靠的是版本控制历史。
 
-**在几百个页面的规模上先读 index：我们唯一的测试与之一致，但不知道它在哪里失效**。在一个约 110 个页面的 bundle 上，读 index 的智能体对每个列表类问题、在每次运行中都给出了准确的列表 (15 次中 15 次)。只给它关键词检索的前 5 或前 10 个段落时，它一次也没有给出准确的列表 (两种深度下都是 3 次中 0 次)。见 [OKF 与 RAG](okf-and-rag.md)。我们没有测试更大的 bundle。我们最大的 index 用约 1,000 行列出约 1,000 张参考卡片，较大的分组我们会拆成单独的 index；见 [index 会增长](../index-and-log/indexes-grow.md)。
+**在几百个页面的规模上先读 index：我们唯一的测试与之一致，但不知道它在哪里失效**。在一个约 110 个页面的 bundle 上，读 index 的智能体对每个列表类问题、在每次运行中都给出了准确的列表 (15 次中 15 次)。只给它检索的前 5 或前 10 个段落时，它一次也没有给出准确的列表：用关键词检索时 6 次运行中 0 次，用嵌入检索时 12 次运行中 0 次。见 [OKF 与 RAG](okf-and-rag.md)。我们没有测试更大的 bundle。我们最大的 index 用约 1,000 行列出约 1,000 张参考卡片，较大的分组我们会拆成单独的 index；见 [index 会增长](../index-and-log/indexes-grow.md)。
 
 **由 LLM 掌管 wiki：人的检查确实流失了**。在智能体重写页面的地方，按 OKF v0.3，每次重写都会让之前的人工评审失效。在一个 bundle 中，约两周内有 27 份文档的评审共 40 次成了历史。在另外约 20 个项目的 bundle 中，没有一份文档带有记录在案的人工评审，最大的那个是约 1,400 份中 0 份。见[智能体重写页面后，人工评审就成了历史](../trust/ai-edits-demote-human-review.md)。这与该模式的分工一致：人负责挑选资料和提问。OKF 让你能看到这一点，因为 `verified` 会显示某个页面没有人检查过。但这些字段并不能让人去评审；有个智能体被检查拦下后，两次把自己没读过的文件标记为已确认；见[没读过的内容，绝不确认](../agents/never-confirm-what-you-did-not-read.md)。
 

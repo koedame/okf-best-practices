@@ -6,7 +6,7 @@ tags: [meta, evidence]
 x-okfbp-nav-title: "Niveles de evidencia"
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/evidence-levels.md
-x-okfbp-source-sha256: "3f6c31446602d92edc30d2636d31ca7a7789274f6ead75ee36bc64dad926dbf2"
+x-okfbp-source-sha256: "23d19154c11b5fcdef9625e3d0cd41f61ca33b1a3198943c8ee7ef15eae79c6e"
 ---
 
 # Cada práctica indica uno de cuatro niveles de evidencia, y ninguna página afirma más de lo que tiene
@@ -55,7 +55,7 @@ Las primeras líneas del cuerpo dicen lo mismo con palabras, para que el nivel n
 
 **Redondear los tamaños, conservar las proporciones.** Las cantidades que permitirían identificar un sistema real se redondean («unas 1000 fichas de referencia»). Los porcentajes, las proporciones y los tiempos se dan tal como se midieron (54,2 %, unas 14 veces, de 4,0 a 4,9 segundos).
 
-**Indicar lo que no se midió.** Si una comparación nunca se ejecutó, la página lo dice en lugar de insinuar un resultado. Por ejemplo, la página que compara OKF con la generación aumentada por recuperación sigue en `reasoned`: medimos una parte acotada, un índice frente a la recuperación por palabras clave, y no hemos medido la recuperación por embeddings, así que la página informa de esa parte y nombra lo que falta. Véase [OKF y RAG](../compare/okf-and-rag.md).
+**Indicar lo que no se midió.** Si una comparación nunca se ejecutó, la página lo dice en lugar de insinuar un resultado. Por ejemplo, la página que compara OKF con la generación aumentada por recuperación midió un índice frente a la recuperación por palabras clave y por embeddings. No dejó que el agente abriera páginas después de la recuperación, y no midió su afirmación de diseño de que las dos funcionan en capas distintas. La página dice ambas cosas. Véase [OKF y RAG](../compare/okf-and-rag.md).
 
 **Para subir de nivel hace falta evidencia nueva.** Un nivel solo sube cuando hay evidencia nueva que contar, y la página se reescribe para contarla.
 

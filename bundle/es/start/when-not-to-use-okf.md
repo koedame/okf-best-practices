@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Cuándo no usar OKF"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/when-not-to-use-okf.md
-x-okfbp-source-sha256: "7243eedb0d48ac8516ac04474f42a24c346e58f58ed74b7872571d75b495de11"
+x-okfbp-source-sha256: "0e320af5d01e7760313630fdd18d276e2b1de40b3ec7c2b2a7b96514c9ee3538"
 ---
 
 # Puede que OKF no haga falta si la búsqueda ya responde, el conjunto es pequeño o nadie lee el índice
@@ -20,7 +20,7 @@ Nivel de evidencia: `reasoned`. El argumento parte de lo que OKF nos aportó y n
 
 En nuestra prueba, un agente LLM respondió 24 preguntas casi igual de bien con la documentación sin más que con la documentación en forma de OKF: 23 de 24 en todas las condiciones, y la forma de OKF usó algo más de tokens. Cada una de esas preguntas pedía un dato que una palabra distintiva podía encontrar con grep. Véase [La estructura no mejoró la exactitud](../agents/structure-did-not-raise-accuracy.md) y [OKF y la búsqueda](../compare/okf-and-search.md).
 
-Por tanto, si los lectores hacen sobre todo preguntas que ya responden grep, un buscador del sitio o la recuperación mediante embeddings, añadir tipos e índices no hará esas respuestas más correctas. La recuperación y OKF actúan en capas distintas, y pueden usarse las dos. Solo hemos medido una parte estrecha de la comparación, un índice frente a la recuperación por palabras clave, y no la recuperación mediante embeddings. Véase [OKF y RAG](../compare/okf-and-rag.md).
+Por tanto, si los lectores hacen sobre todo preguntas que ya responden grep, un buscador del sitio o la recuperación mediante embeddings, añadir tipos e índices no hará esas respuestas más correctas. La recuperación y OKF actúan en capas distintas, y pueden usarse las dos. Medimos una parte estrecha de la comparación, un índice frente a la recuperación por palabras clave y mediante embeddings en un solo bundle pequeño: todos los métodos encontraron los datos sueltos, y solo leer el índice respondió con exactitud a las preguntas de listas. Véase [OKF y RAG](../compare/okf-and-rag.md).
 
 ## Hay pocas páginas
 
