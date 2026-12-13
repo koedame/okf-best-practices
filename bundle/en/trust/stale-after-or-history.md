@@ -16,7 +16,7 @@ x-okfbp-okf-version: "0.3"
 
 [The specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) defines `stale_after` as an absolute time. A page is stale when the current time is at or after it. "Stale means that a person or a process must check the content again. It does not mean that the content is false." A consumer must not treat a value it cannot parse as fresh (OKF v0.3 §5.5).
 
-The value is an RFC 3339 date-time with an offset, or a full date, which means midnight UTC on that day (OKF v0.3 §5). Like the rest of the provenance and lifecycle keys, it is optional (OKF v0.3 §5).
+The value is an RFC 3339 date-time with an offset, or a full date, which means midnight UTC on that day (OKF v0.3 §5). Many parsers and agents read a full date differently, so write the offset; see [A date-only stale_after is a different moment to each reader](date-only-deadlines.md). Like the rest of the provenance and lifecycle keys, it is optional (OKF v0.3 §5).
 
 ```yaml
 ---

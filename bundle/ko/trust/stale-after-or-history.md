@@ -7,7 +7,7 @@ x-okfbp-nav-title: "stale_after와 이력"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/stale-after-or-history.md
-x-okfbp-source-sha256: "456b8ed671503158ae7092bad7175dfb0a0e6fed7589ada969028a42ac718c1c"
+x-okfbp-source-sha256: "481e95809a347a81c4aa2f3411ff2d088dfa366cc2a6f71e47a3d57d17c51414"
 ---
 
 # 검토 날짜가 실제로 정해져 있을 때만 stale_after를 쓰고, 오래된 페이지는 이력으로 찾아내세요
@@ -18,7 +18,7 @@ x-okfbp-source-sha256: "456b8ed671503158ae7092bad7175dfb0a0e6fed7589ada969028a42
 
 [명세](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)는 `stale_after`를 절대 시각으로 정의합니다. 현재 시각이 그 시각과 같거나 그 이후이면 페이지는 stale입니다. "Stale means that a person or a process must check the content again. It does not mean that the content is false."(stale은 사람이나 프로세스가 내용을 다시 확인해야 한다는 뜻입니다. 내용이 거짓이라는 뜻은 아닙니다.) 소비자는 파싱할 수 없는 값을 fresh로 취급해서는 안 됩니다(OKF v0.3 §5.5).
 
-값은 오프셋이 있는 RFC 3339 date-time이거나, 그날 UTC 자정을 뜻하는 전체 날짜입니다(OKF v0.3 §5). 출처와 수명 주기를 다루는 다른 키와 마찬가지로 선택 사항입니다(OKF v0.3 §5).
+값은 오프셋이 있는 RFC 3339 date-time이거나, 그날 UTC 자정을 뜻하는 전체 날짜입니다(OKF v0.3 §5). 많은 파서와 에이전트가 전체 날짜를 다르게 읽으므로 오프셋을 쓰세요. [날짜만 쓴 stale_after는 읽는 쪽마다 다른 시각이 되므로 오프셋을 쓰세요](date-only-deadlines.md)를 참고하세요. 출처와 수명 주기를 다루는 다른 키와 마찬가지로 선택 사항입니다(OKF v0.3 §5).
 
 ```yaml
 ---

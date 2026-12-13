@@ -7,7 +7,7 @@ x-okfbp-nav-title: "stale_after o historial"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/stale-after-or-history.md
-x-okfbp-source-sha256: "456b8ed671503158ae7092bad7175dfb0a0e6fed7589ada969028a42ac718c1c"
+x-okfbp-source-sha256: "481e95809a347a81c4aa2f3411ff2d088dfa366cc2a6f71e47a3d57d17c51414"
 ---
 
 # Dejar stale_after vacío salvo que la fecha de revisión sea real, y detectar el contenido desactualizado a partir del historial
@@ -18,7 +18,7 @@ x-okfbp-source-sha256: "456b8ed671503158ae7092bad7175dfb0a0e6fed7589ada969028a42
 
 [La especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) define `stale_after` como un instante absoluto. Una página está desactualizada cuando la hora actual es igual o posterior a él. «Stale means that a person or a process must check the content again. It does not mean that the content is false.» (Desactualizado significa que una persona o un proceso debe volver a comprobar el contenido. No significa que el contenido sea falso.) Un consumidor no debe tratar como actualizado un valor que no puede interpretar (OKF v0.3 §5.5).
 
-El valor es un date-time RFC 3339 con desplazamiento horario, o una fecha completa, que significa la medianoche UTC de ese día (OKF v0.3 §5). Como el resto de las claves de procedencia y de ciclo de vida, es opcional (OKF v0.3 §5).
+El valor es un date-time RFC 3339 con desplazamiento horario, o una fecha completa, que significa la medianoche UTC de ese día (OKF v0.3 §5). Muchos analizadores y agentes leen una fecha completa de otra manera, así que conviene escribir el desplazamiento horario; véase [Un stale_after solo con fecha es un instante distinto para cada lector, así que conviene escribir el desplazamiento horario](date-only-deadlines.md). Como el resto de las claves de procedencia y de ciclo de vida, es opcional (OKF v0.3 §5).
 
 ```yaml
 ---

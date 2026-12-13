@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Sustituir sin borrar"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/supersede-dont-delete.md
-x-okfbp-source-sha256: "873632d1f70f3cd2348dbfa6071e74d60dcadff6876c7c6d85700daa9a1aa2f0"
+x-okfbp-source-sha256: "d16e56a5ed98aa5e766baa715841602ca4aff5ec236cfc3e1b0da43317a50621"
 ---
 
 # Cuando se sustituye una decisión, conservar el registro antiguo y marcarlo
@@ -57,7 +57,7 @@ El registro nuevo nombra, en su propia sección de estado, exactamente qué deci
 
 ### Mover o eliminar un concepto
 
-La misma idea vale para cualquier concepto, no solo para las decisiones. Al mover o eliminar un concepto, la especificación indica dejar un concepto obsoleto breve en la ruta antigua (OKF v0.3 §5.4), de modo que los enlaces que apuntan allí sigan llegando a un lugar que explica lo ocurrido.
+La misma idea vale para cualquier concepto, no solo para las decisiones. Al mover o eliminar un concepto, la especificación indica dejar un concepto obsoleto breve en la ruta antigua (OKF v0.3 §5.4), de modo que los enlaces que apuntan allí sigan llegando a un lugar que explica lo ocurrido. Una página breve es para cuando se mueve un concepto, porque el contenido sigue existiendo en la nueva ruta. Un concepto retirado conserva todo su cuerpo; véase [Retirar un concepto no es moverlo: conservar su definición y su historial](../agents/retiring-is-not-moving.md).
 
 Los registros de pruebas siguen la misma idea. En un proyecto con un dispositivo físico, una corrección pretendía que el dispositivo fuera más fácil de encontrar en la red, y la prueba de antes y después en el dispositivo no mostró ninguna mejora. La ejecución quedó registrada como fallida y se conservó; se anotó la causa, se retiró la corrección y la ejecución superada de la versión siguiente se registró junto a la fallida. Quien lea los registros de pruebas ve qué se intentó, por qué falló y qué lo sustituyó. Véase [Registrar quién preparó, ejecutó y juzgó cada prueba en un dispositivo físico](../trust/record-who-judged-a-physical-test.md).
 
