@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Decisiones delegadas no son revisiones"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/delegated-decisions-are-not-reviews.md
-x-okfbp-source-sha256: "3eb6a18f8c2a521a8b1b9694ccfac1932290ace29e5caede58c579c5720d94e1"
+x-okfbp-source-sha256: "4112c4f89eea7ce13df66ef78125e293ed05dc57c9d2447fb06545dfb7c68d7f"
 ---
 
 # Registrar la decisión que un agente tomó por una persona aparte de las decisiones y las revisiones humanas
@@ -53,6 +53,13 @@ Si una sola persona es dueña de todas las decisiones y un agente nunca decide e
 
 Es `experienced`. Contamos una vez los registros de decisión en los bundles de nuestros proyectos, con una búsqueda en el frontmatter de las preguntas abiertas. De 58 decisiones registradas, 36 son decisiones propias de personas y 22 nombran a una persona en `delegated-by`. Esas 22 están en tres bundles: 14, 7 y 1. En 21 de ellas decidió un agente, en un plazo de aproximadamente una semana; la otra se registró con un nombre de equipo. No encontramos ninguna decisión de un agente sin `delegated-by`.
 
-Ese recuento no demuestra que el comando rechazara nada. No guardamos ningún registro de cuántas veces lo hizo, y no hemos comparado la calidad de las decisiones delegadas con la de las del dueño. Las cifras de otros equipos pueden ser distintas.
+Ese recuento no demuestra que el comando rechazara nada en el uso real. No guardamos ningún registro de cuántas veces lo hizo, y no hemos comparado la calidad de las decisiones delegadas con la de las del dueño.
+
+Hay dos partes medidas, y no llegan a la afirmación del título, así que la página sigue en `experienced`.
+
+- **El comando mantiene separados los registros.** En proyectos desechables, dimos al comando la decisión de un agente de 3 formas que debía rechazar: sin `delegated-by`, con `delegated-by: "human:"` y sin id, y con un actor `team:`. Rechazó las 3 y no escribió nada. Aceptó una delegación correcta. La herramienta la contó como delegada, no como revisada por una persona, y el script de escaneo oficial siguió calificando la página como sin verificar. Cada caso se ejecutó una vez.
+- **Los lectores sin el registro no adivinaron.** Dimos a un agente LLM 6 preguntas resueltas, 3 por el dueño y 3 por un agente, y le preguntamos quién decidió y si una persona lo aprobó. Con el registro, nombró a quien decidió en 18 de 18 respuestas. Con solo `status: stable` y una línea «Decision:», respondió «desconocido» a las 36 preguntas. Nunca afirmó que decidiera el dueño ni que lo aprobara una persona. Esperábamos que los lectores sobreinterpretaran una decisión sin más datos, y fijamos un umbral para eso antes de las ejecuciones. No lo hicieron, así que no podemos decir que el registro evite una confusión. Sí da al lector una respuesta que la página de otro modo no tiene. Fueron 3 ejecuciones por forma, con un solo modelo.
+
+Las cifras de otros equipos pueden ser distintas.
 
 Véase también [Las personas juzgaron mediante decisiones sobre preguntas abiertas, no mediante revisiones](../people/judgment-entered-through-decisions.md), sobre cómo llegaron las decisiones a nuestros bundles.

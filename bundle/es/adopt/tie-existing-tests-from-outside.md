@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Ligar desde fuera las pruebas"
 x-okfbp-evidence: anticipated
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/tie-existing-tests-from-outside.md
-x-okfbp-source-sha256: "66ca932d29a67b165f1c29343c02f085a15a4c5ea7b47354bb84c45241dfeed7"
+x-okfbp-source-sha256: "64de5458c06f43ea919f6d415d7386463a83134277b601245ae7f08059c1fb35"
 ---
 
 # Ligar desde fuera las pruebas, convenciones y números que ya existen, y dejar que lo existente gane en un choque
@@ -44,9 +44,11 @@ types:
 ## Qué cuesta y cuándo no hacerlo
 
 - **Enlaces más débiles.** Una ubicación puede quedar obsoleta si se renombra un archivo de pruebas, y un ID en el nombre de la prueba lo habría resistido. Los enlaces se comprueban como cualquier otro.
-- **Lagunas en la trazabilidad.** La herramienta solo ve las pruebas ligadas. En nuestro bundle más grande, 278 de 750 archivos de pruebas no están ligados a ningún diseño de pruebas. No los hemos leído, así que no sabemos cuántos comprueban un requisito que nadie escribió.
+- **Lagunas en la trazabilidad.** La herramienta solo ve las pruebas ligadas. En el bundle del repositorio del que sale esta página, 339 de 849 archivos de pruebas no están ligados a ningún diseño de pruebas. No los hemos leído, así que no sabemos cuántos comprueban un requisito que nadie escribió.
 - **No hace falta en un repositorio nuevo.** Si las pruebas y los documentos empiezan a la vez, los ID van en las pruebas desde el primer commit.
 
 ## Cómo lo sabemos
 
-Anticipado (`anticipated`). Razonamos sobre estos choques antes de añadir ningún documento y fijamos las elecciones anteriores para evitarlos. No probamos la alternativa, como renombrar las pruebas o reutilizar el prefijo, así que no podemos decir cuánto habría costado. El recuento de archivos de pruebas sin ligar sale de la salida de estado de nuestra herramienta en un día. Para el lado de la numeración y de las rutas del mismo problema, véanse [Mientras los originales sigan en su sitio, apuntar a los registros citados por número en lugar de copiarlos](dont-copy-what-is-already-cited.md) y [Conservar los nombres y las ubicaciones de los archivos al migrar](keep-paths-stable.md).
+Previsto (`anticipated`). Razonamos sobre estos choques antes de añadir ningún documento y fijamos las elecciones anteriores para evitarlos. No probamos la alternativa de renombrar las pruebas, así que no podemos decir cuánto habría costado.
+
+Dos partes las medimos más tarde. Ligar desde fuera funciona a este tamaño: 133 documentos de diseño de pruebas llevan unas 860 ubicaciones de pruebas y ligan 510 de 849 archivos de pruebas sin renombrar ninguna prueba. Solo 34 archivos de pruebas contienen alguna cadena con la forma de un ID del bundle, y varios de ellos son datos de prueba, no vínculos; no los clasificamos todos. La reutilización del prefijo sí la probamos, en una copia desechable: con el prefijo de decisión antiguo activado y los registros copiados dentro, la herramienta leyó 114 menciones existentes en 59 documentos como si nombraran sus propias copias. Los detalles están en la página enlazada abajo. Los recuentos salen de la salida de estado de nuestra herramienta en un día. Para el lado de la numeración y de las rutas del mismo problema, véanse [Mientras los originales sigan en su sitio, apuntar a los registros citados por número en lugar de copiarlos](dont-copy-what-is-already-cited.md) y [Conservar los nombres y las ubicaciones de los archivos al migrar](keep-paths-stable.md).

@@ -1,7 +1,7 @@
 ---
 type: Comparison
 title: OKF and RAG work at different layers
-description: RAG finds passages that match a question; OKF records what exists, in a fixed and checkable shape. They are not competitors, and an OKF bundle can be the input to RAG. In a small test, keyword retrieval and an index both answered single facts, and only the index answered list questions. We have not tested embedding search.
+description: RAG finds passages that match a question; OKF records what exists, in a fixed and checkable shape. They are not competitors, and an OKF bundle can be the input to RAG. In a small test, keyword retrieval (BM25 and TF-IDF) and an index both found single facts, and only the index answered list questions. We have not tested embedding search.
 tags: [rag, retrieval, agents, comparison]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
@@ -11,7 +11,7 @@ x-okfbp-okf-version: "0.3"
 
 Retrieval-augmented generation (RAG) is a way to find text. OKF is a way to keep text in a known shape. You can use either one alone, and you can feed an OKF bundle to a RAG pipeline.
 
-**We have measured only a narrow part of this comparison:** reading an index against keyword retrieval, on one bundle of about 110 pages, with 15 questions. We have not tested embedding search. That measurement is described below with its limits; the rest of the page is reasoned from the specification and from what RAG is widely known to do.
+**We have measured only a narrow part of this comparison:** reading an index against two kinds of keyword retrieval, on one bundle of about 110 pages, with 15 questions. We have not tested embedding search. That measurement is described below with its limits; the rest of the page is reasoned from the specification and from what RAG is widely known to do.
 
 ## What RAG is good at
 
@@ -79,6 +79,21 @@ Five runs per condition, each answering all 15 questions. The list row for retri
 - **Frontmatter on passages made the agent cautious, not complete.** When each passage also showed its page's `type` and evidence level (with all questions' passages in one file), the agent stopped listing pages whose type it could not see. List answers fell from 15 of 15 to 11 of 15, and every page it did list was correct.
 - **Missing topics were handled well everywhere.** Given passages that were close but not on topic, the agent still answered "not covered" for all three missing topics in every run.
 
+## A second keyword retriever, scored without an LLM
+
+Later we ran the same 15 questions through a second keyword method, TF-IDF with cosine similarity, over the same passages. Both retrievers were scored by script, with no LLM: did the passages hold the answer, and how many of the expected pages did they include?
+
+| | BM25 | TF-IDF |
+|---|---|---|
+| Fact questions with the answer in the top 5 (9 questions) | 8 | 8 |
+| Fact questions with the answer in the top 20 | 9 | 9 |
+| Expected pages for the list questions in the top 10 (11 pages) | 1 | 0 |
+| Expected pages for the list questions in the top 20 | 3 | 2 |
+
+- **Lists failed the same way with both.** Neither retriever returned a passage that held a whole list, such as the section's `index.md`, within its top 20.
+- **Both always returned something.** For the three topics the guide does not cover, each returned a full set of passages.
+- **A score cutoff worked for one retriever and not the other.** With BM25, the best score for each missing topic was lower than the best score for every answerable question, so a cutoff would have flagged all three. With TF-IDF the scores overlapped, and no cutoff separated them. Three missing topics are too few to rely on either result.
+
 ## What we still have not measured
 
 - Embedding search, and an index combined with search, on the same questions.
@@ -90,4 +105,4 @@ A fair next experiment would keep list and absence questions, and compare three 
 
 ## How we know
 
-Reasoned. The main claim of this page, that OKF and RAG work at different layers, is a statement about design and cannot be measured. We measured one part of the comparison: one bundle of about 110 pages, 15 questions written by one person, one LLM, five runs per condition plus six runs of the list questions alone, scored by a script. One scoring pattern for an "other words" question was too narrow at first; we widened it after reading the answers, and every answer it had missed was correct. Six isolated runs are too few for a rate, so we describe what happened instead of giving a percentage. Your numbers may differ with another bundle, another model, or embedding search.
+Reasoned. The main claim of this page, that OKF and RAG work at different layers, is a statement about design and cannot be measured. We measured one part of the comparison: one bundle of about 110 pages, 15 questions written by one person, one LLM, five runs per condition plus six runs of the list questions alone, scored by a script. One scoring pattern for an "other words" question was too narrow at first; we widened it after reading the answers, and every answer it had missed was correct. Six isolated runs are too few for a rate, so we describe what happened instead of giving a percentage. The TF-IDF comparison used the same questions and passages and no LLM; we could not test embedding search because no local embedding model was available to us, and we did not use a paid service. Your numbers may differ with another bundle, another model, or embedding search.

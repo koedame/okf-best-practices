@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Beneficios y costos"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/benefits-and-costs.md
-x-okfbp-source-sha256: "9c0ab19aa2333924c9d512e1842631fd7ac062e5432e122ca0aa7adb2b3b85af"
+x-okfbp-source-sha256: "fe81d3dd756fba59f81e590e5845be749b332791d9c6cbe992a5107fa002a3eb"
 ---
 
 # OKF nos dio una forma uniforme y un índice legible, no mejor detección ni mejores respuestas
@@ -22,8 +22,8 @@ Primero medimos si pasar a la forma de OKF (tipos, enlaces y archivos de índice
 
 ## Qué ganamos
 
-- **La misma forma en todas las páginas.** Cada página lleva `type`, `title` y `description`, y un checker puede decir exactamente qué falta. Véase [Exigir tres claves](../frontmatter/require-three-keys.md).
-- **Un índice que sirve para consultar.** En una biblioteca de unas 1000 fichas de referencia, cada `description` indica para qué sirve la ficha. Leer el índice de fichas, de unas 1000 líneas, basta para encontrar una. Véase [Las descripciones convierten el índice en una tabla de consulta](../index-and-log/descriptions-make-the-index-a-lookup.md).
+- **La misma forma en todas las páginas.** Cada página lleva `type`, `title` y `description`, y un checker puede decir exactamente qué falta. Antes de la decisión, 17 de unas 380 páginas de nuestros directorios principales de documentación tenían las tres claves (4 %). Al volver a contarlas más adelante, las tenían 621 de 624; las otras 3 son archivos que dejamos fuera a propósito. Véase [Exigir tres claves](../frontmatter/require-three-keys.md).
+- **Un índice que sirve para consultar.** En una biblioteca de unas 1000 fichas de referencia, cada `description` indica para qué sirve la ficha. Leer el índice de fichas, de unas 1000 líneas, basta para encontrar una. Véase [Las descripciones convierten el índice en una tabla de consulta](../index-and-log/descriptions-make-the-index-a-lookup.md). En una prueba de consulta sobre esta guía, un modelo de lenguaje que recibía el índice de unas 150 páginas, con títulos y descripciones, eligió la página correcta en 11 de 12 preguntas en cada una de tres ejecuciones. Con solo una lista de nombres cortos de página, eligió 10 de 12. Esa diferencia de una pregunta es demasiado pequeña para distinguirla del azar.
 - **Archivos que otras herramientas pueden leer.** El validador oficial se ejecutó sobre más de una docena de nuestros bundles sin errores. Un agente lee los archivos como Markdown corriente, sin ninguna API especial. Véase [OKF frente a una wiki](../compare/okf-and-a-wiki.md).
 
 ## Qué no ganamos
@@ -53,3 +53,5 @@ Si el problema es que nadie sabe qué documentación existe, o que un agente nec
 ## Cómo lo sabemos
 
 Nivel de evidencia de la página en conjunto: `experienced`. Es lo que le ocurrió a un equipo pequeño con un solo conjunto de documentación, anotado a medida que ocurría. Las partes con cifras se midieron: una reproducción de unos cinco meses de historial (unos 2200 commits) para la detección de páginas desactualizadas, una ejecución de 24 preguntas sobre tres versiones de la documentación, el número de líneas de los índices y los tiempos del checker antes y después de cada cambio. Para esta guía volvimos a medir una parte sobre los archivos actuales: los tres índices tienen unas 220, 230 y 1000 líneas; el validador oficial informa de 0 errores en cada uno de los 11 bundles que cubre nuestro checker, unos 1700 conceptos; todos esos conceptos llevan `type`, `title` y `description`, ya que nuestro checker exige las tres claves e informa de 0 problemas; y los commits de la migración no cambiaron el nombre de ningún archivo ni eliminaron ninguna línea del cuerpo. La afirmación central, que la forma y el índice compensaron estos costos, es una valoración y sigue siendo `experienced`. No hemos repetido estas mediciones con la documentación de otro equipo.
+
+Lo que medimos más tarde para esta página: la proporción de páginas con las tres claves, antes y después de la decisión, leída del historial de versiones: 17 de unas 380 y, después, 621 de 624. Y la prueba de consulta: 12 preguntas escritas antes de las ejecuciones, cada una ligada a una página, y tres ejecuciones por condición. Con unas 150 páginas, el índice encontró 11 de 12 y una lista de nombres cortos, 10 de 12; con 12 páginas, ambos encontraron 12 de 12. Los nombres cortos de esa lista salen de nuestro frontmatter de OKF, así que la prueba compara dos formas de leer el mismo bundle, no OKF frente a la ausencia de OKF. La página sigue en `experienced`: el resultado sobre la exactitud de las respuestas es una sola ejecución de 24 preguntas, y la ventaja del índice sobre una lista sencilla quedó dentro del azar.

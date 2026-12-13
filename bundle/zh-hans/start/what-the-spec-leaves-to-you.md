@@ -3,17 +3,17 @@ type: Concept
 title: 符合性只有两个条件，约定由你来补充
 description: frontmatter 能解析、index.md 和 log.md 格式正确，bundle 就符合 OKF v0.3。type 的名称、必需的键、index 的覆盖范围、过时和关系类型都由你决定，而 bundle 好不好用，取决于这些选择。
 tags: [specification, conformance, conventions]
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-the-spec-leaves-to-you.md
-x-okfbp-source-sha256: "0b039851a0025d93faa39e91cfad5576d4981ddd3361c985a92ecc75dee4b8ec"
+x-okfbp-source-sha256: "306658ab39e9d7910275e7675cddcabfbf485becb7090b5a0fc1bcbaf743c83a"
 ---
 
 # 符合性只有两个条件，约定由你来补充
 
 [bundle](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) 只要同时满足两个条件，就符合 OKF v0.3。其余让 bundle 好读的东西，例如有哪些 type、每个页面带哪些键、每个页面是否都列在某个 index 中，都由生产者自己决定。
 
-本页根据规范原文推导：规范规定了什么，由此又能推出什么。本指南的其他页面讲的都是规范没有规定的部分。
+本页的证据等级是实测 (`measured`)：我们把规范决定的每一项逐一破坏，再运行官方验证器。只有那两个符合性条件引出了错误。本指南的其他页面讲的都是规范没有规定的部分。
 
 ## 规范决定了什么
 
@@ -67,6 +67,17 @@ x-okfbp-source-sha256: "0b039851a0025d93faa39e91cfad5576d4981ddd3361c985a92ecc75
 
 每份副本都仍然符合规范。反过来，如果在单个文件里破坏两个条件之一 (frontmatter 无法解析、键重复、下层的 `index.md` 带有 frontmatter、更新日志的标题不是日期、`log.md` 带有 frontmatter)，验证器每次都恰好报告一个错误。
 
+## 逐一破坏规范决定的每条规则
+
+上面的表格破坏的是我们自己的约定。接着，我们按“规范决定了什么”一节的清单，在一个虚构的、只有五个文件的小 bundle 上，把每一项各破坏一次。每个情形都从一份新的副本开始，只改一处。每个情形运行两次官方验证器，两次输出相同。
+
+| 分组 | 情形数 | 示例 | 错误 |
+|---|---|---|---|
+| 在两个条件之外，或属于容错规则覆盖的范围 | 23 (含未改动的 bundle) | 未知的 `type`、缺少或为空的 `type`、任意层级的未知键、未知的 `status`、标量形式的 `tags`、无法解析的 `stale_after`、`team:` 形式的评审者、缺少必需键的 `verified` 条目、损坏的链接、没有根 `index.md`、没有 `okf_version`、漏列了某个概念的 index | 23 个都是 0 |
+| 破坏了两个条件之一 | 8 | frontmatter 无法解析、frontmatter 是列表或普通字符串、键重复、下层的 `index.md` 或 `log.md` 带有 frontmatter、更新日志的标题不是 `YYYY-MM-DD` | 8 个各 1 |
+
+在 23 个被容忍的情形中，有 12 个让验证器输出了一条警告，例如未知的 `status` 值或损坏的链接。警告不影响符合性。另有三个情形从规范文本中看不清楚，所以我们没有把它们算进任何一边。最早的日期排在最前面的更新日志，得到一条警告而没有错误。没有标题、或只有正文文字的下层 `index.md`，既没有警告也没有错误。
+
 ## 添加约定的代价
 
 每加一条约定，就要配一项检查，否则页面一多，约定就会慢慢失效。所以约定要尽量少。1.0 之前，次版本可能包含不兼容变更 (OKF v0.3 §12)。约定如果建立在一直没变过的键上 (如 `type`、`title` 和 `description`)，会比建立在较新的字段上更容易维护。我们记录下来的版本变更见[两次升级里的四处不兼容变更](../versions/four-breaking-changes-in-two-upgrades.md)。
@@ -75,4 +86,6 @@ x-okfbp-source-sha256: "0b039851a0025d93faa39e91cfad5576d4981ddd3361c985a92ecc75
 
 ## 证据
 
-证据等级：推论 (`reasoned`)。内容由 OKF v0.3 的文本推导而来，每一处关于规范的说法都注明了章节号。“符合规范的 bundle 仍然可能不好用”一节里的表格是实测的：每一行对应我们 bundle 的一份副本，各运行一次，使用的是官方验证器的一个版本；换一个验证器，警告可能更多。表格说明验证器是按这两个条件来判定的；关于规范本身的说法仍然属于推论 (`reasoned`)。我们没有调查过其他团队如何补上这些空白。表格右列链接的页面依据的是我们自己的使用经验，各页分别标明了自己的证据等级。
+证据等级：实测 (`measured`)。我们统计的是：在一个虚构的 bundle 上的 31 个情形，规范决定的每条规则各一个；以及我们自己 bundle 的 12 份副本 (11 个 bundle，约 1,700 个概念)。错误只来自破坏了两个条件之一的情形，13 个中 13 个。其余 30 个情形一个错误也没有。全部测试使用的是官方验证器的同一个版本。我们没有找到第二个支持 v0.3 的验证器，所以别的工具可能会把界线划在别处。
+
+我们没有测量的：章节号以及对每条说法的解读来自 OKF v0.3 的文本，这一部分是论证，不是计数。我们没有调查过其他团队如何补上这些空白。表格右列链接的页面依据的是我们自己的使用经验，各页分别标明了自己的证据等级。

@@ -4,7 +4,7 @@ title: While the originals stay, point to records cited by number instead of cop
 description: When a new bundle needs existing numbered records that stay where they are, such as decision records cited more than 1,000 times, refer to them from outside. A copy creates two things with one ID. When the originals must be deleted, copying is moving, and one bundle moved about 130 records and deleted the originals the same day.
 tags: [adoption, identifiers, decision-records]
 x-okfbp-nav-title: "Cited records: point, don't copy"
-x-okfbp-evidence: anticipated
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -63,8 +63,14 @@ If the original stays but you cannot fetch it on every check, or it changes with
 
 ## How we know
 
-Anticipated. We never copied the records, so we did not see the collisions happen. The reference counts are from a search of the repository at the time of the decision. The risk of misread IDs is described in the traceability tool's own guidance for existing codebases. The rule for paths that leave the bundle root is in the specification (OKF v0.3 §6).
+Measured, on a copy of the repository; in our real work we never copied the records. The reference counts are from a search of the repository at the time of the decision. The risk of misread IDs is described in the traceability tool's own guidance for existing codebases. The rule for paths that leave the bundle root is in the specification (OKF v0.3 §6).
 
-This part we measured later: the size of the risk. Today there are about 220 records, cited about 3,200 times in about 760 files. Inside the traceability bundle itself, about 180 mentions in 56 documents use the decision prefix, and there are about 210 more in about 120 test files. Each of those is a mention that the tool would read as one of its own documents if its decision type were enabled. We tried to provoke the collision on a copy, by enabling the type and copying the records in, but the tool did not load the copies in that form, so we could not observe it. The central claim stays `anticipated`.
+This part we measured later: the size of the risk. Today there are about 220 records, cited about 3,200 times in about 760 files. Inside the traceability bundle itself, about 180 mentions in 56 documents use the decision prefix, and there are about 210 more in about 120 test files. Each of those is a mention that the tool would read as one of its own documents if its decision type were enabled. Then we provoked the collision on a throwaway copy of the repository. We enabled the decision type with the old prefix and copied about 230 records into the bundle, body and all, each with the tool's ID fields set to its old number. The tool loaded all of them. Then:
+
+- **One number, two documents.** In 59 existing bundle documents, the tool read 114 mentions of a decision number as naming its own new copy, and suggested linking to that copy. Before the copies, it read none of them that way.
+- **A change in the original went unnoticed.** We changed the title of one original record. The tool reported nothing new, because nothing told it the copy came from there.
+- **Test names were not misread.** The findings about tests did not change, so the second risk we expected, misread IDs in test names, did not show in this test.
+
+The copies also added findings about the copying itself: 232 unstamped documents, 232 copies with no named source, and about 260 wording differences. Those go away with a careful copy; the two results above do not. This was one bundle and one way of copying. The tool can also warn when a copy drifts, if the copy names its source; we did not try that.
 
 The other bundles do not test that claim, because in both of them the original did not stay. They show what happens in the other case. The times come from the bundle history and the public repository's history. The prefix decisions and their reason are written as comments in each bundle's configuration. In both bundles the misread-ID check reports nothing today, and in the larger one a search of the code finds 0 mentions of document IDs. We did not count how many false positives the old prefix would have produced; the configuration comment of the smaller bundle estimates hundreds.

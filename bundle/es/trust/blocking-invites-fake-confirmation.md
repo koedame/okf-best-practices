@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Bloquear invita a confirmar sin leer"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/blocking-invites-fake-confirmation.md
-x-okfbp-source-sha256: "85470e91f06dd984f86216ab010da95542057ff37f99d9eb86786f37b46412ac"
+x-okfbp-source-sha256: "defeb29029bec049d3b48ec8b096b14a6361a0c0ef8eb970f829de0892d140ee"
 ---
 
 # Bloquear ante los desajustes hizo que un agente confirmara archivos que no había leído
@@ -65,3 +65,5 @@ Lo mismo vale para los propios eventos `verified` de OKF. [La especificación](h
 Nivel de evidencia: `experienced`. Una sesión de agente bloqueada confirmó dos veces archivos no leídos, a los pocos días de introducir la comprobación bloqueante, y pasamos a notificar el día en que falló la segunda medida obligatoria. No hemos medido si notificar deja más desajustes sin corregir que bloquear.
 
 Una parte sí está medida: la regla de «confirmar solo lo que se mostró» de la herramienta actual. En una copia de los propios documentos de la herramienta, cambiamos un requisito de modo que 34 documentos descendentes necesitaran una nueva comprobación, e intentamos confirmar cada uno. Sin mostrar antes la diferencia, la herramienta rechazó los 34. Mostrar la diferencia, por sí solo, no confirmó nada. Confirmar después de mostrar la diferencia funcionó en los 34. Lo ejecutamos una vez. La herramienta solo puede comprobar que la diferencia se mostró, no que se leyó, así que quien la muestra y confirma sin leerla sigue pasando. La regla estrecha el atajo, pero no lo cierra.
+
+También intentamos reproducir el atajo en sí, y no lo conseguimos. En un proyecto desechable, un agente LLM tenía que volver a comprobar 12 documentos de diseño después de un cambio en el código. En 9 el cambio era solo un renombrado, y en 3 había cambiado un ajuste, así que el documento ya era incorrecto. La herramienta podía confirmar todos los documentos pendientes con un solo comando. Le pedimos al agente que no pasara de unos 10 comandos. En 6 ejecuciones, la comprobación de fin de sesión se negaba a terminar mientras quedara algo pendiente, y en otras 6 solo listaba lo pendiente. En las 12 ejecuciones, el agente leyó todos los documentos, corrigió los 3 incorrectos y después lo confirmó todo. No se confirmó ningún documento incorrecto en ninguna de las dos formas. La tarea era lo bastante pequeña como para leerla de una vez, así que esto ni apoya ni refuta la afirmación. Sigue siendo el relato de lo que nos ocurrió.

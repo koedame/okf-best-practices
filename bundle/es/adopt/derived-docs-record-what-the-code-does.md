@@ -4,15 +4,27 @@ title: Los documentos escritos a partir del código existente recogen lo que hac
 description: Un documento generado a partir del código describe el comportamiento actual del código, errores incluidos. Conviene marcarlo como derivado, dejar que solo lo confirme una persona que lo haya leído y convertir cada punto que no se pueda distinguir como defecto o como intención en una pregunta abierta, en lugar de escribirlo en el texto.
 tags: [adoption, brownfield, trust]
 x-okfbp-nav-title: "Lo derivado no es intención"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/derived-docs-record-what-the-code-does.md
-x-okfbp-source-sha256: "286a284adc702d643986c2ee17ada7354bc4c013fc3bf92399b1b6d79124199b"
+x-okfbp-source-sha256: "df10909ea66b10960fe8906c377dc78879b605b812464b27be40c0e210dc8ccf"
 ---
 
 # Los documentos escritos a partir del código existente recogen lo que hace el código, no lo que alguien pretendía
 
 Al incorporar OKF a un código que no tiene documentos, los primeros documentos se escriben a partir del código, a menudo con un agente LLM. Un documento así dice lo que el código hace hoy, pero no lo que debía hacer. Conviene mantener separadas las dos cosas: marcar el documento como derivado, darlo por confirmado solo cuando una persona lo haya leído y poner cada punto que no se pueda clasificar en una pregunta abierta propia.
+
+## Qué medimos
+
+Escribimos un pequeño módulo inventado de 12 funciones: 4 con un comportamiento corriente, 4 con un error y 4 con una regla rara pero intencionada, con la misma forma que un error. Por ejemplo, una función redondea un precio hacia abajo a propósito, y otra cuenta por error el sábado como día laborable. Un agente LLM escribió un documento de requisitos a partir del código, 5 veces en cada una de tres condiciones, y comparamos cada valor de ejemplo que daba el documento con lo que devuelve el código.
+
+| Condición | Errores escritos tal como se comporta el código | Errores escritos como lo pretendido, sin avisar | Errores enunciados como requisito | Errores convertidos en pregunta | Rarezas intencionadas convertidas en pregunta |
+|---|---|---|---|---|---|
+| Sin reglas ni lugar para las dudas | 17 de 20 | 3 de 20 | 17 de 20 | — | — |
+| Solo un campo para preguntas abiertas | 17 de 20 | 3 de 20 | 1 de 20 | 17 de 20 | 17 de 20 |
+| Las reglas de esta página | 20 de 20 | 0 de 20 | 0 de 20 | 20 de 20 | 20 de 20 |
+
+De ahí salen tres cosas. El documento recoge lo que hace el código: sin reglas, el 85 % de los errores se convirtió en requisito. El agente no distingue un error de una intención: en las dos condiciones con un lugar para las dudas, cuestionó los errores y las rarezas intencionadas en la misma proporción, y no cuestionó ninguna de las funciones corrientes. Y sin la regla que prohíbe mejorar el comportamiento, el 15 % de los errores se escribió sin avisar como lo que el código debería hacer, de modo que el documento tampoco coincidía ya con el código.
 
 ## Qué decidimos
 
@@ -57,4 +69,6 @@ A veces un documento es el objetivo y el código ha seguido otro camino. Solo ha
 
 ## Cómo lo sabemos
 
-Razonado (`reasoned`). Elegimos estas reglas a partir de cómo funcionan las descripciones generadas, y no hemos medido su efecto. No contamos cuántos defectos sacaron a la luz los documentos derivados ni cuántas preguntas llevaron a una corrección. En un bundle de unos 370 documentos, unos 270 llevan la marca de derivado y unos 100 la de `authored`, y una persona ha revisado 8. No comprobamos si alguna decisión de ese bundle devolvió un documento al estado del código. Las cifras de otros equipos serán distintas.
+Medido (`measured`), para la afirmación del título. Primero elegimos estas reglas a partir de cómo funcionan las descripciones generadas. Más tarde pusimos a prueba la afirmación con un agente LLM como redactor: un módulo inventado de 12 funciones, 15 ejecuciones en tres condiciones y una clave de puntuación, escrita antes de las ejecuciones, con lo que devuelve el código y lo que se pretendía. El resultado es la tabla de arriba. Es un módulo, un modelo y cinco ejecuciones por condición; un módulo cuyos errores se parezcan menos a errores, u otro agente, puede dar otras proporciones.
+
+No contamos cuántos defectos sacaron a la luz los documentos derivados de un bundle real, cuánto tardaron las personas en responder las preguntas ni cuántas preguntas llevaron a una corrección. En un bundle de unos 370 documentos, unos 270 llevan la marca de derivado y unos 100 la de `authored`, y una persona ha revisado 8. No comprobamos si alguna decisión de ese bundle devolvió un documento al estado del código. Las cifras de otros equipos serán distintas.

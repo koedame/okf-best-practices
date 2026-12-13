@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Personas, agentes y herramientas"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/people-agents-and-tools-share-one-file.md
-x-okfbp-source-sha256: "ed95be07e8807e6759d76eca3f943f5789932388a0e988c27a89f7672a6cb9cd"
+x-okfbp-source-sha256: "6e41e8b693ff38d6ce929476bfb8bf1f883af4661b05d7953b3ac9f3235f9659"
 ---
 
 # Personas, agentes LLM y herramientas se reparten el trabajo según lo que cada uno hace con fiabilidad, y los tres leen el mismo archivo
@@ -57,6 +57,10 @@ Qué se encarga a las herramientas y qué a los otros dos se decide con una regl
 
 **Solo personas.** Si cada advertencia de contenido desactualizado hubiera detenido un commit, alguien habría tenido que leer una página y decidir unas 88 veces por semana, casi siempre para concluir que no había nada que cambiar. En un bundle de unos 300 documentos que editan agentes, 9 tenían una revisión humana vigente, porque cada reescritura convierte la revisión anterior en historial (OKF v0.3 §5.3); restringimos la revisión humana a los documentos que expresan una intención. Una lista de verificación tampoco se lee en el momento en que importa, así que, tras tres errores de configuración seguidos, añadimos una prueba en su lugar. Véase [Hacer cumplir con comprobaciones, no con prosa](../checks/enforce-with-checks-not-prose.md).
 
+## Una prueba pequeña con herramientas y agentes
+
+Introdujimos 10 defectos en un bundle inventado de 13 archivos: cinco con una sola respuesta correcta, como una clave ausente o un enlace a un archivo que no existe, y cinco que exigen leer, como una descripción que contradice el cuerpo. Un checker corto encontró los cinco defectos estructurales y ninguno de los demás, con la misma salida en las dos ejecuciones. Un modelo de lenguaje al que se pidió enumerar todos los problemas encontró los diez en cada una de tres ejecuciones. También calificó de defectos dos cosas que la especificación permite, en todas las ejecuciones sin la salida del checker, y sus listas variaron de una ejecución a otra. Así que el reparto se sostuvo en cuanto a lo que cada lector podía encontrar. Con 13 archivos no mostró que los agentes pasen por alto defectos estructurales; mostró que su salida varía e incluye avisos falsos. La prueba está en [OKF pone en la estructura lo que una máquina puede comprobar y deja el resto como prosa](what-a-machine-checks-and-what-stays-prose.md).
+
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`. La página describe cómo decidimos quién hace qué en las prácticas de esta guía. No hemos comparado este reparto con otro sobre los mismos documentos. Los hechos de la tabla y de la sección sobre un solo lector que lo hace todo proceden de las páginas enlazadas, con nivel `measured` o `experienced`.
+Nivel de evidencia: `reasoned`. La página describe cómo decidimos quién hace qué en las prácticas de esta guía. No hemos comparado este reparto con otro sobre los mismos documentos. Una parte se midió: la pequeña prueba de arriba, sobre un bundle inventado, con un modelo y diez defectos. No abarca a las personas, así que la página sigue en `reasoned`. Los hechos de la tabla y de la sección sobre un solo lector que lo hace todo proceden de las páginas enlazadas, con nivel `measured` o `experienced`.

@@ -7,20 +7,20 @@ x-okfbp-nav-title: "Dudas antes de adoptar OKF"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/concerns-before-adopting.md
-x-okfbp-source-sha256: "aa9a829541166e59e50e0670b39cb130565d642421b63efc96053aa651824593"
+x-okfbp-source-sha256: "07558c4afc763f13598f417232507054ea346d4c06508c4bb0a4f6c662a5c83e"
 ---
 
 # OKF 0.3 se puede usar antes de la 1.0, se empieza con un solo directorio y, si se abandona, deja Markdown corriente
 
 Antes de adoptar OKF, los equipos suelen hacerse las mismas cinco preguntas. Esta página responde a cada una con lo que ya hemos contado, para que cada equipo dedique su tiempo a lo que nosotros no pudimos comprobar por él.
 
-Nivel de evidencia: `reasoned`. La mayoría de las respuestas se apoyan en páginas `measured` o `experienced`, enlazadas desde cada sección. Dos de ellas, la de abandonar OKF y la de quedar atado a una herramienta, son en parte argumentación: nosotros no hemos abandonado OKF.
+Nivel de evidencia: `reasoned`. La mayoría de las respuestas se apoyan en páginas `measured` o `experienced`, enlazadas desde cada sección. La de quedar atado a una herramienta es en parte argumentación. No hemos abandonado OKF, pero simulamos el abandono con una pasada de solo lectura sobre unas 5000 de nuestras páginas.
 
 | Duda | Respuesta breve | Para saber más |
 |---|---|---|
 | La versión 0.3 no es la 1.0 | Tenemos unos 3000 archivos en ella. Las actualizaciones sí rompieron cosas; las páginas con tres claves no hubo que editarlas | [Cuatro cambios importantes en dos actualizaciones](../versions/four-breaking-changes-in-two-upgrades.md) |
 | ¿Se puede empezar con poco? | Sí. Un directorio, con la proporción de páginas convertidas que sea, y sigue siendo conforme | [Los bundles mixtos son válidos](../adopt/mixed-bundles-are-valid.md) |
-| ¿Y si lo dejamos? | Los archivos siguen siendo Markdown. OKF añadió de 3 a 5 líneas por página, y una función corta las quita. No hemos probado a dejarlo | [El frontmatter rompe las exportaciones](../adopt/frontmatter-breaks-exports.md) |
+| ¿Y si lo dejamos? | Los archivos siguen siendo Markdown. OKF añadió de 3 a 5 líneas por página, y una función corta las quita. En un abandono simulado, el 99,8 % de los enlaces siguió funcionando | [El frontmatter rompe las exportaciones](../adopt/frontmatter-breaks-exports.md) |
 | ¿Hace falta un producto? | No. La especificación es un texto público con licencia Apache-2.0, y las comprobaciones las escribe cada equipo. Las claves de extensión propias sí pueden atar a la herramienta propia | [Hacer cumplir con comprobaciones, no con prosa](../checks/enforce-with-checks-not-prose.md) |
 | ¿Cuánto cuesta y qué se obtiene? | Días de migración y un checker. A cambio, una forma uniforme y un índice legible, no mejor detección de contenido desactualizado ni mejores respuestas | [Beneficios y costos](benefits-and-costs.md) |
 
@@ -54,7 +54,13 @@ Los archivos siguen siendo Markdown con un bloque YAML al principio. En nuestra 
 
 Dejarlo supone retirar las comprobaciones que hacen cumplir las reglas propias. El frontmatter puede quedarse o quitarse: la especificación fija exactamente dónde empieza y dónde acaba (OKF v0.3 §4), así que quitarlo es una función corta. Después de quitarlo, había desaparecido de todas nuestras unas 1700 páginas salvo una que cita un ejemplo. Dejarlo tiene un costo: tres bibliotecas de Markdown de uso general lo mostraban como texto visible en todas las páginas, y como encabezado en un 40 % de ellas ([El frontmatter rompe las exportaciones](../adopt/frontmatter-breaks-exports.md)).
 
-No hemos abandonado OKF, así que esta respuesta es un argumento, no algo probado. El caso más cercano que tenemos: doce bundles pequeños dejaron de crecer el primer día. Siguieron siendo conformes y legibles, pero nada los marcaba como desactualizados, de modo que un bundle detenido parece vigente ([Los bundles que se congelaron el primer día](../adopt/bundles-that-froze-on-day-one.md)).
+No hemos abandonado OKF, así que lo simulamos con una pasada de solo lectura sobre nuestros archivos: 37 bundles, unas 5000 páginas y unos 10 000 enlaces entre páginas. Quitamos el frontmatter en memoria y resolvimos cada enlace como lo hace un visor de Markdown genérico. Con esa regla, una ruta que empieza por `/` se resuelve desde la raíz del repositorio, no desde la raíz del bundle como en OKF (OKF v0.3 §6).
+
+- Ninguna página conservó un bloque de frontmatter después de pasar la función corta.
+- De unos 10 000 enlaces que se resolvían con las reglas de OKF, todos menos 17 se resolvieron al mismo archivo con la regla genérica (99,8 %). Los 17 eran los enlaces que empiezan por `/` del índice raíz de esta misma guía. Quien escriba enlaces así debe contar con reescribirlos al abandonar OKF.
+- Unas 1700 páginas, todas escritas por nuestra herramienta de trazabilidad, llevan una sección que la herramienta genera entre dos líneas de comentario. Se sigue leyendo como una lista de enlaces, pero sin la herramienta nada la actualiza.
+
+Es una simulación, no un abandono: no trasladamos los archivos a otro sistema ni los mantuvimos sin nuestras herramientas. El caso más cercano que tenemos: doce bundles pequeños dejaron de crecer el primer día. Siguieron siendo conformes y legibles, pero nada los marcaba como desactualizados, de modo que un bundle detenido parece vigente ([Los bundles que se congelaron el primer día](../adopt/bundles-that-froze-on-day-one.md)).
 
 ## ¿Hace falta un producto, y se puede quedar atado a él?
 
@@ -78,4 +84,5 @@ Cada práctica y cada trampa indica un [nivel de evidencia](../meta/evidence-lev
 
 - **Medido** (`measured`): la conformidad con cualquier proporción de páginas migradas; las líneas que añadió OKF y el efecto de quitarlas; el 20 % de páginas a las que podía llegar la actualización; el análisis de herramientas; las 0 de 3 relaciones; los tiempos de migración; las 23 de 24 respuestas. Cada uno es el recuento de un equipo, hecho una vez. El recorrido de ida y vuelta desde las copias al estilo antiguo hasta la v0.3 también es un recuento, pero de copias que hicimos nosotros. Para esta página contamos además las líneas y las dependencias del checker de esta guía.
 - **Vivido** (`experienced`): que nuestras páginas de tres claves no necesitaron ninguna edición en la actualización, y que el formato aguantó a nuestra escala durante unas pocas semanas de uso.
+- **Medido, por simulación**: lo que queda si se abandona OKF. En unas 5000 páginas de 37 bundles, no quedó frontmatter después de quitarlo, y el 99,8 % de unos 10 000 enlaces se resolvió al mismo archivo con las reglas de Markdown genéricas. No llegamos a abandonarlo.
 - **Razonado** (`reasoned`): que un script migra archivos escritos a mano para una versión anterior con la misma limpieza con que migró nuestras copias; que dejar OKF supone retirar las comprobaciones propias, y que nada fuera de las extensiones propias ata a una herramienta. Otras herramientas han leído nuestros archivos (dos validadores, ocho herramientas en la prueba de extensiones), pero no hemos abandonado OKF ni hemos mantenido un bundle con otra herramienta.

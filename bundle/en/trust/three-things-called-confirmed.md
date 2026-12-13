@@ -4,7 +4,7 @@ title: Three different things get called "confirmed", so keep three records
 description: An owner saying "this is what I wanted", a person judging that a page is written right, and a passing test that backs it are three separate states. A page can have any one without the others, so give each its own field and never merge them into one "confirmed" flag.
 tags: [trust, review, validation, verification]
 x-okfbp-nav-title: "Three things called confirmed"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -12,7 +12,7 @@ x-okfbp-okf-version: "0.3"
 
 When a page is called confirmed, ask who confirmed what. Three different statements hide behind the word, and each one can be true while the other two are false. Keep a separate record for each, and do not let one stand in for another.
 
-This page describes a design we adopted for our traceability tool. We have not measured what it changes (see "How we know").
+This page describes a design we adopted for our traceability tool. We measured how often two of the states come apart in our bundles, and what one merged flag does to a reader (see "How we know").
 
 ## The three states
 
@@ -58,6 +58,19 @@ The rule we follow when writing: record the validation only when the owner, or s
 
 ## How we know
 
-Reasoned. The definitions come from the specification's trust tiers and from how our tool treats owners, reviews and test results. In our bundles, 13 need pages link to an owner, 5 in one bundle and 8 in another. None carries a validation. So we have no case where keeping the states apart caught a mistake, and we cannot say it reduces rework. We counted the links and the validation records with one search over the frontmatter of those bundles. Your numbers may differ.
+Measured, in two ways. The definitions come from the specification's trust tiers and from how our tool treats owners, reviews and test results.
+
+**The states come apart in practice.** We read the review state and the test state of every need and requirement in 19 of our bundles, about 320 pages, once. One large bundle keeps its configuration elsewhere and was not included.
+
+| | Backed by a passing test | Not backed by one |
+|---|---|---|
+| Reviewed by a person | 13 | 19 |
+| Not reviewed | 29 | 256 |
+
+48 pages had one of the two states without the other, against 13 that had both. They sit in 6 bundles. No page carried a validation, so the owner's approval could not be counted.
+
+**A merged flag is read as the owner's approval.** We gave an LLM agent 8 requirement pages, one for each combination of the three states, and asked about each state: yes, no or unknown. We ran it 4 times with the three records kept apart and 4 times with one `confirmed: true` or `false` flag. With separate records, 88 of 96 answers matched the records. All 8 misses came from one run: 7 said "unknown" where the record said no, and 1 claimed a passing test where there was none. With the flag, the agent answered "yes, the owner wanted it" on 31 of 32 pages, and "unknown" for review and tests on 63 of 64. It said the owner wanted it even for the page whose flag was `false`, in 3 of 4 runs. A reader took the one word to mean the state you could not see. That was one model at low effort, with short synthetic pages.
+
+In our bundles, 13 need pages link to an owner, 5 in one bundle and 8 in another. None carries a validation. So we have no case where keeping the states apart caught a mistake in real use, and we cannot say it reduces rework. We counted the links and the validation records with one search over the frontmatter of those bundles. Your numbers may differ.
 
 See also [A team actor is never a human review](team-is-not-human.md) for who may sign a review, and [Record a human confirmation only when that person checked that document](../people/what-human-confirmation-means.md) for when a person's name goes on one.

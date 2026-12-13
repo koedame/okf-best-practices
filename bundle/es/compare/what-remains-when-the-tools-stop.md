@@ -1,22 +1,22 @@
 ---
 type: Comparison
-title: "Si se quitan las herramientas, un bundle de OKF sigue leyéndose; una fuente de datos estructurados necesita su renderizador"
-description: "Si se quitan uno tras otro el checker, el generador, el visor y git, un bundle de OKF sigue siendo una carpeta de Markdown legible, mientras que una fuente de datos estructurados y una wiki pierden más en cada paso. Esas mismas herramientas son las que mantienen la coherencia del bundle, así que, sin ellas, sus comprobaciones se detienen y sus páginas se desactualizan sin que nadie lo note."
+title: "Si se quitan las herramientas, un bundle de OKF sigue leyéndose; los datos estructurados necesitan su renderizador para las personas, no para los agentes"
+description: "Si se quitan uno tras otro el checker, el generador, el visor y git, un bundle de OKF sigue siendo una carpeta de Markdown legible, mientras que, para una persona, una wiki y una fuente de datos estructurados pierden más en cada paso. En una prueba pequeña, un agente LLM leyó registros YAML en bruto tan bien como el bundle. Esas mismas herramientas mantienen la coherencia del bundle, así que, sin ellas, sus comprobaciones se detienen y sus páginas se desactualizan sin que nadie lo note."
 tags: [tooling, durability, structured-data, wiki, comparison]
 x-okfbp-nav-title: "Cuando las herramientas se detienen"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/what-remains-when-the-tools-stop.md
-x-okfbp-source-sha256: "d4a9f89f38a0375c009349e897c2a2ffd043b0e812b5523b4cc2e4b661030470"
+x-okfbp-source-sha256: "2b00d27698d431dc85a47906bf269f7f28299775aebd397433242a6cdb0798fa"
 ---
 
-# Si se quitan las herramientas, un bundle de OKF sigue leyéndose; una fuente de datos estructurados necesita su renderizador
+# Si se quitan las herramientas, un bundle de OKF sigue leyéndose; los datos estructurados necesitan su renderizador para las personas, no para los agentes
 
 Todo método de documentación depende de herramientas: un checker, un generador, un visor, un lugar donde alojar los archivos. Las herramientas se abandonan, dejan de funcionar tras una actualización o se quedan sin quien las mantenga. Para unas notas que duran un año, esto apenas importa. Para las pruebas que respaldan un artículo, o para la especificación de un sistema que funcionará diez años, es un motivo para elegir.
 
 Esta página quita las herramientas de una en una y se pregunta qué queda de tres maneras de conservar documentos: un bundle de OKF, los datos estructurados por sí solos y una wiki. También dice qué desaparece junto con las herramientas, porque esas mismas herramientas son las que mantienen la coherencia de un bundle.
 
-**Esta página es `reasoned`.** No hemos mantenido documentos solo como datos estructurados ni hemos exportado una wiki de cada producto. El argumento se apoya en lo que define la [especificación de OKF](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) y en cómo están construidos nuestros propios bundles. Hacia el final hay una pequeña comprobación sobre los archivos de esta misma guía.
+**Esta página es `reasoned`.** No hemos mantenido documentos solo como datos estructurados ni hemos exportado una wiki de cada producto. El argumento se apoya en lo que define la [especificación de OKF](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) y en cómo están construidos nuestros propios bundles. Hacia el final hay una pequeña prueba con un agente como lector y una comprobación sobre los archivos de esta misma guía. La prueba cambió el título: sin renderizador, a un agente no le costó más leer los datos estructurados.
 
 ## Las tres maneras, tal como usamos las palabras
 
@@ -66,16 +66,29 @@ Un bundle de OKF toma el orden contrario. La forma legible es el propio archivo,
 
 Ambas opciones no son excluyentes. Un bundle puede convivir con un almacén de datos, y un almacén de datos puede renderizarse en un bundle. Si se conservan los dos, hay que decidir cuál es la fuente y generar el otro, como en el caso de [una wiki](okf-and-a-wiki.md).
 
+## Qué medimos: un agente que lee sin renderizador
+
+Escribimos una especificación pequeña, para un sistema ficticio de reservas de préstamo de herramientas: 8 requisitos, 10 pruebas y 4 decisiones, con referencias entre ellos. Un script la escribió en dos formas a partir del mismo contenido. Una era un bundle de OKF con una página por elemento y enlaces entre páginas. La otra eran tres archivos YAML de registros con referencias por ID, sin renderizador y sin ningún resultado renderizado.
+
+Un agente LLM respondió a 9 preguntas sobre ella, con cuatro ejecuciones en cada forma, usando solo un lector de archivos y `grep`. Entre las preguntas había una consulta directa, las pruebas de un requisito, los requisitos sin prueba, qué decisión sustituyó a otra, las pruebas que fallan, una pregunta de dos pasos (las pruebas que fallan de los requisitos a los que afecta una decisión) y un tema que la especificación no trata. Un script puntuó cada respuesta como un conjunto exacto de ID.
+
+| Forma | Respuestas correctas | Llamadas a herramientas por ejecución |
+|---|---|---|
+| Bundle de OKF | 36 de 36 | 4,0 |
+| Registros YAML | 36 de 36 | 4,0 |
+
+Las dos formas obtuvieron la misma puntuación, con el mismo costo. Para un agente, el renderizador no hizo falta para leer los registros, seguir sus referencias ni encontrar lo que faltaba. Antes de las ejecuciones dejamos escrito que una puntuación igual significaría que la afirmación no se sostiene para los agentes, así que esta página limita ahora esa mitad del título a las personas. No hicimos pruebas con lectores humanos, y la especificación era pequeña, unas 550 palabras en YAML. Con miles de registros o cadenas de referencias más largas, el resultado puede ser distinto.
+
 ## Cuándo elegir cada una
 
-- **Elegir un bundle** cuando los documentos deben seguir siendo legibles durante años sin que nadie mantenga una cadena de herramientas, cuando las pruebas que respaldan un artículo deben seguir abiertas para un lector que solo tiene los archivos, o cuando el contenido es sobre todo prosa y decisiones. Véase [Un bundle para un artículo o un estudio solo necesita una regla estricta, una afirmación sin medición, más una condición de refutación por afirmación](../start/use-okf-for-a-paper-or-a-survey.md).
+- **Elegir un bundle** cuando los documentos deben seguir siendo legibles durante años sin que nadie mantenga una cadena de herramientas, cuando las pruebas que respaldan un artículo deben seguir abiertas para un lector que solo tiene los archivos, o cuando el contenido es sobre todo prosa y decisiones. Véase [Un bundle para un artículo o un estudio vincula una medición a cada afirmación e indica qué refutaría cada una](../start/use-okf-for-a-paper-or-a-survey.md).
 - **Elegir datos estructurados** cuando el riesgo principal es un contenido erróneo de maneras que solo una comprobación determinista puede hallar, como un requisito sin prueba, y un equipo mantiene en funcionamiento el renderizador. Conviene guardar con ellos el resultado renderizado e indicar de qué versión de los datos salió cada resultado.
 - **Elegir una wiki** cuando la mayoría de quienes escriben no usarán git y se espera que el contenido dure más o menos lo que dure la wiki. Conviene hacer una exportación periódica.
 - **Conservar las herramientas en cualquier caso.** Incluso un bundle debería guardar en el repositorio su checker y una copia de las reglas del checker, para poder reconstruirlo.
 
 ## Cómo lo sabemos
 
-Por razonamiento. La comparación se deduce de lo que define la especificación (un bundle es un directorio de Markdown; los consumidores deben aceptar enlaces rotos) y de cómo están construidos nuestros propios bundles. No hemos guardado documentos solo como datos estructurados, así que lo que decimos sobre ellos es un argumento, y lo mismo vale para lo que decimos sobre la respuesta del resultado renderizado. La publicación se cita como una postura, resumida con nuestras palabras.
+Nivel de evidencia: `reasoned`. La comparación se deduce de lo que define la especificación (un bundle es un directorio de Markdown; los consumidores deben aceptar enlaces rotos) y de cómo están construidos nuestros propios bundles. No hemos guardado documentos solo como datos estructurados, así que lo que decimos sobre ellos para las personas es un argumento, y lo mismo vale para lo que decimos sobre la respuesta del resultado renderizado. Para los agentes hicimos una prueba, descrita más arriba: una especificación pequeña escrita por nosotros, un solo modelo, cuatro ejecuciones por forma y una puntuación por script. No mostró ninguna diferencia, y por eso el título ya no dice que los datos estructurados necesiten su renderizador para cualquier lector. La publicación se cita como una postura, resumida con nuestras palabras.
 
 Una pequeña comprobación respalda la primera fila. En el propio bundle en inglés de esta guía, con solo `grep` y un paginador, no hace falta ninguna herramienta nuestra para enumerar las páginas de comparación:
 

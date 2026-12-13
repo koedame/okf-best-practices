@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Lo comprobable y lo que queda en prosa"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-a-machine-checks-and-what-stays-prose.md
-x-okfbp-source-sha256: "4d6b319c994dd8f21cb4442a58857dc8147fdc3eeb033936504fcbe2b027a5fd"
+x-okfbp-source-sha256: "14143e9f5d5d037ed16045475f90725eff935eb3808df7ffbc62daa751cd1fbb"
 ---
 
 # OKF pone en la estructura lo que una máquina puede comprobar y deja el resto como prosa
@@ -54,6 +54,19 @@ La misma división decide qué va dónde dentro de un archivo: los valores que u
 
 Un fallo nace de entregar la parte blanda al lector equivocado. Cuando una comprobación bloqueante se interponía entre un agente y el final de su sesión, el agente marcó dos veces como confirmados archivos que no había leído. La confirmación de una persona que un agente puede concederse a sí mismo no vale nada. Véase [Bloquear ante los desajustes hizo que un agente confirmara archivos que no había leído](../trust/blocking-invites-fake-confirmation.md). Para el reparto según el lector, véase [Personas, agentes LLM y herramientas se reparten el trabajo según lo que cada uno hace con fiabilidad, y los tres leen el mismo archivo](people-agents-and-tools-share-one-file.md).
 
+## Una prueba pequeña de la división
+
+Probamos la división con un bundle inventado de 13 archivos sobre una tienda de té, con 10 defectos introducidos y la clave de respuestas escrita antes. Cinco defectos tenían una sola respuesta correcta: una `description` ausente, un `type` ausente, un `type` mal escrito, una página que ningún índice lista y un enlace a un archivo que no existe. Cinco exigían leer: una `description` que contradice el cuerpo, un enlace que lleva a la página equivocada, dos páginas que dan horarios de apertura distintos, una página marcada `stable` cuyo cuerpo dice que es un borrador y un título sobre un tema distinto del del cuerpo.
+
+| Lector | Defectos con una sola respuesta correcta | Defectos que exigen leer | Líneas que no coincidían con ningún defecto introducido |
+|---|---|---|---|
+| Un checker corto (claves, lista de tipos, cobertura del índice, enlaces), ejecutado dos veces | 5 de 5, en las dos ejecuciones | 0 de 5 | 0; las dos ejecuciones mostraron la misma salida |
+| Solo el validador oficial | 2 de 5 | 0 de 5 | ninguna |
+| Un modelo de lenguaje al que se pidió enumerar todos los problemas, 3 ejecuciones | 5 de 5 en cada ejecución | 5 de 5 en cada ejecución | de 5 a 10 por ejecución |
+| Lo mismo, con la salida del checker adjunta, 3 ejecuciones | 5, 5 y 4 | 5 de 5 en cada ejecución | de 1 a 6 por ejecución |
+
+El checker no encontró ninguno de los defectos que exigen leer, y el modelo los encontró todos. A este tamaño, el modelo también encontró todos los defectos con una sola respuesta correcta, así que no necesitó el checker para encontrarlos. Lo que cambió fueron las líneas de más. En todas las ejecuciones sin la salida del checker, el modelo calificó de defectos dos cosas que la especificación permite: un `index.md` de nivel inferior sin frontmatter, que es lo que exige la especificación (OKF v0.3 §8), y una entrada de índice que apunta a un directorio. La salida del checker no varió en nada entre ejecuciones. (El único fallo, el de la ejecución con 4, es un detalle de la puntuación: esa ejecución anotó la página no listada bajo `index.md` y no bajo la propia página.)
+
 ## Los argumentos a favor de usar solo datos estructurados
 
 Un enunciado justo de la postura contraria: una publicación de nuits_jp, del 9 de diciembre, sostiene que quienes construyen sistemas de negocio deberían dejar de escribir especificaciones en Markdown. El cuello de botella, dice, es que una especificación en Markdown solo puede verificarse de forma no determinista. La respuesta que propone es convertir los documentos en datos estructurados, ampliar la parte que un programa puede procesar de forma determinista y generar la forma que necesita cada situación. Una publicación posterior dice que el objetivo abarca la capa de negocio que está por encima del código, donde aparecen las tareas que no son de sistema y otros sistemas, de modo que tratar el código fuente como fuente de verdad exclusiva solo cubre una parte. Las publicaciones están en <https://x.com/nuits_jp/status/2130393630112448764> y <https://x.com/nuits_jp/status/2130434460625838390>; esto es un resumen nuestro, no una cita.
@@ -78,4 +91,4 @@ Si nadie va a leer un índice ni a ejecutar un checker, o las páginas son pocas
 
 ## Cómo lo sabemos
 
-Esta página es `reasoned`. La tabla y las dos listas de lo que decide una máquina y de lo que sigue siendo blando resumen páginas que informan de su propia evidencia, que va de `measured` a `experienced`. No hemos construido los mismos documentos como Markdown sin más, como datos estructurados por sí solos y como un bundle OKF para compararlos, así que no podemos decir cuál encuentra más errores ni cuál cuesta menos mantener. No hemos puesto a prueba las afirmaciones de las publicaciones citadas. Las leemos como un argumento procedente de otra clase de trabajo, una especificación de negocio, y no como una medición.
+Nivel de evidencia: `reasoned`. La tabla y las dos listas de lo que decide una máquina y de lo que sigue siendo blando resumen páginas que informan de su propia evidencia, que va de `measured` a `experienced`. No hemos construido los mismos documentos como Markdown sin más, como datos estructurados por sí solos y como un bundle OKF para compararlos, así que no podemos decir cuál encuentra más errores ni cuál cuesta menos mantener. Una parte se midió, en «Una prueba pequeña de la división»: 10 defectos introducidos en un bundle inventado de 13 archivos, un checker ejecutado dos veces y seis ejecuciones de un modelo de lenguaje, puntuados con una clave escrita antes. Muestra que el checker no encontró ninguno de los defectos que exigen leer y que el modelo los encontró todos. También muestra que el modelo, a este tamaño, encontró además todos los defectos estructurales. Eso abarca un bundle, un modelo y diez defectos, así que la página sigue en `reasoned`. No hemos puesto a prueba las afirmaciones de las publicaciones citadas. Las leemos como un argumento procedente de otra clase de trabajo, una especificación de negocio, y no como una medición.

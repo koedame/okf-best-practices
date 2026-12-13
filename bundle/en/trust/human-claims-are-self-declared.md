@@ -4,7 +4,7 @@ title: A human sign-off is self-declared, and anyone who types the command gets 
 description: Our tool records a human review when the name has the right form. It does not check that the name is a person or who typed it. An optional check compares the commit author with a list of emails, and it is off by default. None of our bundles turns it on.
 tags: [trust, verification, actors, review]
 x-okfbp-nav-title: "Human sign-offs are self-declared"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -45,6 +45,10 @@ For a small team that talks to each other, leave the check off and say that the 
 
 ## How we know
 
-Reasoned, from reading the command and the checker, and from the tool's guide. In the configurations of about 20 bundles, none has `identities` or `verify-author`. The 25 `human:` verifications we found, all in one bundle, are self-declared. We did not run the check against them, so we cannot say how many would match. We found no case of a wrong or false sign-off, and we did not look for one. Your numbers may differ.
+Measured. We ran the review command once for each of 8 names, each time in a new throwaway project where every commit came from an agent's email. All 5 names in the `human:` form were accepted, including `human:ai-agent` and `human:12345`. The official scan script rated each of those pages human-reviewed, and the default checker reported none of them. The 3 malformed names were refused: `human:` with no id, a bare name, and a name with a space. A `team:` name was accepted and stayed machine-confirmed.
+
+We then turned on `verify-author: error` with an email list for one person. The checker reported all 5 reviews recorded in the agent's commits. When the agent put the person's email on its own commit, the checker reported nothing and the page stayed human-reviewed. That is one run per case in a synthetic project. We did not try signed reviews.
+
+When we first counted, about 20 bundle configurations had no `identities` or `verify-author`, and the 25 `human:` verifications we found, all in one bundle, were self-declared. A later count of 24 configurations still found no bundle that turns the check on, although `human:` reviews now sit in several bundles. We did not run the check against those reviews, so we cannot say how many would match. We found no case of a wrong or false sign-off in real use, and we did not look for one. Your numbers may differ.
 
 See [Record a human confirmation only when that person checked that document](../people/what-human-confirmation-means.md) for the rule we follow instead, and [A team actor is never a human review](team-is-not-human.md) for the names that stay machine-confirmed.

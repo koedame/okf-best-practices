@@ -4,17 +4,17 @@ title: Tres cosas distintas se llaman «confirmado», así que conviene llevar t
 description: Un dueño que dice «esto es lo que quería», una persona que juzga que una página está bien escrita y una prueba que pasa y la respalda son tres estados separados. Una página puede tener uno sin los otros, así que cada uno merece su propio campo, y nunca conviene fundirlos en una sola marca de «confirmado».
 tags: [trust, review, validation, verification]
 x-okfbp-nav-title: "Tres cosas llamadas «confirmado»"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/three-things-called-confirmed.md
-x-okfbp-source-sha256: "40ab0f402d7bd597e58370f01edfaa276c3fff1b827b67b3a2835991b8dd93ca"
+x-okfbp-source-sha256: "9bbe4409408a416f7c0cf7c8a2a5a3a86b72ab576d2f46a1ebb7bc05671499c4"
 ---
 
 # Tres cosas distintas se llaman «confirmado», así que conviene llevar tres registros
 
 Cuando se dice que una página está confirmada, conviene preguntar quién confirmó qué. Detrás de la palabra hay tres afirmaciones distintas, y cada una puede ser cierta mientras las otras dos son falsas. Cada una necesita su propio registro, y ninguna debe hacer las veces de otra.
 
-Esta página describe un diseño que adoptamos en nuestra herramienta de trazabilidad. No hemos medido qué cambia (véase «Cómo lo sabemos»).
+Esta página describe un diseño que adoptamos en nuestra herramienta de trazabilidad. Medimos con qué frecuencia se separan dos de los estados en nuestros bundles, y qué le hace a un lector una sola marca fusionada (véase «Cómo lo sabemos»).
 
 ## Los tres estados
 
@@ -60,6 +60,19 @@ La regla que seguimos al escribir: registrar la validación solo cuando el dueñ
 
 ## Cómo lo sabemos
 
-Es `reasoned`. Las definiciones salen de los niveles de confianza de la especificación y de cómo trata nuestra herramienta a los dueños, las revisiones y los resultados de las pruebas. En nuestros bundles, 13 páginas de necesidad enlazan con un dueño: 5 en un bundle y 8 en otro. Ninguna lleva una validación. Por eso no tenemos ningún caso en que mantener los estados separados detectara un error, y no podemos afirmar que reduzca el trabajo repetido. Contamos los enlaces y los registros de validación con una sola búsqueda en el frontmatter de esos bundles. Las cifras de otros equipos pueden ser distintas.
+Nivel de evidencia: `measured`, de dos maneras. Las definiciones salen de los niveles de confianza de la especificación y de cómo trata nuestra herramienta a los dueños, las revisiones y los resultados de las pruebas.
+
+**En la práctica, los estados se separan.** Leímos una vez el estado de revisión y el estado de las pruebas de cada necesidad y cada requisito en 19 de nuestros bundles, unas 320 páginas. Un bundle grande guarda su configuración en otro sitio y no se incluyó.
+
+| | Respaldado por una prueba que pasa | No respaldado por ninguna |
+|---|---|---|
+| Revisado por una persona | 13 | 19 |
+| Sin revisar | 29 | 256 |
+
+Hubo 48 páginas con uno de los dos estados sin el otro, frente a 13 con ambos. Están en 6 bundles. Ninguna página llevaba una validación, así que no se pudo contar la aprobación del dueño.
+
+**Una marca fusionada se lee como la aprobación del dueño.** Dimos a un agente LLM 8 páginas de requisito, una por cada combinación de los tres estados, y le preguntamos por cada estado: sí, no o desconocido. Lo ejecutamos 4 veces con los tres registros separados y 4 veces con una sola marca `confirmed: true` o `false`. Con los registros separados, 88 de 96 respuestas coincidieron con los registros. Los 8 fallos salieron de una sola ejecución: 7 dijeron «desconocido» donde el registro decía que no, y 1 afirmó que había una prueba que pasaba donde no había ninguna. Con la marca, el agente respondió «sí, el dueño lo quería» en 31 de 32 páginas, y «desconocido» sobre la revisión y las pruebas en 63 de 64. Dijo que el dueño lo quería incluso en la página cuya marca era `false`, en 3 de 4 ejecuciones. Un lector entendió esa única palabra como el estado que no se veía. Fue un solo modelo con un nivel de esfuerzo bajo, con páginas sintéticas cortas.
+
+En nuestros bundles, 13 páginas de necesidad enlazan con un dueño: 5 en un bundle y 8 en otro. Ninguna lleva una validación. Por eso no tenemos ningún caso en que mantener los estados separados detectara un error en el uso real, y no podemos afirmar que reduzca el trabajo repetido. Contamos los enlaces y los registros de validación con una sola búsqueda en el frontmatter de esos bundles. Las cifras de otros equipos pueden ser distintas.
 
 Véanse también [Un actor team nunca es una revisión humana](team-is-not-human.md), sobre quién puede firmar una revisión, y [Registrar una confirmación humana solo cuando esa persona haya comprobado ese documento](../people/what-human-confirmation-means.md), sobre cuándo se pone el nombre de una persona.

@@ -42,9 +42,11 @@ types:
 ## What it costs, and when not to do this
 
 - **Weaker links.** A location can go stale when a test file is renamed, which an ID in the test name would survive. Check the links, as you check any others.
-- **Gaps in the traceability.** The tool sees only tied tests. In our largest bundle, 278 of 750 test files are tied to no test design. We have not read them, so we do not know how many check a requirement that nobody wrote down.
+- **Gaps in the traceability.** The tool sees only tied tests. In the bundle of the repository this page draws on, 339 of 849 test files are tied to no test design. We have not read them, so we do not know how many check a requirement that nobody wrote down.
 - **Not needed in a new repository.** If tests and documents start together, put the IDs in the tests from the first commit.
 
 ## How we know
 
-Anticipated. We reasoned about these clashes before adding any documents and set the choices above to avoid them. We did not run the alternative, such as renaming tests or reusing the prefix, so we cannot say how much it would have cost. The count of untied test files comes from our tool's status output on one day. For the numbering and path side of the same problem, see [While the originals stay, point to records cited by number instead of copying them](dont-copy-what-is-already-cited.md) and [Keep file names and locations when you migrate](keep-paths-stable.md).
+Anticipated. We reasoned about these clashes before adding any documents and set the choices above to avoid them. We did not run the alternative of renaming tests, so we cannot say how much it would have cost.
+
+Two parts we measured later. Tying from the outside works at this size: 133 test design documents carry about 860 test locations, and they tie 510 of 849 test files without a test being renamed. Only 34 test files contain any string in the shape of a bundle ID, and several of those are test data, not ties; we did not sort them all. The reused prefix we did try, on a throwaway copy: with the old decision prefix turned on and the records copied in, the tool read 114 existing mentions in 59 documents as naming its own copies. Details are on the page linked below. The counts come from our tool's status output on one day. For the numbering and path side of the same problem, see [While the originals stay, point to records cited by number instead of copying them](dont-copy-what-is-already-cited.md) and [Keep file names and locations when you migrate](keep-paths-stable.md).
