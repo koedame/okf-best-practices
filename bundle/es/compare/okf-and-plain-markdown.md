@@ -7,7 +7,7 @@ x-okfbp-nav-title: "OKF y Markdown sin más"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-plain-markdown.md
-x-okfbp-source-sha256: "1fc60075de2dc086efa803a2c2d7b1b408b4e976add848aaa94b818db988c900"
+x-okfbp-source-sha256: "259141037f024dca4c85e03027c18a2e52be89520fb21b2974282c6268ec17a3"
 ---
 
 # OKF sobre Markdown sin más aporta tipos, índices y comprobaciones
@@ -22,7 +22,7 @@ Esta página es `measured` para las comprobaciones: introdujimos 60 errores de e
 
 - **Sin carga adicional.** Una página nueva es un archivo nuevo. No hay frontmatter que escribir, ni línea de índice que añadir, ni comprobación que superar.
 - **Todas las herramientas lo leen igual.** Los renderizadores, las wikis, los generadores de sitios y los límites de tamaño dan por hecho que una página empieza por su contenido. El frontmatter es lo primero que se rompe al enviar un archivo a otro sitio (véase [el frontmatter rompe las exportaciones](../adopt/frontmatter-breaks-exports.md)).
-- **Sin sobresaltos entre versiones.** Markdown no cambia sin previo aviso. OKF todavía no ha llegado a la 1.0, y una versión menor puede contener cambios importantes (OKF v0.3 §12). Véase [cuatro cambios importantes en dos actualizaciones](../versions/four-breaking-changes-in-two-upgrades.md).
+- **Sin sobresaltos entre versiones.** Markdown no cambia sin previo aviso. OKF todavía no ha llegado a la 1.0, y una versión menor puede contener cambios importantes (OKF v0.3 §12). Véase [cuatro cambios importantes enumerados en dos actualizaciones y uno sin enumerar](../versions/four-breaking-changes-in-two-upgrades.md).
 - **La búsqueda funciona igual de bien.** En nuestra prueba, un agente respondió igual de bien a las mismas 24 preguntas sobre páginas sin más y con forma OKF (véase [OKF y la búsqueda](okf-and-search.md)).
 
 Para un puñado de páginas que mantiene una sola persona, estos puntos suelen pesar más.

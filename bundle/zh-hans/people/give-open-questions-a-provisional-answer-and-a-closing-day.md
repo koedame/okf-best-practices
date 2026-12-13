@@ -7,7 +7,7 @@ x-okfbp-nav-title: "待解决问题的临时答案"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/give-open-questions-a-provisional-answer-and-a-closing-day.md
-x-okfbp-source-sha256: "d6daabf61a2b0fb7d3ec3b0f9c12d642035683a4d5abb53a83cc37534b723b4e"
+x-okfbp-source-sha256: "542d1467940196a1bef3aa37ae1ff23636af518ee3638fbac72578b9063173cc"
 ---
 
 # 给待解决问题一个临时答案、一个截止日期和一个负责人
@@ -68,6 +68,10 @@ warn  decision-unheard  design/queue.md
 
 证据等级：推论 (`reasoned`)。临时答案相关的字段我们做出来不久，所有 bundle 里还没有一份带临时答案的页面，也没见过有人使用 `adopt` 命令。所以我们不能说这个做法会让工作更快，或者减少返工。
 
-针对“页面尚未读过决定”的警告运行得稍久一些。在一个 bundle 里，随着大家记录已读，这些警告逐渐消失。我们没有重新统计，所以这里不给数字。
+我们确实统计了有多少等待可以缓解。在我们的项目 bundle (约 20 个) 里，91 个待解决问题中有 13 个仍未解决，它们卡住了约 620 条需求中的 13 条，约占 2%。在我们现在的 bundle 里，这个做法能消除的阻塞不多。
+
+我们还在一个 bundle 的副本上检查了工具的行为是否与描述一致。一个卡住两条需求的问题，加上临时答案一节后就不再卡住它们，无论有没有写一个还没到的截止日期。截止日期写成已经过去的日子时，两条需求又重新等待，工具为这个问题打印了一条警告，而不是每条需求一条。只有字段、没有这一节时，什么都没有变：答案指的就是这一节。
+
+针对“页面尚未读过决定”的警告运行得稍久一些。我们统计时，在有待解决问题的六个 bundle 里，它都没有发现要报告的内容：每个被已解决问题指向的页面，都已记录读过它。在那之前这些警告保持了多久，我们没有统计。
 
 关于决定怎样在一个人那里排起队，见[人做判断，靠的是决定待解决问题，而不是评审](judgment-entered-through-decisions.md)；关于 OKF 里日期的局限，见[截止日期和里程碑没有对应的字段，所以一个项目把它们记在了笔记里](../limits/deadlines-have-no-field.md)。

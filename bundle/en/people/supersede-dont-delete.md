@@ -4,13 +4,15 @@ title: When a decision is replaced, keep the old record and mark it
 description: Deleting or rewriting an old decision record loses the reasoning that was in force. Keep it, set status to deprecated with superseded_by when the whole record is replaced, and say in one line which parts still stand when only some are.
 tags: [decisions, status, lifecycle, people]
 x-okfbp-nav-title: "Supersede, don't delete"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
 # When a decision is replaced, keep the old record and mark it
 
 A new decision does not erase the old one. People and agents will still find the old record through links, search and history, and they need to know at once that it no longer holds and where to look instead. We keep every replaced decision record, mark it with the specification's `status` and `superseded_by`, and write one line saying what is still alive.
+
+This page is measured. We gave model readers the same small set of decision records in three versions. When the old records were deleted or rewritten, none of 12 questions about the earlier reasoning could be answered. When they were kept, all 12 could. Readers who reached an old record by itself followed its outdated decision in 12 of 12 answers when it was unmarked, and in none when it was marked.
 
 ## What happened
 
@@ -72,4 +74,24 @@ Test records follow the same idea. In one project with a physical device, a fix 
 
 ## How we know
 
-Experienced, with counts. We have used both forms. Among our roughly 220 decision records, 14 are marked `status: deprecated`, 12 of them with a `superseded_by` that resolves to an existing file, and none has ever been deleted. The citation counts above are how many references a deletion would have broken, not breakage we saw. The path mistake in `superseded_by` was found by running the specification's official validator over our bundles: it warned on ten records, and one pointed to a file that did not exist. We did not measure whether readers who reach an old record go on to the new one. Your numbers may differ.
+Measured, in a reader experiment, with counts from our own records.
+
+**The reader experiment.** We wrote a small set of ten decision records for an imaginary field-inspection app. One record chose a database and was later replaced as a whole. Another made four decisions, and a later record replaced only the first. The two new records said what they replaced, but did not repeat the old reasons. We made three versions of the set:
+
+- **kept and marked:** the replaced record had `status: deprecated` and `superseded_by`; the partly replaced record had the one-line note;
+- **kept, unmarked:** both old records were left as they were;
+- **deleted:** the replaced record was removed, and the replaced decision was cut from the other record.
+
+A language model answered questions about each version, six times per version. Answers were scored by fixed keys written before the runs.
+
+| Version | Earlier reasons found (of 12) | Current decisions right (of 12) | Old record alone: outdated decision followed (of 12) |
+|---|---|---|---|
+| Kept and marked | 12 | 12 | 0 |
+| Kept, unmarked | 12 | 12 | 12 |
+| Deleted | 0 (all "not recorded") | 12 | 0 (nothing to read) |
+
+Deleting lost the reasons every time; no reader invented one. Rewriting also broke a reference: the new record still said it replaced "decision 1" of the old one, which after the cut pointed at a different decision. In five of six runs the reader could no longer say whether that other decision still held. Marking mattered only for a reader who reached the old record without the rest. A reader who read the whole set found the replacement from the new record, marked or not.
+
+This is one small synthetic set, one model and six runs per version. We did not test human readers.
+
+**Our own records.** Among our roughly 220 decision records, 14 are marked `status: deprecated`, 12 of them with a `superseded_by` that resolves to an existing file, and none has ever been deleted. Our 14 deprecated records are cited by number in about 100 other files and 27 commit messages; those are the references a deletion would have broken, not breakage we saw. The path mistake in `superseded_by` was found by running the specification's official validator over our bundles: it warned on ten records, and one pointed to a file that did not exist. Your numbers may differ.

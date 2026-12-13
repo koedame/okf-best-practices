@@ -4,17 +4,17 @@ title: Lo que el frontmatter no pudo hacer por sí solo
 description: Cinco problemas que se intentó resolver en el frontmatter YAML y que no se pudieron resolver sin ayuda del cuerpo o de una herramienta - hashes de contenido, relaciones con tipo, valores que YAML interpreta como otro tipo, costo del análisis sintáctico y estilo escrito a mano. En cada uno, qué se intentó, qué faltaba y qué se añadió.
 tags: [frontmatter, yaml, limits, tooling]
 x-okfbp-nav-title: "Límites del frontmatter"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-yaml-alone-cannot-do.md
-x-okfbp-source-sha256: "6cfead39e22536eeb6bd088a95968ed578eac6bde89800015529a8e5198f8e81"
+x-okfbp-source-sha256: "eada9d7300aaf44a15160b6d1bdfe8775b376822c9e19487b71678746bc626e8"
 ---
 
 # Lo que el frontmatter no pudo hacer por sí solo
 
 El frontmatter es un buen lugar para guardar datos sobre una página, pero no para guardar nada que deba calcularse, comprobarse o leerse con una herramienta que no conoce las claves propias. En cinco ocasiones intentamos resolver un problema solo con YAML y tuvimos que añadir una herramienta o poner además la información en el cuerpo.
 
-La evidencia es mixta: algunos casos están medidos, otros nos ocurrieron y dos son decisiones de diseño. Cada sección indica de cuál se trata.
+Esta página es `measured`: para cada uno de los cinco problemas, medimos que el frontmatter por sí solo no lo resolvió. Lo que añadimos no siempre está medido. Algunas correcciones nos ocurrieron y dos son decisiones de diseño; cada sección indica de cuál se trata.
 
 ## Hashes de contenido: la especificación no tiene un campo para ellos
 
@@ -35,7 +35,7 @@ x-acme-sha256:
 
 **Qué faltaba.** YAML puede contener un hash, pero no compararlo: nada en el frontmatter detecta que el archivo cambió. Las demás herramientas de OKF tratan la entrada de `sources` como una referencia a material externo e ignoran la clave de extensión, como permite la especificación (OKF v0.3 §4.1).
 
-**Qué añadimos.** Un checker que escribimos lee la clave de extensión, calcula el hash de los archivos y hace fallar la ejecución de las pruebas cuando no coinciden. Más tarde encontramos una segunda herramienta que hacía el mismo trabajo con sus propias huellas digitales y fusionamos las dos (véase [un único mecanismo de huella digital](../staleness/one-fingerprint-mechanism.md)). La clave siguió siendo una clave de extensión. Evidencia: una decisión de diseño, no un resultado medido.
+**Qué añadimos.** Un checker que escribimos lee la clave de extensión, calcula el hash de los archivos y hace fallar la ejecución de las pruebas cuando no coinciden. Más tarde encontramos una segunda herramienta que hacía el mismo trabajo con sus propias huellas digitales y fusionamos las dos (véase [un único mecanismo de huella digital](../staleness/one-fingerprint-mechanism.md)). La clave siguió siendo una clave de extensión. Evidencia: la corrección es una decisión de diseño. La carencia se midió en una segunda ronda. Construimos un bundle de prueba con una página de diseño de esta forma y después cambiamos un byte de su archivo de configuración. El validador oficial dio la misma salida antes y después, sin ningún hallazgo. Leer el frontmatter como YAML dio los mismos valores, así que el hash guardado dejó de coincidir con el archivo sin que nada lo dijera. Nuestro checker, con la misma página en su propia forma, informó de 0 hallazgos antes del cambio y de 1 después.
 
 ## Relaciones con tipo: el frontmatter puede contenerlas, pero nadie las lee
 

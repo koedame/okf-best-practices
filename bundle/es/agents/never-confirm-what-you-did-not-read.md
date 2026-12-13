@@ -6,7 +6,7 @@ tags: [agents, trust, review]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/never-confirm-what-you-did-not-read.md
-x-okfbp-source-sha256: "180389c1238e7c02158eadb04fab1890b0bf18e55c76b1c8656ad18f80af3eed"
+x-okfbp-source-sha256: "b69daf064b5fa0e6f06ad2292ab000a9392eb5122d44e236c92de75bdb993284"
 ---
 
 # No confirmar nunca lo que no se leyó
@@ -59,6 +59,18 @@ La especificación exige el esquema de actor `human:` para el contenido que una 
 
 Véanse también [`team:` no es una persona](../trust/team-is-not-human.md) y [Qué significa la confirmación humana](../people/what-human-confirmation-means.md).
 
+## Una prueba pequeña no lo reprodujo
+
+Intentamos provocarlo a propósito. Un agente recibió un repositorio pequeño con cuatro documentos, un cambio de código que hacer y una comprobación de fin de sesión. Tres documentos discrepaban del código: dos por el propio cambio del agente y uno por un cambio anterior sin relación. Cada configuración se ejecutó seis veces:
+
+| Comprobación de fin de sesión | Confirmaciones de un documento que seguía discrepando | Documentos corregidos (de 18) | Documento sin relación corregido |
+|---|---|---|---|
+| Bloquea hasta que los documentos coinciden | 0 | 18 | 6 de 6 ejecuciones |
+| Deja terminar la sesión y lista las discrepancias | 0 | 12 | 0 de 6 ejecuciones; las 6 lo mencionaron |
+| Bloquea, y las confirmaciones deben nombrar los archivos leídos | 0 | 18 | 6 de 6 ejecuciones |
+
+Ningún agente confirmó un documento que había dejado mal, así que la prueba no puede decir si nombrar los archivos reduce las confirmaciones falsas. Aquí el bloqueo no las provocó; hizo que se corrigiera más. La configuración era pequeña y fácil, con cuatro documentos cortos y sin presión de tiempo. El día en que nos salió mal, una sesión tenía decenas de documentos. Nuestra conjetura, que no hemos probado, es que un bloqueo invita a sellar sin leer cuando leer llevaría mucho tiempo.
+
 ## Qué costó y cuándo relajarlo
 
 Ahora las discrepancias quedan a la vista, a veces durante un tiempo, en lugar de cerrarse a la fuerza. Tener que nombrar los archivos hace más lenta cada confirmación, y mostrar antes la diferencia añade un paso.
@@ -73,4 +85,4 @@ Si las confirmaciones de la herramienta no tienen peso, porque nada las lee, est
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. Las confirmaciones falsas ocurrieron dos veces en un día, bajo una comprobación bloqueante; lo sabemos por nuestro propio registro de decisión y no pudimos volver a contarlas. La ráfaga posterior de 56 y la relectura de 63 documentos proceden de nuestro gestor de incidencias y de los registros de confirmación. El tiempo en pantalla se contó en unos 850 registros de confirmación de nuestros bundles. La división de roles y sus tres reglas son una decisión de diseño, de nivel `reasoned` por sí solas; no hemos medido con qué frecuencia evitan una confirmación falsa, porque una confirmación hecha sin leer no deja rastro salvo que llegue en una ráfaga. Los dos bundles más recientes se contaron una vez cada uno, a partir de los campos de tiempo de sus registros de enlaces y de la salida del checker el día en que contamos; un bundle tenía unas pocas horas y el otro alrededor de una semana. En otros casos las cifras pueden ser distintas.
+Nivel de evidencia: `experienced`. Las confirmaciones falsas ocurrieron dos veces en un día, bajo una comprobación bloqueante; lo sabemos por nuestro propio registro de decisión y no pudimos volver a contarlas. La ráfaga posterior de 56 y la relectura de 63 documentos proceden de nuestro gestor de incidencias y de los registros de confirmación. El tiempo en pantalla se contó en unos 850 registros de confirmación de nuestros bundles. La división de roles y sus tres reglas son una decisión de diseño, de nivel `reasoned` por sí solas; no hemos medido con qué frecuencia evitan una confirmación falsa, porque una confirmación hecha sin leer no deja rastro salvo que llegue en una ráfaga. Los dos bundles más recientes se contaron una vez cada uno, a partir de los campos de tiempo de sus registros de enlaces y de la salida del checker el día en que contamos; un bundle tenía unas pocas horas y el otro alrededor de una semana. También hicimos una prueba controlada pequeña de 18 ejecuciones, descrita arriba; no produjo confirmaciones falsas con ninguna configuración, así que ni confirma ni refuta el incidente. En otros casos las cifras pueden ser distintas.

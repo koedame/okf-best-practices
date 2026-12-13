@@ -58,7 +58,7 @@ run `acme-trace upgrade` to migrate them
 
 Do not add a per-document version if your tool never changes the shape of what it writes, or if documents are always regenerated from scratch, or if only one branch ever writes them. A bundle-level setting is then enough.
 
-The same problem exists one level up. The specification itself is before 1.0, and a minor version MAY contain breaking changes (OKF v0.3 §12). Declare `okf_version` in the bundle root so a consumer knows which rules your pages follow ([Four breaking changes in two upgrades](../versions/four-breaking-changes-in-two-upgrades.md)).
+The same problem exists one level up. The specification itself is before 1.0, and a minor version MAY contain breaking changes (OKF v0.3 §12). Declare `okf_version` in the bundle root so a consumer knows which rules your pages follow ([Four listed breaking changes in two upgrades, and one unlisted](../versions/four-breaking-changes-in-two-upgrades.md)).
 
 ## How we know
 

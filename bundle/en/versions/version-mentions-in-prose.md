@@ -14,9 +14,9 @@ Raising `okf_version` updates one key. Sentences elsewhere that name the version
 
 ## What happened
 
-We moved one of our bundles from OKF v0.2 to v0.3. The tool that maintains it also jumped many minor versions in the same step. The frontmatter and the bundle-root `okf_version` were updated by the upgrade.
+We moved one of our bundles from OKF v0.2 to v0.3, by hand, in one commit. That commit changed the bundle-root `okf_version` and also two sentences in the same repository that said the folder was an OKF v0.2 bundle.
 
-One page in the bundle, a review of the licenses and terms the project depends on, said in plain text: "Documents use OKF (Open Knowledge Format v0.2)." Nothing in the upgrade touched it. It needed its own edit, and a reader of that page would otherwise have been told the wrong version.
+A third sentence was in a different bundle: our notes about the same project, in a review of the licenses and terms it depends on. It said in plain text: "Documents use OKF (Open Knowledge Format v0.2)." The upgrade commit could not touch it, because it lives in another repository. It needed its own edit, and a reader of that page would otherwise have been told the wrong version.
 
 ## What we did
 
@@ -40,10 +40,12 @@ The search takes seconds. The pattern above catches "OKF v0.2", "OKF 0.2" and "O
 
 If your pages never state the version in prose, there is nothing to find. The same pitfall applies to any version number in text, such as a tool's version or an API's, whenever something else holds the authoritative value.
 
-For the broader upgrade process, see [Four breaking changes in two upgrades](four-breaking-changes-in-two-upgrades.md) and [Take a new tool version only if it passes on your own bundle](gate-upgrades-on-your-own-bundle.md).
+For the broader upgrade process, see [Four listed breaking changes in two upgrades, and one unlisted](four-breaking-changes-in-two-upgrades.md) and [Take a new tool version only if it passes on your own bundle](gate-upgrades-on-your-own-bundle.md).
 
 ## How we know
 
 This is `experienced`. It happened once, on one bundle, during a v0.2 to v0.3 upgrade.
+
+We also tried to count it. We searched the full history of every repository we can read, about 40, for a commit that changed `okf_version` in an index. There is exactly one, the upgrade above; every other bundle was created at v0.3. Just before it, three sentences said the bundle used v0.2. Two were in the upgraded repository and were fixed by hand in the upgrade commit. One was in another bundle and was fixed in a separate commit. With one upgrade, we cannot say how often prose is left behind, so the level stays `experienced`.
 
 One part is measured: what the search finds. We ran the search above once over the prose of every bundle we keep, about 3,950 pages, leaving out frontmatter and code blocks. It found 30 mentions on 22 pages. 26 named the version the bundle declares. Of the 4 that named another version, 3 were statements about the past that are still true, such as which version an earlier decision considered, and 1 was another tool's version number. None needed an edit. So a match that differs from `okf_version` is a sentence to read, not a sentence to change automatically.

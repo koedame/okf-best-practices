@@ -7,7 +7,7 @@ x-okfbp-nav-title: "OKF 与纯 Markdown"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-plain-markdown.md
-x-okfbp-source-sha256: "1fc60075de2dc086efa803a2c2d7b1b408b4e976add848aaa94b818db988c900"
+x-okfbp-source-sha256: "259141037f024dca4c85e03027c18a2e52be89520fb21b2974282c6268ec17a3"
 ---
 
 # 相比纯 Markdown，OKF 换来类型、index 和检查
@@ -22,7 +22,7 @@ OKF 并不取代 Markdown。一个概念就是一个 Markdown 文件，只是多
 
 - **没有额外负担**。新页面就是一个新文件，不用写 frontmatter，不用加 index 行，也不用通过检查。
 - **所有工具读起来都一样**。渲染器、wiki、站点生成器和大小限制，都默认页面一开头就是正文。把文件发到别处时，最先出问题的就是 frontmatter (参见 [frontmatter 会破坏导出](../adopt/frontmatter-breaks-exports.md))。
-- **没有版本变动**。Markdown 的写法不会变。OKF 还没到 1.0，次版本可能包含不兼容变更 (OKF v0.3 §12)。参见[两次升级里的四处不兼容变更](../versions/four-breaking-changes-in-two-upgrades.md)。
+- **没有版本变动**。Markdown 的写法不会变。OKF 还没到 1.0，次版本可能包含不兼容变更 (OKF v0.3 §12)。参见[两次升级里列出的四处不兼容变更，以及一处未列出的](../versions/four-breaking-changes-in-two-upgrades.md)。
 - **搜索效果一样**。在我们的测试中，无论页面是纯 Markdown 还是 OKF 形态，智能体回答同样 24 个问题的结果都相同 (参见 [OKF 与搜索](okf-and-search.md))。
 
 如果只有几个页面、由一个人维护，通常是这几点占上风。

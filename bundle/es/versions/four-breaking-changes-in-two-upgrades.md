@@ -1,22 +1,22 @@
 ---
 type: Pitfall
-title: "Cuatro cambios importantes en dos actualizaciones"
-description: "De la v0.1 a la v0.3, la especificación de OKF hizo cuatro cambios importantes, dos en cada actualización. Antes de la 1.0 eso está permitido, así que conviene limitar el frontmatter a las claves que se han mantenido estables y fijar la versión a la que se apunta."
+title: "Cuatro cambios importantes enumerados en dos actualizaciones y uno sin enumerar"
+description: "De la v0.1 a la v0.3, la especificación de OKF enumera cuatro cambios importantes, dos en cada actualización. Al comparar los textos de la v0.2 y la v0.3, encontramos uno más que la lista considera una aclaración. Antes de la 1.0 eso está permitido, así que conviene limitar el frontmatter a las claves que se han mantenido estables y fijar la versión a la que se apunta."
 tags: [versions, breaking-changes, adoption]
-x-okfbp-nav-title: "Cuatro cambios importantes"
+x-okfbp-nav-title: "Cambios importantes en 2 actualizaciones"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/four-breaking-changes-in-two-upgrades.md
-x-okfbp-source-sha256: "a17f01cb85c1045942a10b8d0c2585c221c986a99c4ed84802451a1dd0c2d0e2"
+x-okfbp-source-sha256: "440afbfcf78b6176353c5b2ef39017d9fdca9225309c8d814929b16a5a02b0fb"
 ---
 
-# Cuatro cambios importantes en dos actualizaciones
+# Cuatro cambios importantes enumerados en dos actualizaciones y uno sin enumerar
 
-OKF no ha llegado a la 1.0. Pasó de la v0.1 a la v0.3, y cada actualización rompió dos cosas. Quien lo adopte ahora debería prever la próxima ruptura: limitar el frontmatter a las claves que no han cambiado, y registrar qué versión se sigue y qué texto concreto de ella.
+OKF no ha llegado a la 1.0. Pasó de la v0.1 a la v0.3, y la especificación enumera dos cambios importantes en cada actualización. Cuando comparamos nosotros mismos los textos de la v0.2 y la v0.3, encontramos un tercero en la segunda actualización. Quien lo adopte ahora debería prever la próxima ruptura: limitar el frontmatter a las claves que no han cambiado, y registrar qué versión se sigue y qué texto concreto de ella.
 
 ## Qué ocurrió
 
-![OKF hizo cuatro cambios importantes en dos actualizaciones antes de la 1.0, dos en cada una.](okf-version-timeline.svg)
+![La especificación de OKF enumera cuatro cambios importantes en dos actualizaciones antes de la 1.0, dos en cada una.](okf-version-timeline.svg)
 
 Las propias listas de cambios de la especificación nombran los cambios importantes. De la v0.1 a la v0.2 (OKF v0.3 Appendix B.1):
 
@@ -45,16 +45,28 @@ De la v0.2 a la v0.3 (OKF v0.3 §13.1):
 
 4. **El nivel de confianza procede solo de las verificaciones vigentes.** Un evento `verified` cuenta solo si su hora es igual o posterior a `generated.at` (OKF v0.3 §5.3). Una página editada después de una revisión humana deja de figurar como revisada por una persona. Para este cambio no hay alternativa de compatibilidad.
 
+### Un cambio que la lista no nombra
+
+Comparamos frase por frase los textos de la v0.2 y la v0.3, en busca de cualquier regla que haga que un bundle válido para la v0.2 deje de serlo o se lea de otra manera. Además de los cambios 3 y 4, encontramos uno.
+
+5. **Los archivos y directorios cuyo nombre empieza por `.` ya no forman parte del bundle** (OKF v0.3 §3.2). La v0.2 decía que todo archivo `.md` distinto de `index.md` y `log.md` es un concepto. Un concepto guardado en un directorio como `.drafts/` ahora se omite, sea cual sea la versión que declare el bundle. El validador oficial de la v0.3 no dice nada, y el escáner oficial enumera un concepto menos.
+
+La v0.3 lo presenta como una aclaración (OKF v0.3 §13.2). La especificación define un cambio importante en términos de campos y valores (OKF v0.3 §12), y esta regla trata de archivos, así que admite las dos lecturas. Lo contamos porque un consumidor lee de manera distinta el mismo bundle de la v0.2.
+
+Hay otros dos cambios en el límite, y no los contamos. El validador oficial de la v0.3 rechaza un `log.md` con frontmatter, algo que la v0.2 no mencionaba. Un evento `verified` sin `at` antes otorgaba su nivel de confianza y ahora se ignora, pero la v0.2 ya describía todos los eventos con las dos claves.
+
+La v0.2 también cambió después de publicarse. Su primer texto definía `stale_after`, `last_modified` y `usage_window` como fechas. Una edición posterior de la misma versión los convirtió en fechas con hora y desfase horario. La v0.3 vuelve a aceptar valores solo con la fecha, con un significado fijo (OKF v0.3 §13.2).
+
 La v0.3 también añadió `superseded_by`, `title`, `description` y `license` en el índice de la raíz del bundle, y reglas para las claves de extensión `x-` (OKF v0.3 §13.3). Aclaró varias reglas sin romperlas, entre ellas el formato de la marca de tiempo y cómo se resuelven los enlaces y las rutas (OKF v0.3 §13.2).
 
 Nada de esto incumple las reglas. Antes de la 1.0, una versión menor puede contener cambios importantes, siempre que la sección de cambios enumere cada uno (OKF v0.3 §12). La especificación no dice cuándo llegará la 1.0 ni qué exigirá.
 
 ## Qué hicimos
 
-Algunos de nuestros bundles estaban escritos para la v0.2, y los pasamos a la v0.3.
+Uno de nuestros bundles estaba escrito para la v0.2, y lo pasamos a la v0.3. Los demás se crearon ya con la v0.3.
 
 - **Fijamos la versión.** El `index.md` de la raíz de cada bundle declara `okf_version: "0.3"`, y nuestro checker falla si el valor es otro. Subirla es un cambio deliberado.
-- **Limitamos a tres claves el frontmatter escrito a mano.** Las páginas que las personas y los agentes escriben a mano llevan `type`, `title` y `description`. Ninguno de los cuatro cambios importantes las tocó, así que esas páginas no necesitaron ninguna edición al cambiar la versión. Las páginas que escribe nuestra herramienta de trazabilidad llevan además `generated` y `sources`, así que los cambios sí podían alcanzarlas.
+- **Limitamos a tres claves el frontmatter escrito a mano.** Las páginas que las personas y los agentes escriben a mano llevan `type`, `title` y `description`. Ninguno de los cambios importantes enumerados las tocó, así que esas páginas no necesitaron ninguna edición al cambiar la versión. Las páginas que escribe nuestra herramienta de trazabilidad llevan además `generated` y `sources`, así que los cambios sí podían alcanzarlas.
 - **Releímos el vocabulario en cada actualización.** Cuando sube la versión, revisamos nuestra lista de tipos y las claves obligatorias frente al texto nuevo.
 - **Registramos el commit, no solo el número de versión.** El día en que la v0.3 perdió su etiqueta de borrador, también se eliminó del texto la frase que define palabras clave como MUST y SHOULD. La especificación dice que, una vez publicada una versión, un cambio en su texto normativo exige una versión nueva (OKF v0.3 §12). La especificación no aclaraba si esa edición cuenta como un cambio en el texto normativo. Registrar el commit que se leyó permite responder esa pregunta más adelante.
 
@@ -71,10 +83,16 @@ description: How our services are deployed, monitored and recovered.
 
 La inestabilidad fue una de las razones por las que al principio decidimos no adoptar OKF: el costo de seguir el formato llegó antes que cualquier beneficio medido (véase [Medir antes de adoptar](../adopt/measure-before-you-adopt.md)). Cada actualización cuesta una revisión del vocabulario, del checker y de cualquier página que use campos de ruta o verificaciones.
 
-Si las páginas usaran solo `type`, `title` y `description`, los cuatro cambios no las habrían tocado. Las rupturas afectaron a `sources`, a los campos de ruta y a los niveles de confianza. Cuantos más de esos campos se usen, más cuesta cada actualización.
+Si las páginas usaran solo `type`, `title` y `description`, y ninguna estuviera en un directorio cuyo nombre empiece por `.`, ninguno de estos cambios las habría tocado. Las rupturas afectaron a `sources`, a los campos de ruta, a los niveles de confianza y a dónde puede estar un concepto. Cuanto más se use de todo eso, más cuesta cada actualización.
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. Pasamos nuestros propios bundles de la v0.2 a la v0.3. La lista de cuatro cambios está tomada de las secciones de cambios de la especificación (OKF v0.3 Appendix B.1 y §13.1), no de un recuento propio. Las fechas de la v0.3 proceden del historial público de commits del repositorio de la especificación.
+Nivel de evidencia: `experienced`. Pasamos a mano uno de nuestros bundles de la v0.2 a la v0.3; los demás se crearon ya con la v0.3. Las fechas de la v0.3 proceden del historial público de commits del repositorio de la especificación.
+
+Una parte del título está medida. Para el paso de la v0.2 a la v0.3, no nos fiamos de la lista de cambios. Leímos cada frase modificada que contiene una palabra clave normativa entre el texto final de la v0.2 y el de la v0.3, unas 90 líneas, y clasificamos cada una antes de compararla con la lista. Así encontramos los cambios 3 y 4, y el cambio 5.
+
+Después construimos bundles pequeños, uno por cada cambio candidato y uno de control con solo `type`, `title` y `description`. Pasamos cada uno por el agente de referencia oficial de la v0.2 y por el agente de referencia, el validador y el escáner oficiales de la v0.3, declarando 0.2, 0.3 y ninguna versión. El bundle de control no mostró ninguna diferencia. Los demás mostraron las diferencias descritas arriba.
+
+No pudimos hacer lo mismo para el paso de la v0.1 a la v0.2, porque no encontramos ninguna copia del texto de la v0.1. Los cambios 1 y 2 siguen tomados de la lista de la especificación (OKF v0.3 Appendix B.1), así que la página se queda en este nivel.
 
 Una parte sí está medida: a cuántas de nuestras páginas pueden alcanzar los cambios de la v0.2 a la v0.3. En unas 4200 páginas, contamos una vez cuáles usan un campo de ruta sin `/` inicial o llevan un evento `verified`. Unas 830 (20 %) lo hacen, casi todas en dos bundles que escribe nuestra herramienta de trazabilidad. Unas 500 (12 %) no usan ninguna clave de la especificación aparte de `type`, `title`, `description` y `tags`. Hoy ninguna de nuestras rutas relativas se resuelve solo desde la raíz del bundle, así que ninguna se ha quedado con la lectura de la v0.2. Son recuentos de páginas a las que los cambios podían llegar, hechos después de la actualización. No reconstruimos cuántas páginas necesitaron una edición en su momento; el único commit de actualización que revisamos cambió seis archivos, uno de ellos una página.

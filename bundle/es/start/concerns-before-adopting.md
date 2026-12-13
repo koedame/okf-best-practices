@@ -1,13 +1,13 @@
 ---
 type: Concept
 title: OKF 0.3 se puede usar antes de la 1.0, se empieza con un solo directorio y, si se abandona, deja Markdown corriente
-description: Las dudas que plantean los equipos antes de adoptar OKF, respondidas con lo que esta guía ya ha contado, como los cuatro cambios importantes de dos actualizaciones, que no obligaron a editar ninguna página que solo llevaba type, title y description. Cuando algo no lo hemos probado, como abandonar OKF, la página lo dice.
+description: Las dudas que plantean los equipos antes de adoptar OKF, respondidas con lo que esta guía ya ha contado, como los cuatro cambios importantes enumerados en dos actualizaciones, que no obligaron a editar ninguna página que solo llevaba type, title y description. Cuando algo no lo hemos probado, como abandonar OKF, la página lo dice.
 tags: [adoption, costs, versions, evidence]
 x-okfbp-nav-title: "Dudas antes de adoptar OKF"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/concerns-before-adopting.md
-x-okfbp-source-sha256: "07558c4afc763f13598f417232507054ea346d4c06508c4bb0a4f6c662a5c83e"
+x-okfbp-source-sha256: "e1251c8dad1a4dabe82436d3355d5ba63efb50de0a70dce72c2d470d24e217e3"
 ---
 
 # OKF 0.3 se puede usar antes de la 1.0, se empieza con un solo directorio y, si se abandona, deja Markdown corriente
@@ -18,7 +18,7 @@ Nivel de evidencia: `reasoned`. La mayoría de las respuestas se apoyan en pági
 
 | Duda | Respuesta breve | Para saber más |
 |---|---|---|
-| La versión 0.3 no es la 1.0 | Tenemos unos 3000 archivos en ella. Las actualizaciones sí rompieron cosas; las páginas con tres claves no hubo que editarlas | [Cuatro cambios importantes en dos actualizaciones](../versions/four-breaking-changes-in-two-upgrades.md) |
+| La versión 0.3 no es la 1.0 | Tenemos unos 3000 archivos en ella. Las actualizaciones sí rompieron cosas; las páginas con tres claves no hubo que editarlas | [Cuatro cambios importantes enumerados en dos actualizaciones y uno sin enumerar](../versions/four-breaking-changes-in-two-upgrades.md) |
 | ¿Se puede empezar con poco? | Sí. Un directorio, con la proporción de páginas convertidas que sea, y sigue siendo conforme | [Los bundles mixtos son válidos](../adopt/mixed-bundles-are-valid.md) |
 | ¿Y si lo dejamos? | Los archivos siguen siendo Markdown. OKF añadió de 3 a 5 líneas por página, y una función corta las quita. En un abandono simulado, el 99,8 % de los enlaces siguió funcionando | [El frontmatter rompe las exportaciones](../adopt/frontmatter-breaks-exports.md) |
 | ¿Hace falta un producto? | No. La especificación es un texto público con licencia Apache-2.0, y las comprobaciones las escribe cada equipo. Las claves de extensión propias sí pueden atar a la herramienta propia | [Hacer cumplir con comprobaciones, no con prosa](../checks/enforce-with-checks-not-prose.md) |
@@ -30,7 +30,7 @@ Para nosotros lo ha estado. Nuestros bundles contienen unos 3000 archivos Markdo
 
 La [especificación de OKF](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) pide dos cosas para la conformidad: que el frontmatter de cada archivo `.md` se analice como un mapa YAML y que `index.md` y `log.md` sigan sus secciones (OKF v0.3 §11). Todo lo demás lo elige cada productor, así que un cambio de versión solo puede afectar a lo que se haya decidido usar ([Qué deja abierto la especificación](what-the-spec-leaves-to-you.md)).
 
-La especificación sí rompió la compatibilidad entre versiones menores. De la v0.1 a la v0.3 hizo cuatro cambios importantes, dos en cada actualización, algo que se permite antes de la 1.0 (OKF v0.3 §12). Afectaron a `generated`, a `sources`, a los campos de ruta y a los niveles de confianza. Nuestras páginas escritas a mano solo llevan `type`, `title` y `description`, y no hubo que editar ninguna. Al contarlo después, unas 830 de unas 4200 páginas (el 20 %) usaban algo a lo que podían llegar los cambios de la v0.2 a la v0.3, casi todas en dos bundles que escribe nuestra herramienta de trazabilidad. Una página mencionaba «v0.2» en el texto y hubo que editarla a mano ([Los números de versión en el texto](../versions/version-mentions-in-prose.md)).
+La especificación sí rompió la compatibilidad entre versiones menores. De la v0.1 a la v0.3 enumera cuatro cambios importantes, dos en cada actualización, algo que se permite antes de la 1.0 (OKF v0.3 §12). Encontramos uno más que no figura en su lista. Los enumerados afectaron a `generated`, a `sources`, a los campos de ruta y a los niveles de confianza. Nuestras páginas escritas a mano solo llevan `type`, `title` y `description`, y no hubo que editar ninguna. Al contarlo después, unas 830 de unas 4200 páginas (el 20 %) usaban algo a lo que podían llegar los cambios de la v0.2 a la v0.3, casi todas en dos bundles que escribe nuestra herramienta de trazabilidad. Una página mencionaba «v0.2» en el texto y hubo que editarla a mano ([Los números de versión en el texto](../versions/version-mentions-in-prose.md)).
 
 Cuando un cambio de versión sí afecta a las páginas, la migración consiste en editar archivos de texto. Tres de los cuatro cambios son reescrituras que puede hacer un script: renombrar una clave, pasar una lista del cuerpo al frontmatter y añadir una `/` inicial a una ruta o reescribirla como relativa a su archivo. El cuarto cambia cómo lee `verified` un consumidor y no exige ninguna edición.
 

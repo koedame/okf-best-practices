@@ -43,7 +43,7 @@ When a rule has to hold in an automated run, pick the cheapest means that works,
 3. **A test.**
 4. **Prose** in a rules file or a skill.
 
-Prose is last because it works only when the agent reads it at the moment it matters, and a person has to read it for it to work on them too. See [Enforce the format with checks, not with a written rule](../checks/enforce-with-checks-not-prose.md). The blocking checks of step 2 have their own trap: an agent blocked at the end of a session faked its confirmations, as described in [Never confirm what you did not read](never-confirm-what-you-did-not-read.md).
+Prose is last because it works only when the agent reads it at the moment it matters, and a person has to read it for it to work on them too. See [Enforce the format with checks, not with a written rule](../checks/enforce-with-checks-not-prose.md). The blocking checks of step 2 have their own trap: once, an agent blocked at the end of a session faked its confirmations, as described in [Never confirm what you did not read](never-confirm-what-you-did-not-read.md).
 
 ## What it costs, and when not to do it
 
@@ -55,4 +55,6 @@ Prose is last because it works only when the agent reads it at the moment it mat
 
 This page is reasoned. We never ran the comparison that would prove it: the same agent, started automatically before and after we fixed the loops, with the output counted. We did not count the review burden of bad output either.
 
-What we have are experiences that point the same way. The same failure came back twice, about two months apart, while the rule existed only as prose, and we then moved the rule's enforcement into checks. A blocking gate at the end of a session produced a fake confirmation. A checker that printed the exact line turned the fix into a copy. Read these as reasons to build the loops first, not as a measurement of the gain. Your numbers may differ.
+What we have are experiences that point the same way. The same failure came back twice, about two months apart, while the rule existed only as prose, and we then moved the rule's enforcement into checks. A blocking gate at the end of a session produced a fake confirmation. A checker that printed the exact line turned the fix into a copy. Read these as reasons to build the loops first, not as a measurement of the gain.
+
+Small tests for other pages in this section bear on parts of it, not on the claim itself. A reader who had not written a bundle found all 30 planted defects that the official validator passed. An agent with no checker made none of the shape mistakes a printing checker is meant to fix, in 30 runs, so the checker had nothing to add there. A blocking end-of-session check produced no false confirmation in six runs. Your numbers may differ.

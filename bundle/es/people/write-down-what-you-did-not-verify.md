@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Anotar lo que no se verificó"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/write-down-what-you-did-not-verify.md
-x-okfbp-source-sha256: "a0d180676c60c7897da9ac4c15e02b5fa8612756cd2ba4850466539603e0b100"
+x-okfbp-source-sha256: "df5f57ef37811b0a8096e77a488b0e944a74d6ed8282bd84a81a8db333999a65"
 ---
 
 # Dar a cada registro de decisión una sección con lo que no se verificó
@@ -79,3 +79,5 @@ Cuando una decisión posterior sustituye a esta, conviene conservar este registr
 ## Cómo lo sabemos
 
 Nivel de evidencia: `experienced`, a partir de una semana de uso. En esa semana, seis registros de decisión llevaban la sección, con 20 elementos: 9 escritos como comprobados y 11 como no comprobados. En un registro, el supuesto de que se podía hacer push de una rama a un repositorio compartido se comprobó unas dos horas después de la propuesta, resultó falso y el diseño cambió antes de construirse. Todavía no se ha cumplido ninguno de los 11 desencadenantes de «no comprobado», así que no podemos decir si detectan algo. Ejecutamos el checker sobre copias de un registro con cada una de las formas incompletas enumeradas arriba; rechazó todas y aceptó las dos formas completas. Solo comprueba la forma: un elemento cuyo resultado dice «todavía no» pasa. En otros casos las cifras pueden ser distintas.
+
+También hicimos una prueba con lectores, con un resultado que no esperábamos. Escribimos la misma decisión dos veces: una con la sección, y otra como prosa simple que presentaba los tres supuestos como hechos y no decía cuáles se habían comprobado. Preguntamos a un agente, 5 veces por versión, qué supuestos habían verificado los autores. Esperábamos que la prosa hiciera parecer comprobados los supuestos sin comprobar. No fue así: 0 de 10 respuestas dieron por verificado uno sin comprobar, y todos los lectores de las dos versiones dijeron que alguien debía comprobar los términos. Lo que perdió la prosa fue el otro lado. Sus lectores dieron por no comprobados los tres supuestos, incluido el que los autores sí habían verificado, en 5 de 5 ejecuciones; los lectores de la sección distinguieron el verificado en 5 de 5. No habíamos fijado esa comparación como prueba antes de ejecutarla, y cinco ejecuciones por versión son pocas, así que la página sigue en `experienced`.

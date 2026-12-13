@@ -7,7 +7,7 @@ x-okfbp-nav-title: "OKF가 필요 없을 때"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/when-not-to-use-okf.md
-x-okfbp-source-sha256: "8d1df02430be3bacb927338486792fa821f9d09fb73011018441142708d76a62"
+x-okfbp-source-sha256: "7243eedb0d48ac8516ac04474f42a24c346e58f58ed74b7872571d75b495de11"
 ---
 
 # 검색이 이미 답을 주거나, 페이지가 적거나, 인덱스를 읽는 사람이 없다면 OKF가 필요 없을 수 있습니다
@@ -47,7 +47,7 @@ OKF에서 가장 쓸모 있었던 것은 인덱스였습니다. 페이지마다 
 - **에이전트가 호출될 때마다 불러오는 텍스트**. 그런 곳에 인덱스를 두면 호출될 때마다 컨텍스트를 차지합니다. [항상 불러오는 컨텍스트 안의 인덱스](../index-and-log/indexes-in-always-loaded-context.md)를 참고하세요.
 - **문제가 오래된 페이지인 경우**. 명세에 있는 `stale_after`는 이 시각이 지나면 콘텐츠를 다시 확인해야 한다는 뜻의 절대 시각이며(OKF v0.3 §5.5), 콘텐츠 해시를 담는 키는 명세에 없습니다. 실제로 쓴 탐지도 OKF가 아니라 git 기록을 바탕으로 했습니다. [기록으로 찾는 오래된 페이지](../staleness/staleness-from-history.md)와 [정밀도가 낮으면 차단하지 않습니다](../staleness/low-precision-means-no-blocking.md)를 참고하세요.
 - **타입이 있는 관계가 필요한 경우**. 링크에는 타입이 없고(OKF v0.3 §2), 타입이 있는 관계는 검토했지만 미루었습니다(OKF v0.3 §12.2). 문서가 "derives from"이나 "verifies" 같은 관계에 의존한다면 확장 키로 직접 만들어야 합니다. [YAML만으로는 할 수 없는 것](../limits/what-yaml-alone-cannot-do.md)을 참고하세요.
-- **형식 변경을 감당할 수 없는 경우**. 1.0 이전에는 마이너 버전에서 호환성이 손상되는 변경이 있을 수 있고(OKF v0.3 §12), 명세는 1.0이 언제 나올지 밝히지 않습니다. [업그레이드 두 번에 호환성이 손상되는 변경 네 건](../versions/four-breaking-changes-in-two-upgrades.md)을 참고하세요.
+- **형식 변경을 감당할 수 없는 경우**. 1.0 이전에는 마이너 버전에서 호환성이 손상되는 변경이 있을 수 있고(OKF v0.3 §12), 명세는 1.0이 언제 나올지 밝히지 않습니다. [업그레이드 두 번에 나열된 호환성이 손상되는 변경 네 건과 나열되지 않은 한 건](../versions/four-breaking-changes-in-two-upgrades.md)을 참고하세요.
 
 ## OKF의 일부만 쓸 수도 있습니다
 

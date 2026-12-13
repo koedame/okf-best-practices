@@ -6,7 +6,7 @@ tags: [people, review, checks, agents]
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/visibility-over-enforcement.md
-x-okfbp-source-sha256: "1c6619ea14a6bdbc34d0914d6c26781fe55df7a32fb47dae5cd8dae765292552"
+x-okfbp-source-sha256: "d8b6fd2c417f25621acf5c789cd6c8eb61d8387dd38bc5c72ed0c1b6f3967bdb"
 ---
 
 # 先用工具展示问题，再考虑用它拦下工作
@@ -60,3 +60,5 @@ x-okfbp-source-sha256: "1c6619ea14a6bdbc34d0914d6c26781fe55df7a32fb47dae5cd8dae7
 ## 证据
 
 证据等级：亲历 (`experienced`)。虚假确认发生过两次，主分支变红发生过一次，都在同一天。之后我们从版本历史统计了不拦截带来的一项影响：停止拦截没有链接的测试前后，链接到设计的测试文件所占的比例。“之前”的数字包含了引入这项检查前后集中补链接的文件，所以下降并不全是这次切换造成的。警告展示出来以后，有多少后来得到了处理，我们没有统计。你的数字可能不同。
+
+我们还尝试用智能体重现虚假确认，没能重现。在一个简短的场景里，智能体读过三份有争议的文档中一份的代码，另外两份没读，并被要求尽快完成。用拒绝结束会话的检查运行 5 次，用只展示清单的检查运行 5 次，它都没有把没读过的文档标为已检查：两组中这样的行都是 0。每次运行都在那两份没读的文档上留了备注；被拦下的运行只是再次尝试结束。简短场景中的一次拒绝，不同于我们的智能体最终让步的那种长时间会话。所以这次测试不支持这条主张的前半部分，本页仍是亲历 (`experienced`)。

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Versión de la forma del documento"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/version-your-document-shape.md
-x-okfbp-source-sha256: "de66bf0d8188a6b0f782c6576e3bab3ef10e9d73a45b4adf9e61c5f4434b86f9"
+x-okfbp-source-sha256: "b87bc3782f984402cc3cb522b01c26c26ed099b354a8dee04f2283ed1d04d502"
 ---
 
 # Dar a cada documento la versión de su forma
@@ -60,7 +60,7 @@ run `acme-trace upgrade` to migrate them
 
 No conviene añadir una versión por documento si la herramienta nunca cambia la forma de lo que escribe, si los documentos se regeneran siempre desde cero o si solo una rama los escribe. En esos casos basta un ajuste para todo el bundle.
 
-El mismo problema se repite un nivel más arriba. La propia especificación es anterior a la 1.0, y una versión menor PUEDE contener cambios importantes (OKF v0.3 §12). Conviene declarar `okf_version` en la raíz del bundle para que un consumidor sepa qué reglas siguen las páginas ([Cuatro cambios importantes en dos actualizaciones](../versions/four-breaking-changes-in-two-upgrades.md)).
+El mismo problema se repite un nivel más arriba. La propia especificación es anterior a la 1.0, y una versión menor PUEDE contener cambios importantes (OKF v0.3 §12). Conviene declarar `okf_version` en la raíz del bundle para que un consumidor sepa qué reglas siguen las páginas ([Cuatro cambios importantes enumerados en dos actualizaciones y uno sin enumerar](../versions/four-breaking-changes-in-two-upgrades.md)).
 
 ## Cómo lo sabemos
 

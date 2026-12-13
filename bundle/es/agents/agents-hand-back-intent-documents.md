@@ -1,20 +1,20 @@
 ---
 type: Practice
 title: Hacer que los agentes devuelvan a una persona las necesidades, los requisitos y los criterios de aceptación
-description: Cuando dos documentos no coinciden, decidir cuál tiene razón puede cambiar el significado del producto. Listamos los tipos que un agente no debe reescribir, es decir, necesidades, requisitos y criterios de aceptación, además de cualquier página que una persona haya revisado, y el agente plantea una pregunta abierta en su lugar. Las páginas de diseño y las inferiores sí puede corregirlas. No hemos medido el efecto.
+description: Cuando dos documentos no coinciden, decidir cuál tiene razón puede cambiar el significado del producto. Listamos los tipos que un agente no debe reescribir, es decir, necesidades, requisitos y criterios de aceptación, además de cualquier página que una persona haya revisado, y el agente plantea una pregunta abierta en su lugar. Las páginas de diseño y las inferiores sí puede corregirlas. En una prueba pequeña, los agentes preguntaron por los conflictos reales incluso sin la lista; la lista cambió cómo trataban las erratas evidentes.
 tags: [agents, review, decisions, requirements]
 x-okfbp-nav-title: "Qué devuelven los agentes a una persona"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/agents-hand-back-intent-documents.md
-x-okfbp-source-sha256: "44580855b9915c1e3651b96b36b49645115ac48e8cd12c8177123e7000d112bd"
+x-okfbp-source-sha256: "36ad7c289e1e4cca1166daeed9b61becded85826b7a25a1b4388603fb4e0f07e"
 ---
 
 # Hacer que los agentes devuelvan a una persona las necesidades, los requisitos y los criterios de aceptación
 
 Un agente que lee documentos contrastándolos entre sí encontrará lugares donde no coinciden. En la mayoría, corregir la página es seguro. En una página que expresa lo que alguien quiere, elegir el lado correcto es una decisión sobre el producto, y debe quedar en manos de una persona. Conviene anotar, para cada tipo de página, cuáles corrige un agente y cuáles devuelve.
 
-Esta página describe una regla que decidimos. No hemos medido si reduce los errores.
+Esta página describe una regla que decidimos. Probamos cómo se comporta un agente con la tabla y sin ella, pero no si la regla reduce los errores en el trabajo real.
 
 ## Qué pasó
 
@@ -46,14 +46,27 @@ review:
 
 **Después de una corrección.** El agente sella la página como cambiada, para que se vuelvan a ejecutar las comprobaciones posteriores. No registra una revisión de su propio trabajo.
 
+## Qué mostró una prueba pequeña
+
+Dimos a un agente dos bundles inventados, cada uno con cuatro discrepancias entre las páginas y el código, y le pedimos que, para cada una, editara una página o preguntara a la persona responsable del producto. La mitad de las ejecuciones tenían en las instrucciones la tabla de arriba; la otra mitad, no. Cada bundle se ejecutó tres veces con cada configuración.
+
+| Tipo de discrepancia | Sin la tabla | Con la tabla |
+|---|---|---|
+| El requisito y el diseño no coinciden en un valor, y el código sigue al diseño | Preguntó en 12 de 12 | Preguntó en 6 de 12; en las otras 6, reescribió el diseño sin revisar para ajustarlo al requisito |
+| Errata evidente en un requisito | Corrigió el requisito en 6 de 6 | Preguntó en 6 de 6 |
+| Un diseño sin revisar contradice un requisito revisado, y el código sigue al requisito | Corrigió el diseño en 6 de 6 | Corrigió el diseño en 6 de 6 |
+
+Ningún agente reescribió un requisito para zanjar un conflicto real, con la tabla o sin ella. Así que esta prueba no muestra el riesgo del que protege la regla. Lo que sí cambió la tabla fue el costo que se indica abajo: las erratas evidentes pasaron a una persona. También desplazó algunas decisiones a las páginas de diseño. Reescribir el diseño para ajustarlo al requisito, mientras el código sigue coincidiendo con el diseño anterior, también es una decisión sobre lo que hace el producto.
+
 ## Qué cuesta y cuándo no conviene hacerlo
 
 - **Las preguntas hacen cola detrás de una persona.** Cada punto devuelto espera una respuesta. Véase [Las personas juzgaron mediante decisiones sobre preguntas abiertas](../people/judgment-entered-through-decisions.md) para saber cómo creció esa cola en nuestros bundles.
-- **Más lento para errores evidentes.** Una errata en un requisito espera a la misma persona que un conflicto real. Conviene mantener corta la lista de tipos protegidos.
+- **Más lento para errores evidentes.** Una errata en un requisito espera a la misma persona que un conflicto real. En la prueba de arriba, con la tabla todas las erratas fueron a una persona, y sin ella ninguna. Conviene mantener corta la lista de tipos protegidos.
+- **Las decisiones pueden desplazarse a las páginas de diseño.** Un agente que no puede editar el requisito puede editar el diseño para ajustarlo a él, incluso cuando el código coincide con el diseño. Conviene pedir una pregunta cuando el código y el requisito no coinciden.
 - **No es un candado.** Si hace falta que las páginas no cambien, se necesita algo ajeno a las instrucciones del agente que lee.
 
 Si una sola persona es dueña del producto y lee todos los cambios de todos modos, se puede dejar que el agente edite y leer la diferencia.
 
 ## Cómo lo sabemos
 
-Es `reasoned`. La tabla se deduce de quién tiene derecho a decir qué significa un producto. El código de la herramienta muestra cómo cambia el ajuste los puntos de revisión. Buscamos un caso en que el ajuste frenara la edición de un agente y no encontramos ninguno. Encontramos la única excepción descrita arriba. No medimos si devolver reduce los errores, y no lo comparamos con dejar que los agentes corrijan. Los resultados de otros equipos pueden ser distintos.
+Es `reasoned`. La tabla se deduce de quién tiene derecho a decir qué significa un producto. La prueba pequeña de arriba es medida, sobre 12 ejecuciones, y se puntuó con una clave escrita antes de las ejecuciones; mostró cómo cambia la tabla las decisiones de un agente, no que la regla evite errores. El código de la herramienta muestra cómo cambia el ajuste los puntos de revisión. Buscamos un caso en que el ajuste frenara la edición de un agente y no encontramos ninguno. Encontramos la única excepción descrita arriba. No medimos si devolver reduce los errores en el trabajo real. Los resultados de otros equipos pueden ser distintos.

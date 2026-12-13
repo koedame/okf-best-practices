@@ -7,7 +7,7 @@ x-okfbp-nav-title: "명세를 못 따라오는 도구"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/tools-lag-the-spec.md
-x-okfbp-source-sha256: "c7cee1cbf6cb152ba9bf6348947222686ad4a68be43a536208a4196772ebab3e"
+x-okfbp-source-sha256: "dcd95e479f394d3ccb71c94ccc64de419c87b71a334a648c0b66ec5159a4936d"
 ---
 
 # 대부분의 OKF 도구는 최신 명세 버전을 따라오지 못합니다
@@ -23,7 +23,7 @@ v0.3에서 초안 표시가 빠진 2026년 11월로부터 약 열흘 뒤에, OKF
 - 적어도 한 도구는 자기가 만드는 번들에 아직도 `okf_version: "0.2"`를 쓰고 있었습니다.
 - 서드파티의 OKF 도구 카탈로그에는 공식 에이전트 스킬이 없다고 적혀 있었지만, 명세 리포지토리에는 두 개가 있었습니다. 카탈로그 역시 최신 상태를 따라가지 못하고 있었습니다.
 
-어느 한 프로젝트의 잘못은 아닙니다. 명세는 1.0 이전에 두 번 바뀌었고 그때마다 호환성이 손상되는 변경이 있었으며([업그레이드 두 번에 호환성이 손상되는 변경 네 건](four-breaking-changes-in-two-upgrades.md) 참고), 도구는 각자의 속도로 따라옵니다.
+어느 한 프로젝트의 잘못은 아닙니다. 명세는 1.0 이전에 두 번 바뀌었고 그때마다 호환성이 손상되는 변경이 있었으며([업그레이드 두 번에 나열된 호환성이 손상되는 변경 네 건과 나열되지 않은 한 건](four-breaking-changes-in-two-upgrades.md) 참고), 도구는 각자의 속도로 따라옵니다.
 
 ## 버전이 중요한 이유
 

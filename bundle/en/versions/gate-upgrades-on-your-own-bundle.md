@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: Take a new tool version only if it passes on your own bundle
-description: A documentation tool we depend on sometimes ships several versions in a day. An automated job installs a new version only after the tool's own tests pass and its checker reports no new errors on our main bundle, so a small bundle outside that check took 106 upgrades while carrying an error.
+description: A documentation tool we depend on sometimes ships several versions in a day. An automated job installs a new version only after the tool's own tests pass and its checker reports no new errors on our main bundle, so a small bundle outside that check took 106 upgrades while carrying an error. In a week of run records, the bundle check stopped 9 releases that had passed their tests, all because the gate's copy of our setup differed from the real one.
 tags: [versions, tools, automation]
 x-okfbp-nav-title: "Gate upgrades on your own bundle"
 x-okfbp-evidence: reasoned
@@ -48,6 +48,17 @@ Two details matter:
 - **Skipped tests do not gate.** Some of the tool's tests skip when something they need is not installed, such as a browser for end-to-end tests or an external validator. In one release, six tests skipped. Skips pass silently, so the job writes their count to its log, where a sudden rise is visible.
 - **A fingerprint change needs a person or a task.** If a release computes fingerprints differently, every stored fingerprint would look stale at once. Those releases wait until someone migrates the documents.
 
+### What the gate actually stopped
+
+The job later started writing one line per run. Over about a week it ran about 260 times and saw 80 releases. It stopped 7 releases because the tool's own tests failed, and 9 releases (11%) at the bundle check, after their tests had passed.
+
+None of the 9 stopped because our documents had a new error. Each time, the new release could not produce a result at all, and the cause was the gate, not the bundle:
+
+- **Once, the gate passed the bundle by a path outside its scratch directory.** A new check in the release worked out paths relative to that directory and crashed. Copying the bundle inside the directory fixed it, and the same release went in about 45 minutes later.
+- **Once, the gate put the results directory outside the scratch directory.** A release began refusing any configuration that writes outside the project root, which closes a way for someone else's configuration to overwrite files. Our real configuration writes inside the root and was never refused. Eight releases waited about 14 hours, until the gate's copy was changed.
+
+So in that week, the bundle check told us more about the gate than about the tool. Run the new release on your bundle exactly as you run it every day, with the same layout and the same configuration. A copy that differs only in where things live tests your copy.
+
 ### Make sure the job sees every bundle
 
 This part did happen to us. The job updated the bundles in one part of our repository, but bundles kept elsewhere were not in its list. One of them stayed on a version many releases old before anyone noticed.
@@ -78,8 +89,10 @@ If the tool releases rarely, read each release note and upgrade by hand. If the 
 
 ## How we know
 
-The gate is `reasoned`: we designed it from the release pace and the failing commit we saw upstream, and we have not counted how many releases it held back. The bundle left behind by the updater is `experienced`: it happened once, and the single list of bundles is our fix.
+The gate is `reasoned`: we designed it from the release pace and the failing commit we saw upstream. We have now counted what it held back for one week, and that count does not show the bundle check catching a problem with our documents, so the level stays. The bundle left behind by the updater is `experienced`: it happened once, and the single list of bundles is our fix.
 
-Two parts are measured, once each, from records. The release pace above is a count of the tool's change-log headings. How the job took releases comes from the commits it made: about 170 installs, all but 4 on the day the version was released and those 4 on the next day. Most installs moved one version forward. About 40 moved two to eight versions at once, and about 90 of those versions were never installed on their own. The job does not keep a record of each run, so we cannot tell how many of those skips came from the gate and how many came from several releases landing within one 15-minute interval.
+Two parts are measured, once each, from records. The release pace above is a count of the tool's change-log headings. How the job took releases comes from the commits it made: about 170 installs, all but 4 on the day the version was released and those 4 on the next day. Most installs moved one version forward. About 40 moved two to eight versions at once, and about 90 of those versions were never installed on their own. Those installs predate the job's run record, so for them we cannot tell how many skips came from the gate and how many came from several releases landing within one 15-minute interval.
+
+The week of run records is measured: about 260 runs, 80 releases seen, 7 stopped by the tool's tests and 9 by the bundle check. We read the reason for each of the bundle-check stops and traced both causes to the gate's copy of our setup through the job's code history and the tool's change log. One week is short, and the tool's pace and our documents change, so another week could look different.
 
 The scope of the gate comes from reading the job's code, which compares the new release's errors with the installed release's errors on the main bundle only. What happened outside the gate is measured, once, in the project bundles: the 106 upgrades are commits in the small bundle's history, and the error's age comes from running seven tool releases on the page. The three-day error comes from replaying each commit that changed a document body in six small bundles and running the current checker on it; we ran today's release, not the release of the day, on those past commits. The 109 upgrades and the 133 rewritten documents are counts from the newer bundle's history. We did not count how long each warning raised by an upgrade waited before it was cleared.

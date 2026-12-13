@@ -7,7 +7,7 @@ x-okfbp-nav-title: "OKF とプレーンな Markdown"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-plain-markdown.md
-x-okfbp-source-sha256: "1fc60075de2dc086efa803a2c2d7b1b408b4e976add848aaa94b818db988c900"
+x-okfbp-source-sha256: "259141037f024dca4c85e03027c18a2e52be89520fb21b2974282c6268ec17a3"
 ---
 
 # プレーンな Markdown に対して OKF が足すのは、ページの種類・インデックス・チェック
@@ -22,7 +22,7 @@ OKF は Markdown を置き換えるものではありません。コンセプト
 
 - **手間がかからない**。新しいページはファイルを 1 つ作るだけです。frontmatter を書くことも、インデックスに行を足すことも、チェックを通すこともありません。
 - **どのツールでも同じように読める**。レンダラー、Wiki、サイトジェネレーター、サイズの上限は、どれもページが本文から始まることを前提にしています。ファイルをどこかに送ると、最初に問題になるのは frontmatter です（[frontmatter がエクスポートを壊す](../adopt/frontmatter-breaks-exports.md)を参照）。
-- **バージョンの変化に振り回されない**。Markdown は使っている途中で変わりません。OKF は 1.0 より前で、マイナーバージョンに破壊的変更が入ることがあります（OKF v0.3 §12）。[2 回のアップグレードで、破壊的変更が 4 つあった](../versions/four-breaking-changes-in-two-upgrades.md)を参照してください。
+- **バージョンの変化に振り回されない**。Markdown は使っている途中で変わりません。OKF は 1.0 より前で、マイナーバージョンに破壊的変更が入ることがあります（OKF v0.3 §12）。[2 回のアップグレードで、一覧に載った破壊的変更が 4 つ、載っていないものが 1 つあった](../versions/four-breaking-changes-in-two-upgrades.md)を参照してください。
 - **検索も同じようにうまくいく**。テストでは、同じ 24 問に対して、エージェントはプレーンなページでも OKF の形のページでも同じ成績でした（[検索で答えが見つかる質問では、OKF の構造は役に立たなかった](okf-and-search.md)を参照）。
 
 1 人で保守する数ページなら、たいていはこちらの利点のほうが大きくなります。

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Markdown 본문만으로는"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-markdown-alone-cannot-do.md
-x-okfbp-source-sha256: "579b678063b083d19c9d312626bbed282a94fbfaa839dbec0048051c93b2b4b0"
+x-okfbp-source-sha256: "62b7085c68009bfbd5e607ce4b77ddf0fbf710e05323aa0663e6d972a440c367"
 ---
 
 # Markdown 본문만으로는 할 수 없었던 일
@@ -61,7 +61,7 @@ acme-lint warning: design/order-states.md, table at line 12 has 3 unfilled cells
   draft/approve, draft/reject, review/submit
 ```
 
-근거: 설계 결정입니다. Markdown의 빈틈은 측정했습니다. 빈 칸, `-`, `?`가 든 표를 Markdown 렌더러 세 개에 넣었습니다. 두 개는 세 가지를 모두 경고 없이 평범한 칸으로 렌더링했고, 마커는 보이지 않는 HTML 주석으로 남겼습니다. 나머지 하나인 기본 설정의 CommonMark 렌더러는 표를 아예 표로 렌더링하지 않았습니다.
+근거: 설계 결정입니다. Markdown의 빈틈은 측정했습니다. 빈 칸, `-`, `?`가 든 표를 Markdown 렌더러 세 개에 넣었습니다. 두 개는 세 가지를 모두 경고 없이 평범한 칸으로 렌더링했고, 마커는 보이지 않는 HTML 주석으로 남겼습니다. 나머지 하나인 기본 설정의 CommonMark 렌더러는 표를 아예 표로 렌더링하지 않았습니다. 더한 것은 두 번째 측정에서 우리 linter로 표 네 개에 대해 확인했습니다. linter는 마커가 붙은 표의 빈 칸 3개를 행과 열로 짚어 보고했고, 마커가 없는 같은 표, 코드 블록 안에 든 마커 붙은 표, 모든 칸을 채운 마커 붙은 표에 대해서는 아무것도 보고하지 않았습니다.
 
 ## 본문에 적힌 경로로 의존성을 추측하기
 
@@ -78,6 +78,10 @@ acme-lint warning: design/order-states.md, table at line 12 has 3 unfilled cells
 **부족했던 것**. "체크리스트는 변경을 막지 못합니다"에서 설명한 세 단계를 놓친 원인은 하나였습니다. 어떤 상태를 어느 머신이 가지고 있고 누가 읽는지 적은 페이지가 없었다는 것입니다. 각 페이지는 자기 서비스에 관해서는 정확했지만, 여러 페이지에 걸친 사실은 어디에도 적혀 있지 않았습니다.
 
 **더한 것**. 상태를 보관하는 모든 곳과 그것을 읽는 쪽을 나열한 페이지를 하나 만들었고, 체크리스트의 첫 항목에서 작업을 시작하기 전에 변경이 읽거나 쓸 파일을 나열하게 했습니다. 이 페이지도 같은 설정 해시 검사를 거치므로, 아무도 모르게 오래된 내용으로 남을 수 없습니다. 근거: 직접 겪은 일입니다.
+
+## 페이지 전체의 근거
+
+이 페이지의 근거 수준은 계속 `experienced`(경험)입니다. 여섯 항목 중 네 개에는 측정한 부분이 있으며, 각 절에 적었습니다. 체크리스트와 어느 페이지에도 없던 상태는 각각 한 번 일어난 일입니다. 게다가 체크리스트는 그 검사와 함께 들어왔으므로, 체크리스트만 있던 기간이 없어 셀 수가 없었습니다. 이 두 가지를 측정할 수 없으므로, 목록 전체도 측정할 수 없습니다.
 
 ## 공통점
 

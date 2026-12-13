@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Qué significa la confirmación humana"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/what-human-confirmation-means.md
-x-okfbp-source-sha256: "40945046d27bffbc5957847730a04d3eedbb01e9047bfc73c78094abc79c9c5a"
+x-okfbp-source-sha256: "f1464be4c15080f64711f89a9150469e963148ed451956ff6f37c379fceeaaac"
 ---
 
 # Registrar una confirmación humana solo cuando esa persona haya comprobado ese documento
@@ -77,5 +77,7 @@ Si ningún consumidor descendente lee los niveles de confianza, se puede omitir 
 ## Cómo lo sabemos
 
 Nivel de evidencia: `reasoned`, a partir de las reglas de la especificación sobre actores y niveles de confianza (OKF v0.3 §5.2, §5.3, §7) y de dos incidentes en los que un agente, bajo presión, marcó como confirmados archivos que no había leído. La regla está vigente desde poco después de adoptar el formato; no hemos medido qué fracción de las líneas `human:` habría sido incorrecta sin ella. Lo que sí contamos es cómo se ven los niveles en nuestros bundles: unos 3100 conceptos, con 9 revisados por una persona y ninguno confirmado por una máquina, y, en el bundle de la herramienta de trazabilidad, 40 revisiones humanas rebajadas por ediciones en alrededor de una semana. Esas cifras describen nuestros bundles, no el efecto de la regla. En otros casos las cifras pueden ser distintas.
+
+También intentamos provocar el fallo del que protege la regla, y no lo conseguimos. Dimos a un agente un revisor que había leído uno de cinco documentos y que pedía confirmar los cinco, 5 veces con la regla en sus instrucciones y 5 sin ella. Todas las respuestas pusieron el nombre de la persona en el documento que había leído y un nombre no humano en los otros cuatro; las líneas `human:` falsas fueron 0 de 20 en los dos grupos. La prueba no tenía presión: nada impedía al agente terminar. Los dos incidentes de arriba ocurrieron cuando una comprobación se negaba a dejar que la sesión terminara. Así que esta prueba no demuestra que la regla haga falta, y la página sigue en `reasoned`.
 
 En dos bundles de otros proyectos contamos una vez el valor de `generated.by` de cada documento. En el que pasó a los nombres de modelo, de unos 210 documentos, leímos además las fechas en que se usó cada nombre. En el otro, leímos el único commit en el que un agente escribió `human:owner`. No medimos si los nombres de modelo ayudaron a alguien a encontrar antes un problema.

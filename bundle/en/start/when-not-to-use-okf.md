@@ -45,7 +45,7 @@ If no person opens the index, and your agents are handed files by search or by a
 - **Text loaded on every agent call.** An index in that location costs context on every call. See [Indexes in always-loaded context](../index-and-log/indexes-in-always-loaded-context.md).
 - **Your problem is stale pages.** The specification offers `stale_after`, an absolute time after which content must be checked again (OKF v0.3 §5.5), but none of its keys holds a content hash. Our detection came from git history, not from OKF. See [Staleness from history](../staleness/staleness-from-history.md) and [Low precision means no blocking](../staleness/low-precision-means-no-blocking.md).
 - **You need typed relationships.** A link is untyped (OKF v0.3 §2), and typed relations were considered and deferred (OKF v0.3 §12.2). If your documents depend on "derives from" or "verifies" relations, you will build them in extension keys. See [What YAML alone cannot do](../limits/what-yaml-alone-cannot-do.md).
-- **You cannot absorb format changes.** Before 1.0, a minor version may contain breaking changes (OKF v0.3 §12), and the specification does not say when 1.0 will come. See [Four breaking changes in two upgrades](../versions/four-breaking-changes-in-two-upgrades.md).
+- **You cannot absorb format changes.** Before 1.0, a minor version may contain breaking changes (OKF v0.3 §12), and the specification does not say when 1.0 will come. See [Four listed breaking changes in two upgrades, and one unlisted](../versions/four-breaking-changes-in-two-upgrades.md).
 
 ## Using part of OKF is an option
 

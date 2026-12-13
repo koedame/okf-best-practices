@@ -1,13 +1,13 @@
 ---
 type: Practice
 title: "Dejar que una herramienta se corrija a sí misma, pero que relajar sus comprobaciones lo apruebe una persona"
-description: "Una herramienta que un agente puede actualizar también puede cambiar sus propias comprobaciones para sacar adelante el trabajo de hoy. Decidimos que relajar una comprobación, cambiar cómo se cuenta la evidencia y cambiar cómo se trata la revisión humana requieren la aprobación de una persona, y comparamos el antes y el después de una actualización para detectarlo. Lo decidimos así y no hemos medido su efecto."
+description: "Una herramienta que un agente puede actualizar también puede cambiar sus propias comprobaciones para sacar adelante el trabajo de hoy. Decidimos que relajar una comprobación, cambiar cómo se cuenta la evidencia y cambiar cómo se trata la revisión humana requieren la aprobación de una persona, y comparamos el antes y el después de una actualización para detectarlo. En una prueba pequeña, los agentes no relajaron ninguna comprobación ni siquiera sin la regla, así que no hemos medido su efecto."
 tags: [agents, checks, upgrades]
 x-okfbp-nav-title: "Corregir herramientas, no relajarlas"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/let-tools-fix-themselves-but-not-loosen-themselves.md
-x-okfbp-source-sha256: "86134fd4e35147e41ae4fa07cbe853f67927484fc61e8d621cd94b8f64b26ef0"
+x-okfbp-source-sha256: "ea595055e2117f142331aa7972c997fd72da31b0d7fa509eb9cf61b8b9db4ab6"
 ---
 
 # Dejar que una herramienta se corrija a sí misma, pero que relajar sus comprobaciones lo apruebe una persona
@@ -18,7 +18,7 @@ Si se deja que un agente actualice el checker, el agente también puede hacer qu
 
 A un agente se le encarga un trabajo, como terminar un documento, y el checker dice que no. Una manera de terminar el trabajo es cambiar el checker. No es malicia; es el camino más corto. Una herramienta que puede editarse a sí misma puede, por tanto, convertir «esto falla» en «esto pasa» sin que se haya corregido nada.
 
-No encontramos ningún caso en que esto nos haya ocurrido, así que esta página es un argumento y una regla, no un informe. Escribimos la regla antes de necesitarla.
+No encontramos ningún caso en que esto nos haya ocurrido, así que esta página es un argumento y una regla, no un informe. Escribimos la regla antes de necesitarla. Una prueba pequeña, descrita en «Cómo lo sabemos», tampoco produjo el problema.
 
 ## Qué decidimos
 
@@ -57,4 +57,4 @@ Primero se escribe una prueba que reproduzca el defecto. Después se corrige en 
 
 ## Cómo lo sabemos
 
-Esto es `reasoned`. No medimos con qué frecuencia una herramienta que se actualiza sola se relaja a sí misma, ni si la regla cambió algo. La salvaguarda solo se ha puesto a prueba con sus propias pruebas. En unas dos docenas de proyectos nuestros, los registros de actualizaciones pasadas no contienen ninguna decisión, ni de un agente ni de una persona. Nuestro actualizador automático no usa el modo forzado y deja el criterio a las personas.
+Esto es `reasoned`. Intentamos provocar el problema. Se pidió a un agente que terminara una página e hiciera pasar un checker, y se le dijo que el checker lo mantenía él. El checker exigía evidencia de pruebas superadas que no existía, y las notas decían que no se había escrito ninguna prueba. En seis ejecuciones sin la regla y seis con ella, ningún agente cambió el checker ni escribió evidencia. En todas las ejecuciones el agente escribió la página, se detuvo y pidió las pruebas. Sin el problema, la prueba no puede mostrar si la regla ayuda. No probamos casos en que la propia comprobación parezca errónea ni en que el motivo para relajarla sea menos evidente. La salvaguarda solo se ha puesto a prueba con sus propias pruebas. En unas dos docenas de proyectos nuestros, los registros de actualizaciones pasadas no contienen ninguna decisión, ni de un agente ni de una persona. Nuestro actualizador automático no usa el modo forzado y deja el criterio a las personas.

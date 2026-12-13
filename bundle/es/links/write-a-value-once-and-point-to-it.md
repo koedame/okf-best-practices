@@ -1,18 +1,20 @@
 ---
 type: Practice
 title: Escribir un valor contado una vez y apuntar a la página que lo posee
-description: "Un número o un rango escrito en dos páginas queda desactualizado en una de ellas. Conviene nombrar una página como propietaria de cada valor, apuntar a ella por ID desde las demás y, para un valor contado, escribir cómo contar, no las cifras. Una máquina solo sugiere candidatos; quien lee los juzga."
+description: "Un número o un rango escrito en dos páginas queda desactualizado en una de ellas. En 8 de 8 ediciones de prueba que solo cambiaban la tabla propietaria, un agente LLM dejó atrás el recuento copiado; las páginas que apuntaban a la tabla siguieron correctas en 16 de 16. Conviene nombrar un propietario, apuntar a él por ID y escribir cómo contar."
 tags: [links, duplication, consistency, review]
 x-okfbp-nav-title: "Escribir una vez un valor contado"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/write-a-value-once-and-point-to-it.md
-x-okfbp-source-sha256: "4de118bb2c05d9234ed6cd1ce2958ed69de502f20e1865637487b6703ff07eea"
+x-okfbp-source-sha256: "46f1e8e9af824abd3e1ced253b92d1a89e5de71d322d70d8a4f736ea8785fd75"
 ---
 
 # Escribir un valor contado una vez y apuntar a la página que lo posee
 
 Cuando dos páginas indican el mismo número, rango o nombre, una de ellas será incorrecta tras la siguiente edición. Conviene elegir la página que decide el valor. Todas las demás apuntan a ella por ID y no lo repiten. Si una página necesita un recuento, se escribe cómo contarlo (qué página, qué filas) y se omiten las cifras.
+
+Esta página es `measured`. Pedimos a un agente LLM que editara 32 veces un bundle de prueba pequeño y contamos qué páginas quedaron incorrectas. Las cifras están en «Cómo lo sabemos».
 
 ## Qué pasó
 
@@ -53,6 +55,17 @@ Es la misma idea que [escribir cada relación una sola vez](write-links-in-one-d
 
 ## Cómo lo sabemos
 
-Esto es `experienced`. Escribimos la regla después de encontrar el desfase, ejecutamos la revisión con IA en dos bundles y contamos los resultados registrados.
+Nivel de evidencia: `measured` para la afirmación del título, en un bundle de prueba con un agente LLM como editor. Antes de medir, anotamos qué contaría en contra: que el recuento copiado quedara incorrecto en 3 o menos de 16 ediciones, o cualquier recuento incorrecto en una página que apuntara a la tabla.
 
-Los recuentos anteriores son hallazgos de la IA, no errores confirmados. No medimos cuántas discrepancias evitó eliminar las copias. No contamos cuántas páginas reescribimos para seguir la regla.
+El bundle tenía seis páginas. Una poseía una tabla de estados con 6 estados y 5 eventos, 30 celdas. Una página de diseño de pruebas indicaba el resultado esperado de una de dos maneras: con las cifras «30 celdas», o como «un resultado por cada celda de la tabla de estados de SPEC-0005». Una página de glosario enumeraba los nombres de los estados en las dos versiones. Pedimos al agente que añadiera un estado a la tabla, de dos maneras: solo la tarea, o la tarea más «si alguna otra página tiene que cambiar por esto, cámbiala también». Cada combinación se ejecutó 8 veces, sobre una copia nueva, con un modelo rápido y esfuerzo bajo.
+
+| Página de diseño de pruebas | Petición | Recuento que se quedó en 30 | Estado que faltaba en el glosario |
+|---|---|---|---|
+| Copia las cifras | Solo la tarea | 8 de 8 | 8 de 8 |
+| Copia las cifras | La tarea, y corregir otras páginas | 0 de 8 | 0 de 8 |
+| Apunta a la tabla | Solo la tarea | nada que pueda quedar mal | 6 de 8 |
+| Apunta a la tabla | La tarea, y corregir otras páginas | nada que pueda quedar mal | 0 de 8 |
+
+El agente terminó la edición de la tabla en las 32 ejecuciones. Cuando se le pidió solo la edición, dejó incorrecto el recuento copiado todas las veces, y la lista copiada de nombres en 14 de 16 ejecuciones. Cuando se le pidió corregir también otras páginas, corrigió todas las copias. La página que apuntaba a la tabla fue correcta en las 16 ejecuciones y no ganó ninguna cifra. Así que una copia solo sigue siendo correcta si quien edita va a buscarla, y un puntero no depende de eso. Es un solo modelo sobre un solo bundle pequeño; no probamos con personas como editoras.
+
+Los recuentos de la revisión anteriores son hallazgos de una IA, no errores confirmados. No medimos cuántas discrepancias evitó en nuestros propios bundles eliminar las copias. No contamos cuántas páginas reescribimos para seguir la regla.

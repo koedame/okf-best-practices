@@ -1,7 +1,7 @@
 ---
 type: Concept
 title: OKF 0.3 is usable before 1.0, starts in one directory, and leaves plain Markdown behind if you stop
-description: The worries teams raise before adopting OKF, answered with what this guide has already counted, such as four breaking changes in two upgrades that needed no edit to pages carrying only type, title and description. Where we have not tried something, such as leaving OKF, the page says so.
+description: The worries teams raise before adopting OKF, answered with what this guide has already counted, such as four listed breaking changes in two upgrades that needed no edit to pages carrying only type, title and description. Where we have not tried something, such as leaving OKF, the page says so.
 tags: [adoption, costs, versions, evidence]
 x-okfbp-nav-title: "Concerns before adopting"
 x-okfbp-evidence: reasoned
@@ -16,7 +16,7 @@ This page is `reasoned`. Most answers rest on `measured` or `experienced` pages,
 
 | Concern | Short answer | Read more |
 |---|---|---|
-| Version 0.3 is not 1.0 | We keep about 3,000 files on it. Upgrades did break things; pages with three keys needed no edit | [Four breaking changes in two upgrades](../versions/four-breaking-changes-in-two-upgrades.md) |
+| Version 0.3 is not 1.0 | We keep about 3,000 files on it. Upgrades did break things; pages with three keys needed no edit | [Four listed breaking changes in two upgrades, and one unlisted](../versions/four-breaking-changes-in-two-upgrades.md) |
 | Can we start small? | Yes. One directory, any share of pages converted, still conformant | [Mixed bundles are valid](../adopt/mixed-bundles-are-valid.md) |
 | What if we stop? | The files stay Markdown. OKF added 3 to 5 lines per page, and a short function removes them. In a simulated exit, 99.8% of links still worked | [Frontmatter breaks exports](../adopt/frontmatter-breaks-exports.md) |
 | Do we need a product? | No. The specification is a public Apache-2.0 text and the checks are yours to write. Your own extension keys can tie you to your own tool | [Enforce with checks, not prose](../checks/enforce-with-checks-not-prose.md) |
@@ -28,7 +28,7 @@ For us it has been. Our bundles hold about 3,000 Markdown files, our checker cov
 
 The [OKF specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) asks for two things to conform: every `.md` file's frontmatter parses as a YAML mapping, and `index.md` and `log.md` follow their sections (OKF v0.3 §11). Everything else is your choice, so a version change can reach only what you chose to use ([What the specification leaves to you](what-the-spec-leaves-to-you.md)).
 
-The specification did break compatibility between minor versions. From v0.1 to v0.3 it made four breaking changes, two in each upgrade, which is allowed before 1.0 (OKF v0.3 §12). They fell on `generated`, `sources`, path fields and trust tiers. Our hand-written pages carry only `type`, `title` and `description`, and none of them needed an edit. Counted afterwards, about 830 of about 4,200 pages (20%) used something the v0.2 to v0.3 changes could reach, almost all in two bundles our traceability tool writes. One page named "v0.2" in its prose and needed a hand edit ([Version numbers in prose](../versions/version-mentions-in-prose.md)).
+The specification did break compatibility between minor versions. From v0.1 to v0.3 it lists four breaking changes, two in each upgrade, which is allowed before 1.0 (OKF v0.3 §12). We found one more that it does not list. The listed ones fell on `generated`, `sources`, path fields and trust tiers. Our hand-written pages carry only `type`, `title` and `description`, and none of them needed an edit. Counted afterwards, about 830 of about 4,200 pages (20%) used something the v0.2 to v0.3 changes could reach, almost all in two bundles our traceability tool writes. One page named "v0.2" in its prose and needed a hand edit ([Version numbers in prose](../versions/version-mentions-in-prose.md)).
 
 When a version change does reach your pages, the migration is an edit to text files. Three of the four changes are rewrites a script can make: rename a key, move a list from the body into frontmatter, and add a leading `/` to a path or rewrite it relative to its file. The fourth changes how a consumer reads `verified` and asks for no edit.
 

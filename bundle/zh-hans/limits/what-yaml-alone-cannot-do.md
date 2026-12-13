@@ -3,17 +3,17 @@ type: Concept
 title: 仅靠 frontmatter 做不到的事
 description: 有五个问题，我们试图只用 YAML frontmatter 解决，但没有正文或工具的配合就做不到：内容哈希、带类型的关系、被 YAML 读成另一种类型的值、解析开销，以及手写风格。每个问题都写明了我们试过什么、缺了什么、补上了什么。
 tags: [frontmatter, yaml, limits, tooling]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-yaml-alone-cannot-do.md
-x-okfbp-source-sha256: "6cfead39e22536eeb6bd088a95968ed578eac6bde89800015529a8e5198f8e81"
+x-okfbp-source-sha256: "eada9d7300aaf44a15160b6d1bdfe8775b376822c9e19487b71678746bc626e8"
 ---
 
 # 仅靠 frontmatter 做不到的事
 
 frontmatter 很适合记录关于页面的事实；但如果内容需要计算、需要检查，或者要让不认识你那些键的工具读到，放在 frontmatter 里就不合适了。我们有五次想只靠 YAML 解决问题，最后都不得不加一个工具，或者把信息同时写进正文。
 
-各条的证据强度不一：有的是实测 (`measured`)，有的是亲历 (`experienced`)，还有两条是设计决定。每一节都会注明属于哪一种。
+本页的证据等级是实测 (`measured`)：五个问题中的每一个，我们都测量过，确认仅靠 frontmatter 解决不了。我们补上的做法并不都经过测量：有些是亲历 (`experienced`)，还有两条是设计决定。每一节都会注明属于哪一种。
 
 ## 内容哈希：规范里没有对应的字段
 
@@ -34,7 +34,7 @@ x-acme-sha256:
 
 **缺了什么**。YAML 能存放哈希，却不能比较哈希。frontmatter 里没有任何东西能察觉文件变了。其他 OKF 工具把 `sources` 条目看作对外部资料的引用，并且忽略扩展键，这是规范允许的 (OKF v0.3 §4.1)。
 
-**我们补上了什么**。我们写了一个检查工具：读取扩展键，计算文件的哈希，两者不一致就让测试运行失败。后来发现另一个工具用自己的指纹在做同样的事，就把两者合并了 (参见[只保留一套指纹机制](../staleness/one-fingerprint-mechanism.md))。这个键仍然是扩展键。证据：设计决定，不是测量结果。
+**我们补上了什么**。我们写了一个检查工具：读取扩展键，计算文件的哈希，两者不一致就让测试运行失败。后来发现另一个工具用自己的指纹在做同样的事，就把两者合并了 (参见[只保留一套指纹机制](../staleness/one-fingerprint-mechanism.md))。这个键仍然是扩展键。证据：这个修补是设计决定。缺口本身在第二轮中测量过。我们建了一个测试 bundle，放入一个这种写法的设计页面，然后把它的配置文件改了一个字节。官方验证器在改动前后给出的输出相同，都没有任何发现。把 frontmatter 当作 YAML 读出来，得到的值也相同，于是保存的哈希已经和文件对不上，却没有任何东西指出来。把同一个页面改写成我们检查工具自己的格式交给它，改动前报告 0 条发现，改动后报告 1 条。
 
 ## 带类型的关系：frontmatter 能存，但没人读
 

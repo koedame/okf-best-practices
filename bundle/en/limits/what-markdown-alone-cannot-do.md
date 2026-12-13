@@ -59,7 +59,7 @@ acme-lint warning: design/order-states.md, table at line 12 has 3 unfilled cells
   draft/approve, draft/reject, review/submit
 ```
 
-Evidence: a design decision. The gap in Markdown was measured: we gave a table with an empty cell, a `-` and a `?` to three Markdown renderers. Two rendered all three as ordinary cells, with no warning, and kept the marker as an invisible HTML comment. The third, a CommonMark renderer with default settings, did not render the table as a table at all.
+Evidence: a design decision. The gap in Markdown was measured: we gave a table with an empty cell, a `-` and a `?` to three Markdown renderers. Two rendered all three as ordinary cells, with no warning, and kept the marker as an invisible HTML comment. The third, a CommonMark renderer with default settings, did not render the table as a table at all. In a second round we checked the added half with our linter, on four tables. It reported the marked table with its 3 empty cells by row and column. It said nothing about the same table without the marker, the marked table inside a code block, or a marked table with every cell filled.
 
 ## Dependencies guessed from paths in the body
 
@@ -76,6 +76,10 @@ Evidence: a design decision. The gap in Markdown was measured: we gave a table w
 **What was missing.** The three missed steps described under "A checklist cannot stop a change" had one root: no page said which machine holds a given piece of state and who reads it. Each page was right about its own service. The fact that crossed pages was written nowhere.
 
 **What we added.** One page that lists every place state is kept and who reads it, and a first checklist item that asks you to list the files a change will read or write before you start. The page sits behind the same configuration-hash check, so it cannot quietly fall behind. Evidence: this happened to us.
+
+## How we know, for the page as a whole
+
+The page stays `experienced`. Four of the six items have a measured part, listed in their sections. The checklist and the state that lived outside every page each happened once, and the checklist arrived together with its check, so there was never a period of the checklist alone to count. We cannot measure those two, and so we cannot measure the list as a whole.
 
 ## What these have in common
 

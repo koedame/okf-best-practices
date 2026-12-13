@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Límites del cuerpo en Markdown"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-markdown-alone-cannot-do.md
-x-okfbp-source-sha256: "579b678063b083d19c9d312626bbed282a94fbfaa839dbec0048051c93b2b4b0"
+x-okfbp-source-sha256: "62b7085c68009bfbd5e607ce4b77ddf0fbf710e05323aa0663e6d972a440c367"
 ---
 
 # Lo que el cuerpo en Markdown no pudo hacer por sí solo
@@ -61,7 +61,7 @@ acme-lint warning: design/order-states.md, table at line 12 has 3 unfilled cells
   draft/approve, draft/reject, review/submit
 ```
 
-Evidencia: una decisión de diseño. La carencia de Markdown se midió: dimos una tabla con una celda vacía, un `-` y un `?` a tres renderizadores de Markdown. Dos mostraron las tres como celdas ordinarias, sin ninguna advertencia, y conservaron la marca como un comentario HTML invisible. El tercero, un renderizador de CommonMark con la configuración predeterminada, ni siquiera mostró la tabla como tabla.
+Evidencia: una decisión de diseño. La carencia de Markdown se midió: dimos una tabla con una celda vacía, un `-` y un `?` a tres renderizadores de Markdown. Dos mostraron las tres como celdas ordinarias, sin ninguna advertencia, y conservaron la marca como un comentario HTML invisible. El tercero, un renderizador de CommonMark con la configuración predeterminada, ni siquiera mostró la tabla como tabla. En una segunda ronda comprobamos con nuestro linter la mitad que añadimos, sobre cuatro tablas. Informó de la tabla marcada con sus 3 celdas vacías, por fila y columna. No dijo nada de la misma tabla sin la marca, de la tabla marcada dentro de un bloque de código ni de una tabla marcada con todas las celdas llenas.
 
 ## Dependencias deducidas de las rutas del cuerpo
 
@@ -78,6 +78,10 @@ Evidencia: una decisión de diseño. La carencia de Markdown se midió: dimos un
 **Qué faltaba.** Los tres pasos omitidos descritos en «Una lista de verificación no puede detener un cambio» tenían una sola raíz: ninguna página decía qué máquina guarda un determinado estado ni quién lo lee. Cada página acertaba sobre su propio servicio, pero el hecho que abarcaba varias páginas no estaba escrito en ningún sitio.
 
 **Qué añadimos.** Una página que enumera todos los lugares donde se guarda estado y quién lo lee, y un primer punto de la lista de verificación que pide enumerar los archivos que un cambio va a leer o escribir antes de empezar. La página está sujeta a la misma comprobación del hash de configuración, así que no puede quedar desactualizada sin que nadie lo note. Evidencia: nos ocurrió.
+
+## Cómo lo sabemos, para la página en conjunto
+
+La página sigue en `experienced`. Cuatro de los seis casos tienen una parte medida, indicada en su sección. La lista de verificación y el estado que quedaba fuera de toda página ocurrieron una sola vez cada uno, y la lista de verificación llegó junto con su comprobación, así que nunca hubo un periodo con la lista sola que se pudiera contar. Esos dos no los podemos medir, y por eso tampoco podemos medir la lista en conjunto.
 
 ## Qué tienen en común
 
