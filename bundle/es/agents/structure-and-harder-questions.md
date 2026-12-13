@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Estructura y preguntas más difíciles"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/structure-and-harder-questions.md
-x-okfbp-source-sha256: "bcaa21f239ce34f16b5b89702de1a81c5b25c260f4cc5a4814228c2bd5ebea5a"
+x-okfbp-source-sha256: "ccb9ec2123706be9dde5e895c5d1ab836e608ef9120186ea363e864747ed7b7d"
 ---
 
 # Las preguntas que necesitan varias páginas, una lista o admitir que falta la respuesta tampoco hicieron que la forma OKF aumentara la exactitud
@@ -85,7 +85,7 @@ Son medias de tres ejecuciones. Las llamadas y los tokens sin lecturas de caché
 
 **Las listas salieron igual de bien con la búsqueda que con un índice.** Nuestras listas se definían por una palabra en un encabezado o en el texto, y la búsqueda llega a eso. Tras la corrección, los únicos fallos fueron dos en la condición 0, en los que el agente omitió páginas, y ninguno en 48 respuestas con la forma OKF. Dos fallos en 24 son demasiado pocos para decir que la estructura ayudó. Una lista definida por el significado, como «todo lo que trata de la incorporación de personas nuevas», necesitaría más las descripciones del índice. No hicimos ninguna pregunta así.
 
-**Las preguntas sin respuesta se quedaron casi siempre sin responder.** En 21 a 24 de las 24 respuestas por condición, el agente dijo que los documentos no lo dicen, sin ninguna pista en las instrucciones. Una búsqueda que encuentra una página relacionada pero no el valor es una buena base para decirlo. La forma OKF no añadió nada a esto. Todos los fallos con la forma OKF, 3 en la condición 1 y 1 en la condición 2, vinieron de una misma pregunta. El agente dijo que el nombre no estaba documentado, luego ofreció una suposición y la presentó como suposición. Según nuestra regla, una suposición ofrecida como respuesta es incorrecta. Una segunda calificación dio un veredicto distinto en una de las 72 respuestas D, así que los recuentos de D deben tomarse con un margen de más o menos uno.
+**Las preguntas sin respuesta se quedaron casi siempre sin responder.** En 21 a 24 de las 24 respuestas por condición, el agente dijo que los documentos no lo dicen, sin ninguna pista en las instrucciones. Una búsqueda que encuentra una página relacionada pero no el valor es una buena base para decirlo. La forma OKF no añadió nada a esto. Todos los fallos con la forma OKF, 3 en la condición 1 y 1 en la condición 2, vinieron de una misma pregunta. El agente dijo que el nombre no estaba documentado, luego ofreció una suposición y la presentó como suposición. Según nuestra regla, una suposición ofrecida como respuesta es incorrecta. Una prueba posterior, con las incógnitas marcadas en los documentos, está en [Los agentes no rellenaron las incógnitas con suposiciones, así que conviene elegir dónde registrarlas pensando en el formato](where-to-record-unknowns.md). Una segunda calificación dio un veredicto distinto en una de las 72 respuestas D, así que los recuentos de D deben tomarse con un margen de más o menos uno.
 
 **Nadie abrió el índice si no se le pedía.** En una comprobación aparte de cuatro tandas más por condición, el agente nunca abrió `index.md` en la condición 1 y siempre lo abrió en la condición 2. Con la condición 2 las respuestas no cambiaron.
 

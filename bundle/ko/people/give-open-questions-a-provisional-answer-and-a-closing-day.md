@@ -7,7 +7,7 @@ x-okfbp-nav-title: "미해결 질문의 잠정 답변"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/give-open-questions-a-provisional-answer-and-a-closing-day.md
-x-okfbp-source-sha256: "542d1467940196a1bef3aa37ae1ff23636af518ee3638fbac72578b9063173cc"
+x-okfbp-source-sha256: "c26a3791c4a3bd0556f982b2edc0a199907fc4d9f8a5413ad683ee4d60e3da7d"
 ---
 
 # 미해결 질문에는 잠정 답변과 마감일, 담당자를 두세요
@@ -74,4 +74,4 @@ warn  decision-unheard  design/queue.md
 
 페이지가 아직 읽지 않은 결정에 대한 경고는 조금 더 오래 돌고 있습니다. 세어 보았을 때, 질문이 있는 번들 여섯 개 모두에서 보고할 것이 없었습니다. 결정된 질문이 가리키는 페이지는 모두 그 질문을 읽었다고 기록해 두었습니다. 그 전에 경고가 얼마나 오래 열려 있었는지는 세지 않았습니다.
 
-결정이 한 사람 앞에 쌓이는 문제는 [사람의 판단은 검토가 아니라 미해결 질문에 대한 결정으로 들어왔습니다](judgment-entered-through-decisions.md)를, OKF에서 날짜가 가지는 한계는 [마감과 마일스톤을 담을 필드가 없어서, 한 프로젝트는 메모에 적었습니다](../limits/deadlines-have-no-field.md)를 참고하세요.
+결정이 한 사람 앞에 쌓이는 문제는 [사람의 판단은 검토가 아니라 미해결 질문에 대한 결정으로 들어왔습니다](judgment-entered-through-decisions.md)를, OKF에서 날짜가 가지는 한계는 [마감과 마일스톤을 담을 필드가 없어서, 한 프로젝트는 메모에 적었습니다](../limits/deadlines-have-no-field.md)를 참고하세요. OKF의 독자와 유효성 검사 도구가 번들 안팎의 어느 곳을 볼 수 있는지는 [에이전트는 알 수 없는 사실을 추측으로 채우지 않았으므로, 기록할 곳은 형식을 기준으로 고르세요](../agents/where-to-record-unknowns.md)에서 다룹니다.

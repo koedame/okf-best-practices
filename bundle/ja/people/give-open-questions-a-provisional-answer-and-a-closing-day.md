@@ -7,7 +7,7 @@ x-okfbp-nav-title: "未決事項の暫定の答え"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/give-open-questions-a-provisional-answer-and-a-closing-day.md
-x-okfbp-source-sha256: "542d1467940196a1bef3aa37ae1ff23636af518ee3638fbac72578b9063173cc"
+x-okfbp-source-sha256: "c26a3791c4a3bd0556f982b2edc0a199907fc4d9f8a5413ad683ee4d60e3da7d"
 ---
 
 # 未決事項には、暫定の答えと、期日と、閉じる担当者を持たせる
@@ -74,4 +74,4 @@ warn  decision-unheard  design/queue.md
 
 決定を読んでいないページへの警告は、もう少し前から動いています。数えてみたところ、問いを持つ 6 つのバンドルのどれでも、知らせることはありませんでした。決まった問いが指すページは、どれも読んだ記録を残していました。それまでに警告がどれだけのあいだ出ていたかは、数えていません。
 
-決定が 1 人のところに溜まる様子は[人の判断は、レビューではなく未決事項の決定として入った](judgment-entered-through-decisions.md)を、OKF で日付を書ける範囲の限界は[期限とマイルストーンを書くフィールドがなかったので、あるプロジェクトはメモに書いた](../limits/deadlines-have-no-field.md)を参照してください。
+決定が 1 人のところに溜まる様子は[人の判断は、レビューではなく未決事項の決定として入った](judgment-entered-through-decisions.md)を、OKF で日付を書ける範囲の限界は[期限とマイルストーンを書くフィールドがなかったので、あるプロジェクトはメモに書いた](../limits/deadlines-have-no-field.md)を参照してください。バンドルの中と外のどの場所が OKF の読み手とバリデーターから見えるかは、[エージェントは不明な事実を推測で埋めなかったので、記録の置き場所は形式の都合で選ぶ](../agents/where-to-record-unknowns.md)で扱っています。
