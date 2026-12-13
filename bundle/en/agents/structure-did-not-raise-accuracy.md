@@ -62,7 +62,7 @@ This result is narrower than "OKF does not help agents". What it covers:
 - **Questions search could reach.** Each question asked for one fact, and a distinctive word in it could find the answer with grep. Questions where structure might matter more, such as "what kinds of documents exist?" or questions that need several pages, were not tested in this run. We tested them later and found the same: see [Questions that need several pages, a list, or an admission did not make the OKF shape raise accuracy either](structure-and-harder-questions.md). See also [OKF and search](../compare/okf-and-search.md).
 - **One run, one model, 24 questions.** A difference of one or two questions would be within noise. The result was a difference of zero, so the conclusion against our threshold does not depend on noise, but a smaller effect could exist.
 - **One team, one documentation set.** Pages written for a different audience, or a much larger set, may behave differently.
-- **No retrieval system.** We did not compare against retrieval over embeddings. See [OKF and RAG](../compare/okf-and-rag.md).
+- **No retrieval system.** We did not compare against retrieval over embeddings in this test. [OKF and RAG](../compare/okf-and-rag.md) did, with other questions.
 
 ## How we know
 

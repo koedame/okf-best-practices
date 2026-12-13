@@ -7,7 +7,7 @@ x-okfbp-nav-title: "何时不必用 OKF"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/when-not-to-use-okf.md
-x-okfbp-source-sha256: "7243eedb0d48ac8516ac04474f42a24c346e58f58ed74b7872571d75b495de11"
+x-okfbp-source-sha256: "0e320af5d01e7760313630fdd18d276e2b1de40b3ec7c2b2a7b96514c9ee3538"
 ---
 
 # 搜索已经够用、页面很少或没人读 index 时，你可能不需要 OKF
@@ -20,7 +20,7 @@ OKF 让文档有了类型和 index，代价是每个页面在 index 中占一行
 
 在我们的测试中，LLM 智能体分别依据普通文档和 OKF 形态的文档回答 24 个问题，结果相差无几：两种条件下都答对了 24 题中的 23 题，OKF 形态用的词元还略多一些。这些问题每个只问一个事实，用一个有辨识度的词 grep 就能找到。见[结构没有提高准确率](../agents/structure-did-not-raise-accuracy.md)和 [OKF 与搜索](../compare/okf-and-search.md)。
 
-由此可以推出：如果读者问的大多是 grep、站内搜索或基于嵌入的检索已经能回答的问题，那么加上类型和 index 也不会让回答更正确。检索和 OKF 作用于不同的层，可以同时使用。这项比较我们只测量过很窄的一部分，即 index 与关键词检索的对比，没有测量基于嵌入的检索。见 [OKF 与 RAG](../compare/okf-and-rag.md)。
+由此可以推出：如果读者问的大多是 grep、站内搜索或基于嵌入的检索已经能回答的问题，那么加上类型和 index 也不会让回答更正确。检索和 OKF 作用于不同的层，可以同时使用。我们测量了这项比较中很窄的一部分，即在一个小型 bundle 上比较 index 与关键词检索、嵌入检索：各方式都找到了单个事实，只有读 index 准确回答了列表类问题。见 [OKF 与 RAG](../compare/okf-and-rag.md)。
 
 ## 你的页面很少
 
