@@ -4,17 +4,17 @@ title: Una LLM Wiki arranca con un solo prompt, y OKF fija su forma para que otr
 description: LLM Wiki es un patrón en el que un LLM escribe y mantiene una wiki en Markdown a partir de las fuentes que reúne una persona, y no necesita reglas para empezar. OKF convierte ese patrón en un formato con un tipo obligatorio, formas fijas para el índice y el registro de cambios y campos opcionales de procedencia, lo que compensa cuando herramientas, otras personas u otros bundles tienen que leer los mismos archivos.
 tags: [llm-wiki, agents, index, log, comparison]
 x-okfbp-nav-title: "OKF y el patrón LLM Wiki"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-the-llm-wiki-pattern.md
-x-okfbp-source-sha256: "1902500454ac80e830d8026e0bf388b9f1019674a8b0a91d4e43f6adfd02b82e"
+x-okfbp-source-sha256: "a6ba32ab7dd6ef53878aed974ce5486674fdb148f92d220976c509628115bc57"
 ---
 
 # Una LLM Wiki arranca con un solo prompt, y OKF fija su forma para que otras herramientas puedan contar con ella
 
 LLM Wiki es una manera de trabajar: una persona reúne fuentes, y un LLM escribe y mantiene al día una wiki de páginas Markdown sobre ellas. OKF es un formato de archivo para ese mismo tipo de colección. La [publicación que anunció OKF](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing) lo describe como «an open specification that formalizes the LLM-wiki pattern into a portable, interoperable format.» (una especificación abierta que convierte el patrón LLM Wiki en un formato portable e interoperable).
 
-**Nivel de evidencia: `reasoned`.** No hemos puesto en práctica el patrón LLM Wiki tal cual, con una capa de fuentes en bruto y una wiki que solo mantiene un LLM. Comparamos lo que dice su descripción con lo que ocurrió en nuestros propios bundles de OKF, donde escriben tanto personas como agentes LLM. Las cifras proceden de otras páginas de esta guía, todas enlazadas.
+**Nivel de evidencia: `measured` para el título, a pequeña escala.** Dimos a un agente LLM cuatro documentos fuente breves y el texto del patrón, ocho veces, la mitad de ellas con la especificación de OKF añadida, y comprobamos los resultados con una herramienta escrita antes de las ejecuciones. El resto de la página compara lo que dice el patrón con lo que ocurrió en nuestros propios bundles de OKF, donde escriben tanto personas como agentes LLM; esas cifras proceden de otras páginas de esta guía, todas enlazadas.
 
 ## Qué es el patrón LLM Wiki
 
@@ -67,9 +67,29 @@ OKF conserva las partes que el patrón ya tiene: páginas Markdown, un `index.md
 | Ingesta, consulta y lint | No se definen. La especificación describe archivos, no operaciones, y no prescribe almacenamiento, servicio ni infraestructura de consulta (§1). |
 | «The LLM owns this layer entirely» | Se puede registrar. `generated.by` nombra al agente, y la comprobación de una persona se registra como un evento de `verified` con un actor `human:` (§5.2, §7). |
 
+## Qué medimos: las mismas fuentes, con OKF y sin OKF
+
+Escribimos cuatro documentos fuente breves sobre un huerto comunitario ficticio: dos actas de reunión, una medición y una página con dos presupuestos de proveedores, unas 500 palabras en total, en las que una decisión posterior sustituye a un plan anterior. Un agente LLM recibió el texto del patrón y las cuatro fuentes, y construyó la wiki en una carpeta vacía, cuatro veces. Otras cuatro veces recibió además la especificación de OKF v0.3, con la indicación de producir un bundle de OKF. Antes de las ejecuciones escribimos una pequeña herramienta lectora que solo conoce las reglas de OKF: sigue las líneas de índice con la forma `* [Title](url) - description`, lee los encabezados de registro `## YYYY-MM-DD` y busca un `type` en cada página. También ejecutamos el validador oficial.
+
+| | Solo el patrón (4 ejecuciones) | El patrón y OKF (4 ejecuciones) |
+|---|---|---|
+| Construyó una wiki de 15 a 21 páginas, con un índice y un registro de cambios | 4 | 4 |
+| Todas las páginas accesibles a través de líneas de índice de OKF | 0 | 4 |
+| Todas las páginas accesibles a través de cualquier enlace de un índice | 4 | 4 |
+| Todos los encabezados del registro de cambios son una fecha `YYYY-MM-DD` sin más | 0 | 4 |
+| Un `type` no vacío en cada página | 3 | 3 |
+| Ningún error del validador oficial | 0 | 3 |
+
+- **Un solo prompt bastó para empezar.** Todas las ejecuciones sin OKF produjeron una wiki que funcionaba, con un archivo de esquema, un índice, un registro de cambios y enlaces entre páginas.
+- **Las ejecuciones con solo el patrón coincidieron entre sí, pero no con una regla escrita.** Las cuatro escribieron las líneas de índice como `- [Title](url): description` y los encabezados del registro como `## [YYYY-MM-DD] ingest | title`, ambos copiados de los ejemplos del patrón. La estructura de carpetas fue distinta en cada ejecución. Una herramienta escrita para OKF no pudo seguir sus índices ni leer las fechas de sus registros.
+- **Las ejecuciones con OKF siguieron las formas de la especificación en las cuatro ocasiones.** Tres pasaron el validador sin errores. En la cuarta, el frontmatter de una página no se pudo analizar porque un valor contenía dos puntos seguidos de un espacio. Sigue haciendo falta un checker.
+- **El agente añadió `type` sin que se le pidiera.** En las ejecuciones con solo el patrón, 76 de 77 páginas tenían una clave `type`, aunque el patrón solo menciona el frontmatter como una opción.
+
+Fue una prueba pequeña: cuatro fuentes breves, un solo modelo, cuatro ejecuciones por condición y una herramienta lectora que da por hechas las formas de OKF. Una herramienta escrita para los ejemplos del propio patrón también habría leído las ejecuciones con solo el patrón. Lo que muestra la prueba es que la especificación, una vez dada, fijó las formas de las que depende una herramienta escrita de antemano.
+
 ## Qué dice nuestra experiencia con OKF sobre lo que afirma el patrón
 
-No hemos puesto en práctica el patrón, así que nada de esto lo pone a prueba directamente. Es lo que ocurrió cuando mantuvimos las mismas piezas, un índice, un registro de cambios, LLM que escriben y comprobaciones, en bundles de OKF.
+La prueba anterior fue breve y se hizo una sola vez por wiki, sin ingestas posteriores. Lo que sigue es lo que ocurrió cuando mantuvimos las mismas piezas, un índice, un registro de cambios, LLM que escriben y comprobaciones, en bundles de OKF.
 
 **Un índice que se actualiza en cada cambio: se mantuvo cuando una comprobación lo exigía, y se quedó atrás en las escrituras en bloque.** El gist pide al LLM que actualice el índice en cada ingesta. Con una comprobación que imprime la línea de índice que falta, 95 de 97 páginas añadidas a mano (el 98 %) quedaron enlazadas desde un índice en el mismo commit. Véase [todo concepto accesible desde un índice](../index-and-log/every-concept-reachable-from-an-index.md). Las escrituras en bloque fueron otra cosa. En un bundle nuevo entraron 84 documentos en 13 minutos sin que se reconstruyeran los índices; una comprobación en la rama principal falló, y la reconstrucción tocó 83 documentos. En otro bundle, los índices se quedaron atrás dos veces y se pusieron al día en commits de 10 y 42 documentos. Véase [empezar un bundle desde cero](../start/starting-from-nothing.md) y [la creación en bloque](../scale/bulk-creation.md). Una ingesta que toca de 10 a 15 páginas es una pequeña escritura en bloque, así que nosotros reconstruiríamos el índice con una herramienta después de cada una en lugar de fiarnos solo de la instrucción. Esto último es una inferencia nuestra.
 
@@ -100,4 +120,4 @@ Estos pasos se deducen de la especificación y de nuestras propias migraciones. 
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`. La LLM Wiki se describe a partir del gist, OKF a partir de la especificación (OKF v0.3), y la relación entre ambos a partir de la publicación que anunció OKF; la especificación en sí no menciona la LLM Wiki. No hemos puesto en práctica el patrón tal como está escrito ni hemos comparado los dos sobre las mismas fuentes. La sección de experiencia reutiliza recuentos de las páginas enlazadas, tomados en bundles donde escriben tanto personas como agentes. Con una wiki que solo mantiene un LLM, los resultados pueden ser distintos.
+Nivel de evidencia: `measured` para el título, a pequeña escala. Pusimos en práctica el patrón con cuatro fuentes escritas por nosotros, cuatro veces solo con su texto y cuatro veces con la especificación de OKF añadida, y puntuamos los resultados con una herramienta y con el validador oficial, con los criterios de aprobado fijados antes de las ejecuciones. Esa prueba se describe más arriba con sus límites. La LLM Wiki se describe a partir del gist, OKF a partir de la especificación (OKF v0.3), y la relación entre ambos a partir de la publicación que anunció OKF; la especificación en sí no menciona la LLM Wiki. La sección de experiencia reutiliza recuentos de las páginas enlazadas, tomados en bundles donde escriben tanto personas como agentes. No hemos llevado durante muchas ingestas una wiki que solo mantenga un LLM, y con una así los resultados pueden ser distintos.

@@ -1,19 +1,19 @@
 ---
 type: Comparison
 title: OKF y RAG funcionan en capas distintas
-description: RAG encuentra los pasajes que responden a una pregunta; OKF registra lo que existe, con una forma fija y comprobable. No son competidores, y un bundle de OKF puede ser la entrada de RAG. En una prueba pequeña, tanto la recuperación por palabras clave como un índice respondieron a datos sueltos, y solo el índice respondió a las preguntas de listas. No hemos probado la búsqueda por embeddings.
+description: RAG encuentra los pasajes que responden a una pregunta; OKF registra lo que existe, con una forma fija y comprobable. No son competidores, y un bundle de OKF puede ser la entrada de RAG. En una prueba pequeña, tanto la recuperación por palabras clave (BM25 y TF-IDF) como un índice encontraron los datos sueltos, y solo el índice respondió a las preguntas de listas. No hemos probado la búsqueda por embeddings.
 tags: [rag, retrieval, agents, comparison]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-rag.md
-x-okfbp-source-sha256: "fce60fba40903693cfa95eb4662cf9610a859ccfe4852df4f4ba7672cfb0102b"
+x-okfbp-source-sha256: "67173cd2b447a06fb1fe6c2511d9eefed643a3e09d1d51edf0dfa2c63ec849eb"
 ---
 
 # OKF y RAG funcionan en capas distintas
 
 La generación aumentada por recuperación (RAG) sirve para encontrar texto; OKF, para guardarlo con una forma conocida. Cualquiera de las dos se puede usar sola, y un bundle de OKF se puede dar como entrada a un flujo de RAG.
 
-**Solo hemos medido una parte acotada de esta comparación:** leer un índice frente a la recuperación por palabras clave, en un bundle de unas 110 páginas, con 15 preguntas. No hemos probado la búsqueda por embeddings. Esa medición se describe más abajo con sus límites; el resto de la página está razonado a partir de la especificación y de lo que se sabe en general sobre cómo funciona RAG.
+**Solo hemos medido una parte acotada de esta comparación:** leer un índice frente a dos tipos de recuperación por palabras clave, en un bundle de unas 110 páginas, con 15 preguntas. No hemos probado la búsqueda por embeddings. Esa medición se describe más abajo con sus límites; el resto de la página está razonado a partir de la especificación y de lo que se sabe en general sobre cómo funciona RAG.
 
 ## En qué es buena RAG
 
@@ -81,6 +81,21 @@ Hicimos cinco ejecuciones por condición, y en cada una se respondían las 15 pr
 - **El frontmatter en los pasajes volvió al agente prudente, no exhaustivo.** Cuando cada pasaje mostraba también el `type` y el nivel de evidencia de su página (con los pasajes de todas las preguntas en un solo archivo), el agente dejó de enumerar las páginas cuyo tipo no podía ver. Las respuestas de listas bajaron de 15 de 15 a 11 de 15, y todas las páginas que sí enumeró eran correctas.
 - **Los temas ausentes se resolvieron bien en todos los casos.** Con pasajes cercanos pero ajenos al tema, el agente respondió «no se trata» para los tres temas ausentes en todas las ejecuciones.
 
+## Un segundo método de recuperación por palabras clave, puntuado sin un LLM
+
+Más tarde pasamos las mismas 15 preguntas por un segundo método de palabras clave, TF-IDF con similitud del coseno, sobre los mismos pasajes. Los dos métodos se puntuaron por script, sin ningún LLM: si los pasajes contenían la respuesta y cuántas de las páginas esperadas incluían.
+
+| | BM25 | TF-IDF |
+|---|---|---|
+| Preguntas de datos con la respuesta entre los 5 primeros (9 preguntas) | 8 | 8 |
+| Preguntas de datos con la respuesta entre los 20 primeros | 9 | 9 |
+| Páginas esperadas de las preguntas de listas entre los 10 primeros (11 páginas) | 1 | 0 |
+| Páginas esperadas de las preguntas de listas entre los 20 primeros | 3 | 2 |
+
+- **Las listas fallaron igual con los dos.** Ninguno de los dos métodos devolvió entre sus 20 primeros un pasaje que contuviera una lista completa, como el `index.md` de la sección.
+- **Los dos devolvieron siempre algo.** Para los tres temas que la guía no trata, cada uno devolvió un conjunto completo de pasajes.
+- **Un umbral de puntuación funcionó con un método y no con el otro.** Con BM25, la mejor puntuación de cada tema ausente fue más baja que la mejor puntuación de todas las preguntas con respuesta, así que un umbral habría señalado los tres. Con TF-IDF las puntuaciones se solaparon y ningún umbral las separaba. Tres temas ausentes son demasiado pocos para fiarse de ninguno de los dos resultados.
+
 ## Lo que aún no hemos medido
 
 - La búsqueda por embeddings, y un índice combinado con búsqueda, con las mismas preguntas.
@@ -92,4 +107,4 @@ Para ser justo, el siguiente experimento mantendría las preguntas de listas y d
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`. La afirmación principal de esta página, que OKF y RAG funcionan en capas distintas, es una afirmación sobre el diseño y no se puede medir. Medimos una parte de la comparación: un bundle de unas 110 páginas, 15 preguntas escritas por una persona, un LLM, cinco ejecuciones por condición más seis ejecuciones de las preguntas de listas solas, puntuadas por un script. Un patrón de puntuación de una pregunta de «otras palabras» era demasiado estrecho al principio; lo ampliamos después de leer las respuestas, y todas las respuestas que había rechazado eran correctas. Seis ejecuciones aisladas son demasiado pocas para dar una tasa, así que describimos lo que ocurrió en lugar de dar un porcentaje. Las cifras pueden ser distintas con otro bundle, otro modelo o la búsqueda por embeddings.
+Nivel de evidencia: `reasoned`. La afirmación principal de esta página, que OKF y RAG funcionan en capas distintas, es una afirmación sobre el diseño y no se puede medir. Medimos una parte de la comparación: un bundle de unas 110 páginas, 15 preguntas escritas por una persona, un LLM, cinco ejecuciones por condición más seis ejecuciones de las preguntas de listas solas, puntuadas por un script. Un patrón de puntuación de una pregunta de «otras palabras» era demasiado estrecho al principio; lo ampliamos después de leer las respuestas, y todas las respuestas que había rechazado eran correctas. Seis ejecuciones aisladas son demasiado pocas para dar una tasa, así que describimos lo que ocurrió en lugar de dar un porcentaje. La comparación con TF-IDF usó las mismas preguntas y los mismos pasajes, sin ningún LLM; no pudimos probar la búsqueda por embeddings porque no teníamos a mano ningún modelo de embeddings local, y no usamos ningún servicio de pago. Las cifras pueden ser distintas con otro bundle, otro modelo o la búsqueda por embeddings.

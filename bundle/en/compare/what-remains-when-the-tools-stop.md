@@ -1,20 +1,20 @@
 ---
 type: Comparison
-title: Take the tools away and an OKF bundle still reads; a structured-data source needs its renderer
-description: Remove the checker, the generator, the viewer and git one after another, and an OKF bundle stays a folder of readable Markdown, while a structured-data source and a wiki lose more at each step. The same tools are what keep the bundle consistent, so without them its checks stop and its pages go stale unnoticed.
+title: Take the tools away and an OKF bundle still reads; structured data needs its renderer for people, not for agents
+description: Remove the checker, the generator, the viewer and git one after another, and an OKF bundle stays a folder of readable Markdown, while a wiki and a structured-data source lose more at each step for a person. In a small test an LLM agent read raw YAML records as well as the bundle. The same tools keep the bundle consistent, so without them its checks stop and its pages go stale unnoticed.
 tags: [tooling, durability, structured-data, wiki, comparison]
 x-okfbp-nav-title: "When the tools stop"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 ---
 
-# Take the tools away and an OKF bundle still reads; a structured-data source needs its renderer
+# Take the tools away and an OKF bundle still reads; structured data needs its renderer for people, not for agents
 
 Every documentation method depends on tools: a checker, a generator, a viewer, a place to host the files. Tools get abandoned, break after an upgrade or lose their maintainer. For notes that last a year this hardly matters. For the evidence behind a paper, or the specification of a system that will run for ten years, it is a reason to choose.
 
 This page removes the tools one at a time and asks what is left of three ways to keep documents: an OKF bundle, structured data alone, and a wiki. It also says what disappears with the tools, because the same tools are what keep a bundle consistent.
 
-**This page is `reasoned`.** We have not run documents as structured data alone, and we have not exported a wiki from every product. The argument comes from what the [OKF specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) defines and from how our own bundles are built. One small check on this guide's own files is near the end.
+**This page is `reasoned`.** We have not run documents as structured data alone, and we have not exported a wiki from every product. The argument comes from what the [OKF specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) defines and from how our own bundles are built. One small test with an agent reader, and one check on this guide's own files, are near the end. The test changed the title: without a renderer, structured data was no harder for an agent to read.
 
 ## The three ways, as we use the words
 
@@ -64,6 +64,19 @@ An OKF bundle takes the opposite order. The readable form is the file itself, an
 
 The two are not exclusive. A bundle can sit beside a data store, and a data store can render into a bundle. If you keep both, decide which is the source and generate the other, as for [a wiki](okf-and-a-wiki.md).
 
+## What we measured: an agent reading without a renderer
+
+We wrote one small specification, for a fictional tool-lending booking system: 8 requirements, 10 tests and 4 decisions, with references between them. A script wrote it in two forms from the same content. One was an OKF bundle with a page per item and links between pages. The other was three YAML files of records with ID references, and no renderer and no rendered output.
+
+An LLM agent answered 9 questions about it, four runs on each form, with a file reader and `grep` only. The questions included a lookup, the tests for a requirement, requirements with no test, which decision replaced another, failing tests, a two-step question (failing tests for requirements that a decision affects) and one topic the specification does not cover. A script scored each answer as an exact set of IDs.
+
+| Form | Correct answers | Tool calls per run |
+|---|---|---|
+| OKF bundle | 36 of 36 | 4.0 |
+| YAML records | 36 of 36 | 4.0 |
+
+Both forms scored the same, at the same cost. For an agent, the renderer was not needed to read the records, follow their references or find what was missing. Before the runs we wrote down that an equal score would mean the claim does not hold for agents, so this page now limits that half of the title to people. We did not test human readers, and the specification was small, about 550 words as YAML. With thousands of records or deeper chains of references the result may differ.
+
 ## When to pick which
 
 - **Pick a bundle** when documents must stay readable for years without anyone maintaining a toolchain, when the evidence behind a paper must stay open to a reader who has only the files, or when the content is mostly prose and decisions. See [use OKF for a paper or a survey](../start/use-okf-for-a-paper-or-a-survey.md).
@@ -73,7 +86,7 @@ The two are not exclusive. A bundle can sit beside a data store, and a data stor
 
 ## How we know
 
-Reasoned. The comparison follows from what the specification defines (a bundle is a directory of Markdown; consumers must accept broken links) and from how our own bundles are built. We have not stored documents as structured data alone, so what we say about it is an argument, and so is the claim about the rendered-output reply. The post is cited as a position, summarized in our words.
+Reasoned. The comparison follows from what the specification defines (a bundle is a directory of Markdown; consumers must accept broken links) and from how our own bundles are built. We have not stored documents as structured data alone, so what we say about it for people is an argument, and so is the claim about the rendered-output reply. For agents we ran one test, described above: one small specification written by us, one model, four runs per form, scored by script. It showed no difference, which is why the title no longer says that structured data needs its renderer for every reader. The post is cited as a position, summarized in our words.
 
 One small check supports the first row. In this guide's own English bundle, with only `grep` and a pager, no tool of ours is needed to list the comparison pages:
 
