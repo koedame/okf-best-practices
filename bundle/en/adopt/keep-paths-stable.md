@@ -43,7 +43,7 @@ The body did not change. Every existing link, script path and quoted number kept
 
 ## What it cost, and when not to do this
 
-- **Old names stay.** Names that predate OKF keep their prefixes and inconsistencies. The directory hierarchy stays the one you had, not the one you would design today.
+- **Old names stay.** Names that predate OKF keep their prefixes and inconsistencies. The directory hierarchy stays the one you had, not the one you would design today. Adding a naming convention at the same time, such as a [`.okf.md` suffix](okf-md-suffix.md), renames every concept and costs as much as a move.
 - **Moving later costs more per page.** If you move a concept afterwards, the specification asks you to leave a short concept at the old path with `status: deprecated` and `superseded_by` pointing to the new one (OKF v0.3 §5.4). That is one stub per moved page, kept indefinitely.
 
 Restructure during migration only if you have few incoming references and can find all of them, or if you are restructuring anyway for another reason. Then do it as a separate change from the frontmatter, so a reviewer can see which commits move files and which add metadata, and leave deprecated stubs at the old paths. How to write `superseded_by` so tools can follow it is on [superseded_by needs bundle paths](../links/superseded-by-needs-bundle-paths.md).
