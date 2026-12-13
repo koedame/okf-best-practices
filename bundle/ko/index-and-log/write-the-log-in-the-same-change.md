@@ -7,7 +7,7 @@ x-okfbp-nav-title: "같은 변경에 로그 쓰기"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/write-the-log-in-the-same-change.md
-x-okfbp-source-sha256: "2ac112926d650e8370c617d22d7753342beaf4a4ae7abe06b241d3d57bb51d23"
+x-okfbp-source-sha256: "4bf9db53a3782db6bb9d4be1c1875daaef0187ef3b07be06a1042fdd21ae36f3"
 ---
 
 # 구조를 바꾸는 변경에서 로그 줄을 함께 쓰세요
@@ -95,6 +95,8 @@ design/log.md: headings must be YYYY-MM-DD dates, newest first (OKF v0.3 §9)
 구조 변경마다 한 줄씩 써야 하고, 기계적인 변경이 많을수록 비용이 커집니다. 실제 로그에서는 항목의 약 4분의 1이 내용 변화 없이 핑거프린트만 갱신했다는 기록이었습니다. [로그의 약 4분의 1은 바뀐 것이 없다는 기록이었습니다](log-noise.md)를 참고하세요.
 
 번들의 모든 독자가 버전 관리 이력을 갖고 있고 실제로 읽는다면 로그는 없어도 될 수 있습니다. 하지만 명세는 번들을 tar나 zip 아카이브로, 또는 더 큰 리포지토리의 하위 디렉터리로 옮기는 것도 허용합니다(OKF v0.3 §3). 그렇게 옮기면 이력은 따라가지 않을 수 있고, 독자 손에 남는 것은 로그뿐입니다.
+
+로그는 한 일을 기록할 뿐, 남은 일은 기록하지 않습니다. 에이전트가 한 세션 안에 끝내지 못할 수 있는 변경이라면 [에이전트의 작업이 끊기기 전에 남은 단계를 적어 두기](../agents/tasks-md-for-interrupted-work.md)를 참고하세요.
 
 ## 근거
 

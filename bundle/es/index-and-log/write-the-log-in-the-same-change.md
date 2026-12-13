@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Registro de cambios en el mismo cambio"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/write-the-log-in-the-same-change.md
-x-okfbp-source-sha256: "2ac112926d650e8370c617d22d7753342beaf4a4ae7abe06b241d3d57bb51d23"
+x-okfbp-source-sha256: "4bf9db53a3782db6bb9d4be1c1875daaef0187ef3b07be06a1042fdd21ae36f3"
 ---
 
 # Escribir la línea del registro de cambios en el mismo cambio que altera la estructura
@@ -95,6 +95,8 @@ Si el bundle está en un repositorio que también usa cada lector, el historial 
 Cuesta una línea por cada cambio de estructura, y más cuando muchos cambios son mecánicos. En nuestro registro de cambios, aproximadamente una cuarta parte de las entradas anotaba una renovación de huella digital sin ningún cambio de contenido; véase [ruido en el registro de cambios](log-noise.md).
 
 Puede que no haga falta un registro de cambios si todos los lectores del bundle tienen también el historial de control de versiones y lo leen. La especificación permite que un bundle se distribuya como archivo tar o zip, o como subdirectorio de un repositorio mayor (OKF v0.3 §3). En esos casos puede que el historial no lo acompañe, y el registro de cambios es lo que le queda al lector.
+
+Un registro de cambios recoge lo que se hizo, no lo que queda. Para los cambios que un agente puede no terminar en una sesión, véase [Anotar los pasos pendientes antes de que el trabajo de un agente pueda interrumpirse](../agents/tasks-md-for-interrupted-work.md).
 
 ## Cómo lo sabemos
 

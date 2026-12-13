@@ -7,7 +7,7 @@ x-okfbp-nav-title: "ログを書くタイミング"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/write-the-log-in-the-same-change.md
-x-okfbp-source-sha256: "2ac112926d650e8370c617d22d7753342beaf4a4ae7abe06b241d3d57bb51d23"
+x-okfbp-source-sha256: "4bf9db53a3782db6bb9d4be1c1875daaef0187ef3b07be06a1042fdd21ae36f3"
 ---
 
 # ログの行は、構造を変えるその変更の中で書く
@@ -95,6 +95,8 @@ design/log.md: headings must be YYYY-MM-DD dates, newest first (OKF v0.3 §9)
 構造を変える変更ごとに 1 行が要ります。機械的な変更が多いと、そのぶんコストも増えます。このバンドルのログでは、エントリの約 4 分の 1 が、内容の変わらないフィンガープリントの更新を記録していました。[ログのノイズ](log-noise.md)を参照してください。
 
 バンドルの読み手が全員バージョン管理の履歴を手元に持っていて、実際に読むのであれば、ログは要らないかもしれません。ただ、仕様はバンドルを tar や zip のアーカイブや、より大きなリポジトリのサブディレクトリとして配ることを認めています（OKF v0.3 §3）。そうした形では履歴が一緒に届かないことがあり、読み手の手元にはログしか残りません。
+
+ログが記録するのは、したことであって、残っていることではありません。エージェントが 1 回のセッションで終えられないかもしれない変更については、[エージェントの作業が途中で切れる前に、残りの手順を書き出しておく](../agents/tasks-md-for-interrupted-work.md)を参照してください。
 
 ## 根拠
 
