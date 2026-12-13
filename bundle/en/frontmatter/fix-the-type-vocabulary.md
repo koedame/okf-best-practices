@@ -1,7 +1,7 @@
 ---
 type: Practice
 title: Fix your type vocabulary in one small table
-description: The specification does not register type values, so a bundle drifts into near-synonyms unless you fix the list yourself. Keep the allowed types in one table, reject anything else with the table in the message, and change the table, the writing rules and the check in the same change.
+description: The specification does not register type values, so nothing outside your bundle stops near-synonyms. Fix the list yourself. Keep the allowed types in one table, reject anything else with the table in the message, and change the table, the writing rules and the check in the same change.
 tags: [frontmatter, type, checks]
 x-okfbp-nav-title: "Fix the type vocabulary"
 x-okfbp-evidence: reasoned
@@ -10,7 +10,7 @@ x-okfbp-okf-version: "0.3"
 
 # Fix your type vocabulary in one small table
 
-Any string is a valid `type`, so nothing outside your bundle will stop `Playbook`, `Runbook` and `How-to` from meaning the same thing in three directories. We keep the allowed types in one table of about a dozen entries, and a check rejects anything else. This is a rule we set and enforce, not one we measured.
+Any string is a valid `type`, so nothing outside your bundle will stop `Playbook`, `Runbook` and `How-to` from meaning the same thing in three directories. We keep the allowed types in one table of about a dozen entries, and a check rejects anything else. This is a rule we set and enforce. In a small test with LLM writers, the table mattered less for stopping near-synonyms than for showing writers which types exist.
 
 ## What the specification leaves open
 
@@ -51,6 +51,18 @@ Adding a type is one change that touches three places: the table, the line in th
 
 Types also fall out of use. When a group of design pages moved to a different tool, their types stayed in the table so the remaining pages still pass, and the writing rules mark them as not for new pages. Today our table has 12 types. About 1,700 pages in the checked bundles use 7 of them, and 5 have no pages at all. The table has not changed since we created it.
 
+## What a table changes for a writer
+
+We gave LLM writers 12 pages of this guide, each as a title and first paragraph, and asked for the `type` of each. Every writer also saw three neighbouring pages with their types, and the specification's sentence on `type` with its examples. Half the writers also got the table above and were told to choose from it. Five writers ran in each condition.
+
+| | Without the table | With the table |
+|---|---|---|
+| Types outside the table (of 60) | 4 (7%): `Guide` three times, `FAQ` once | 0 |
+| Different types given to one page by five writers (average) | 1.42 | 1.25 |
+| Same type as the page actually has (of 60) | 34 (57%) | 43 (72%) |
+
+Without the table, the writers mostly reused the types they could see, from the neighbouring pages and the specification's examples. The few that drifted were near-synonyms, such as `Guide` for a page of steps. They never used `Overview`, `Comparison` or `Policy`, because nothing showed that these existed. The table removed the drift and let writers pick those types. The drift was small to begin with, and the differences could be chance at this size (p = 0.12 for types outside the table, p = 0.13 for the match with the actual type).
+
 ## One vocabulary per bundle
 
 Later we brought in a traceability tool that has its own fixed type names, such as `Requirement` and `Detailed Design`, and checks them against document identifiers. We expected its vocabulary and ours to collide in a shared bundle, so we kept its documents in a separate bundle with its own checker. The two lists do overlap in meaning: about 220 of our pages are `Decision` and about 260 of the tool's are `Decision Record`, and our `Playbook` sits next to its `Operations Guide`. In one bundle, a reader filtering by type would have had to know both names. Each bundle has one vocabulary and one tool that enforces it. A page never has to satisfy two lists.
@@ -67,4 +79,6 @@ A small bundle with one writer may not need the check. The value grows with the 
 
 This is reasoned. We set the table before most pages existed and have enforced it since. We did not run a bundle without it to compare how far types drift, and we have no count of rejected pages: the check runs before a commit and keeps no record. The decision to keep the traceability tool in its own bundle was anticipated: we avoided the collision rather than paying for it.
 
-Some parts we did measure, in one repository kept by a small team. A script read the type of every Markdown file with frontmatter. About 1,700 pages in the checked bundles use 7 of the 12 types. About 2,500 pages under the traceability tool use its 29 types, with the overlaps named above. About 130 pages under neither check use 18 types, and only one of those is outside both lists (a lowercase `tech`). The version history shows the table unchanged since it was created. On a copy, we changed one page's type from `Playbook` to `Runbook`: the official validator reported nothing, and our checker rejected it with the full list in the message. We found no large bundle without a vocabulary check to compare with, so the central claim, that types drift without one, is still unmeasured.
+Some parts we did measure, in one repository kept by a small team. A script read the type of every Markdown file with frontmatter. About 1,700 pages in the checked bundles use 7 of the 12 types. About 2,500 pages under the traceability tool use its 29 types, with the overlaps named above. About 130 pages under neither check use 18 types, and only one of those is outside both lists (a lowercase `tech`). The version history shows the table unchanged since it was created. On a copy, we changed one page's type from `Playbook` to `Runbook`: the official validator reported nothing, and our checker rejected it with the full list in the message. We found no large bundle without a vocabulary check to compare with.
+
+The writer test above is the closest we came to the central claim, and it did not support it in that form. Before the runs we wrote down what would count against the claim: fewer than 10% of types outside the table when writers have no table. The result was 7%. The test used one LLM model, 12 pages and five writers per condition, scored by exact match with the table's names. Each writer typed 12 pages in one sitting with neighbours in view. Drift across many writers, over months, without neighbours in view, is what the table is meant to stop, and we did not measure it.

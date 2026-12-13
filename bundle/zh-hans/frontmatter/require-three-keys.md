@@ -7,12 +7,12 @@ x-okfbp-nav-title: "必填的三个键"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/require-three-keys.md
-x-okfbp-source-sha256: "1bcc2dba7ee5665bf475d15a368587ed04dff19c3f0140ee35f591f9683a4c15"
+x-okfbp-source-sha256: "3cb6cc0965ba323c1502f9bd2245d2ca5d5461d4fc57af2da7293136840744b2"
 ---
 
 # 除了 type，还要求 title 和 description
 
-[规范](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)只要求 `type` 这一个 frontmatter 键。我们要求三个：`type`、`title` 和 `description`，因为我们想看的 index 就是由标题和描述组成的。这条规则是我们自己定下、自己执行的，不是测量得出的结论。
+[规范](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)只要求 `type` 这一个 frontmatter 键。我们要求三个：`type`、`title` 和 `description`，因为我们想看的 index 就是由标题和描述组成的。这条规则是我们自己定下、自己执行的。在一次小规模的查找测试中，如果文件名已经说明了页面是什么，这条规则的作用就不大。
 
 ## 规范的规定
 
@@ -68,12 +68,21 @@ how-to/purge-cache.md: frontmatter is missing description
 
 这是给生产者的规则。只用在你写的 bundle 上，不要用在你读的 bundle 上：消费者不得因为缺少某个可选键而拒绝概念 (OKF v0.3 §11)。如果你的工具要读别人的 bundle，缺 `title` 时就退回用文件名，缺 `description` 时就留空。
 
+我们测试了缺少这两个键时读者会损失什么。我们把本指南约 150 个页面的 index 建了两个版本。一个版本的每一行有页面的标题、路径和描述。另一个版本只有读者面对只带 `type` 的页面时能退而使用的内容：用文件名当标题，加上路径，没有描述。另一个写作者在两份 index 都没看过的情况下，根据页面正文写了 25 个问题；其中 5 个页面两份 index 里都没有收录。一个 LLM 读者为每个问题答出一个页面，每个版本运行三次。
+
+| index 的行 | 答对的页面 (共 60 个回答) |
+|---|---|
+| 标题、路径和描述 | 60 个 (100%) |
+| 只有文件名和路径 | 56 个 (93%) |
+
+退回文件名的版本有一个问题三次都答错，另一个问题答错一次，这个差别可能只是偶然 (p = 0.12)。我们的文件名就是缩短的标题，所以退回文件名的效果不差。文件名说明不了多少内容时，描述就更重要。在一份项目 bundle 的 index 里，标题都是项目代号，LLM 读者在没有描述时选对 bundle 的比例是 65%，有描述时是 89%；见[读完页面再写描述](write-descriptions-by-reading.md)。
+
 以下两种情况可以不用这条规则：没有人读你的 index；或者页面和元数据都由生成器从一个已有标题和摘要的来源一并生成。这时多出来的键只会增加工作量，不会多出读者。
 
 由工具维护的 bundle，frontmatter 里的内容远不止这三个键。哪些内容移进 frontmatter、哪些留在正文，见[工具要比对的值放进 frontmatter，读者要权衡的内容留在正文](what-moves-to-frontmatter-and-what-stays-in-the-body.md)。
 
 ## 证据
 
-证据等级：推论 (`reasoned`)。这条规则是从规范的 index 格式 (OKF v0.3 §8) 推出来的，由一项检查强制执行。我们没有测量要求写描述以后，人或智能体找到页面是否更快。在一次相关的测试中，把页面改成 OKF 的形式，并没有让 LLM 智能体多答对问题，见[结构没有提高准确率](../agents/structure-did-not-raise-accuracy.md)。这条规则给我们带来的是这样一份 index：每个页面都在里面，而且各附一句描述。
+证据等级：推论 (`reasoned`)。这条规则是从规范的 index 格式 (OKF v0.3 §8) 推出来的，由一项检查强制执行。我们没有证明这条规则本身对读者有帮助。在上面的查找测试中，用我们的文件名建出的退回版 index，效果几乎和完整版一样。运行之前，我们写下了什么结果不支持这个主张：提高不到 10 个百分点，或者 p 值不小于 0.05。结果是提高 7 个百分点，p = 0.12。这次测试用了一个 LLM 模型、约 150 行 index、25 个问题，每个版本运行三次，按是否完全一致来评分。我们没有测试文件名是编号、日期或缩写的 bundle。在一次相关的测试中，把页面改成 OKF 的形式，并没有让 LLM 智能体多答对问题，见[结构没有提高准确率](../agents/structure-did-not-raise-accuracy.md)。这条规则给我们带来的是这样一份 index：每个页面都在里面，而且各附一句描述。
 
 这一点我们统计过。在我们受检查的 bundle 中，约 1,700 个概念页面全部带有 title 和 description，指向它们的约 1,700 行 index 也全部带有描述。其中 96% 的行与页面的 description 一字不差；另外 4% 在写入 index 时做了缩短或改写，所以即使这个键是必需的，index 的行也可能与页面渐渐对不上。我们没找到不执行这条规则、又能拿来对比的大型 bundle：我们用的可追溯性工具也要求这两个键，所以它的页面同样带有这两个键。上面五种出错情形的提示，是在副本上运行一次得到的。

@@ -1,5 +1,6 @@
 # Log
 
+- 2026-12-14: Measured the central claims of six pages on frontmatter, extension keys, the index and the log. Two moved up to `measured`: in an index of 17 bundles, descriptions written by reading led an LLM reader to the right bundle for 89% of questions, a repeated template sentence for 71% and titles alone for 65%. Four stay `reasoned` because the result did not reach the line set before the runs, and each now gives its numbers.
 - 2026-12-12: Added a page on questions our first accuracy test lacked. We asked 32 questions, some needing several pages, some asking for a list and some that the documents cannot answer, in three conditions and three runs each. The OKF shape did not raise accuracy, and the agent said "not documented" on nearly every unanswerable question. It is `measured`.
 - 2026-12-12: Opened the repository's Discussions for questions, corrections to a page and what readers found while using OKF. Issues and pull requests are still not accepted; the maintenance page and the footer now say so.
 - 2026-12-11: Added a page on making the loops around an agent trustworthy before automating it: the inner loop where it writes and checks, the outer loop that starts and reads a run, and the order for enforcing a rule (shape of the interface, machine check, test, prose).

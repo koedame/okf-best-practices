@@ -6,7 +6,7 @@ tags: [log, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/write-the-log-in-the-same-change.md
-x-okfbp-source-sha256: "5fbdb9121a3241096ea2ab354dba1d8cc7006c0a9328806d50047afd1b0865c8"
+x-okfbp-source-sha256: "2ac112926d650e8370c617d22d7753342beaf4a4ae7abe06b241d3d57bb51d23"
 ---
 
 # 改动结构时，在同一次变更里写好更新日志
@@ -97,7 +97,7 @@ design/log.md: headings must be YYYY-MM-DD dates, newest first (OKF v0.3 §9)
 
 ## 证据
 
-证据等级：推论 (`reasoned`)。主要论点来自推理：做变更的人，最适合说明为什么要做这次变更。我们没有测量读者多久用一次更新日志，也没有测量在同一次变更里写的条目是否比事后补写的更准确，所以本页仍定为这个等级。
+证据等级：推论 (`reasoned`)。主要论点来自推理：做变更的人，最适合说明为什么要做这次变更。我们没有测量读者多久用一次更新日志。我们试过测量在同一次变更里写的条目是否比事后补写的更能留住理由，但没能测成。同一份更新日志后来又新增了约 680 条，其中 98% 是随一次同时改动了其他文件的提交加进来的。只改动更新日志的提交只有 12 次，太少，无法比较；我们在统计之前就把下限定为 20。所以本页仍定为这个等级。
 
 我们测量了两个部分，对象是一个小团队维护的一份更新日志 (约 18 天内约 280 条)：
 

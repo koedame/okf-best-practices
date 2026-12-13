@@ -6,12 +6,12 @@ tags: [frontmatter, index, checks]
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/require-three-keys.md
-x-okfbp-source-sha256: "1bcc2dba7ee5665bf475d15a368587ed04dff19c3f0140ee35f591f9683a4c15"
+x-okfbp-source-sha256: "3cb6cc0965ba323c1502f9bd2245d2ca5d5461d4fc57af2da7293136840744b2"
 ---
 
 # Exigir title y description, no solo type
 
-La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) exige una clave de frontmatter, `type`. Exigimos tres, `type`, `title` y `description`, porque el índice que queríamos leer se compone de títulos y descripciones. Es una regla que elegimos y hacemos cumplir, no el resultado de una medición.
+La [especificación](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) exige una clave de frontmatter, `type`. Exigimos tres, `type`, `title` y `description`, porque el índice que queríamos leer se compone de títulos y descripciones. Es una regla que elegimos y hacemos cumplir. En una pequeña prueba de búsqueda importó poco, porque los nombres de archivo ya decían qué era cada página.
 
 ## Qué pide la especificación
 
@@ -67,12 +67,21 @@ El costo principal son las descripciones. Cada página necesita una frase que al
 
 La regla es para el productor. Se aplica a los bundles que se escriben, no a los que se leen, porque un consumidor NO DEBE rechazar un concepto porque le falte una clave opcional (OKF v0.3 §11). Una herramienta que lea el bundle de otra persona debería recurrir al nombre del archivo cuando falta `title` y a una descripción vacía cuando falta `description`.
 
+Probamos qué pierde quien lee cuando faltan las claves. Construimos dos veces el índice de esta guía, de unas 150 páginas. Una versión tenía el título, la ruta y la descripción de cada página. La otra tenía aquello a lo que recurre un lector ante una página que solo lleva `type`: el nombre del archivo como título, la ruta y ninguna descripción. Otro redactor, que no vio ninguno de los dos índices, escribió 25 preguntas a partir del cuerpo de las páginas; 5 de esas páginas quedaron fuera de ambos índices. Un lector LLM nombraba una página por pregunta, tres veces por versión.
+
+| Línea de índice | Página correcta (60 respuestas) |
+|---|---|
+| Título, ruta y descripción | 60 (100 %) |
+| Solo nombre de archivo y ruta | 56 (93 %) |
+
+El índice de respaldo falló una pregunta las tres veces y otra una vez, y la diferencia podría deberse al azar (p = 0,12). Nuestros nombres de archivo son títulos abreviados, así que el respaldo era bueno. Donde los nombres decían poco, las descripciones importaron más. En un índice de bundles de proyecto cuyos títulos eran nombres en clave, un lector LLM eligió el bundle correcto el 65 % de las veces sin descripciones y el 89 % con ellas; véase [escribir las descripciones después de leer](write-descriptions-by-reading.md).
+
 Conviene prescindir de la regla si nadie lee el índice, o si un generador escribe las páginas y sus metadatos a la vez a partir de una fuente que ya contiene un título y un resumen. En ambos casos, las claves adicionales dan trabajo sin que nadie las vaya a leer.
 
 Un bundle que mantiene una herramienta lleva mucho más que estas tres claves; qué pasa a su frontmatter y qué se queda en el cuerpo está en [Poner en el frontmatter lo que compara una herramienta y en el cuerpo lo que sopesa quien lee](what-moves-to-frontmatter-and-what-stays-in-the-body.md).
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`. Dedujimos la regla del formato de índice de la especificación (OKF v0.3 §8) y la hicimos cumplir con una comprobación. No medimos si exigir descripciones cambió la rapidez con que las personas o los agentes encontraban páginas. En una prueba relacionada, dar a las páginas la forma de OKF no cambió el número de preguntas que un agente LLM respondía correctamente; véase [la estructura no mejoró la exactitud](../agents/structure-did-not-raise-accuracy.md). Lo que sí nos dio la regla fue un índice en el que aparecen todas las páginas, cada una con una frase que la describe.
+Nivel de evidencia: `reasoned`. Dedujimos la regla del formato de índice de la especificación (OKF v0.3 §8) y la hicimos cumplir con una comprobación. No hemos demostrado que la regla en sí ayude a quien lee. En la prueba de búsqueda de arriba, un índice de respaldo construido con nuestros nombres de archivo funcionó casi tan bien como el completo. Antes de las ejecuciones habíamos dejado escrito que una mejora de menos de 10 puntos porcentuales, o una p de 0,05 o más, no respaldaría la afirmación; la mejora fue de 7 puntos, con p = 0,12. Esa prueba usó un solo modelo LLM, unas 150 líneas de índice, 25 preguntas y tres ejecuciones por versión, con puntuación por coincidencia exacta. No probamos un bundle cuyos nombres de archivo sean números, fechas o abreviaturas. En una prueba relacionada, dar a las páginas la forma de OKF no cambió el número de preguntas que un agente LLM respondía correctamente; véase [la estructura no mejoró la exactitud](../agents/structure-did-not-raise-accuracy.md). Lo que sí nos dio la regla fue un índice en el que aparecen todas las páginas, cada una con una frase que la describe.
 
 Esa parte sí la contamos. En los bundles que comprobamos hay unas 1700 páginas de concepto y todas tienen título y descripción; también llevan descripción todas las líneas de índice que apuntan a ellas, que son otras 1700 aproximadamente. El 96 % de esas líneas repite palabra por palabra la descripción de la página; el otro 4 % se acortó o se reformuló al escribir la línea, así que, incluso con la clave obligatoria, una línea de índice puede desfasarse respecto a su página. No encontramos ningún bundle grande sin la regla con el que comparar: la herramienta de trazabilidad que usamos también exige las dos claves, así que sus páginas también las tienen. Los cinco mensajes de fallo de arriba proceden de una sola ejecución sobre copias.

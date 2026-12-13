@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Datos de herramienta bajo claves x-"
 x-okfbp-evidence: reasoned
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/keep-tool-data-in-extension-keys.md
-x-okfbp-source-sha256: "74da101f0e4365f183ec7b400ac070622cbdb038427f1e6a6d181d6f1faab897"
+x-okfbp-source-sha256: "6e8cf8c67a81f3e5ad0b62e12d44b5aceef10399f0524bc684edcca193c0ae74"
 ---
 
 # Poner bajo claves x- todo lo que es propio de una herramienta
@@ -74,3 +74,7 @@ Si ya hay frontmatter con claves simples que leen otros scripts, no hace falta r
 Es un argumento a partir de la especificación, no una medición. Diseñamos nuestra herramienta así desde el principio, así que no tenemos un «antes» con el que comparar. La especificación descarta el riesgo de colisión para las claves `x-`; no hemos visto ocurrir una colisión con una clave simple. El número de claves sale de la lista de nuestra interfaz.
 
 Las cifras de las fichas de referencia están medidas: ejecutamos una vez el validador oficial sobre todos los bundles que mantenemos. Los bundles que escribe nuestra herramienta, unas 3400 páginas, no produjeron ningún hallazgo por claves simples. Las fichas produjeron un hallazgo cada una, unos 1000, por unos 7300 usos de 8 nombres de clave simples. Ninguno de esos nombres es una clave de primer nivel que la especificación defina hoy, aunque uno, `id`, ya se usa dentro de las entradas de `sources` (OKF v0.3 §5.1). Eso muestra el estado de nuestros bundles, no la afirmación central, que trata de lo que puede hacer una versión futura.
+
+También reprodujimos el historial de la especificación sobre nuestros archivos. Dos subidas de versión añadieron 12 claves de primer nivel, como `status`, `generated`, `verified` y `sources`. Tomamos unos 400 bloques de frontmatter que no son páginas OKF: archivos de dependencias de terceros y archivos que escribimos sin una herramienta de OKF, como definiciones de agentes y páginas del sitio. Ninguno usaba una clave simple con alguno de esos 12 nombres. Tampoco ninguno de los unos 40 nombres de clave que usa nuestra herramienta, una vez quitado su prefijo. Así que, en nuestros archivos, la colisión de la que protege la regla todavía no se habría producido.
+
+Lo que haría una colisión lo comprobamos en copias, con una ejecución cada vez. Pusimos cuatro valores de herramienta bajo claves simples que la especificación definió más tarde, como `status: checked` y `verified: true`. El validador oficial leyó cada uno con el significado que le da la especificación y advirtió que un consumidor lo ignoraría o trataría la página como no vigente: 4 de 4. Los mismos cuatro valores bajo claves `x-` no provocaron ninguna advertencia, ni tampoco una quinta clave cuyo nombre no define la especificación: 0 de 5. Eran valores inventados por nosotros, no colisiones que hubieran ocurrido. La afirmación central sigue siendo razonada: el mecanismo es real, y en nuestro historial no se ha activado.
