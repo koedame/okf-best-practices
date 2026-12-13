@@ -121,6 +121,14 @@ for (const [era, options] of [
       assert.match(result.content[0].text, /^---\ntype: /);
     });
 
+    test('when it calls list_pages with no filter, it gets the whole guide, more than a hundred pages, sorted by path', async () => {
+      const result = await client.callTool({ name: 'list_pages', arguments: {} });
+      assert.notEqual(result.isError, true);
+      const paths = result.structuredContent.pages.map((p) => p.path);
+      assert.ok(paths.length > 100, `${paths.length} pages`);
+      assert.deepEqual(paths, paths.toSorted((a, b) => a.localeCompare(b)));
+    });
+
     test('when it calls a tool that does not exist, it gets an error', async () => {
       await assert.rejects(client.callTool({ name: 'delete_page', arguments: {} }), /Unknown tool/);
     });
