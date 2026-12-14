@@ -44,7 +44,7 @@ x-acme-origin: derived
 The origin changes during the life of a page, and the declaration moves with it.
 
 - **A `derived` page becomes `authored` when a person reviews it.** From then on the page is the source, and the code is the side that follows. The checker tells you to make that switch once the review has happened, so a reviewed page does not stay marked as generated.
-- **A `mirrored` page becomes `authored` when the original is removed.** [Move documents out of a public repository in two stages](../adopt/moving-documents-out-of-a-public-repository.md) shows when to switch: after the original is gone and you have confirmed it did not change in between.
+- **A `mirrored` page becomes `authored` when the original is removed.** [Moving documents out of a public repository](../adopt/moving-documents-out-of-a-public-repository.md) shows when to switch: after the original is gone and you have confirmed it did not change in between.
 - **The checker words its finding by origin.** For a `mirrored` page it reports that the source changed. For an `authored` page it reports that the code changed and asks for a reading. Nobody has to work out which kind of drift it is. How we keep a mirror in step with its source is on [Mirror an outside source with its fingerprint](../staleness/mirror-outside-sources-with-a-fingerprint.md).
 
 Of the pages that state an origin across our 23 bundles, about 1,900 are `authored`, about 940 are `derived` and 18 are `mirrored`. The `derived` pages sit in 19 of the 23 bundles and were drafted from existing code.

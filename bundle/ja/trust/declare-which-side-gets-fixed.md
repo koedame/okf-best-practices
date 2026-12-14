@@ -7,7 +7,7 @@ x-okfbp-nav-title: "どちらを直すかを宣言する"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/declare-which-side-gets-fixed.md
-x-okfbp-source-sha256: "d7ee2b3e8dffa0959696dcec2acdc819d70e746e9f3dbcad6b6fd1ea389110ad"
+x-okfbp-source-sha256: "2955f800fca8f78adf22a4ddb01bf3a6ffb4e33040e6c0862f8e449dc959f26d"
 ---
 
 # ページごとに、説明対象と食い違ったときにどちら側を直すかを宣言する
@@ -46,7 +46,7 @@ x-acme-origin: derived
 由来はページの存続中に変わり、宣言もそれに合わせて移ります。
 
 - **`derived` のページは、人がレビューすると `authored` になります**。以後はページが情報源で、コードのほうが追従する側です。レビューが済んだらこの切り替えをするよう、チェッカーが知らせます。そのため、レビュー済みのページが生成されたままの印で残ることはありません。
-- **`mirrored` のページは、元が削除されると `authored` になります**。切り替える時期は、[公開リポジトリから文書を移すときは 2 段階で進め、そのあと元の場所を指したままのものを片付ける](../adopt/moving-documents-out-of-a-public-repository.md)に書きました。元がなくなり、そのあいだに変更がなかったことを確かめたあとです。
+- **`mirrored` のページは、元が削除されると `authored` になります**。切り替える時期は、[公開リポジトリからの文書の移動](../adopt/moving-documents-out-of-a-public-repository.md)に書きました。元がなくなり、そのあいだに変更がなかったことを確かめたあとです。
 - **チェッカーは、由来に応じて指摘の文言を変えます**。`mirrored` のページには、出典が変わったと報告します。`authored` のページには、コードが変わったと報告して、読んで確認するよう求めます。どの種類のドリフトなのかを、誰かが突き止める必要はありません。ミラーを出典に合わせて保つ方法は、[外部の出典はフィンガープリントつきでミラーし、出典が動いたらチェッカーに知らせさせる](../staleness/mirror-outside-sources-with-a-fingerprint.md)にあります。
 
 私たちの 23 のバンドルで由来を宣言しているページのうち、`authored` が約 1,900、`derived` が約 940、`mirrored` が 18 です。`derived` のページは 23 のバンドルのうち 19 にあり、既存のコードから下書きされました。

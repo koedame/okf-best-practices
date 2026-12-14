@@ -49,7 +49,7 @@ repos: [client-repo, server-repo]
 - **A third place.** Someone has to own the bundle repository, and a change to an agreement needs a commit there and commits in the code repositories.
 - **Nothing in a code repository's change reminds its author to update the bundle.** The documents sit elsewhere, so the link has to come from the tool's checks, not from the pull request.
 - **Unused features.** We found no bundle that actually used the parallel mark; our multi-repository bundle has 8 interface documents and none carries it. Check on a small copy that your tool does what its documentation says before you rely on it, as we did below.
-- **Not worth it for a single repository, or for repositories that share nothing.** The opposite situation, two bundles for one project, has its own problems; see [A second bundle for the same project drifts apart from the first unless you decide how they relate](two-bundles-for-one-project.md).
+- **Not worth it for a single repository, or for repositories that share nothing.** The opposite situation, two bundles for one project, has its own problems; see [Two bundles for one project](two-bundles-for-one-project.md).
 
 ## How we know
 

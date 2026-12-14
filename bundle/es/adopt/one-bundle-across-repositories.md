@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Un bundle para varios repositorios"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/one-bundle-across-repositories.md
-x-okfbp-source-sha256: "7168138d69df52e4038374d88b28b3a4442e81c1343ffb4c89d6a7bff7bbbc96"
+x-okfbp-source-sha256: "dc415660614cbf4c8d3f0694d7269e6c5a49137405fdbfd06a38e5c01ba06082"
 ---
 
 # Usar un solo bundle para un producto repartido en varios repositorios, escribir cada acuerdo compartido una vez y llevar los resultados por repositorio
@@ -51,7 +51,7 @@ repos: [client-repo, server-repo]
 - **Un tercer lugar.** Alguien tiene que responsabilizarse del repositorio del bundle, y un cambio en un acuerdo necesita un commit allí y commits en los repositorios de código.
 - **Nada en el cambio de un repositorio de código recuerda a su autor que debe actualizar el bundle.** Los documentos están en otra parte, así que el vínculo tiene que venir de las comprobaciones de la herramienta, no del pull request.
 - **Funciones sin usar.** No encontramos ningún bundle que usara de verdad la marca de paralelo; nuestro bundle de varios repositorios tiene 8 documentos de interfaz y ninguno la lleva. Antes de apoyarse en ello, conviene comprobar en una copia pequeña que la herramienta hace lo que dice su documentación, como hicimos más abajo.
-- **No compensa con un solo repositorio, ni con repositorios que no comparten nada.** La situación contraria, dos bundles para un proyecto, tiene sus propios problemas; véase [Un segundo bundle para el mismo proyecto se distancia del primero si no se decide cómo se relacionan](two-bundles-for-one-project.md).
+- **No compensa con un solo repositorio, ni con repositorios que no comparten nada.** La situación contraria, dos bundles para un proyecto, tiene sus propios problemas; véase [Dos bundles para un proyecto](two-bundles-for-one-project.md).
 
 ## Cómo lo sabemos
 

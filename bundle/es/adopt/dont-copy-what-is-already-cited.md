@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Apuntar a los registros citados"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/dont-copy-what-is-already-cited.md
-x-okfbp-source-sha256: "8528c8f9a67f5642e8e93af5b9185fc7ee8728fcaa25a1fb5fa78eea226aa33d"
+x-okfbp-source-sha256: "21c24432a5386030577a36e11ab2c9e39e8f61d0299ef70929fed67f81e8d225"
 ---
 
 # Mientras los originales sigan en su sitio, apuntar a los registros citados por número en lugar de copiarlos
@@ -53,7 +53,7 @@ De los unos 20 bundles de proyecto que examinamos más tarde, dos sí copiaron s
 
 Ninguno de los dos bundles acabó con dos cosas bajo un mismo ID, porque solo sobrevivió una de ellas. El segundo riesgo, el de los ID mal interpretados, seguía siendo real, y los dos lo resolvieron de la misma manera. Le dieron al tipo de decisión del bundle un prefijo distinto del que usaban el código y los documentos antiguos, y conservaron los números: el registro 42 siguió siendo el 42, con un prefijo nuevo. Con el prefijo antiguo, la comprobación que informa de los archivos fuente que nombran documentos del bundle se habría llenado de falsos positivos por cada mención antigua. El bundle más grande tenía además números que se solapaban entre sus dos repositorios, así que usó dos prefijos, uno por repositorio, y después eliminó del código todas las menciones a ID de documentos. El más pequeño conservó los títulos copiados, de modo que algunos títulos de documentos siguen empezando por el prefijo antiguo.
 
-En [Sacar documentos de un repositorio público](moving-documents-out-of-a-public-repository.md) se explica cómo hacer un traslado así sin que haya un intervalo en el que no mande ninguna de las dos copias. Cuando, después del traslado, el código y el bundle siguen en repositorios separados, los números que el código ya usa pueden chocar con los ID del bundle; véase [Un segundo bundle para el mismo proyecto se distancia del primero si no se decide cómo se relacionan](two-bundles-for-one-project.md).
+En [Sacar documentos de un repositorio público](moving-documents-out-of-a-public-repository.md) se explica cómo hacer un traslado así sin que haya un intervalo en el que no mande ninguna de las dos copias. Cuando, después del traslado, el código y el bundle siguen en repositorios separados, los números que el código ya usa pueden chocar con los ID del bundle; véase [Dos bundles para un proyecto](two-bundles-for-one-project.md).
 
 ## Qué costó y cuándo no conviene hacerlo
 

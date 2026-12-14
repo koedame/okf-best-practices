@@ -7,7 +7,7 @@ x-okfbp-nav-title: "论文用的 bundle"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/use-okf-for-a-paper-or-a-survey.md
-x-okfbp-source-sha256: "d5a6d526531d7cfae5f73da2e3004bbd65e983b1c2d2f8fbdcc3c3c77e55ffae"
+x-okfbp-source-sha256: "8a51a3e2aa0ffbca80e295faf175f15c442980ac7c3b4d2aa5ed6b4fe4b474ba"
 ---
 
 # 论文或综述的 bundle 给每条论断关联一项测量，并写明什么会推翻它
@@ -70,7 +70,7 @@ x-okfbp-source-sha256: "d5a6d526531d7cfae5f73da2e3004bbd65e983b1c2d2f8fbdcc3c3c7
 - **写反驳条件是最难的部分。** 它迫使你在看到数据之前就选定数字。这既是代价，也是好处。
 - **还没有评审。** 十二条论断都还是草稿，没有人评审过。人类读者是否觉得这些小节有用，我们说不上来。
 - **预设不会让 bundle 符合任何标准。** 有些预设写明了某个受监管的领域。它们并不证明符合某项标准。如果你需要这一点，文档类型、评审者的独立性和工具的资质仍然是你的工作，在检查工具之外。
-- **不适用于简短的笔记。** 如果你的论断一页就写得下，又没人去检查，一个普通的 Markdown 文件就够了。参见 [搜索已经够用、页面很少或没人读 index 时，你可能不需要 OKF](when-not-to-use-okf.md)。
+- **不适用于简短的笔记。** 如果你的论断一页就写得下，又没人去检查，一个普通的 Markdown 文件就够了。参见 [何时不必用 OKF](when-not-to-use-okf.md)。
 
 ## 证据
 

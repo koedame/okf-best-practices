@@ -68,7 +68,7 @@ A claim that the finished system is "complete" went the same way, into three: th
 - **Writing the refutation is the hard part.** It forces you to choose the number before you see the data. That is the cost and also the benefit.
 - **No review yet.** All twelve claims are still drafts, and no person has reviewed them. We cannot say whether human readers find the sections useful.
 - **A preset does not make a bundle compliant with anything.** Some presets name a regulated field. They do not certify conformance to a standard. If you need that, the document types, the independence of reviewers and the qualification of the tools remain your work, outside the checker.
-- **Not for a short note.** If your claims fit in a page and nobody will check them, a plain Markdown file is enough. See [You may not need OKF if search already answers, the set is small, or nobody reads the index](when-not-to-use-okf.md).
+- **Not for a short note.** If your claims fit in a page and nobody will check them, a plain Markdown file is enough. See [When not to use OKF](when-not-to-use-okf.md).
 
 ## How we know
 

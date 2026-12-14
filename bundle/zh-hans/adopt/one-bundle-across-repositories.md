@@ -7,7 +7,7 @@ x-okfbp-nav-title: "跨仓库只用一个 bundle"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/one-bundle-across-repositories.md
-x-okfbp-source-sha256: "7168138d69df52e4038374d88b28b3a4442e81c1343ffb4c89d6a7bff7bbbc96"
+x-okfbp-source-sha256: "dc415660614cbf4c8d3f0694d7269e6c5a49137405fdbfd06a38e5c01ba06082"
 ---
 
 # 跨多个仓库的产品只用一个 bundle，每项共同约定只写一次，结果按仓库分开
@@ -51,7 +51,7 @@ repos: [client-repo, server-repo]
 - **多出第三处。** 必须有人负责 bundle 的仓库，修改一项约定，既要在那里提交，也要在代码仓库里提交。
 - **代码仓库里的改动不会提醒作者去更新 bundle。** 文档放在别处，所以这个联系只能来自工具的检查，而不是来自拉取请求。
 - **没用过的功能。** 我们没有发现哪个 bundle 真正用过并行标记；我们那个跨多个仓库的 bundle 有 8 份接口文档，没有一份带这个标记。在依赖它之前，先在一份小的副本上确认你的工具确实照文档所说的去做，就像我们在下文做的那样。
-- **只有一个仓库，或者几个仓库之间没有共同点时，不值得。** 相反的情形，即一个项目有两个 bundle，也有自己的问题；参见 [同一项目的第二个 bundle，若不规定两者的关系，就会与第一个渐行渐远](two-bundles-for-one-project.md)。
+- **只有一个仓库，或者几个仓库之间没有共同点时，不值得。** 相反的情形，即一个项目有两个 bundle，也有自己的问题；参见 [同一项目的两个 bundle](two-bundles-for-one-project.md)。
 
 ## 证据
 
