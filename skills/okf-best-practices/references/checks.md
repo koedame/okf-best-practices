@@ -16,6 +16,7 @@ Run these after every batch of changes, from the bundle root. Section numbers re
 | 8 | Timestamps are dates or date-times with an offset. | yes | §5 |
 | 9 | In-bundle links and path fields resolve. | no, report | §6.1 |
 | 10 | `.md` files without `type` are intended (README, AGENTS and so on). | no, report | §3.2 |
+| 11 | Each index line repeats the `description` of the page it links to. | no, report | §8 |
 
 Block on findings that are usually right, and above all on those that only a fix can clear. Report the rest as a list
 for a person to read: a check that blocks on guesses gets switched off.
@@ -102,7 +103,7 @@ sys.exit(1 if failed else 0)
 PyYAML implements YAML 1.1, which reads unquoted `yes`, `no`, `on` and `off` as booleans; YAML 1.2 does not. Quoting
 such values (check 3) avoids the difference.
 
-Concepts that no index lists, and the other structure checks (6, 7, 9). Follow the links of every `index.md` from the
+Concepts that no index lists, and the other structure checks (6, 7, 9, 11). Follow the links of every `index.md` from the
 root, then compare with the concepts. A missing page is reported with the line to add, for example:
 
 ```text
@@ -204,6 +205,14 @@ for path, data in sorted(concepts.items()):
             if resolved is not None and resolved not in files:
                 report("warning", "broken-path-field", path, f"{key}: {value} points at nothing (paths start from this file's directory, or from the bundle root with a leading /)")
 
+LINE = re.compile(r"^\s*[*-]\s+\[(.+?)\]\(([^)\s]+)\)\s+-\s+(.*?)\s*$")
+for index in sorted(seen):
+    for number, line in enumerate(files[index].read_text(encoding="utf-8").split("\n"), 1):
+        match = LINE.match(line)
+        data = concepts.get(resolve(index, match.group(2)) or "") if match else None
+        if data and " ".join(str(data.get("description", "")).split()) != " ".join(match.group(3).split()):
+            report("warning", "index-line-drift", index, f"line {number} differs from the page's description. Write: * [{match.group(1)}]({match.group(2)}) - {' '.join(str(data['description']).split())}")
+
 for index in sorted(p for p in files if p.rsplit("/", 1)[-1] == "index.md" and p not in seen):
     report("error", "index-not-reachable", index, "no index above it links to it")
 
@@ -245,18 +254,22 @@ What to build, in the order it works best:
    only `.md` files.
 2. **Pass 1, per file.** Frontmatter (checks 1, 3, 7, 8), required keys and `type` (check 2), and the files that must
    have no frontmatter (check 4). Collect a finding and carry on; do not stop at the first one.
-3. **Pass 2, across files.** The log headings (check 5), index reachability (check 6) and links (check 9). These need
-   the whole file list, so they run after pass 1.
+3. **Pass 2, across files.** The log headings (check 5), index reachability (check 6), links (check 9) and index lines
+   against the descriptions they repeat (check 11). These need the whole file list, so they run after pass 1.
 4. **Output.** One line per finding, `<severity> <code> <path>: <message>`, where the message is the fix (the line to
    add, the key to quote). End with a count line. Offer `--json` for scripts.
 5. **Exit status.** `0` when there are no errors, `1` when there are errors, `2` when the checker could not do its job
    (bad arguments, an unreadable file, zero files found). Never exit `0` after reading nothing.
-6. **Severity.** `error` for checks 1 to 8, `warning` for checks 9 and 10. Let a project promote a warning to an error
+6. **Severity.** `error` for checks 1 to 8, `warning` for checks 9 to 11. Let a project promote a warning to an error
    with a flag, not demote an error.
 7. **Per-bundle settings.** Keep the type list, the required keys and the extension-key prefix in one place at the top
    of the file or in a small config file.
 8. **Tests.** One small fixture bundle per check that must fail, and one that must pass. Name the tests as sentences
    ("when a page is not listed in any index, the checker reports it").
+9. **Boundaries.** Where a check compares dates, test three points: just before the limit, exactly on it, and just
+   after. The specification says which side the limit itself falls on: an event whose `at` equals `generated.at`
+   counts (§5.3), and a page is stale when now equals `stale_after` (§5.5). Name that case in a test ("when now equals
+   `stale_after`, the page is stale"), so that a change from `>=` to `>` fails a test.
 
 A reference implementation to read, or to copy and adjust, is the `tools/` directory of
 <https://github.com/koedame/okf-best-practices>: `check-bundle` in Node.js 22 with one dependency (`yaml`), and its
