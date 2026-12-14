@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Qué pueden hacer las herramientas"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-tools-can-do-with-okf.md
-x-okfbp-source-sha256: "619ad88c418f85cb51163835c6943039dc2ea2c4706d1cbfb8bdd982b8347374"
+x-okfbp-source-sha256: "5e0556e43d48dfa572fd6bf003dabc7d3bdaa8bab421778bf1dd2ec5835e0916"
 ---
 
 # Con los tipos, el frontmatter y las claves x- de OKF, una herramienta de trazabilidad comprueba, rastrea y vuelve a revisar documentos
@@ -56,7 +56,7 @@ A partir de ahí, la herramienta calcula el sentido inverso, una lista de impact
 
 ## Las claves `x-` guardan lo que solo necesita la herramienta
 
-Las versiones futuras no definirán claves `x-`, los consumidores no deben rechazarlas y los productores deben conservarlas (OKF v0.3 §4.1, §11). La herramienta guarda ahí unas cuantas decenas de claves, como las rutas de código que pertenecen a un documento, sus pruebas y las huellas digitales ([Poner bajo claves x- todo lo que es propio de una herramienta](../extensions/keep-tool-data-in-extension-keys.md)).
+Las versiones futuras no definirán claves `x-`, los consumidores no deben rechazarlas y los productores deben conservarlas (OKF v0.3 §4.1, §11). La herramienta guarda ahí unas cuantas decenas de claves, como las rutas de código que pertenecen a un documento, sus pruebas y las huellas digitales. Véase [Los valores de herramienta bajo claves simples que definió una versión posterior de la especificación provocaron una advertencia del validador 4 veces de 4, y bajo claves x-, 0 de 4; unos 620 bloques de frontmatter ajenos a OKF no tenían ninguna de esas claves](../extensions/keep-tool-data-in-extension-keys.md).
 
 ```yaml
 x-acme-paths: [src/retry/]

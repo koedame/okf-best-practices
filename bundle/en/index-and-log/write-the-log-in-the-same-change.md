@@ -1,16 +1,16 @@
 ---
 type: Practice
-title: Write the log line in the same change that alters the structure
-description: Keep log.md as one prose line per structural change under date headings, newest first, and write the line in the change itself; even so, only 29% of our entries landed under the heading for the day they were written. None of the about 20 project bundles we also counted kept a log.
+title: "In 16 changes, LLM log writers with the commit message kept the reason in 41 of 48 lines and those with the diff alone in 27; the gap came from 5 changes and missed our preset bar"
+description: Keep log.md as one prose line per structural change, written in the change itself. In a test, writers without the commit message lost the reason only on changes whose diff did not show it. Even written in the change, only 29% of our entries landed under the heading for their day, and none of about 20 other bundles kept a log.
 tags: [log, checks]
 x-okfbp-nav-title: "Write the log in the same change"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Write the log line in the same change that alters the structure
+# In 16 changes, LLM log writers with the commit message kept the reason in 41 of 48 lines and those with the diff alone in 27; the gap came from 5 changes and missed our preset bar
 
-A `log.md` tells a reader what changed in a bundle and when, without reading version-control history. We write one line per structural change, in the same change that makes it. We measured how well we followed the rule. We did, but it did not keep the dates right on its own.
+A `log.md` tells a reader what changed in a bundle and when, without reading version-control history. We write one line per structural change, in the same change that makes it. We measured how well we followed the rule. We did, but it did not keep the dates right on its own. The advice itself is reasoned: we tested whether the commit message helps a writer keep the reason, and the result fell short of the bar we set before the runs.
 
 This practice belongs to one bundle, our bundle of design pages. About 20 other bundles that we keep for separate projects have no `log.md` at all, and we found no record of a problem caused by that.
 
@@ -57,7 +57,16 @@ That check looks only at headings. It does not notice entries written above the 
 
 ## Why in the same change
 
-The reasoning is simple. The writer of the change is the one person who knows, at that moment, what changed and why. A line written later is written from memory or from a diff, and a diff says what changed, not why.
+The reasoning is simple. The writer of the change is the one person who knows, at that moment, what changed and why. A line written later is written from memory or from a diff, and a diff often says what changed, not why.
+
+That reasoning is ours, not a measurement. We tested the last part, and it held only for some changes. We took 16 changes from our log whose entries gave a reason. LLM writers wrote a log line for each, three times. Some writers got the change's commit message and its diff, as the person making the change would have them. The others got the diff alone, as someone writing later would. Before the runs, we chose words from the reason in each original entry, and counted lines that used them.
+
+| Writer had | Lines that kept the reason (of 48) |
+|---|---|
+| The commit message and the diff | 41 (85%) |
+| The diff alone | 27 (56%) |
+
+The gap came from 5 of the 16 changes, where the writers without the message lost the reason. In none did the diff alone do better. The other 11 were ties. In 9 of them the diff carried the reason in a code comment or in the design page changed with it, so both kinds of writer kept it every time. In the other 2 neither the message nor the diff gave the reason, and no writer kept it. Where the reason was only in the commit message, the writers with the diff alone never wrote it (0 of 9 lines). With 16 changes, the difference could still be chance (p = 0.06), so we do not count it as shown.
 
 We expected that writing the line in the same change would also put it under the date the change landed. It did not. We traced each of the roughly 280 entries back to the version of the log where it first appeared, and looked at the date heading above it:
 
@@ -98,7 +107,9 @@ A log records what was done, not what is left. For changes an agent may not fini
 
 ## How we know
 
-The main argument is reasoned: the writer of a change is the best person to say why it was made. We did not measure how often readers use the log. We tried to measure whether entries written in the same change keep the reason better than entries written later, and could not. Later in the same log, about 680 entries had been added, and 98% of them came in a commit that also changed other files. Only 12 came in a commit that changed the log alone, too few to compare; we had set 20 as the minimum before counting. That is why this page stays at that level.
+Measured, for the claim in the title. The writer test used one LLM model, 16 changes taken from our log by a fixed rule, and three runs per change and condition. A script scored each line against words chosen from the original entry before the runs. Before the runs we wrote down that a p-value of 0.05 or more, counted per change, would not support a difference. The result was 0.06, so the title reports the counts and not an effect. Our log had no more changes that met the same rule, so we did not add any. To settle it we would need about 40 changes, with at least ten whose reason is missing from the diff.
+
+The advice is reasoned: the writer of a change is the best person to say why it was made. We did not measure how often readers use the log. We also counted the log itself. Later in the same log, about 680 entries had been added, and 98% of them came in a commit that also changed other files. Only 12 came in a commit that changed the log alone, too few to compare; we had set 20 as the minimum before counting.
 
 Two parts we did measure, on one log kept by a small team (about 280 entries over about 18 days):
 

@@ -1,16 +1,16 @@
 ---
 type: Practice
-title: Require title and description, not only type
-description: The specification requires only type, but an index line is built from a title and a description. Make all three keys mandatory in your own bundle and reject pages that lack them, with a different message for each way a page can fail.
+title: "Require title and description: with numbered file names, an LLM reader found the right page from the index 95 times in 100 with titles and 6 without"
+description: The specification requires only type, but an index line is built from a title and a description. Make all three keys mandatory in your own bundle and reject pages that lack them, with a different message for each way a page can fail. In a lookup test on this guide renamed to numbered files, titles made the difference; descriptions added nothing on top when titles were full sentences.
 tags: [frontmatter, index, checks]
 x-okfbp-nav-title: "Require title, description, type"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Require title and description, not only type
+# Require title and description: with numbered file names, an LLM reader found the right page from the index 95 times in 100 with titles and 6 without
 
-The [specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) requires one frontmatter key, `type`. We require three, `type`, `title` and `description`, because the index we wanted to read is made of titles and descriptions. This is a rule we chose and enforced. In a small lookup test, it mattered little where file names already say what a page is.
+The [specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) requires one frontmatter key, `type`. We require three, `type`, `title` and `description`, because the index we wanted to read is made of titles and descriptions. This is a rule we chose and enforced. In a lookup test, it mattered little where file names already say what a page is. Where file names were only numbers, an index without titles left an LLM reader guessing.
 
 ## What the specification asks for
 
@@ -66,14 +66,28 @@ The main cost is the descriptions. Every page needs a sentence that someone wrot
 
 This is a producer rule. Apply it to bundles you write. Do not apply it to bundles you read: a consumer MUST NOT reject a concept because an optional key is missing (OKF v0.3 §11). If your tool reads someone else's bundle, fall back to the file name when `title` is absent and to an empty description when `description` is absent.
 
-We tested what a reader loses when the keys are missing. We built this guide's index of about 150 pages twice. One version had each page's title, path and description. The other had what a reader falls back to for a page with only `type`: the file name as the title, the path, and no description. Another writer, who saw neither index, wrote 25 questions from page bodies; 5 of those pages were left out of both indexes. An LLM reader named one page per question, three times per version.
+We tested what a reader loses when the keys are missing. We built this guide's index of about 150 pages in different versions. Another writer, who saw none of the indexes, wrote 25 questions from page bodies; 5 of those pages were left out of every index. An LLM reader named one page per question, from the index alone.
 
-| Index line | Right page (60 answers) |
+First we kept our own file names. One index had each page's title, path and description. The other had what a reader falls back to for a page with only `type`: the file name as the title, the path, and no description. Each version ran three times.
+
+| Index line, our file names | Right page (60 answers) |
 |---|---|
 | Title, path and description | 60 (100%) |
 | File name and path only | 56 (93%) |
 
-The fallback lost one question three times and another once, and the difference could be chance (p = 0.12). Our file names are shortened titles, so the fallback was a good one. Where names said little, descriptions mattered more. In an index of project bundles whose titles were code names, an LLM reader picked the right bundle 65% of the time without descriptions and 89% with them; see [write descriptions by reading](write-descriptions-by-reading.md).
+The difference could be chance (p = 0.12). Our file names are shortened titles, so the fallback was a good one.
+
+Many bundles name files by identifier instead, such as `REQ-0012.md`. In one repository we counted, more than half of the pages a traceability tool writes are named this way. So we renamed every page of the same guide to a numbered file in its section directory, such as `checks/DOC-0042.md`, and kept the same questions. Each version ran five times.
+
+| Index line, numbered file names | Right page (100 answers) |
+|---|---|
+| Title, path and description | 95 (95%) |
+| Title and path, no description | 95 (95%) |
+| File name and path only | 6 (6%) |
+
+Without titles, no question got the right page in every run. With titles, 19 of the 20 did. The full lines beat the fallback on 19 questions and lost on none (p < 0.001).
+
+Descriptions added nothing in this test, because our titles are full sentences. Where titles said little, descriptions mattered. In an index of project bundles whose titles were code names, an LLM reader picked the right bundle 65% of the time without descriptions and 89% with them; see [write descriptions by reading](write-descriptions-by-reading.md).
 
 Skip the rule if nobody reads your index, or if a generator writes your pages and their metadata together from a source that already holds a title and summary. In both cases the extra keys add work without adding a reader.
 
@@ -81,6 +95,8 @@ A bundle that a tool maintains carries much more than these three keys; what mov
 
 ## How we know
 
-This is reasoned. We derived the rule from the specification's index format (OKF v0.3 §8) and enforced it with a check. We have not shown that the rule itself helps readers. In the lookup test above, a fallback index built from our file names did almost as well as the full one. We had written down before the runs that a gain under 10 points, or p of 0.05 or more, would not support the claim; the gain was 7 points, with p = 0.12. That test used one LLM model, about 150 index lines, 25 questions and three runs per version, scored by exact match. We did not test a bundle whose file names are numbers, dates or abbreviations. In a related test, putting pages into the OKF shape did not change how many questions an LLM agent answered correctly; see [structure did not raise accuracy](../agents/structure-did-not-raise-accuracy.md). What the rule gave us is an index that every page appears in with a sentence that describes it.
+Measured, for the claim in the title. The test used one LLM model, one guide of about 150 pages renamed to numbered files, 25 questions and five runs per version, scored by a script by exact match. Before the runs we wrote down that a gain under 10 points, or p of 0.05 or more, would not support the claim; the gain was 89 points. The runs with titles gave the same answers word for word each time, so read the result as 20 questions, not 100 answers. We did not test human readers, or whether requiring the keys makes writers write better descriptions.
 
-That part we counted. In our checked bundles, all of about 1,700 concept pages have a title and a description, and all of about 1,700 index lines to them carry a description. 96% of those lines repeat the page's description word for word. The other 4% were shortened or reworded when the line was written, so even with the key required, an index line can drift from its page. We found no large bundle without the rule to compare with: the traceability tool we use also requires both keys, so its pages have them too. The five failure messages above come from one run on copies.
+The rest is reasoned or counted. We derived the rule from the specification's index format (OKF v0.3 §8) and enforced it with a check. That descriptions help when titles are short comes from the separate test on project bundles, not from this one. In a related test, putting pages into the OKF shape did not change how many questions an LLM agent answered correctly; see [structure did not raise accuracy](../agents/structure-did-not-raise-accuracy.md).
+
+In our checked bundles, all of about 1,700 concept pages have a title and a description, and all of about 1,700 index lines to them carry a description. 96% of those lines repeat the page's description word for word. The other 4% were shortened or reworded when the line was written, so even with the key required, an index line can drift from its page. We found no large bundle without the rule to compare with: the traceability tool we use also requires both keys, so its pages have them too. The five failure messages above come from one run on copies.

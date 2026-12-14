@@ -54,7 +54,7 @@ From these the tool computes the reverse direction, an impact list (which docume
 
 ## `x-` keys hold what only the tool needs
 
-Future versions will not define `x-` keys, consumers must not reject them, and producers must keep them (OKF v0.3 §4.1, §11). The tool keeps a few dozen keys there, such as the code paths a document owns, its tests, and fingerprints ([Put everything your tool owns under x- keys](../extensions/keep-tool-data-in-extension-keys.md)).
+Future versions will not define `x-` keys, consumers must not reject them, and producers must keep them (OKF v0.3 §4.1, §11). The tool keeps a few dozen keys there, such as the code paths a document owns, its tests, and fingerprints. See [Tool values under plain keys that a later spec version defined drew a validator warning 4 times in 4, and under x- keys 0 in 4; about 620 non-OKF frontmatter blocks had no such key](../extensions/keep-tool-data-in-extension-keys.md).
 
 ```yaml
 x-acme-paths: [src/retry/]

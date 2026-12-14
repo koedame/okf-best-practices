@@ -7,7 +7,7 @@ x-okfbp-nav-title: "frontmatter와 본문의 구분"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/what-moves-to-frontmatter-and-what-stays-in-the-body.md
-x-okfbp-source-sha256: "00e73f51d6d6aea0f9541845402720fd0810226dfb21e27a9399ac1bb9973b23"
+x-okfbp-source-sha256: "5e2bac6aebc65212f91a3556f3847d9ed7392560715a19de533728ba68d58074"
 ---
 
 # 도구가 비교하는 값은 frontmatter에, 독자가 따져 볼 내용은 본문에 두세요
@@ -79,7 +79,7 @@ The report reads whatever files exist when it starts, and says nothing about mis
 - **미해결 질문에 대한 잠정 답변은 본문의 절입니다.** 그 기한, 담당자, 기한이 지나면 어떻게 되는지는 frontmatter 키 하나에 담습니다.
 - **의사 결정 기록에서 확인하지 않은 우려는 본문의 글머리 기호로 남깁니다.** 검사 도구가 읽는 줄 표시 세 가지("Checked:", "Not checking:", "Revisit:")를 붙입니다. 다시 볼 날짜는 새 키를 만들지 않고 표준 `stale_after`(OKF v0.3 §5.5)를 씁니다.
 
-**도구가 쓰는 값은 절대 손으로 고치지 않습니다.** 도구의 문서에는 키마다 누가 쓰는지가 나와 있습니다. 해시, 시각, 확인 기록은 도구의 몫입니다. [도구가 소유한 모든 것을 x- 키 아래에 두세요](../extensions/keep-tool-data-in-extension-keys.md)를 참고하세요.
+**도구가 쓰는 값은 절대 손으로 고치지 않습니다.** 도구의 문서에는 키마다 누가 쓰는지가 나와 있습니다. 해시, 시각, 확인 기록은 도구의 몫입니다. [나중 명세 버전이 정의한 일반 키 아래의 도구 값은 유효성 검사 도구의 경고를 4번 중 4번 받았고 x- 키 아래에서는 4번 중 0번이었으며, OKF가 아닌 frontmatter 블록 약 620개에는 그런 키가 없었습니다](../extensions/keep-tool-data-in-extension-keys.md)를 참고하세요.
 
 **사실 하나에 사본 하나. 두 번째 사본이 필요하면 생성합니다.** 관계는 frontmatter에 두고, 본문의 링크 블록은 그 값으로 다시 만듭니다. 범용 도구는 본문 링크만 읽기 때문입니다(OKF v0.3 §6.4. [범용 도구는 확장 키를 무시합니다](../limits/generic-tools-ignore-your-extensions.md)). 이 규칙을 한 번 어긴 적이 있습니다. 재확인을 한꺼번에 처리하면서 적은 이유를, 그 재확인이 다룬 링크, 코드, 테스트 항목마다 통째로 복사해 둔 것입니다. 도구의 변경 기록에 따르면 한 번들에서는 이 사본이 356줄로, frontmatter의 약 30%였습니다. 지금은 이유를 번들 안의 파일 한 곳에 두고, 각 항목에는 ID만 둡니다. 프로젝트 번들 세 개는 ID만 갖고 있습니다. 도구 자체의 번들에서는 예전 항목을 아직 마이그레이션하지 않아서, 문서 164개에 복사된 이유 약 1,100개가 남아 있고, 이는 frontmatter 글자 수의 11%입니다.
 
@@ -95,7 +95,7 @@ The report reads whatever files exist when it starts, and says nothing about mis
 - **병렬로 쓰는 작성자들이 도구가 쓰는 값에서 충돌합니다.** 우리의 대략적인 설계 문서에서는 변경의 59%가 핑거프린트만 다시 썼습니다([한 작업 사본에서 병렬로 일하는 에이전트는 같은 핑거프린트를 두고 다툽니다](../agents/parallel-agents-share-one-bundle.md)).
 - **필드가 있다고 채워지지는 않습니다.** 요구사항 약 670개 중 품질 시나리오가 있는 것은 9개, 의사 결정 기록 286개 중 확인하지 않은 우려의 절이 있는 것은 9개이고, 미해결 질문 99개 중 잠정 답변을 쓴 것은 하나도 없습니다.
 
-어떤 도구도 읽지 않는 값이라면 본문에 두세요. 손으로 쓴 번들에는 인덱스가 쓰는 키 세 개만 있으면 됩니다([type만이 아니라 title과 description도 필수로 합니다](require-three-keys.md)). 그런 번들의 frontmatter는 중앙값 5줄이고, 본문보다 긴 페이지는 1.6%입니다. frontmatter의 양은 도구가 비교하고 기록하는 것에 따라 정해집니다. 우리 이력에서는 세 줄이 늘었지만 비율은 줄었습니다.
+어떤 도구도 읽지 않는 값이라면 본문에 두세요. 손으로 쓴 번들에는 인덱스가 쓰는 키 세 개만 있으면 됩니다. [title과 description을 필수로 하세요: 파일 이름이 번호일 때, LLM 독자가 인덱스에서 맞는 페이지를 찾은 것은 100번 중 제목이 있으면 95번, 없으면 6번이었습니다](require-three-keys.md)를 참고하세요. 그런 번들의 frontmatter는 중앙값 5줄이고, 본문보다 긴 페이지는 1.6%입니다. frontmatter의 양은 도구가 비교하고 기록하는 것에 따라 정해집니다. 우리 이력에서는 세 줄이 늘었지만 비율은 줄었습니다.
 
 ## 근거
 
