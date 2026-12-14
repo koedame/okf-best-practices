@@ -7,7 +7,7 @@ x-okfbp-nav-title: "OKF でツールができること"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-tools-can-do-with-okf.md
-x-okfbp-source-sha256: "619ad88c418f85cb51163835c6943039dc2ea2c4706d1cbfb8bdd982b8347374"
+x-okfbp-source-sha256: "5e0556e43d48dfa572fd6bf003dabc7d3bdaa8bab421778bf1dd2ec5835e0916"
 ---
 
 # トレーサビリティツールは、OKF の type・frontmatter・x- キーを使って文書をチェックし、関係をたどり、再確認を求める
@@ -56,7 +56,7 @@ x-acme-relations:
 
 ## ツールだけが必要とするものは `x-` キーに置く
 
-今後のバージョンの仕様が `x-` キーを定義することはなく、コンシューマーはこのキーを拒否してはならず、プロデューサーは残さなければなりません（OKF v0.3 §4.1、§11）。ツールはここに数十のキーを置いています。文書が受け持つコードのパス、その文書のテスト、フィンガープリントなどです（[ツールが持つデータはすべて x- キーの下に置く](../extensions/keep-tool-data-in-extension-keys.md)）。
+今後のバージョンの仕様が `x-` キーを定義することはなく、コンシューマーはこのキーを拒否してはならず、プロデューサーは残さなければなりません（OKF v0.3 §4.1、§11）。ツールはここに数十のキーを置いています。文書が受け持つコードのパス、その文書のテスト、フィンガープリントなどです。[仕様の後のバージョンが定義した素のキーの下に置いたツールの値には、バリデーターが 4 回中 4 回警告し、x- キーの下では 4 回中 0 回で、OKF でない約 620 の frontmatter のブロックにそうしたキーは無かった](../extensions/keep-tool-data-in-extension-keys.md)を参照してください。
 
 ```yaml
 x-acme-paths: [src/retry/]

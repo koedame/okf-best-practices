@@ -7,7 +7,7 @@ x-okfbp-nav-title: "바꾸기 어려운 것 표시"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/flag-hard-to-change-things-built-before-they-are-decided.md
-x-okfbp-source-sha256: "117fc38d058207e1e825ab11acc20ec1c14e8fc88cd0b3a335b7f315cab13599"
+x-okfbp-source-sha256: "8afff68930f00cfde941f3e2c306cbe659d21f4dfc1bb9729a2e0add535d5a12"
 ---
 
 # 스키마, 공개 API, 저장 형식, 발급한 ID를 결정하기 전에 만들었다면 표시하세요
@@ -81,4 +81,4 @@ x-acme-hard-to-change: identifier
 
 **측정하지 않은 것.** 검사는 경고할 뿐, 누군가 결정하게 만들지는 않습니다. 검사를 추가한 뒤 한 주 동안 마이그레이션 일곱 개 중 세 개가 들어왔고, 일곱 개 중 결정하는 페이지가 생긴 것은 없었습니다. 피한 재작업은 세지 않았고, 먼저 결정하는 쪽이 비용이 더 적다고 주장하지도 않습니다. 실제 사례 일곱 개는 모두 번들 하나에서 나왔습니다.
 
-이 검사는 [모든 의사 결정 기록에 검증하지 않은 것을 적는 절을 두세요](write-down-what-you-did-not-verify.md)와 다릅니다. 그 페이지는 무엇을 확인하지 않았는지 묻습니다. 이 페이지는 누군가 결정하기 전에 그것을 만들었는지 묻습니다.
+이 검사는 [검증하지 않은 것 적기](write-down-what-you-did-not-verify.md)와 다릅니다. 그 페이지는 무엇을 확인하지 않았는지 묻습니다. 이 페이지는 누군가 결정하기 전에 그것을 만들었는지 묻습니다.

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "按卡住的工作量排序阅读"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/read-in-order-of-waiting-and-what-it-holds-up.md
-x-okfbp-source-sha256: "ef50006adb30daaa44efa184e2e0ef4675fe9a76e6102edf2aa85a3f75da36f6"
+x-okfbp-source-sha256: "4c385c0319bddd0dd45b8d0bfba0079273cb9741c25398816f94a1a993730ca1"
 ---
 
 # 等人处理的条目，按它卡住的工作量排序阅读，并统计建在未评审页面上的内容
@@ -58,4 +58,4 @@ sort waiting items by:
 
 证据等级：实测 (`measured`)，只测了一次：一个 bundle、一天、运行一次状态报告。上面的数字是那次运行打印出来的，为写这一页重新数过。它们说明，在那个 bundle 里，等待天数和下游数量指向的是不同的条目。按这个顺序读，是否更快清空了队列、是否减少了返工，我们没有测量。你的数字会有所不同。
 
-参见[先用工具展示问题，再考虑用它拦下工作](visibility-over-enforcement.md)和[信任字段只写在必须与来源同步的页面上](../trust/trust-fields-where-they-pay.md)。
+参见[可见优先于强制](visibility-over-enforcement.md)和[信任字段只写在必须与来源同步的页面上](../trust/trust-fields-where-they-pay.md)。

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "标出过早建起的难改之物"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/flag-hard-to-change-things-built-before-they-are-decided.md
-x-okfbp-source-sha256: "117fc38d058207e1e825ab11acc20ec1c14e8fc88cd0b3a335b7f315cab13599"
+x-okfbp-source-sha256: "8afff68930f00cfde941f3e2c306cbe659d21f4dfc1bb9729a2e0add535d5a12"
 ---
 
 # schema、公开 API、存储格式和已发出的 ID，在决定之前就建起来时要标出来
@@ -47,7 +47,7 @@ x-acme-hard-to-change: identifier
 
 - 没有页面负责这个条目。
 - 负责的页面，或者它所依赖的某个页面，被标为提案。
-- 有一个指向负责页面的待解决问题，仍是草稿。带临时答案、且截止日期还没过的问题不算。见[给待解决问题一个临时答案、一个截止日期和一个负责人](give-open-questions-a-provisional-answer-and-a-closing-day.md)。
+- 有一个指向负责页面的待解决问题，仍是草稿。带临时答案、且截止日期还没过的问题不算。见[待解决问题的临时答案](give-open-questions-a-provisional-answer-and-a-closing-day.md)。
 
 这项检查只看项目声明过的代码范围，不管界面和样式。它只发警告，不拦截。
 
@@ -81,4 +81,4 @@ x-acme-hard-to-change: identifier
 
 **没有测量的内容。** 检查只发警告，不会让任何人去做决定。检查加入后的那一周里，七个迁移中有三个是在这期间加入的，七个都没有得到决定它的页面。我们没有避免了多少返工的统计，也不主张先决定花的代价更小。七个真实案例都来自同一个 bundle。
 
-这项检查与[给每份决策记录加一节“没有验证的内容”](write-down-what-you-did-not-verify.md)不同。那一页问的是你没检查什么，这一页问的是这样东西是不是在有人决定之前就建好了。
+这项检查与[写下没有验证的内容](write-down-what-you-did-not-verify.md)不同。那一页问的是你没检查什么，这一页问的是这样东西是不是在有人决定之前就建好了。

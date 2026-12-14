@@ -7,7 +7,7 @@ x-okfbp-nav-title: "사람의 서명은 자기 선언"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/human-claims-are-self-declared.md
-x-okfbp-source-sha256: "8b73f1939e70b545094c6ce3bc062aa1d41736718a2a84ef98cece08549dd246"
+x-okfbp-source-sha256: "fef9684df38af615771287d9d72e83e56dd4598616c280ef0f9f3f534fa8562b"
 ---
 
 # 사람의 서명은 자기 선언이므로, 명령을 입력하는 사람은 누구든 기록할 수 있습니다
@@ -53,4 +53,4 @@ checks:
 
 처음 집계했을 때는 번들 설정 약 20개에 `identities`나 `verify-author`가 없었고, 우리가 찾은 `human:` 검증 25개는 모두 한 번들에 있었으며 모두 자기 선언이었습니다. 나중에 설정 24개를 집계했을 때도 이 검사를 켠 번들은 없었습니다. 지금은 `human:` 검토가 여러 번들에 있는데도 그렇습니다. 이 검토들에 검사를 돌려 보지 않았으므로 몇 개가 일치할지는 말할 수 없습니다. 실제로 쓰는 중에 잘못되었거나 거짓인 서명을 본 적은 없습니다. 다만 찾아보지도 않았습니다. 독자의 환경에서는 수치가 다를 수 있습니다.
 
-우리가 대신 따르는 규칙은 [사람이 그 문서를 확인했을 때만 사람의 확인을 기록하세요](../people/what-human-confirmation-means.md)를, 기계 확인에 머무는 이름은 [팀 행위자의 확인은 사람의 검토로 치지 않으니, 행위자 이름부터 정하세요](team-is-not-human.md)를 참고하세요.
+우리가 대신 따르는 규칙은 [사람의 확인이 뜻하는 것](../people/what-human-confirmation-means.md)을, 기계 확인에 머무는 이름은 [팀 행위자의 확인은 사람의 검토로 치지 않으니, 행위자 이름부터 정하세요](team-is-not-human.md)를 참고하세요.

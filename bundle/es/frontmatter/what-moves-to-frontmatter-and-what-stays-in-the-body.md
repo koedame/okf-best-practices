@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Frontmatter o cuerpo"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/what-moves-to-frontmatter-and-what-stays-in-the-body.md
-x-okfbp-source-sha256: "00e73f51d6d6aea0f9541845402720fd0810226dfb21e27a9399ac1bb9973b23"
+x-okfbp-source-sha256: "5e2bac6aebc65212f91a3556f3847d9ed7392560715a19de533728ba68d58074"
 ---
 
 # Poner en el frontmatter lo que compara una herramienta y en el cuerpo lo que sopesa quien lee
@@ -79,7 +79,7 @@ Nuestros registros de diseño trazan la misma línea tres veces:
 - **Una respuesta provisional a una pregunta abierta es una sección del cuerpo.** Su plazo, su responsable y lo que ocurre cuando vence son una clave de frontmatter.
 - **Las preocupaciones sin comprobar de un registro de decisión se quedan como viñetas del cuerpo**, con tres marcas de línea que lee el checker («Checked:», «Not checking:», «Revisit:»). Una fecha de revisión usa la clave estándar `stale_after` (OKF v0.3 §5.5) en lugar de una clave nueva.
 
-**Los valores que escribe la herramienta nunca se editan a mano.** La documentación de la herramienta indica, para cada clave, quién la escribe. Los hashes, las horas y los registros de comprobación son de la herramienta. Véase [Poner bajo claves x- todo lo que es propio de una herramienta](../extensions/keep-tool-data-in-extension-keys.md).
+**Los valores que escribe la herramienta nunca se editan a mano.** La documentación de la herramienta indica, para cada clave, quién la escribe. Los hashes, las horas y los registros de comprobación son de la herramienta. Véase [Los valores de herramienta bajo claves simples que definió una versión posterior de la especificación provocaron una advertencia del validador 4 veces de 4, y bajo claves x-, 0 de 4; unos 620 bloques de frontmatter ajenos a OKF no tenían ninguna de esas claves](../extensions/keep-tool-data-in-extension-keys.md).
 
 **Un dato, una copia. Si hace falta una segunda copia, se genera.** Las relaciones viven en el frontmatter, y el bloque de enlaces del cuerpo se regenera a partir de ellas, porque las herramientas genéricas solo leen los enlaces del cuerpo (OKF v0.3 §6.4; [Las herramientas genéricas ignoran las claves de extensión](../limits/generic-tools-ignore-your-extensions.md)). Incumplimos esta regla una vez. El motivo de un lote de nuevas revisiones se copió entero en cada entrada de enlace, de código y de prueba que abarcaba. La nota de cambios de la herramienta registra un bundle en el que esas copias sumaban 356 líneas, alrededor del 30 % de su frontmatter. Ahora el motivo vive una sola vez en un archivo del bundle, y cada entrada guarda un ID. Tres bundles de proyecto solo llevan los ID. En el bundle de la propia herramienta, las entradas antiguas no se han migrado: quedan unos 1100 motivos copiados en 164 documentos, el 11 % de los caracteres de su frontmatter.
 
@@ -95,7 +95,7 @@ El recuento que hay detrás de la tabla ocupa menos de 100 líneas de código: p
 - **Quienes escriben en paralelo chocan en los valores que escribe la herramienta.** En nuestros documentos de diseño poco detallados, el 59 % de los cambios solo reescribía huellas digitales ([Varios agentes en paralelo en una misma copia de trabajo compiten por las mismas huellas digitales](../agents/parallel-agents-share-one-bundle.md)).
 - **Un campo no se rellena por el hecho de existir.** 9 de unos 670 requisitos llevan un escenario de calidad, 9 de 286 registros de decisión tienen la sección de preocupaciones sin comprobar, y ninguna de 99 preguntas abiertas usa una respuesta provisional.
 
-Si ninguna herramienta lee un valor, su sitio es el cuerpo. Un bundle escrito a mano solo necesita las tres claves que usa un índice ([Exigir title y description, no solo type](require-three-keys.md)): la mediana de su frontmatter es de 5 líneas, y es más largo que el cuerpo en el 1,6 % de las páginas. La cantidad depende de lo que una herramienta compara y registra: en nuestro historial creció tres líneas mientras su proporción bajaba.
+Si ninguna herramienta lee un valor, su sitio es el cuerpo. Un bundle escrito a mano solo necesita las tres claves que usa un índice; véase [Exigir title y description: con nombres de archivo numerados, un lector LLM encontró la página correcta desde el índice 95 veces de 100 con títulos y 6 sin ellos](require-three-keys.md). La mediana de su frontmatter es de 5 líneas, y es más largo que el cuerpo en el 1,6 % de las páginas. La cantidad depende de lo que una herramienta compara y registra: en nuestro historial creció tres líneas mientras su proporción bajaba.
 
 ## Cómo lo sabemos
 

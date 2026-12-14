@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Tres cosas llamadas «confirmado»"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/three-things-called-confirmed.md
-x-okfbp-source-sha256: "9bbe4409408a416f7c0cf7c8a2a5a3a86b72ab576d2f46a1ebb7bc05671499c4"
+x-okfbp-source-sha256: "ecddb156ddb642abf1e57cb577afce05a398d6749d0ca05dee7d425cdcf1377d"
 ---
 
 # Tres cosas distintas se llaman «confirmado», así que conviene llevar tres registros
@@ -75,4 +75,4 @@ Hubo 48 páginas con uno de los dos estados sin el otro, frente a 13 con ambos. 
 
 En nuestros bundles, 13 páginas de necesidad enlazan con un dueño: 5 en un bundle y 8 en otro. Ninguna lleva una validación. Por eso no tenemos ningún caso en que mantener los estados separados detectara un error en el uso real, y no podemos afirmar que reduzca el trabajo repetido. Contamos los enlaces y los registros de validación con una sola búsqueda en el frontmatter de esos bundles. Las cifras de otros equipos pueden ser distintas.
 
-Véanse también [Un actor team nunca es una revisión humana](team-is-not-human.md), sobre quién puede firmar una revisión, y [Registrar una confirmación humana solo cuando esa persona haya comprobado ese documento](../people/what-human-confirmation-means.md), sobre cuándo se pone el nombre de una persona.
+Véanse también [Un actor team nunca es una revisión humana](team-is-not-human.md), sobre quién puede firmar una revisión, y [Qué significa la confirmación humana](../people/what-human-confirmation-means.md), sobre cuándo se pone el nombre de una persona.

@@ -56,4 +56,4 @@ The "built on unreviewed pages" line is the same count turned around. It tells y
 
 Measured, once: one bundle, one day, one run of the status report. The figures above are what that run printed, re-counted for this page. They show that waiting days and downstream count point at different items in that bundle. We did not measure whether reading in this order cleared the queue faster or reduced rework. Your numbers will differ.
 
-See [Use the tooling to show problems before you use it to block work](visibility-over-enforcement.md) and [Put trust fields only on the pages that must keep up with a source](../trust/trust-fields-where-they-pay.md).
+See [Visibility over enforcement](visibility-over-enforcement.md) and [Put trust fields only on the pages that must keep up with a source](../trust/trust-fields-where-they-pay.md).

@@ -73,4 +73,4 @@ Measured, in two ways. The definitions come from the specification's trust tiers
 
 In our bundles, 13 need pages link to an owner, 5 in one bundle and 8 in another. None carries a validation. So we have no case where keeping the states apart caught a mistake in real use, and we cannot say it reduces rework. We counted the links and the validation records with one search over the frontmatter of those bundles. Your numbers may differ.
 
-See also [A team actor is never a human review](team-is-not-human.md) for who may sign a review, and [Record a human confirmation only when that person checked that document](../people/what-human-confirmation-means.md) for when a person's name goes on one.
+See also [A team actor is never a human review](team-is-not-human.md) for who may sign a review, and [What human confirmation means](../people/what-human-confirmation-means.md) for when a person's name goes on one.

@@ -45,7 +45,7 @@ x-acme-hard-to-change: identifier
 
 - No page owns the item.
 - The owning page, or a page it depends on, is marked as a proposal.
-- An open question that points at the owner is still a draft. A question with a provisional answer whose closing day has not passed does not count. See [Give an open question a provisional answer, a closing day and an owner](give-open-questions-a-provisional-answer-and-a-closing-day.md).
+- An open question that points at the owner is still a draft. A question with a provisional answer whose closing day has not passed does not count. See [Provisional answers for open questions](give-open-questions-a-provisional-answer-and-a-closing-day.md).
 
 The check looks only inside the code the project declares, and leaves screens and styles alone. It warns. It does not block.
 
@@ -79,4 +79,4 @@ No file was in the proposal or open-question state. Of the 89 warnings, 63 (71%)
 
 **What we did not measure.** The check warns; it does not make anyone decide. In the week after it was added, three of the seven migrations arrived and none of the seven got a deciding page. We have no count of rework avoided, and we do not claim that deciding first costs less. All seven real cases come from one bundle.
 
-The check is different from [Give every decision record a section for what you did not verify](write-down-what-you-did-not-verify.md). That page asks what you did not check. This one asks whether the thing was built before anyone decided it.
+The check is different from [Write down what you did not verify](write-down-what-you-did-not-verify.md). That page asks what you did not check. This one asks whether the thing was built before anyone decided it.

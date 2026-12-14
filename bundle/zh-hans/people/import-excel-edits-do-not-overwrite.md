@@ -7,7 +7,7 @@ x-okfbp-nav-title: "表格修改绝不覆盖"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/import-excel-edits-do-not-overwrite.md
-x-okfbp-source-sha256: "17a797d23ba333d393f1b1c32c07bf6beccefaaa6279bc1915d1f20ff4a3b66c"
+x-okfbp-source-sha256: "ea8f62b300950d2929c8428f15dfc4cc08040e1651387431cfab9de40027bbb4"
 ---
 
 # 通过绝不覆盖的导入，接收电子表格里的修改
@@ -30,7 +30,7 @@ x-okfbp-source-sha256: "17a797d23ba333d393f1b1c32c07bf6beccefaaa6279bc1915d1f20f
 - **让指纹覆盖表格能改动的每一列。** 什么算“文档里改过”，由指纹决定。我们的指纹覆盖了标题、描述和正文，但没有覆盖链接和状态。导出后链接或状态有变化的文档，没有被标为冲突。
 - **报告被删除的行，但不据此行动。** 电子表格里缺少的行放进 `removed` 列表。把文档标为已弃用之前，要由人确认；参见 [决策被取代时，保留旧记录并标记](supersede-dont-delete.md)。
 - **保留不认识的列。** 导出程序没有写过的列，作为额外数据原样返回，不丢弃。评审者加了一列“备注”，就是在告诉你一些事。
-- **报告对不该由他们编辑的字段所做的修改。** 如果评审者在表里改了可信度的值，导入会把它单独列出。评审者在单元格里写“已评审”，并不等于对文档的人工确认；参见 [只有本人检查过该文档，才记录人工确认](what-human-confirmation-means.md)。
+- **报告对不该由他们编辑的字段所做的修改。** 如果评审者在表里改了可信度的值，导入会把它单独列出。评审者在单元格里写“已评审”，并不等于对文档的人工确认；参见 [人工确认的含义](what-human-confirmation-means.md)。
 - **导入时不要提高可信度。** 根据电子表格更新的文档，在有人看过差异之前，保持未确认。
 
 导入报告的样子如下：

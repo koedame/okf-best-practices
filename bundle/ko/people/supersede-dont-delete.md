@@ -7,7 +7,7 @@ x-okfbp-nav-title: "대체하되 삭제하지 않기"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/supersede-dont-delete.md
-x-okfbp-source-sha256: "d16e56a5ed98aa5e766baa715841602ca4aff5ec236cfc3e1b0da43317a50621"
+x-okfbp-source-sha256: "0c20024f5ca608005e7e608148f0628d00b8f7946b78171114f677b0f9df8bfc"
 ---
 
 # 결정이 대체되면 이전 기록을 남기고 표시하세요
@@ -22,7 +22,7 @@ x-okfbp-source-sha256: "d16e56a5ed98aa5e766baa715841602ca4aff5ec236cfc3e1b0da433
 
 **부분 대체**. 이전 기록에는 결정이 여섯 개 있었습니다. 첫 번째는 "문서를 OKF로 옮기지 않는다"였습니다. 일주일도 안 되어 새 기록에서 이 결정 하나만 뒤집었고, 오래된 페이지를 탐지하는 방법에 관한 나머지 다섯 개는 그대로 유효했습니다. 이전 기록을 삭제하거나 전체를 deprecated로 표시했다면 아직 유효한 결정 다섯 개까지 가려졌을 것입니다.
 
-**전체 대체**. 한 검사가 작업 세션의 종료를 막도록 정한 기록이, 며칠 뒤 같은 검사가 알리기만 하도록 정한 기록으로 대체되었습니다 ([도구는 작업을 막기 전에 먼저 문제를 보여 주는 데 쓰세요](visibility-over-enforcement.md) 참고). 이전 기록에서 아직 적용되는 내용은 없었습니다.
+**전체 대체**. 한 검사가 작업 세션의 종료를 막도록 정한 기록이, 며칠 뒤 같은 검사가 알리기만 하도록 정한 기록으로 대체되었습니다 ([차단보다 가시화](visibility-over-enforcement.md) 참고). 이전 기록에서 아직 적용되는 내용은 없었습니다.
 
 ## 대응
 

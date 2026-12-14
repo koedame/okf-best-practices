@@ -74,7 +74,7 @@ If a job turns checker findings into issues, decide what happens to errors in ev
 - **The flag can be forgotten.** A project left with the flag set files nothing. Whoever sets it should own removing it.
 - **Activity rules are rough.** Thirty minutes and seven days were our choices. The count above supports a hold after recent commits, but we did not try other windows, and we have not yet measured the rules in operation: only one warning issue has been filed since they were added.
 
-Consider not filing issues for warnings at all. If the warnings are shown where people already look, in lint output, on a traceability page, at the end of a session, an issue adds a second copy that must be closed by hand. File issues only when a warning needs an owner and a due date. See [use the tooling to show problems before you use it to block work](visibility-over-enforcement.md).
+Consider not filing issues for warnings at all. If the warnings are shown where people already look, in lint output, on a traceability page, at the end of a session, an issue adds a second copy that must be closed by hand. File issues only when a warning needs an owner and a due date. See [Visibility over enforcement](visibility-over-enforcement.md).
 
 ## How we know
 

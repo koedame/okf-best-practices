@@ -7,7 +7,7 @@ x-okfbp-nav-title: "取り戻しにくいものの先行作成"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/flag-hard-to-change-things-built-before-they-are-decided.md
-x-okfbp-source-sha256: "117fc38d058207e1e825ab11acc20ec1c14e8fc88cd0b3a335b7f315cab13599"
+x-okfbp-source-sha256: "8afff68930f00cfde941f3e2c306cbe659d21f4dfc1bb9729a2e0add535d5a12"
 ---
 
 # スキーマ、公開 API、保存形式、発行済みの ID は、決める前に作られたら印を付ける
@@ -47,7 +47,7 @@ x-acme-hard-to-change: identifier
 
 - その項目を持つページがありません。
 - 持ち主のページ、またはそれが依存するページに、提案の印が付いています。
-- 持ち主を指す未決事項が、まだドラフトです。暫定の答えを持つ問いで、期日を過ぎていないものは数えません。[未決事項には、暫定の答えと、期日と、閉じる担当者を持たせる](give-open-questions-a-provisional-answer-and-a-closing-day.md)を参照してください。
+- 持ち主を指す未決事項が、まだドラフトです。暫定の答えを持つ問いで、期日を過ぎていないものは数えません。[未決事項の暫定の答え](give-open-questions-a-provisional-answer-and-a-closing-day.md)を参照してください。
 
 チェックが見るのは、プロジェクトが宣言したコードの中だけで、画面とスタイルは対象にしません。警告を出すだけで、作業は止めません。
 
@@ -81,4 +81,4 @@ x-acme-hard-to-change: identifier
 
 **測っていないこと。** このチェックは警告を出すだけで、誰かに決めさせるわけではありません。チェックを足してからの 1 週間に、7 件の移行ファイルのうち 3 件が入りましたが、7 件のどれにも決定するページはできませんでした。避けられたやり直しの数はなく、先に決めるほうが安くつく、とは言いません。本物の 7 件は、どれも 1 つのバンドルのものです。
 
-このチェックは、[決定レコードには必ず、確認していないことを書く節を設ける](write-down-what-you-did-not-verify.md)とは別のものです。あちらは何を確かめなかったかを問い、こちらは、誰かが決める前にそのものが作られていないかを問います。
+このチェックは、[未確認事項の節](write-down-what-you-did-not-verify.md)とは別のものです。あちらは何を確かめなかったかを問い、こちらは、誰かが決める前にそのものが作られていないかを問います。

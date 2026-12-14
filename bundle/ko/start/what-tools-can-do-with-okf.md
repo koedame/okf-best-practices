@@ -7,7 +7,7 @@ x-okfbp-nav-title: "OKF로 도구가 하는 일"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-tools-can-do-with-okf.md
-x-okfbp-source-sha256: "619ad88c418f85cb51163835c6943039dc2ea2c4706d1cbfb8bdd982b8347374"
+x-okfbp-source-sha256: "5e0556e43d48dfa572fd6bf003dabc7d3bdaa8bab421778bf1dd2ec5835e0916"
 ---
 
 # 추적성 도구는 OKF의 타입, frontmatter, x- 키를 바탕으로 문서를 검사하고 추적하고 재확인합니다
@@ -56,7 +56,7 @@ x-acme-relations:
 
 ## 도구만 쓰는 값은 `x-` 키에 둡니다
 
-앞으로 나올 버전은 `x-` 키를 정의하지 않으며, 소비자는 이 키를 거부해서는 안 되고 생산자는 보존해야 합니다(OKF v0.3 §4.1, §11). 도구는 여기에 키 수십 개를 둡니다. 문서가 맡은 코드 경로, 문서의 테스트, 핑거프린트 같은 것들입니다([도구가 소유한 모든 것을 x- 키 아래에 두세요](../extensions/keep-tool-data-in-extension-keys.md)).
+앞으로 나올 버전은 `x-` 키를 정의하지 않으며, 소비자는 이 키를 거부해서는 안 되고 생산자는 보존해야 합니다(OKF v0.3 §4.1, §11). 도구는 여기에 키 수십 개를 둡니다. 문서가 맡은 코드 경로, 문서의 테스트, 핑거프린트 같은 것들입니다. [나중 명세 버전이 정의한 일반 키 아래의 도구 값은 유효성 검사 도구의 경고를 4번 중 4번 받았고 x- 키 아래에서는 4번 중 0번이었으며, OKF가 아닌 frontmatter 블록 약 620개에는 그런 키가 없었습니다](../extensions/keep-tool-data-in-extension-keys.md)를 참고하세요.
 
 ```yaml
 x-acme-paths: [src/retry/]

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "工具能用 OKF 做什么"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-tools-can-do-with-okf.md
-x-okfbp-source-sha256: "619ad88c418f85cb51163835c6943039dc2ea2c4706d1cbfb8bdd982b8347374"
+x-okfbp-source-sha256: "5e0556e43d48dfa572fd6bf003dabc7d3bdaa8bab421778bf1dd2ec5835e0916"
 ---
 
 # 借助 OKF 的 type、frontmatter 和 x- 键，可追溯性工具得以检查、追溯和复查文档
@@ -56,7 +56,7 @@ x-acme-relations:
 
 ## 只有工具需要的东西放在 `x-` 键里
 
-今后的版本不会定义 `x-` 键，消费者不得拒绝它们，生产者必须保留它们 (OKF v0.3 §4.1、§11)。这个工具在这里放了几十个键，例如某份文档负责的代码路径、它的测试以及各种指纹 ([工具自己的数据一律放在 x- 键下](../extensions/keep-tool-data-in-extension-keys.md))。
+今后的版本不会定义 `x-` 键，消费者不得拒绝它们，生产者必须保留它们 (OKF v0.3 §4.1、§11)。这个工具在这里放了几十个键，例如某份文档负责的代码路径、它的测试以及各种指纹。参见[工具的值放在规范后来版本定义的普通键下，验证器 4 次中 4 次发出警告，放在 x- 键下则 4 次中 0 次；约 620 个非 OKF 的 frontmatter 块里没有这样的键](../extensions/keep-tool-data-in-extension-keys.md)。
 
 ```yaml
 x-acme-paths: [src/retry/]

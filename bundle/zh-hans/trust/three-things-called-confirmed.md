@@ -7,7 +7,7 @@ x-okfbp-nav-title: "三件被叫作已确认的事"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/three-things-called-confirmed.md
-x-okfbp-source-sha256: "9bbe4409408a416f7c0cf7c8a2a5a3a86b72ab576d2f46a1ebb7bc05671499c4"
+x-okfbp-source-sha256: "ecddb156ddb642abf1e57cb577afce05a398d6749d0ca05dee7d425cdcf1377d"
 ---
 
 # 三件不同的事都被叫作“已确认”，所以要分三份记录
@@ -75,4 +75,4 @@ x-acme-validated:
 
 在我们的 bundle 里，13 个需要页面链接到了负责人，其中一个 bundle 有 5 个，另一个有 8 个。没有一个带有认可记录。所以在实际使用中，我们没有遇到过这样一个案例：把几种状态分开保存，抓住了一个错误；也就不能说这样做减少了返工。链接和认可记录的数量，是对这些 bundle 的 frontmatter 做一次搜索得到的。你的数字可能不同。
 
-另见：谁可以签署评审，参见[team 执行者不算人工评审，执行者名称要先定好](team-is-not-human.md)；什么时候可以写上某个人的名字，参见[只有本人检查过该文档，才记录人工确认](../people/what-human-confirmation-means.md)。
+另见：谁可以签署评审，参见[team 执行者不算人工评审，执行者名称要先定好](team-is-not-human.md)；什么时候可以写上某个人的名字，参见[人工确认的含义](../people/what-human-confirmation-means.md)。
