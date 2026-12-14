@@ -7,7 +7,7 @@ x-okfbp-nav-title: "中断工作的剩余步骤"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/tasks-md-for-interrupted-work.md
-x-okfbp-source-sha256: "e5ddc8460a98b20d5a61324a1c1ffdf5e4ea57a9005e246bed2bd6f38de4a833"
+x-okfbp-source-sha256: "9648fd55931c491ea8d84d0f8cf2c0ae38c9568355392dd7a6bf1076dae5e9d7"
 ---
 
 # 在智能体的工作可能被打断之前，先写下剩余步骤
@@ -101,7 +101,7 @@ Do not change files that the list does not name.
 
 如果每次接续的会话都会在提示词里拿到原始请求或计划，你也许不需要它。在我们的测试中，这样做的效果和任何清单一样好。如果分支和它的拉取请求已经承载了计划，它们也许能起到同样的作用；这一点我们没有测试。
 
-关于更新日志记录什么，见[在 16 次变更中，拿到提交信息的 LLM 更新日志写作者在 48 行中有 41 行保留了理由，只拿到 diff 的有 27 行；差距来自 5 次变更，没有达到我们事先定下的标准](../index-and-log/write-the-log-in-the-same-change.md)。关于把遗留问题交给下一个智能体，见[在会话结束时告诉人，在下一次会话开始时告诉智能体](notify-at-the-right-moment.md)。
+关于更新日志记录什么，见[在同一次变更里写更新日志](../index-and-log/write-the-log-in-the-same-change.md)。关于把遗留问题交给下一个智能体，见[通知的时机](notify-at-the-right-moment.md)。
 
 ## 证据
 

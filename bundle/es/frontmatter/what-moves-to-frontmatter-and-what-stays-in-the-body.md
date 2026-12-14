@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Frontmatter o cuerpo"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/what-moves-to-frontmatter-and-what-stays-in-the-body.md
-x-okfbp-source-sha256: "5e2bac6aebc65212f91a3556f3847d9ed7392560715a19de533728ba68d58074"
+x-okfbp-source-sha256: "d4a94c4e4e75be2c3515b1ce7b5b9007fbb947405dd9ef7e804c679e6c920b4c"
 ---
 
 # Poner en el frontmatter lo que compara una herramienta y en el cuerpo lo que sopesa quien lee
@@ -92,7 +92,7 @@ El recuento que hay detrás de la tabla ocupa menos de 100 líneas de código: p
 - **Los diffs son sobre todo contabilidad.** De unos 7200 cambios de documentos en el historial de la herramienta, el 72 % solo cambió el frontmatter, y el 77 % de todas las líneas modificadas eran líneas de frontmatter. En los bundles de proyecto fueron el 71 % y el 47 %. Véase [Calcular la huella digital sobre el contenido normalizado](../extensions/fingerprint-normalized-content.md).
 - **El cuerpo queda lejos del principio del archivo.** Quien abre un documento lee una mediana de 17 líneas antes de la primera línea del cuerpo.
 - **Los renderizadores genéricos muestran el frontmatter como texto**, en todas las páginas que probamos ([El frontmatter rompe las herramientas que leen las páginas como texto plano](../adopt/frontmatter-breaks-exports.md)).
-- **Quienes escriben en paralelo chocan en los valores que escribe la herramienta.** En nuestros documentos de diseño poco detallados, el 59 % de los cambios solo reescribía huellas digitales ([Varios agentes en paralelo en una misma copia de trabajo compiten por las mismas huellas digitales](../agents/parallel-agents-share-one-bundle.md)).
+- **Quienes escriben en paralelo chocan en los valores que escribe la herramienta.** En nuestros documentos de diseño poco detallados, el 59 % de los cambios solo reescribía huellas digitales ([Agentes en paralelo en un bundle](../agents/parallel-agents-share-one-bundle.md)).
 - **Un campo no se rellena por el hecho de existir.** 9 de unos 670 requisitos llevan un escenario de calidad, 9 de 286 registros de decisión tienen la sección de preocupaciones sin comprobar, y ninguna de 99 preguntas abiertas usa una respuesta provisional.
 
 Si ninguna herramienta lee un valor, su sitio es el cuerpo. Un bundle escrito a mano solo necesita las tres claves que usa un índice; véase [Exigir title y description: con nombres de archivo numerados, un lector LLM encontró la página correcta desde el índice 95 veces de 100 con títulos y 6 sin ellos](require-three-keys.md). La mediana de su frontmatter es de 5 líneas, y es más largo que el cuerpo en el 1,6 % de las páginas. La cantidad depende de lo que una herramienta compara y registra: en nuestro historial creció tres líneas mientras su proporción bajaba.

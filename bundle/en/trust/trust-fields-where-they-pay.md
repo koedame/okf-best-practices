@@ -22,7 +22,7 @@ Everything in this part of [the specification](https://github.com/open-knowledge
 | `generated` | `{ by, at }`, with `by` required. `generated.at` is the last meaningful change to the content; whitespace, formatting and link repairs do not update it. (§5.2) |
 | `verified` | A list of `{ by, at }` events, both keys required; an event missing either is ignored. A single event may be written as a mapping. (§5.2) |
 | trust tier | Computed from the `verified` events that are current. See [A team actor is never a human review](team-is-not-human.md). (§5.3) |
-| `status`, `stale_after` | Lifecycle. See [Use only draft, stable and deprecated](three-status-values.md) and [Leave stale_after empty unless the review date is real](stale-after-or-history.md). (§5.4, §5.5) |
+| `status`, `stale_after` | Lifecycle. See [Use only draft, stable and deprecated](three-status-values.md) and [stale_after or history](stale-after-or-history.md). (§5.4, §5.5) |
 
 Times are RFC 3339 date-times or full dates. A date-time without an offset is invalid, and `generated.at` and `verified[].at` should be date-times (OKF v0.3 §5). There is no key for a content hash. A hash goes in an extension key named `x-<producer>-<name>` (OKF v0.3 §4.1).
 
@@ -65,7 +65,7 @@ Two rules make it work:
 
 ![Trust fields went only where a mismatch must stop work.](trust-fields-where-they-pay.svg)
 
-Every other bundle carries `type`, `title` and `description`, and no trust fields. Its staleness comes from version history; see [Leave stale_after empty unless the review date is real](stale-after-or-history.md).
+Every other bundle carries `type`, `title` and `description`, and no trust fields. Its staleness comes from version history; see [stale_after or history](stale-after-or-history.md).
 
 ## What it costs, and when not to do it
 

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "从零开始"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/starting-from-nothing.md
-x-okfbp-source-sha256: "9c36520e5ad5bc5f838980e1cc55c8fb0a5bc0724b9fd95fd79db562bd971b98"
+x-okfbp-source-sha256: "75bb45e10965c56047a03c6b180f395135676fdb1f5762585ef36ed16108cbba"
 ---
 
 # 从零开始的 bundle 先标为草稿，等代码和测试到位后再打开所有检查
@@ -38,7 +38,7 @@ x-okfbp-source-sha256: "9c36520e5ad5bc5f838980e1cc55c8fb0a5bc0724b9fd95fd79db562
 
 文档先于代码写，之后就得照着代码改写。先写文档的那个项目，bundle 的提交数接近代码提交数的两倍，而且还积压着一批问题，都是要让文档与已经发布的代码保持一致。
 
-如果你的项目已经有文档，就不要从零开始。按照[你的第一个 bundle](your-first-bundle.md)，移入一个你在维护的目录。
+如果你的项目已经有文档，就不要从零开始。按照[第一个 bundle](your-first-bundle.md)，移入一个你在维护的目录。
 
 ## 证据
 

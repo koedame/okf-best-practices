@@ -1,20 +1,20 @@
 ---
 type: Playbook
-title: 第一个 bundle：一个目录、一个根 index，加上从第一天起遵守的五条规则
-description: 从一个你已经在维护的目录开始。添加带 okf_version 的根 index.md，读完每个页面后再给它写上 type、title 和 description，把每个页面列入某个 index，并从第一天起采用五条规则。其中有一条我们是后来才补上的，结果重写了 17 个页面和相关代码。
+title: "我们的扩展前缀用了一天半后改名时已出现在 22 个文件中；第二天采用的另一个前缀，一周后出现在约 2,100 个文件中"
+description: 从一个你已经在维护的目录开始。添加带 okf_version 的根 index.md，读完每个页面后再给它写上 type、title 和 description，把每个页面列入某个 index，并从第一天起采用五条规则。我们后来才补上的那条规则是扩展前缀，为此在 22 个文件中改了名；而一个已经用了一周的前缀出现在约 2,100 个文件中。
 tags: [getting-started, bundle, index]
 x-okfbp-nav-title: "第一个 bundle"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/your-first-bundle.md
-x-okfbp-source-sha256: "692b7cf91dcee63d7d345e28c119cf6839bc7ce3f41641136525edb0b7f68fcf"
+x-okfbp-source-sha256: "34431a3e66c049843e0acb4997d2c112ccfe0cf8e620e655fd59a8525ac5f67d"
 ---
 
-# 第一个 bundle：一个目录、一个根 index，加上从第一天起遵守的五条规则
+# 我们的扩展前缀用了一天半后改名时已出现在 22 个文件中；第二天采用的另一个前缀，一周后出现在约 2,100 个文件中
 
-把你已经在维护的目录变成 [bundle](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)：一个根 `index.md`，每个页面三个 frontmatter 键，每个页面在 index 中占一行。同时采用五条规则。其中大部分我们一开始就用上了；只有一条是后来补上的，为此我们不得不重写了一遍。
+把你已经在维护的目录变成 [bundle](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)：一个根 `index.md`，每个页面三个 frontmatter 键，每个页面在 index 中占一行。同时采用五条规则。其中大部分我们一开始就用上了；后来才补上的那一条是扩展前缀，为此我们不得不改了一次名。
 
-本页的证据等级是亲历 (`experienced`)。这些步骤和规则来自我们把约 360 个页面和约 1,000 张参考卡片迁移到 OKF v0.3 的过程。我们没有记录从零开始做第一个 bundle 花了多少时间，所以本页不给出时长。
+标题中的主张是实测 (`measured`)：我们从版本控制历史中统计了各个前缀在特定日期出现在多少个文件中。步骤和五条规则属于亲历 (`experienced`)，来自我们把约 360 个页面和约 1,000 张参考卡片迁移到 OKF v0.3 的过程。我们没有记录从零开始做第一个 bundle 花了多少时间，所以本页不给出时长。
 
 ![第一个 bundle 是一个带根 index 的目录：每个页面有三个键，在 index 中占一行，由验证器和你自己的检查工具检查。](first-bundle-steps.svg)
 
@@ -88,7 +88,7 @@ description: The accounts, shadowing sessions and reading a new support engineer
 1. **要求写 `type`、`title` 和 `description`**。规范只要求 `type` (OKF v0.3 §4.1)。缺了另外两个，index 就没有内容可展示。见[要求三个键](../frontmatter/require-three-keys.md)。
 2. **用一张小表固定 type 的取值**。type 没有集中登记 (OKF v0.3 §4.1)，所以要由你来定。修改这张表和修改检查工具要放在同一次变更里。从模板复制的页面可能还留着模板的 type，这一点也要检查。见[固定 type 词表](../frontmatter/fix-the-type-vocabulary.md)和[遗留的模板 type](../frontmatter/template-type-left-behind.md)。
 3. **每个概念都要能从某个 index 到达，检查工具会打印出缺少的那一行**。见[每个概念都能从 index 到达](../index-and-log/every-concept-reachable-from-an-index.md)。
-4. **现在就定好扩展前缀**。规范要求使用 `x-<producer>-<name>` (OKF v0.3 §4.1)。我们在第一次使用前缀两天后就改了名，这次改名涉及那个 bundle 里的 18 个文件 (17 个页面和它的更新日志)、别处的两份决策记录，以及检查工具和它的测试。见[尽早选定前缀](../extensions/choose-your-prefix-early.md)。
+4. **现在就定好扩展前缀**。规范要求使用 `x-<producer>-<name>` (OKF v0.3 §4.1)。我们在第一次使用前缀约一天半后改了名，这次改名涉及 22 个文件：那个 bundle 里的 17 个页面和它的更新日志、别处的两份决策记录，以及检查工具和它的测试。第二天我们采用了一个可追溯性工具的前缀，之后从未改名；它在第一天出现在 32 个文件中，一周后约有 2,100 个。见[尽早选定前缀](../extensions/choose-your-prefix-early.md)。
 5. **用检查来强制执行规则，不只靠书面规定**。在测试中运行检查，变更合并前也运行。只有书面规定的话，会漏掉在做别的事时顺手做出的修改。见[用检查工具约束格式，不只靠书面规则](../checks/enforce-with-checks-not-prose.md)。
 
 我们是在迁移已有页面时采用这些规则的。有一个项目 bundle 开始时既没有代码也没有测试，做法就不同：它一开始处于放宽检查的模式，约 22 小时后，等代码和测试结果关联好、检查也不再报告警告，才打开了所有规则。新 bundle 刚开始时，有些规则几乎没有东西可查；见[从零开始的 bundle 先标为草稿，等代码和测试到位后再打开所有检查](starting-from-nothing.md)。
@@ -116,8 +116,10 @@ onboarding/escalation.md: not reachable from any index
 
 ## 证据
 
-证据等级：亲历 (`experienced`)。规则 1、3 和 5 是我们决定采用 OKF 时就定下的，在整个迁移过程中一直遵守。index 检查之所以打印要添加的那一行，是因为编写页面的智能体漏写了 index 条目，还写错了路径。规则 4 是我们真正吃过亏的一条：前缀已经在用了，我们才改名。按那次提交统计，改名改动了 22 个文件里的约 35 行：该 bundle 里的 17 个页面、它的更新日志、提到它的两份决策记录，以及两个代码文件。
+证据等级：实测 (`measured`)，针对的是标题中的主张。我们在仓库的版本控制历史中，统计了每个前缀在首次使用时，以及之后第 1、2、7、14 和 21 天，出现在多少个文件中。我们自己的前缀在第一天出现在 20 个文件中。改名发生在首次使用约 34 小时后，改动了 22 个文件里的约 35 行：该 bundle 里的 17 个页面、它的更新日志、提到它的两份决策记录，以及两个代码文件。可追溯性工具的前缀在第一天出现在 32 个文件中，一天后约 290 个，一周后约 2,100 个，三周后约 3,300 个。增长的大部分来自该工具在许多 bundle 中生成或收录的文档，而不是某一个手写的 bundle 在变大。那个前缀我们没有改名，所以一周后再改名的代价只是文件数，并不是测得的工作量。
 
-以下部分我们也测量过：我们按步骤 2 和步骤 3 搭出示例 bundle (一个根 index、两个页面、一份更新日志)，然后运行官方验证器和随规范发布的概念列举脚本。验证器报告 0 个错误、0 个警告，脚本列出了两个页面及其类型。这说明示例符合规范，但不能说明这五条规则就是对的，这一点仍然属于亲历 (`experienced`)。我们没有测量过做第一个 bundle 需要多长时间。
+以下部分我们也测量过：我们按步骤 2 和步骤 3 搭出示例 bundle (一个根 index、两个页面、一份更新日志)，然后运行官方验证器和随规范发布的概念列举脚本。验证器报告 0 个错误、0 个警告，脚本列出了两个页面及其类型。这说明示例符合规范，但不能说明这五条规则就是对的。
+
+没有计数、仍属亲历的部分：一开始就该采用的是这五条规则。规则 1、3 和 5 是我们决定采用 OKF 时就定下的，在整个迁移过程中一直遵守。index 检查之所以打印要添加的那一行，是因为编写页面的智能体漏写了 index 条目，还写错了路径。我们没有测量过做第一个 bundle 需要多长时间。
 
 后来我们统计了为各个项目单独维护的约 20 个 bundle。本页有两部分并不是对所有 bundle 都成立。步骤 1 假定有一个目录可以迁移；其中三个项目是新的，没有这样的目录，它们的 bundle 是从零写起的。步骤 5 则是所有 bundle 都跳过了：它们都没有 `log.md`。上面的步骤仍是我们在主 bundle 里遵循的做法。

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "frontmatter 与正文的分工"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/what-moves-to-frontmatter-and-what-stays-in-the-body.md
-x-okfbp-source-sha256: "5e2bac6aebc65212f91a3556f3847d9ed7392560715a19de533728ba68d58074"
+x-okfbp-source-sha256: "d4a94c4e4e75be2c3515b1ce7b5b9007fbb947405dd9ef7e804c679e6c920b4c"
 ---
 
 # 工具要比对的值放进 frontmatter，读者要权衡的内容留在正文
@@ -92,7 +92,7 @@ The report reads whatever files exist when it starts, and says nothing about mis
 - **diff 大多是记账**。在工具历史中约 7,200 次文档改动里，72% 只改了 frontmatter，所有改动的行中有 77% 是 frontmatter 的行。在项目 bundle 中，这两个数字分别是 71% 和 47%。参见[对规范化后的内容计算指纹](../extensions/fingerprint-normalized-content.md)。
 - **正文离文件开头很远**。打开一份文档的人，要读过中位数 17 行才能看到正文的第一行。
 - **通用渲染器会把 frontmatter 显示成文本**，我们试过的每个页面都是如此 ([frontmatter 会让按纯文本读取页面的工具出错](../adopt/frontmatter-breaks-exports.md))。
-- **并行写作者会在工具写入的值上冲突**。在我们的粗粒度设计文档上，59% 的改动只重写了指纹 ([多个智能体并行使用同一份工作副本时，会争抢同一批指纹](../agents/parallel-agents-share-one-bundle.md))。
+- **并行写作者会在工具写入的值上冲突**。在我们的粗粒度设计文档上，59% 的改动只重写了指纹 ([并行智能体共用 bundle](../agents/parallel-agents-share-one-bundle.md))。
 - **字段存在，不等于有人会去填**。约 670 条需求中有 9 条带质量场景，286 份决策记录中有 9 份有“尚未核实的顾虑”一节，99 个待解决问题中没有一个用了临时答案。
 
 如果没有工具读某个值，它就应该放在正文里。手写 bundle 只需要 index 用到的那三个键，参见[要求 title 和 description：文件名是编号时，LLM 读者靠 index 找对页面的次数，有标题时是 100 次中 95 次，没有标题时是 6 次](require-three-keys.md)。它的 frontmatter 中位数是 5 行，只有 1.6% 的页面 frontmatter 比正文长。frontmatter 的多少，取决于工具要比对和记录什么：在我们的历史中，它增加了三行，所占比例却下降了。

@@ -1,20 +1,20 @@
 ---
 type: Practice
-title: Un bundle para un artículo o un estudio vincula una medición a cada afirmación e indica qué refutaría cada una
-description: OKF no es solo para software. En un bundle que respalda un artículo de investigación, conviene vincular cada afirmación a una medición y dar a cada afirmación una sección que diga qué la refutaría. En nuestro bundle, las secciones de refutación detectaron las carencias que la regla de medición nunca tuvo que detectar.
+title: "Una sección de refutación por afirmación detectó 8 carencias en el bundle de un artículo, y con ella un modelo juzgó refutadores 72 de 72 resultados refutadores; sin ella, 35 de 72"
+description: "OKF no es solo para software. En un bundle que respalda un artículo de investigación, conviene dar a cada afirmación una sección que diga qué la refutaría y vincular cada afirmación a una medición. La comprobación de refutación señaló 8 afirmaciones; la regla de medición no saltó nunca. En 288 juicios sobre 24 afirmaciones, un modelo con la sección coincidió siempre con la clave, y sin ella pasó por alto 37 de 72 resultados refutadores."
 tags: [start, research, claims]
 x-okfbp-nav-title: "Un bundle para un artículo"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/use-okf-for-a-paper-or-a-survey.md
-x-okfbp-source-sha256: "8a51a3e2aa0ffbca80e295faf175f15c442980ac7c3b4d2aa5ed6b4fe4b474ba"
+x-okfbp-source-sha256: "26e344538eac89ef43528df886971b1c289f8403bae0445ba5a079d44cc2a48e"
 ---
 
-# Un bundle para un artículo o un estudio vincula una medición a cada afirmación e indica qué refutaría cada una
+# Una sección de refutación por afirmación detectó 8 carencias en el bundle de un artículo, y con ella un modelo juzgó refutadores 72 de 72 resultados refutadores; sin ella, 35 de 72
 
-Un artículo o un estudio bibliográfico es un conjunto de afirmaciones y la evidencia de cada una. No tiene código que trazar, así que casi nada de lo que comprueba un bundle de software se aplica. Conviene mantener cuatro tipos de documento, vincular una medición a cada afirmación y dar a cada afirmación una sección que diga qué la mostraría falsa.
+Un artículo o un estudio bibliográfico es un conjunto de afirmaciones y la evidencia de cada una. No tiene código que trazar, así que casi nada de lo que comprueba un bundle de software se aplica. Conviene mantener cuatro tipos de documento, dar a cada afirmación una sección que diga qué la mostraría falsa y vincular una medición a cada afirmación.
 
-Nivel de evidencia: `experienced`. Describe un bundle que mantenemos. Una parte se midió, y «Cómo lo sabemos» separa una cosa de la otra.
+Nivel de evidencia: `measured` para el título, a partir de una reproducción del historial de un bundle y de una prueba de juicio con un modelo de lenguaje sobre 24 afirmaciones de dos fuentes. Vincular una medición a cada afirmación es nuestra práctica, y no hemos contado qué evita. «Cómo lo sabemos» separa una cosa de la otra.
 
 ## Qué ocurrió
 
@@ -46,6 +46,15 @@ Probamos si la sección cambia cómo juzga un lector un resultado. Escribimos 24
 
 Sin la sección, el modelo pasó por alto resultados refutadores de cinco afirmaciones, cuatro de ellas en las tres ejecuciones. Con la sección, no pasó por alto ninguno. La sección no cambió la consistencia de las respuestas.
 
+Esas doce afirmaciones salían todas de un solo bundle, así que repetimos la prueba con un segundo conjunto. Tomamos 12 afirmaciones de los planes de medición en los que se basa esta guía, cada una con el umbral que su plan anotó antes de medir como sección de refutación. Escribimos dos resultados por afirmación antes de las ejecuciones y marcamos cada uno como cercano al umbral o claramente alejado de él. La mayoría de los resultados refutadores eran cercanos: el resultado se movía en la dirección que decía la afirmación, pero sin llegar al umbral.
+
+| Condición | Coinciden con la clave | Resultados refutadores juzgados como refutadores | Resto de resultados juzgados como no refutadores | Elementos con la misma respuesta en las 3 ejecuciones |
+|---|---|---|---|---|
+| A: con la sección | 72 de 72 | 36 de 36 | 36 de 36 | 24 de 24 |
+| B: sin ella | 48 de 72 | 12 de 36 | 36 de 36 | 24 de 24 |
+
+Todo lo que el modelo pasó por alto fueron resultados refutadores cercanos al umbral. Sin la sección, el modelo vio una mejora y mantuvo la afirmación en 8 de 10 de esos resultados, en las tres ejecuciones. Los resultados que iban claramente en contra de una afirmación se juzgaron refutadores con la sección o sin ella. Sumando los dos conjuntos, el modelo con la sección coincidió con la clave en 144 de 144 juicios. Sin ella, juzgó refutadores 35 de 72 resultados refutadores.
+
 ## Objetivos que no se pueden refutar
 
 Una de las primeras afirmaciones decía, en esencia, que la herramienta permite «explicar con exactitud» lo que ocurre. Nada puede refutar eso. La sustituimos por tres afirmaciones, cada una con un número asociado:
@@ -74,12 +83,8 @@ Una afirmación de que el sistema terminado es «completo» siguió el mismo cam
 
 ## Cómo lo sabemos
 
-Vivido (`experienced`). Construimos y usamos este bundle para un artículo.
+Medido (`measured`), para la afirmación del título. Las 8 afirmaciones salen de reproducir las 37 versiones guardadas del bundle con las comprobaciones actuales. Los 72 de 72 y los 35 de 72 salen de una prueba de juicio: 24 afirmaciones de dos fuentes, dos resultados inventados por afirmación escritos antes de las ejecuciones junto con una clave de respuestas, tres ejecuciones por condición y 288 juicios en total. El sujeto fue un modelo de lenguaje, no una persona. En el segundo conjunto escribimos nosotros los resultados y pusimos la mayoría de los refutadores cerca del umbral, así que el tamaño de la diferencia depende de esa mezcla. Lo que muestra la prueba es más acotado: sin el umbral, un lector juzga un resultado cercano según un umbral propio.
 
-Lo que medimos:
+También se midieron los recuentos leídos del bundle (cinco, doce, catorce, cuatro y once; doce de doce afirmaciones con sección de refutación y con una medición) y las otras dos reglas de la reproducción. La regla de la afirmación sin medición no saltó nunca, y la regla de la medición que no verifica nada señaló una medición en 28 versiones.
 
-- Los recuentos de arriba, leídos del bundle: cinco, doce, catorce, cuatro y once; doce de doce afirmaciones con sección de refutación y con una medición.
-- La reproducción de las 37 versiones guardadas con las comprobaciones actuales: cero afirmaciones sin medición, ocho afirmaciones sin sección de refutación en las tres primeras versiones y una medición que no verifica nada.
-- La prueba de juicio: 12 ejecuciones y 144 juicios, con la clave de respuestas escrita antes. El sujeto fue un modelo de lenguaje, no una persona, y las doce afirmaciones salían de un solo bundle.
-
-Lo que no medimos: si cada afirmación necesita una medición vinculada. Esa regla no saltó nunca, así que la reproducción no puede mostrar qué evita. No comparamos el bundle con un artículo escrito sin bundle, y no sabemos si las secciones mejoraron las afirmaciones. Por eso la página sigue en `experienced`.
+Lo que no medimos: si cada afirmación necesita una medición vinculada. Esa regla no saltó nunca, y ningún otro bundle que mantenemos la tiene, así que no podemos mostrar qué evita; la mantenemos como práctica. No comparamos el bundle con un artículo escrito sin bundle, y ninguna persona ha revisado las afirmaciones, así que no sabemos si las secciones mejoran las afirmaciones para lectores humanos.

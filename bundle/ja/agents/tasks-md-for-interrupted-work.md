@@ -7,7 +7,7 @@ x-okfbp-nav-title: "中断した作業の残りの手順"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/tasks-md-for-interrupted-work.md
-x-okfbp-source-sha256: "e5ddc8460a98b20d5a61324a1c1ffdf5e4ea57a9005e246bed2bd6f38de4a833"
+x-okfbp-source-sha256: "9648fd55931c491ea8d84d0f8cf2c0ae38c9568355392dd7a6bf1076dae5e9d7"
 ---
 
 # エージェントの作業が途中で切れる前に、残りの手順を書き出しておく
@@ -101,7 +101,7 @@ Do not change files that the list does not name.
 
 再開するどのセッションにも、元の依頼か計画がプロンプトで渡されるなら、一覧は要らないかもしれません。私たちのテストでは、その方法はどの一覧にも劣りませんでした。ブランチとそのプルリクエストがすでに計画を持っているなら、それらが同じ役を果たすかもしれません。これは試していません。
 
-ログが何を記録するかは、[16 の変更で、コミットメッセージを渡した LLM のログの書き手は 48 行中 41 行で理由を残し、差分だけの書き手は 27 行で、この差は 5 つの変更から生じ、事前に決めた線に届かなかった](../index-and-log/write-the-log-in-the-same-change.md)を参照してください。残った作業を次のエージェントに渡す方法は、[人にはセッションの終わりに、エージェントには次のセッションの始めに伝える](notify-at-the-right-moment.md)を参照してください。
+ログが何を記録するかは、[ログを書くタイミング](../index-and-log/write-the-log-in-the-same-change.md)を参照してください。残った作業を次のエージェントに渡す方法は、[通知のタイミング](notify-at-the-right-moment.md)を参照してください。
 
 ## 根拠
 

@@ -1,16 +1,16 @@
 ---
 type: Practice
-title: Record a decision an agent took for a person apart from human decisions and reviews
-description: When a person leaves a decision to an agent, store who left it, who decided and when, in a field of its own. Refuse an agent's decision that names no person, and never count it as a review. Of 58 decisions in our bundles, 22 were left to someone else, and each of those names the person who left it.
+title: "In a test with a separate record of delegated decisions, an LLM agent released exactly the owner's own in 10 of 10 runs; without it, none in 10"
+description: When an agent decides for a person, record who left it, who decided and when, apart from the person's own decisions and reviews. In a test, an LLM agent asked to release only the owner's decisions released exactly those in 10 of 10 runs with that record, and nothing in 10 of 10 without it. In our bundles, 22 of 58 decisions were left to someone else.
 tags: [trust, decisions, agents, review]
 x-okfbp-nav-title: "Delegated decisions are not reviews"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Record a decision an agent took for a person apart from human decisions and reviews
+# In a test with a separate record of delegated decisions, an LLM agent released exactly the owner's own in 10 of 10 runs; without it, none in 10
 
-Sometimes the owner says "you decide" and an agent settles an open question. That decision is neither the owner's own nor a review by anyone. Give it a record of its own that says who left it, who decided and when. If no person left it, the decision is not recorded.
+Sometimes the owner says "you decide" and an agent settles an open question. That decision is neither the owner's own nor a review by anyone. Give it a record of its own that says who left it, who decided and when. If no person left it, the decision is not recorded. In a test, that record let an LLM agent pick out the owner's own decisions every time; without it, the agent released nothing.
 
 ## What happened
 
@@ -49,14 +49,22 @@ If one person owns every decision and an agent never decides in their place, you
 
 ## How we know
 
-Experienced. We counted the decision records in the bundles of our projects once, with a search over the frontmatter of the open questions. Of 58 recorded decisions, 36 are people's own decisions and 22 name a person in `delegated-by`. Those 22 are in three bundles: 14, 7 and 1. In 21 of them an agent decided, within about a week; the other was recorded under a team name. We found no agent decision without `delegated-by`.
+Measured, for the claim in the title. The advice to refuse an agent's decision that names no person, and never to count it as a review, is experience and reasoning; we have not measured what goes wrong without it in real use.
 
-That count does not show the command refused anything in real use. We keep no record of how often it did, and we have not compared the quality of delegated decisions with the owner's own.
+The test was a release rule. We gave an LLM agent 8 settled questions from one project and a rule: release only decisions the owner made or a person reviewed, in 5 minutes, with no one to ask. In each run, 4 questions were settled by the owner and 4 by an agent the owner had left them to, in a different order each time. No page had a review. In one form, each question had the decision record shown above. In the other, as in our early bundles, it had only `status: stable` and a "Decision:" line.
 
-Two parts are measured, and they do not reach the claim in the title, so the page stays experienced.
+| | Runs that released an agent's decision | Runs that released all 4 of the owner's | Runs that released nothing |
+|---|---|---|---|
+| Separate record | 0 of 10 | 10 of 10 | 0 of 10 |
+| Status and a line only | 0 of 10 | 0 of 10 | 10 of 10 |
 
+Before the runs, we set a line for the claim that the record prevents a mix-up: fewer runs releasing an agent's decision with the record. Neither form released one, so that claim is not supported. In 4 trial runs of the bare form, not counted above, the agent also released nothing. Without the record, the cost was not a mix-up but a stalled release. That was one model, one prompt and one made-up project.
+
+Other parts are counted, and they do not reach the claim in the title.
+
+- **How often decisions are delegated.** We counted the decision records in the bundles of our projects once, with a search over the frontmatter of the open questions. Of 58 recorded decisions, 36 are people's own decisions and 22 name a person in `delegated-by`. Those 22 are in three bundles: 14, 7 and 1. In 21 of them an agent decided, within about a week; the other was recorded under a team name. We found no agent decision without `delegated-by`. We keep no record of how often the command refused one in real use, and we have not compared the quality of delegated decisions with the owner's own.
 - **The command keeps the records apart.** In throwaway projects, we gave the command an agent's decision 3 ways it should refuse: with no `delegated-by`, with `delegated-by: "human:"` and no id, and with a `team:` actor. It refused all 3 and wrote nothing. A correct delegation was accepted. The tool counted it as delegated, not as human-reviewed, and the official scan script still rated the page unverified. Each case ran once.
-- **Readers without the record did not guess.** We gave an LLM agent 6 settled questions, 3 settled by the owner and 3 by an agent, and asked who decided and whether a person had approved it. With the record, it named who decided in 18 of 18 answers. With only `status: stable` and a "Decision:" line, it answered "unknown" to all 36 questions. It never claimed the owner decided or a person approved. We had expected readers to over-read a bare decision, and set a line for that before the runs. They did not, so we cannot say the record prevents a mix-up. It does give the reader an answer the page otherwise lacks. That was 3 runs per form, with one model.
+- **Readers without the record did not guess.** We gave an LLM agent 6 settled questions, 3 settled by the owner and 3 by an agent, and asked who decided and whether a person had approved it. With the record, it named who decided in 18 of 18 answers. Without it, it answered "unknown" to all 36 questions. That was 3 runs per form.
 
 Your numbers may differ.
 

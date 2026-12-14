@@ -1,18 +1,18 @@
 ---
 type: Playbook
-title: A first bundle is one directory, a root index, and five rules from day one
-description: Start with one directory you already maintain. Add a root index.md with okf_version, give each page type, title and description after reading it, list every page in an index, and adopt five rules on the first day. The one rule we added late cost us a rewrite of 17 pages and code.
+title: "Our extension prefix was in 22 files when we renamed it after a day and a half; a prefix we adopted the next day was in about 2,100 a week later"
+description: Start with one directory you already maintain. Add a root index.md with okf_version, give each page type, title and description after reading it, list every page in an index, and adopt five rules on the first day. The rule we added late, the extension prefix, cost a rename in 22 files; a prefix a week in use was in about 2,100.
 tags: [getting-started, bundle, index]
 x-okfbp-nav-title: "Your first bundle"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# A first bundle is one directory, a root index, and five rules from day one
+# Our extension prefix was in 22 files when we renamed it after a day and a half; a prefix we adopted the next day was in about 2,100 a week later
 
-Turn one directory you already maintain into a [bundle](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md): a root `index.md`, three frontmatter keys on every page, and an index line for each page. Adopt five rules at the same time. We started with most of them, and the one we added late cost us a rewrite.
+Turn one directory you already maintain into a [bundle](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md): a root `index.md`, three frontmatter keys on every page, and an index line for each page. Adopt five rules at the same time. We started with most of them, and the one we added late, the extension prefix, cost us a rename.
 
-This is `experienced`. The steps and rules come from migrating about 360 pages and about 1,000 reference cards into OKF v0.3. We did not time a first bundle from scratch, so this page gives no duration.
+The title is `measured`: from version-control history we counted the files that carried each prefix on given days. The steps and the five rules are `experienced`, from migrating about 360 pages and about 1,000 reference cards into OKF v0.3. We did not time a first bundle from scratch, so this page gives no duration.
 
 ![A first bundle is one directory with a root index, three keys per page and one index line per page, checked by a validator and your own checker.](first-bundle-steps.svg)
 
@@ -86,7 +86,7 @@ Run the validator published in the specification repository, then a check of you
 1. **Require `type`, `title` and `description`.** The specification requires only `type` (OKF v0.3 §4.1). Without the other two, the index has nothing to show. See [Require three keys](../frontmatter/require-three-keys.md).
 2. **Fix the type vocabulary in a small table.** Types are not registered centrally (OKF v0.3 §4.1), so you decide them. Change the table and the checker in the same change. Pages copied from a template can keep the template's type, so check for that. See [Fix the type vocabulary](../frontmatter/fix-the-type-vocabulary.md) and [Template type left behind](../frontmatter/template-type-left-behind.md).
 3. **Every concept is reachable from an index, and the check prints the missing line.** See [Every concept reachable from an index](../index-and-log/every-concept-reachable-from-an-index.md).
-4. **Choose your extension prefix now.** The specification asks for `x-<producer>-<name>` (OKF v0.3 §4.1). We renamed ours two days after we first used it, and the rename touched 18 files in that bundle (17 pages and its log), two decision records elsewhere, and the checker and its test. See [Choose your prefix early](../extensions/choose-your-prefix-early.md).
+4. **Choose your extension prefix now.** The specification asks for `x-<producer>-<name>` (OKF v0.3 §4.1). We renamed ours about a day and a half after we first used it, and the rename touched 22 files: 17 pages and the log of that bundle, two decision records elsewhere, and the checker and its test. A traceability tool's prefix that we adopted the next day, and never renamed, was in 32 files on its first day and about 2,100 a week later. See [Choose your prefix early](../extensions/choose-your-prefix-early.md).
 5. **Enforce the rules with a check, not only a written rule.** Run it in your tests and before changes merge. A written rule alone misses the edits made while doing something else. See [Enforce with a check, not only prose](../checks/enforce-with-checks-not-prose.md).
 
 We adopted these rules while migrating pages that already existed. One project bundle that started with no code and no tests did it differently: it began in a mode that relaxed its checks, and turned every rule on about 22 hours later, once its code and test results were linked and the checks reported no warnings. A new bundle has little for some rules to check at first; see [Start a bundle from nothing as a marked draft, and turn every check on when code and tests arrive](starting-from-nothing.md).
@@ -114,8 +114,10 @@ Each page you add costs one index line, and the checker is code you maintain. If
 
 ## How we know
 
-This is `experienced`. Rules 1, 3 and 5 were part of our decision to adopt OKF and ran through the whole migration. The index check prints the line to add, because agents writing pages forgot index entries and wrote paths the wrong way. Rule 4 is the one we paid for: we renamed our extension prefix after it was in use. Counted from the commit, the rename changed about 35 lines in 22 files: 17 pages in the bundle, the bundle's log, two decision records that named it, and two code files.
+Measured, for the claim in the title. We counted, in our repository's version-control history, the files that contained each prefix at the moment of first use, and 1, 2, 7, 14 and 21 days later. Our own prefix was in 20 files on its first day. The rename, about 34 hours after first use, changed about 35 lines in 22 files: 17 pages in the bundle, the bundle's log, two decision records that named it, and two code files. The traceability tool's prefix was in 32 files on its first day, about 290 a day later, about 2,100 after a week and about 3,300 after three weeks. Most of that growth is documents the tool generated or took in across many bundles, not one hand-written bundle growing. We did not rename that prefix, so the cost of renaming it after a week is the file count, not a measured effort.
 
-This part we also measured: we built the example bundle from Step 2 and Step 3 (a root index, two pages, a log) and ran the official validator and the concept-listing script published with the specification. The validator reported 0 errors and 0 warnings, and the script listed both pages with their types. That shows the examples conform; it does not show that the five rules are the right ones, which stays `experienced`. We have not measured the time a first bundle takes.
+This part we also measured: we built the example bundle from Step 2 and Step 3 (a root index, two pages, a log) and ran the official validator and the concept-listing script published with the specification. The validator reported 0 errors and 0 warnings, and the script listed both pages with their types. That shows the examples conform; it does not show that the five rules are the right ones.
+
+Not counted, and still experience: that these five rules are the ones to start with. Rules 1, 3 and 5 were part of our decision to adopt OKF and ran through the whole migration. The index check prints the line to add, because agents writing pages forgot index entries and wrote paths the wrong way. We have not measured the time a first bundle takes.
 
 Later we counted about 20 bundles kept for separate projects. Two parts of this page did not hold for all of them. Step 1 assumes a directory to move; three of those projects were new, had none, and wrote their bundles from nothing. Step 5 was skipped everywhere: none of those bundles has a `log.md`. The steps above are still the ones we followed for our main bundle.

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "只写日期的截止时间"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/date-only-deadlines.md
-x-okfbp-source-sha256: "35dad731f038777e5c0545edcc9df88795978f6d571a8b1b4e3c9980b353d8cc"
+x-okfbp-source-sha256: "b6e18364a20ebb945d4ccc41498e355df33f10215cb34488d119b8c9c0a4fd7a"
 ---
 
 # 只写日期的 stale_after 在每个读取方眼里都是不同的时刻，所以要写时区偏移
@@ -92,7 +92,7 @@ def check_stale_after(page):
 - **值更长，也更难读。** `"2027-04-01T00:00:00+09:00"` 一眼看去传达的信息不如 `2027-03-31`，而且它写的是第二天。
 - **你没法修正其他读取方。** 把日期读作本地零点的消费者，仍然是错的。但写上时区偏移，这个差别就不再起作用：在我们的运行中，每个读取方对两个带时区偏移的值都得出了一致的结果。
 
-如果差一两天无关紧要，比如一年一次的评审，只写日期也可以接受。但要预料到，它最多会比你所理解的那一天结束时早 35 小时到期。如果你根本不用 `stale_after`，本页的内容都不适用；参见[复查日期确定时才写 stale_after，是否过时从历史判断](stale-after-or-history.md)。
+如果差一两天无关紧要，比如一年一次的评审，只写日期也可以接受。但要预料到，它最多会比你所理解的那一天结束时早 35 小时到期。如果你根本不用 `stale_after`，本页的内容都不适用；参见[stale_after 与历史](stale-after-or-history.md)。
 
 ## 证据
 

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Pasos pendientes de trabajo interrumpido"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/tasks-md-for-interrupted-work.md
-x-okfbp-source-sha256: "e5ddc8460a98b20d5a61324a1c1ffdf5e4ea57a9005e246bed2bd6f38de4a833"
+x-okfbp-source-sha256: "9648fd55931c491ea8d84d0f8cf2c0ae38c9568355392dd7a6bf1076dae5e9d7"
 ---
 
 # Anotar los pasos pendientes antes de que el trabajo de un agente pueda interrumpirse
@@ -101,7 +101,7 @@ No conviene esperar que la instrucción mantenga la lista al día. Ninguno de nu
 
 Puede que no haga falta si cada sesión reanudada recibe en su prompt la solicitud original o el plan. En nuestra prueba eso funcionó tan bien como cualquier lista. Si una rama y su pull request ya llevan el plan, puede que cumplan la misma función; eso no lo probamos.
 
-Sobre qué recoge un registro de cambios, véase [En 16 cambios, los redactores LLM del registro de cambios que tenían el mensaje de commit conservaron el motivo en 41 de 48 líneas, y los que solo tenían el diff, en 27; la diferencia vino de 5 cambios y no alcanzó el umbral que fijamos de antemano](../index-and-log/write-the-log-in-the-same-change.md). Sobre cómo pasar lo pendiente al agente siguiente, véase [Avisar a las personas al terminar una sesión y a los agentes al empezar la siguiente](notify-at-the-right-moment.md).
+Sobre qué recoge un registro de cambios, véase [Registro de cambios en el mismo cambio](../index-and-log/write-the-log-in-the-same-change.md). Sobre cómo pasar lo pendiente al agente siguiente, véase [Avisar en el momento adecuado](notify-at-the-right-moment.md).
 
 ## Cómo lo sabemos
 

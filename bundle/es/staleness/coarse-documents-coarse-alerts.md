@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Documentos poco detallados y avisos"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/coarse-documents-coarse-alerts.md
-x-okfbp-source-sha256: "d1a54d41de8a3b2a59f319c6e7fba7d7e187bdf45aa38790d040ff9c38f869e3"
+x-okfbp-source-sha256: "724acf8610702760a24b8604d3bc1085cc2c7d34ba31e9295fba12121b57a00f"
 ---
 
 # Los documentos poco detallados reciben avisos informativos de desfase, no advertencias
@@ -57,7 +57,7 @@ Ahora un resumen poco detallado puede desfasarse sin que nadie reciba un aviso e
 
 No conviene bajar la alerta en documentos que hacen afirmaciones precisas: ajustes, límites, interfaces o cualquier cosa que quien lee vaya a aplicar sin abrir el código. Esos necesitan la comprobación estricta. Si el código cambia despacio, quizá se puedan permitir advertencias en todos los documentos, y se puede prescindir de la separación.
 
-Las huellas digitales en el frontmatter también se convierten en estado compartido cuando varios agentes trabajan en una misma copia de trabajo. Dejar los documentos poco detallados sin huellas digitales de revisión redujo también ese problema (véase [Varios agentes en paralelo en una misma copia de trabajo compiten por las mismas huellas digitales](../agents/parallel-agents-share-one-bundle.md)). Para saber por dónde empezar con la documentación detallada, véase [Empezar donde hay cambios](../adopt/start-where-change-happens.md).
+Las huellas digitales en el frontmatter también se convierten en estado compartido cuando varios agentes trabajan en una misma copia de trabajo. Dejar los documentos poco detallados sin huellas digitales de revisión redujo también ese problema (véase [Agentes en paralelo en un bundle](../agents/parallel-agents-share-one-bundle.md)). Para saber por dónde empezar con la documentación detallada, véase [Empezar donde hay cambios](../adopt/start-where-change-happens.md).
 
 ## Cómo lo sabemos
 

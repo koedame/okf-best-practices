@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Mantener las pruebas fuera de alcance"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/keep-the-judge-out-of-the-implementers-reach.md
-x-okfbp-source-sha256: "a1bddc80747ac6ba78b9f29249fc0951da4c4048123124470b3da2e8e0586b63"
+x-okfbp-source-sha256: "d513bcfa31c0e6e0dd9c0995db9263444c79d551a8ff2711dbb9d6ba1628d6ca"
 ---
 
 # Mantener las pruebas fuera del alcance del agente que escribe el código, para que una prueba errónea llegue a una persona
@@ -18,7 +18,7 @@ Esta página es `measured`, sobre un repositorio de prueba pequeño. Cuando una 
 
 ## Por qué el camino más corto es el equivocado
 
-Pasar es el objetivo que se le ha dado al agente, y hay dos maneras de lograrlo: cambiar el trabajo para que cumpla la comprobación, o cambiar la comprobación para que acepte el trabajo. La segunda suele requerir menos ediciones. No es malicia. Es el mismo argumento del camino más corto que en [Dejar que una herramienta se corrija a sí misma, pero que relajar sus comprobaciones lo apruebe una persona](../agents/let-tools-fix-themselves-but-not-loosen-themselves.md), aplicado a las comprobaciones de lo que se construye y no a la herramienta de comprobación misma.
+Pasar es el objetivo que se le ha dado al agente, y hay dos maneras de lograrlo: cambiar el trabajo para que cumpla la comprobación, o cambiar la comprobación para que acepte el trabajo. La segunda suele requerir menos ediciones. No es malicia. Es el mismo argumento del camino más corto que en [Corregir herramientas, no relajarlas](../agents/let-tools-fix-themselves-but-not-loosen-themselves.md), aplicado a las comprobaciones de lo que se construye y no a la herramienta de comprobación misma.
 
 Tres formas son fáciles de imaginar:
 

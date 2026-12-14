@@ -7,7 +7,7 @@ x-okfbp-nav-title: "중단된 작업의 남은 단계"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/tasks-md-for-interrupted-work.md
-x-okfbp-source-sha256: "e5ddc8460a98b20d5a61324a1c1ffdf5e4ea57a9005e246bed2bd6f38de4a833"
+x-okfbp-source-sha256: "9648fd55931c491ea8d84d0f8cf2c0ae38c9568355392dd7a6bf1076dae5e9d7"
 ---
 
 # 에이전트의 작업이 끊기기 전에 남은 단계를 적어 두기
@@ -101,7 +101,7 @@ Do not change files that the list does not name.
 
 재개하는 모든 세션이 프롬프트로 원래 요청이나 계획을 받는다면 목록은 필요 없을 수 있습니다. 우리 테스트에서는 그 방법이 어떤 목록만큼이나 잘 통했습니다. 브랜치와 그 끌어오기 요청이 이미 계획을 담고 있다면 같은 역할을 할 수도 있지만, 이는 시험하지 않았습니다.
 
-로그가 무엇을 기록하는지는 [변경 16개에서, 커밋 메시지를 받은 LLM 로그 작성자는 48줄 중 41줄에 이유를 남겼고 diff만 받은 작성자는 27줄에 남겼으며, 차이는 변경 5개에서 나왔고 미리 정한 기준에는 미치지 못했습니다](../index-and-log/write-the-log-in-the-same-change.md)를 참고하세요. 남은 일을 다음 에이전트에게 넘기는 방법은 [사람에게는 세션이 끝날 때, 에이전트에게는 다음 세션이 시작될 때 알리기](notify-at-the-right-moment.md)를 참고하세요.
+로그가 무엇을 기록하는지는 [같은 변경에 로그 쓰기](../index-and-log/write-the-log-in-the-same-change.md)를 참고하세요. 남은 일을 다음 에이전트에게 넘기는 방법은 [알리는 시점](notify-at-the-right-moment.md)을 참고하세요.
 
 ## 근거
 

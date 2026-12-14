@@ -6,7 +6,7 @@ tags: [trust, sources, staleness, measurement]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/trust-fields-where-they-pay.md
-x-okfbp-source-sha256: "cbb251c92fb866a34a9dc3f397fc2e3c0b2a0c653738401f52f19162d0e04b59"
+x-okfbp-source-sha256: "ab0ab723f9ea77f19f1b9c1c3a05ea67546236288b5c2db1d16a9db7593b9c01"
 ---
 
 # 信任字段只写在必须与来源同步的页面上
@@ -23,7 +23,7 @@ OKF 里的来源信息和信任字段都是可选的。只在有工具会用到�
 | `generated` | `{ by, at }`，`by` 必填。`generated.at` 表示内容最近一次实质性变更；修改空白、格式或修复链接都不更新它。(§5.2) |
 | `verified` | `{ by, at }` 事件的列表，两个键都必填；缺少其中任一个的事件会被忽略。只有一个事件时，可以直接写成映射。(§5.2) |
 | 信任层级 | 根据当前有效的 `verified` 事件计算。参见 [`team:` 不是人](team-is-not-human.md)。(§5.3) |
-| `status`、`stale_after` | 生命周期。参见[三个状态值](three-status-values.md) 和[`stale_after` 还是历史](stale-after-or-history.md)。(§5.4、§5.5) |
+| `status`、`stale_after` | 生命周期。参见[三个状态值](three-status-values.md) 和[stale_after 与历史](stale-after-or-history.md)。(§5.4、§5.5) |
 
 时间写成 RFC 3339 的日期时间或完整日期。不带时区偏移的日期时间无效；`generated.at` 和 `verified[].at` 应当写成日期时间 (OKF v0.3 §5)。规范没有为内容哈希定义键，哈希要放进名为 `x-<producer>-<name>` 的扩展键 (OKF v0.3 §4.1)。
 
@@ -66,7 +66,7 @@ verified:
 
 ![只有在不一致必须让工作停下来的地方，才写信任字段。](trust-fields-where-they-pay.svg)
 
-其他 bundle 只写 `type`、`title` 和 `description`，不写信任字段，是否过时从版本历史判断；参见[`stale_after` 还是历史](stale-after-or-history.md)。
+其他 bundle 只写 `type`、`title` 和 `description`，不写信任字段，是否过时从版本历史判断；参见[stale_after 与历史](stale-after-or-history.md)。
 
 ## 代价与不适用的场景
 
