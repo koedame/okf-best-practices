@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Un bundle para un artículo"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/use-okf-for-a-paper-or-a-survey.md
-x-okfbp-source-sha256: "d5a6d526531d7cfae5f73da2e3004bbd65e983b1c2d2f8fbdcc3c3c77e55ffae"
+x-okfbp-source-sha256: "8a51a3e2aa0ffbca80e295faf175f15c442980ac7c3b4d2aa5ed6b4fe4b474ba"
 ---
 
 # Un bundle para un artículo o un estudio vincula una medición a cada afirmación e indica qué refutaría cada una
@@ -70,7 +70,7 @@ Una afirmación de que el sistema terminado es «completo» siguió el mismo cam
 - **Escribir la refutación es lo difícil.** Obliga a elegir el número antes de ver los datos. Ese es el costo y también el beneficio.
 - **Aún sin revisión.** Las doce afirmaciones siguen siendo borradores, y ninguna persona las ha revisado. No podemos decir si a los lectores humanos les resultan útiles las secciones.
 - **Un preajuste no hace que un bundle cumpla ninguna norma.** Algunos preajustes nombran un campo regulado. No certifican la conformidad con una norma. Si hace falta, los tipos de documento, la independencia de los revisores y la cualificación de las herramientas siguen siendo trabajo propio, fuera del checker.
-- **No sirve para una nota breve.** Si las afirmaciones caben en una página y nadie las va a comprobar, basta un archivo Markdown sin más. Véase [Puede que OKF no haga falta si la búsqueda ya responde, el conjunto es pequeño o nadie lee el índice](when-not-to-use-okf.md).
+- **No sirve para una nota breve.** Si las afirmaciones caben en una página y nadie las va a comprobar, basta un archivo Markdown sin más. Véase [Cuándo no usar OKF](when-not-to-use-okf.md).
 
 ## Cómo lo sabemos
 

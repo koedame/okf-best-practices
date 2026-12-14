@@ -1,18 +1,20 @@
 ---
 type: Pitfall
-title: Un segundo bundle para el mismo proyecto se distancia del primero si no se decide cómo se relacionan
-description: Cuando un proyecto ya tiene un bundle, o un texto que funciona como tal, un segundo bundle añadido a su lado acaba sin enlaces al primero y con ID que chocan con los suyos. Quien encuentra solo uno no recibe ninguna pista del otro. En un proyecto, una comprobación de ID privados filtrados saltó en 50 archivos públicos porque los ejemplos usaban los mismos ID que el bundle privado.
+title: "Dos bundles para un proyecto: cuando sus nombres no decían cuál era el actual, un agente LLM dio solo el valor actual en 8 de 80 respuestas, y en 80 de 80 después de que una frase lo dijera"
+description: En bundles inventados cuyos nombres no distinguían el antiguo del actual, un agente LLM que leía los dos dio solo el valor actual en 8 de 80 respuestas, y en 80 de 80 con una frase en cada index.md raíz que nombraba la fuente de verdad. Cuando leía solo el más antiguo, marcó 0 de 40 respuestas como posiblemente desactualizadas, y 40 de 40 con la frase. En un proyecto real, 6 de 7 reglas posteriores nunca llegaron al segundo bundle.
 tags: [adoption, scope, identifiers]
 x-okfbp-nav-title: "Dos bundles para un proyecto"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/two-bundles-for-one-project.md
-x-okfbp-source-sha256: "562a96e52c5522874962ffe80abcd31651465e3710381400799ec0ef065f9df2"
+x-okfbp-source-sha256: "4a00bf0388d27361337386a0564945da7d9318920883c5d0a0dc9e1a5163c443"
 ---
 
-# Un segundo bundle para el mismo proyecto se distancia del primero si no se decide cómo se relacionan
+# Dos bundles para un proyecto: cuando sus nombres no decían cuál era el actual, un agente LLM dio solo el valor actual en 8 de 80 respuestas, y en 80 de 80 después de que una frase lo dijera
 
 Algunos proyectos acaban con dos bundles: uno con el contenido propio del proyecto y otro, añadido más tarde, para seguir su desarrollo. Si nadie decide cómo se relacionan, no se enlazan entre sí, quien encuentra uno no tiene ninguna señal de que exista el otro y los ID de uno se toman por ID del otro. Al añadir el segundo conviene decidir tres cosas: qué contiene cada uno, si se apuntan el uno al otro y cómo, y en qué se diferencian sus ID.
+
+Nivel de evidencia: `measured` para el título, con bundles inventados y un agente LLM como lector. La comprobación de filtraciones de abajo se midió sobre copias. Que dos bundles se distancian con el tiempo es nuestra experiencia en un proyecto: no lo comparamos con un par cuya relación sí se decidiera.
 
 ## Qué ocurrió
 
@@ -31,7 +33,8 @@ De los unos 20 bundles de proyecto que usan una misma herramienta de trazabilida
 
 ## Qué cuesta y cómo evitarlo
 
-- **Dos lugares que parecen completos cada uno.** Quien encuentra un bundle no tiene ninguna señal de que exista el otro. Cuando dimos a un agente LLM solo las notas antiguas, no marcó ninguna de sus 12 respuestas como posiblemente desactualizada. Con una frase en el `index.md` raíz de las notas que nombraba el otro bundle como fuente de verdad, las marcó las 12.
+- **Dos lugares que parecen completos cada uno.** Quien encuentra un bundle no tiene ninguna señal de que exista el otro. Cuando dimos a un agente LLM solo el bundle más antiguo, marcó 0 de 40 respuestas como posiblemente desactualizadas. Con una frase en el `index.md` raíz de ese bundle que nombraba el otro como fuente de verdad, las marcó las 40.
+- **Dos bundles que no se pueden distinguir.** Cuando los nombres de los dos bundles parecían actuales, un agente que leía los dos dio los dos valores, o adivinó uno, en cada dato en que discrepaban. Bastó una frase en cada `index.md` raíz que dijera cuál es la fuente de verdad para que diera el valor actual todas las veces.
 - **Una comprobación en la que se deja de confiar.** Si una comprobación salta 50 veces por culpa de unos ejemplos, la gente aprende a ignorarla, y una comprobación desactivada no detecta nada.
 - **Una cobertura que se detiene en el límite del repositorio.** Las pruebas de un lado no se pueden ligar a los diseños del otro.
 
@@ -46,12 +49,21 @@ En los dos primeros proyectos todavía no está resuelto: los dos bundles siguen
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. Contamos archivos, enlaces, ID y commits en los bundles y repositorios de los cinco proyectos, y ejecutamos el validador oficial y el checker de la herramienta de trazabilidad sobre copias, aproximadamente una semana después de crearse la mayoría de los bundles de desarrollo. En ese momento, la comprobación de filtraciones informó de 35 archivos; comprobamos que los ID de los que informó eran ejemplos de la guía, y no buscamos por otros medios una filtración real entre ellos. La cifra de unas 430 entradas del dominio es un recuento de las líneas de ID de esos archivos de datos; no comparamos su contenido con el bundle.
+Nivel de evidencia: `measured` para la afirmación del título. Escribimos dos pequeños bundles inventados para un servicio de facturación, `docs/` y `handbook/`, con nombres que no decían cuál era más antiguo. Discrepaban en ocho datos, y cada uno tenía un dato que al otro le faltaba. Un agente LLM sin herramientas respondió diez preguntas a partir del texto, y un script puntuó las respuestas con una clave escrita de antemano. Antes de las ejecuciones principales probamos tres veces la versión sin frase de relación y no obtuvimos ninguna respuesta que diera solo el valor actual, así que la tarea era lo bastante difícil para mostrar una diferencia.
 
-Unas dos semanas después volvimos a medir tres partes. La afirmación del título, que dos bundles se distancian si nadie decide cómo se relacionan, sigue apoyándose en el historial de un solo proyecto: no la comparamos con un par cuya relación sí se decidiera, así que el nivel sigue siendo `experienced`.
+| Qué leyó el agente | Ejecuciones | Respuestas que dieron solo el valor actual | Respuestas marcadas con «no se puede saber cuál es el actual» |
+|---|---|---|---|
+| Los dos bundles, sin frase | 10 | 8 de 80 | 80 de 80 |
+| Los dos bundles, con una frase en cada `index.md` raíz | 10 | 80 de 80 | 0 de 80 |
+
+Las 8 salieron de una sola ejecución, que eligió un valor y aun así marcó todas las respuestas como inseguras. En las dos condiciones se respondieron bien los datos que solo estaban en un bundle, 20 de 20. Con solo `handbook/` delante, el agente marcó como posiblemente desactualizadas 0 de 40 respuestas sin la frase y 40 de 40 con ella (5 ejecuciones cada una). Es un agente, con material inventado y 30 ejecuciones; una persona, o unos bundles cuyos nombres dicen cuál es cuál, pueden hacerlo mejor.
+
+El resto de la página es experiencia vivida, con algunos recuentos. Contamos archivos, enlaces, ID y commits en los bundles y repositorios de los cinco proyectos, y ejecutamos el validador oficial y el checker de la herramienta de trazabilidad sobre copias, aproximadamente una semana después de crearse la mayoría de los bundles de desarrollo. En ese momento, la comprobación de filtraciones informó de 35 archivos; comprobamos que los ID de los que informó eran ejemplos de la guía, y no buscamos por otros medios una filtración real entre ellos. La cifra de unas 430 entradas del dominio es un recuento de las líneas de ID de esos archivos de datos; no comparamos su contenido con el bundle.
+
+Unas dos semanas después volvimos a medir tres partes. La afirmación de que dos bundles se distancian si nadie decide cómo se relacionan sigue apoyándose en el historial de un solo proyecto. No la comparamos con un par cuya relación sí se decidiera, así que sigue siendo experiencia.
 
 - **El desfase, recontado.** En el proyecto cuyo repositorio es un conjunto de reglas, contamos los commits de los dos lados desde que se creó el bundle: siete añadidos a las reglas, de los que el bundle refleja uno, y 0 enlaces del bundle a los archivos de reglas. El primer recuento (cuatro añadidos, 0 cambios en el bundle) estaba desactualizado; desde entonces el bundle había recibido requisitos de hooks y resultados de pruebas.
-- **Lectores, con un agente LLM como lector.** Escribimos dos pequeños bundles inventados para una herramienta, documentación actual y notas de desarrollo más antiguas, que discrepan en cuatro datos. Pedimos a un agente LLM que respondiera preguntas a partir de ellos, con y sin una frase en cada `index.md` raíz que dijera cuál es la fuente de verdad. Con los dos bundles delante, el agente dio el valor actual en 24 de 24 respuestas en las dos condiciones (6 ejecuciones cada una) y señaló la discrepancia todas las veces; bastaron los títulos. Así que lo que decíamos antes, que los lectores no saben cuál está al día, no se cumplió cuando los dos estaban a la vista. Con solo las notas delante (3 ejecuciones por condición, 4 respuestas cada una), el agente marcó como posiblemente desactualizadas 0 de 12 respuestas sin la frase, y 12 de 12 con ella.
+- **Lectores, cuando los nombres dicen cuál es cuál.** En una prueba anterior, los dos bundles inventados se llamaban documentación y notas de desarrollo, y discrepaban en cuatro datos. Con los dos delante, el agente dio el valor actual en 24 de 24 respuestas con la frase y sin ella (6 ejecuciones cada una); bastaron los títulos. Con solo las notas (3 ejecuciones por condición), marcó como posiblemente desactualizadas 0 de 12 respuestas sin la frase, y 12 de 12 con ella. La prueba de la tabla de arriba quitó la pista de los nombres.
 - **La comprobación de filtraciones.** Ejecutamos el checker de la herramienta sobre copias de la guía pública y del bundle privado de tres maneras. Tal como estaba configurado, informó de 10 archivos; sin la lista de permitidos de ID de ejemplo, de 50. Sin la lista de permitidos, y después de sustituir por otro prefijo cada ID de ejemplo que también existe en el bundle, informó de 1, un ID que se nos había escapado al sustituir. El checker solo informa de los ID que existen en el bundle, así que un ejemplo con la misma forma aparece en el informe en cuanto el bundle llega a ese número.
 
 No medimos si alguna persona, en lugar de un agente, buscó en el bundle equivocado.

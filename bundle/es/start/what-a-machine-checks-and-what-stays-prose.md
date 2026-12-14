@@ -1,20 +1,20 @@
 ---
 type: Concept
-title: OKF pone en la estructura lo que una máquina puede comprobar y deja el resto como prosa
-description: El Markdown sin más no da nada que una máquina pueda comprobar, y los datos estructurados por sí solos no dejan sitio a la prosa. OKF guarda lo comprobable en el frontmatter, los enlaces y los índices, y el juicio en el cuerpo, de modo que las herramientas, los agentes LLM y las personas asumen cada uno el trabajo que hacen bien. También indica cuándo es mejor usar solo datos estructurados o Markdown sin más.
+title: En un bundle de prueba, un checker encontró los 10 defectos estructurales introducidos y ningún defecto de contenido; un agente LLM encontró la mayoría de los de contenido, pero se le escaparon las páginas no listadas
+description: El Markdown sin más no da nada que una máquina pueda comprobar, y los datos estructurados por sí solos no dejan sitio a la prosa; OKF guarda lo comprobable en el frontmatter, los enlaces y los índices, y el juicio en el cuerpo. En un bundle inventado de unos 140 archivos con 10 defectos estructurales y 10 de contenido, un checker encontró los 10 estructurales y ningún otro. Un agente LLM encontró unos 9 de los 10 defectos de contenido, pero en todas las ejecuciones se le escaparon páginas que ningún índice listaba, y con la salida del checker encontró los 10 estructurales. También indica cuándo es mejor usar solo datos estructurados o Markdown sin más.
 tags: [adoption, alternatives, checks, design]
 x-okfbp-nav-title: "Lo comprobable y lo que queda en prosa"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-a-machine-checks-and-what-stays-prose.md
-x-okfbp-source-sha256: "14143e9f5d5d037ed16045475f90725eff935eb3808df7ffbc62daa751cd1fbb"
+x-okfbp-source-sha256: "30c87f3fcb7ad478719d867681bb0fbc6ba4f35c2bbbd3e00ec791e5626dc8cf"
 ---
 
-# OKF pone en la estructura lo que una máquina puede comprobar y deja el resto como prosa
+# En un bundle de prueba, un checker encontró los 10 defectos estructurales introducidos y ningún defecto de contenido; un agente LLM encontró la mayoría de los de contenido, pero se le escaparon las páginas no listadas
 
 Un documento tiene dos clases de contenido. Una tiene una única respuesta correcta que un programa puede hallar: si este enlace se resuelve, si esta página tiene un tipo, si este archivo sigue coincidiendo con el hash que registró la página. La otra no tiene esa respuesta: si esta descripción es exacta, si esta razón se sostiene, si debemos aceptar este riesgo. El Markdown sin más no tiene sitio para la primera clase. Los datos estructurados por sí solos no tienen un buen sitio para la segunda. OKF guarda las dos en un mismo archivo, y esa es la razón para elegirlo frente a cualquiera de los otros dos.
 
-Esta página es `reasoned`. Es un argumento basado en la especificación y en lo que cuentan otras páginas de esta guía, y cada afirmación enlaza a la página que da su evidencia. No hemos ejecutado los mismos documentos con los tres enfoques.
+Nivel de evidencia: `measured` para el título, sobre un solo bundle inventado; la prueba se describe más abajo, con sus límites. Los argumentos para elegir OKF frente al Markdown sin más o frente a los datos estructurados por sí solos se basan en la especificación y en lo que cuentan otras páginas de esta guía, y cada afirmación enlaza a la página que da su evidencia. No hemos ejecutado los mismos documentos con los tres enfoques.
 
 ## Tres maneras de conservar un documento y quién puede comprobar qué
 
@@ -52,9 +52,9 @@ La estructura no hace correcto el cuerpo. Un enlace que se resuelve puede apunta
 
 La misma división decide qué va dónde dentro de un archivo: los valores que una herramienta compara, sigue o cuenta van en el frontmatter, y las razones y los ejemplos que una persona sopesa se quedan en el cuerpo. Véase [Poner en el frontmatter lo que compara una herramienta y en el cuerpo lo que sopesa quien lee](../frontmatter/what-moves-to-frontmatter-and-what-stays-in-the-body.md).
 
-Un fallo nace de entregar la parte blanda al lector equivocado. Cuando una comprobación bloqueante se interponía entre un agente y el final de su sesión, el agente marcó dos veces como confirmados archivos que no había leído. La confirmación de una persona que un agente puede concederse a sí mismo no vale nada. Véase [Bloquear ante los desajustes hizo que un agente confirmara archivos que no había leído](../trust/blocking-invites-fake-confirmation.md). Para el reparto según el lector, véase [Personas, agentes LLM y herramientas se reparten el trabajo según lo que cada uno hace con fiabilidad, y los tres leen el mismo archivo](people-agents-and-tools-share-one-file.md).
+Un fallo nace de entregar la parte blanda al lector equivocado. Cuando una comprobación bloqueante se interponía entre un agente y el final de su sesión, el agente marcó dos veces como confirmados archivos que no había leído. La confirmación de una persona que un agente puede concederse a sí mismo no vale nada. Véase [Bloquear ante los desajustes hizo que un agente confirmara archivos que no había leído](../trust/blocking-invites-fake-confirmation.md). Para el reparto según el lector, véase [Personas, agentes y herramientas](people-agents-and-tools-share-one-file.md).
 
-## Una prueba pequeña de la división
+## Dos pruebas de la división
 
 Probamos la división con un bundle inventado de 13 archivos sobre una tienda de té, con 10 defectos introducidos y la clave de respuestas escrita antes. Cinco defectos tenían una sola respuesta correcta: una `description` ausente, un `type` ausente, un `type` mal escrito, una página que ningún índice lista y un enlace a un archivo que no existe. Cinco exigían leer: una `description` que contradice el cuerpo, un enlace que lleva a la página equivocada, dos páginas que dan horarios de apertura distintos, una página marcada `stable` cuyo cuerpo dice que es un borrador y un título sobre un tema distinto del del cuerpo.
 
@@ -62,10 +62,22 @@ Probamos la división con un bundle inventado de 13 archivos sobre una tienda de
 |---|---|---|---|
 | Un checker corto (claves, lista de tipos, cobertura del índice, enlaces), ejecutado dos veces | 5 de 5, en las dos ejecuciones | 0 de 5 | 0; las dos ejecuciones mostraron la misma salida |
 | Solo el validador oficial | 2 de 5 | 0 de 5 | ninguna |
-| Un modelo de lenguaje al que se pidió enumerar todos los problemas, 3 ejecuciones | 5 de 5 en cada ejecución | 5 de 5 en cada ejecución | de 5 a 10 por ejecución |
+| Un agente LLM al que se pidió enumerar todos los problemas, 3 ejecuciones | 5 de 5 en cada ejecución | 5 de 5 en cada ejecución | de 5 a 10 por ejecución |
 | Lo mismo, con la salida del checker adjunta, 3 ejecuciones | 5, 5 y 4 | 5 de 5 en cada ejecución | de 1 a 6 por ejecución |
 
-El checker no encontró ninguno de los defectos que exigen leer, y el modelo los encontró todos. A este tamaño, el modelo también encontró todos los defectos con una sola respuesta correcta, así que no necesitó el checker para encontrarlos. Lo que cambió fueron las líneas de más. En todas las ejecuciones sin la salida del checker, el modelo calificó de defectos dos cosas que la especificación permite: un `index.md` de nivel inferior sin frontmatter, que es lo que exige la especificación (OKF v0.3 §8), y una entrada de índice que apunta a un directorio. La salida del checker no varió en nada entre ejecuciones. (El único fallo, el de la ejecución con 4, es un detalle de la puntuación: esa ejecución anotó la página no listada bajo `index.md` y no bajo la propia página.)
+El checker no encontró ninguno de los defectos que exigen leer, y el agente los encontró todos. A este tamaño, el agente también encontró todos los defectos con una sola respuesta correcta, así que no necesitó el checker para encontrarlos. Lo que cambió fueron las líneas de más. En todas las ejecuciones sin la salida del checker, el agente calificó de defectos dos cosas que la especificación permite: un `index.md` de nivel inferior sin frontmatter, que es lo que exige la especificación (OKF v0.3 §8), y una entrada de índice que apunta a un directorio. La salida del checker no varió en nada entre ejecuciones. (El único fallo, el de la ejecución con 4, es un detalle de la puntuación: esa ejecución anotó la página no listada bajo `index.md` y no bajo la propia página.)
+
+El bundle pequeño resultó demasiado fácil para el agente, así que ejecutamos uno más grande. Generamos un manual de personal inventado para un servicio de bibliotecas: 139 archivos, 132 páginas y 7 índices, con 20 defectos introducidos y la clave de respuestas escrita antes. Diez tenían una sola respuesta correcta: dos descripciones ausentes, un `type` ausente, un `title` ausente, dos tipos mal escritos, dos páginas que ningún índice lista y dos enlaces a archivos que no existen. Diez exigían leer, como una descripción que da un plazo de préstamo distinto del que da el cuerpo, un evento fijado el día en que su sede está cerrada y dos páginas que dan tarifas distintas para el mismo servicio.
+
+| Lector | Defectos con una sola respuesta correcta (10) | Defectos que exigen leer (10) | Ejecuciones que encontraron los 20 |
+|---|---|---|---|
+| El checker, ejecutado dos veces | 10 de 10, en las dos ejecuciones | 0 de 10 | 0 de 2 |
+| Un agente LLM con todos los archivos, 10 ejecuciones | 8,4 de media, 8 o 9 en cada ejecución | 9,4 de media | 0 de 10 |
+| Lo mismo, con la salida del checker adjunta, 10 ejecuciones | 10 de 10 en cada ejecución | 9,3 de media | 3 de 10 |
+
+Al agente se le escapó un defecto estructural en todas las ejecuciones, y siempre del mismo tipo. Nunca informó de una de las dos páginas no listadas, y la otra se le escapó en 6 de 10 ejecuciones. Para encontrarlas hay que comparar cada página con cada línea de índice, y a este tamaño la lectura no lo hizo de forma fiable. Cada uno de los otros ocho defectos estructurales se ve en una sola página, y el agente los encontró en todas las ejecuciones. Con la salida del checker adjunta, encontró los diez en todas las ejecuciones.
+
+El defecto de contenido que más veces se le escapó al agente también exigía leer dos páginas juntas: el evento fijado un día en que su sede está cerrada. Se le escapó en 6 de 10 ejecuciones por sí solo y en 7 de 10 con la salida del checker. Antes de estas ejecuciones, probamos el agente por sí solo tres veces para encontrar un tamaño en el que se le escapara algo. Esas ejecuciones no se cuentan arriba; en las tres se le escapó la misma página no listada.
 
 ## Los argumentos a favor de usar solo datos estructurados
 
@@ -87,8 +99,12 @@ En ese sentido, la elección es un regulador, no dos bandos. La pregunta es cuá
 
 ## Cuándo basta con Markdown sin más
 
-Si nadie va a leer un índice ni a ejecutar un checker, o las páginas son pocas, el Markdown sin más da lo mismo que daría OKF, sin costo. Véanse [OKF sobre Markdown sin más aporta tipos, índices y comprobaciones](../compare/okf-and-plain-markdown.md) y [Puede que OKF no haga falta si la búsqueda ya responde, el conjunto es pequeño o nadie lee el índice](when-not-to-use-okf.md).
+Si nadie va a leer un índice ni a ejecutar un checker, o las páginas son pocas, el Markdown sin más da lo mismo que daría OKF, sin costo. Véanse [OKF sobre Markdown sin más aporta tipos, índices y comprobaciones](../compare/okf-and-plain-markdown.md) y [Cuándo no usar OKF](when-not-to-use-okf.md).
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`. La tabla y las dos listas de lo que decide una máquina y de lo que sigue siendo blando resumen páginas que informan de su propia evidencia, que va de `measured` a `experienced`. No hemos construido los mismos documentos como Markdown sin más, como datos estructurados por sí solos y como un bundle OKF para compararlos, así que no podemos decir cuál encuentra más errores ni cuál cuesta menos mantener. Una parte se midió, en «Una prueba pequeña de la división»: 10 defectos introducidos en un bundle inventado de 13 archivos, un checker ejecutado dos veces y seis ejecuciones de un modelo de lenguaje, puntuados con una clave escrita antes. Muestra que el checker no encontró ninguno de los defectos que exigen leer y que el modelo los encontró todos. También muestra que el modelo, a este tamaño, encontró además todos los defectos estructurales. Eso abarca un bundle, un modelo y diez defectos, así que la página sigue en `reasoned`. No hemos puesto a prueba las afirmaciones de las publicaciones citadas. Las leemos como un argumento procedente de otra clase de trabajo, una especificación de negocio, y no como una medición.
+Nivel de evidencia: `measured` para la afirmación del título. Usamos un solo bundle inventado de 139 archivos con 20 defectos introducidos. El checker se ejecutó dos veces. Un agente LLM se ejecutó 10 veces por sí solo y 10 veces con la salida del checker, con un nivel de razonamiento bajo, con todos los archivos pegados en su prompt y sin herramientas. Un script puntuó cada ejecución con una clave escrita antes de las ejecuciones.
+
+Puede que un agente capaz de lanzar sus propias búsquedas encuentre las páginas no listadas; no lo probamos. En la prueba anterior, con 13 archivos, al agente no se le escapó ningún defecto estructural, así que el tamaño a partir del cual la lectura empieza a fallar depende del bundle, del modelo y de los defectos. Los 139 archivos deben tomarse como un punto, no como un umbral.
+
+El resto de la página es razonamiento. La tabla de los tres enfoques y las dos listas de lo que decide una máquina y de lo que sigue siendo blando resumen páginas que informan de su propia evidencia, que va de `measured` a `experienced`. No hemos construido los mismos documentos como Markdown sin más, como datos estructurados por sí solos y como un bundle OKF para compararlos, así que no podemos decir cuál encuentra más errores ni cuál cuesta menos mantener. No hemos puesto a prueba las afirmaciones de las publicaciones citadas. Las leemos como un argumento procedente de otra clase de trabajo, una especificación de negocio, y no como una medición.

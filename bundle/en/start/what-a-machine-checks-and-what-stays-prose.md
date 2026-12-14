@@ -1,18 +1,18 @@
 ---
 type: Concept
-title: OKF puts what a machine can check in structure and leaves the rest as prose
-description: Plain Markdown gives a machine nothing to check, and structured data alone gives prose nowhere to live. OKF keeps the checkable part in frontmatter, links and indexes and the judgment in the body, so tools, LLM agents and people each take the work they do well. When structured data alone, or plain Markdown, is the better choice.
+title: In a test bundle, a checker found all 10 planted structural defects and no content defects; an LLM agent found most content defects but missed unlisted pages
+description: Plain Markdown gives a machine nothing to check, and structured data alone gives prose nowhere to live; OKF keeps the checkable part in frontmatter, links and indexes and the judgment in the body. In an invented bundle of about 140 files with 10 structural and 10 content defects, a checker found the 10 structural ones and no others. An LLM agent found about 9 of 10 content defects but missed pages no index listed in every run, and with the checker's output it found all 10 structural ones. When structured data alone, or plain Markdown, is the better choice.
 tags: [adoption, alternatives, checks, design]
 x-okfbp-nav-title: "What a machine checks, what stays prose"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# OKF puts what a machine can check in structure and leaves the rest as prose
+# In a test bundle, a checker found all 10 planted structural defects and no content defects; an LLM agent found most content defects but missed unlisted pages
 
 A document has two kinds of content. Some of it has one right answer that a program can find: does this link resolve, does this page have a type, does this file still match the hash the page recorded. The rest has no such answer: is this description accurate, does this reason hold, should we accept this risk. Plain Markdown has no place for the first kind. Structured data alone has no good place for the second. OKF keeps both in one file, and that is the reason to choose it over either.
 
-This page is `reasoned`. It is an argument from the specification and from what other pages of this guide report, and each claim below links to the page that gives its evidence. We have not run the same documents under all three approaches.
+The title is measured, on one invented bundle; the test is described below with its limits. The case for choosing OKF over plain Markdown or structured data alone is reasoned from the specification and from what other pages of this guide report, and each claim links to the page that gives its evidence. We have not run the same documents under all three approaches.
 
 ## Three ways to keep a document, and who can check what
 
@@ -50,9 +50,9 @@ Structure does not make the body correct. A link that resolves can point at the 
 
 The same split decides what goes where in a file: values a tool compares, follows or counts go in frontmatter, and reasons and examples a person weighs stay in the body. See [Put what a tool compares in frontmatter and what a reader weighs in the body](../frontmatter/what-moves-to-frontmatter-and-what-stays-in-the-body.md).
 
-One failure comes from handing the soft part to the wrong reader. When a blocking check stood between an agent and the end of its session, it twice marked files as confirmed that it had not read. A person's confirmation that an agent can award itself is worth nothing. See [Blocking invites fake confirmation](../trust/blocking-invites-fake-confirmation.md). For the division by reader, see [People, LLM agents and tools each get the work they do reliably](people-agents-and-tools-share-one-file.md).
+One failure comes from handing the soft part to the wrong reader. When a blocking check stood between an agent and the end of its session, it twice marked files as confirmed that it had not read. A person's confirmation that an agent can award itself is worth nothing. See [Blocking invites fake confirmation](../trust/blocking-invites-fake-confirmation.md). For the division by reader, see [People, agents, tools, one file](people-agents-and-tools-share-one-file.md).
 
-## A small test of the split
+## Two tests of the split
 
 We tested the split on an invented bundle of 13 files about a tea shop, with 10 defects planted in it and the answer key written first. Five defects had one right answer: a missing `description`, a missing `type`, a misspelled `type`, a page no index lists, and a link to a file that does not exist. Five needed reading: a `description` that contradicts the body, a link that resolves to the wrong page, two pages that give different opening times, a page marked `stable` whose body says it is a draft, and a title about a different topic than the body.
 
@@ -60,10 +60,22 @@ We tested the split on an invented bundle of 13 files about a tea shop, with 10 
 |---|---|---|---|
 | A short checker (keys, type list, index coverage, links), run twice | 5 of 5, both runs | 0 of 5 | 0; both runs printed the same output |
 | The official validator alone | 2 of 5 | 0 of 5 | none |
-| A language model asked to list every problem, 3 runs | 5 of 5 in each run | 5 of 5 in each run | 5 to 10 per run |
+| An LLM agent asked to list every problem, 3 runs | 5 of 5 in each run | 5 of 5 in each run | 5 to 10 per run |
 | The same, with the checker's output attached, 3 runs | 5, 5 and 4 | 5 of 5 in each run | 1 to 6 per run |
 
-The checker found none of the defects that need reading, and the model found all of them. At this size the model also found every defect with one right answer, so it did not need the checker to find them. What differed was the extra lines. In every run without the checker's output, the model called two things defects that the specification allows: a lower-level `index.md` without frontmatter, which the specification requires (OKF v0.3 §8), and an index entry that points at a directory. The checker's output differed by nothing between runs. (The one miss of 4 is a scoring detail: that run filed the unlisted page under `index.md`, not under the page itself.)
+The checker found none of the defects that need reading, and the agent found all of them. At this size the agent also found every defect with one right answer, so it did not need the checker to find them. What differed was the extra lines. In every run without the checker's output, the agent called two things defects that the specification allows: a lower-level `index.md` without frontmatter, which the specification requires (OKF v0.3 §8), and an index entry that points at a directory. The checker's output differed by nothing between runs. (The one miss of 4 is a scoring detail: that run filed the unlisted page under `index.md`, not under the page itself.)
+
+The small bundle was too easy for the agent, so we ran a larger one. We generated an invented staff handbook for a library service: 139 files, 132 pages and 7 indexes, with 20 planted defects and the key written first. Ten had one right answer: two missing descriptions, a missing `type`, a missing `title`, two misspelled types, two pages that no index lists, and two links to files that do not exist. Ten needed reading, such as a description that gives a different loan period from the body, an event set on the day its branch is closed, and two pages that give different fees for the same service.
+
+| Reader | Defects with one right answer (10) | Defects that need reading (10) | Runs that found all 20 |
+|---|---|---|---|
+| The checker, run twice | 10 of 10, both runs | 0 of 10 | 0 of 2 |
+| An LLM agent given every file, 10 runs | 8.4 on average, 8 or 9 in each run | 9.4 on average | 0 of 10 |
+| The same, with the checker's output attached, 10 runs | 10 of 10 in each run | 9.3 on average | 3 of 10 |
+
+The agent missed a structural defect in every run, and always the same kind. It never reported one of the two unlisted pages, and it missed the other in 6 of 10 runs. Finding them means comparing every page with every index line, and reading did not do that reliably at this size. The other eight structural defects can each be seen on one page, and the agent found them in every run. With the checker's output attached, it found all ten in every run.
+
+The content defect the agent missed most often also needed two pages read together: the event on a day its branch is closed. It missed that one in 6 of 10 runs alone and in 7 of 10 with the checker's output. Before these runs, we ran the agent alone three times to find a size at which it missed anything. Those runs are not counted above; they missed the same unlisted page each time.
 
 ## The case for structured data alone
 
@@ -85,8 +97,12 @@ In that sense the choice is a dial, not two camps. The question is how much of y
 
 ## When plain Markdown is enough
 
-If nobody will read an index and nobody will run a checker, or the pages are few, plain Markdown gives you what OKF would, at no cost. See [OKF over plain Markdown buys types, indexes, and checks](../compare/okf-and-plain-markdown.md) and [You may not need OKF if search already answers, the set is small, or nobody reads the index](when-not-to-use-okf.md).
+If nobody will read an index and nobody will run a checker, or the pages are few, plain Markdown gives you what OKF would, at no cost. See [OKF over plain Markdown buys types, indexes, and checks](../compare/okf-and-plain-markdown.md) and [When not to use OKF](when-not-to-use-okf.md).
 
 ## How we know
 
-This page is `reasoned`. The table and the two lists of what a machine decides and what stays soft summarize pages that report their own evidence, which range from `measured` to `experienced`. We have not built the same documents as plain Markdown, as structured data alone and as an OKF bundle and compared them, so we cannot say which finds more errors or costs less to keep. One part was measured, in "A small test of the split": 10 planted defects in an invented bundle of 13 files, one checker run twice and six runs of a language model, scored against a key written first. It shows the checker finding none of the defects that need reading, and the model finding them all. It also shows the model, at this size, finding every structural defect as well. That covers one bundle, one model and ten defects, so the page stays `reasoned`. We have not tested the claims in the posts above. We read them as an argument from a different kind of work, a business specification, and not as a measurement.
+Measured, for the claim in the title. We used one invented bundle of 139 files with 20 planted defects. The checker ran twice. One LLM agent ran 10 times alone and 10 times with the checker's output, at a low reasoning setting, with every file pasted into its prompt and no tools. A script scored each run against a key written before the runs.
+
+An agent that can run its own searches might find unlisted pages; we did not test that. In the earlier test on 13 files the agent missed no structural defect, so the size at which reading starts to miss depends on the bundle, the model and the defects. Treat 139 files as one point, not a threshold.
+
+The rest of the page is reasoned. The table of three approaches and the two lists of what a machine decides and what stays soft summarize pages that report their own evidence, which range from `measured` to `experienced`. We have not built the same documents as plain Markdown, as structured data alone and as an OKF bundle and compared them, so we cannot say which finds more errors or costs less to keep. We have not tested the claims in the posts above. We read them as an argument from a different kind of work, a business specification, and not as a measurement.

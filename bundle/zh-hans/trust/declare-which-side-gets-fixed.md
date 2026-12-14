@@ -7,7 +7,7 @@ x-okfbp-nav-title: "声明修正哪一方"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/declare-which-side-gets-fixed.md
-x-okfbp-source-sha256: "d7ee2b3e8dffa0959696dcec2acdc819d70e746e9f3dbcad6b6fd1ea389110ad"
+x-okfbp-source-sha256: "2955f800fca8f78adf22a4ddb01bf3a6ffb4e33040e6c0862f8e449dc959f26d"
 ---
 
 # 为每个页面声明：与所述对象不一致时，修正哪一方
@@ -46,7 +46,7 @@ x-acme-origin: derived
 页面的来历在它的生命周期中会变，声明随之变化。
 
 - **`derived` 页面经人评审后变成 `authored`。** 从那时起，页面是事实来源，代码成了需要跟随的一方。评审完成后，检查工具会提示你做这次切换，所以评审过的页面不会一直标成生成的。
-- **原件被删除后，`mirrored` 页面变成 `authored`。** [分两个阶段把文档移出公开仓库，再清理仍然指回原处的引用](../adopt/moving-documents-out-of-a-public-repository.md)说明了切换的时机：原件消失之后，并且你已确认它在此期间没有变化。
+- **原件被删除后，`mirrored` 页面变成 `authored`。** [把文档移出公开仓库](../adopt/moving-documents-out-of-a-public-repository.md)说明了切换的时机：原件消失之后，并且你已确认它在此期间没有变化。
 - **检查工具按来历措辞它的发现。** 对 `mirrored` 页面，它报告来源变了。对 `authored` 页面，它报告代码变了，并要求去读一读。没有人需要自己判断这是哪一种漂移。我们怎样让镜像与来源保持同步，见[用指纹镜像外部来源，由检查工具告诉你来源何时变了](../staleness/mirror-outside-sources-with-a-fingerprint.md)。
 
 在我们 23 个 bundle 中声明了来历的页面里，约 1,900 个是 `authored`，约 940 个是 `derived`，18 个是 `mirrored`。`derived` 页面分布在 23 个 bundle 中的 19 个里，是根据现有代码起草的。

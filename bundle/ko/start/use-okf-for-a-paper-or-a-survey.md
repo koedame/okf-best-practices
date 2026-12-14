@@ -7,7 +7,7 @@ x-okfbp-nav-title: "논문을 위한 번들"
 x-okfbp-evidence: experienced
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/use-okf-for-a-paper-or-a-survey.md
-x-okfbp-source-sha256: "d5a6d526531d7cfae5f73da2e3004bbd65e983b1c2d2f8fbdcc3c3c77e55ffae"
+x-okfbp-source-sha256: "8a51a3e2aa0ffbca80e295faf175f15c442980ac7c3b4d2aa5ed6b4fe4b474ba"
 ---
 
 # 논문이나 서베이의 번들은 모든 주장에 측정을 연결하고, 주장마다 무엇이 그 주장을 반박하는지 적습니다
@@ -70,7 +70,7 @@ x-okfbp-source-sha256: "d5a6d526531d7cfae5f73da2e3004bbd65e983b1c2d2f8fbdcc3c3c7
 - **반박을 적는 것이 어려운 부분입니다.** 데이터를 보기 전에 수치를 먼저 골라야 합니다. 이것이 비용이자 이점입니다.
 - **아직 검토가 없습니다.** 주장 12개는 모두 초안이며, 검토한 사람은 없습니다. 사람인 독자가 이 절을 유용하게 여기는지는 말할 수 없습니다.
 - **프리셋을 쓴다고 번들이 무언가를 준수하게 되지는 않습니다.** 일부 프리셋은 규제 분야의 이름을 달고 있지만, 표준에 대한 적합성을 인증하지는 않습니다. 그런 인증이 필요하다면 문서 종류, 검토자의 독립성, 도구의 자격 확인은 검사 도구 바깥에서 여전히 해야 할 일입니다.
-- **짧은 메모에는 맞지 않습니다.** 주장이 한 페이지에 들어가고 아무도 검증하지 않는다면, 평범한 Markdown 파일이면 충분합니다. [검색이 이미 답을 주거나, 페이지가 적거나, 인덱스를 읽는 사람이 없다면 OKF가 필요 없을 수 있습니다](when-not-to-use-okf.md)를 참고하세요.
+- **짧은 메모에는 맞지 않습니다.** 주장이 한 페이지에 들어가고 아무도 검증하지 않는다면, 평범한 Markdown 파일이면 충분합니다. [OKF가 필요 없을 때](when-not-to-use-okf.md)를 참고하세요.
 
 ## 근거
 

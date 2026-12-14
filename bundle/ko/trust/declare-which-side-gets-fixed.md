@@ -7,7 +7,7 @@ x-okfbp-nav-title: "어느 쪽을 고칠지 선언"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/declare-which-side-gets-fixed.md
-x-okfbp-source-sha256: "d7ee2b3e8dffa0959696dcec2acdc819d70e746e9f3dbcad6b6fd1ea389110ad"
+x-okfbp-source-sha256: "2955f800fca8f78adf22a4ddb01bf3a6ffb4e33040e6c0862f8e449dc959f26d"
 ---
 
 # 페이지마다, 설명 대상과 어긋날 때 어느 쪽을 고칠지 선언하세요
@@ -46,7 +46,7 @@ x-acme-origin: derived
 유래는 페이지의 수명 동안 바뀌고, 선언도 그에 따라 바뀝니다.
 
 - **`derived` 페이지는 사람이 검토하면 `authored`가 됩니다.** 그 뒤로는 페이지가 진실 공급원이고, 코드가 그것을 따라가는 쪽입니다. 검토가 끝나면 검사 도구가 그렇게 바꾸라고 알려 주므로, 검토를 마친 페이지가 생성된 것으로 계속 표시되지는 않습니다.
-- **`mirrored` 페이지는 원본이 삭제되면 `authored`가 됩니다.** 언제 바꿀지는 [공개 리포지토리의 문서는 두 단계로 옮기고, 아직 옛 위치를 가리키는 것을 정리합니다](../adopt/moving-documents-out-of-a-public-repository.md)에 있습니다. 원본이 사라지고, 그 사이에 바뀌지 않았음을 확인한 뒤입니다.
+- **`mirrored` 페이지는 원본이 삭제되면 `authored`가 됩니다.** 언제 바꿀지는 [공개 리포지토리 문서 이전](../adopt/moving-documents-out-of-a-public-repository.md)에 있습니다. 원본이 사라지고, 그 사이에 바뀌지 않았음을 확인한 뒤입니다.
 - **검사 도구는 유래에 따라 결과를 다르게 표현합니다.** `mirrored` 페이지에는 출처가 바뀌었다고 보고합니다. `authored` 페이지에는 코드가 바뀌었다고 보고하고 읽어 보라고 요청합니다. 어떤 종류의 어긋남인지 따로 알아낼 필요가 없습니다. 미러를 출처와 맞추는 방법은 [외부 출처는 핑거프린트와 함께 미러로 두세요](../staleness/mirror-outside-sources-with-a-fingerprint.md)에 있습니다.
 
 우리 번들 23개에서 유래를 밝힌 페이지 중 약 1,900개는 `authored`, 약 940개는 `derived`, 18개는 `mirrored`입니다. `derived` 페이지는 번들 23개 중 19개에 있으며, 기존 코드에서 초안을 만든 것입니다.

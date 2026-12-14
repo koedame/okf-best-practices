@@ -7,7 +7,7 @@ x-okfbp-nav-title: "指向已引用记录，不复制"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/dont-copy-what-is-already-cited.md
-x-okfbp-source-sha256: "8528c8f9a67f5642e8e93af5b9185fc7ee8728fcaa25a1fb5fa78eea226aa33d"
+x-okfbp-source-sha256: "21c24432a5386030577a36e11ab2c9e39e8f61d0299ef70929fed67f81e8d225"
 ---
 
 # 原件还在时，指向按编号引用的记录，不要复制
@@ -53,7 +53,7 @@ x-acme-fingerprint: "sha256:3f9a1c0e7b2d4a65"
 
 两个 bundle 最后都没有出现两样东西共用一个 ID 的情况，因为原件和副本只留下了一份。第二个风险，也就是 ID 被误读，仍然真实存在，两个 bundle 的处理方式相同：给 bundle 的决策记录 type 换一个前缀，与代码和旧文档用的前缀区分开，编号保持不变。例如第 42 号记录换了新前缀，编号仍是 42。如果沿用旧前缀，那个报告“源文件中提到了 bundle 文档”的检查，就会因每一处旧提及而报出满屏误报。较大的那个 bundle 的两个仓库之间还有编号重叠，所以它用了两个前缀，每个仓库一个，然后把代码中所有提到文档 ID 的地方都删掉了。较小的那个保留了复制过来的标题，所以有些文档标题仍以旧前缀开头。
 
-怎样完成这样的迁移，而不出现两份都不作数的空档，见[把文档移出公开仓库](moving-documents-out-of-a-public-repository.md)。迁移之后如果代码和 bundle 仍分属不同的仓库，代码已经在用的编号可能与 bundle 的 ID 冲突；见[同一项目的第二个 bundle，若不规定两者的关系，就会与第一个渐行渐远](two-bundles-for-one-project.md)。
+怎样完成这样的迁移，而不出现两份都不作数的空档，见[把文档移出公开仓库](moving-documents-out-of-a-public-repository.md)。迁移之后如果代码和 bundle 仍分属不同的仓库，代码已经在用的编号可能与 bundle 的 ID 冲突；见[同一项目的两个 bundle](two-bundles-for-one-project.md)。
 
 ## 代价与不适用的场景
 

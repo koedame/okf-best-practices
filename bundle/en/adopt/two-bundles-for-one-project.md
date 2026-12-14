@@ -1,16 +1,18 @@
 ---
 type: Pitfall
-title: A second bundle for the same project drifts apart from the first unless you decide how they relate
-description: When a project already has a bundle, or text that works like one, a second bundle added beside it ends up with no links to the first and IDs that collide with it. A reader who finds only one gets no hint of the other. In one project a check for leaked private IDs fired on 50 public files because examples used the same IDs as the private bundle.
+title: "Two bundles for one project: when their names did not say which was current, an LLM agent gave only the current value in 8 of 80 answers, and in 80 of 80 after one sentence said so"
+description: In made-up bundles whose names did not tell old from current, an LLM agent reading both gave only the current value in 8 of 80 answers, and in 80 of 80 with one sentence in each root index.md naming the source of truth. Reading only the older one, it flagged 0 of 40 answers as possibly stale, and 40 of 40 with the sentence. In one real project, 6 of 7 later rules never reached the second bundle.
 tags: [adoption, scope, identifiers]
 x-okfbp-nav-title: "Two bundles for one project"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# A second bundle for the same project drifts apart from the first unless you decide how they relate
+# Two bundles for one project: when their names did not say which was current, an LLM agent gave only the current value in 8 of 80 answers, and in 80 of 80 after one sentence said so
 
 Some projects end up with two bundles: one that is the project's own content, and one added later to track its development. If nobody decides how the two relate, they do not link to each other, a reader who finds one has no sign that the other exists, and IDs in one are mistaken for IDs in the other. Decide three things when you add the second one: what each holds, whether and how they point at each other, and how their IDs differ.
+
+The title is measured, with made-up bundles and an LLM agent as the reader. The leak check below was measured on copies. That two bundles drift apart over time is our experience in one project: we did not compare it with a pair whose relationship was decided.
 
 ## What happened
 
@@ -29,7 +31,8 @@ Among about 20 project bundles that use one traceability tool, five projects had
 
 ## What it costs, and how to avoid it
 
-- **Two places that each look complete.** A reader who finds one bundle has no sign that the other exists. When we gave an LLM agent only the older notes, it marked none of its 12 answers as possibly out of date. With one sentence in the notes' root `index.md` naming the other bundle as the source of truth, it marked all 12.
+- **Two places that each look complete.** A reader who finds one bundle has no sign that the other exists. When we gave an LLM agent only the older bundle, it marked 0 of 40 answers as possibly out of date. With one sentence in that bundle's root `index.md` naming the other as the source of truth, it marked all 40.
+- **Two bundles that cannot be told apart.** When both bundles' names sounded current, an agent reading both listed both values, or guessed, for every fact they disagreed on. One sentence in each root `index.md` saying which is the source of truth was enough for it to give the current value every time.
 - **A check that stops being trusted.** A check that fires 50 times on examples teaches people to ignore it, and a check turned off catches nothing at all.
 - **Coverage that stops at the repository boundary.** Tests on one side cannot be tied to designs on the other.
 
@@ -44,12 +47,21 @@ Not fixed yet in the first two projects: the two bundles still have no links to 
 
 ## How we know
 
-Experienced. We counted files, links, IDs and commits in the five projects' bundles and repositories, and ran the official validator and the traceability tool's checker on copies, about a week after most of the development bundles were created. At that time the leak check reported 35 files; we checked that the IDs it reported were examples in the guide, and did not look for a real leak among them by other means. The count of about 430 domain entries is a count of ID lines in those data files; we did not compare their content with the bundle.
+Measured, for the claim in the title. We wrote two small made-up bundles for one invoice service, `docs/` and `handbook/`, with names that did not say which was older. They disagreed on eight facts, and each had one fact the other lacked. An LLM agent with no tools answered ten questions from the text, and a script scored the answers against a key written beforehand. Before the main runs we tried the version without a relationship sentence three times and got no answer with the current value alone, so the task was hard enough to show a difference.
 
-About two weeks later we measured three parts again. The title's claim, that two bundles drift apart unless someone decides how they relate, still rests on the history of one project: we did not compare it with a pair whose relationship was decided, so the level stays experienced.
+| What the agent read | Runs | Answers that gave only the current value | Answers marked "cannot tell which is current" |
+|---|---|---|---|
+| Both bundles, no sentence | 10 | 8 of 80 | 80 of 80 |
+| Both bundles, one sentence in each root `index.md` | 10 | 80 of 80 | 0 of 80 |
+
+The 8 came from one run that picked a value and still marked every answer as unsure. Both conditions answered the facts found in only one bundle correctly, 20 of 20. With only `handbook/` in front of it, the agent marked 0 of 40 answers as possibly out of date without the sentence and 40 of 40 with it (5 runs each). One agent, made-up material, 30 runs; a person, or bundles whose names say which is which, may do better.
+
+The rest of the page is experience, with some counts. We counted files, links, IDs and commits in the five projects' bundles and repositories, and ran the official validator and the traceability tool's checker on copies, about a week after most of the development bundles were created. At that time the leak check reported 35 files; we checked that the IDs it reported were examples in the guide, and did not look for a real leak among them by other means. The count of about 430 domain entries is a count of ID lines in those data files; we did not compare their content with the bundle.
+
+About two weeks later we measured three parts again. The statement that two bundles drift apart unless someone decides how they relate still rests on the history of one project. We did not compare it with a pair whose relationship was decided, so it remains experience.
 
 - **Drift, recounted.** In the project whose repository is a set of rules, we counted commits on both sides since the bundle was created: seven rule additions, of which the bundle reflects one, and 0 links from the bundle to the rule files. The first count (four additions, 0 bundle changes) was out of date; the bundle had since gained hook requirements and test results.
-- **Readers, with an LLM agent as the reader.** We wrote two small made-up bundles for one tool, current documentation and older development notes, that disagree on four facts. We asked an LLM agent to answer questions from them, with and without a sentence in each root `index.md` saying which one is the source of truth. With both bundles in front of it, the agent gave the current value in 24 of 24 answers in both conditions (6 runs each), and flagged the disagreement every time; the titles alone were enough. So the earlier statement that readers cannot tell which one is current did not hold when both were visible. With only the notes in front of it (3 runs per condition, 4 answers each), the agent flagged 0 of 12 answers as possibly out of date without the sentence, and 12 of 12 with it.
+- **Readers, when the names say which is which.** In an earlier test, the two made-up bundles were called documentation and development notes and disagreed on four facts. With both in front of it, the agent gave the current value in 24 of 24 answers with and without the sentence (6 runs each); the titles alone were enough. With only the notes (3 runs per condition), it flagged 0 of 12 answers as possibly out of date without the sentence, and 12 of 12 with it. The test in the table above removed the hint in the names.
 - **The leak check.** We ran the tool's checker on copies of the public guide and the private bundle three ways. As configured, it reported 10 files; without the allow-list of example IDs, 50. Without the allow-list, after we replaced every example ID that also exists in the bundle with a different prefix, it reported 1, an ID our replacement had missed. The checker reports only IDs that exist in the bundle, so a same-shape example is reported once the bundle reaches that number.
 
 We did not measure whether people, rather than an agent, looked in the wrong bundle.

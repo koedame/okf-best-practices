@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Declarar qué lado se corrige"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/declare-which-side-gets-fixed.md
-x-okfbp-source-sha256: "d7ee2b3e8dffa0959696dcec2acdc819d70e746e9f3dbcad6b6fd1ea389110ad"
+x-okfbp-source-sha256: "2955f800fca8f78adf22a4ddb01bf3a6ffb4e33040e6c0862f8e449dc959f26d"
 ---
 
 # Declarar en cada página qué lado se corrige cuando no coincide con lo que describe
@@ -46,7 +46,7 @@ x-acme-origin: derived
 El origen cambia durante la vida de una página, y la declaración cambia con él.
 
 - **Una página `derived` pasa a ser `authored` cuando una persona la revisa.** A partir de ese momento la página es la fuente, y el código es el lado que debe seguirla. El checker avisa de que hay que hacer ese cambio una vez realizada la revisión, de modo que una página revisada no siga marcada como generada.
-- **Una página `mirrored` pasa a ser `authored` cuando se elimina el original.** [Sacar documentos de un repositorio público en dos etapas y después limpiar lo que aún apunta a ellos](../adopt/moving-documents-out-of-a-public-repository.md) muestra cuándo hacer el cambio: después de que el original haya desaparecido y de haber confirmado que no cambió entretanto.
+- **Una página `mirrored` pasa a ser `authored` cuando se elimina el original.** [Sacar documentos del repositorio público](../adopt/moving-documents-out-of-a-public-repository.md) muestra cuándo hacer el cambio: después de que el original haya desaparecido y de haber confirmado que no cambió entretanto.
 - **El checker redacta su aviso según el origen.** Para una página `mirrored` notifica que la fuente cambió. Para una página `authored` notifica que el código cambió y pide una lectura. Nadie tiene que averiguar de qué tipo de desfase se trata. Cómo mantenemos un espejo al día con su fuente se explica en [Reflejar una fuente externa con su huella digital y dejar que el checker avise cuando la fuente cambió](../staleness/mirror-outside-sources-with-a-fingerprint.md).
 
 De las páginas que declaran un origen en nuestros 23 bundles, unas 1900 son `authored`, unas 940 son `derived` y 18 son `mirrored`. Las páginas `derived` están en 19 de los 23 bundles y se redactaron a partir de código existente.

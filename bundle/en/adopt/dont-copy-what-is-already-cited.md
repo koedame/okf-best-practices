@@ -51,7 +51,7 @@ Two of about 20 project bundles we later looked at did copy their numbered recor
 
 Neither bundle ended up with two things under one ID, because only one of them survived. The second risk, misread IDs, was still real, and both handled it the same way: the bundle's decision type got a different prefix from the one the code and the old documents used, while the numbers stayed the same: record 42 kept its number under a new prefix. With the old prefix, the check that reports source files naming bundle documents would have filled with false positives from every old mention. The larger bundle also had overlapping numbers between its two repositories, so it used two prefixes, one per repository, and then removed every mention of a document ID from the code. The smaller one kept the copied titles, so some document titles still begin with the old prefix.
 
-How to do such a move without a window where neither copy is in charge is on [Moving documents out of a public repository](moving-documents-out-of-a-public-repository.md). When the code and the bundle stay in separate repositories after the move, numbers the code already uses can collide with the bundle's IDs; see [A second bundle for the same project drifts apart from the first unless you decide how they relate](two-bundles-for-one-project.md).
+How to do such a move without a window where neither copy is in charge is on [Moving documents out of a public repository](moving-documents-out-of-a-public-repository.md). When the code and the bundle stay in separate repositories after the move, numbers the code already uses can collide with the bundle's IDs; see [Two bundles for one project](two-bundles-for-one-project.md).
 
 ## What it cost, and when not to do this
 
