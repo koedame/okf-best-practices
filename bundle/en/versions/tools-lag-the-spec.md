@@ -21,7 +21,7 @@ About ten days after v0.3 dropped its draft label in November 2026, we surveyed 
 - At least one tool still wrote `okf_version: "0.2"` into the bundles it produced.
 - A third-party catalog of OKF tools said there was no official agent skill. The specification's repository had two. Catalogs lag as well.
 
-None of this is a failing of any one project. The specification changed twice before 1.0, with breaking changes each time (see [Four breaking changes in two upgrades](four-breaking-changes-in-two-upgrades.md)), and tools follow at their own pace.
+None of this is a failing of any one project. The specification changed twice before 1.0, with breaking changes each time (see [Breaking changes in two upgrades](four-breaking-changes-in-two-upgrades.md)), and tools follow at their own pace.
 
 ## Why the version matters
 

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "업스트림 변경별 재확인"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/group-rechecks-by-the-upstream-change.md
-x-okfbp-source-sha256: "f7c2c9ea96fbacd0e89ca980da57c153421b72566314d74123a7d9cfb738869d"
+x-okfbp-source-sha256: "88858f9669a376c32f266967d3f5c8853cd1d9bfa66b595b9eddb7a81d59d58a"
 ---
 
 # 재확인 요청은 그 요청을 일으킨 업스트림 변경별로 묶으세요
@@ -77,7 +77,7 @@ x-acme-relations:
 
 **아무도 읽지 않는 곳에서는 그룹이 기다리기만 합니다.** 집계했을 때 프로젝트 번들 다섯 개에 요청 64건이 그룹 13개로 열려 있었습니다. 커밋을 키로 삼은 그룹은 중앙값으로 3일, 가장 오래된 것은 8일이 지나 있었습니다. 묶으면 대기열을 읽기는 쉬워지지만, 누군가 읽게 만들지는 못합니다.
 
-업스트림 변경 하나가 요청을 몇 건 넘게 일으키는 일이 드물거나, 문서가 버전 관리에 들어 있지 않다면 묶지 않아도 됩니다. 경고의 텍스트를 키로 삼지는 마세요. 텍스트는 언어와 도구 버전에 따라 바뀌므로, 두 경고가 같은 변경에서 나왔는지 가려낼 수 없습니다. 관련 페이지는 [경고를 이슈로 자동 등록하면 엉뚱한 때에 이슈가 생깁니다](../people/warnings-as-tickets.md)와 [새 도구 버전은 자기 번들에서 통과할 때만 받기](../versions/gate-upgrades-on-your-own-bundle.md)입니다.
+업스트림 변경 하나가 요청을 몇 건 넘게 일으키는 일이 드물거나, 문서가 버전 관리에 들어 있지 않다면 묶지 않아도 됩니다. 경고의 텍스트를 키로 삼지는 마세요. 텍스트는 언어와 도구 버전에 따라 바뀌므로, 두 경고가 같은 변경에서 나왔는지 가려낼 수 없습니다. 관련 페이지는 [경고를 이슈로 자동 등록하면 엉뚱한 때에 이슈가 생깁니다](../people/warnings-as-tickets.md)와 [자기 번들로 버전 관문](../versions/gate-upgrades-on-your-own-bundle.md)입니다.
 
 ## 근거
 

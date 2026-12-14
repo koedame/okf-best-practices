@@ -1,32 +1,34 @@
 ---
 type: Pitfall
 title: Un requisito ligado a las notas propias sobre una norma no puede avisar de que la norma cambió
-description: Las cuatro páginas de nuestro bundle que ligan requisitos a una norma externa, una ley y los términos de tres proveedores, apuntan a notas propias sobre la norma, sin copia ni huella digital de ella. Si un proveedor cambia sus términos, nada de lo que lee el checker cambia, y este no dice nada. Ligar el requisito a una copia del texto con huella digital debería convertir una sospecha de incumplimiento en una pregunta que las advertencias pueden ordenar.
+description: Las cuatro páginas de nuestro bundle que ligaban requisitos a una norma externa, una ley y los términos de tres proveedores, apuntaban a notas propias sobre la norma, sin copia ni huella digital de ella. En un bundle de prueba, un cambio en el texto de la norma no produjo ningún aviso con esa forma, y produjo una advertencia en cuanto la página apuntó a una copia con huella digital.
 tags: [links, requirements, external-sources, fingerprints]
 x-okfbp-nav-title: "Ligar requisitos a la norma"
-x-okfbp-evidence: anticipated
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /links/bind-requirements-to-the-rule-not-to-your-notes.md
-x-okfbp-source-sha256: "6b710398ec52576e00a02c910236d208fd5a83fd0655d19cfcd560fc7e91d70e"
+x-okfbp-source-sha256: "57da8712c226cfa1b5786289fed227f7e51e8604aa2690d4ad7ad4b4683a7a98"
 ---
 
 # Un requisito ligado a las notas propias sobre una norma no puede avisar de que la norma cambió
 
 Algunos requisitos existen por una norma que no se escribe en el propio proyecto: una ley, un contrato, los términos de servicio de un proveedor. Si la página que representa la norma apunta a notas propias sobre ella, y no a una copia con huella digital del texto de la norma, el checker no tiene nada que comparar. La norma puede cambiar y todas las advertencias seguirán en silencio.
 
-## Qué pasó
+Esta página es `measured`. Construimos las dos formas en un bundle de prueba pequeño, cambiamos la norma y otras cuatro cosas, y contamos las advertencias. Las cifras están en «Cómo lo sabemos».
+
+## Qué ocurrió
 
 Uno de nuestros bundles tiene cuatro páginas que representan normas externas y condicionan requisitos: una ley y los términos de tres proveedores. Un requisito que una norma condiciona enlaza a la página de esa norma. La página da los números de cláusula y un resumen, y un campo de cada página indica quién puede cambiar la norma.
 
-Las cuatro páginas están escritas a mano, y sus `sources` apuntan a un documento propio: un libro de contabilidad de notas sobre cada proveedor y cada ley. Ninguna de las cuatro contiene el texto de la norma ni una huella digital de él.
+Las cuatro páginas estaban escritas a mano, y sus `sources` apuntaban a un documento propio: un libro de contabilidad de notas sobre cada proveedor y cada ley. Ninguna de las cuatro contenía el texto de la norma ni una huella digital de él.
 
 Así que la cadena tiene un hueco en el extremo superior. Cuando un proveedor cambia sus términos, nada cambia en el bundle. Las notas solo se editan después de que alguien lea los términos nuevos, y nada impulsa esa lectura. Los requisitos siguen marcados como comprobados frente a normas que quizá ya no digan lo que dicen los resúmenes.
 
 Lo descubrimos al leer las cuatro páginas, después de haber construido el mismo espejo para archivos de repositorio (véase [Reflejar una fuente externa con su huella digital y dejar que el checker avise cuando la fuente cambió](../staleness/mirror-outside-sources-with-a-fingerprint.md)). No hemos visto que un proveedor cambie sus términos sin que nos enteremos. La trampa es una consecuencia de cómo están construidas las páginas.
 
-## Qué pensamos hacer y qué esperamos que dé
+## Qué hicimos y qué da
 
-La solución es convertir la página de la norma en un espejo. Apunta a una copia guardada del texto de la norma y registra la huella digital de ese texto, igual que un espejo de un archivo de repositorio. El requisito conserva su enlace a la página, y nada en el requisito cambia.
+La solución es convertir la página de la norma en un espejo. Desde entonces lo hemos hecho en las cuatro páginas, con diez copias guardadas del texto de las normas. El espejo apunta a una copia guardada del texto de la norma y registra la huella digital de ese texto, igual que un espejo de un archivo de repositorio. El requisito conserva su enlace a la página, y nada en el requisito cambia.
 
 ```yaml
 # requirements/REQ-12.md
@@ -57,7 +59,7 @@ sources:
 
 Una copia guardada solo detecta cambios si algo la actualiza. Conviene que la comprobación descargue la fuente de forma programada, o que una herramienta externa entregue la huella digital actual. Para una fuente que no se puede descargar, se fija una fecha de revisión. Las tres opciones están en la página sobre espejos.
 
-Con la cadena completa, una sospecha de incumplimiento se puede ordenar según el tipo de advertencia que la precedió. Esto es lo que esperamos que digan las advertencias, no lo que hemos observado.
+Con la cadena completa, una sospecha de incumplimiento se puede ordenar según el tipo de advertencia que la precedió. En el bundle de prueba, cada cambio de la tabla dio la advertencia de su fila, y ninguna otra.
 
 | Qué notifica el checker | Qué cambió | Dónde mirar primero |
 |---|---|---|
@@ -77,6 +79,20 @@ La última fila importa tanto como las demás. Un incumplimiento sin advertencia
 
 ## Cómo lo sabemos
 
-Esto es `anticipated`. Examinamos las cuatro páginas que ligan requisitos a normas externas, y ninguna tiene copia ni huella digital de la norma. Eso sí lo vimos.
+Nivel de evidencia: `measured`, en un bundle de prueba. Antes de medir, anotamos qué contaría en contra de la página: cualquier advertencia tras cambiar la norma en la forma de notas, ninguna advertencia tras cambiarla en la forma de espejo, o cualquier fila de la tabla que diera otra advertencia.
 
-Todavía no hemos cambiado las cuatro páginas, así que la solución no se ha puesto en marcha. No hemos visto que un proveedor cambie sus términos y que nuestro checker se quede en silencio. Tampoco tenemos ningún caso en el que un cambio de términos se haya detectado mediante un espejo, así que la tabla de arriba no se ha usado con un cambio real. La afirmación de que el tipo de advertencia ordena una sospecha de incumplimiento es una predicción a partir de cómo funcionan las advertencias.
+El bundle de prueba tenía una página de norma, un requisito condicionado por ella y un diseño que deriva del requisito y es dueño de un archivo de código. Todo estaba confirmado. Lo construimos dos veces: una con la página de la norma apuntando a un archivo de notas, como hacían nuestras cuatro páginas, y otra como espejo de una copia guardada del texto de la norma. Después hicimos un cambio cada vez, cada uno sobre una copia nueva, y ejecutamos el checker.
+
+| Cambio | Forma de notas | Forma de espejo |
+|---|---|---|
+| Cambia el texto de la norma | nada | la fuente del espejo cambió |
+| Se añade una línea a las notas | nada | nada |
+| Cambia el resumen de la página de la norma | el enlace del requisito necesita una nueva revisión | el enlace del requisito necesita una nueva revisión |
+| Cambia el código | el código cambió | el código cambió |
+| Nada | nada | nada |
+
+En la forma de notas, el texto de la norma vive fuera del repositorio, así que un cambio en él no deja nada que el checker pueda leer. Editar las notas tampoco sirvió: una página escrita a mano no vigila el archivo de sus `sources`. En la forma de espejo, después de releer el texto cambiado y confirmar el espejo, el enlace del requisito pidió una nueva revisión, como dice la primera fila de la tabla. Cada caso se ejecutó una vez. El checker es determinista, así que las repeticiones dan el mismo resultado.
+
+En nuestros propios bundles, estas cuatro páginas son las únicas que ligan requisitos a una norma externa. Las cuatro apuntan ahora a copias guardadas.
+
+**Sin medir.** Todavía no hemos visto un cambio real de una norma llegar a través del espejo, así que no se ha ordenado de esta manera ninguna sospecha real de incumplimiento. La prueba no muestra con qué frecuencia se actualizan en la práctica las copias guardadas ni cuánto cuesta leer las advertencias.

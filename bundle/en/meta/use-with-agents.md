@@ -198,7 +198,7 @@ The design and the specification of such a checker are in the skill's `reference
 of your own": what to read, the output line, the exit codes, and the tests. For a worked example, read or copy and
 adjust the `tools/` directory of the [guide's repository](https://github.com/koedame/okf-best-practices). It is
 written in Node.js and tied to this guide's own rules, and it is not a supported tool. See also
-[Enforce the format with checks, not with a written rule](../checks/enforce-with-checks-not-prose.md).
+[A check, not only a prose rule](../checks/enforce-with-checks-not-prose.md).
 
 ## Read the Markdown directly
 

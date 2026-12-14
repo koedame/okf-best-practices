@@ -4,10 +4,10 @@ title: team 执行者不算人工评审，执行者名称要先定好
 description: 在 OKF 中，只有 human 执行者能让页面达到 human-reviewed，team 执行者最多到 machine-confirmed。日常工作我们统一用一个 team 执行者署名，只有当某人确实检查过某个页面时才用 human 执行者；这些名称在写第一个页面之前就定好了。
 tags: [trust, actors, review]
 x-okfbp-nav-title: "team 不算人工评审"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/team-is-not-human.md
-x-okfbp-source-sha256: "b38494c991c6bdd354f995f7c1327d1477d3782f838c470e1cd777740a539a2e"
+x-okfbp-source-sha256: "a2eac89e543a7c7c6461b7b80ceb87a170a5ab522d02fdd9130be3da7d727b1e"
 ---
 
 # team 执行者不算人工评审，执行者名称要先定好
@@ -60,6 +60,6 @@ verified:
 
 ## 证据
 
-证据等级：推论 (`reasoned`)。信任层级的规则来自规范 (OKF v0.3 §5.3、§7)。执行者怎么选是我们的决定，不是测量结果。
+证据等级：实测 (`measured`)。信任层级的规则来自规范 (OKF v0.3 §5.3、§7)，我们检查了工具是否遵循这些规则。我们建了一个小 bundle，每个执行者一个页面，每个页面带一个当前有效的 `verified` 事件，然后运行了一次随规范发布的消费者脚本。6 个非 human 执行者全部得到 machine-confirmed：`team:acme`、`team:docs-lead`、`process:ci`、一个智能体的 `<producer>/<version>`、未定义的方案 `org:acme`，以及首字母大写的 `Human:alex`。两个 `human:` 执行者得到 human-reviewed。一个页面带有一个旧的 `human:` 事件和一个当前有效的 `team:` 事件，也停在了 machine-confirmed。规范的验证器只检查格式，所以对这 9 个页面上的执行者都没有发出警告，写错的那几个也不例外。我们的可追溯性工具对用它记录的 4 个非 human 执行者都给出 machine-confirmed，并继续把该页面列为等待人工评审。执行者怎么选是我们的决定，不是测量结果。
 
-“我们的做法”一节中的数字是实测的，只测了一次，对象是我们各个 bundle 的当前状态：我们读取了每一条 `generated.by` 和 `verified` 记录，并用随规范发布的消费者脚本计算了每个页面的信任层级。该工具自身的文档放在另一个仓库里，有自己的约定，不在这些数字之内。那里的工具在 `generated.by` 中写的是智能体的产品名；约 650 个页面中，15 个是 human-reviewed，machine-confirmed 一个也没有。这些数字说明规则执行得怎么样。本页的核心主张出自规范的定义，这些数字并不检验它。
+“我们的做法”一节中的数字是实测的，只测了一次，对象是我们各个 bundle 的当前状态：我们读取了每一条 `generated.by` 和 `verified` 记录，并用随规范发布的消费者脚本计算了每个页面的信任层级。该工具自身的文档放在另一个仓库里，有自己的约定，不在这些数字之内。那里的工具在 `generated.by` 中写的是智能体的产品名；约 650 个页面中，15 个是 human-reviewed，machine-confirmed 一个也没有。这些数字说明规则执行得怎么样。检验核心主张的，是上面那些工具运行。每种情况各运行一次，用的是一个合成的 bundle。

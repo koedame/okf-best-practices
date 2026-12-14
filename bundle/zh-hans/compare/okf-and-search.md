@@ -7,7 +7,7 @@ x-okfbp-nav-title: "OKF 与搜索"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-search.md
-x-okfbp-source-sha256: "c8236208d0cb94d46bc883decd11a94c6adee3f40d6461e599eb9abec50d9967"
+x-okfbp-source-sha256: "3e8dbfddc98df592efbc80871010cd07551ed192f47d4bf7afa67847f084534f"
 ---
 
 # 对于搜索本来就能找到答案的问题，OKF 的结构没有帮助
@@ -19,6 +19,8 @@ x-okfbp-source-sha256: "c8236208d0cb94d46bc883decd11a94c6adee3f40d6461e599eb9abe
 ## 搜索更擅长什么
 
 在纯文件上搜索不需要任何设置，也不需要维护，对任何页面都有效，查名称、错误信息和标识符时也很精确。如果集合里每个答案都带有一个有辨识度的词，查单个事实时搜索就够了，OKF 只会增加工作量，不会提高准确率。下面的测量就是这种情况。
+
+搜索还能触及 frontmatter 覆盖不到的内容。我们页面中的大多数值只写在页面正文里，所以检查冲突的值时，除了标题和描述，还必须搜索正文。参见[只在 frontmatter 中搜索冲突的值，会漏掉写在页面正文里的值](../agents/frontmatter-search-misses-conflicts-in-bodies.md)。
 
 ## 测量内容
 
@@ -67,7 +69,7 @@ OKF 的成本，要在别的问题上才赚得回来：“关于这件事我们�
 - **只运行了一次**。没有重复，所以说不出这些数字会波动多少。答对题数的差距是零，多跑几次也不太可能达到三题的门槛。工具调用和词元上的差异站不站得住，我们无法判断。
 - **只有一类问题**。24 个问题都只问一个能用关键词找到的事实，没有需要列表、跨页面比较或判断新旧的问题。后来的一次运行测试了列表和需要多个页面的问题，结果相同，见[结构与更难的问题](../agents/structure-and-harder-questions.md)。新旧判断仍未测试。
 - **只有一个集合**。一个小团队为自己的系统写的约 220 个页面。
-- **只有搜索**。智能体搜索的是文件。我们没有测试嵌入搜索，参见 [OKF 与 RAG](okf-and-rag.md)。
+- **只有搜索**。智能体搜索的是文件。这项测试中我们没有测试嵌入搜索；[OKF 与 RAG](okf-and-rag.md) 用其他问题测试过。
 - **规范版本较早**。如上所述，是 0.2 版。
 
 ## 证据

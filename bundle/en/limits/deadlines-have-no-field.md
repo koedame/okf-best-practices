@@ -4,13 +4,15 @@ title: Deadlines and milestones had no field, so one project kept them in a note
 description: One project rewrote its plan twice in a day, into a rough first release and a ledger of deferred work with deadlines, and listed 7 things that neither OKF nor its tool could express. Dates, milestones and "not now, but by then" lived in a note, a custom phase and the ticket system.
 tags: [limits, planning, frontmatter]
 x-okfbp-nav-title: "Deadlines have no field"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
 # Deadlines and milestones had no field, so one project kept them in a note
 
 An OKF bundle can say what a document is, where it came from and when it must be checked again. It has no place for when something is due. One of our project bundles needed that, found no field in the specification or in its tool, and wrote down what was missing.
+
+This page is measured for its title. We gave past due dates to test pages in four ways and ran an official validator and our checker on them, and we looked for due dates across about 25 bundles. The numbers are under "How we know".
 
 ## What happened
 
@@ -42,4 +44,19 @@ If you need deadlines now, this project's split is one way to do it: the plan an
 
 ## How we know
 
-Experienced, in one project bundle. The 7 items are the project's own list, written in its note. We read that note, the two commits that rewrote the plan, and the tool's status and checker output at one point in time. In the materials we gathered from about 20 project bundles, no other bundle wrote down the same gap; we did not check where the others kept their dates. We have not built a field for deadlines or tested one.
+This is `measured` for the title: there is no field that acts on a due date, and due dates end up in notes. Before measuring, we wrote down what would count against it: a validator or checker finding that says a date has passed on a due-date key, or a bundle that keeps due dates in frontmatter.
+
+We wrote a test bundle with four pages, each with a date that had already passed, and ran the official validator and our checker.
+
+| How the date was written | Official validator | Our checker |
+|---|---|---|
+| A `due` key | "extension key without the x- prefix" | nothing |
+| An `x-` key for the due date | nothing | nothing |
+| `stale_after` | "the concept is stale" | "past stale_after; re-check" |
+| `status: deferred` | "status is draft, stable, or deprecated" | the same |
+
+Neither tool said that a due date had passed. `stale_after` was flagged, but as a date to check the content again, not a date to finish the work. Since the project wrote its note, our checker has gained two dates it acts on: a closing day for a provisional answer to an open question, and an end date for a quarantined test. Neither holds a deadline for deferred work.
+
+We then searched about 25 bundles. No page has a due-date key in its frontmatter. In 3 other bundles we found a date by which something must happen, written in a note's prose: an expiry to renew, a token's end date, and a list of exceptions with end dates. Each check ran once and gives the same result each time.
+
+The 7 items above are the project's own list, which we read. We also read the two commits that rewrote the plan and the tool's status and checker output at one point in time. We have not built a field for deadlines or tested one.

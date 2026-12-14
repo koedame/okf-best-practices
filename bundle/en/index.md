@@ -13,7 +13,7 @@ and the specification disagree, the specification wins.
 
 Koedame, a developer community, publishes it. We adopted OKF so that tools could trace and search our documents, and we publish what we learned in the hope that what other teams learn from using OKF comes back to us too.
 
-The practices give tools the checks that have one right answer, give LLM agents the reading and drafting, and leave decisions and reviews to people, all on the same files. See [People, LLM agents and tools each get the work they do reliably, and all three read the same file](/start/people-agents-and-tools-share-one-file.md).
+The practices give tools the checks that have one right answer, give LLM agents the reading and drafting, and leave decisions and reviews to people, all on the same files. See [In one test bundle, a checker and an LLM agent together found about 19 of 20 planted defects, the checker alone 10 and the agent alone about 18](/start/people-agents-and-tools-share-one-file.md).
 
 ## Start here
 

@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Apply a new rule to new pages, not to every page you already have
-description: When we required a "what we did not verify" section in decision records, the checker enforced it only on records that have the section and left older records alone. A new rule that fails every existing page turns one decision into a cleanup project, or into a rule nobody turns on.
+title: A new required section would have failed all of about 210 older records; scoped to new ones, 3 of the first 8 went unchecked
+description: When we required a "what we did not verify" section in decision records, none of about 210 existing records had it. We checked only records that have the section; in the first week, 3 of 8 new records skipped it. That a retroactive rule gets switched off is reasoned.
 tags: [checks, rules, migration]
 x-okfbp-nav-title: "New rules apply to new pages"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Apply a new rule to new pages, not to every page you already have
+# A new required section would have failed all of about 210 older records; scoped to new ones, 3 of the first 8 went unchecked
 
 When you add a rule to your checker, scope it so it applies from now on. Pages written before the rule existed should not start failing because of it. Otherwise the first run of the new rule turns the whole bundle red, and you have to either rewrite history in one go or switch the rule off.
 
@@ -71,6 +71,8 @@ Apply a rule retroactively when the old pages are actually harmful without it: a
 
 ## How we know
 
-This is a design decision, reasoned from what a retroactive rule would have required. We did not try the retroactive version and measure the result.
+Measured, for the claim in the title, from the commit history. When the rule went in there were about 210 decision records and none had the section, so a retroactive rule would have failed every one of them on its first run. A week later there were about 220 records. 6 had the section, 5 of the 8 new ones and 1 older record, and all of them passed the check. The other 3 of the 8 records written after the rule had no section and so were never checked.
 
-This part was measured from the commit history. When the rule went in there were about 210 decision records and none had the section, so a retroactive rule would have failed every one of them on its first run. A week later there were about 220 records; 6 had the section (5 of the 8 new ones and 1 older record), all of them passed the check, and 3 of the 8 records written after the rule had no section and so were never checked. The central claim, that a rule failing every old page becomes a cleanup project or gets switched off, remains reasoned. The section itself, and why it is worth having, is covered in [Write down what you did not verify](../people/write-down-what-you-did-not-verify.md). The same approach to old content during adoption is in [Mixed bundles are valid](../adopt/mixed-bundles-are-valid.md).
+We also counted, in about 25 project bundles that use the same traceability tool, every change that switched a finding off or lowered it to informational. There were 8 in about three weeks. In 3 of them the reason was a new check that failed content written before it. Two of these were the same new check, switched off by two bundles a day apart. That count is too small to rule out chance. A larger count would replay each tool upgrade across the bundles and record what happened to every new finding on old content: switched off, fixed, or left.
+
+The rest is reasoned. We did not try the retroactive version, so the central claim, that a rule failing every old page becomes a cleanup project or gets switched off, comes from what such a rule would have required. The section itself, and why it is worth having, is covered in [Write down what you did not verify](../people/write-down-what-you-did-not-verify.md). The same approach to old content during adoption is in [Mixed bundles are valid](../adopt/mixed-bundles-are-valid.md).

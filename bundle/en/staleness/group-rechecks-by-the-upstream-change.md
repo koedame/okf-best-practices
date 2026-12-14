@@ -75,7 +75,7 @@ A first version is a loop: for each open request, run `git log -1 --format=%h --
 
 **Groups wait where nobody reads.** When we counted, five project bundles held 64 open requests in 13 groups; those keyed on a commit were a median of 3 days old, the oldest 8. Grouping makes the queue easier to read; it does not get it read.
 
-Skip grouping if an upstream change rarely raises more than a handful of requests, or if your documents are not in version control. Do not key on the warning's text: it changes with language and tool version, so it cannot tell whether two warnings came from one change. Related: [Warnings filed automatically as issues arrive at the wrong time](../people/warnings-as-tickets.md) and [Take a new tool version only if it passes on your own bundle](../versions/gate-upgrades-on-your-own-bundle.md).
+Skip grouping if an upstream change rarely raises more than a handful of requests, or if your documents are not in version control. Do not key on the warning's text: it changes with language and tool version, so it cannot tell whether two warnings came from one change. Related: [Warnings filed automatically as issues arrive at the wrong time](../people/warnings-as-tickets.md) and [Gate upgrades on your own bundle](../versions/gate-upgrades-on-your-own-bundle.md).
 
 ## How we know
 

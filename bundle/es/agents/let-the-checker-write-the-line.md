@@ -1,18 +1,20 @@
 ---
 type: Practice
-title: "Que el checker imprima la línea exacta que hay que añadir"
-description: "Los agentes que escribían páginas OKF olvidaban líneas del índice, usaban nombres de tipo fuera de nuestro vocabulario y escribían rutas relativas desde la base equivocada. Nuestro checker imprime él mismo la línea que falta, de modo que la corrección es una copia y no un juicio."
+title: "Un agente LLM corrigió 60 problemas informados solo a partir de sus nombres en 8 de 8 ejecuciones, así que imprimir la línea exacta no aportó nada en esta configuración"
+description: "Durante una migración, los agentes escribieron desde la base equivocada 10 de 11 rutas de superseded_by, y ninguna de 16 después de que nuestro checker imprimiera la línea que había que escribir. En una prueba en la que un agente corregía 60 problemas informados en una sola pasada, los nombres solos no dejaron ninguno sin corregir en 8 de 8 ejecuciones, igual que las líneas impresas. Seguimos imprimiendo la línea, por experiencia."
 tags: [agents, checks, index]
 x-okfbp-nav-title: "El checker imprime la línea a añadir"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/let-the-checker-write-the-line.md
-x-okfbp-source-sha256: "517043cbbeb2fca8a3022705e2a7ea51fb91fe3fbef4be36c32a81b1e72fe12e"
+x-okfbp-source-sha256: "934b87234c5106de35af23f158105d46796c27b0fa375d8e619e98dd6bbcf140"
 ---
 
-# Que el checker imprima la línea exacta que hay que añadir
+# Un agente LLM corrigió 60 problemas informados solo a partir de sus nombres en 8 de 8 ejecuciones, así que imprimir la línea exacta no aportó nada en esta configuración
 
-Cuando un agente se equivoca en la forma de una página OKF, lo más fiable para corregirlo es un checker que imprima la línea ya corregida. Una regla escrita no siempre se lee en el momento en que hace falta; la salida del checker, en cambio, la tiene el agente delante justo cuando se equivoca.
+Cuando un agente se equivoca en la forma de una página OKF, hacemos que el checker imprima la línea ya corregida. Una regla escrita no siempre se lee en el momento en que hace falta; la salida del checker, en cambio, la tiene el agente delante justo cuando se equivoca.
+
+**Lo que medimos es acotado, y no mostró la ventaja:** un solo modelo de agente que corregía problemas que había informado un checker, en bundles sintéticos, con 8 ejecuciones por configuración. Con solo los nombres de los problemas, los corrigió todos, así que a la línea impresa no le quedaba nada que mejorar. La razón para imprimir la línea se apoya en lo que ocurrió durante nuestra migración, descrito más abajo, y en un razonamiento.
 
 ## Qué ocurrió
 
@@ -58,6 +60,19 @@ Ayuda solo donde la corrección es mecánica. Un checker puede imprimir la líne
 
 La misma idea se aplica a la comprobación del índice en su conjunto; véase [Todo concepto accesible desde un índice](../index-and-log/every-concept-reachable-from-an-index.md).
 
+## Qué mostró una prueba
+
+Primero intentamos que los agentes cometieran los errores. Un agente añadía a un bundle pequeño, que contenía un ejemplo antiguo escrito desde la base equivocada, una decisión que sustituye a otra anterior y una guía práctica. Se ejecutaron seis configuraciones, cinco veces cada una: con el archivo de reglas citado en la tarea o sin él, y sin checker, con un checker que nombra el problema o con uno que imprime la línea. En las 30 ejecuciones no faltó ninguna línea de índice, ningún tipo quedó fuera del vocabulario y ninguna ruta se escribió desde la base equivocada. Los agentes copiaron la forma de las páginas vecinas.
+
+Así que probamos el paso posterior al error. Un agente recibía un bundle migrado y el informe del checker, y tenía que corregirlo todo en una sola pasada, sin volver a ejecutar el checker. Hicimos la tarea más difícil tres veces mientras el informe solo daba nombres, con tres ejecuciones en cada paso, hasta que tuvo unas 100 páginas en carpetas de cuatro niveles de profundidad. Tenía 60 problemas: 20 páginas que faltaban en un índice, 20 tipos fuera del vocabulario y 20 rutas de `superseded_by` rotas de cuatro maneras distintas. Aun así, los nombres solos no dejaron ningún problema sin corregir. Después, la prueba principal se ejecutó ocho veces por informe:
+
+| Informe del checker | Problemas restantes (de 480) | Ejecuciones con alguno restante | Llamadas a herramientas por ejecución, media |
+|---|---|---|---|
+| Nombra el problema | 0 | 0 de 8 | 3,6 |
+| Imprime la línea o el valor que hay que escribir | 0 | 0 de 8 | 3,0 |
+
+En la mayoría de las ejecuciones, el agente dedujo la regla que había detrás de cada clase de problema y escribió un script breve que los corrigió todos, en unos 20 segundos. En esta configuración bastó con nombrar el problema. Nuestros propios errores ocurrieron en otro lugar: mientras los agentes pasaban registros antiguos a la forma nueva, con ejemplos antiguos cerca y sin ejecutar el checker entre medias.
+
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. Los errores aparecieron mientras los agentes escribían páginas, y las correcciones impresas las construimos para responder a ellos. Un error se pudo contar antes y después: los `superseded_by` escritos desde la base equivocada pasaron de 10 de 11 valores a ninguno de 16. Los 10 salieron de cuatro trabajos durante una misma migración, y después solo se escribió a mano un valor, así que esto muestra que el error dejó de producirse, no cuánto lo redujo la línea impresa. La comprobación del índice imprimió su línea desde el primer día, así que no hay un periodo anterior con el que comparar. Desde entonces, 4 páginas han llegado a la rama principal sin línea de índice en un bundle que tenía índice, y 3 de ellas se corrigieron en menos de un minuto. Los nombres de tipo fuera del vocabulario nunca llegaron a la rama principal, así que no podemos contarlos. En los dos días de registros de pruebas que conservamos, 29 de los 30 fallos que informó el checker fueron desfases de huella digital, y cada mensaje incluía el comando que había que ejecutar. En otros casos las cifras pueden ser distintas.
+Medido (`measured`), para la afirmación del título: 16 ejecuciones, ocho por informe, puntuadas por un script frente a una clave escrita antes de las ejecuciones, después de nueve ejecuciones para ajustar la dificultad que no contamos. El consejo de imprimir la línea sigue siendo experiencia. Los errores aparecieron mientras los agentes escribían páginas, y las correcciones impresas las construimos para responder a ellos. Un error se pudo contar antes y después: los `superseded_by` escritos desde la base equivocada pasaron de 10 de 11 valores a ninguno de 16. Los 10 salieron de cuatro trabajos durante una misma migración, y después solo se escribió a mano un valor, así que esto muestra que el error dejó de producirse, no cuánto lo redujo la línea impresa. La comprobación del índice imprimió su línea desde el primer día, así que no hay un periodo anterior con el que comparar. Desde entonces, 4 páginas han llegado a la rama principal sin línea de índice en un bundle que tenía índice, y 3 de ellas se corrigieron en menos de un minuto. Los nombres de tipo fuera del vocabulario nunca llegaron a la rama principal, así que no podemos contarlos. En los dos días de registros de pruebas que conservamos, 29 de los 30 fallos que informó el checker fueron desfases de huella digital, y cada mensaje incluía el comando que había que ejecutar. Las pruebas usaron un solo modelo de agente con un nivel de razonamiento bajo, y un agente más fuerte o más débil puede comportarse de otra manera. En otros casos las cifras pueden ser distintas.

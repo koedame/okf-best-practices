@@ -7,7 +7,7 @@ x-okfbp-nav-title: "止めている量の順に読む"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/read-in-order-of-waiting-and-what-it-holds-up.md
-x-okfbp-source-sha256: "ef50006adb30daaa44efa184e2e0ef4675fe9a76e6102edf2aa85a3f75da36f6"
+x-okfbp-source-sha256: "4c385c0319bddd0dd45b8d0bfba0079273cb9741c25398816f94a1a993730ca1"
 ---
 
 # 人を待っているものは、何を止めているかの順に読み、レビューされていないページの上に積まれたものを数える
@@ -58,4 +58,4 @@ sort waiting items by:
 
 `measured` です。ただし測ったのは 1 回だけで、1 つのバンドル、1 日、ステータスレポートの 1 回の実行です。上の数字は、その実行が出力したものを、このページのために数え直したものです。このバンドルでは、待った日数と下流の数が別々の項目を指すことが分かります。この順で読むと待ち行列が速く片付いたか、やり直しが減ったかは測っていません。読み手の環境では、数字が違うでしょう。
 
-[ツールで作業を止める前に、まず問題を見せる](visibility-over-enforcement.md)と[信頼フィールドは、出典に追従すべきページにだけ置く](../trust/trust-fields-where-they-pay.md)も参照してください。
+[阻止より可視化](visibility-over-enforcement.md)と[信頼フィールドは、出典に追従すべきページにだけ置く](../trust/trust-fields-where-they-pay.md)も参照してください。

@@ -4,10 +4,10 @@ title: 把单一事实来源移进 bundle 时，让调用方不再需要密钥�
 description: 我们一次提交，就把 persona 页面和约 120 条来源笔记从托管的笔记服务移进了 bundle。调用方现在只读文件，容器少了四个密钥中的一个，旧副本留在原处，并注明两者不一致时旧副本是过时的一方。
 tags: [adoption, migration, source-of-truth]
 x-okfbp-nav-title: "把单一事实来源移进 bundle"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/move-the-source-of-truth-into-the-bundle.md
-x-okfbp-source-sha256: "f215e3ffeb501e9f9514c4e6c792652fc949bbe0b4bc7f2f1022abe4de80d0e1"
+x-okfbp-source-sha256: "6802749948b67d16110421065168e100c9f9ad8e3ad8ccfc59f854707422d44c"
 ---
 
 # 把单一事实来源移进 bundle 时，让调用方不再需要密钥和网络
@@ -64,4 +64,8 @@ services:
 
 ## 证据
 
-证据等级：亲历 (`experienced`)。移动是一次提交完成的，我们读过它的 diff：挂载、设置文件和决策记录。我们对照 bundle 重新数了笔记和 persona 页面。密钥数从四个到三个，写在同一份 diff 改动过的一条注释里。我们没有测量调用方是否更容易测试，权限的变化是否让什么更安全了，也没有测量迁移之后调用失败的频率。我们也没有查旧的托管副本最后一次被使用是什么时候，所以不能说没有人读过它。
+证据等级：实测 (`measured`)。移动是一次提交完成的，我们读过它的 diff：挂载、设置文件和决策记录。我们对照 bundle 重新数了笔记和 persona 页面。密钥数从四个到三个，写在同一份 diff 改动过的一条注释里。
+
+后来我们检查了这次提交前后两侧的调用方。在这次提交改动过的 8 个调用方文件中，托管服务之前出现在 5 个文件的 33 行里，之后只出现在 1 个文件的 2 行注释里，这两行都说它已不再使用。随后我们把两侧分别检出到一个临时文件夹，运行返回 persona 页面的那个调用方 5 次：一次取列表，每个人各一次。每次运行都没有网络、没有环境变量，所以拿不到任何密钥。迁移之前，5 次全部失败，报的是 API 错误；迁移之后，5 次都返回了页面。
+
+我们没有测量调用方是否更容易测试，权限的变化是否让什么更安全了，也没有测量迁移之后调用失败的频率。我们也没有查旧的托管副本最后一次被使用是什么时候，所以不能说没有人读过它。

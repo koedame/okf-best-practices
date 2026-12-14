@@ -4,7 +4,7 @@ title: A team actor is never a human review, so choose your actor names first
 description: Under OKF, only a human actor can make a page human-reviewed; a team actor stops at machine-confirmed. We sign routine work with one team actor, use a human actor only when that person checked that page, and settled the names before writing the first page.
 tags: [trust, actors, review]
 x-okfbp-nav-title: "A team is not a human"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -58,6 +58,6 @@ The official generation skill that ships with the specification follows the same
 
 ## How we know
 
-Reasoned. The tier rules are the specification's (OKF v0.3 §5.3, §7). Our actor choices are decisions, not measurements.
+Measured. The tier rules are the specification's (OKF v0.3 §5.3, §7), and we checked that tools follow them. We built a small bundle with one page per actor, each carrying one current `verified` event, and ran the consumer script published alongside the specification once. All 6 non-human actors gave machine-confirmed: `team:acme`, `team:docs-lead`, `process:ci`, an agent `<producer>/<version>`, an undefined scheme `org:acme` and `Human:alex` with a capital letter. Both `human:` actors gave human-reviewed. A page with an old `human:` event and a current `team:` event also stopped at machine-confirmed. The specification's validator raised no warning about the actor on any of the 9 pages, including the miswritten ones, because it checks only the shape. Our traceability tool gave machine-confirmed for all 4 non-human actors we recorded with it, and kept listing the page as waiting for a person's review. Our actor choices are decisions, not measurements.
 
-The counts in "What we did" are measured, once, on the current state of our bundles: we read every `generated.by` and `verified` entry, and computed each page's tier with the consumer script published alongside the specification. The tool's own documents, kept in a separate repository with its own conventions, are not in those counts. There the tool names the agent product in `generated.by`, and of about 650 pages, 15 are human-reviewed and none are machine-confirmed. The counts show how well the rule was followed. They do not test the central claim, which is the specification's definition.
+The counts in "What we did" are measured, once, on the current state of our bundles: we read every `generated.by` and `verified` entry, and computed each page's tier with the consumer script published alongside the specification. The tool's own documents, kept in a separate repository with its own conventions, are not in those counts. There the tool names the agent product in `generated.by`, and of about 650 pages, 15 are human-reviewed and none are machine-confirmed. Those counts show how well the rule was followed. The tool runs above test the central claim. Each case ran once, in a synthetic bundle.

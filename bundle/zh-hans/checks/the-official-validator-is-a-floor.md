@@ -6,7 +6,7 @@ tags: [checks, validation, conformance]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/the-official-validator-is-a-floor.md
-x-okfbp-source-sha256: "3a66da6de37fad49164c7abfb0b9798a13000c76f4314a2cfb4057a65164e8ef"
+x-okfbp-source-sha256: "2d51b7b6add8eb4aaf4e249cc02aa0b815a998ac8fb4f64d941a13d0e83f9b1f"
 ---
 
 # 通过官方验证器只是起点
@@ -71,7 +71,7 @@ docs-house-rules:          # the rules your team added
 
 如果团队没有在规范之外加任何规则，验证器就是全部的检查，这样也挺好。
 
-你自己的规则，只有在有东西可查的地方才算底线。在 12 个小型项目 bundle (每个 4 到 11 份文档) 中，官方验证器判定每个 bundle 都符合规范，而我们的 12 条内部规则，每一条适用的文档都是 0 份，因为这些 bundle 里只有笔记和安全记录。其中 6 个 bundle 的两项检查都绿了 8 天，却什么也没有确认 ([检查对象为零不算通过](zero-subjects-is-not-a-pass.md))。在另一个小型 bundle 中，有一个页面的 `status` 不在规范规定的三个值之内 (OKF v0.3 §5.4)，我们自己的检查工具对此什么也没有报告。
+你自己的规则，只有在有东西可查的地方才算底线。在 12 个小型项目 bundle (每个 4 到 11 份文档) 中，官方验证器判定每个 bundle 都符合规范，而我们的 12 条内部规则，每一条适用的文档都是 0 份，因为这些 bundle 里只有笔记和安全记录。其中 6 个 bundle 的两项检查都绿了 8 天，却什么也没有确认 ([检查对象为零不算通过](zero-subjects-is-not-a-pass.md))。在另一个小型 bundle 中，有一个页面的 `status` 不在规范规定的三个值之内 (OKF v0.3 §5.4)，我们自己的检查工具当时对此什么也没有报告；此后它增加了对这类值的警告。
 
 ## 证据
 

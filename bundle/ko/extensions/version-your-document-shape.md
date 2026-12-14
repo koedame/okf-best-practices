@@ -7,7 +7,7 @@ x-okfbp-nav-title: "문서 형태의 버전"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/version-your-document-shape.md
-x-okfbp-source-sha256: "de66bf0d8188a6b0f782c6576e3bab3ef10e9d73a45b4adf9e61c5f4434b86f9"
+x-okfbp-source-sha256: "845c7394fce22f68bbb60a112c9a8ffc05751fab69e38275d4267d981dacbc3d"
 ---
 
 # 각 문서에 그 문서의 형태 버전을 기록하세요
@@ -60,7 +60,7 @@ run `acme-trace upgrade` to migrate them
 
 도구가 쓰는 내용의 형태가 바뀌지 않거나, 문서를 늘 처음부터 다시 생성하거나, 문서를 쓰는 브랜치가 하나뿐이라면 문서별 버전은 추가하지 마세요. 그럴 때는 번들 수준 설정으로 충분합니다.
 
-같은 문제가 한 단계 위에도 있습니다. 명세 자체가 아직 1.0 이전이어서, 마이너 버전에도 호환성이 손상되는 변경이 들어갈 수 있습니다(MAY)(OKF v0.3 §12). 페이지가 어떤 규칙을 따르는지 소비자가 알 수 있도록 번들 루트에 `okf_version`을 선언하세요([업그레이드 두 번에 호환성이 손상되는 변경 네 건](../versions/four-breaking-changes-in-two-upgrades.md)).
+같은 문제가 한 단계 위에도 있습니다. 명세 자체가 아직 1.0 이전이어서, 마이너 버전에도 호환성이 손상되는 변경이 들어갈 수 있습니다(MAY)(OKF v0.3 §12). 페이지가 어떤 규칙을 따르는지 소비자가 알 수 있도록 번들 루트에 `okf_version`을 선언하세요([업그레이드 두 번의 호환성 손상 변경](../versions/four-breaking-changes-in-two-upgrades.md)).
 
 ## 근거
 

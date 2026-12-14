@@ -1,10 +1,10 @@
 ---
 type: Comparison
 title: OKF over plain Markdown buys types, indexes, and checks
-description: An OKF page is a plain Markdown page with a few lines of frontmatter. The difference is that every page has a type, every directory can list its pages, and a checker can enforce both. If nobody will read the index or run the checker, plain Markdown is enough.
+description: An OKF page is a plain Markdown page with a few lines of frontmatter. The difference is that every page has a type, every directory can list its pages, and a checker can enforce both. Of 60 writer mistakes we planted, our checker caught all 60 and a link check on plain Markdown caught 20. If nobody will read the index or run the checker, plain Markdown is enough.
 tags: [markdown, index, checks, comparison]
 x-okfbp-nav-title: "OKF and plain Markdown"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -14,11 +14,13 @@ OKF does not replace Markdown. A concept is a Markdown file with YAML frontmatte
 
 We moved about 360 existing plain Markdown pages to OKF, directory by directory, and have written new pages in OKF since.
 
+This page is `measured` for the checks: we planted 60 writer mistakes in a copy of this guide and counted what each checker caught. The account of the move is `experienced`.
+
 ## Where plain Markdown is better
 
 - **No overhead.** A new page is a new file. There is no frontmatter to write, no index line to add, no check to pass.
 - **Every tool reads it the same way.** Renderers, wikis, site generators and size limits all expect a page to start with its content. Frontmatter is the first thing that breaks when you send a file somewhere else (see [frontmatter breaks exports](../adopt/frontmatter-breaks-exports.md)).
-- **No version churn.** Markdown does not change under you. OKF is before 1.0, and a minor version may contain breaking changes (OKF v0.3 §12). See [four breaking changes in two upgrades](../versions/four-breaking-changes-in-two-upgrades.md).
+- **No version churn.** Markdown does not change under you. OKF is before 1.0, and a minor version may contain breaking changes (OKF v0.3 §12). See [four listed breaking changes in two upgrades, and one unlisted](../versions/four-breaking-changes-in-two-upgrades.md).
 - **Search works as well.** In our test, an agent answered the same 24 questions equally well over plain and OKF-shaped pages (see [OKF and search](okf-and-search.md)).
 
 For a handful of pages that one person maintains, these points usually win.
@@ -69,10 +71,31 @@ A `.md` file with no frontmatter, or with no `type`, is not a concept. Consumers
 - **Breakage at the edges.** A size check on one entry page failed once frontmatter was added, because it counted the frontmatter. Pages we send to a wiki would have shown their frontmatter as text, so we changed the sending tools first. Both were fixes in the tools around the bundle, not in the bundle (see [OKF and a wiki](okf-and-a-wiki.md)).
 - **No gain in answer accuracy** for questions that search already reaches.
 
+## What we measured: planted mistakes and an agent reader
+
+We took a copy of this guide (about 170 pages) and made two versions: the OKF version as it is, and a plain version with the frontmatter removed and the `index.md` files deleted. Into each we planted the same writer mistakes, 10 of each kind, and ran the checks. For the plain version we used a link check, the one generic check plain Markdown allows.
+
+| Planted mistake (10 each) | OKF, our checker | OKF, the official validator alone | Plain, link check |
+|---|---|---|---|
+| New page not listed in any index | 10 | 0 | 0 |
+| Page with no `description` | 10 | 0 | 0 |
+| Page with no `type` | 10 | 10 | 0 |
+| Link to a file that does not exist | 10 | 10 | 10 |
+| Page deleted while others still link to it | 10 | 9 | 10 |
+| `type` outside our vocabulary | 10 | 0 | 0 |
+| **Total** | **60 of 60** | **29 of 60** | **20 of 60** |
+
+- **The shape gives the rules somewhere to live.** Plain Markdown has nowhere to say "every page is listed, summarized and of a known kind", so no check could catch those mistakes.
+- **The format alone buys less than half of it.** The official validator caught the missing `type` and broken links in pages. It does not check links inside `index.md` files, which is why it missed one deleted page. Unlisted pages, missing descriptions and unknown types were caught only because we added those rules to our own checker.
+
+We also asked an LLM agent 12 questions about the guide, four runs on each version: six "which page covers this", four topics the guide does not cover, and two lists of every page of one type in a section. With a search tool (`grep` and `find`), both versions scored 48 of 48. The OKF runs used 5.5 tool calls on average and the plain runs 6.5, too small a difference to read anything into over four runs. Even the type lists came out right on the plain version, because this guide's pages of one type share the same section headings. An index did not make the agent more accurate when it could search.
+
+In a first attempt the agents had only a file reader, with no search and no directory listing. The OKF runs followed the indexes and scored 48 of 48. The plain runs could not find any page and gave no answers. We had not planned that condition, but it shows what an index is for: it is the way in for a reader that cannot search.
+
 ## When to stay with plain Markdown
 
 Stay with plain Markdown if nobody will read the indexes, nobody will run the checker, or the pages are few enough that a directory listing tells you what exists. Move to OKF when you want a rule like "every page is listed and summarized" to be enforced by a test rather than by memory.
 
 ## How we know
 
-Experienced, with some counts. The page count, the time the move took and the index line counts are measured from our history. The same day, we also added frontmatter to about 1,100 pages in other directories, most of them reference cards, which the "about 360" does not include. That the checker fails on the cases listed above is covered by its tests. How often it stopped a real change we cannot say: in the two days of test logs we keep, every failure of the bundle checks was a recheck fingerprint that needed updating, and none was a missing frontmatter, an unknown type, an unreachable page or a broken link. We did not measure reader time or find-rate before and after.
+Measured for the checks, experienced for the move. The table of planted mistakes is a test we ran: one copy of this guide, 60 mistakes of six kinds written by us, three checkers, scored by script. It shows what a checker can catch, not how often writers make each mistake. The agent test is four runs per version with one model and questions written by one person. The page count, the time the move took and the index line counts are measured from our history. The same day, we also added frontmatter to about 1,100 pages in other directories, most of them reference cards, which the "about 360" does not include. That the checker fails on the cases listed above is covered by its tests. How often it stopped a real change we cannot say: in the two days of test logs we keep, every failure of the bundle checks was a recheck fingerprint that needed updating, and none was a missing frontmatter, an unknown type, an unreachable page or a broken link. We did not measure how long people take to find a page, before or after the move.

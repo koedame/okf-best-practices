@@ -1,16 +1,18 @@
 ---
 type: Practice
 title: Fix the words in one table, and let a test read the "do not use" column
-description: Our tool's manual keeps a table of 70 terms, 39 of them with words not to use, and a test reads that column. A word added to the column is enforced in everything the tool prints, without touching the test. Where one word means two things, give each meaning its own entry.
+description: Our tool's manual keeps a table of 77 terms, 42 of them with words not to use, and a test reads that column. In a test, each of 5 words added to the column was caught in the tool's output with no change to the test; written only in the style guide, none was. Where one word means two things, give each meaning its own entry.
 tags: [links, terminology, glossary, checks]
 x-okfbp-nav-title: "One name per thing, in a table"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
 # Fix the words in one table, and let a test read the "do not use" column
 
 Give every thing you name one word, and write the choice down in a table that records the word to use and the words not to use. Then let a test read the second column. A rule that lives only in a style guide depends on every writer remembering it. A rule that a test reads is enforced on every page and every message the moment you add it.
+
+This page is measured. We added words to the column and to the style guide on a copy of the tool, then put each word into a message and counted what the test caught. The numbers are under "How we know".
 
 ## What happened
 
@@ -59,6 +61,17 @@ A replacement that follows the table and keeps the meaning counts as a trivial e
 
 ## How we know
 
-This is `experienced`. The table, the test and the renames are real, and we counted the table's rows and the files each change touched. We did not measure whether the consistent words made readers less confused. We have no count of how many wrong words the test caught, because the tool does not record such a count. We did not count how often a split English name led us to separate two concepts.
+This is `measured` for the claim in the title: a word added to the column is caught without touching the test, and a word written only in prose is not. Before measuring, we wrote down what would count against it: any of the words not caught, a word flagged before it was used, or a change needed in the test.
+
+We made a copy of the tool's repository and picked five made-up words that appeared nowhere in it. For each word, from a clean copy, we added it to the table's "do not use" column and ran the check the test runs. Then we put the word into one message the tool prints and ran the check again. We repeated this with the word written only as a sentence in the style guide, and not in the table.
+
+| Where the word was written | Flagged before the message used it | Flagged after |
+|---|---|---|
+| The table's "do not use" column | 0 of 5 | 5 of 5 |
+| A sentence in the style guide | 0 of 5 | 0 of 5 |
+
+The test files were not changed in any run. We also added three common words that the tool already uses to the column, to see how far one added word reaches. They were flagged 71 to 192 times each, in 23 to 51 files. Every run ran once; the check reads files and gives the same result each time.
+
+The rest is `experienced`. The table, the renames and the file counts are real, and we counted the table's rows and the files each change touched. The table has grown since: it now has 77 rows, 42 of them with words not to use. We did not measure whether the consistent words made readers less confused. We have no count of how many wrong words the test caught over time, because the tool does not record such a count. We did not count how often a split English name led us to separate two concepts, and we did not test the check of names in code.
 
 For other ways to keep one fact in one place, see [Write a counted value once and point to it](write-a-value-once-and-point-to-it.md).

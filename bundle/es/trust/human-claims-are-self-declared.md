@@ -4,17 +4,17 @@ title: El visto bueno humano es autodeclarado, y quien escriba el comando lo dej
 description: Nuestra herramienta registra una revisión humana cuando el nombre tiene la forma correcta. No comprueba que el nombre sea el de una persona ni quién escribió el comando. Una comprobación opcional compara el autor del commit con una lista de correos, y está desactivada por defecto. Ninguno de nuestros bundles la activa.
 tags: [trust, verification, actors, review]
 x-okfbp-nav-title: "Visto bueno humano autodeclarado"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/human-claims-are-self-declared.md
-x-okfbp-source-sha256: "1f4a4354e5c625bb17e72b40878833ca30c74c2c73fdd7c190a9c88629be227a"
+x-okfbp-source-sha256: "fef9684df38af615771287d9d72e83e56dd4598616c280ef0f9f3f534fa8562b"
 ---
 
 # El visto bueno humano es autodeclarado, y quien escriba el comando lo deja registrado
 
 Una línea `human:alex` en `verified` dice que alguien registró una revisión con ese nombre. No dice que Alex hiciera la revisión. Cualquier cosa que pueda ejecutar el comando puede escribirla, y una herramienta que la lea como prueba se equivocará. Conviene avisar desde el principio a quien lea el bundle de que el nivel es una afirmación.
 
-## Qué pasó
+## Qué ocurrió
 
 Leímos cómo registra una revisión nuestra herramienta. El comando recibe el nombre de quien revisó y comprueba solo su forma: `human:<id>`, `team:<id>`, `process:<id>` o `<tool>/<version>`. No comprueba que un nombre `human:` pertenezca a una persona, ni quién ejecutó el comando. La propia guía de la herramienta dice que la revisión es autodeclarada por defecto y que eso basta mientras la práctica no esté en marcha.
 
@@ -47,6 +47,10 @@ En un equipo pequeño cuyos miembros hablan entre sí, conviene dejar la comprob
 
 ## Cómo lo sabemos
 
-Es `reasoned`, a partir de leer el comando y el checker, y la guía de la herramienta. En las configuraciones de unos 20 bundles, ninguna tiene `identities` ni `verify-author`. Las 25 verificaciones `human:` que encontramos, todas en un bundle, son autodeclaradas. No ejecutamos la comprobación sobre ellas, así que no podemos decir cuántas coincidirían. No encontramos ningún caso de visto bueno equivocado o falso, y no lo buscamos. Las cifras de otros equipos pueden ser distintas.
+Nivel de evidencia: `measured`. Ejecutamos el comando de revisión una vez con cada uno de 8 nombres, cada vez en un proyecto temporal nuevo en el que todos los commits venían del correo de un agente. Se aceptaron los 5 nombres con la forma `human:`, incluidos `human:ai-agent` y `human:12345`. El script de escaneo oficial calificó cada una de esas páginas como revisada por una persona, y el checker con la configuración por defecto no notificó ninguna. Se rechazaron los 3 nombres mal formados: `human:` sin id, un nombre sin prefijo y un nombre con un espacio. Se aceptó un nombre `team:`, y la página se quedó en «confirmado por una máquina».
 
-Véase [Registrar una confirmación humana solo cuando esa persona haya comprobado ese documento](../people/what-human-confirmation-means.md) para la regla que seguimos en su lugar, y [Un actor team nunca es una revisión humana](team-is-not-human.md) para los nombres que se quedan en «confirmado por una máquina».
+Después activamos `verify-author: error` con una lista de correos para una persona. El checker notificó las 5 revisiones registradas en los commits del agente. Cuando el agente puso el correo de la persona en su propio commit, el checker no notificó nada y la página siguió revisada por una persona. Es una ejecución por caso en un proyecto sintético. No probamos las revisiones firmadas.
+
+Cuando contamos por primera vez, unas 20 configuraciones de bundles no tenían `identities` ni `verify-author`, y las 25 verificaciones `human:` que encontramos, todas en un bundle, eran autodeclaradas. Un recuento posterior de 24 configuraciones siguió sin encontrar ningún bundle que active la comprobación, aunque ahora hay revisiones `human:` en varios bundles. No ejecutamos la comprobación sobre esas revisiones, así que no podemos decir cuántas coincidirían. No encontramos ningún caso de visto bueno equivocado o falso en el uso real, y no lo buscamos. Las cifras de otros equipos pueden ser distintas.
+
+Véase [Qué significa la confirmación humana](../people/what-human-confirmation-means.md) para la regla que seguimos en su lugar, y [Un actor team nunca es una revisión humana](team-is-not-human.md) para los nombres que se quedan en «confirmado por una máquina».

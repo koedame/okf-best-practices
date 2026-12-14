@@ -7,7 +7,7 @@ x-okfbp-nav-title: "粗いドキュメントのドリフト通知"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/coarse-documents-coarse-alerts.md
-x-okfbp-source-sha256: "d1a54d41de8a3b2a59f319c6e7fba7d7e187bdf45aa38790d040ff9c38f869e3"
+x-okfbp-source-sha256: "724acf8610702760a24b8604d3bc1085cc2c7d34ba31e9295fba12121b57a00f"
 ---
 
 # 粗いドキュメントには、警告ではなく参考情報のドリフト通知を出す
@@ -57,7 +57,7 @@ detailed documents: none
 
 正確な主張をするドキュメントでは、通知を弱めないでください。設定、上限、インターフェースなど、読み手がコードを開かずにそのまま行動の根拠にする内容です。そうしたドキュメントには厳しいチェックが要ります。コードがあまり変わらないなら、すべてのドキュメントで警告を出しても負担は小さいので、分けなくてもかまいません。
 
-frontmatter のフィンガープリントは、複数のエージェントが 1 つの作業コピーで作業するとき、取り合いになる共有の状態でもあります。粗いドキュメントから再確認用のフィンガープリントを外したことで、この取り合いも減りました（[1 つの作業コピーでエージェントを並行して動かすと、同じフィンガープリントを取り合う](../agents/parallel-agents-share-one-bundle.md)を参照）。詳細なドキュメントをどこから書き始めるかは、[変化のある所から始める](../adopt/start-where-change-happens.md)を参照してください。
+frontmatter のフィンガープリントは、複数のエージェントが 1 つの作業コピーで作業するとき、取り合いになる共有の状態でもあります。粗いドキュメントから再確認用のフィンガープリントを外したことで、この取り合いも減りました（[並行エージェントとフィンガープリント](../agents/parallel-agents-share-one-bundle.md)を参照）。詳細なドキュメントをどこから書き始めるかは、[変化のある所から始める](../adopt/start-where-change-happens.md)を参照してください。
 
 ## 根拠
 

@@ -1,16 +1,18 @@
 ---
 type: Practice
-title: Move documents out of a public repository in two stages, then clean up what still points back
-description: Copy the documents into the private bundle as mirrors, delete them from the public repository, confirm no original changed in between, and only then make the bundle the source of truth. Expect leftovers, such as 147 of 160 source fields still pointing at deleted files with no check reporting them.
+title: After moving documents out of a public repository in two stages, 143 of 165 and 641 of 806 source fields still pointed at deleted files, and no check reported them
+description: In two projects that moved documents from a public repository into a private bundle, 143 of 165 and 641 of 806 source fields still named files the public repository had deleted, and the traceability tool's checker reported none of them. The move itself went in two stages, copy as mirrors and switch after the deletion; we did not compare it with a one-stage move.
 tags: [adoption, migration, public-repositories]
 x-okfbp-nav-title: "Moving documents out of a public repo"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Move documents out of a public repository in two stages, then clean up what still points back
+# After moving documents out of a public repository in two stages, 143 of 165 and 641 of 806 source fields still pointed at deleted files, and no check reported them
 
 When internal documents must leave a public code repository for a private bundle, do it in two stages. First copy them in as mirrors of the public files. Then switch each copy to being the source of truth, but only after the public file is gone and you have confirmed it did not change in between. The move itself can be done within hours. What remains afterwards is a set of references that still point at the old place, and most checks do not report them.
+
+The title is measured: we counted the leftover source fields in both projects and ran the checker over them. The two stages are our experience. We did not run a one-stage move to compare, so we cannot say how much the second stage saved.
 
 ## What happened
 
@@ -49,7 +51,7 @@ In the smaller project, the switch made 136 "source changed" warnings disappear,
 
 ## What still points back
 
-**Source fields that point at deleted files.** In the smaller project, 147 of 160 source fields still name files that the public repository deleted, and the checker reports none of them. They were kept on purpose: removing the recorded hashes would ask for a recheck on about 310 links. In the largest bundle, about 640 source fields point at deleted files. These fields no longer watch anything.
+**Source fields that point at deleted files.** In the smaller project, 143 of 165 source fields still name files that the public repository deleted, and the checker reports none of them. We counted them twice, about a week apart, and got the same numbers. They were kept on purpose: removing the recorded hashes would ask for a recheck on about 310 links. In the largest bundle, about 640 source fields point at deleted files. These fields no longer watch anything.
 
 **Code that no longer names its documents.** Before deleting, the larger project listed every line in the code that mentioned a document ID or path, about 3,300 lines, and then removed them all. Today a search of the code finds 0 mentions. The only connection left is through tests: about 400 test designs point at about 2,350 tests. A code change raises nothing on the document side, and about 47 of 155 test files are tied to no test design.
 
@@ -73,4 +75,8 @@ If your documents may stay public, keep them where they are and avoid all of thi
 
 ## How we know
 
-Experienced. The timings come from the commit history of the bundles and of the public repositories. The counts of dangling source fields, warnings and untied test files come from the checker's output and from reading the bundles' frontmatter, at one point about a week after the moves. The figure of about 310 links is the estimate written in the smaller project's rules, which we did not recompute. The code mentions come from the list the import script wrote and a search of the current code. We did not measure how often anyone needed to go from code to a document after the mentions were removed.
+Measured, for the claim in the title. We read the source fields from the frontmatter of both bundles and checked each recorded path against the latest commit of its public repository. In the smaller project, 165 entries sit in 156 documents; 143 point into the public repository and none of those files exist any more, and the other 22 point elsewhere. In the largest bundle, 641 of 806 entries point at deleted files. We ran the traceability tool's checker, with every informational finding shown, on copies of both bundles. It raised findings of other kinds, such as unlinked text references and tests not yet confirmed, but none about these source fields. We counted twice, about a week apart, with the same result. Other bundles and other checkers may behave differently.
+
+The rest of the page is experience. The timings come from the commit history of the bundles and of the public repositories. The counts of dangling source fields, warnings and untied test files come from the checker's output and from reading the bundles' frontmatter, at one point about a week after the moves. The figure of about 310 links is the estimate written in the smaller project's rules, which we did not recompute. The code mentions come from the list the import script wrote and a search of the current code. We did not measure how often anyone needed to go from code to a document after the mentions were removed.
+
+The two-stage procedure stays experience: we counted what is left over, but we did not run a one-stage move to compare against the two stages.

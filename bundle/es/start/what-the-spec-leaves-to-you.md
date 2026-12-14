@@ -4,17 +4,17 @@ title: La conformidad exige solo dos condiciones; las convenciones las pone cada
 description: Un bundle es conforme con OKF v0.3 cuando su frontmatter se interpreta correctamente y sus archivos index.md y log.md están bien formados. Los nombres de tipo, las claves obligatorias, la cobertura del índice, el contenido desactualizado y los tipos de relación quedan a criterio de cada productor, y esas decisiones determinan si un bundle resulta útil.
 tags: [specification, conformance, conventions]
 x-okfbp-nav-title: "Lo que la especificación deja abierto"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-the-spec-leaves-to-you.md
-x-okfbp-source-sha256: "0b039851a0025d93faa39e91cfad5576d4981ddd3361c985a92ecc75dee4b8ec"
+x-okfbp-source-sha256: "92cb3bf40e8beb937120fe67fe89fb915d46b281dcd6f6e4fcc6023f697a19a6"
 ---
 
 # La conformidad exige solo dos condiciones; las convenciones las pone cada productor
 
 Un [bundle](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) es conforme con OKF v0.3 cuando se cumplen dos condiciones. Todo lo que hace que un bundle sea fácil de leer, como qué tipos existen, qué claves lleva cada página y si cada página aparece en un índice, queda en manos del productor.
 
-Nivel de evidencia: `reasoned`. La página se deduce del texto de la especificación: recoge lo que dice y lo que se desprende de ello. El resto de la guía trata de lo que la especificación deja abierto.
+Nivel de evidencia: `measured`. Incumplimos uno a uno cada punto que decide la especificación y ejecutamos el validador oficial. Solo las dos condiciones de conformidad produjeron errores. El resto de la guía trata de lo que la especificación deja abierto.
 
 ## Lo que decide la especificación
 
@@ -46,7 +46,7 @@ La especificación fija la forma de los archivos y lo que un consumidor debe tol
 | ¿Quién cuenta como revisor humano? | `human:` debe usarse para el contenido que una persona escribió o comprobó (OKF v0.3 §7); los niveles de confianza son orientativos, no un control de acceso (OKF v0.3 §5.3) | [`team:` no es una persona](../trust/team-is-not-human.md), [Qué significa la confirmación humana](../people/what-human-confirmation-means.md) |
 | ¿Qué archivos `.md` quedan fuera? | Los archivos sin `type` se omiten y no afectan a la conformidad (OKF v0.3 §3.2) | [Decidir qué queda fuera](../adopt/decide-what-stays-outside.md), [Las exclusiones necesitan motivos](../adopt/exclusions-need-reasons.md) |
 | ¿Qué campos de confianza rellenar? | Todo §5 es opcional | [Campos de confianza donde compensan](../trust/trust-fields-where-they-pay.md) |
-| ¿Cómo se hacen cumplir las reglas propias? | La especificación no define ningún mecanismo de cumplimiento más allá de la conformidad | [Hacer cumplir con comprobaciones, no con prosa](../checks/enforce-with-checks-not-prose.md) |
+| ¿Cómo se hacen cumplir las reglas propias? | La especificación no define ningún mecanismo de cumplimiento más allá de la conformidad | [Hacer cumplir con una comprobación, no solo con prosa](../checks/enforce-with-checks-not-prose.md) |
 
 ## Un bundle conforme puede seguir siendo difícil de usar
 
@@ -68,12 +68,25 @@ También probamos directamente esta consecuencia, sobre una copia de nuestros bu
 
 Todas las copias siguieron siendo conformes. Cuando, en cambio, incumplimos una de las dos condiciones en un solo archivo (frontmatter que no se puede analizar, una clave repetida, frontmatter en un `index.md` de nivel inferior, un encabezado del registro de cambios que no es una fecha, frontmatter en `log.md`), el validador informó de exactamente un error cada vez.
 
+## Incumplir cada regla que decide la especificación
+
+La tabla anterior dañaba nuestras propias convenciones. Después recorrimos la lista de «Lo que decide la especificación» e incumplimos cada punto una vez, sobre un bundle pequeño e inventado de cinco archivos. Cada caso partía de una copia nueva y cambiaba una sola cosa. Ejecutamos el validador oficial dos veces por caso y obtuvimos la misma salida las dos veces.
+
+| Grupo | Casos | Ejemplos | Errores |
+|---|---|---|---|
+| Fuera de las dos condiciones, o cubierto por las reglas de tolerancia | 23 (con el bundle sin cambios) | `type` desconocido, `type` ausente o vacío, claves desconocidas a cualquier profundidad, `status` desconocido, `tags` como escalar, un `stale_after` que no se puede analizar, un revisor `team:`, una entrada de `verified` sin su clave obligatoria, un enlace roto, sin `index.md` raíz, sin `okf_version`, un índice al que le falta un concepto | 0 en los 23 |
+| Incumple una de las dos condiciones | 8 | frontmatter que no se puede analizar, frontmatter que es una lista o una cadena simple, una clave repetida, frontmatter en un `index.md` de nivel inferior o en `log.md`, un encabezado del registro de cambios que no es `YYYY-MM-DD` | 1 en cada uno de los 8 |
+
+En 12 de los 23 casos tolerados, el validador mostró una advertencia, por ejemplo por el valor desconocido de `status` o por el enlace roto. Una advertencia no cambia la conformidad. Otros tres casos no quedan claros en el texto, así que no los contamos en ningún grupo. Un registro de cambios con la fecha más antigua primero dio una advertencia y ningún error. Un `index.md` de nivel inferior sin encabezado, o solo con prosa, no dio ni lo uno ni lo otro.
+
 ## Lo que cuesta añadir convenciones
 
-Cada convención necesita una comprobación; sin ella, se va incumpliendo a medida que se añaden páginas. Por eso conviene tener pocas. Antes de la 1.0, una versión menor puede contener cambios importantes (OKF v0.3 §12), así que las convenciones basadas en claves que se han mantenido estables, como `type`, `title` y `description`, resultan más baratas de mantener que las basadas en campos más recientes. Los cambios de versión que nos afectaron están en [Cuatro cambios importantes en dos actualizaciones](../versions/four-breaking-changes-in-two-upgrades.md).
+Cada convención necesita una comprobación; sin ella, se va incumpliendo a medida que se añaden páginas. Por eso conviene tener pocas. Antes de la 1.0, una versión menor puede contener cambios importantes (OKF v0.3 §12), así que las convenciones basadas en claves que se han mantenido estables, como `type`, `title` y `description`, resultan más baratas de mantener que las basadas en campos más recientes. Los cambios de versión que nos afectaron están en [Cambios importantes en dos actualizaciones](../versions/four-breaking-changes-in-two-upgrades.md).
 
 Si las convenciones no hacen falta, puede que OKF tampoco. Véase [Cuándo no usar OKF](when-not-to-use-okf.md).
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`. Es un razonamiento a partir del texto de OKF v0.3, y cada afirmación sobre la especificación lleva su número de sección. La tabla de «Un bundle conforme puede seguir siendo difícil de usar» sí se midió: una copia de nuestros propios bundles por fila, cada una ejecutada una vez, con una sola versión del validador oficial; otro validador podría dar más advertencias. Muestra que el validador sigue las dos condiciones; las afirmaciones sobre la propia especificación siguen siendo `reasoned`. No hemos estudiado cómo resuelven otros equipos estos huecos. La columna derecha de la tabla remite a páginas basadas en nuestro propio uso, y cada una indica su nivel de evidencia.
+Nivel de evidencia: `measured`. Lo que contamos: 31 casos sobre un bundle inventado, uno por cada regla que decide la especificación, y 12 copias de nuestros propios bundles (11 bundles, unos 1700 conceptos). Los errores salieron solo de los casos que incumplían una de las dos condiciones, 13 de 13. Los otros 30 casos no dieron ninguno. Todo se hizo con una sola versión del validador oficial. No encontramos un segundo validador para la v0.3, así que otra herramienta podría trazar la línea en otro sitio.
+
+Lo que no medimos: los números de sección y la lectura de cada afirmación salen del texto de OKF v0.3, y esa parte es un argumento, no un recuento. No hemos estudiado cómo resuelven otros equipos estos huecos. La columna derecha de la tabla remite a páginas basadas en nuestro propio uso, y cada una indica su nivel de evidencia.

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "コンセプトへの到達性チェック"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/every-concept-reachable-from-an-index.md
-x-okfbp-source-sha256: "a0f68b25240e7262b176656461ec9ccec379f16a290f5439508f8bbe59def66a"
+x-okfbp-source-sha256: "9d35c15c4ab83f6a87e8006c722e4341e6e272ce452ea3798d4fc42662f2e08f"
 ---
 
 # すべてのコンセプトがインデックスからたどれることをチェックし、足りない行を出力する
@@ -63,7 +63,7 @@ for page in concepts(bundle):
 
 現在、チェック対象のどのバンドルにも、たどり着けないページはありません。
 
-チェックに止められた書き手が読む規則は、チェックと同じメッセージと直し方を並べた表にしてあります。そのため、チェックと文章が食い違うことはありません。[チェッカーに行を書かせる](../agents/let-the-checker-write-the-line.md)と[文章でなくチェックで強制する](../checks/enforce-with-checks-not-prose.md)を参照してください。
+チェックに止められた書き手が読む規則は、チェックと同じメッセージと直し方を並べた表にしてあります。そのため、チェックと文章が食い違うことはありません。[チェッカーに行を書かせる](../agents/let-the-checker-write-the-line.md)と[形式は、文章のルールだけでなくチェックでも守らせる](../checks/enforce-with-checks-not-prose.md)を参照してください。
 
 ## コストと、向かない場合
 

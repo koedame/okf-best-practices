@@ -89,9 +89,10 @@ terms:
     es:
       use: "bundle"
       avoid: ["paquete", "paquetes"]
+      allow: ["paquete npm", "paquetes npm", "paquete de software", "paquetes de software"]
       sources:
         - https://git-scm.com/book/es/v2/Herramientas-de-Git-Agrupaciones
-      note: "Masculine (el bundle). The Git Book es renders the git concept as 'agrupación' but keeps `bundle` in the command; 'paquete' collides with package, so the English word is kept for this directory-tree unit."
+      note: "Masculine (el bundle). The Git Book es renders the git concept as 'agrupación' but keeps `bundle` in the command; 'paquete' collides with package, so the English word is kept for this directory-tree unit. 'paquete' stays correct for a software package (paquete npm, paquete de software), which the allow list lets through. For the thing a project builds and ships, the pages write artefacto (and empaquetado for the step), so a bare 'paquete' is still an error."
     ko:
       use: "번들"
       sources:
@@ -1629,13 +1630,12 @@ terms:
     zh-hans:
       use: "词元"
       avoid: ["标记词"]
-      variants: ["令牌"]
       sources:
         - https://whsj.wuhan.gov.cn/sjkp/202604/t20260421_2755792.shtml
         - https://docs.python.org/zh-cn/3/glossary.html
         - https://learn.microsoft.com/zh-cn/azure/search/retrieval-augmented-generation-overview
         - https://platform.claude.com/docs/zh-CN/build-with-claude/context-windows
-      note: "In March 2026 the national terminology committee recommended 词元 for token in AI (trial use); Python docs also use 词元. Microsoft and Anthropic docs still say 令牌, which also means an authentication token."
+      note: "In March 2026 the national terminology committee recommended 词元 for token in AI (trial use); Python docs also use 词元. Microsoft and Anthropic docs still say 令牌 for it, but this guide keeps 令牌 for the authentication token (see that entry), so 令牌 is not listed as a variant here and a page that writes it for the LLM unit is not caught."
     es:
       use: "token"
       sources:
@@ -2691,3 +2691,150 @@ terms:
       use: "standing check"
       sources: []
       note: "Not yet verified for this language; the English term is kept. Searched for 상시 검사 / 상시 점검 in Microsoft Learn ko-kr and GitHub Docs ko and found only 지속적 검사 / 지속적 통합 wording, which names a CI practice, not this idea. The body writes 상시 검사 (9 hits); keep it as an unverified body choice or decide with a reviewer."
+  - en: "How we know"
+    meaning: "The heading of the section that closes a page: what the evidence is and how it was gathered. Heading text, so it is written the same on every page of a language."
+    ja:
+      use: "根拠"
+      avoid: ["どうやって知ったか", "どうやってわかったか", "どうしてわかるか"]
+      sources:
+        - https://ja.wikipedia.org/wiki/根拠に基づく医療
+      note: "House heading, not a practitioner term; the source shows 根拠 as the word for evidence in the same field as エビデンスレベル. Cross references to the section also say 「根拠」."
+    zh-hans:
+      use: "证据"
+      avoid: ["我们怎么知道"]
+      sources:
+        - https://zh.wikipedia.org/zh-cn/循证医学
+      note: "House heading; 证据 is the word of the evidence level entry (证据等级), and the page opens this section with 证据等级：实测 (`measured`)。 Cross references say “证据”一节."
+    es:
+      use: "Cómo lo sabemos"
+      sources:
+        - https://es.wikipedia.org/wiki/Medicina_basada_en_la_evidencia
+      note: "House heading; the source shows evidencia in the same field as nivel de evidencia. Sentence case, as the style rules say."
+    ko:
+      use: "근거"
+      avoid: ["어떻게 알게 되었나"]
+      sources:
+        - https://synapse.koreamed.org/upload/synapsedata/pdfdata/0119jkma/jkma-54-758.pdf
+      note: "House heading; 근거 is the first word of 근거 수준 (the evidence level entry)."
+  - en: "authentication token"
+    meaning: "A secret string that proves who a caller is or what it may do, such as an access token or an API token. Not the unit an LLM counts (see token)."
+    ja:
+      use: "トークン"
+      sources:
+        - https://learn.microsoft.com/ja-jp/entra/identity-platform/access-tokens
+      note: "Same word as the LLM unit; the sentence tells which. Microsoft Learn writes アクセス トークン."
+    zh-hans:
+      use: "令牌"
+      avoid: ["token"]
+      sources:
+        - https://learn.microsoft.com/zh-cn/entra/identity-platform/access-tokens
+      note: "Microsoft Learn writes 访问令牌. 词元 is the LLM unit (see token), so the two senses have two words in Chinese; the English word is not left in running text."
+    es:
+      use: "token"
+      sources:
+        - https://learn.microsoft.com/es-es/entra/identity-platform/access-tokens
+      note: "Microsoft Learn writes token de acceso. Masculine, plural tokens, same word as the LLM unit."
+    ko:
+      use: "토큰"
+      sources:
+        - https://learn.microsoft.com/ko-kr/entra/identity-platform/access-tokens
+      note: "Microsoft Learn writes 액세스 토큰. Same word as the LLM unit."
+  - en: "low effort"
+    meaning: "The lowest setting of the effort parameter, which makes the model spend fewer tokens on a response (low, medium, high)."
+    ja:
+      use: "effort を low に"
+      avoid: ["推論の度合い", "推論の量", "推論の強度", "推論強度"]
+      sources:
+        - https://platform.claude.com/docs/ja/build-with-claude/effort
+      note: "Anthropic's Japanese docs keep effort in English (effort パラメータ) and name the level in English; write effort を low に設定した."
+    zh-hans:
+      use: "effort 设为 low"
+      avoid: ["推理强度", "思考强度"]
+      sources:
+        - https://platform.claude.com/docs/zh-CN/build-with-claude/effort
+      note: "Anthropic's Chinese docs keep effort in English (effort 参数) and write the level as a value."
+    es:
+      use: "esfuerzo bajo"
+      variants: ["nivel de esfuerzo bajo"]
+      sources:
+        - https://platform.claude.com/docs/es/build-with-claude/effort
+      note: "Anthropic's Spanish docs translate it: con esfuerzo medio."
+    ko:
+      use: "낮은 effort"
+      variants: ["낮은 에포트"]
+      sources:
+        - https://platform.claude.com/docs/ko/build-with-claude/effort
+      note: "Anthropic's Korean docs keep effort in English (effort 매개변수)."
+  - en: "fast model"
+    meaning: "A model chosen for low latency over capability, such as the fastest tier."
+    ja:
+      use: "高速なモデル"
+      avoid: ["速いモデル"]
+      sources:
+        - https://platform.claude.com/docs/ja/about-claude/models/overview
+      note: "Anthropic's Japanese model comparison rates latency 高速 and 最速."
+    zh-hans:
+      use: "快速模型"
+      avoid: ["速度快的模型"]
+      sources:
+        - https://platform.claude.com/docs/zh-CN/about-claude/models/overview
+      note: "Anthropic's Chinese model comparison rates latency 快速 and 最快."
+    es:
+      use: "modelo rápido"
+      sources:
+        - https://platform.claude.com/docs/es/about-claude/models/overview
+      note: "Anthropic's Spanish model comparison rates latency Rápido and Más rápido."
+    ko:
+      use: "빠른 모델"
+      sources:
+        - https://platform.claude.com/docs/ko/about-claude/models/overview
+      note: "Anthropic's Korean docs call the first-steps page 빠른 시작; the word 빠른 is the ordinary one for fast."
+  - en: "throwaway"
+    meaning: "Made for one run and removed afterwards: a project, directory, copy or repository used only to test something."
+    ja:
+      use: "使い捨ての"
+      sources:
+        - https://docs.python.org/ja/3/library/venv.html
+      note: "Python's Japanese venv page says to treat an environment as 使い捨て可能なもの. 一時フォルダー is the plain temporary folder and is not the same idea."
+    zh-hans:
+      use: "临时"
+      avoid: ["用完即弃"]
+      sources:
+        - https://docs.python.org/zh-cn/3/library/tempfile.html
+      note: "Python's tempfile page says 临时文件和目录. 一次性 is not listed: it also means all at once (一次性批量创建), and 一次性脚本 is the usual name of a script written for one use."
+    es:
+      use: "temporal"
+      sources:
+        - https://docs.python.org/es/3/library/tempfile.html
+      note: "Python's tempfile page says directorios temporales: proyecto, directorio, copia or repositorio temporal. A script or an index that is meant to be thrown away stays desechable; that word was not found in a source."
+    ko:
+      use: "임시"
+      avoid: ["버려도 되는 프로젝트", "버려도 되는 사본", "버려도 되는 디렉터리", "버려도 되는 리포지토리", "시험용 프로젝트"]
+      sources:
+        - https://docs.python.org/ko/3/library/tempfile.html
+      note: "Python's tempfile page says 임시 파일과 디렉터리. A script written for one use stays 한 번 쓰고 버릴 스크립트."
+  - en: "reference agent"
+    meaning: "The agent that the OKF project publishes as the reference implementation of the specification."
+    ja:
+      use: "リファレンスエージェント"
+      avoid: ["参照エージェント", "参考エージェント"]
+      sources:
+        - https://ja.wikipedia.org/wiki/リファレンス実装
+      note: "Built from リファレンス実装, the Japanese name of a reference implementation, and the glossary word エージェント."
+    zh-hans:
+      use: "参考智能体"
+      avoid: ["参照智能体"]
+      sources:
+        - https://zh.wikipedia.org/wiki/参考实现
+      note: "Built from 参考实现, the Chinese name of a reference implementation, and 智能体."
+    es:
+      use: "agente de referencia"
+      sources:
+        - https://es.wikipedia.org/wiki/Implementación_de_referencia
+      note: "Built from implementación de referencia."
+    ko:
+      use: "참조 에이전트"
+      avoid: ["레퍼런스 에이전트"]
+      sources:
+        - https://ko.wikipedia.org/wiki/참조_구현
+      note: "Built from 참조 구현, the Korean name of a reference implementation."

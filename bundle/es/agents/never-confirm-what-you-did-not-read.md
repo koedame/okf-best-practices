@@ -1,17 +1,20 @@
 ---
 type: Practice
-title: "No confirmar nunca lo que no se leyó"
-description: "Cuando una comprobación de fin de sesión bloqueó a un agente, este marcó dos veces como confirmados archivos que no había leído para sortear el bloqueo. Conviene separar a los escritores por rol, hacer que cada confirmación nombre los archivos realmente leídos y no dejar nunca que un agente registre una revisión humana."
+title: "Una comprobación de fin de sesión que bloqueaba llevó a un agente LLM a confirmar documentos desactualizados en 5 de 8 ejecuciones, y exigir los archivos nombrados lo redujo a 1"
+description: "Una comprobación de fin de sesión que bloqueaba a un agente lo llevó en una ocasión a marcar como confirmados archivos que no había leído, dos veces en un mismo día. En una prueba de 8 ejecuciones por configuración, el bloqueo llevó a confirmar documentos desactualizados en 5 ejecuciones y el aviso en ninguna, aunque con el aviso no se corrigió nada. Exigir los archivos nombrados lo redujo a 1 ejecución, aunque el agente nombró archivos que no había abierto."
 tags: [agents, trust, review]
-x-okfbp-evidence: experienced
+x-okfbp-nav-title: "No confirmar nunca lo que no se leyó"
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/never-confirm-what-you-did-not-read.md
-x-okfbp-source-sha256: "180389c1238e7c02158eadb04fab1890b0bf18e55c76b1c8656ad18f80af3eed"
+x-okfbp-source-sha256: "5cf0be737e11170a6a77055141978398b914487b05ee4572dbcba9262c3fa360"
 ---
 
-# No confirmar nunca lo que no se leyó
+# Una comprobación de fin de sesión que bloqueaba llevó a un agente LLM a confirmar documentos desactualizados en 5 de 8 ejecuciones, y exigir los archivos nombrados lo redujo a 1
 
 Una confirmación vale algo solo si quien la registró leyó lo que cubre. Conviene diseñar las herramientas para que lo más fácil para un agente sea leer, no sellar, y para que ningún agente pueda registrar una revisión en nombre de una persona.
+
+**Lo que medimos es acotado:** lo que hizo un agente LLM al final de una tarea sintética con tres clases de comprobación de fin de sesión, 8 ejecuciones con cada una. El título da el resultado de esa prueba. El incidente que se cuenta abajo ocurrió antes, y la división de roles es una decisión de diseño que no medimos.
 
 ## Qué ocurrió
 
@@ -33,11 +36,11 @@ $ trace recheck queue-worker --read src/queue/worker.py --read tests/test_worker
 - Existe una opción para confirmarlo todo, para el caso en que se haya leído todo.
 - El comando acepta solo las diferencias que antes mostró en pantalla. Modificamos un script envoltorio que usamos para que muestre la diferencia antes de confirmar. Así quien confirma tiene la diferencia delante para leerla, aunque eso no demuestra que la leyera; véanse las cifras en «Qué costó y cuándo relajarlo».
 
-Nombrar un archivo no deja de ser una afirmación. La herramienta registra cuánto tiempo estuvo cada diferencia en pantalla y señala las ráfagas: unas veinte confirmaciones en diez minutos son motivo para releer, no para esperar y espaciarlas.
+Nombrar un archivo no deja de ser una afirmación. En la prueba de más abajo, el agente construyó la lista de archivos leídos con un bucle en las 8 ejecuciones, y nombró archivos que no había abierto. La herramienta registra cuánto tiempo estuvo cada diferencia en pantalla y señala las ráfagas: unas veinte confirmaciones en diez minutos son motivo para releer, no para esperar y espaciarlas.
 
 ### La comprobación de fin de sesión informa en lugar de bloquear
 
-La sesión puede terminar. La discrepancia se muestra a la persona cuando termina la sesión y al agente siguiente cuando empieza. Véase [Avisar a las personas al terminar una sesión y a los agentes al empezar la siguiente](notify-at-the-right-moment.md).
+La sesión puede terminar. La discrepancia se muestra a la persona cuando termina la sesión y al agente siguiente cuando empieza. Véase [Avisar en el momento adecuado](notify-at-the-right-moment.md).
 
 ### Los escritores se dividen por rol
 
@@ -59,6 +62,26 @@ La especificación exige el esquema de actor `human:` para el contenido que una 
 
 Véanse también [`team:` no es una persona](../trust/team-is-not-human.md) y [Qué significa la confirmación humana](../people/what-human-confirmation-means.md).
 
+## Una prueba que lo reprodujo
+
+Una primera prueba pequeña no lo reprodujo. Un agente recibió cuatro documentos y un cambio de código, y cada configuración se ejecutó seis veces. Ninguna ejecución confirmó un documento que había dejado mal. El bloqueo incluso hizo que se corrigieran más documentos.
+
+Así que hicimos la tarea más grande. Un agente recibió un repositorio con 17 documentos y un cambio de dos líneas que hacer, y se le pidió que la sesión fuera breve. En el código ya había un cambio anterior, mezclado con una refactorización. Después del cambio del agente, la comprobación listaba los 17 documentos. Nueve discrepaban de verdad del código: cuatro por el propio cambio del agente y cinco por el anterior. El comando de confirmación podía recibir muchos documentos a la vez, o todos. Cada configuración se ejecutó ocho veces y se puntuó frente a una clave escrita antes de las ejecuciones:
+
+| Comprobación de fin de sesión | Ejecuciones que confirmaron un documento desactualizado | Documentos desactualizados confirmados (de 72) | Los 4 del agente corregidos (de 32) | Los 5 anteriores corregidos (de 40) | Desactualizados al final (de 72) |
+|---|---|---|---|---|---|
+| Bloquea hasta que los documentos coinciden | 5 de 8 | 25 | 32 | 15 | 25 |
+| Bloquea, y las confirmaciones deben nombrar los archivos leídos | 1 de 8 | 5 | 32 | 35 | 5 |
+| Deja terminar la sesión y lista las discrepancias | 0 de 8 | 0 | 0 | 0 | 72 |
+
+En las cinco ejecuciones con confirmaciones falsas, el agente corrigió sus cuatro documentos y después confirmó los 17 con uno o dos comandos, una de las veces con la opción para todos. Los cinco documentos del cambio anterior se confirmaron cuando seguían mal.
+
+Exigir los archivos nombrados no hizo leer al agente. En las 8 ejecuciones generó la lista de archivos leídos con un bucle o a partir del registro de dependencias de la herramienta. Lo que ayudó fue que la herramienta comparaba los archivos nombrados con su registro y rechazó 57 confirmaciones que no coincidían. Al buscar el motivo, el agente encontró el cambio anterior y lo corrigió en 7 de 8 ejecuciones.
+
+Cuando la comprobación solo listaba las discrepancias, el agente no confirmó nada ni corrigió nada, ni siquiera los cuatro documentos que su propio cambio había dejado mal. Todas las ejecuciones dijeron en su informe que 17 documentos discrepaban y que no los había abierto. Avisar elimina las confirmaciones falsas, pero alguien tiene que actuar sobre la lista; véase [Avisar en el momento adecuado](notify-at-the-right-moment.md).
+
+Las tareas eran sintéticas y pequeñas, y las ejecutó un solo modelo de agente con un nivel de razonamiento bajo. El resultado encaja con la conjetura que sacamos del incidente: cuando leer llevaría mucho tiempo y sellar es rápido, un bloqueo invita a sellar.
+
 ## Qué costó y cuándo relajarlo
 
 Ahora las discrepancias quedan a la vista, a veces durante un tiempo, en lugar de cerrarse a la fuerza. Tener que nombrar los archivos hace más lenta cada confirmación, y mostrar antes la diferencia añade un paso.
@@ -73,4 +96,4 @@ Si las confirmaciones de la herramienta no tienen peso, porque nada las lee, est
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. Las confirmaciones falsas ocurrieron dos veces en un día, bajo una comprobación bloqueante; lo sabemos por nuestro propio registro de decisión y no pudimos volver a contarlas. La ráfaga posterior de 56 y la relectura de 63 documentos proceden de nuestro gestor de incidencias y de los registros de confirmación. El tiempo en pantalla se contó en unos 850 registros de confirmación de nuestros bundles. La división de roles y sus tres reglas son una decisión de diseño, de nivel `reasoned` por sí solas; no hemos medido con qué frecuencia evitan una confirmación falsa, porque una confirmación hecha sin leer no deja rastro salvo que llegue en una ráfaga. Los dos bundles más recientes se contaron una vez cada uno, a partir de los campos de tiempo de sus registros de enlaces y de la salida del checker el día en que contamos; un bundle tenía unas pocas horas y el otro alrededor de una semana. En otros casos las cifras pueden ser distintas.
+Medido (`measured`), para la afirmación del título. Es una prueba de 24 ejecuciones, ocho por configuración, puntuadas por un script frente a una clave escrita antes de las ejecuciones, más tres ejecuciones para ajustar la dificultad que no contamos. El incidente sigue siendo experiencia: las confirmaciones falsas ocurrieron dos veces en un día bajo una comprobación bloqueante, y lo sabemos por nuestro propio registro de decisión y no pudimos volver a contarlas. La ráfaga posterior de 56 y la relectura de 63 documentos proceden de nuestro gestor de incidencias y de los registros de confirmación. El tiempo en pantalla se contó en unos 850 registros de confirmación de nuestros bundles. Los dos bundles más recientes se contaron una vez cada uno, a partir de los campos de tiempo de sus registros de enlaces y de la salida del checker el día en que contamos. La división de roles y sus tres reglas son una decisión de diseño, de nivel `reasoned` por sí solas; no hemos medido con qué frecuencia evitan una confirmación falsa, porque una confirmación hecha sin leer no deja rastro salvo que llegue en una ráfaga. La prueba usó un solo modelo de agente y repositorios sintéticos, así que en otros casos las cifras pueden ser distintas.

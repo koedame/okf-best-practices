@@ -1,16 +1,16 @@
 ---
 type: Practice
 title: Write descriptions so the index works as a lookup table
-description: Put the words a reader would look for into each description, so that reading one index answers "is there a page for this?" without opening pages. In our library of about 1,000 reference cards, each description names what the card is used for.
+description: Put the words a reader would look for into each description, so that a reader who does not know a page's name can pick it from the index without opening pages. In our library of about 1,000 reference cards, each description names what the card is used for.
 tags: [index, description]
 x-okfbp-nav-title: "Descriptions make the index a lookup"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
 # Write descriptions so the index works as a lookup table
 
-An index is only a lookup table if its lines contain the words people look up. We write each `description` so that a reader scanning the index can tell, from that line alone, whether the page answers their question. This is a rule we set. When we tested it with an LLM reader, the descriptions made no difference; see below.
+An index is only a lookup table if its lines contain the words people look up. We write each `description` so that a reader scanning the index can tell, from that line alone, whether the page answers their question. This is a rule we set, and we measured it with an LLM reader. When the titles were names the reader did not know, descriptions raised its right picks from 65% to 89%. When the reader already knew the names, they made no difference.
 
 ## The situation
 
@@ -56,6 +56,15 @@ We tested the lookup with an LLM agent as the reader. We took every tenth line o
 
 The descriptions made no difference here. The agent knew the names of the ideas in this field and went from the problem to the name without help. We wrote the questions knowing the answers, which may have made them easier. The test hit its ceiling, so it neither supports nor rules out a benefit for readers who do not know the names, or for a 1,000-line index.
 
+So we ran a second test on an index whose names a reader cannot know: the root index of 17 project bundles, whose titles are project code names. The descriptions were the ones written after reading each bundle. Another writer, who saw neither the index nor the descriptions, read two documents from each bundle and wrote a question for each. Questions from 4 bundles left out of the index had no right answer. The agent named one bundle per question, or said there was none, three times per condition.
+
+| Index given to the agent | Right bundle (72 answers) | Sent to another bundle | Said "none" when the bundle was left out (24 answers) |
+|---|---|---|---|
+| Titles and descriptions | 64 (89%) | 8 (11%) | 7 |
+| Titles only | 47 (65%) | 25 (35%) | 0 |
+
+Here the descriptions made the difference (p = 0.001, Fisher's exact test). Question by question, they helped on 7 questions and hurt on none. They helped less with saying that no page exists. Even with descriptions, most questions about a missing bundle went to a bundle on a nearby subject.
+
 This is about seeing what exists. It does not make an agent answer questions better. In our test, questions whose answer could be found by searching for a distinctive word got the same results with or without the OKF structure; see [structure did not raise accuracy](../agents/structure-did-not-raise-accuracy.md) and [OKF and search](../compare/okf-and-search.md). The value of an index you can read as a lookup table is that a person or an agent can see the whole set at once and notice what is there, including things they did not know to search for.
 
 ## What it costs, and when not to do it
@@ -66,8 +75,10 @@ If your readers always arrive with a unique name, such as an error code or a fun
 
 ## How we know
 
-This is reasoned. We set the rule while moving the cards into OKF, because a browsable index was one of the reasons we adopted the format.
+This is measured, for readers who do not know the names in an index. We set the rule while moving the cards into OKF, because a browsable index was one of the reasons we adopted the format.
 
-We measured two parts. First, the cards follow the rule: a script compared each of the roughly 1,000 index lines with its card's frontmatter (all matched) and searched each description for words that name where it applies (99% had them; we read the rest, and they did too). Second, the lookup test above: one LLM model, about 100 index lines, 15 questions, 3 runs per condition, all answers scored by exact match with the card's identifier. It showed no difference, so the central claim, that descriptions help a reader who arrives with a problem, is still untested where it matters.
+We measured three parts. First, the cards follow the rule: a script compared each of the roughly 1,000 index lines with its card's frontmatter (all matched) and searched each description for words that name where it applies (99% had them; we read the rest, and they did too). Second, the card lookup test above: one LLM model, about 100 index lines, 15 questions, 3 runs per condition. It showed no difference, because the reader knew the names.
 
-A test that could show a difference would use readers who do not know the field's names, the full index, and questions written by someone who has not seen the answers. If you try it, measure lookups that fail: questions where the right page existed and the reader did not find it from the index.
+Third, the bundle lookup test, which is where the central claim was tested. It used one LLM model, an index of 17 lines, 32 questions and 3 runs per condition. The questions came from a writer who had not seen the index, and a script checked them for project names. All answers in both tests were scored by exact match. Before the runs we wrote down what would count against the claim: a gain under 10 points, or p of 0.05 or more. The gain was 24 points, with p = 0.001.
+
+We did not test the 1,000-line card index with readers who do not know the field, or human readers. Your numbers may differ. If you test your own index, measure lookups that fail: questions where the right page existed and the reader did not find it from the index.

@@ -1,26 +1,27 @@
 ---
 type: Comparison
-title: OKF y RAG funcionan en capas distintas
-description: RAG encuentra los pasajes que responden a una pregunta; OKF registra lo que existe, con una forma fija y comprobable. No son competidores, y un bundle de OKF puede ser la entrada de RAG. En una prueba pequeña, tanto la recuperación por palabras clave como un índice respondieron a datos sueltos, y solo el índice respondió a las preguntas de listas. No hemos probado la búsqueda por embeddings.
+title: "OKF y RAG: la recuperación encontró los datos sueltos, y solo leer el índice respondió a las preguntas de listas"
+description: "RAG encuentra los pasajes que responden a una pregunta; OKF registra lo que existe, con una forma fija y comprobable. Un bundle de OKF puede ser la entrada de RAG. En una prueba con un bundle de unas 110 páginas, tanto la recuperación por palabras clave como la recuperación por embeddings encontraron los datos sueltos. Solo un agente que leyó el índice y abrió las páginas dio respuestas exactas a las preguntas de listas; la recuperación por embeddings devolvió a menudo el índice de la sección, y aun así las respuestas no fueron exactas."
 tags: [rag, retrieval, agents, comparison]
-x-okfbp-evidence: reasoned
+x-okfbp-nav-title: "OKF y RAG"
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-rag.md
-x-okfbp-source-sha256: "fce60fba40903693cfa95eb4662cf9610a859ccfe4852df4f4ba7672cfb0102b"
+x-okfbp-source-sha256: "94c975db4c9c2b97bbae2f33596511932c70071bdde66b4dc1ecd7b0624159a5"
 ---
 
-# OKF y RAG funcionan en capas distintas
+# OKF y RAG: la recuperación encontró los datos sueltos, y solo leer el índice respondió a las preguntas de listas
 
 La generación aumentada por recuperación (RAG) sirve para encontrar texto; OKF, para guardarlo con una forma conocida. Cualquiera de las dos se puede usar sola, y un bundle de OKF se puede dar como entrada a un flujo de RAG.
 
-**Solo hemos medido una parte acotada de esta comparación:** leer un índice frente a la recuperación por palabras clave, en un bundle de unas 110 páginas, con 15 preguntas. No hemos probado la búsqueda por embeddings. Esa medición se describe más abajo con sus límites; el resto de la página está razonado a partir de la especificación y de lo que se sabe en general sobre cómo funciona RAG.
+**Lo que medimos es acotado:** leer un índice frente a dos recuperadores por palabras clave y dos modelos de embeddings pequeños, en un bundle de unas 110 páginas, con 15 preguntas. Esas mediciones se describen más abajo con sus límites. La afirmación de que los dos funcionan en capas distintas es sobre el diseño; no está medida, sino razonada a partir de la especificación y de lo que se sabe en general sobre cómo funciona RAG.
 
 ## En qué es buena RAG
 
 RAG divide los documentos en fragmentos, convierte cada fragmento en un embedding y, al llegar una pregunta, recupera los fragmentos más cercanos a ella y se los entrega al modelo. Ese diseño tiene ventajas reales:
 
 - **No cambia los documentos.** RAG trabaja sobre las páginas que ya existen, tengan la forma que tengan. Nadie tiene que añadir frontmatter ni mantener un índice.
-- **Preguntas con las palabras del lector.** La búsqueda por embeddings puede relacionar una pregunta con un pasaje que usa otras palabras. La búsqueda por palabras clave no.
+- **Preguntas con las palabras del lector.** La búsqueda por embeddings puede relacionar una pregunta con un pasaje que usa otras palabras. La búsqueda por palabras clave no. En nuestra prueba, los dos modelos de embeddings encontraron entre sus 5 primeros un dato reformulado que ninguno de los dos recuperadores por palabras clave situó ahí.
 - **Colecciones grandes y heterogéneas.** Funciona igual con cien páginas que con un montón de exportaciones, tickets y PDF que nadie va a reestructurar.
 - **Fuentes que no se controlan.** Se puede indexar material de otros equipos sin pedirles que cambien su manera de escribir.
 
@@ -53,7 +54,7 @@ Nada de esto exige que la especificación conozca RAG, y RAG no exige que el bun
 
 Medimos algo más acotado: 24 preguntas sobre nuestra propia configuración y nuestros scripts, respondidas por el mismo LLM sobre nuestros documentos en tres formas, una de ellas con forma OKF. Las respuestas fueron las mismas: 23 de 24 en todas las condiciones. La estructura no ayudó, y la forma OKF consumió algo más de tokens. Las preguntas eran de un solo dato y se resuelven con una búsqueda por palabras clave, así que la estructura tenía poco que aportar. Los detalles están en [OKF y la búsqueda](okf-and-search.md).
 
-Ese resultado dice que la estructura de OKF no mejora las respuestas a preguntas que la búsqueda por palabras clave ya resuelve. No dice nada sobre la búsqueda por embeddings, ni sobre las preguntas que necesitan una lista o un inventario. La medición de más abajo añade preguntas de listas.
+Ese resultado dice que la estructura de OKF no mejora las respuestas a preguntas que la búsqueda por palabras clave ya resuelve. No dice nada sobre una recuperación que devuelve unos pocos pasajes, ni sobre las preguntas que necesitan una lista o un inventario. Las mediciones de más abajo añaden las dos cosas.
 
 ## Cómo elegir
 
@@ -81,15 +82,59 @@ Hicimos cinco ejecuciones por condición, y en cada una se respondían las 15 pr
 - **El frontmatter en los pasajes volvió al agente prudente, no exhaustivo.** Cuando cada pasaje mostraba también el `type` y el nivel de evidencia de su página (con los pasajes de todas las preguntas en un solo archivo), el agente dejó de enumerar las páginas cuyo tipo no podía ver. Las respuestas de listas bajaron de 15 de 15 a 11 de 15, y todas las páginas que sí enumeró eran correctas.
 - **Los temas ausentes se resolvieron bien en todos los casos.** Con pasajes cercanos pero ajenos al tema, el agente respondió «no se trata» para los tres temas ausentes en todas las ejecuciones.
 
+## Un segundo método de recuperación por palabras clave, puntuado sin un LLM
+
+Más tarde pasamos las mismas 15 preguntas por un segundo método de palabras clave, TF-IDF con similitud del coseno, sobre los mismos pasajes. Los dos métodos se puntuaron por script, sin ningún LLM: si los pasajes contenían la respuesta y cuántas de las páginas esperadas incluían.
+
+| | BM25 | TF-IDF |
+|---|---|---|
+| Preguntas de datos con la respuesta entre los 5 primeros (9 preguntas) | 8 | 8 |
+| Preguntas de datos con la respuesta entre los 20 primeros | 9 | 9 |
+| Páginas esperadas de las preguntas de listas entre los 10 primeros (11 páginas) | 1 | 0 |
+| Páginas esperadas de las preguntas de listas entre los 20 primeros | 3 | 2 |
+
+- **Las listas fallaron igual con los dos.** Ninguno de los dos métodos devolvió entre sus 20 primeros un pasaje que contuviera una lista completa, como el `index.md` de la sección.
+- **Los dos devolvieron siempre algo.** Para los tres temas que la guía no trata, cada uno devolvió un conjunto completo de pasajes.
+- **Un umbral de puntuación funcionó con un método y no con el otro.** Con BM25, la mejor puntuación de cada tema ausente fue más baja que la mejor puntuación de todas las preguntas con respuesta, así que un umbral habría señalado los tres. Con TF-IDF las puntuaciones se solaparon y ningún umbral las separaba. Tres temas ausentes son demasiado pocos para fiarse de ninguno de los dos resultados.
+
+## Recuperación por embeddings con las mismas preguntas
+
+Más tarde aún pasamos las mismas 15 preguntas y los mismos 548 pasajes por dos modelos de embeddings pequeños en inglés, `bge-small-en-v1.5` y `all-MiniLM-L6-v2`, con similitud del coseno. Se ejecutaron en local con la biblioteca fastembed. Una segunda ejecución dio el mismo orden de resultados en todas las preguntas.
+
+| | bge-small | MiniLM | BM25 | TF-IDF |
+|---|---|---|---|---|
+| Preguntas de datos con la respuesta entre los 5 primeros (9 preguntas) | 9 | 9 | 8 | 8 |
+| Páginas esperadas de las preguntas de listas entre los 10 primeros (11 páginas) | 3 | 5 | 1 | 0 |
+| Páginas esperadas de las preguntas de listas entre los 20 primeros | 6 | 8 | 3 | 2 |
+| Preguntas de listas con el `index.md` de la sección entre los 5 primeros (3 preguntas) | 2 | 2 | 0 | 0 |
+
+- **La recuperación por embeddings encontró el dato reformulado.** Los dos modelos tenían entre sus 5 primeros la respuesta a las nueve preguntas de datos, incluida la que ninguno de los dos recuperadores por palabras clave situó ahí.
+- **A menudo devolvió el índice de la sección.** En dos de las tres preguntas de listas, los dos modelos pusieron el pasaje del `index.md` de la sección entre los 5 primeros. Ninguno de los recuperadores por palabras clave devolvió un pasaje así entre sus 20 primeros. En la tercera pregunta de listas, ninguno de los dos modelos lo devolvió entre los 20 primeros.
+- **Siguió devolviendo siempre algo, y un umbral de puntuación no ayudó.** Para los tres temas que la guía no trata, cada modelo devolvió un conjunto completo de pasajes. Con cada modelo, la mejor puntuación de al menos un tema ausente fue más alta que la mejor puntuación de alguna pregunta con respuesta, así que ningún umbral los separaba.
+
+Después dimos al LLM solo los pasajes que un modelo devolvía para una pregunta de lista, como en las ejecuciones aisladas de más arriba: dos modelos, 5 y 10 primeros, tres preguntas, 12 ejecuciones.
+
+| Pregunta de lista | Esperado | Lo que respondieron las cuatro ejecuciones | Exactas |
+|---|---|---|---|
+| Todas las páginas de una sección | 4 páginas | Las mismas 3 páginas cada vez, y ninguna página equivocada. El índice no estaba entre los pasajes; el cuerpo de una página enlazaba con otras dos de la misma sección. | 0 de 4 |
+| Páginas de una sección cuyo nivel de evidencia es `measured` | 2 páginas | Las dos páginas esperadas y una página de más, cada vez | 0 de 4 |
+| Páginas de una sección cuyo tipo es `Pitfall` | 5 páginas | Una página cada vez | 0 de 4 |
+
+- **Ninguna ejecución dio una lista exacta, ni siquiera las ocho que tenían el índice de la sección.** Una línea del índice nombra una página y la describe. No lleva el `type` de la página ni su nivel de evidencia, y las dos preguntas que llegaron a un índice preguntaban justo por eso.
+- **Con el índice pero sin el campo, el agente adivinó o se contuvo.** Para el nivel de evidencia, dijo que el campo no se mostraba y después eligió las páginas cuya descripción en el índice contenía números; así añadió una página que no es `measured`. Para el tipo, enumeró solo la página cuyo tipo aparecía en un pasaje y dijo que no podía ver el de las demás.
+- **Nada se dio por ausente.** Ninguna ejecución respondió «no se trata». Con la recuperación por palabras clave, 2 de 6 ejecuciones aisladas sí lo hicieron.
+- **El agente que leyó el índice hizo una cosa más: abrió las páginas.** Siguió el índice hasta cada página y leyó su frontmatter, algo que un conjunto fijo de pasajes no permite al lector. No ejecutamos una recuperación seguida de abrir las páginas, así que no podemos decir qué puntuación obtendría esa combinación.
+
 ## Lo que aún no hemos medido
 
-- La búsqueda por embeddings, y un índice combinado con búsqueda, con las mismas preguntas.
+- La recuperación seguida de abrir las páginas a las que apunta, y un índice combinado con búsqueda, con las mismas preguntas.
+- Modelos de embeddings más grandes, reranking y búsqueda híbrida. Los dos modelos que ejecutamos son pequeños, y uno de ellos truncó 162 de los 548 pasajes por su límite de entrada (el otro truncó 34).
 - Un bundle más grande. Con unas 110 páginas, a un agente le sale barato leer el índice; no sabemos dónde deja de ser así.
 - Preguntas escritas por alguien distinto de quien construyó la prueba, y preguntas de usuarios reales.
 - El costo. Registramos tokens y tiempo, pero cada ejecución incluye una gran carga fija, así que aquí no los comparamos.
 
-Para ser justo, el siguiente experimento mantendría las preguntas de listas y de ausencia y compararía en ellas tres condiciones: leer el índice, la búsqueda por embeddings sobre el mismo bundle y ambas.
+Un siguiente experimento justo mantendría las preguntas de listas y de ausencia, y dejaría que el agente abriera páginas después de la recuperación, para comparar la recuperación y el índice en igualdad de condiciones.
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`. La afirmación principal de esta página, que OKF y RAG funcionan en capas distintas, es una afirmación sobre el diseño y no se puede medir. Medimos una parte de la comparación: un bundle de unas 110 páginas, 15 preguntas escritas por una persona, un LLM, cinco ejecuciones por condición más seis ejecuciones de las preguntas de listas solas, puntuadas por un script. Un patrón de puntuación de una pregunta de «otras palabras» era demasiado estrecho al principio; lo ampliamos después de leer las respuestas, y todas las respuestas que había rechazado eran correctas. Seis ejecuciones aisladas son demasiado pocas para dar una tasa, así que describimos lo que ocurrió en lugar de dar un porcentaje. Las cifras pueden ser distintas con otro bundle, otro modelo o la búsqueda por embeddings.
+Nivel de evidencia: `measured` para la afirmación del título. La afirmación de que OKF y RAG funcionan en capas distintas es sobre el diseño, y no la medimos. Lo que medimos: un bundle de unas 110 páginas, 15 preguntas escritas por una persona, un LLM, cinco ejecuciones por condición más seis ejecuciones de las preguntas de listas solas, puntuadas por un script. Un patrón de puntuación de una pregunta de «otras palabras» era demasiado estrecho al principio; lo ampliamos después de leer las respuestas, y todas las respuestas que había rechazado eran correctas. Seis ejecuciones aisladas son demasiado pocas para dar una tasa, así que describimos lo que ocurrió en lugar de dar un porcentaje. La comparación con TF-IDF usó las mismas preguntas y los mismos pasajes, sin ningún LLM. La comparación con embeddings usó dos modelos pequeños en inglés, ejecutados en local sobre los mismos pasajes y puntuados por el mismo script, más 12 ejecuciones aisladas de las preguntas de listas, una por condición. Las cuatro ejecuciones de cada pregunta de lista dieron las mismas páginas, así que el resultado se repite, pero son tres preguntas en un solo bundle. Las cifras pueden ser distintas con otro bundle, otro LLM o un modelo de embeddings más grande.

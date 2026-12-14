@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Conceptos accesibles desde un índice"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/every-concept-reachable-from-an-index.md
-x-okfbp-source-sha256: "a0f68b25240e7262b176656461ec9ccec379f16a290f5439508f8bbe59def66a"
+x-okfbp-source-sha256: "9d35c15c4ab83f6a87e8006c722e4341e6e272ce452ea3798d4fc42662f2e08f"
 ---
 
 # Comprobar que cada concepto sea accesible desde un índice e imprimir la línea que falta
@@ -63,7 +63,7 @@ Desde que existe la comprobación, hemos añadido a mano unas 100 páginas a los
 
 Hoy la comprobación no informa de ninguna página inaccesible en ningún bundle comprobado.
 
-Cuando la comprobación detiene a quien escribe, la regla que sigue es una tabla con los mismos mensajes y las mismas correcciones, así que la comprobación y el texto nunca discrepan. Véanse [dejar que el checker imprima la línea exacta que hay que añadir](../agents/let-the-checker-write-the-line.md) y [hacer cumplir con comprobaciones, no con prosa](../checks/enforce-with-checks-not-prose.md).
+Cuando la comprobación detiene a quien escribe, la regla que sigue es una tabla con los mismos mensajes y las mismas correcciones, así que la comprobación y el texto nunca discrepan. Véanse [dejar que el checker imprima la línea exacta que hay que añadir](../agents/let-the-checker-write-the-line.md) y [hacer cumplir con una comprobación, no solo con prosa](../checks/enforce-with-checks-not-prose.md).
 
 ## Qué cuesta y cuándo no conviene hacerlo
 

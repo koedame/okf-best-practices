@@ -1,18 +1,18 @@
 ---
 type: Practice
-title: Escribir la línea del registro de cambios en el mismo cambio que altera la estructura
-description: Mantener log.md como una línea de prosa por cada cambio de estructura, bajo encabezados de fecha con la más reciente primero, y escribir la línea en el propio cambio; aun así, solo el 29 % de nuestras entradas quedó bajo el encabezado del día en que se escribió. Ninguno de los unos 20 bundles de proyecto que también contamos mantenía un registro de cambios.
+title: "En 16 cambios, los redactores LLM del registro de cambios que tenían el mensaje de commit conservaron el motivo en 41 de 48 líneas, y los que solo tenían el diff, en 27; la diferencia vino de 5 cambios y no alcanzó el umbral que fijamos de antemano"
+description: Mantener log.md como una línea de prosa por cada cambio de estructura, escrita en el propio cambio. En una prueba, los redactores sin el mensaje de commit perdieron el motivo solo en los cambios cuyo diff no lo mostraba. Aun escritas en el propio cambio, solo el 29 % de nuestras entradas quedó bajo el encabezado de su día, y ninguno de otros 20 bundles aproximadamente mantenía un registro de cambios.
 tags: [log, checks]
 x-okfbp-nav-title: "Registro de cambios en el mismo cambio"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/write-the-log-in-the-same-change.md
-x-okfbp-source-sha256: "5fbdb9121a3241096ea2ab354dba1d8cc7006c0a9328806d50047afd1b0865c8"
+x-okfbp-source-sha256: "2add88ad24d54436abe930795414030c141668ab403f7c00dbc65229f2aad468"
 ---
 
-# Escribir la línea del registro de cambios en el mismo cambio que altera la estructura
+# En 16 cambios, los redactores LLM del registro de cambios que tenían el mensaje de commit conservaron el motivo en 41 de 48 líneas, y los que solo tenían el diff, en 27; la diferencia vino de 5 cambios y no alcanzó el umbral que fijamos de antemano
 
-Un `log.md` indica a quien lee qué cambió en un bundle y cuándo, sin tener que leer el historial del control de versiones. Escribimos una línea por cada cambio de estructura, en el mismo cambio que lo produce. Medimos hasta qué punto cumplimos la regla: la cumplimos, pero eso por sí solo no bastó para que las fechas fueran correctas.
+Un `log.md` indica a quien lee qué cambió en un bundle y cuándo, sin tener que leer el historial del control de versiones. Escribimos una línea por cada cambio de estructura, en el mismo cambio que lo produce. Medimos hasta qué punto cumplimos la regla: la cumplimos, pero eso por sí solo no bastó para que las fechas fueran correctas. El consejo en sí es razonado: probamos si el mensaje de commit ayuda a quien escribe a conservar el motivo, y el resultado no alcanzó el umbral que fijamos antes de las ejecuciones.
 
 Esta práctica corresponde a un solo bundle, el de nuestras páginas de diseño. Otros 20 bundles aproximadamente, que mantenemos para proyectos aparte, no tienen ningún `log.md`, y no encontramos constancia de ningún problema causado por eso.
 
@@ -59,7 +59,16 @@ Esa comprobación solo mira los encabezados, así que no detecta las entradas es
 
 ## Por qué en el mismo cambio
 
-El razonamiento es sencillo. Quien hace el cambio es la única persona que sabe, en ese momento, qué cambió y por qué. Una línea escrita más tarde se escribe de memoria o a partir de una diferencia (diff), y un diff dice qué cambió, no por qué.
+El razonamiento es sencillo. Quien hace el cambio es la única persona que sabe, en ese momento, qué cambió y por qué. Una línea escrita más tarde se escribe de memoria o a partir de una diferencia (diff), y un diff a menudo dice qué cambió, no por qué.
+
+Ese razonamiento es nuestro, no una medición. Probamos la última parte, y solo se cumplió en algunos cambios. Tomamos de nuestro registro de cambios 16 cambios cuyas entradas daban un motivo. Unos redactores LLM escribieron una línea de registro para cada uno, tres veces. Una parte de los redactores recibió el mensaje de commit del cambio y su diff, como los tendría quien hace el cambio. Los demás recibieron solo el diff, como lo tendría quien escribe más tarde. Antes de las ejecuciones elegimos palabras del motivo de cada entrada original y contamos las líneas que las usaban.
+
+| Qué tenía quien escribía | Líneas que conservaron el motivo (de 48) |
+|---|---|
+| El mensaje de commit y el diff | 41 (85 %) |
+| Solo el diff | 27 (56 %) |
+
+La diferencia vino de 5 de los 16 cambios, en los que los redactores sin el mensaje perdieron el motivo. En ninguno lo hizo mejor el diff solo. Los otros 11 fueron empates. En 9 de ellos, el diff llevaba el motivo en un comentario del código o en la página de diseño que cambiaba con él, así que los dos grupos de redactores lo conservaron siempre. En los otros 2, ni el mensaje ni el diff daban el motivo, y ningún redactor lo conservó. Cuando el motivo estaba solo en el mensaje de commit, los redactores que solo tenían el diff no lo escribieron nunca (0 de 9 líneas). Con 16 cambios, la diferencia aún podría deberse al azar (p = 0,06), así que no la damos por demostrada.
 
 Esperábamos que escribir la línea en el mismo cambio la pusiera también bajo la fecha en que el cambio se integró. No fue así. Rastreamos cada una de las aproximadamente 280 entradas hasta la versión del registro de cambios en la que apareció por primera vez, y miramos el encabezado de fecha que tenía encima:
 
@@ -96,9 +105,13 @@ Cuesta una línea por cada cambio de estructura, y más cuando muchos cambios so
 
 Puede que no haga falta un registro de cambios si todos los lectores del bundle tienen también el historial de control de versiones y lo leen. La especificación permite que un bundle se distribuya como archivo tar o zip, o como subdirectorio de un repositorio mayor (OKF v0.3 §3). En esos casos puede que el historial no lo acompañe, y el registro de cambios es lo que le queda al lector.
 
+Un registro de cambios recoge lo que se hizo, no lo que queda. Para los cambios que un agente puede no terminar en una sesión, véase [Anotar los pasos pendientes antes de que el trabajo de un agente pueda interrumpirse](../agents/tasks-md-for-interrupted-work.md).
+
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`, en el argumento principal: quien hace un cambio es la persona más indicada para decir por qué se hizo. No medimos con qué frecuencia los lectores leen el registro de cambios, ni si las entradas escritas en el mismo cambio son más exactas que las escritas después. Por eso esta página se queda en ese nivel.
+Nivel de evidencia: `measured` para la afirmación del título. La prueba con redactores usó un solo modelo LLM, 16 cambios tomados de nuestro registro de cambios según una regla fija y tres ejecuciones por cambio y condición. Un script puntuó cada línea frente a palabras elegidas de la entrada original antes de las ejecuciones. Antes de las ejecuciones dejamos escrito que una p de 0,05 o más, contada por cambio, no respaldaría una diferencia. El resultado fue 0,06, así que el título da los recuentos y no un efecto. Nuestro registro de cambios no tenía más cambios que cumplieran la misma regla, así que no añadimos ninguno. Para zanjarlo harían falta unos 40 cambios, con al menos diez cuyo motivo no aparezca en el diff.
+
+El consejo es `reasoned`: quien hace un cambio es la persona más indicada para decir por qué se hizo. No medimos con qué frecuencia los lectores leen el registro de cambios. También contamos el propio registro de cambios. Más tarde, en el mismo registro de cambios se habían añadido unas 680 entradas, y el 98 % de ellas llegó en un commit que también cambiaba otros archivos. Solo 12 llegaron en un commit que cambiaba únicamente el registro de cambios, demasiado pocas para comparar; antes de contar habíamos fijado 20 como mínimo.
 
 Medimos dos partes, en un solo registro de cambios que mantiene un equipo pequeño (unas 280 entradas a lo largo de unos 18 días):
 

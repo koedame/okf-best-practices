@@ -4,13 +4,25 @@ title: Documents written from existing code record what the code does, not what 
 description: A document generated from code describes the code's present behavior, including its bugs. Mark it as derived, let only a person who read it confirm it, and turn each point you cannot tell apart as defect or intent into one open question instead of writing it into the text.
 tags: [adoption, brownfield, trust]
 x-okfbp-nav-title: "Derived documents are not intent"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
 # Documents written from existing code record what the code does, not what anyone meant
 
 When you add OKF to a codebase that has no documents, the first documents are written from the code, often by an LLM agent. Such a document says what the code does today. It cannot say what the code was supposed to do. Keep the two apart: mark the document as derived, call it confirmed only after a person has read it, and put every point you cannot classify into an open question of its own.
+
+## What we measured
+
+We wrote a small made-up module of 12 functions: 4 with ordinary behavior, 4 with a bug, and 4 with an odd but intended rule of the same shape as a bug. For example, one function rounds a price down on purpose, and another wrongly counts Saturday as a working day. An LLM agent wrote a requirements document from the code, 5 times in each of three conditions, and we compared each stated example value with what the code returns.
+
+| Condition | Bugs written as the code behaves | Bugs written as intended, silently | Bugs stated as a requirement | Bugs turned into a question | Intended quirks turned into a question |
+|---|---|---|---|---|---|
+| No rules, no place for doubts | 17 of 20 | 3 of 20 | 17 of 20 | — | — |
+| A field for open questions only | 17 of 20 | 3 of 20 | 1 of 20 | 17 of 20 | 17 of 20 |
+| The rules on this page | 20 of 20 | 0 of 20 | 0 of 20 | 20 of 20 | 20 of 20 |
+
+Three things follow. The document records what the code does: with no rules, 85% of the bugs became requirements. The agent cannot tell a bug from an intent: in both conditions with a place for doubts, it questioned the bugs and the intended quirks at the same rate, and it questioned none of the ordinary functions. And without the rule against improving the behavior, 15% of the bugs were silently written as what the code should do, so the document no longer matched the code either.
 
 ## What we decided
 
@@ -19,7 +31,7 @@ We expected a problem and set the rules before we generated anything. The reason
 Our rules for documents generated from existing code:
 
 - **Mark where the content came from.** Our traceability tool keeps a key for this, with the value `derived` until a person has reviewed the document and it is raised to `authored`. The specification has no such key. It is our own `x-` key, which the specification leaves to producers (OKF v0.3 §4.1).
-- **Do not confirm in bulk.** A `verified` event with a `human:` actor says that person checked the document (OKF v0.3 §7). Adding one to a whole generated batch says people read documents that nobody has read. See [Record a human confirmation only when that person checked that document](../people/what-human-confirmation-means.md).
+- **Do not confirm in bulk.** A `verified` event with a `human:` actor says that person checked the document (OKF v0.3 §7). Adding one to a whole generated batch says people read documents that nobody has read. See [What human confirmation means](../people/what-human-confirmation-means.md).
 - **Do not improve the behavior while describing it.** If the code returns `null` where a reader would expect an error, the document says it returns `null`.
 - **Do not invent a parent.** A requirement that nothing upstream explains stays without an upstream link. A traceability check then reports it as a gap, which is true.
 - **Turn each doubt into one open question.** When you cannot tell a defect from an intent, do not write a hedged sentence into the text. Create one question per point, as its own document, and link it to the document it concerns.
@@ -55,4 +67,6 @@ Sometimes a document is the goal and the code has moved on. Return the document 
 
 ## How we know
 
-Reasoned. We chose these rules from how generated descriptions work, and we have not measured their effect. We did not count how many defects the derived documents exposed or how many questions led to a fix. In one bundle of about 370 documents, about 270 carry the derived mark and about 100 the authored mark, and a person has reviewed 8. We did not check whether any decision in that bundle returned a document to the state of the code. Your numbers will differ.
+Measured, for the title's claim. We first chose these rules from how generated descriptions work. Later we tested the claim with an LLM agent as the writer: one made-up module of 12 functions, 15 runs in three conditions, and a scoring key of what the code returns and what was meant, written before the runs. The table above is the result. It is one module, one model and five runs per condition; a module where bugs look less like bugs, or a different agent, may give other rates.
+
+We did not count how many defects the derived documents in a real bundle exposed, how long people took to answer the questions, or how many questions led to a fix. In one bundle of about 370 documents, about 270 carry the derived mark and about 100 the authored mark, and a person has reviewed 8. We did not check whether any decision in that bundle returned a document to the state of the code. Your numbers will differ.

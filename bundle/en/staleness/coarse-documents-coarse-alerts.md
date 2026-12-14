@@ -55,7 +55,7 @@ A coarse overview can now drift without anyone being told at the moment it happe
 
 Do not lower the alert for documents that make precise claims: settings, limits, interfaces or anything a reader will act on without opening the code. Those need the strict check. If your code changes slowly, warnings on every document may be affordable, and you can skip the split.
 
-Fingerprints in frontmatter also become shared state when several agents work in one checkout. Keeping recheck fingerprints off the coarse documents reduced that too (see [Parallel agents in one working copy fight over the same fingerprints](../agents/parallel-agents-share-one-bundle.md)). For where to start detailed documentation, see [Start where change happens](../adopt/start-where-change-happens.md).
+Fingerprints in frontmatter also become shared state when several agents work in one checkout. Keeping recheck fingerprints off the coarse documents reduced that too (see [Parallel agents, one bundle](../agents/parallel-agents-share-one-bundle.md)). For where to start detailed documentation, see [Start where change happens](../adopt/start-where-change-happens.md).
 
 ## How we know
 
