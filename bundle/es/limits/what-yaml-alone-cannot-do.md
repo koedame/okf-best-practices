@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Límites del frontmatter"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-yaml-alone-cannot-do.md
-x-okfbp-source-sha256: "eada9d7300aaf44a15160b6d1bdfe8775b376822c9e19487b71678746bc626e8"
+x-okfbp-source-sha256: "0efe2e007902becdcf28ca8a7202bc465cc583dec9b98afc35bc3f46b6c9e5b6"
 ---
 
 # Lo que el frontmatter no pudo hacer por sí solo
@@ -97,4 +97,4 @@ continues here"         # quoted string continuing at the left edge
 
 ## Qué tienen en común
 
-El frontmatter enuncia hechos, pero no calcula, no compara ni hace que otra herramienta entienda las claves propias. Cuando un dato debe comprobarse, hay que añadir un checker. Cuando un dato debe verlo una herramienta que no conoce las claves propias, hay que ponerlo donde la especificación pone la estructura: en los enlaces del cuerpo y en los campos de ruta con nombre. La página complementaria es [lo que el cuerpo en Markdown no pudo hacer por sí solo](what-markdown-alone-cannot-do.md).
+El frontmatter enuncia hechos, pero no calcula, no compara ni hace que otra herramienta entienda las claves propias. Cuando un dato debe comprobarse, hay que añadir un checker. Cuando un dato debe verlo una herramienta que no conoce las claves propias, hay que ponerlo donde la especificación pone la estructura: en los enlaces del cuerpo y en los campos de ruta con nombre. La página complementaria es [Límites del cuerpo en Markdown](what-markdown-alone-cannot-do.md).

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "frontmatter だけの限界"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-yaml-alone-cannot-do.md
-x-okfbp-source-sha256: "eada9d7300aaf44a15160b6d1bdfe8775b376822c9e19487b71678746bc626e8"
+x-okfbp-source-sha256: "0efe2e007902becdcf28ca8a7202bc465cc583dec9b98afc35bc3f46b6c9e5b6"
 ---
 
 # frontmatter だけではできなかったこと
@@ -97,4 +97,4 @@ continues here"         # quoted string continuing at the left edge
 
 ## 共通していること
 
-frontmatter は事実を書いておく場所です。そこでは計算も比較もできず、ほかのツールにキーの意味を伝えることもできません。事実をチェックする必要があれば、チェッカーを足します。キーを知らないツールにも事実を見せる必要があれば、仕様が構造を置く場所、つまり本文のリンクと仕様が名指しするパスフィールドに置きます。対になるページは[Markdown の本文だけではできなかったこと](what-markdown-alone-cannot-do.md)です。
+frontmatter は事実を書いておく場所です。そこでは計算も比較もできず、ほかのツールにキーの意味を伝えることもできません。事実をチェックする必要があれば、チェッカーを足します。キーを知らないツールにも事実を見せる必要があれば、仕様が構造を置く場所、つまり本文のリンクと仕様が名指しするパスフィールドに置きます。対になるページは[Markdown 本文だけの限界](what-markdown-alone-cannot-do.md)です。

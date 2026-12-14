@@ -1,16 +1,16 @@
 ---
 type: Pitfall
 title: Four listed breaking changes in two upgrades, and one unlisted
-description: From v0.1 to v0.3, the OKF specification lists four breaking changes, two in each upgrade. Comparing the v0.2 and v0.3 text, we found one more that the list calls a clarification. Before 1.0 that is allowed, so keep frontmatter to the keys that have stayed stable and pin the version you target.
+description: From v0.1 to v0.3, the OKF specification lists four breaking changes, two in each upgrade. Comparing the text of each version, we found the same two in the first upgrade and one more in the second, which the list calls a clarification. Before 1.0 that is allowed, so keep frontmatter to the keys that have stayed stable and pin the version you target.
 tags: [versions, breaking-changes, adoption]
 x-okfbp-nav-title: "Breaking changes in two upgrades"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
 # Four listed breaking changes in two upgrades, and one unlisted
 
-OKF is not at 1.0. It went from v0.1 to v0.3, and the specification lists two breaking changes for each upgrade. When we compared the v0.2 and v0.3 text ourselves, we found a third one in the second upgrade. If you adopt it now, plan for the next break: keep your frontmatter to the keys that have not moved, and record which version, and which text of it, you follow.
+OKF is not at 1.0. It went from v0.1 to v0.3, and the specification lists two breaking changes for each upgrade. When we compared the text of all three versions ourselves, we found the same two in the first upgrade and a third one in the second. If you adopt it now, plan for the next break: keep your frontmatter to the keys that have not moved, and record which version, and which text of it, you follow.
 
 ## What happened
 
@@ -85,12 +85,16 @@ If your pages use only `type`, `title` and `description`, and none sits in a dir
 
 ## How we know
 
-This is `experienced`. We moved one of our bundles from v0.2 to v0.3 by hand; the others were created at v0.3. The v0.3 dates come from the specification repository's public commit history.
+Measured, for the claim in the title. For both upgrades, we did not rely on the change lists. We read every sentence with a normative keyword, classified each one, and only then compared our result with the lists.
 
-Part of the headline is measured. For v0.2 to v0.3, we did not rely on the change list. We read every changed sentence with a normative keyword between the final v0.2 text and the v0.3 text, about 90 lines, and classified each one before comparing with the list. That found changes 3 and 4, and change 5.
+For v0.1 to v0.2, we paired each of the about 25 normative sentences in v0.1 with the v0.2 text. Two rules broke: changes 1 and 2. The rest were kept, reworded, or made stricter only for consumers, such as a MUST NOT where v0.1 said SHOULD NOT. The v0.1 text survives in the history of the public repository where the specification was first published.
 
-We then built small bundles, one for each candidate change and one control with only `type`, `title` and `description`. We ran each through the official v0.2 reference agent and the official v0.3 reference agent, validator and scanner, declaring 0.2, 0.3 and no version. The control showed no difference. The others showed the differences described above.
+For v0.2 to v0.3, we read every changed normative line between the final v0.2 text and the v0.3 text, about 90 lines. That found changes 3 and 4, and change 5.
 
-We could not do the same for v0.1 to v0.2, because we found no copy of the v0.1 text. Changes 1 and 2 are still taken from the specification's list (OKF v0.3 Appendix B.1), so the page stays at this level.
+We then built small bundles, one for each candidate change and one control with only `type`, `title` and `description`. We ran them through the official code of each version: the code published with v0.1, the v0.2 reference agent, and the v0.3 reference agent, validator and scanner. We declared each bundle's version as the older one, the newer one, and none. The control showed no difference between v0.2 and v0.3. The others showed the differences described above.
 
-One part is measured: how many of our pages the v0.2 to v0.3 changes can reach. Across about 4,200 pages, we counted once which ones use a path field without a leading `/` or carry a `verified` event. About 830 (20%) do, almost all in two bundles that our traceability tool writes. About 500 (12%) use no specification key beyond `type`, `title`, `description` and `tags`. None of our relative paths resolves today only from the bundle root, so none is left in the v0.2 reading. These are counts of pages the changes could reach, taken after the upgrade. We did not reconstruct how many pages needed an edit at the time; the one upgrade commit we checked changed six files, one of them a page.
+Two findings sit outside the count. The code published with v0.1 rejected any concept without `timestamp`, although the v0.1 text calls it optional, so even our control failed there. And v0.1 let producers add any key. A bundle that used `status`, `verified` or `stale_after` with a meaning of its own is read differently by the v0.2 and v0.3 tools. We count neither, because neither breaks a rule the v0.1 text set. Another reader might sort these edge cases differently, so your count could differ by one or two.
+
+What remains experience is the upgrade itself. We moved one of our bundles from v0.2 to v0.3 by hand; the others were created at v0.3. The v0.3 dates come from the specification repository's public commit history. The advice to keep frontmatter to stable keys and pin the version is our reasoning from these counts.
+
+We also counted once how many of our pages the v0.2 to v0.3 changes can reach. Across about 4,200 pages, we counted which ones use a path field without a leading `/` or carry a `verified` event. About 830 (20%) do, almost all in two bundles that our traceability tool writes. About 500 (12%) use no specification key beyond `type`, `title`, `description` and `tags`. None of our relative paths resolves today only from the bundle root, so none is left in the v0.2 reading. These are counts of pages the changes could reach, taken after the upgrade. We did not reconstruct how many pages needed an edit at the time; the one upgrade commit we checked changed six files, one of them a page.

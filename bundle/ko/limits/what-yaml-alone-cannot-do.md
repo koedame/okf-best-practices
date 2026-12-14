@@ -7,7 +7,7 @@ x-okfbp-nav-title: "frontmatter만으로는"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-yaml-alone-cannot-do.md
-x-okfbp-source-sha256: "eada9d7300aaf44a15160b6d1bdfe8775b376822c9e19487b71678746bc626e8"
+x-okfbp-source-sha256: "0efe2e007902becdcf28ca8a7202bc465cc583dec9b98afc35bc3f46b6c9e5b6"
 ---
 
 # frontmatter만으로는 할 수 없었던 일
@@ -97,4 +97,4 @@ continues here"         # quoted string continuing at the left edge
 
 ## 공통점
 
-frontmatter는 사실을 적을 뿐입니다. 계산하거나 비교하지 않고, 직접 정한 키를 다른 도구가 이해하게 만들지도 못합니다. 사실을 검사해야 한다면 검사 도구를 더하세요. 그 키를 모르는 도구도 그 사실을 봐야 한다면, 명세가 구조를 정해 둔 곳, 즉 본문 링크와 이름이 정해진 경로 필드에 넣으세요. 짝이 되는 페이지는 [Markdown 본문만으로는 할 수 없었던 일](what-markdown-alone-cannot-do.md)입니다.
+frontmatter는 사실을 적을 뿐입니다. 계산하거나 비교하지 않고, 직접 정한 키를 다른 도구가 이해하게 만들지도 못합니다. 사실을 검사해야 한다면 검사 도구를 더하세요. 그 키를 모르는 도구도 그 사실을 봐야 한다면, 명세가 구조를 정해 둔 곳, 즉 본문 링크와 이름이 정해진 경로 필드에 넣으세요. 짝이 되는 글은 [Markdown 본문만으로는](what-markdown-alone-cannot-do.md) 페이지입니다.

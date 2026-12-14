@@ -1,16 +1,16 @@
 ---
 type: Practice
-title: List what each tool version asks of existing projects, and fail the build when the list is missing one
-description: Our tool keeps a list of every change an upgrade may ask of a project, sorted as automatic, decision, notice or document. A test fails when a new setting, check, rule or hook is in neither that list nor a list of reasons it needs no adoption. The list has 24 entries and about 180 reasons. The test does not see a changed default.
+title: Our upgrade-list test failed on 4 of the 5 commits that left a new name out of the list
+description: Our tool keeps a list of every change an upgrade may ask of a project, and a test fails when a new setting, check, rule or hook is missing from it. Replaying about 490 commits, the test failed on 4 of the 5 that left a name out; the fifth used a fixture of older names. It does not see a changed default.
 tags: [versions, upgrades, tools]
 x-okfbp-nav-title: "List what a version asks of projects"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# List what each tool version asks of existing projects, and fail the build when the list is missing one
+# Our upgrade-list test failed on 4 of the 5 commits that left a new name out of the list
 
-If you build a tool that many projects use, a new version can add a setting, a check or a rule. Each addition either needs something from the projects or it does not. Keep that decision in a list, one entry per change, and let a test refuse a change that is not in the list.
+If you build a tool that many projects use, a new version can add a setting, a check or a rule. Each addition either needs something from the projects or it does not. Keep that decision in a list, one entry per change, and let a test refuse a change that is not in the list. When we replayed our tool's history, that test failed on 4 of the 5 commits that left a new name out, and the next commit fixed each one within 15 minutes.
 
 ## The situation
 
@@ -60,10 +60,12 @@ The registry holds 24 entries: 10 automatic, 2 decision and 12 notice. The `docu
 
 ## How we know
 
-This is `experienced`. The registry, the reasons list, the test and the delivered notices exist and we counted them in the tool's repository.
+Measured, for the claim in the title. We replayed the tool's history from the commit that added the test to today, about three weeks. At each of about 490 commits that touched the settings, checks, presets, hooks, the registry or its test, we ran that commit's registry test.
 
-We tested the test itself on a copy of the tool. A new top-level setting, check, preset rule or hook, each left out of both lists, made it fail; each passed once listed. A changed default severity, a deeply nested setting and a new document type all passed unlisted.
+It passed on all but 4. Reading the diffs of the same history, about 70 commits added a name, and all but 5 touched the registry in the same commit. The test failed on 4 of them, each time naming the missing setting or check. In each case the next commit added the registry entry, 4 to 14 minutes later. The fifth commit put the new check name into the fixture of older names, and the test passed.
 
-We also read the history since the test arrived, about three weeks. About 70 commits added names. All but five touched the registry in the same commit. Four of those five added their entry in the next commit, minutes later, and one used the fixture of older names. Two commits changed an existing default value, and both updated the registry. Our records do not show when the test itself went red, so we cannot say how many missing entries it stopped. We did not find a case where comparing against the same version caught a real mix-up, and no `document` migration or forced upgrade by an agent has yet been recorded. We do not claim this list prevented any specific failure.
+We also tested the test itself on a copy of the tool. A new top-level setting, check, preset rule or hook, each left out of both lists, made it fail; each passed once listed. A changed default severity, a deeply nested setting and a new document type all passed unlisted. Two commits in the history changed an existing default value, and both updated the registry by hand.
 
-This page is about a tool you ship. For changes in the OKF specification itself, see [Four listed breaking changes in two upgrades, and one unlisted](four-breaking-changes-in-two-upgrades.md). For deciding whether to take a new version, see [Take a new tool version only if it passes on your own bundle](gate-upgrades-on-your-own-bundle.md).
+What remains experience or reasoning is the rest of the page. The registry, the reasons list and the delivered notices exist, and we counted them in the tool's repository. Our records do not show whether a red test ever stopped a commit from reaching the main branch; the four failures above all reached it and were fixed right after. We have no period without the test to compare with, because the list itself arrived with it. We did not find a case where comparing against the same version caught a real mix-up, and no `document` migration or forced upgrade by an agent has yet been recorded. We do not claim this list prevented any specific failure. This is one tool and one team over about three weeks, so your numbers may differ.
+
+This page is about a tool you ship. For changes in the OKF specification itself, see [Breaking changes in two upgrades](four-breaking-changes-in-two-upgrades.md). For deciding whether to take a new version, see [Gate upgrades on your own bundle](gate-upgrades-on-your-own-bundle.md).

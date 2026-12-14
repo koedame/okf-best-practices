@@ -7,7 +7,7 @@ x-okfbp-nav-title: "只写日期的截止时间"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/date-only-deadlines.md
-x-okfbp-source-sha256: "b6e18364a20ebb945d4ccc41498e355df33f10215cb34488d119b8c9c0a4fd7a"
+x-okfbp-source-sha256: "3c8591b129c027e274f4f72ab293169126549fb02679acdce76518c8eca47776"
 ---
 
 # 只写日期的 stale_after 在每个读取方眼里都是不同的时刻，所以要写时区偏移
@@ -104,4 +104,4 @@ def check_stale_after(page):
 - **智能体作为读取方。** 一个不带工具的 LLM 智能体回答了 20 次运行：四种条件，每种五次，每次运行 8 次判定。答案和及格线都在运行之前定好。一个模型、一份提示词，样本很小。
 - **智能体作为写作者。** 在另外 10 次运行中，同一个智能体为四个时区里四个“到某日为止有效”的期限写 `stale_after`。全部 40 个值都是带时区偏移的日期时间，而且都落在预期的时刻，所以我们没有发现智能体会写只有日期的期限的迹象。没有规范文本时，20 个值中有 12 个没加引号。我们没有测试人是怎么写的。
 
-我们没有测试 Go、Java 或 Rust，没有测试其他 OKF 工具，也没有测试时钟调整的日子。规范是怎样得出这条规则的，见[两次升级里列出的四处不兼容变更，以及一处未列出的](../versions/four-breaking-changes-in-two-upgrades.md)。
+我们没有测试 Go、Java 或 Rust，没有测试其他 OKF 工具，也没有测试时钟调整的日子。规范是怎样得出这条规则的，见[两次升级里的不兼容变更](../versions/four-breaking-changes-in-two-upgrades.md)。

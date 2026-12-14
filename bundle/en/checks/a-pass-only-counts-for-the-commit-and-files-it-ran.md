@@ -1,18 +1,18 @@
 ---
 type: Pitfall
-title: A pass counts only for the commit it ran at and the files its design points to
-description: Our traceability tool found three wrong ways of attaching a test result to a design within two days. It now counts a pass only at the commit that ran, drops it when a later change reaches the design, and counts the worst result when two disagree.
+title: Matched by test name instead of file, 330 of 719 test designs would get a pass from a file they do not name
+description: In 12 of our projects, about 44,000 test results matched to designs by name would have given 330 of 719 designs a pass from another file. 317 of those were in one project. Our busiest project's last full run was about 100 commits old. The commit-and-file rules below come from experience.
 tags: [checks, test-results, evidence]
 x-okfbp-nav-title: "A pass has a commit and files"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# A pass counts only for the commit it ran at and the files its design points to
+# Matched by test name instead of file, 330 of 719 test designs would get a pass from a file they do not name
 
 A test result says "this passed, then, there". If the traceability data keeps counting it after the code under it changed, or counts it for a design it was never tied to, a green line is no longer evidence. Record the commit and the files a result belongs to, and count the result only as long as both still hold.
 
-This page describes what happened to us and the rules we settled on. We did not count how many wrong passes the rules have stopped.
+We counted how often a loose match would credit a design with someone else's pass. The rules themselves come from what happened to us, and we did not count how many wrong passes they have stopped.
 
 ## What happened
 
@@ -70,11 +70,12 @@ The repository that holds the code also needs a rule about when full runs happen
 
 ## How we know
 
-This is `experienced`. The three mistakes were found while the import was new, and each was noticed in the output, not counted by a script. The rules came afterwards, and the rule that counts the worst result came about a week after the others. We read the code to confirm that results are counted once per test, by the worst result found. We have not counted how many "old results" findings the rules raise in a week, or how many wrong passes they would have let through. The numbers 3 and 0 to 42 come from the project's own records and were not measured again.
+Measured, for the claim in the title. We took 12 of our projects that keep test results, about 44,000 results and 719 test designs, and attached the results to the designs twice. The first way followed the rule: a result counts only for a file the design points to. The second way added the three loose matches from the incident: the same test name in another file, part of a test name, and the same file name in another directory.
 
-We did count two things once, across about a dozen of our projects that keep test results.
+The loose matches tied a result from a file the design does not name to 343 of the 719 designs, in 7 of the 12 projects. For 330 designs, those foreign results alone were passes. So if their own tests had never run, the designs would still have looked verified. The same name in another file caused most of it (269 designs), then the same file name in another directory (151) and part of a name (37). A design can count under more than one match.
 
-- **Old passes at one moment.** In eleven projects the results had been taken at the latest commit, so no pass was old. In our busiest project, the last full run was about 100 commits behind. Those commits had changed about 1,500 files and reached all of the roughly 120 designs that had passed. A rule that keeps a pass forever would have shown all of them as verified.
-- **Tests a loose match could tie to the wrong file.** Of about 37,000 distinct tests in the result files, 9% share their name with a test in another file. In 0.2% the name is part of another test's name. About 10% sit in a file whose name is also used in another directory. So the first and third mistakes above could each reach about one test in ten, and the second far fewer. Most of the shared names come from one project.
+The effect sits mostly in one project: 317 of the 330 designs are there, out of its 400. In the other 11 projects it was 13 of 319, about 4%. No status flipped from pass to fail, because almost every design already passed on its own tests (700 of 719). The count is for one moment, not over time.
 
-These counts show how often the rules have something to stop, at one moment. They are not a count of wrong passes stopped over time, so this page stays `experienced`.
+We also counted old passes once. In eleven of these projects the results had been taken at the latest commit, so no pass was old. In our busiest project, the last full run was about 100 commits behind. Those commits had changed about 1,500 files and reached all of the roughly 120 designs that had passed. A rule that keeps a pass forever would have shown all of them as verified.
+
+The rest is experience. The three mistakes were found while the import was new, and each was noticed in the output, not counted by a script. The rules came afterwards, and the rule that counts the worst result came about a week after the others. We read the code to confirm that results are counted once per test, by the worst result found. We have not counted how many "old results" findings the rules raise in a week, or how many wrong passes they have stopped. That would need the findings kept for some weeks and each withheld pass checked by hand. The numbers 3 and 0 to 42 come from the project's own records and were not measured again.

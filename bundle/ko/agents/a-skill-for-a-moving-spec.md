@@ -7,7 +7,7 @@ x-okfbp-nav-title: "변하는 명세의 스킬"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/a-skill-for-a-moving-spec.md
-x-okfbp-source-sha256: "944be87e6672aa63f3087ef3a2a07479a831d69e94e21d32edf2e21dde2991b2"
+x-okfbp-source-sha256: "4cf8c79234bd323ca4297ded979d1df895ece9cfe12efcb4fe32f17ac591173c"
 ---
 
 # 변하는 명세를 위한 에이전트 스킬은 버전마다 텍스트를 따로 둡니다
@@ -16,7 +16,7 @@ OKF 지침을 에이전트 스킬(에이전트가 필요할 때 불러오는 지
 
 ## 버전이 중요한 이유
 
-명세는 아직 1.0이 아닙니다. 1.0 이전에는 마이너 버전에도 호환성이 손상되는 변경이 들어갈 수 있고, 그런 변경은 모두 변경 사항 절에 나열해야 합니다(OKF v0.3 §12). v0.1부터 v0.3까지 이런 변경이 네 번 있었습니다([업그레이드 두 번에 나열된 호환성이 손상되는 변경 네 건과 나열되지 않은 한 건](../versions/four-breaking-changes-in-two-upgrades.md) 참고).
+명세는 아직 1.0이 아닙니다. 1.0 이전에는 마이너 버전에도 호환성이 손상되는 변경이 들어갈 수 있고, 그런 변경은 모두 변경 사항 절에 나열해야 합니다(OKF v0.3 §12). v0.1부터 v0.3까지 이런 변경이 네 번 있었습니다([업그레이드 두 번의 호환성 손상 변경](../versions/four-breaking-changes-in-two-upgrades.md) 참고).
 
 번들은 번들 루트 `index.md`의 `okf_version`으로 자신의 버전을 선언할 수 있고(OKF v0.3 §8.1, §12), 소비자는 알 수 없는 버전의 번들도 거부하지 말고 가능한 범위에서 읽어야 합니다(OKF v0.3 §12). 그래서 에이전트는 같은 주에 v0.2 번들과 v0.3 번들을 모두 만날 수 있습니다. 같은 경로 필드라도 두 버전에서 뜻이 다릅니다. v0.3에서는 `/`로 시작하지 않는 경로를 그 파일이 있는 디렉터리를 기준으로 해석합니다(OKF v0.3 §13.1). 두 버전의 규칙을 섞어 쓰는 에이전트는 둘 중 한쪽 번들을 잘못 읽게 됩니다.
 

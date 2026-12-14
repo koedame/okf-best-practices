@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Beneficios y costos"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/benefits-and-costs.md
-x-okfbp-source-sha256: "54a30b1effe118742f81b620ffa12e8dfb95883e3d07a66b4158de5e13c5dc33"
+x-okfbp-source-sha256: "666c1b728f707f482fe5eea5c911509c108803cb16d5270953c3cedb1ba3a5d3"
 ---
 
 # Tras OKF, 621 de 624 páginas tenían las tres claves y el índice resolvió 86 de 100 consultas, frente a 66 con una lista de nombres cortos, pero las respuestas siguieron en 23 de 24
@@ -37,7 +37,7 @@ Primero medimos si pasar a la forma de OKF (tipos, enlaces y archivos de índice
 - **Un checker.** La especificación no hace cumplir las reglas propias, así que escribimos un checker y lo ejecutamos en las pruebas y antes de fusionar. Véase [Hacer cumplir con una comprobación, no solo con prosa](../checks/enforce-with-checks-not-prose.md). Como se ejecuta a menudo, hubo que acelerarlo: de 4,0–4,9 segundos a 1,4–1,9 segundos sobre unas 1700 páginas. Véase [Acelerar el checker](../checks/make-the-checker-fast.md).
 - **Una migración lenta, a propósito.** Unas 360 páginas llevaron seis días desde la decisión, porque cada `description` se escribió después de leer la página y las tandas solo se ejecutaban cuando había capacidad libre: el trabajo pendiente esperó cinco días, y después las tandas en sí se integraron en unas 2 horas y 20 minutos. Unas 1000 fichas de referencia entraron en ocho tandas de unas 125. Véase [Migrar un directorio cada vez](../adopt/migrate-one-directory-at-a-time.md).
 - **Efectos secundarios en otras herramientas.** Al enviar páginas a una wiki, el frontmatter aparecía como texto suelto, y sus líneas contaban para un límite de líneas. Véase [El frontmatter rompe las exportaciones](../adopt/frontmatter-breaks-exports.md). Algunos archivos no admitían frontmatter en absoluto y necesitaron una lista de exclusiones. Véase [Las exclusiones necesitan motivos](../adopt/exclusions-need-reasons.md).
-- **Una especificación que se mueve.** OKF enumera cuatro cambios importantes en sus dos primeras actualizaciones, de v0.1 a v0.3, y encontramos uno más que no figura en su lista (OKF v0.3 §12 permite cambios importantes en versiones menores antes de la 1.0). Para que nos afectaran lo menos posible, solo exigimos tres claves estables. Véase [Cuatro cambios importantes enumerados en dos actualizaciones y uno sin enumerar](../versions/four-breaking-changes-in-two-upgrades.md).
+- **Una especificación que se mueve.** OKF enumera cuatro cambios importantes en sus dos primeras actualizaciones, de v0.1 a v0.3, y encontramos uno más que no figura en su lista (OKF v0.3 §12 permite cambios importantes en versiones menores antes de la 1.0). Para que nos afectaran lo menos posible, solo exigimos tres claves estables. Véase [Cambios importantes en dos actualizaciones](../versions/four-breaking-changes-in-two-upgrades.md).
 - **Más contexto, si un índice se pone donde no debe.** En una prueba, poner en forma de OKF los archivos que un agente carga en cada llamada, con un índice entre ellos, hizo pasar ese texto de unos 65 000 a unos 90 000 bytes. Véase [Los índices en el contexto siempre cargado](../index-and-log/indexes-in-always-loaded-context.md).
 
 | | Lo que observamos |

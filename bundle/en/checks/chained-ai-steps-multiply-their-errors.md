@@ -41,7 +41,7 @@ So read the table as the direction of the effect, not as a forecast. What it sho
 
 We measured the arithmetic and the effect of reviews on simple tasks (see below). We have not measured the weights of the exit check, so that part is a design we expect to work.
 
-**Close the exit with a check that cannot vary.** The last thing before a change counts as done is a program that gives the same pass or fail every time it runs on the same input: a build, a type check, a test, the bundle checker. It does not get tired, does not read the same unclear request twice and does not agree because the author sounded sure. [Enforce the format with a check, not only a written rule](enforce-with-checks-not-prose.md) describes where such a check runs.
+**Close the exit with a check that cannot vary.** The last thing before a change counts as done is a program that gives the same pass or fail every time it runs on the same input: a build, a type check, a test, the bundle checker. It does not get tired, does not read the same unclear request twice and does not agree because the author sounded sure. Where such a check runs is described in [A check, not only a prose rule](enforce-with-checks-not-prose.md).
 
 **Make the check heavier as the possible harm grows.** A heavy check on every change is slow and costs more than a small mistake does. Pick the weight by what a mistake costs.
 

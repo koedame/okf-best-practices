@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Lo que la especificación deja abierto"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-the-spec-leaves-to-you.md
-x-okfbp-source-sha256: "7ae82d8371cf5226ffd3dfe4e765623963091fa768eb7a19b7001f862aaf09b4"
+x-okfbp-source-sha256: "92cb3bf40e8beb937120fe67fe89fb915d46b281dcd6f6e4fcc6023f697a19a6"
 ---
 
 # La conformidad exige solo dos condiciones; las convenciones las pone cada productor
@@ -81,7 +81,7 @@ En 12 de los 23 casos tolerados, el validador mostró una advertencia, por ejemp
 
 ## Lo que cuesta añadir convenciones
 
-Cada convención necesita una comprobación; sin ella, se va incumpliendo a medida que se añaden páginas. Por eso conviene tener pocas. Antes de la 1.0, una versión menor puede contener cambios importantes (OKF v0.3 §12), así que las convenciones basadas en claves que se han mantenido estables, como `type`, `title` y `description`, resultan más baratas de mantener que las basadas en campos más recientes. Los cambios de versión que nos afectaron están en [Cuatro cambios importantes enumerados en dos actualizaciones y uno sin enumerar](../versions/four-breaking-changes-in-two-upgrades.md).
+Cada convención necesita una comprobación; sin ella, se va incumpliendo a medida que se añaden páginas. Por eso conviene tener pocas. Antes de la 1.0, una versión menor puede contener cambios importantes (OKF v0.3 §12), así que las convenciones basadas en claves que se han mantenido estables, como `type`, `title` y `description`, resultan más baratas de mantener que las basadas en campos más recientes. Los cambios de versión que nos afectaron están en [Cambios importantes en dos actualizaciones](../versions/four-breaking-changes-in-two-upgrades.md).
 
 Si las convenciones no hacen falta, puede que OKF tampoco. Véase [Cuándo no usar OKF](when-not-to-use-okf.md).
 

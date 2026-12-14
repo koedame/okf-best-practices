@@ -1,20 +1,20 @@
 ---
 type: Pitfall
-title: Un resultado superado cuenta solo para el commit en el que se ejecutó y los archivos a los que apunta su diseño
-description: Nuestra herramienta de trazabilidad encontró en dos días tres formas erróneas de asociar un resultado de prueba a un diseño. Ahora cuenta un resultado superado solo en el commit en el que se ejecutó, lo descarta cuando un cambio posterior alcanza al diseño y, cuando dos resultados discrepan, cuenta el peor.
+title: Con la asociación por nombre de prueba en vez de por archivo, 330 de 719 diseños de pruebas recibirían un resultado superado de un archivo que no nombran
+description: En 12 de nuestros proyectos, unos 44 000 resultados de prueba asociados a los diseños por nombre habrían dado a 330 de 719 diseños un resultado superado procedente de otro archivo. De ellos, 317 estaban en un solo proyecto. La última ejecución completa de nuestro proyecto con más actividad tenía unos 100 commits de antigüedad. Las reglas de commit y archivo que se describen a continuación proceden de la experiencia.
 tags: [checks, test-results, evidence]
 x-okfbp-nav-title: "Un resultado tiene commit y archivos"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/a-pass-only-counts-for-the-commit-and-files-it-ran.md
-x-okfbp-source-sha256: "45338895295c05e3a480c78eb29e95412296fda6fa12549f9785c4c937af23f2"
+x-okfbp-source-sha256: "3a33546cb0c9855d96821120a073b3d52d45a9939a0961a096ba96a2d3401d69"
 ---
 
-# Un resultado superado cuenta solo para el commit en el que se ejecutó y los archivos a los que apunta su diseño
+# Con la asociación por nombre de prueba en vez de por archivo, 330 de 719 diseños de pruebas recibirían un resultado superado de un archivo que no nombran
 
 Un resultado de prueba dice «esto pasó, entonces y allí». Si los datos de trazabilidad lo siguen contando después de que cambiara el código que tiene debajo, o lo cuentan para un diseño al que nunca estuvo ligado, una línea en verde deja de ser evidencia. Conviene registrar el commit y los archivos a los que pertenece un resultado, y contar el resultado solo mientras ambos sigan siendo válidos.
 
-Esta página describe lo que nos ocurrió y las reglas que adoptamos. No contamos cuántos resultados superados erróneos han detenido las reglas.
+Contamos con qué frecuencia una asociación laxa atribuiría a un diseño el resultado superado de otro. Las reglas en sí proceden de lo que nos ocurrió, y no contamos cuántos resultados superados erróneos han detenido.
 
 ## Qué ocurrió
 
@@ -72,11 +72,12 @@ El repositorio que contiene el código también necesita una regla sobre cuándo
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. Los tres errores se encontraron cuando la importación era nueva, y cada uno se advirtió en la salida, no lo contó un script. Las reglas llegaron después, y la que cuenta el peor resultado llegó aproximadamente una semana después de las demás. Leímos el código para confirmar que los resultados se cuentan una vez por prueba, por el peor resultado encontrado. No hemos contado cuántos hallazgos de «resultados antiguos» emiten las reglas en una semana, ni cuántos resultados superados erróneos habrían dejado pasar. Las cifras 3 y de 0 a 42 proceden de los propios registros del proyecto y no se volvieron a medir.
+Nivel de evidencia: `measured` para la afirmación del título. Tomamos 12 de nuestros proyectos que guardan resultados de pruebas, con unos 44 000 resultados y 719 diseños de pruebas, y asociamos los resultados a los diseños de dos maneras. La primera seguía la regla: un resultado cuenta solo para un archivo al que apunta el diseño. La segunda añadía las tres asociaciones laxas del incidente: el mismo nombre de prueba en otro archivo, parte de un nombre de prueba y el mismo nombre de archivo en otro directorio.
 
-Sí contamos dos cosas una vez, en aproximadamente una docena de nuestros proyectos que guardan resultados de pruebas.
+Las asociaciones laxas atribuyeron a 343 de los 719 diseños un resultado de un archivo que el diseño no nombra, en 7 de los 12 proyectos. Para 330 diseños, esos resultados ajenos eran, por sí solos, resultados superados: aunque sus propias pruebas no se hubieran ejecutado nunca, esos diseños habrían parecido verificados. La mayor parte se debió al mismo nombre en otro archivo (269 diseños), seguido del mismo nombre de archivo en otro directorio (151) y de parte de un nombre (37). Un diseño puede contar en más de una asociación.
 
-- **Resultados superados antiguos en un momento dado.** En once proyectos, los resultados se habían tomado en el último commit, así que ninguno era antiguo. En nuestro proyecto con más actividad, la última ejecución completa estaba unos 100 commits por detrás. Esos commits habían cambiado unos 1500 archivos y alcanzaban a todos los diseños que habían pasado, unos 120. Una regla que conservara para siempre un resultado superado los habría mostrado todos como verificados.
-- **Pruebas que una coincidencia laxa podría atar al archivo equivocado.** De unas 37 000 pruebas distintas en los archivos de resultados, el 9 % comparte nombre con una prueba de otro archivo. En el 0,2 %, el nombre forma parte del nombre de otra prueba. Alrededor del 10 % está en un archivo cuyo nombre también se usa en otro directorio. Así que el primer y el tercer error de arriba podrían alcanzar cada uno a una de cada diez pruebas, y el segundo a muchas menos. La mayoría de los nombres compartidos proceden de un solo proyecto.
+El efecto se concentra casi todo en un proyecto: allí están 317 de los 330 diseños, de los 400 que tiene. En los otros 11 proyectos fueron 13 de 319, alrededor del 4 %. Ningún estado pasó de superado a fallido, porque casi todos los diseños ya pasaban con sus propias pruebas (700 de 719). El recuento corresponde a un momento dado, no a un periodo.
 
-Estos recuentos muestran con qué frecuencia las reglas tienen algo que detener, en un momento dado. No cuentan los resultados superados erróneos detenidos a lo largo del tiempo, así que esta página sigue en `experienced`.
+También contamos una vez los resultados superados antiguos. En once de estos proyectos, los resultados se habían tomado en el último commit, así que ninguno era antiguo. En nuestro proyecto con más actividad, la última ejecución completa estaba unos 100 commits por detrás. Esos commits habían cambiado unos 1500 archivos y alcanzaban a todos los diseños que habían pasado, unos 120. Una regla que conservara para siempre un resultado superado los habría mostrado todos como verificados.
+
+El resto es experiencia. Los tres errores se encontraron cuando la importación era nueva, y cada uno se advirtió en la salida, no lo contó un script. Las reglas llegaron después, y la que cuenta el peor resultado llegó aproximadamente una semana después de las demás. Leímos el código para confirmar que los resultados se cuentan una vez por prueba, por el peor resultado encontrado. No hemos contado cuántos hallazgos de «resultados antiguos» emiten las reglas en una semana, ni cuántos resultados superados erróneos han detenido. Para saberlo, habría que conservar los hallazgos durante algunas semanas y revisar a mano cada resultado superado que se descartó. Las cifras 3 y de 0 a 42 proceden de los propios registros del proyecto y no se volvieron a medir.

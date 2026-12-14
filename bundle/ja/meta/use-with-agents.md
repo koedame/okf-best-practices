@@ -5,7 +5,7 @@ description: Claude Code、Codex、Gemini CLI、GitHub Copilot、Cursor、OpenCo
 tags: [meta, agents, mcp, skills]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/use-with-agents.md
-x-okfbp-source-sha256: "0d9a03d3efa0949017bc88ed3e456702b3160ac56ab9df74ee4a04cbfb5e572c"
+x-okfbp-source-sha256: "a5952ba98f268b92ac6e3d7fa22b5a3ccc423e7d186d2eeb5aa3faa6ee2f1a20"
 ---
 
 # エージェントからこのガイドを使う
@@ -172,7 +172,7 @@ MCP では、skills 拡張に対応したクライアントが `skills/list` で
 
 MCP エンドポイントもスキルも、あなたのバンドルをチェックしません。このガイドには、インストールして使うチェッカーもありません。エンドポイントは読み取り専用なので、あなたのファイルがあなたのマシンの外へ出ることはありません。スキルが持っているのはルールと試すコマンドで、プログラムではありません。バンドルが満たすべきこと（`type` の値、必須キー）はプロジェクトごとに違うので、プロジェクトやチームごとに、そのバンドル向けの小さなチェッカーを作ってください。
 
-チェッカーの設計と仕様は、スキルの `references/checks.md` の「Writing a checker of your own」にあります。何を読むか、出力の 1 行、終了コード、テストを書いてあります。動く例が要るときは、[このガイドのリポジトリ](https://github.com/koedame/okf-best-practices)の `tools/` を読むか、複製して調整してください。Node.js で書かれていて、このガイド固有のルールに結びついており、サポートされたツールではありません。あわせて[形式は、文章のルールだけでなくチェックでも守らせる](../checks/enforce-with-checks-not-prose.md)も読んでください。
+チェッカーの設計と仕様は、スキルの `references/checks.md` の「Writing a checker of your own」にあります。何を読むか、出力の 1 行、終了コード、テストを書いてあります。動く例が要るときは、[このガイドのリポジトリ](https://github.com/koedame/okf-best-practices)の `tools/` を読むか、複製して調整してください。Node.js で書かれていて、このガイド固有のルールに結びついており、サポートされたツールではありません。あわせて[文章だけでなくチェックでも](../checks/enforce-with-checks-not-prose.md)も読んでください。
 
 ## Markdown を直接読む
 

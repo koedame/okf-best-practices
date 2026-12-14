@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Cuándo no usar OKF"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/when-not-to-use-okf.md
-x-okfbp-source-sha256: "f8e58dfee3c4818833b5fc0b70d9d3a279930a89ee1aa621e9c4fffc6bf42280"
+x-okfbp-source-sha256: "d3ace9450b88da1d5a397e12939838dc9482f26477148d9ef154a2867b5de72b"
 ---
 
 # En una consulta de 24 preguntas, un índice de títulos y descripciones encontró las 24 con una docena de páginas y una lista de nombres cortos, unas 21, y la diferencia no creció con 48 ni con 156 páginas
@@ -53,7 +53,7 @@ Si ninguna persona abre el índice, y los agentes reciben los archivos por búsq
 - **Texto que se carga en cada llamada de un agente.** Un índice en ese texto ocupa contexto en cada llamada. Véase [Los índices en el contexto siempre cargado](../index-and-log/indexes-in-always-loaded-context.md).
 - **El problema son las páginas desactualizadas.** La especificación ofrece `stale_after`, un instante absoluto a partir del cual hay que volver a comprobar el contenido (OKF v0.3 §5.5), pero ninguna de sus claves contiene un hash del contenido. Nuestra detección salió del historial de git, no de OKF. Véase [El contenido desactualizado según el historial](../staleness/staleness-from-history.md) y [Con baja precisión no se bloquea](../staleness/low-precision-means-no-blocking.md).
 - **Hacen falta relaciones con tipo.** Un enlace no tiene tipo (OKF v0.3 §2), y los tipos de relación se consideraron y se aplazaron (OKF v0.3 §12.2). Si los documentos dependen de relaciones como «deriva de» o «verifica», habrá que construirlas con claves de extensión. Véase [Lo que el frontmatter no pudo hacer por sí solo](../limits/what-yaml-alone-cannot-do.md).
-- **No se pueden absorber cambios de formato.** Antes de la 1.0, una versión menor puede contener cambios importantes (OKF v0.3 §12), y la especificación no dice cuándo llegará la 1.0. Véase [Cuatro cambios importantes enumerados en dos actualizaciones y uno sin enumerar](../versions/four-breaking-changes-in-two-upgrades.md).
+- **No se pueden absorber cambios de formato.** Antes de la 1.0, una versión menor puede contener cambios importantes (OKF v0.3 §12), y la especificación no dice cuándo llegará la 1.0. Véase [Cambios importantes en dos actualizaciones](../versions/four-breaking-changes-in-two-upgrades.md).
 
 ## Usar solo una parte de OKF es una opción
 

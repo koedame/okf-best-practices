@@ -6,7 +6,7 @@ tags: [specification, conformance, conventions]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-the-spec-leaves-to-you.md
-x-okfbp-source-sha256: "7ae82d8371cf5226ffd3dfe4e765623963091fa768eb7a19b7001f862aaf09b4"
+x-okfbp-source-sha256: "92cb3bf40e8beb937120fe67fe89fb915d46b281dcd6f6e4fcc6023f697a19a6"
 ---
 
 # 符合性只有两个条件，约定由你来补充
@@ -80,7 +80,7 @@ x-okfbp-source-sha256: "7ae82d8371cf5226ffd3dfe4e765623963091fa768eb7a19b7001f86
 
 ## 添加约定的代价
 
-每加一条约定，就要配一项检查，否则页面一多，约定就会慢慢失效。所以约定要尽量少。1.0 之前，次版本可能包含不兼容变更 (OKF v0.3 §12)。约定如果建立在一直没变过的键上 (如 `type`、`title` 和 `description`)，会比建立在较新的字段上更容易维护。我们记录下来的版本变更见[两次升级里列出的四处不兼容变更，以及一处未列出的](../versions/four-breaking-changes-in-two-upgrades.md)。
+每加一条约定，就要配一项检查，否则页面一多，约定就会慢慢失效。所以约定要尽量少。1.0 之前，次版本可能包含不兼容变更 (OKF v0.3 §12)。约定如果建立在一直没变过的键上 (如 `type`、`title` 和 `description`)，会比建立在较新的字段上更容易维护。我们记录下来的版本变更见[两次升级里的不兼容变更](../versions/four-breaking-changes-in-two-upgrades.md)。
 
 如果你用不上这些约定，可能也就用不上 OKF。见[何时不该使用 OKF](when-not-to-use-okf.md)。
 

@@ -1,18 +1,20 @@
 ---
 type: Comparison
-title: "Una wiki es más fácil de editar; un bundle de OKF, más fácil de revisar y comprobar"
-description: Una wiki es más fácil de editar y de buscar para quien no usa git. Un bundle de OKF da diffs, revisión antes de que un cambio entre, comprobaciones en CI y páginas que un agente lee sin una API de wiki. Al enviar páginas del bundle a una wiki, hay que quitar el frontmatter y reescribir los enlaces que solo funcionan dentro de otro sistema.
+title: "OKF y una wiki: un agente LLM respondió 59 de 60 preguntas a través de la API de una wiki y 60 de 60 con las mismas páginas como archivos de un bundle"
+description: "En una prueba con una especificación inventada de unas 900 páginas, un agente LLM respondió 59 de 60 preguntas a través de la API de una wiki y 60 de 60 con un bundle de OKF leído como archivos, con alrededor de 1,2 veces el número de llamadas a herramientas en la wiki. Que una wiki sea más fácil de editar, y un bundle más fácil de revisar y comprobar, es nuestra experiencia, no un recuento. Al enviar páginas del bundle a una wiki, hay que quitar el frontmatter y reescribir los enlaces que solo funcionan dentro de otro sistema."
 tags: [wiki, review, agents, comparison]
 x-okfbp-nav-title: "OKF y una wiki"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-a-wiki.md
-x-okfbp-source-sha256: "589cb2130e28899e4bea213924ab6d2cadbf942b9268f82bdcc96f44c5dcf6bc"
+x-okfbp-source-sha256: "729581d349e76ca2f2957685a6bc8ae1265fda9abe284d276cd530fec15a88d8"
 ---
 
-# Una wiki es más fácil de editar; un bundle de OKF, más fácil de revisar y comprobar
+# OKF y una wiki: un agente LLM respondió 59 de 60 preguntas a través de la API de una wiki y 60 de 60 con las mismas páginas como archivos de un bundle
 
-Una wiki guarda el conocimiento detrás de un editor en el navegador; un bundle de OKF lo guarda en archivos, normalmente dentro de un repositorio git. Para la mayoría de las personas, la wiki es más fácil de modificar, y el bundle, más fácil de revisar, de comprobar con una máquina y de leer para un agente. Mantenemos algunas páginas en ambos sitios, y pasar páginas de un sistema al otro exigió dos arreglos y sacó a la luz un error en un enlace.
+Una wiki guarda el conocimiento detrás de un editor en el navegador; un bundle de OKF lo guarda en archivos, normalmente dentro de un repositorio git. Para la mayoría de las personas, la wiki es más fácil de modificar, y el bundle, más fácil de revisar y de comprobar con una máquina. Mantenemos algunas páginas en ambos sitios, y pasar páginas de un sistema al otro exigió dos arreglos y sacó a la luz un error en un enlace.
+
+El título es la parte que contamos: un agente LLM leyó las mismas páginas a través de la API de una wiki casi igual de bien que como archivos. Que una wiki sea más fácil de editar y un bundle más fácil de revisar es nuestra experiencia y un argumento basado en cómo funcionan los dos. No lo contamos.
 
 ## En qué es mejor una wiki
 
@@ -27,7 +29,7 @@ Si el conocimiento lo escriben muchas personas que nunca abrirán un repositorio
 
 - **Diffs y revisión antes de que un cambio entre.** Un bundle es un árbol de directorios, y un repositorio git es la manera recomendada de distribuirlo (OKF v0.3 §3). Un cambio en una página es un diff que alguien aprueba, junto con el cambio de código que lo provocó.
 - **Comprobaciones en CI.** Como las páginas son archivos con una forma conocida, una prueba puede fallar cuando una página no tiene tipo, falta en todos los índices o no enlaza con nada. Véase [OKF sobre Markdown sin más](okf-and-plain-markdown.md).
-- **Los agentes leen archivos, no una API.** Un agente que puede leer un repositorio puede leer el bundle con las mismas herramientas que usa para el código. No necesita credenciales de la wiki ni un cliente para la API de una wiki, y puede empezar por el `index.md` de la raíz y seguir los enlaces (OKF v0.3 §8).
+- **Los agentes leen archivos con las herramientas que usan para el código.** Un agente que puede leer un repositorio puede leer el bundle sin credenciales de la wiki ni un cliente de API, empezando por el `index.md` de la raíz (OKF v0.3 §8). En nuestra prueba, esto cambió el costo, no el resultado: un agente con solo la API de una wiki descargó todas las páginas con un script y respondió igual de bien.
 - **El bundle viaja.** Un repositorio git, un archivo comprimido o un subdirectorio de un repositorio mayor son maneras válidas de distribuir un bundle (OKF v0.3 §3).
 
 ## Qué ocurrió en el paso de uno a otro
@@ -56,18 +58,35 @@ Este no lo causó la wiki, pero es el mismo tipo de paso entre sistemas. Una pá
 
 Lo que hicimos: escribir la referencia como texto simple (`#42`) o como URL completa si los lectores ajenos al sistema necesitan abrirla. Los consumidores deben aceptar los enlaces rotos (OKF v0.3 §6.1), así que la lectura no falla, pero el enlace es incorrecto para todo lector ajeno al sistema. Véase [enlaces que solo funcionan en otro sitio](../links/links-that-only-work-elsewhere.md).
 
+## Qué medimos: un agente que lee archivos y la API de una wiki
+
+Escribimos una especificación para un sistema de préstamo de una biblioteca ficticia: 360 requisitos, unas 470 pruebas y unas 80 decisiones, con referencias entre ellos. Un script la escribió como un bundle de OKF de unos 900 archivos y como unas 900 páginas de wiki detrás de una pequeña API local: listar todas las páginas, obtener una página y buscar, de 25 resultados en 25. Las dos formas llevaban las mismas listas de enlaces en cada página. El agente que leía la wiki solo podía usar peticiones HTTP a esa API.
+
+Un agente LLM respondió 12 preguntas, con cinco ejecuciones en cada forma. La mayoría de las respuestas eran conjuntos de 8 a 34 ID, y un script puntuó cada una como un conjunto exacto.
+
+| Forma | Respuestas correctas | Llamadas a herramientas por ejecución | Tiempo por ejecución |
+|---|---|---|---|
+| Bundle de OKF, leído como archivos | 60 de 60 | 6,4 | unos 35 s |
+| Páginas de wiki, leídas a través de la API | 59 de 60 | 7,8 | unos 49 s |
+
+Antes de las ejecuciones dejamos escrito que la wiki contaría como más difícil de leer si obtenía 6 o más respuestas correctas menos, o si necesitaba 1,5 veces las llamadas a herramientas. No ocurrió ninguna de las dos cosas. En todas las ejecuciones con la wiki, el agente escribió un script corto que descargaba todas las páginas, unas 1200 peticiones por ejecución, y calculaba las respuestas en local. En una ejecución de ensayo con una especificación más pequeña, de 40 requisitos, el agente también respondió todas las preguntas a través de la API.
+
+La API no tenía inicio de sesión, ni límite de frecuencia de peticiones, ni límite de páginas, cosas que una wiki real puede tener. No probamos con personas, ni la edición, ni la revisión. Para la misma especificación como registros YAML sin procesar, véase [Cuando las herramientas se detienen](what-remains-when-the-tools-stop.md).
+
 ## Usar ambos
 
 Si hace falta una wiki para los lectores y un bundle para la revisión y los agentes, conviene elegir uno como fuente y generar el otro. Mantuvimos el bundle como fuente y enviamos las páginas a la wiki sin frontmatter. Una copia que además se edita a mano se convierte en una segunda fuente, y las dos acaban divergiendo.
 
 ## Cuándo elegir cada uno
 
-- **Elegir una wiki** cuando la mayoría de quienes escriben no van a usar git, cuando los comentarios y las notificaciones importan más que la revisión o cuando ninguna herramienta ni agente necesita leer las páginas.
-- **Elegir un bundle** cuando las páginas cambian junto con el código, cuando se quiere que un revisor vea el cambio antes de que entre o cuando se espera que los agentes lean el conocimiento.
+- **Elegir una wiki** cuando la mayoría de quienes escriben no van a usar git, cuando los comentarios y las notificaciones importan más que la revisión o cuando ninguna herramienta necesita comprobar las páginas. Un agente con acceso a la API leyó nuestra wiki de prueba igual de bien que los archivos.
+- **Elegir un bundle** cuando las páginas cambian junto con el código, cuando se quiere que un revisor vea el cambio antes de que entre o cuando los agentes deben leer el conocimiento con las herramientas que usan para el código.
 - **Elegir ambos** solo con una única fuente y una sincronización en un solo sentido.
 
 Esta página compara OKF con una wiki que editan personas. Para una wiki que escribe y mantiene un LLM, véase [Una LLM Wiki arranca con un solo prompt, y OKF fija su forma para que otras herramientas puedan contar con ella](okf-and-the-llm-wiki-pattern.md).
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`, y en parte `anticipated`. La comprobación de tamaño que falló y el enlace roto nos ocurrieron; encontramos el enlace al ejecutar el validador oficial de la especificación sobre nuestros bundles, y fue la única advertencia de ese tipo. Lo del frontmatter visible en la wiki no ocurrió: nuestro historial muestra que las dos herramientas de envío se cambiaron antes de que las páginas que envían recibieran frontmatter, y no encontramos frontmatter en unas 1300 revisiones de 36 páginas de wiki editadas en esas mismas semanas. Esas 36 son las páginas editadas recientemente en las wikis que pudimos leer, no las 35 páginas que enviamos: la mayoría de las páginas que enviamos están en una wiki que nuestro acceso no permitía leer, así que para esas tenemos el orden de los cambios y no el historial de la propia wiki. No medimos la velocidad de edición ni el número de colaboradores con ninguno de los dos sistemas.
+Nivel de evidencia: `measured` para la afirmación del título: una especificación inventada, un solo modelo como lector, cinco ejecuciones en cada forma, 12 preguntas puntuadas por un script, con el umbral de fallo escrito antes de las ejecuciones. La comparación de la edición, la búsqueda, la revisión y las comprobaciones en CI es nuestra experiencia y nuestro razonamiento; no medimos la velocidad de edición ni el número de colaboradores con ninguno de los dos sistemas.
+
+El paso de uno a otro es `experienced`, y en parte `anticipated`. La comprobación de tamaño que falló y el enlace roto nos ocurrieron; encontramos el enlace al ejecutar el validador oficial de la especificación sobre nuestros bundles, y fue la única advertencia de ese tipo. Lo del frontmatter visible en la wiki no ocurrió: nuestro historial muestra que las dos herramientas de envío se cambiaron antes de que las páginas que envían recibieran frontmatter, y no encontramos frontmatter en unas 1300 revisiones de 36 páginas de wiki editadas en esas mismas semanas. Esas 36 son las páginas editadas recientemente en las wikis que pudimos leer, no las 35 páginas que enviamos. La mayoría de las páginas que enviamos están en una wiki que nuestro acceso no permitía leer, así que para esas tenemos el orden de los cambios y no el historial de la propia wiki.

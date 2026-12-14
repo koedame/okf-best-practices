@@ -27,7 +27,7 @@ We traced the three paths that read checker results and found that each one cove
 |---|---|---|
 | A job that turns findings into issues | Findings with severity "warning" | Errors are never filed ([Warnings filed automatically as issues](../people/warnings-as-tickets.md)) |
 | The test suite | Checker errors in the main bundle; for other bundles, only whether rebuilding the index changes a file | Project bundles are never linted by a test |
-| The gate on tool upgrades | Errors the new release reports on the main bundle that the installed one does not | Only the main bundle, and only new errors ([Take a new tool version only if it passes on your own bundle](../versions/gate-upgrades-on-your-own-bundle.md)) |
+| The gate on tool upgrades | Errors the new release reports on the main bundle that the installed one does not | Only the main bundle, and only new errors ([Gate upgrades on your own bundle](../versions/gate-upgrades-on-your-own-bundle.md)) |
 
 Each choice made sense where it was made. The issue job skips errors because tests already catch them in the main bundle. The gate ignores old errors so that one old error does not block every release. Put together, they leave the project bundles with no reader for errors at all.
 

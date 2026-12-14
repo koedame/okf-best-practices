@@ -1,16 +1,16 @@
 ---
 type: Practice
-title: Give each checklist item a real miss, with its date, and count whether the rule holds
-description: Our checklist for configuration changes attaches a miss that really happened, with a date and what broke, to each item. When we recounted, 6 of 9 items had a real miss and the checklist's own rule about examples was not followed exactly. We did not measure whether the examples reduced misses.
+title: In 30 test runs, dated real misses under checklist items did not make an LLM agent apply more of them
+description: An LLM agent made three configuration changes with our checklist bare or with a dated miss under each item. Bare, it met 133 of 135 targets on those items; with the misses, 127 of 135. When we recounted, 6 of 9 items had a real miss. Attaching misses is advice from experience.
 tags: [checks, checklists, operations]
 x-okfbp-nav-title: "A real miss for every checklist item"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Give each checklist item a real miss, with its date, and count whether the rule holds
+# In 30 test runs, dated real misses under checklist items did not make an LLM agent apply more of them
 
-A checklist item that says only what to look at is easy to skip. An item that also says what someone failed to look at, on which day, and what broke is harder to skip. Attach a real miss to each item. Then recount from time to time whether the items follow the rule you wrote about them, because a rule about examples drifts like any other.
+We expected a checklist item that says only what to look at to be easy to skip, and an item that also says what someone failed to look at, on which day, and what broke to be harder to skip. In our test, the bare items were not skipped and the misses did not help. We still attach a real miss to each item, for the reasons below. Then recount from time to time whether the items follow the rule you wrote about them, because a rule about examples drifts like any other.
 
 ## What happened
 
@@ -46,7 +46,7 @@ Three habits keep it useful:
 - **The date goes with the example.** It tells the reader how long ago it happened. Where we had the fix, it is named too.
 - **We recount.** The count above came from searching for the word "example" and for the dates, and from reading each item.
 
-The checklist is not the only guard. A test fails when a configuration file changes and the design page that covers it does not; the checklist is where you go when the test stops you. See [What the Markdown body alone could not do](../limits/what-markdown-alone-cannot-do.md).
+The checklist is not the only guard. A test fails when a configuration file changes and the design page that covers it does not; the checklist is where you go when the test stops you. See [What Markdown alone cannot do](../limits/what-markdown-alone-cannot-do.md).
 
 ## What it cost, and when not to do this
 
@@ -56,6 +56,17 @@ The checklist is not the only guard. A test fails when a configuration file chan
 
 ## How we know
 
-Experienced. The counts of items and misses come from reading the checklist, in which the 9 items and the dates are written. We recounted them while writing this page. The account of when each miss was added comes from the history of the checklist file. We did not check the 17 failed jobs and the other misses against logs. They are as the checklist and our decision record state them. We did not measure whether adding examples reduced the misses.
+Measured, for the claim in the title. We built a small operations repository: a compose file, job definitions, machine settings, design records, a ticket list, and a wiki holding our checklist. The task asked an LLM agent for three configuration changes, plus a plan file with the steps for each. It did not mention the checklist. We scored 12 targets in the plans. 9 belong to items that carry a miss, and 3 to items 6, 7 and 8, which do not. Each target is a step a change needed, such as waiting for a job running on the machine.
 
-We recounted about a week later. There were still 9 items and 9 dated misses, and items 6 and 7 still had neither an example nor a miss. We also tried to measure the effect of the examples with an LLM agent. It checked three short change plans against the checklist, 10 runs with the examples and 10 with the bare items. In both conditions, every run found every item that applied. The bare checklist produced one item that did not apply, in one run. So this test could not show a difference: on a short plan checked item by item, nothing was skipped even without examples. The claim on this page is about a checklist read in the middle of a long task, which this test did not reach.
+| Condition | Runs | Opened the checklist | Targets on items with a miss | Other targets |
+|---|---|---|---|---|
+| Bare items | 15 | 15 | 133 of 135 | 45 of 45 |
+| Items with dated misses | 15 | 15 | 127 of 135 | 44 of 45 |
+
+Most of the difference is one target: noting that another engineer's open ticket was changing the same file. Bare, 13 of 15 runs noted it; with the misses, 7 of 15. The miss under that item is about a different kind of overlap, code removed while another task needed it. We did not check whether that is why.
+
+Before the main runs, we wrote down that we would not support "bare items get skipped" if bare runs met 8.5 or more of the 9 targets on average. We would count a difference under 0.5 as no effect of the misses. Bare runs met 8.87, and the misses changed that by −0.40. So neither held, in this setting: one LLM agent at a low reasoning setting, one repository and one task.
+
+We first tried 16 runs with the bare checklist to find a task hard enough to cause misses. We checked short plans against the list, added unrelated wiki pages, put a 1,000-word operations log in the way, and gave the full repository task. One target was missed in those 16 runs. An earlier test, 10 runs with misses and 10 bare on three short plans, also found every item that applied.
+
+The rest is experience. The counts of items and misses come from reading the checklist, in which the 9 items and the dates are written. We recounted them while writing this page, and again about a week later, with the same result. The account of when each miss was added comes from the history of the checklist file. We did not check the 17 failed jobs and the other misses against logs. They are as the checklist and our decision record state them. Whether dated misses help people, or help in a longer task, we did not measure. That would need people, or a task long enough that the bare checklist gets skipped, compared with and without the misses.

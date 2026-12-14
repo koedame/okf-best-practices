@@ -7,7 +7,7 @@ x-okfbp-nav-title: "采用前的顾虑"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/concerns-before-adopting.md
-x-okfbp-source-sha256: "9d32700a39fc1d50da779c51637b1b157093b609eb02a69f3dd2ecb5d2b03454"
+x-okfbp-source-sha256: "6d912b5ae7e594826bf048b3f38d60093cba90751324a6a1c71ae5d5cee2c867"
 ---
 
 # OKF 在 1.0 之前的不兼容变更没有波及约 740 个只带三个键的页面，混合 bundle 通过了验证，模拟退出后 99.8% 的链接仍然有效
@@ -18,7 +18,7 @@ x-okfbp-source-sha256: "9d32700a39fc1d50da779c51637b1b157093b609eb02a69f3dd2ecb5
 
 | 顾虑 | 简短回答 | 详见 |
 |---|---|---|
-| 0.3 版还不是 1.0 | 我们有约 3,000 个文件用的就是它。升级确实弄坏过东西，但没有一项不兼容变更波及只带三个键的页面 | [两次升级里列出的四处不兼容变更，以及一处未列出的](../versions/four-breaking-changes-in-two-upgrades.md) |
+| 0.3 版还不是 1.0 | 我们有约 3,000 个文件用的就是它。升级确实弄坏过东西，但没有一项不兼容变更波及只带三个键的页面 | [两次升级里的不兼容变更](../versions/four-breaking-changes-in-two-upgrades.md) |
 | 能从小处开始吗？ | 能。一个目录就行，转换多少页面都可以，照样符合规范 | [混合 bundle 也符合规范](../adopt/mixed-bundles-are-valid.md) |
 | 停用了会怎样？ | 文件仍是 Markdown。OKF 给每个页面加了 3 到 5 行，一个很短的函数就能去掉。在一次模拟的退出中，99.8% 的链接仍然有效 | [frontmatter 会破坏导出](../adopt/frontmatter-breaks-exports.md) |
 | 需要买产品吗？ | 不需要。规范是采用 Apache-2.0 许可的公开文本，检查由你自己来写。可能把你绑在自己工具上的，是你自己的扩展键 | [用检查工具约束格式，不只靠书面规则](../checks/enforce-with-checks-not-prose.md) |

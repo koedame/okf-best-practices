@@ -1,16 +1,16 @@
 ---
 type: Pitfall
-title: Two fingerprint mechanisms ended up doing the same job
-description: Our design pages carried a hash of the configuration files they described, and the traceability tool we adopted about three days later kept its own code fingerprint for the same purpose. That gave us two ways to say "this page is behind", so within the hour we moved 16 of the 17 pages into the tool.
+title: A second fingerprint kept for 1 of 17 pages needed 2 maintenance commits in 15 days
+description: Our design pages carried a hash of the configuration files they described, and the traceability tool we adopted kept its own fingerprint for the same purpose. We moved 16 of 17 pages to the tool within the hour. The old hash stayed 15 days for the last page, needed 2 of about 3,300 commits to keep working, and took about 220 lines to remove.
 tags: [staleness, fingerprints, extensions]
 x-okfbp-nav-title: "One fingerprint mechanism"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Two fingerprint mechanisms ended up doing the same job
+# A second fingerprint kept for 1 of 17 pages needed 2 maintenance commits in 15 days
 
-If two mechanisms in your repository both answer "is this document behind what it describes?", you will maintain both and explain both, and stamp both whenever what they describe changes. Pick one before the second one spreads.
+Two mechanisms in our repository both answered "is this document behind what it describes?". We moved all but one page to one of them within the hour. The old one stayed 15 days for that last page, and in that time 2 commits changed it only to keep it working. Pick one mechanism, and move the last page too.
 
 ## What happened
 
@@ -58,7 +58,7 @@ We rejected one alternative. The tool has a document type for architecture, but 
 
 ## What it cost, and when two are fine
 
-The move took 16 pages, a change to the check's internals, and a change of fingerprint format. It was also not complete: one more page, a checklist, carried the old hash too and was left on it. The old mechanism stayed for about two weeks for that one page. In that time we rewrote the check in another language and had to port the old hash code too. We also added an input in the old format to a test that runs before merges. Removing the old mechanism at the end took out about 220 lines: check code, tests, and a hashing library nothing else used. A second mechanism you plan to retire tends to stay for its last few users, and you keep maintaining it while it does. It also tied the design pages to the tool's version: a release that changes how fingerprints are computed must wait until the pages are migrated (see [Take a new tool version only if it passes on your own bundle](../versions/gate-upgrades-on-your-own-bundle.md)).
+The move took 16 pages, a change to the check's internals, and a change of fingerprint format. It was also not complete: one more page, a checklist, carried the old hash too and was left on it. The old mechanism stayed for about two weeks for that one page. In that time we rewrote the check in another language and had to port the old hash code too. We also added an input in the old format to a test that runs before merges. Removing the old mechanism at the end took out about 220 lines: check code, tests, and a hashing library nothing else used. A second mechanism you plan to retire tends to stay for its last few users, and you keep maintaining it while it does. It also tied the design pages to the tool's version: a release that changes how fingerprints are computed must wait until the pages are migrated (see [Gate upgrades on your own bundle](../versions/gate-upgrades-on-your-own-bundle.md)).
 
 Two mechanisms are fine when they answer different questions. A history-based staleness detector that warns weekly (see [Staleness can come from history instead of hashes in frontmatter](staleness-from-history.md)) and a fingerprint that blocks merges for a few design pages do different jobs at different strengths, and we kept both. The problem was two mechanisms for the same pages, with the same strength, for the same question.
 
@@ -66,6 +66,8 @@ Before you add a hash or fingerprint to frontmatter, list what already answers "
 
 ## How we know
 
-This is `experienced`. It happened once, with one set of about 16 pages. We did not measure what keeping both would have cost.
+Measured, for the claim in the title. We counted it from the commit history. The hash scheme ran for 2.7 days before the traceability tool came into the repository, and the pages moved 36 minutes after the tool did. Seventeen pages carried the old hash just before the move; 16 moved and one stayed.
 
-This part was measured from the commit history: the hash scheme ran for 2.7 days before the traceability tool came into the repository, and the pages moved 36 minutes after the tool did, so the two mechanisms sat side by side on the main branch for well under an hour. Seventeen pages carried the old hash just before the move; 16 moved and one stayed. During the 2.7 days, about 1 in 5 commits on the main branch, about 90 of about 430, touched the design pages. We also counted the two weeks in which the checklist alone stayed on the old hash. Among about 3,300 commits on the main branch, two changed the old mechanism only to keep it working: the port to another language and the old-format test input. Its source file did not change in that time, so its hash never needed restamping. We then looked for the same shape elsewhere. None of our other bundles, about two dozen, has a page with a second fingerprint key, now or in its history. With a single case, the central claim, that two mechanisms for one job means maintaining both, remains an experience, not a measurement.
+We then counted the 15 days in which the checklist alone stayed on the old hash, about 3,300 commits on the main branch. Two changed the old mechanism only to keep it working: the port to another language and the old-format test input. Its source file did not change in that time, so its hash never needed restamping. The commit that removed it took out about 220 lines across seven files.
+
+What remains experience is the general advice. This happened once, with one set of pages. We looked for the same shape in our other bundles, about two dozen, and found no page with a second fingerprint key, now or in its history. So we cannot say how often two mechanisms for one job arise, or what keeping both for longer would cost. During the 2.7 days of the hash scheme, about 1 in 5 commits on the main branch, about 90 of about 430, touched the design pages. Your numbers may differ: the old mechanism's source file never changed in those 15 days, so it never needed a restamp.

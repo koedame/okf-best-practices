@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Herramientas que van por detrás"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/tools-lag-the-spec.md
-x-okfbp-source-sha256: "dcd95e479f394d3ccb71c94ccc64de419c87b71a334a648c0b66ec5159a4936d"
+x-okfbp-source-sha256: "20b07f7433c803d506bd65bd3995a6e18467c704ad7a0a88825fb90550f68a58"
 ---
 
 # La mayoría de las herramientas de OKF van por detrás de la versión actual de la especificación
@@ -23,7 +23,7 @@ Unos diez días después de que la v0.3 perdiera la etiqueta de borrador, en nov
 - Al menos una herramienta seguía escribiendo `okf_version: "0.2"` en los bundles que producía.
 - Un catálogo de herramientas de OKF de terceros decía que no había una agent skill oficial. El repositorio de la especificación tenía dos. Los catálogos también van por detrás.
 
-Nada de esto es un fallo de ningún proyecto concreto. La especificación cambió dos veces antes de la 1.0, con cambios importantes en cada una (véase [Cuatro cambios importantes enumerados en dos actualizaciones y uno sin enumerar](four-breaking-changes-in-two-upgrades.md)), y las herramientas la siguen a su propio ritmo.
+Nada de esto es un fallo de ningún proyecto concreto. La especificación cambió dos veces antes de la 1.0, con cambios importantes en cada una (véase [Cambios importantes en dos actualizaciones](four-breaking-changes-in-two-upgrades.md)), y las herramientas la siguen a su propio ritmo.
 
 ## Por qué importa la versión
 

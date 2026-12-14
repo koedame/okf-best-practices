@@ -35,7 +35,7 @@ Each of these has one right answer, so we gave it to a program. Each is a check 
 - **Whether every page is listed.** A checker fails a page no index reaches and prints the line to add. See [Every concept reachable from an index](../index-and-log/every-concept-reachable-from-an-index.md).
 - **Whether links resolve.** Paths resolve by fixed rules (OKF v0.3 §6), so a broken link is a finding, not a matter of opinion.
 - **Whether a source file still matches what a page recorded.** A fingerprint compares; the page does not. See [One fingerprint mechanism](../staleness/one-fingerprint-mechanism.md).
-- **Whether a marked table has every cell filled.** Markdown cannot say it. A marker comment and a linter can. See [What the Markdown body alone could not do](../limits/what-markdown-alone-cannot-do.md).
+- **Whether a marked table has every cell filled.** Markdown cannot say it. A marker comment and a linter can. See [What Markdown alone cannot do](../limits/what-markdown-alone-cannot-do.md).
 
 The rule for what to block follows the same line: block when the check is right and the fix is mechanical, and only show the problem when the check might be wrong or the fix needs a decision. See [Visibility over enforcement](../people/visibility-over-enforcement.md).
 

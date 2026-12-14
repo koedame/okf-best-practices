@@ -7,7 +7,7 @@ x-okfbp-nav-title: "何时不必用 OKF"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/when-not-to-use-okf.md
-x-okfbp-source-sha256: "f8e58dfee3c4818833b5fc0b70d9d3a279930a89ee1aa621e9c4fffc6bf42280"
+x-okfbp-source-sha256: "d3ace9450b88da1d5a397e12939838dc9482f26477148d9ef154a2867b5de72b"
 ---
 
 # 在一项 24 个问题的查找测试中，十来个页面时，带标题和描述的 index 找出了全部 24 个，短名称列表约 21 个；在 48 和 156 个页面时，差距没有扩大
@@ -53,7 +53,7 @@ OKF 让文档有了类型和 index，代价是每个页面在 index 中占一行
 - **智能体每次调用都会加载的文本**。index 放在这里，每次调用都要占用上下文。见[始终加载的上下文中的 index](../index-and-log/indexes-in-always-loaded-context.md)。
 - **你的问题是页面过时**。规范提供了 `stale_after`，即内容必须重新检查的绝对时间 (OKF v0.3 §5.5)，但规范的键中没有一个用来保存内容哈希。我们的过时检测靠的是 git 历史，而不是 OKF。见[从历史中检测过时](../staleness/staleness-from-history.md)和[低精确率意味着不要阻断](../staleness/low-precision-means-no-blocking.md)。
 - **你需要有类型的关系**。链接没有类型 (OKF v0.3 §2)，有类型的关系曾经考虑过，后来推迟了 (OKF v0.3 §12.2)。如果你的文档依赖“派生自”“验证了”这类关系，就要用扩展键自己实现。见[仅靠 YAML 做不到的事](../limits/what-yaml-alone-cannot-do.md)。
-- **你承受不起格式变更**。1.0 之前，次版本可能包含不兼容变更 (OKF v0.3 §12)，而规范没有说明 1.0 什么时候发布。见[两次升级里列出的四处不兼容变更，以及一处未列出的](../versions/four-breaking-changes-in-two-upgrades.md)。
+- **你承受不起格式变更**。1.0 之前，次版本可能包含不兼容变更 (OKF v0.3 §12)，而规范没有说明 1.0 什么时候发布。见[两次升级里的不兼容变更](../versions/four-breaking-changes-in-two-upgrades.md)。
 
 ## 也可以只用一部分
 

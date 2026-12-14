@@ -1,18 +1,18 @@
 ---
 type: Pitfall
 title: "Cuatro cambios importantes enumerados en dos actualizaciones y uno sin enumerar"
-description: "De la v0.1 a la v0.3, la especificación de OKF enumera cuatro cambios importantes, dos en cada actualización. Al comparar los textos de la v0.2 y la v0.3, encontramos uno más que la lista considera una aclaración. Antes de la 1.0 eso está permitido, así que conviene limitar el frontmatter a las claves que se han mantenido estables y fijar la versión a la que se apunta."
+description: "De la v0.1 a la v0.3, la especificación de OKF enumera cuatro cambios importantes, dos en cada actualización. Al comparar el texto de cada versión, encontramos los mismos dos en la primera actualización y uno más en la segunda, que la lista considera una aclaración. Antes de la 1.0 eso está permitido, así que conviene limitar el frontmatter a las claves que se han mantenido estables y fijar la versión a la que se apunta."
 tags: [versions, breaking-changes, adoption]
 x-okfbp-nav-title: "Cambios importantes en 2 actualizaciones"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/four-breaking-changes-in-two-upgrades.md
-x-okfbp-source-sha256: "440afbfcf78b6176353c5b2ef39017d9fdca9225309c8d814929b16a5a02b0fb"
+x-okfbp-source-sha256: "f453a5d8f7d1be14ed61ff903f9f88ba6e36b5b0ee7d2b6ed7cddaf26da87681"
 ---
 
 # Cuatro cambios importantes enumerados en dos actualizaciones y uno sin enumerar
 
-OKF no ha llegado a la 1.0. Pasó de la v0.1 a la v0.3, y la especificación enumera dos cambios importantes en cada actualización. Cuando comparamos nosotros mismos los textos de la v0.2 y la v0.3, encontramos un tercero en la segunda actualización. Quien lo adopte ahora debería prever la próxima ruptura: limitar el frontmatter a las claves que no han cambiado, y registrar qué versión se sigue y qué texto concreto de ella.
+OKF no ha llegado a la 1.0. Pasó de la v0.1 a la v0.3, y la especificación enumera dos cambios importantes en cada actualización. Cuando comparamos nosotros mismos el texto de las tres versiones, encontramos los mismos dos en la primera actualización y un tercero en la segunda. Quien lo adopte ahora debería prever la próxima ruptura: limitar el frontmatter a las claves que no han cambiado, y registrar qué versión se sigue y qué texto concreto de ella.
 
 ## Qué ocurrió
 
@@ -87,12 +87,16 @@ Si las páginas usaran solo `type`, `title` y `description`, y ninguna estuviera
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. Pasamos a mano uno de nuestros bundles de la v0.2 a la v0.3; los demás se crearon ya con la v0.3. Las fechas de la v0.3 proceden del historial público de commits del repositorio de la especificación.
+Nivel de evidencia: `measured` para la afirmación del título. En las dos actualizaciones, no nos fiamos de las listas de cambios. Leímos cada frase que contiene una palabra clave normativa, clasificamos cada una y solo después comparamos nuestro resultado con las listas.
 
-Una parte del título está medida. Para el paso de la v0.2 a la v0.3, no nos fiamos de la lista de cambios. Leímos cada frase modificada que contiene una palabra clave normativa entre el texto final de la v0.2 y el de la v0.3, unas 90 líneas, y clasificamos cada una antes de compararla con la lista. Así encontramos los cambios 3 y 4, y el cambio 5.
+Para el paso de la v0.1 a la v0.2, emparejamos con el texto de la v0.2 cada una de las frases normativas de la v0.1, unas 25. Se rompieron dos reglas: los cambios 1 y 2. Las demás se mantuvieron, se reformularon o se hicieron más estrictas solo para los consumidores, como un MUST NOT donde la v0.1 decía SHOULD NOT. El texto de la v0.1 se conserva en el historial del repositorio público donde se publicó la especificación por primera vez.
 
-Después construimos bundles pequeños, uno por cada cambio candidato y uno de control con solo `type`, `title` y `description`. Pasamos cada uno por el agente de referencia oficial de la v0.2 y por el agente de referencia, el validador y el escáner oficiales de la v0.3, declarando 0.2, 0.3 y ninguna versión. El bundle de control no mostró ninguna diferencia. Los demás mostraron las diferencias descritas arriba.
+Para el paso de la v0.2 a la v0.3, leímos cada línea normativa modificada entre el texto final de la v0.2 y el de la v0.3, unas 90 líneas. Así encontramos los cambios 3 y 4, y el cambio 5.
 
-No pudimos hacer lo mismo para el paso de la v0.1 a la v0.2, porque no encontramos ninguna copia del texto de la v0.1. Los cambios 1 y 2 siguen tomados de la lista de la especificación (OKF v0.3 Appendix B.1), así que la página se queda en este nivel.
+Después construimos bundles pequeños, uno por cada cambio candidato y uno de control con solo `type`, `title` y `description`. Los pasamos por el código oficial de cada versión: el código publicado con la v0.1, el agente de referencia de la v0.2 y el agente de referencia, el validador y el escáner de la v0.3. Declaramos como versión de cada bundle la más antigua, la más reciente y ninguna. El bundle de control no mostró ninguna diferencia entre la v0.2 y la v0.3. Los demás mostraron las diferencias descritas arriba.
 
-Una parte sí está medida: a cuántas de nuestras páginas pueden alcanzar los cambios de la v0.2 a la v0.3. En unas 4200 páginas, contamos una vez cuáles usan un campo de ruta sin `/` inicial o llevan un evento `verified`. Unas 830 (20 %) lo hacen, casi todas en dos bundles que escribe nuestra herramienta de trazabilidad. Unas 500 (12 %) no usan ninguna clave de la especificación aparte de `type`, `title`, `description` y `tags`. Hoy ninguna de nuestras rutas relativas se resuelve solo desde la raíz del bundle, así que ninguna se ha quedado con la lectura de la v0.2. Son recuentos de páginas a las que los cambios podían llegar, hechos después de la actualización. No reconstruimos cuántas páginas necesitaron una edición en su momento; el único commit de actualización que revisamos cambió seis archivos, uno de ellos una página.
+Dos hallazgos quedan fuera del recuento. El código publicado con la v0.1 rechazaba cualquier concepto sin `timestamp`, aunque el texto de la v0.1 lo considera opcional, así que incluso nuestro bundle de control falló ahí. Además, la v0.1 permitía a los productores añadir cualquier clave. Un bundle que usara `status`, `verified` o `stale_after` con un significado propio se lee de otra forma con las herramientas de la v0.2 y la v0.3. No contamos ninguno de los dos, porque ninguno rompe una regla que fijara el texto de la v0.1. Otra persona podría clasificar estos casos límite de otra manera, así que su recuento podría diferir en uno o dos.
+
+Lo que sigue siendo experiencia es la propia actualización. Pasamos a mano uno de nuestros bundles de la v0.2 a la v0.3; los demás se crearon ya con la v0.3. Las fechas de la v0.3 proceden del historial público de commits del repositorio de la especificación. El consejo de limitar el frontmatter a claves estables y fijar la versión es un razonamiento nuestro a partir de estos recuentos.
+
+También contamos una vez a cuántas de nuestras páginas pueden alcanzar los cambios de la v0.2 a la v0.3. En unas 4200 páginas, contamos cuáles usan un campo de ruta sin `/` inicial o llevan un evento `verified`. Unas 830 (20 %) lo hacen, casi todas en dos bundles que escribe nuestra herramienta de trazabilidad. Unas 500 (12 %) no usan ninguna clave de la especificación aparte de `type`, `title`, `description` y `tags`. Hoy ninguna de nuestras rutas relativas se resuelve solo desde la raíz del bundle, así que ninguna se ha quedado con la lectura de la v0.2. Son recuentos de páginas a las que los cambios podían llegar, hechos después de la actualización. No reconstruimos cuántas páginas necesitaron una edición en su momento; el único commit de actualización que revisamos cambió seis archivos, uno de ellos una página.
