@@ -7,7 +7,7 @@ x-okfbp-nav-title: "機械がチェックするものと、文章に残るもの
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-a-machine-checks-and-what-stays-prose.md
-x-okfbp-source-sha256: "30c87f3fcb7ad478719d867681bb0fbc6ba4f35c2bbbd3e00ec791e5626dc8cf"
+x-okfbp-source-sha256: "0d96f1a61195622d4cde0b18e28cd4351a65d5b58653c7cdb29a311322d6e06e"
 ---
 
 # テスト用のバンドルで、チェッカーは仕込んだ形の欠陥 10 個をすべて見つけて内容の欠陥は 1 つも見つけず、LLM エージェントは内容の欠陥の大半を見つけたが、インデックスに載っていないページを見落とした
@@ -37,7 +37,7 @@ x-okfbp-source-sha256: "30c87f3fcb7ad478719d867681bb0fbc6ba4f35c2bbbd3e00ec791e5
 - **すべてのページが一覧に載っているか。** チェッカーは、どのインデックスからも届かないページを落とし、足すべき行を出力します。[すべてのコンセプトがインデックスからたどれることをチェックし、足りない行を出力する](../index-and-log/every-concept-reachable-from-an-index.md)を参照してください。
 - **リンクが解決できるか。** パスは決まった規則で解決されるので（OKF v0.3 §6）、リンク切れは意見ではなく検出結果です。
 - **出典のファイルが、ページの記録と今も一致しているか。** 比べるのはフィンガープリントで、ページではありません。[同じ仕事をするフィンガープリントの仕組みが 2 つになった](../staleness/one-fingerprint-mechanism.md)を参照してください。
-- **印を付けた表のすべてのセルが埋まっているか。** Markdown では言えませんが、印のコメントとリンターなら言えます。[Markdown の本文だけではできなかったこと](../limits/what-markdown-alone-cannot-do.md)を参照してください。
+- **印を付けた表のすべてのセルが埋まっているか。** Markdown では言えませんが、印のコメントとリンターなら言えます。[Markdown 本文だけの限界](../limits/what-markdown-alone-cannot-do.md)を参照してください。
 
 何を止めるかの規則も同じ線で引けます。チェックが正しく、直し方が機械的なら止めます。チェックが間違っているかもしれない、または直すのに判断が要るなら、問題を見せるだけにします。[阻止より可視化](../people/visibility-over-enforcement.md)を参照してください。
 

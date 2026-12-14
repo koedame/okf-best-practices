@@ -7,7 +7,7 @@ x-okfbp-nav-title: "规范变化时的 Agent Skill"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/a-skill-for-a-moving-spec.md
-x-okfbp-source-sha256: "944be87e6672aa63f3087ef3a2a07479a831d69e94e21d32edf2e21dde2991b2"
+x-okfbp-source-sha256: "4cf8c79234bd323ca4297ded979d1df895ece9cfe12efcb4fe32f17ac591173c"
 ---
 
 # 规范还在变化时，Agent Skill 要把各版本的文本分开存放
@@ -16,7 +16,7 @@ x-okfbp-source-sha256: "944be87e6672aa63f3087ef3a2a07479a831d69e94e21d32edf2e21d
 
 ## 版本为什么重要
 
-规范还没有到 1.0。在 1.0 之前，次版本可以包含不兼容变更，但每一处都必须列在变更一节里 (OKF v0.3 §12)。从 v0.1 到 v0.3 共有四处 (参见[两次升级里列出的四处不兼容变更，以及一处未列出的](../versions/four-breaking-changes-in-two-upgrades.md))。
+规范还没有到 1.0。在 1.0 之前，次版本可以包含不兼容变更，但每一处都必须列在变更一节里 (OKF v0.3 §12)。从 v0.1 到 v0.3 共有四处 (参见[两次升级里的不兼容变更](../versions/four-breaking-changes-in-two-upgrades.md))。
 
 bundle 可以在根目录的 `index.md` 里用 `okf_version` 声明自己的版本 (OKF v0.3 §8.1, §12)；遇到版本未知的 bundle，消费者应当尽力读取，而不是拒绝 (OKF v0.3 §12)。所以智能体可能在同一周里先后遇到 v0.2 和 v0.3 的 bundle。同一个路径字段，在两个版本里含义不同：在 v0.3 中，不带前导 `/` 的路径从文件自己所在的目录解析 (OKF v0.3 §13.1)。智能体如果把两个版本的规则混在一起，就会读错其中一个。
 

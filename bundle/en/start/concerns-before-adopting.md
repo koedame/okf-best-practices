@@ -16,7 +16,7 @@ The title is `measured`: each of its three parts is a count, made once, on our o
 
 | Concern | Short answer | Read more |
 |---|---|---|
-| Version 0.3 is not 1.0 | We keep about 3,000 files on it. Upgrades did break things; none of the breaking changes reached a page with only three keys | [Four listed breaking changes in two upgrades, and one unlisted](../versions/four-breaking-changes-in-two-upgrades.md) |
+| Version 0.3 is not 1.0 | We keep about 3,000 files on it. Upgrades did break things; none of the breaking changes reached a page with only three keys | [Breaking changes in two upgrades](../versions/four-breaking-changes-in-two-upgrades.md) |
 | Can we start small? | Yes. One directory, any share of pages converted, still conformant | [Mixed bundles are valid](../adopt/mixed-bundles-are-valid.md) |
 | What if we stop? | The files stay Markdown. OKF added 3 to 5 lines per page, and a short function removes them. In a simulated exit, 99.8% of links still worked | [Frontmatter breaks exports](../adopt/frontmatter-breaks-exports.md) |
 | Do we need a product? | No. The specification is a public Apache-2.0 text and the checks are yours to write. Your own extension keys can tie you to your own tool | [Enforce with a check, not only prose](../checks/enforce-with-checks-not-prose.md) |

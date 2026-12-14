@@ -7,7 +7,7 @@ x-okfbp-nav-title: "変わる仕様の Agent Skills"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/a-skill-for-a-moving-spec.md
-x-okfbp-source-sha256: "944be87e6672aa63f3087ef3a2a07479a831d69e94e21d32edf2e21dde2991b2"
+x-okfbp-source-sha256: "4cf8c79234bd323ca4297ded979d1df895ece9cfe12efcb4fe32f17ac591173c"
 ---
 
 # 仕様が変わり続けている間の Agent Skills は、バージョンごとの本文を分けておく
@@ -16,7 +16,7 @@ Agent Skills は、エージェントが必要なときに読み込む指示の�
 
 ## バージョンを区別する理由
 
-仕様はまだ 1.0 になっていません。1.0 より前は、マイナーバージョンに破壊的変更が入ることがあり、そのすべてを変更点の節に列挙する決まりです（OKF v0.3 §12）。v0.1 から v0.3 までに 4 つありました（[2 回のアップグレードで、一覧に載った破壊的変更が 4 つ、載っていないものが 1 つあった](../versions/four-breaking-changes-in-two-upgrades.md)を参照）。
+仕様はまだ 1.0 になっていません。1.0 より前は、マイナーバージョンに破壊的変更が入ることがあり、そのすべてを変更点の節に列挙する決まりです（OKF v0.3 §12）。v0.1 から v0.3 までに 4 つありました（[2 回のアップグレードの破壊的変更](../versions/four-breaking-changes-in-two-upgrades.md)を参照）。
 
 バンドルは、バンドルルートの `index.md` の `okf_version` でバージョンを宣言できます（OKF v0.3 §8.1、§12）。コンシューマーは、知らないバージョンのバンドルも拒否せず、ベストエフォートで読むべきとされています（OKF v0.3 §12）。そのため、エージェントが同じ週に v0.2 のバンドルと v0.3 のバンドルを扱うこともあります。同じパスフィールドでも、バージョンによって意味が違います。v0.3 では、先頭に `/` のないパスは、そのファイルがあるディレクトリから解決します（OKF v0.3 §13.1）。両方のバージョンのルールを混ぜたエージェントは、どちらかを読み違えます。
 

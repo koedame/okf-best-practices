@@ -79,7 +79,7 @@ In 12 of the 23 tolerated cases the validator printed one warning, for example f
 
 ## What adding conventions costs
 
-Every convention you add needs a check, or it erodes as pages are added. Keep the set small. Before 1.0, a minor version may contain breaking changes (OKF v0.3 §12), so conventions built on keys that have stayed stable, such as `type`, `title` and `description`, are cheaper to keep than conventions built on newer fields. Our record of version changes is on [Four listed breaking changes in two upgrades, and one unlisted](../versions/four-breaking-changes-in-two-upgrades.md).
+Every convention you add needs a check, or it erodes as pages are added. Keep the set small. Before 1.0, a minor version may contain breaking changes (OKF v0.3 §12), so conventions built on keys that have stayed stable, such as `type`, `title` and `description`, are cheaper to keep than conventions built on newer fields. Our record of version changes is on [Breaking changes in two upgrades](../versions/four-breaking-changes-in-two-upgrades.md).
 
 If you do not need the conventions, you may not need OKF. See [When not to use OKF](when-not-to-use-okf.md).
 

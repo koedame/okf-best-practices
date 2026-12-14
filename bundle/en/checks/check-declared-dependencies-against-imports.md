@@ -54,7 +54,7 @@ It also does not see:
 
 - **You must map code to components** and keep the declared dependencies current. Without that map the check reads nothing. See [A rule with nothing to check reports zero errors, and that is not a pass](zero-subjects-is-not-a-pass.md).
 - **A missing language is a gap.** Where the code is in a language the checker cannot read, this check protects nothing.
-- **It is opt-in.** A bundle that does not add the section is not checked, and that is deliberate. See [Apply a new rule to new pages, not to every page you already have](dont-apply-new-rules-retroactively.md).
+- **It is opt-in.** A bundle that does not add the section is not checked, and that is deliberate. See [New rules apply to new pages](dont-apply-new-rules-retroactively.md).
 
 ## What we measured
 
@@ -82,4 +82,4 @@ With the design in view, every run noted in a comment that the existing import b
 
 Measured on one copy of one codebase and one small made-up package, with one model. The injected imports are ours; we did not count wrong imports in the history of a real project. We did not confirm that the check ever caught a violation that a person then fixed. We cannot say how much rework it prevents. The exception on file in the tool's own bundle was added in the same change as the check. Two other bundles turned the check on with an empty section.
 
-See also [Enforce the format with a check, not only a written rule](enforce-with-checks-not-prose.md).
+See also [A check, not only a prose rule](enforce-with-checks-not-prose.md).

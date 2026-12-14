@@ -6,7 +6,7 @@ tags: [versions, tools, ecosystem]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/tools-lag-the-spec.md
-x-okfbp-source-sha256: "dcd95e479f394d3ccb71c94ccc64de419c87b71a334a648c0b66ec5159a4936d"
+x-okfbp-source-sha256: "20b07f7433c803d506bd65bd3995a6e18467c704ad7a0a88825fb90550f68a58"
 ---
 
 # 大多数 OKF 工具落后于当前规范版本
@@ -22,7 +22,7 @@ x-okfbp-source-sha256: "dcd95e479f394d3ccb71c94ccc64de419c87b71a334a648c0b66ec51
 - 至少有一个工具仍在生成的 bundle 里写入 `okf_version: "0.2"`。
 - 一份第三方维护的 OKF 工具清单说没有官方的 Agent Skill，而规范仓库里其实有两个。这类清单同样会落后。
 
-这不是哪个项目的过失。规范在 1.0 之前变了两次，每次都有不兼容变更 (见[两次升级里列出的四处不兼容变更，以及一处未列出的](four-breaking-changes-in-two-upgrades.md))，而各个工具按自己的节奏跟进。
+这不是哪个项目的过失。规范在 1.0 之前变了两次，每次都有不兼容变更 (见[两次升级里的不兼容变更](four-breaking-changes-in-two-upgrades.md))，而各个工具按自己的节奏跟进。
 
 ## 为什么版本很重要
 

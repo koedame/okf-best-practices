@@ -7,7 +7,7 @@ x-okfbp-nav-title: "선언한 의존성과 import 대조"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/check-declared-dependencies-against-imports.md
-x-okfbp-source-sha256: "31618946778409a8831c8dda70597c402c66a69dae4925fb600cb7c0f246c9c3"
+x-okfbp-source-sha256: "6188fe68f22ded7f3d312401d23ef9822b29acfa0dd8f06bd83d05118afb042b"
 ---
 
 # 설계에 선언한 의존 방향을 코드의 import와 대조하고, 읽지 못한 언어를 밝히세요
@@ -56,7 +56,7 @@ dependencies:
 
 - **코드를 컴포넌트에 대응시키는 표가 필요하고**, 선언한 의존성을 최신으로 유지해야 합니다. 이 표가 없으면 검사는 아무것도 읽지 못합니다. [검사할 대상이 없는 규칙이 보고하는 오류 0건은 통과가 아닙니다](zero-subjects-is-not-a-pass.md)를 참고하세요.
 - **읽지 못하는 언어는 빈틈입니다.** 코드가 검사 도구가 읽지 못하는 언어로 쓰인 곳에서는 이 검사가 아무것도 지켜 주지 않습니다.
-- **선택 적용입니다.** 이 절을 추가하지 않은 번들은 검사하지 않으며, 의도한 것입니다. [새 규칙은 기존 페이지 전체가 아니라 새 페이지에 적용하기](dont-apply-new-rules-retroactively.md)를 참고하세요.
+- **선택 적용입니다.** 이 절을 추가하지 않은 번들은 검사하지 않으며, 의도한 것입니다. [새 규칙의 소급 적용 금지](dont-apply-new-rules-retroactively.md)를 참고하세요.
 
 ## 측정한 것
 
@@ -84,4 +84,4 @@ dependencies:
 
 근거 수준은 `measured`(측정)이며, 코드베이스 하나의 사본 하나와 작게 만든 가상의 패키지 하나에서, 모델 하나로 측정했습니다. 넣은 import는 우리가 만든 것이며, 실제 프로젝트의 이력에서 틀린 import를 세지는 않았습니다. 이 검사가 위반을 잡아서 사람이 고친 적이 있는지는 확인하지 않았습니다. 재작업을 얼마나 막는지는 말할 수 없습니다. 도구 자체의 번들에 등록된 예외는 검사를 추가한 변경에서 함께 추가했습니다. 다른 번들 두 곳은 이 절을 비워 둔 채 검사를 켰습니다.
 
-[형식은 문서에 적은 규칙만이 아니라 검사로도 강제하기](enforce-with-checks-not-prose.md)도 참고하세요.
+[문서만이 아닌 검사로도 강제](enforce-with-checks-not-prose.md)도 참고하세요.

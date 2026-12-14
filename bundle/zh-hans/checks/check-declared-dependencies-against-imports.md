@@ -7,7 +7,7 @@ x-okfbp-nav-title: "声明的依赖与 import 对照"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/check-declared-dependencies-against-imports.md
-x-okfbp-source-sha256: "31618946778409a8831c8dda70597c402c66a69dae4925fb600cb7c0f246c9c3"
+x-okfbp-source-sha256: "6188fe68f22ded7f3d312401d23ef9822b29acfa0dd8f06bd83d05118afb042b"
 ---
 
 # 把设计里的依赖方向与代码里的 import 相对照，并说明哪些语言没有读
@@ -84,4 +84,4 @@ dependencies:
 
 证据等级：实测 (`measured`)，测量对象是一个代码库的一份副本和一个虚构的小包，只用了一个模型。注入的 import 是我们加的，我们没有统计真实项目历史中的错误 import。我们没有确认这项检查是否抓到过后来由人修正的违规，也说不出它能防止多少返工。工具自己的 bundle 里记录在案的那条例外，是与检查在同一次变更中加上的。另有两个 bundle 用一个空的这一部分打开了检查。
 
-另见[用检查工具约束格式，不只靠书面规则](enforce-with-checks-not-prose.md)。
+另见[检查工具，不只靠书面规则](enforce-with-checks-not-prose.md)。

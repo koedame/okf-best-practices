@@ -7,7 +7,7 @@ x-okfbp-nav-title: "기계가 검사하는 것과 글로 남는 것"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-a-machine-checks-and-what-stays-prose.md
-x-okfbp-source-sha256: "30c87f3fcb7ad478719d867681bb0fbc6ba4f35c2bbbd3e00ec791e5626dc8cf"
+x-okfbp-source-sha256: "0d96f1a61195622d4cde0b18e28cd4351a65d5b58653c7cdb29a311322d6e06e"
 ---
 
 # 시험용 번들에서 검사 도구는 심어 둔 구조적인 결함 10개를 모두 찾고 내용 결함은 하나도 찾지 못했으며, LLM 에이전트는 내용 결함을 대부분 찾았지만 인덱스에 없는 페이지를 놓쳤습니다
@@ -37,7 +37,7 @@ x-okfbp-source-sha256: "30c87f3fcb7ad478719d867681bb0fbc6ba4f35c2bbbd3e00ec791e5
 - **모든 페이지가 목록에 있는지.** 검사 도구는 어떤 인덱스에서도 닿지 않는 페이지를 실패시키고 추가해야 할 줄을 출력합니다. [모든 개념을 인덱스에서 찾아갈 수 있는지 검사하고, 빠진 줄을 출력하세요](../index-and-log/every-concept-reachable-from-an-index.md)를 참고하세요.
 - **링크가 연결되는지.** 경로는 정해진 규칙으로 해석되므로(OKF v0.3 §6), 끊어진 링크는 의견의 문제가 아니라 검사 결과입니다.
 - **출처 파일이 페이지에 기록된 것과 여전히 일치하는지.** 비교하는 것은 핑거프린트이며 페이지가 아닙니다. [핑거프린트 방식 두 개가 같은 일을 하게 되었습니다](../staleness/one-fingerprint-mechanism.md)를 참고하세요.
-- **표시한 표의 모든 셀이 채워졌는지.** Markdown으로는 말할 수 없습니다. 표시용 주석과 linter라면 말할 수 있습니다. [Markdown 본문만으로는 할 수 없었던 일](../limits/what-markdown-alone-cannot-do.md)을 참고하세요.
+- **표시한 표의 모든 셀이 채워졌는지.** Markdown으로는 말할 수 없습니다. 표시용 주석과 linter라면 말할 수 있습니다. 자세한 내용은 [Markdown 본문만으로는](../limits/what-markdown-alone-cannot-do.md) 페이지를 참고하세요.
 
 무엇을 막을지에 대한 규칙도 같은 선을 따릅니다. 검사가 옳고 고치는 방법이 기계적일 때는 막고, 검사가 틀릴 수 있거나 고치는 데 결정이 필요할 때는 문제를 보여 주기만 합니다. [도구는 작업을 막기 전에 먼저 문제를 보여 주는 데 쓰세요](../people/visibility-over-enforcement.md)를 참고하세요.
 

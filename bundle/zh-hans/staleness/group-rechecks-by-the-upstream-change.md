@@ -6,7 +6,7 @@ tags: [staleness, recheck, review]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/group-rechecks-by-the-upstream-change.md
-x-okfbp-source-sha256: "f7c2c9ea96fbacd0e89ca980da57c153421b72566314d74123a7d9cfb738869d"
+x-okfbp-source-sha256: "88858f9669a376c32f266967d3f5c8853cd1d9bfa66b595b9eddb7a81d59d58a"
 ---
 
 # 按引起复查请求的上游变更给请求分组
@@ -76,7 +76,7 @@ x-acme-relations:
 
 **没人读的地方，组就一直等着**。我们统计时，五个项目 bundle 里有 64 条未处理的请求，分在 13 组；其中以提交为键的组，存在时间的中位数是 3 天，最长的 8 天。分组让队列更容易读，但不会让它被读。
 
-如果一次上游改动很少引起超过寥寥几条请求，或者你的文档不在版本控制中，就不必分组。不要拿警告的文字当键：它会随语言和工具版本变化，所以分辨不出两条警告是否来自同一处改动。相关页面：[自动转成议题的警告，来得不是时候](../people/warnings-as-tickets.md)和[工具新版本在你的 bundle 上通过检查后再采用](../versions/gate-upgrades-on-your-own-bundle.md)。
+如果一次上游改动很少引起超过寥寥几条请求，或者你的文档不在版本控制中，就不必分组。不要拿警告的文字当键：它会随语言和工具版本变化，所以分辨不出两条警告是否来自同一处改动。相关页面：[自动转成议题的警告，来得不是时候](../people/warnings-as-tickets.md)和[用自己的 bundle 把关升级](../versions/gate-upgrades-on-your-own-bundle.md)。
 
 ## 证据
 

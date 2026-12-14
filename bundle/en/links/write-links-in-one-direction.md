@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Write each relationship once, from downstream to upstream, and compute the reverse
-description: A relationship written on both pages will drift apart. Our traceability documents record each typed link only on the downstream page, pointing upstream by a stable ID, and a tool computes the reverse direction when someone asks for it and copies the stored links into the body as plain Markdown links.
+title: Links an LLM agent wrote on both pages were stale after 10 of 20 changes; links written once with a computed reverse, after 0
+description: A relationship written on both pages drifts apart. Our traceability documents record each typed link only on the downstream page, pointing upstream by a stable ID, and a tool computes the reverse. When an LLM agent made 20 link changes one at a time, links written on both pages were left stale 10 times; computed ones, 0 times.
 tags: [links, traceability, extensions]
 x-okfbp-nav-title: "Write links in one direction"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Write each relationship once, from downstream to upstream, and compute the reverse
+# Links an LLM agent wrote on both pages were stale after 10 of 20 changes; links written once with a computed reverse, after 0
 
 If a relationship is written on both ends, the two ends will eventually disagree. Write it once, on the downstream page, pointing upstream. Let a tool derive the other direction.
 
@@ -82,10 +82,12 @@ If your pages only need "see also" links for readers, you do not need any of thi
 
 ## How we know
 
-Reasoned. This is a design rule we adopted from the start, based on the argument that two hand-maintained copies of one fact drift apart. We never ran typed links written on both sides, so we have no drift rate for them. The parts that rest on the specification (untyped links, deferred typed relations, path-based concept IDs, the bundle graph) are cited above.
+Measured, for the claim in the title, on a made-up bundle with an LLM agent as the editor. The bundle had 15 requirements, 30 designs and 35 typed links. We made two copies. In one, each link was written by hand on both pages. In the other, it was written on the design only, and a check script wrote the reverse list.
 
-We did measure the argument on a nearby relationship. In our decision records, "this record was replaced" is written by hand in up to three places: the old record's `status`, the old record's status paragraph, and the new record's text. Across about 220 records, 16 status paragraphs said the record was retired, but only 14 frontmatter blocks said `status: deprecated`, so 2 of 16 retired records still look current to an OKF consumer. Of the 6 records whose text says they replace another record as a whole, 1 is not reflected in the old record's frontmatter. The copies our tool writes did not drift: in about 1,700 traceability pages with about 2,500 stored links, every generated section matched the stored links. These counts were taken once, on one repository, and the decision records are a different relationship from the typed links on this page.
+We asked the agent for four link changes, one change per conversation, five times on each copy. On the two-sided copy, the reverse list was left out of date after 10 of the 20 changes, and all five copies ended with stale links. The check script passed every time, because it only looked for missing IDs. On the one-sided copy, the reverse list was right after all 20 changes. The forward links were right on both copies.
 
-In a second round, we looked again for the central claim itself and did not find it. We counted every frontmatter key in our bundles, about 20 of them. Apart from the tool's own one-direction link key, the only relationship keys were 31 "replaced by" entries and one "blocked by" entry, and no bundle writes a relationship on both pages. So the claim stays `reasoned`.
+When we gave the agent all the changes in one conversation, it kept both sides in step in all 9 trial runs. The drift appeared when each change came as its own small task, the way tickets usually arrive. We did not measure human editors, and we have no drift rate for a real project. The parts that rest on the specification (untyped links, deferred typed relations, path-based concept IDs, the bundle graph) are cited above.
 
-We did add a second set of decision records, from another project with about 100 records. Of the 9 records replaced as a whole, 2 still said "Accepted" in their status line while their frontmatter said they were retired. All 9 newer records named the record they replaced. That is one more case of two hand-written copies disagreeing, on the same nearby relationship.
+We also counted a nearby relationship in real records. In our decision records, "this record was replaced" is written by hand in up to three places: the old record's `status`, the old record's status paragraph, and the new record's text. Across about 220 records, 16 status paragraphs said the record was retired, but only 14 frontmatter blocks said `status: deprecated`, so 2 of 16 retired records still look current to an OKF consumer. Of the 6 records whose text says they replace another record as a whole, 1 is not reflected in the old record's frontmatter. The copies our tool writes did not drift: in about 1,700 traceability pages with about 2,500 stored links, every generated section matched the stored links. These counts were taken once, on one repository.
+
+In a second set of decision records, from another project with about 100 records, 2 of the 9 records replaced as a whole still said "Accepted" in their status line while their frontmatter said they were retired. All 9 newer records named the record they replaced. None of our own bundles writes a typed link on both pages, so we could not count the two-sided form there; the made-up bundle is where we measured it.

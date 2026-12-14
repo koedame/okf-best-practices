@@ -14,7 +14,7 @@ If you package OKF instructions for an agent as an agent skill (a packaged set o
 
 ## Why the version matters
 
-The specification is not at 1.0. Before 1.0, a minor version may contain breaking changes, and each one must be listed in the changes section (OKF v0.3 §12). There were four between v0.1 and v0.3 (see [Four listed breaking changes in two upgrades, and one unlisted](../versions/four-breaking-changes-in-two-upgrades.md)).
+The specification is not at 1.0. Before 1.0, a minor version may contain breaking changes, and each one must be listed in the changes section (OKF v0.3 §12). There were four between v0.1 and v0.3 (see [Breaking changes in two upgrades](../versions/four-breaking-changes-in-two-upgrades.md)).
 
 A bundle may declare its version with `okf_version` in its bundle-root `index.md` (OKF v0.3 §8.1, §12), and consumers should read bundles of unknown versions on a best-effort basis rather than reject them (OKF v0.3 §12). So an agent can meet a v0.2 bundle and a v0.3 bundle in the same week. The same path field means different things in each: in v0.3, a path without a leading `/` resolves from the file's own directory (OKF v0.3 §13.1). An agent that blends both versions' rules will misread one of them.
 

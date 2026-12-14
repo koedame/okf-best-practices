@@ -102,4 +102,4 @@ This is measured on made-up values, not on our pages. None of our pages carries 
 - **Agent as reader.** One LLM agent, with no tools, answered 20 runs: four conditions, five runs each, eight checks per run. We fixed the answer key and the pass line before the runs. One model and one prompt are a small sample.
 - **Agent as writer.** In 10 more runs, the same agent wrote `stale_after` for four "valid through" deadlines in four zones. All 40 values were date-times with an offset at the intended moment, so we found no sign that agents write date-only deadlines. Without the specification text, 12 of the 20 values had no quotes. We did not test how people write them.
 
-We did not test Go, Java or Rust, other OKF tools, or days when clocks change. How the specification arrived at its rule is in [Four listed breaking changes in two upgrades, and one unlisted](../versions/four-breaking-changes-in-two-upgrades.md).
+We did not test Go, Java or Rust, other OKF tools, or days when clocks change. How the specification arrived at its rule is in [Breaking changes in two upgrades](../versions/four-breaking-changes-in-two-upgrades.md).

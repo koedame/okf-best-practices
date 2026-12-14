@@ -1,18 +1,18 @@
 ---
 type: Practice
-title: "Listar lo que cada versión de una herramienta pide a los proyectos existentes y hacer fallar la compilación si falta algo en la lista"
-description: "Nuestra herramienta mantiene una lista de cada cambio que una actualización puede pedir a un proyecto, clasificado como automático, decisión, aviso o documento. Una prueba falla cuando un ajuste, una comprobación, una regla o un hook nuevos no están ni en esa lista ni en una lista de motivos por los que no requieren adopción. La lista tiene 24 entradas y unos 180 motivos. La prueba no detecta un cambio en un valor predeterminado."
+title: Nuestra prueba de la lista de actualización falló en 4 de los 5 commits que dejaron un nombre nuevo fuera de la lista
+description: "Nuestra herramienta mantiene una lista de cada cambio que una actualización puede pedir a un proyecto, y una prueba falla cuando falta en ella un ajuste, una comprobación, una regla o un hook nuevos. Al reproducir unos 490 commits, la prueba falló en 4 de los 5 que dejaron fuera un nombre; el quinto usó un archivo de nombres anteriores. La prueba no detecta un cambio en un valor predeterminado."
 tags: [versions, upgrades, tools]
 x-okfbp-nav-title: "Qué pide una versión a los proyectos"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/list-what-a-version-brings-into-existing-projects.md
-x-okfbp-source-sha256: "33893b9333f36de3e3fedbe0cfe68bf624cda52657aa57602f2e618bfccfbdae"
+x-okfbp-source-sha256: "eec0026ed8ab9a167783964f07a6d7c7b9ef11234fcaeab7452c68e56359d76e"
 ---
 
-# Listar lo que cada versión de una herramienta pide a los proyectos existentes y hacer fallar la compilación si falta algo en la lista
+# Nuestra prueba de la lista de actualización falló en 4 de los 5 commits que dejaron un nombre nuevo fuera de la lista
 
-Quien construye una herramienta que usan muchos proyectos sabe que una versión nueva puede añadir un ajuste, una comprobación o una regla. Cada adición exige algo de los proyectos o no lo exige. Conviene guardar esa decisión en una lista, con una entrada por cambio, y dejar que una prueba rechace un cambio que no esté en la lista.
+Quien construye una herramienta que usan muchos proyectos sabe que una versión nueva puede añadir un ajuste, una comprobación o una regla. Cada adición exige algo de los proyectos o no lo exige. Conviene guardar esa decisión en una lista, con una entrada por cambio, y dejar que una prueba rechace un cambio que no esté en la lista. Al reproducir el historial de nuestra herramienta, esa prueba falló en 4 de los 5 commits que dejaron fuera un nombre nuevo, y en cada caso el commit siguiente lo corrigió en menos de 15 minutos.
 
 ## La situación
 
@@ -62,10 +62,12 @@ El registro contiene 24 entradas: 10 automatic, 2 decision y 12 notice. El tipo 
 
 ## Cómo lo sabemos
 
-Esto es `experienced`. El registro, la lista de motivos, la prueba y los avisos entregados existen, y los contamos en el repositorio de la herramienta.
+Nivel de evidencia: `measured` para la afirmación del título. Reprodujimos el historial de la herramienta desde el commit que añadió la prueba hasta hoy, unas tres semanas. Ejecutamos la prueba del registro de cada commit que tocó los ajustes, las comprobaciones, los presets, los hooks, el registro o su prueba, unos 490 commits.
 
-Probamos la propia prueba en una copia de la herramienta. Un ajuste de primer nivel, una comprobación, una regla de un preset y un hook nuevos, cada uno fuera de las dos listas, la hicieron fallar; cada uno pasó una vez incluido en una lista. Una gravedad predeterminada cambiada, un ajuste anidado a varios niveles y un tipo de documento nuevo pasaron todos sin figurar en ninguna lista.
+Pasó en todos salvo en 4. Al leer los diffs del mismo historial, unos 70 commits añadieron un nombre, y todos salvo 5 tocaron el registro en el mismo commit. La prueba falló en 4 de esos 5, y cada vez nombró el ajuste o la comprobación que faltaba. En cada caso, el commit siguiente añadió la entrada del registro, entre 4 y 14 minutos después. El quinto commit puso el nombre de la comprobación nueva en el archivo de nombres anteriores, y la prueba pasó.
 
-También leímos el historial desde que llegó la prueba, unas tres semanas. Unos 70 commits añadieron nombres. Todos salvo cinco tocaron el registro en el mismo commit. Cuatro de esos cinco añadieron su entrada en el commit siguiente, minutos después, y uno usó el archivo de nombres anteriores. Dos commits cambiaron un valor predeterminado existente, y los dos actualizaron el registro. Nada de lo que tenemos guardado muestra cuándo se puso en rojo la propia prueba, así que no podemos decir cuántas entradas que faltaban detuvo. No encontramos ningún caso en que comparar con la misma versión detectara una confusión real, y todavía no se ha registrado ninguna migración `document` ni ninguna actualización forzada por un agente. No afirmamos que esta lista haya evitado ningún fallo concreto.
+También probamos la propia prueba en una copia de la herramienta. Un ajuste de primer nivel, una comprobación, una regla de un preset y un hook nuevos, cada uno fuera de las dos listas, la hicieron fallar; cada uno pasó una vez incluido en una lista. Una gravedad predeterminada cambiada, un ajuste anidado a varios niveles y un tipo de documento nuevo pasaron todos sin figurar en ninguna lista. Dos commits del historial cambiaron un valor predeterminado existente, y los dos actualizaron el registro a mano.
 
-Esta página trata de una herramienta que se publica. Para los cambios de la propia especificación de OKF, véase [Cuatro cambios importantes enumerados en dos actualizaciones y uno sin enumerar](four-breaking-changes-in-two-upgrades.md). Para decidir si adoptar una versión nueva, véase [Adoptar una versión nueva de una herramienta solo si funciona con el propio bundle](gate-upgrades-on-your-own-bundle.md).
+Lo que sigue siendo experiencia o razonamiento es el resto de la página. El registro, la lista de motivos y los avisos entregados existen, y los contamos en el repositorio de la herramienta. Nada de lo que tenemos guardado muestra si una prueba en rojo llegó a impedir que un commit entrara en la rama principal; los cuatro fallos de arriba entraron todos y se corrigieron justo después. No tenemos ningún periodo sin la prueba con el que comparar, porque la propia lista llegó con ella. No encontramos ningún caso en que comparar con la misma versión detectara una confusión real, y todavía no se ha registrado ninguna migración `document` ni ninguna actualización forzada por un agente. No afirmamos que esta lista haya evitado ningún fallo concreto. Es una sola herramienta y un solo equipo durante unas tres semanas, así que en otros casos las cifras pueden ser distintas.
+
+Esta página trata de una herramienta que se publica. Para los cambios de la propia especificación de OKF, véase [Cambios importantes en dos actualizaciones](four-breaking-changes-in-two-upgrades.md). Para decidir si adoptar una versión nueva, véase [Actualizar según el propio bundle](gate-upgrades-on-your-own-bundle.md).

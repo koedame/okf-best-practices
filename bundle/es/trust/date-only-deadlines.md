@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Plazos solo con fecha"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/date-only-deadlines.md
-x-okfbp-source-sha256: "b6e18364a20ebb945d4ccc41498e355df33f10215cb34488d119b8c9c0a4fd7a"
+x-okfbp-source-sha256: "3c8591b129c027e274f4f72ab293169126549fb02679acdce76518c8eca47776"
 ---
 
 # Un stale_after solo con fecha es un instante distinto para cada lector, así que conviene escribir el desplazamiento horario
@@ -104,4 +104,4 @@ Nivel de evidencia: `measured`, sobre valores inventados, no sobre nuestras pág
 - **El agente como lector.** Un agente LLM, sin herramientas, respondió en 20 ejecuciones: cuatro condiciones, cinco ejecuciones cada una y ocho comprobaciones por ejecución. Fijamos las respuestas correctas y el umbral de aprobado antes de las ejecuciones. Un solo modelo y un solo prompt son una muestra pequeña.
 - **El agente como escritor.** En 10 ejecuciones más, el mismo agente escribió `stale_after` para cuatro plazos «válido hasta» en cuatro zonas. Los 40 valores fueron date-times con desplazamiento horario en el instante previsto, así que no encontramos ningún indicio de que los agentes escriban plazos solo con fecha. Sin el texto de la especificación, 12 de los 20 valores no llevaban comillas. No probamos cómo los escriben las personas.
 
-No probamos Go, Java ni Rust, otras herramientas de OKF ni los días en que cambia la hora. Cómo llegó la especificación a su regla se explica en [Cuatro cambios importantes enumerados en dos actualizaciones y uno sin enumerar](../versions/four-breaking-changes-in-two-upgrades.md).
+No probamos Go, Java ni Rust, otras herramientas de OKF ni los días en que cambia la hora. Cómo llegó la especificación a su regla se explica en [Cambios importantes en dos actualizaciones](../versions/four-breaking-changes-in-two-upgrades.md).

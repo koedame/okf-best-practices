@@ -7,7 +7,7 @@ x-okfbp-nav-title: "日付だけの期限"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/date-only-deadlines.md
-x-okfbp-source-sha256: "b6e18364a20ebb945d4ccc41498e355df33f10215cb34488d119b8c9c0a4fd7a"
+x-okfbp-source-sha256: "3c8591b129c027e274f4f72ab293169126549fb02679acdce76518c8eca47776"
 ---
 
 # 日付だけの stale_after は読み手ごとに別の時刻になるので、オフセットを書く
@@ -104,4 +104,4 @@ def check_stale_after(page):
 - **読み手としてのエージェント。** ツールを持たない 1 つの LLM エージェントが 20 回の実行に答えました。4 つの条件で 5 回ずつ、1 回の実行で 8 問です。正解と合格の線は、実行の前に決めました。1 つのモデルと 1 つのプロンプトなので、標本は小さいです。
 - **書き手としてのエージェント。** さらに 10 回の実行で、同じエージェントに、4 つのタイムゾーンの 4 つの「〜まで有効」という期限について `stale_after` を書かせました。40 個の値はすべて、意図した時刻のオフセット付きの日時でした。そのため、エージェントが日付だけの期限を書く兆しは見つかりませんでした。仕様の文面がない場合、20 個の値のうち 12 個は引用符がありませんでした。人がどう書くかは試していません。
 
-Go、Java、Rust、OKF のほかのツール、夏時間などで時計が切り替わる日は試していません。仕様がこの規則にたどり着いた経緯は、[2 回のアップグレードで、一覧に載った破壊的変更が 4 つ、載っていないものが 1 つあった](../versions/four-breaking-changes-in-two-upgrades.md)にあります。
+Go、Java、Rust、OKF のほかのツール、夏時間などで時計が切り替わる日は試していません。仕様がこの規則にたどり着いた経緯は、[2 回のアップグレードの破壊的変更](../versions/four-breaking-changes-in-two-upgrades.md)にあります。

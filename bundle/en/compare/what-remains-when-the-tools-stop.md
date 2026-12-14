@@ -1,20 +1,20 @@
 ---
 type: Comparison
-title: Take the tools away and an OKF bundle still reads; structured data needs its renderer for people, not for agents
-description: Remove the checker, the generator, the viewer and git one after another, and an OKF bundle stays a folder of readable Markdown, while a wiki and a structured-data source lose more at each step for a person. In a small test an LLM agent read raw YAML records as well as the bundle. The same tools keep the bundle consistent, so without them its checks stop and its pages go stale unnoticed.
+title: "Take the renderer away: in one test an LLM agent answered 60 of 60 questions from raw YAML records and 60 of 60 from an OKF bundle"
+description: "In a test on one made-up specification of 360 requirements, an LLM agent with no renderer answered 60 of 60 questions from raw YAML records, the same as from an OKF bundle, with about 1.3 times the tool calls. Remove the checker, the generator, the viewer and git, and a bundle stays readable Markdown; that a person needs the renderer is argued, not counted. Without the tools, checks stop and pages go stale unnoticed."
 tags: [tooling, durability, structured-data, wiki, comparison]
 x-okfbp-nav-title: "When the tools stop"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Take the tools away and an OKF bundle still reads; structured data needs its renderer for people, not for agents
+# Take the renderer away: in one test an LLM agent answered 60 of 60 questions from raw YAML records and 60 of 60 from an OKF bundle
 
 Every documentation method depends on tools: a checker, a generator, a viewer, a place to host the files. Tools get abandoned, break after an upgrade or lose their maintainer. For notes that last a year this hardly matters. For the evidence behind a paper, or the specification of a system that will run for ten years, it is a reason to choose.
 
 This page removes the tools one at a time and asks what is left of three ways to keep documents: an OKF bundle, structured data alone, and a wiki. It also says what disappears with the tools, because the same tools are what keep a bundle consistent.
 
-**This page is `reasoned`.** We have not run documents as structured data alone, and we have not exported a wiki from every product. The argument comes from what the [OKF specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) defines and from how our own bundles are built. One small test with an agent reader, and one check on this guide's own files, are near the end. The test changed the title: without a renderer, structured data was no harder for an agent to read.
+The title is the part we counted. An LLM agent read a specification of 360 requirements as raw YAML records, with no renderer, and as an OKF bundle. It answered every question correctly from both, and it needed about 1.3 times the tool calls on the YAML. The rest of this page, what a person can still do as each tool goes, is an argument from what the [OKF specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) defines and from how our own bundles are built. We have not run documents as structured data alone, and we have not exported a wiki from every product.
 
 ## The three ways, as we use the words
 
@@ -51,7 +51,7 @@ The tools make a durable format keep its shape. They do not make the shape durab
 
 The user nuits_jp argued on December 9, 2026 in [a post](https://x.com/nuits_jp/status/2130393630112448764) that people writing specifications for business systems should stop writing them in Markdown. As we read it, the point is that a Markdown specification can only be verified by a model that reads it, which is not deterministic. The remedy is to store the document as structured data, so that more of the checking can be done by deterministic processing, and to render the data for each use.
 
-That is a real advantage, and an OKF bundle gives up part of it. A check on structured data can say that every requirement has at least one test, that a field holds one of four allowed values, or that a reference points to a record that exists. In prose, a checker can only see the frontmatter, the links and the index. It cannot see what a paragraph claims. See [what the Markdown body alone could not do](../limits/what-markdown-alone-cannot-do.md). A second advantage is that one source can produce many views, such as a summary for managers and a table for testers.
+That is a real advantage, and an OKF bundle gives up part of it. A check on structured data can say that every requirement has at least one test, that a field holds one of four allowed values, or that a reference points to a record that exists. In prose, a checker can only see the frontmatter, the links and the index. It cannot see what a paragraph claims. See [what Markdown alone cannot do](../limits/what-markdown-alone-cannot-do.md). A second advantage is that one source can produce many views, such as a summary for managers and a table for testers.
 
 The usual reply to the durability problem is to store the rendered output, a PDF or an HTML page, next to the data. It helps, and it has limits:
 
@@ -66,16 +66,22 @@ The two are not exclusive. A bundle can sit beside a data store, and a data stor
 
 ## What we measured: an agent reading without a renderer
 
-We wrote one small specification, for a fictional tool-lending booking system: 8 requirements, 10 tests and 4 decisions, with references between them. A script wrote it in two forms from the same content. One was an OKF bundle with a page per item and links between pages. The other was three YAML files of records with ID references, and no renderer and no rendered output.
+We wrote one specification for a fictional library lending system: requirements, tests and decisions, with references between them, decisions that replace earlier ones, and failing test results. A script wrote it in three forms from the same content. One was an OKF bundle with a page per item, an `index.md` in each directory and links between pages. One was three YAML files of records with ID references, and no renderer and no rendered output. The third, a wiki behind an API, is reported on [OKF and a wiki](okf-and-a-wiki.md).
 
-An LLM agent answered 9 questions about it, four runs on each form, with a file reader and `grep` only. The questions included a lookup, the tests for a requirement, requirements with no test, which decision replaced another, failing tests, a two-step question (failing tests for requirements that a decision affects) and one topic the specification does not cover. A script scored each answer as an exact set of IDs.
+The first version, 40 requirements, was too easy: in trial runs the agent read all the YAML at once and answered everything. So we added eight unrelated areas that no question touches, for 360 requirements, about 470 tests and about 80 decisions. As YAML that is about 22,000 words, too much to show in one read.
 
-| Form | Correct answers | Tool calls per run |
-|---|---|---|
-| OKF bundle | 36 of 36 | 4.0 |
-| YAML records | 36 of 36 | 4.0 |
+An LLM agent answered 12 questions, five runs on each form. The questions included a lookup, the tests for a requirement, requirements in force with no test, failing tests linked to decisions still in force, tests that still verify a withdrawn requirement, and one topic the specification does not cover. Most answers were sets of 8 to 34 IDs. A script scored each answer as an exact set.
 
-Both forms scored the same, at the same cost. For an agent, the renderer was not needed to read the records, follow their references or find what was missing. Before the runs we wrote down that an equal score would mean the claim does not hold for agents, so this page now limits that half of the title to people. We did not test human readers, and the specification was small, about 550 words as YAML. With thousands of records or deeper chains of references the result may differ. For long Markdown bodies stored as one field of JSON or YAML, see [a Markdown body in JSON or YAML](markdown-body-in-json-or-yaml.md).
+| Form | Correct answers | Tool calls per run | Tokens per run |
+|---|---|---|---|
+| OKF bundle | 60 of 60 | 6.4 | about 80,000 |
+| YAML records, no renderer | 60 of 60 | 8.2 | about 73,000 |
+
+Before the runs we wrote down that the claim "not for agents" fails if the YAML scored 6 or more answers lower than the bundle, or needed 1.5 times the tool calls. Neither happened: the scores were equal and the ratio was about 1.3. Earlier, with 8 requirements and 9 questions, both forms had also scored 36 of 36.
+
+How the agent read matters. We asked it to use only file listing, reading and search. In 14 of 15 runs across all three forms it wrote a short script that loaded the files and computed the answer. The one run on the YAML that did not also scored 12 of 12. So "an agent reads raw records" here means an agent that can parse them, not one that reads them line by line.
+
+We did not test human readers. The specification was made up, and one model answered. For long Markdown bodies stored as one field of JSON or YAML, see [a Markdown body in JSON or YAML](markdown-body-in-json-or-yaml.md).
 
 ## When to pick which
 
@@ -86,7 +92,7 @@ Both forms scored the same, at the same cost. For an agent, the renderer was not
 
 ## How we know
 
-Reasoned. The comparison follows from what the specification defines (a bundle is a directory of Markdown; consumers must accept broken links) and from how our own bundles are built. We have not stored documents as structured data alone, so what we say about it for people is an argument, and so is the claim about the rendered-output reply. For agents we ran one test, described above: one small specification written by us, one model, four runs per form, scored by script. It showed no difference, which is why the title no longer says that structured data needs its renderer for every reader. The post is cited as a position, summarized in our words.
+Measured, for the claim in the title. One made-up specification of 360 requirements, one model as the reader, five runs on each form, 12 questions scored by script, with the failure line written before the runs. The table of what remains for a person, what disappears with the tools, and the advice on when to pick which are reasoned. They follow from what the specification defines (a bundle is a directory of Markdown; consumers must accept broken links) and from how our own bundles are built. We have not stored documents as structured data alone, so what we say about it for people is an argument, and so is the claim about the rendered-output reply. The post is cited as a position, summarized in our words.
 
 One small check supports the first row. In this guide's own English bundle, with only `grep` and a pager, no tool of ours is needed to list the comparison pages:
 

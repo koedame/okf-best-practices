@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Agent skill para una especificación viva"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/a-skill-for-a-moving-spec.md
-x-okfbp-source-sha256: "944be87e6672aa63f3087ef3a2a07479a831d69e94e21d32edf2e21dde2991b2"
+x-okfbp-source-sha256: "4cf8c79234bd323ca4297ded979d1df895ece9cfe12efcb4fe32f17ac591173c"
 ---
 
 # Una agent skill para una especificación que cambia mantiene separado el texto de cada versión
@@ -16,7 +16,7 @@ Si las instrucciones de OKF se empaquetan para un agente como una agent skill (u
 
 ## Por qué importa la versión
 
-La especificación no ha llegado a la 1.0. Antes de la 1.0, una versión menor puede contener cambios importantes, y cada uno debe constar en la sección de cambios (OKF v0.3 §12). Entre la v0.1 y la v0.3 hubo cuatro (véase [Cuatro cambios importantes enumerados en dos actualizaciones y uno sin enumerar](../versions/four-breaking-changes-in-two-upgrades.md)).
+La especificación no ha llegado a la 1.0. Antes de la 1.0, una versión menor puede contener cambios importantes, y cada uno debe constar en la sección de cambios (OKF v0.3 §12). Entre la v0.1 y la v0.3 hubo cuatro (véase [Cambios importantes en dos actualizaciones](../versions/four-breaking-changes-in-two-upgrades.md)).
 
 Un bundle puede declarar su versión con `okf_version` en el `index.md` de su raíz (OKF v0.3 §8.1, §12), y los consumidores deben leer los bundles de versión desconocida en la medida de lo posible en lugar de rechazarlos (OKF v0.3 §12). Por eso un agente puede encontrarse con un bundle de la v0.2 y uno de la v0.3 en la misma semana. El mismo campo de ruta significa cosas distintas en cada uno: en la v0.3, una ruta sin `/` inicial se resuelve desde el directorio del propio archivo (OKF v0.3 §13.1). Un agente que mezcle las reglas de ambas versiones leerá mal una de ellas.
 

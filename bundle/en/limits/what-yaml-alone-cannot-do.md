@@ -94,4 +94,4 @@ continues here"         # quoted string continuing at the left edge
 
 ## What these have in common
 
-Frontmatter states facts. It does not compute, compare, or make another tool understand your keys. When a fact must be checked, add a checker. When a fact must be seen by tools that do not know your keys, put it where the specification puts structure: in body links and named path fields. The companion page is [what the Markdown body alone could not do](what-markdown-alone-cannot-do.md).
+Frontmatter states facts. It does not compute, compare, or make another tool understand your keys. When a fact must be checked, add a checker. When a fact must be seen by tools that do not know your keys, put it where the specification puts structure: in body links and named path fields. The companion page is [what Markdown alone cannot do](what-markdown-alone-cannot-do.md).

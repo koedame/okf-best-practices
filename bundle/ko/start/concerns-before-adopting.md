@@ -7,7 +7,7 @@ x-okfbp-nav-title: "도입 전 걱정"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/concerns-before-adopting.md
-x-okfbp-source-sha256: "9d32700a39fc1d50da779c51637b1b157093b609eb02a69f3dd2ecb5d2b03454"
+x-okfbp-source-sha256: "6d912b5ae7e594826bf048b3f38d60093cba90751324a6a1c71ae5d5cee2c867"
 ---
 
 # 1.0 이전 OKF의 호환성이 손상되는 변경은 키 세 개만 가진 페이지 약 740개 중 어디에도 닿지 않았고, 섞인 번들은 유효했으며, 떠나는 시뮬레이션에서 링크의 99.8%가 남았습니다
@@ -18,7 +18,7 @@ OKF 도입을 앞둔 팀은 대개 같은 질문 다섯 가지를 던집니다. 
 
 | 걱정 | 짧은 답 | 더 읽을거리 |
 |---|---|---|
-| 버전이 1.0이 아니라 0.3입니다 | 우리는 파일 약 3,000개를 이 버전으로 관리합니다. 업그레이드 때 깨진 것은 있었지만, 호환성이 손상되는 변경 중 키 세 개만 가진 페이지에 닿은 것은 없었습니다 | [업그레이드 두 번에 나열된 호환성이 손상되는 변경 네 건과 나열되지 않은 한 건](../versions/four-breaking-changes-in-two-upgrades.md) |
+| 버전이 1.0이 아니라 0.3입니다 | 우리는 파일 약 3,000개를 이 버전으로 관리합니다. 업그레이드 때 깨진 것은 있었지만, 호환성이 손상되는 변경 중 키 세 개만 가진 페이지에 닿은 것은 없었습니다 | [업그레이드 두 번의 호환성 손상 변경](../versions/four-breaking-changes-in-two-upgrades.md) |
 | 작게 시작할 수 있나요? | 네. 디렉터리 하나로, 페이지를 얼마만큼 옮겼든 적합한 상태를 유지합니다 | [마이그레이션한 페이지와 하지 않은 페이지는 한 번들에 둘 수 있습니다](../adopt/mixed-bundles-are-valid.md) |
 | 그만두면 어떻게 되나요? | 파일은 Markdown 그대로 남습니다. OKF가 더한 것은 페이지당 3~5줄이고, 짧은 함수 하나로 지울 수 있습니다. 떠나는 상황을 시뮬레이션했을 때 링크의 99.8%가 그대로 작동했습니다 | [frontmatter는 페이지를 일반 텍스트로 읽는 도구를 깨뜨립니다](../adopt/frontmatter-breaks-exports.md) |
 | 제품이 필요한가요? | 아니요. 명세는 Apache-2.0으로 공개된 텍스트이고, 검사는 직접 쓰면 됩니다. 다만 직접 만든 확장 키는 직접 만든 도구에 묶일 수 있습니다 | [형식은 문서에 적은 규칙만이 아니라 검사로도 강제하기](../checks/enforce-with-checks-not-prose.md) |

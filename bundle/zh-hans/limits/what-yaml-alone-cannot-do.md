@@ -6,7 +6,7 @@ tags: [frontmatter, yaml, limits, tooling]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/what-yaml-alone-cannot-do.md
-x-okfbp-source-sha256: "eada9d7300aaf44a15160b6d1bdfe8775b376822c9e19487b71678746bc626e8"
+x-okfbp-source-sha256: "0efe2e007902becdcf28ca8a7202bc465cc583dec9b98afc35bc3f46b6c9e5b6"
 ---
 
 # 仅靠 frontmatter 做不到的事
@@ -96,4 +96,4 @@ continues here"         # quoted string continuing at the left edge
 
 ## 它们的共同点
 
-frontmatter 只负责陈述事实，不会计算，不会比较，也没法让别的工具看懂你的键。某个事实需要检查，就加一个检查工具；需要让不认识你那些键的工具看到，就把它放在规范承载结构的地方，也就是正文里的链接和规范点名的路径字段。姊妹篇是[仅靠 Markdown 正文做不到的事](what-markdown-alone-cannot-do.md)。
+frontmatter 只负责陈述事实，不会计算，不会比较，也没法让别的工具看懂你的键。某个事实需要检查，就加一个检查工具；需要让不认识你那些键的工具看到，就把它放在规范承载结构的地方，也就是正文里的链接和规范点名的路径字段。姊妹篇是[仅靠 Markdown 做不到的事](what-markdown-alone-cannot-do.md)。

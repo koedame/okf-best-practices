@@ -7,7 +7,7 @@ x-okfbp-nav-title: "必须有人读检查结果"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/someone-must-read-the-result.md
-x-okfbp-source-sha256: "851550b51ecc1119b57e9525ceb7345732d817d965d1bc6e7222da2e2e3a9d23"
+x-okfbp-source-sha256: "d716f4b937ae09cfda443278b183b68d71792903781e486954c275c492fd97b6"
 ---
 
 # 检查工具报出的错误，没人读就什么也保护不了
@@ -29,7 +29,7 @@ x-okfbp-source-sha256: "851550b51ecc1119b57e9525ceb7345732d817d965d1bc6e7222da2e
 |---|---|---|
 | 把发现转成议题的任务 | 严重级别为“警告”的发现 | 错误从不提交 ([自动转成议题的警告](../people/warnings-as-tickets.md)) |
 | 测试套件 | 主 bundle 中的检查工具错误；其他 bundle 只看重建 index 是否会改动文件 | 从来没有测试对项目 bundle 运行 lint |
-| 工具升级的关口 | 新版本在主 bundle 上报告、而已安装版本没有报告的错误 | 只看主 bundle，而且只看新错误 ([工具新版本在你的 bundle 上通过检查后再采用](../versions/gate-upgrades-on-your-own-bundle.md)) |
+| 工具升级的关口 | 新版本在主 bundle 上报告、而已安装版本没有报告的错误 | 只看主 bundle，而且只看新错误 ([用自己的 bundle 把关升级](../versions/gate-upgrades-on-your-own-bundle.md)) |
 
 每个选择在当初做的时候都合理。议题任务跳过错误，是因为在主 bundle 里，测试已经能抓住错误。关口忽略旧错误，是为了不让一个旧错误拦住每一个版本。合在一起，项目 bundle 的错误就完全没有人读了。
 

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "採用前の懸念"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/concerns-before-adopting.md
-x-okfbp-source-sha256: "9d32700a39fc1d50da779c51637b1b157093b609eb02a69f3dd2ecb5d2b03454"
+x-okfbp-source-sha256: "6d912b5ae7e594826bf048b3f38d60093cba90751324a6a1c71ae5d5cee2c867"
 ---
 
 # OKF の 1.0 より前の破壊的変更は 3 つのキーだけの約 740 ページのどれにも及ばず、移行の途中のバンドルは検証を通り、離れる場合の模擬ではリンクの 99.8% が保たれた
@@ -18,7 +18,7 @@ OKF を導入する前に、チームが尋ねることはたいてい同じ 5 �
 
 | 不安 | 短い答え | 詳しくは |
 |---|---|---|
-| バージョンが 1.0 ではなく 0.3 | 約 3,000 ファイルを OKF で管理しています。アップグレードで壊れたものはありましたが、3 つのキーだけのページには、どの破壊的変更も及びませんでした | [2 回のアップグレードで、一覧に載った破壊的変更が 4 つ、載っていないものが 1 つあった](../versions/four-breaking-changes-in-two-upgrades.md) |
+| バージョンが 1.0 ではなく 0.3 | 約 3,000 ファイルを OKF で管理しています。アップグレードで壊れたものはありましたが、3 つのキーだけのページには、どの破壊的変更も及びませんでした | [2 回のアップグレードの破壊的変更](../versions/four-breaking-changes-in-two-upgrades.md) |
 | 小さく始められるか | 始められます。ディレクトリ 1 つで、移したページがどれだけの割合でも適合します | [移行済みのページと未移行のページは同じバンドルに置ける](../adopt/mixed-bundles-are-valid.md) |
 | やめたらどうなるか | ファイルは Markdown のまま残ります。OKF が足したのはページあたり 3〜5 行で、短い関数で取り除けます。離れる場合を模擬すると、リンクの 99.8% がそのまま働きました | [frontmatter がエクスポートを壊す](../adopt/frontmatter-breaks-exports.md) |
 | 製品が必要か | 必要ありません。仕様は Apache-2.0 で公開された文書で、チェックは自分で書きます。自分で作った拡張キーが、自分のツールへの縛りになることはあります | [形式は、文章のルールだけでなくチェックでも守らせる](../checks/enforce-with-checks-not-prose.md) |

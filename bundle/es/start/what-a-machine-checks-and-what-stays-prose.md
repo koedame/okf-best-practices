@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Lo comprobable y lo que queda en prosa"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-a-machine-checks-and-what-stays-prose.md
-x-okfbp-source-sha256: "30c87f3fcb7ad478719d867681bb0fbc6ba4f35c2bbbd3e00ec791e5626dc8cf"
+x-okfbp-source-sha256: "0d96f1a61195622d4cde0b18e28cd4351a65d5b58653c7cdb29a311322d6e06e"
 ---
 
 # En un bundle de prueba, un checker encontró los 10 defectos estructurales introducidos y ningún defecto de contenido; un agente LLM encontró la mayoría de los de contenido, pero se le escaparon las páginas no listadas
@@ -37,7 +37,7 @@ Cada una de estas cuestiones tiene una única respuesta correcta, así que se la
 - **Si todas las páginas figuran en una lista.** Un checker rechaza una página a la que no llega ningún índice e imprime la línea que hay que añadir. Véase [Comprobar que cada concepto sea accesible desde un índice e imprimir la línea que falta](../index-and-log/every-concept-reachable-from-an-index.md).
 - **Si los enlaces se resuelven.** Las rutas se resuelven con reglas fijas (OKF v0.3 §6), de modo que un enlace roto es un hallazgo, no una cuestión de opinión.
 - **Si un archivo fuente sigue coincidiendo con lo que registró una página.** Compara una huella digital; no lo hace la página. Véase [Dos mecanismos de huella digital acabaron haciendo el mismo trabajo](../staleness/one-fingerprint-mechanism.md).
-- **Si una tabla marcada tiene todas las celdas rellenas.** El Markdown no puede decirlo. Un comentario marcador y un linter sí. Véase [Lo que el cuerpo en Markdown no pudo hacer por sí solo](../limits/what-markdown-alone-cannot-do.md).
+- **Si una tabla marcada tiene todas las celdas rellenas.** El Markdown no puede decirlo. Un comentario marcador y un linter sí. Véase [Límites del cuerpo en Markdown](../limits/what-markdown-alone-cannot-do.md).
 
 La regla sobre qué bloquear sigue la misma línea: bloquear cuando la comprobación es correcta y la corrección es mecánica, y solo mostrar el problema cuando la comprobación puede ser errónea o la corrección requiere una decisión. Véase [Usar las herramientas para mostrar los problemas antes de usarlas para bloquear el trabajo](../people/visibility-over-enforcement.md).
 

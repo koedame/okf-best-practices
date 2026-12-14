@@ -1,16 +1,16 @@
 ---
 type: Practice
-title: "Aplicar una regla nueva a las páginas nuevas, no a todas las que ya existen"
-description: "Cuando exigimos una sección «lo que no verificamos» en los registros de decisión, el checker la hizo cumplir solo en los registros que tienen la sección y dejó en paz a los más antiguos. Una regla nueva que hace fallar todas las páginas existentes convierte una decisión en un proyecto de limpieza, o en una regla que nadie activa."
+title: "Una sección obligatoria nueva habría hecho fallar todos los registros anteriores, unos 210; limitada a los nuevos, 3 de los 8 primeros quedaron sin comprobar"
+description: "Cuando exigimos una sección «lo que no verificamos» en los registros de decisión, ninguno de los unos 210 registros existentes la tenía. Solo comprobamos los registros que tienen la sección; en la primera semana, 3 de 8 registros nuevos la omitieron. Que una regla retroactiva acabe desactivada es un razonamiento."
 tags: [checks, rules, migration]
 x-okfbp-nav-title: "Reglas nuevas solo a páginas nuevas"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/dont-apply-new-rules-retroactively.md
-x-okfbp-source-sha256: "c304aa0422667767f7bf924ec8a1c8296e6ffb03c019e9c25cd5c54626f75bea"
+x-okfbp-source-sha256: "41cc0630d3c53e290b6da031e94a1c2d9f70c9bd82d0e74686d440dfd48478bf"
 ---
 
-# Aplicar una regla nueva a las páginas nuevas, no a todas las que ya existen
+# Una sección obligatoria nueva habría hecho fallar todos los registros anteriores, unos 210; limitada a los nuevos, 3 de los 8 primeros quedaron sin comprobar
 
 Al añadir una regla al checker, conviene acotarla para que valga de ahora en adelante. Las páginas escritas antes de que existiera la regla no deberían empezar a fallar por su causa. Si no, la primera ejecución de la regla nueva pone todo el bundle en rojo, y hay que reescribir la historia de una sola vez o desactivar la regla.
 
@@ -73,6 +73,8 @@ Conviene aplicar una regla con efecto retroactivo cuando las páginas antiguas s
 
 ## Cómo lo sabemos
 
-Es una decisión de diseño, razonada a partir de lo que habría exigido una regla retroactiva. No probamos la versión retroactiva ni medimos el resultado.
+Nivel de evidencia: `measured` para la afirmación del título, a partir del historial de commits. Cuando entró la regla había unos 210 registros de decisión y ninguno tenía la sección, así que una regla retroactiva los habría hecho fallar todos en su primera ejecución. Una semana después había unos 220 registros. De ellos, 6 tenían la sección (5 de los 8 nuevos y 1 registro anterior), y todos pasaron la comprobación. Los otros 3 de los 8 registros escritos después de la regla no tenían la sección, así que nunca se comprobaron.
 
-Lo que sigue lo medimos en el historial de commits. Cuando entró la regla había unos 210 registros de decisión y ninguno tenía la sección, así que una regla retroactiva los habría hecho fallar todos en su primera ejecución. Una semana después había unos 220 registros; 6 tenían la sección (5 de los 8 nuevos y 1 registro anterior), todos pasaron la comprobación, y 3 de los 8 registros escritos después de la regla no tenían la sección, así que nunca se comprobaron. También contamos, en unos 25 bundles de proyecto que usan la misma herramienta de trazabilidad, cada cambio que desactivó un hallazgo o lo rebajó a informativo. Hubo 8 en unas tres semanas. En 3 de ellos, el motivo era una comprobación nueva que hacía fallar contenido escrito antes que ella. Dos de esos tres eran la misma comprobación nueva, desactivada por dos bundles con un día de diferencia. Ese recuento es demasiado pequeño para descartar el azar. La afirmación central, que una regla que hace fallar todas las páginas antiguas se convierte en un proyecto de limpieza o acaba desactivada, sigue siendo razonada. La sección en sí, y por qué merece la pena, se explican en [Escribir lo que no se verificó](../people/write-down-what-you-did-not-verify.md). El mismo enfoque ante el contenido antiguo durante la adopción está en [Los bundles mixtos son válidos](../adopt/mixed-bundles-are-valid.md).
+También contamos, en unos 25 bundles de proyecto que usan la misma herramienta de trazabilidad, cada cambio que desactivó un hallazgo o lo rebajó a informativo. Hubo 8 en unas tres semanas. En 3 de ellos, el motivo era una comprobación nueva que hacía fallar contenido escrito antes que ella. Dos de esos tres eran la misma comprobación nueva, desactivada por dos bundles con un día de diferencia. Ese recuento es demasiado pequeño para descartar el azar. Un recuento mayor reproduciría cada actualización de la herramienta en todos los bundles y registraría qué pasó con cada hallazgo nuevo sobre contenido antiguo: si se desactivó, se corrigió o se dejó.
+
+El resto es un razonamiento. No probamos la versión retroactiva, así que la afirmación central, que una regla que hace fallar todas las páginas antiguas se convierte en un proyecto de limpieza o acaba desactivada, procede de lo que habría exigido una regla así. La sección en sí, y por qué merece la pena, se explican en [Escribir lo que no se verificó](../people/write-down-what-you-did-not-verify.md). El mismo enfoque ante el contenido antiguo durante la adopción está en [Los bundles mixtos son válidos](../adopt/mixed-bundles-are-valid.md).

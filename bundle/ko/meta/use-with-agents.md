@@ -5,7 +5,7 @@ description: Claude Code, Codex, Gemini CLI, GitHub Copilot, Cursor, OpenCode, W
 tags: [meta, agents, mcp, skills]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/use-with-agents.md
-x-okfbp-source-sha256: "0d9a03d3efa0949017bc88ed3e456702b3160ac56ab9df74ee4a04cbfb5e572c"
+x-okfbp-source-sha256: "a5952ba98f268b92ac6e3d7fa22b5a3ccc423e7d186d2eeb5aa3faa6ee2f1a20"
 ---
 
 # 에이전트에서 이 가이드 사용하기
@@ -172,7 +172,7 @@ MCP에서는 skills 확장을 지원하는 클라이언트가 `skills/list`로 �
 
 MCP 엔드포인트도 스킬도 여러분의 번들을 검사하지 않으며, 이 가이드에는 설치해서 쓸 검사 도구도 없습니다. 엔드포인트는 읽기만 하므로 파일이 여러분의 컴퓨터 밖으로 나가지 않습니다. 스킬에 들어 있는 것은 규칙과 시험해 볼 명령이지 프로그램이 아닙니다. 번들이 지켜야 할 것(`type` 값, 필수 키)은 프로젝트마다 다르므로, 프로젝트나 팀마다 그 번들에 맞는 작은 검사 도구를 직접 만드세요.
 
-검사 도구의 설계와 명세는 스킬의 `references/checks.md`에 있는 "Writing a checker of your own"에 적혀 있습니다. 무엇을 읽는지, 출력 한 줄의 형식, 종료 코드, 테스트를 다룹니다. 실제로 동작하는 예가 필요하면 [이 가이드의 리포지토리](https://github.com/koedame/okf-best-practices)의 `tools/`를 읽거나, 복제해서 고쳐 쓰세요. Node.js로 쓰였고 이 가이드 고유의 규칙에 묶여 있으며, 지원되는 도구가 아닙니다. [형식은 문서에 적은 규칙만이 아니라 검사로도 강제하기](../checks/enforce-with-checks-not-prose.md)도 함께 읽어 보세요.
+검사 도구의 설계와 명세는 스킬의 `references/checks.md`에 있는 "Writing a checker of your own"에 적혀 있습니다. 무엇을 읽는지, 출력 한 줄의 형식, 종료 코드, 테스트를 다룹니다. 실제로 동작하는 예가 필요하면 [이 가이드의 리포지토리](https://github.com/koedame/okf-best-practices)의 `tools/`를 읽거나, 복제해서 고쳐 쓰세요. Node.js로 쓰였고 이 가이드 고유의 규칙에 묶여 있으며, 지원되는 도구가 아닙니다. [문서만이 아닌 검사로도 강제](../checks/enforce-with-checks-not-prose.md)도 함께 읽어 보세요.
 
 ## Markdown 직접 읽기
 

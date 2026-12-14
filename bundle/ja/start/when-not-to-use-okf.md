@@ -7,7 +7,7 @@ x-okfbp-nav-title: "OKF が要らない場合"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/when-not-to-use-okf.md
-x-okfbp-source-sha256: "f8e58dfee3c4818833b5fc0b70d9d3a279930a89ee1aa621e9c4fffc6bf42280"
+x-okfbp-source-sha256: "d3ace9450b88da1d5a397e12939838dc9482f26477148d9ef154a2867b5de72b"
 ---
 
 # 24 問を引くテストで、title と description のインデックスは 12 ページ前後で 24 問すべてを見つけ、短い名前の一覧は約 21 問で、差は 48 ページでも 156 ページでも広がらなかった
@@ -53,7 +53,7 @@ OKF を使うと、ドキュメントは type とインデックスを備えた�
 - **エージェントが毎回読み込むテキスト**。そこに置いたインデックスは、呼び出しのたびにコンテキストを消費します。[常時読み込まれるコンテキストの中のインデックス](../index-and-log/indexes-in-always-loaded-context.md)を参照してください。
 - **問題が陳腐化したページにある**。仕様には `stale_after` があり、内容を再確認すべき絶対時刻を表します（OKF v0.3 §5.5）。しかし、仕様のキーに内容のハッシュを持つものはありません。自分たちは、陳腐化を OKF ではなく git の履歴から検出しました。[陳腐化は履歴から検出できる](../staleness/staleness-from-history.md)と[適合率が低いなら止めない](../staleness/low-precision-means-no-blocking.md)を参照してください。
 - **型つきの関係が要る**。リンクは型を持たず（OKF v0.3 §2）、型つきの関係は検討され、先送りされました（OKF v0.3 §12.2）。ドキュメントが「〜から派生する」「〜を検証する」といった関係を必要とするなら、拡張キーで自分で作ることになります。[YAML だけではできないこと](../limits/what-yaml-alone-cannot-do.md)を参照してください。
-- **形式の変更を吸収できない**。1.0 より前は、マイナーバージョンに破壊的変更が含まれることがあり（OKF v0.3 §12）、1.0 がいつ出るかは仕様に書かれていません。[2 回のアップグレードで、一覧に載った破壊的変更が 4 つ、載っていないものが 1 つあった](../versions/four-breaking-changes-in-two-upgrades.md)を参照してください。
+- **形式の変更を吸収できない**。1.0 より前は、マイナーバージョンに破壊的変更が含まれることがあり（OKF v0.3 §12）、1.0 がいつ出るかは仕様に書かれていません。[2 回のアップグレードの破壊的変更](../versions/four-breaking-changes-in-two-upgrades.md)を参照してください。
 
 ## OKF の一部だけを使ってもよい
 

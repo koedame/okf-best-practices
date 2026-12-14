@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Encadenar pasos de IA multiplica errores"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/chained-ai-steps-multiply-their-errors.md
-x-okfbp-source-sha256: "8526bb696d5f8fd4809615c60f7e27f049774b5bdac4e8abb16d001ea7067843"
+x-okfbp-source-sha256: "6d6e45248b5ef19c9a5a08778663cb4790a5f104b19e8ee38a71761dd372af27"
 ---
 
 # Encadenar pasos de IA multiplica sus errores, así que conviene cerrar la salida con una comprobación que dé el mismo veredicto en cada ejecución
@@ -43,7 +43,7 @@ Por eso la tabla debe leerse como la dirección del efecto, no como un pronósti
 
 Medimos la aritmética y el efecto de las revisiones en tareas sencillas (véase más abajo). No hemos medido los pesos de la comprobación de salida, así que esa parte es un diseño que esperamos que funcione.
 
-**Cerrar la salida con una comprobación que no pueda variar.** Lo último antes de dar un cambio por terminado es un programa que da el mismo resultado, correcto o fallido, cada vez que se ejecuta con la misma entrada: una compilación, una comprobación de tipos, una prueba, el checker del bundle. No se cansa, no lee dos veces la misma petición poco clara y no da la razón porque el autor sonara seguro. [Hacer cumplir el formato con una comprobación, no solo con una regla escrita](enforce-with-checks-not-prose.md) describe dónde se ejecuta una comprobación así.
+**Cerrar la salida con una comprobación que no pueda variar.** Lo último antes de dar un cambio por terminado es un programa que da el mismo resultado, correcto o fallido, cada vez que se ejecuta con la misma entrada: una compilación, una comprobación de tipos, una prueba, el checker del bundle. No se cansa, no lee dos veces la misma petición poco clara y no da la razón porque el autor sonara seguro. Dónde se ejecuta una comprobación así se explica en [Comprobación, no solo una regla escrita](enforce-with-checks-not-prose.md).
 
 **Hacer la comprobación más pesada a medida que crece el posible daño.** Una comprobación pesada en cada cambio es lenta y cuesta más que un error pequeño. Conviene elegir el peso según lo que cuesta un error.
 

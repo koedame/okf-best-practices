@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Dependencias declaradas frente a imports"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/check-declared-dependencies-against-imports.md
-x-okfbp-source-sha256: "31618946778409a8831c8dda70597c402c66a69dae4925fb600cb7c0f246c9c3"
+x-okfbp-source-sha256: "6188fe68f22ded7f3d312401d23ef9822b29acfa0dd8f06bd83d05118afb042b"
 ---
 
 # Comprobar las direcciones de dependencia del diseño frente a los imports del código, e indicar qué lenguajes no se leyeron
@@ -56,7 +56,7 @@ Tampoco ve:
 
 - **Hay que asociar el código a componentes** y mantener al día las dependencias declaradas. Sin ese mapa, la comprobación no lee nada. Véase [Una regla sin nada que comprobar informa de cero errores, y eso no es un «correcto»](zero-subjects-is-not-a-pass.md).
 - **Un lenguaje que falta es un hueco.** Donde el código está en un lenguaje que el checker no puede leer, esta comprobación no protege nada.
-- **Es opcional.** Un bundle que no añade la sección no se comprueba, y es deliberado. Véase [Aplicar una regla nueva a las páginas nuevas, no a todas las que ya existen](dont-apply-new-rules-retroactively.md).
+- **Es opcional.** Un bundle que no añade la sección no se comprueba, y es deliberado. Véase [Reglas nuevas solo a páginas nuevas](dont-apply-new-rules-retroactively.md).
 
 ## Qué medimos
 
@@ -84,4 +84,4 @@ Con el diseño a la vista, todas las ejecuciones señalaron en un comentario que
 
 Medido sobre una copia de un solo código y una base de código pequeña inventada, con un solo modelo. Los imports introducidos son nuestros; no contamos los imports erróneos en el historial de un proyecto real. No confirmamos que la comprobación detectara alguna vez una infracción que luego una persona corrigiera. No podemos decir cuánto retrabajo evita. La excepción registrada en el bundle de la propia herramienta se añadió en el mismo cambio que la comprobación. Otros dos bundles activaron la comprobación con una sección vacía.
 
-Véase también [Hacer cumplir el formato con una comprobación, no solo con una regla escrita](enforce-with-checks-not-prose.md).
+Véase también [Comprobación, no solo una regla escrita](enforce-with-checks-not-prose.md).

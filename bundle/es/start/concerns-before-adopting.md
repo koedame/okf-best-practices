@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Dudas antes de adoptar OKF"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/concerns-before-adopting.md
-x-okfbp-source-sha256: "9d32700a39fc1d50da779c51637b1b157093b609eb02a69f3dd2ecb5d2b03454"
+x-okfbp-source-sha256: "6d912b5ae7e594826bf048b3f38d60093cba90751324a6a1c71ae5d5cee2c867"
 ---
 
 # Los cambios importantes de OKF antes de la 1.0 no afectaron a ninguna de unas 740 páginas de tres claves, los bundles mixtos se validaron y un abandono simulado mantuvo el 99,8 % de los enlaces
@@ -18,7 +18,7 @@ Nivel de evidencia: `measured` para el título: cada una de sus tres partes es u
 
 | Duda | Respuesta breve | Para saber más |
 |---|---|---|
-| La versión 0.3 no es la 1.0 | Tenemos unos 3000 archivos en ella. Las actualizaciones sí rompieron cosas; ninguno de los cambios importantes llegó a una página con solo tres claves | [Cuatro cambios importantes enumerados en dos actualizaciones y uno sin enumerar](../versions/four-breaking-changes-in-two-upgrades.md) |
+| La versión 0.3 no es la 1.0 | Tenemos unos 3000 archivos en ella. Las actualizaciones sí rompieron cosas; ninguno de los cambios importantes llegó a una página con solo tres claves | [Cambios importantes en dos actualizaciones](../versions/four-breaking-changes-in-two-upgrades.md) |
 | ¿Se puede empezar con poco? | Sí. Un directorio, con la proporción de páginas convertidas que sea, y sigue siendo conforme | [Los bundles mixtos son válidos](../adopt/mixed-bundles-are-valid.md) |
 | ¿Y si lo dejamos? | Los archivos siguen siendo Markdown. OKF añadió de 3 a 5 líneas por página, y una función corta las quita. En un abandono simulado, el 99,8 % de los enlaces siguió funcionando | [El frontmatter rompe las exportaciones](../adopt/frontmatter-breaks-exports.md) |
 | ¿Hace falta un producto? | No. La especificación es un texto público con licencia Apache-2.0, y las comprobaciones las escribe cada equipo. Las claves de extensión propias sí pueden atar a la herramienta propia | [Hacer cumplir con una comprobación, no solo con prosa](../checks/enforce-with-checks-not-prose.md) |

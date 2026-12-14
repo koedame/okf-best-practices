@@ -7,7 +7,7 @@ x-okfbp-nav-title: "명세가 맡기는 것"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-the-spec-leaves-to-you.md
-x-okfbp-source-sha256: "7ae82d8371cf5226ffd3dfe4e765623963091fa768eb7a19b7001f862aaf09b4"
+x-okfbp-source-sha256: "92cb3bf40e8beb937120fe67fe89fb915d46b281dcd6f6e4fcc6023f697a19a6"
 ---
 
 # 적합성의 조건은 두 가지이고, 관례는 직접 더해야 합니다
@@ -81,7 +81,7 @@ x-okfbp-source-sha256: "7ae82d8371cf5226ffd3dfe4e765623963091fa768eb7a19b7001f86
 
 ## 관례를 더하는 데 드는 비용
 
-관례를 하나 더하면 그만큼 검사도 하나 있어야 하고, 검사가 없으면 페이지가 늘어나는 사이에 관례가 무너집니다. 그러니 관례의 수는 적게 유지하세요. 1.0 이전에는 마이너 버전에서 호환성이 손상되는 변경이 있을 수 있으므로(OKF v0.3 §12), 관례는 `type`, `title`, `description`처럼 계속 바뀌지 않은 키 위에 세우는 편이 새로 생긴 필드 위에 세우는 것보다 유지 비용이 적게 듭니다. 버전 변경 기록은 [업그레이드 두 번에 나열된 호환성이 손상되는 변경 네 건과 나열되지 않은 한 건](../versions/four-breaking-changes-in-two-upgrades.md)에 있습니다.
+관례를 하나 더하면 그만큼 검사도 하나 있어야 하고, 검사가 없으면 페이지가 늘어나는 사이에 관례가 무너집니다. 그러니 관례의 수는 적게 유지하세요. 1.0 이전에는 마이너 버전에서 호환성이 손상되는 변경이 있을 수 있으므로(OKF v0.3 §12), 관례는 `type`, `title`, `description`처럼 계속 바뀌지 않은 키 위에 세우는 편이 새로 생긴 필드 위에 세우는 것보다 유지 비용이 적게 듭니다. 버전 변경 기록은 [업그레이드 두 번의 호환성 손상 변경](../versions/four-breaking-changes-in-two-upgrades.md)에 있습니다.
 
 관례가 필요 없다면 OKF 자체가 필요 없을 수도 있습니다. [OKF를 쓰지 않아도 되는 경우](when-not-to-use-okf.md)를 참고하세요.
 

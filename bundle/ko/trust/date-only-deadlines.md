@@ -7,7 +7,7 @@ x-okfbp-nav-title: "날짜만 쓴 기한"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/date-only-deadlines.md
-x-okfbp-source-sha256: "b6e18364a20ebb945d4ccc41498e355df33f10215cb34488d119b8c9c0a4fd7a"
+x-okfbp-source-sha256: "3c8591b129c027e274f4f72ab293169126549fb02679acdce76518c8eca47776"
 ---
 
 # 날짜만 쓴 stale_after는 읽는 쪽마다 다른 시각이 되므로 오프셋을 쓰세요
@@ -104,4 +104,4 @@ def check_stale_after(page):
 - **읽는 쪽인 에이전트**: 도구가 없는 LLM 에이전트 하나가 20번 실행에 답했습니다. 조건 네 개, 조건마다 5번, 실행마다 판정 8개입니다. 정답과 통과 기준은 실행 전에 정해 두었습니다. 모델 하나와 프롬프트 하나는 작은 표본입니다.
 - **쓰는 쪽인 에이전트**: 10번을 더 실행해, 같은 에이전트에게 시간대 네 곳의 "~까지 유효" 기한 네 개에 대해 `stale_after`를 쓰게 했습니다. 값 40개는 모두 의도한 시각에 오프셋이 있는 date-time이었으므로, 에이전트가 날짜만 쓴 기한을 쓴다는 징후는 찾지 못했습니다. 명세 본문이 없을 때는 값 20개 중 12개에 따옴표가 없었습니다. 사람이 어떻게 쓰는지는 테스트하지 않았습니다.
 
-Go, Java, Rust, 다른 OKF 도구, 서머타임으로 시계가 바뀌는 날은 테스트하지 않았습니다. 명세가 이 규칙에 이른 과정은 [업그레이드 두 번에 나열된 호환성이 손상되는 변경 네 건과 나열되지 않은 한 건](../versions/four-breaking-changes-in-two-upgrades.md)에 있습니다.
+Go, Java, Rust, 다른 OKF 도구, 서머타임으로 시계가 바뀌는 날은 테스트하지 않았습니다. 명세가 이 규칙에 이른 과정은 [업그레이드 두 번의 호환성 손상 변경](../versions/four-breaking-changes-in-two-upgrades.md)에 있습니다.

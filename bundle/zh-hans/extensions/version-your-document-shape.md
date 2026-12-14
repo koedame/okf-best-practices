@@ -6,7 +6,7 @@ tags: [extensions, versions, tools, migration]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/version-your-document-shape.md
-x-okfbp-source-sha256: "b87bc3782f984402cc3cb522b01c26c26ed099b354a8dee04f2283ed1d04d502"
+x-okfbp-source-sha256: "845c7394fce22f68bbb60a112c9a8ffc05751fab69e38275d4267d981dacbc3d"
 ---
 
 # 给每份文档记录它所遵循的结构版本
@@ -59,7 +59,7 @@ run `acme-trace upgrade` to migrate them
 
 如果你的工具从不改变所写内容的结构，或者文档总是从头重新生成，或者只有一个分支会写这些文档，就不必给每份文档加版本，bundle 级的设置就够了。
 
-上一层也有同样的问题。规范本身还没到 1.0，次版本可能包含不兼容变更 (OKF v0.3 §12)。请在 bundle 根目录声明 `okf_version`，让消费者知道你的页面遵循哪一版规则 ([两次升级里列出的四处不兼容变更，以及一处未列出的](../versions/four-breaking-changes-in-two-upgrades.md))。
+上一层也有同样的问题。规范本身还没到 1.0，次版本可能包含不兼容变更 (OKF v0.3 §12)。请在 bundle 根目录声明 `okf_version`，让消费者知道你的页面遵循哪一版规则 ([两次升级里的不兼容变更](../versions/four-breaking-changes-in-two-upgrades.md))。
 
 ## 证据
 

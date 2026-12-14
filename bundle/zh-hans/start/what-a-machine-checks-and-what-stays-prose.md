@@ -7,7 +7,7 @@ x-okfbp-nav-title: "机器检查的与留作文字的"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/what-a-machine-checks-and-what-stays-prose.md
-x-okfbp-source-sha256: "30c87f3fcb7ad478719d867681bb0fbc6ba4f35c2bbbd3e00ec791e5626dc8cf"
+x-okfbp-source-sha256: "0d96f1a61195622d4cde0b18e28cd4351a65d5b58653c7cdb29a311322d6e06e"
 ---
 
 # 在一个测试 bundle 中，检查工具找出了埋设的全部 10 个结构缺陷，内容缺陷一个也没找到；LLM 智能体找出了大部分内容缺陷，却漏掉了未被列出的页面
@@ -37,7 +37,7 @@ x-okfbp-source-sha256: "30c87f3fcb7ad478719d867681bb0fbc6ba4f35c2bbbd3e00ec791e5
 - **每个页面是否都被列出。** 检查工具会让任何 index 都到不了的页面失败，并打印出要补的那一行。参见[检查每个概念能否从 index 到达，并打印缺失的那一行](../index-and-log/every-concept-reachable-from-an-index.md)。
 - **链接能否解析。** 路径按固定规则解析（OKF v0.3 §6），所以损坏的链接是一个检查结果，而不是见仁见智的问题。
 - **源文件是否仍与页面记录的一致。** 比较的是指纹，而不是页面。参见[两套指纹机制最后做的是同一件事](../staleness/one-fingerprint-mechanism.md)。
-- **带标记的表格是否每个单元格都填了。** Markdown 说不出来。标记注释加 linter 可以。参见[仅靠 Markdown 正文做不到的事](../limits/what-markdown-alone-cannot-do.md)。
+- **带标记的表格是否每个单元格都填了。** Markdown 说不出来。标记注释加 linter 可以。参见[仅靠 Markdown 做不到的事](../limits/what-markdown-alone-cannot-do.md)。
 
 该拦下什么的规则也沿着同一条线：检查是对的、修复又是机械性的，就拦下；检查可能有误、或者修复需要作决定，就只把问题展示出来。参见[先用工具展示问题，再考虑用它拦下工作](../people/visibility-over-enforcement.md)。
 

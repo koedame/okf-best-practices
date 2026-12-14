@@ -7,7 +7,7 @@ x-okfbp-nav-title: "宣言した依存と import の照合"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/check-declared-dependencies-against-imports.md
-x-okfbp-source-sha256: "31618946778409a8831c8dda70597c402c66a69dae4925fb600cb7c0f246c9c3"
+x-okfbp-source-sha256: "6188fe68f22ded7f3d312401d23ef9822b29acfa0dd8f06bd83d05118afb042b"
 ---
 
 # 設計で宣言した依存の向きを、コードの import と突き合わせて確かめ、読めなかった言語を報告する
@@ -84,4 +84,4 @@ dependencies:
 
 1 つのコードベースのコピー 1 つと、作り物の小さなパッケージ 1 つで、1 つのモデルを使って測りました。足した import は私たちが作ったもので、実際のプロジェクトの履歴にある逆向きの import は数えていません。違反をチェックが捕まえ、それを人が直したことは確かめていません。どれだけのやり直しを防げるかは言えません。ツール自身のバンドルにある例外 1 件は、チェックと同じ変更で足しました。ほかの 2 つのバンドルは、空の節でチェックを有効にしました。
 
-[形式は、文章のルールだけでなくチェックでも守らせる](enforce-with-checks-not-prose.md)も参照してください。
+[文章だけでなくチェックでも](enforce-with-checks-not-prose.md)も参照してください。
