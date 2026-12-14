@@ -7,7 +7,7 @@ x-okfbp-nav-title: "frontmatter と本文の分担"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/what-moves-to-frontmatter-and-what-stays-in-the-body.md
-x-okfbp-source-sha256: "5e2bac6aebc65212f91a3556f3847d9ed7392560715a19de533728ba68d58074"
+x-okfbp-source-sha256: "d4a94c4e4e75be2c3515b1ce7b5b9007fbb947405dd9ef7e804c679e6c920b4c"
 ---
 
 # ツールが比べる値は frontmatter に、読み手が判断に使う内容は本文に置く
@@ -92,7 +92,7 @@ The report reads whatever files exist when it starts, and says nothing about mis
 - **差分の大半が帳簿付けになる**。ツールの履歴にある約 7,200 回の文書の変更のうち 72% は frontmatter だけを変えていて、変わった行全体の 77% が frontmatter の行でした。プロジェクトのバンドルでは 71% と 47% でした。[正規化した内容のフィンガープリントを取る](../extensions/fingerprint-normalized-content.md)を参照してください。
 - **本文がファイルの先頭から遠い**。文書を開いた人は、本文の最初の行までに、中央値で 17 行を読むことになります。
 - **汎用のレンダラーは frontmatter を文字として表示する**。試したどのページでもそうでした（[frontmatter がエクスポートを壊す](../adopt/frontmatter-breaks-exports.md)）。
-- **並行して書く人どうしが、ツールの書く値でぶつかる**。粗い設計文書では、変更の 59% がフィンガープリントだけを書き換えていました（[1 つの作業コピーでエージェントを並行して動かすと、同じフィンガープリントを取り合う](../agents/parallel-agents-share-one-bundle.md)）。
+- **並行して書く人どうしが、ツールの書く値でぶつかる**。粗い設計文書では、変更の 59% がフィンガープリントだけを書き換えていました（[並行エージェントとフィンガープリント](../agents/parallel-agents-share-one-bundle.md)）。
 - **フィールドがあっても、埋まるとは限らない**。品質シナリオを持つ要件は約 670 件中 9 件、未確認の懸念の節を持つ決定レコードは 286 件中 9 件で、未解決の問い 99 件のうち暫定の答えを使っているものは 1 件もありません。
 
 どのツールも読まない値は、本文に置きます。手書きのバンドルに要るのは、インデックスが使う 3 つのキーだけです。[title と description を必須にする：ファイル名が番号のとき、LLM の読み手がインデックスから正しいページを見つけたのは、title があると 100 回中 95 回、ないと 6 回だった](require-three-keys.md)を参照してください。手書きのバンドルの frontmatter の中央値は 5 行で、本文より長いページは 1.6% です。frontmatter の量は、ツールが何を比べ、何を記録するかで決まります。私たちの履歴では、frontmatter は 3 行増え、その割合は下がりました。

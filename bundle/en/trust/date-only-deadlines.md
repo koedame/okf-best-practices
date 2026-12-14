@@ -90,7 +90,7 @@ When an agent checks staleness for you, give it the rule. With the timestamp lin
 - **The values are longer and harder to read.** `"2027-04-01T00:00:00+09:00"` says less at a glance than `2027-03-31`, and it names the next day.
 - **You cannot fix other readers.** A consumer that reads a date as local midnight stays wrong. An offset removes the case where it matters: in our runs, every reader agreed on both offset values.
 
-If a day or two does not matter, for example a yearly review, a date only is acceptable. Expect it to expire up to 35 hours before the end of that day as you would read it. If you do not use `stale_after` at all, nothing here applies; see [Leave stale_after empty unless the review date is real](stale-after-or-history.md).
+If a day or two does not matter, for example a yearly review, a date only is acceptable. Expect it to expire up to 35 hours before the end of that day as you would read it. If you do not use `stale_after` at all, nothing here applies; see [stale_after or history](stale-after-or-history.md).
 
 ## How we know
 

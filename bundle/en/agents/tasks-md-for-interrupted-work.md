@@ -99,7 +99,7 @@ Do not expect the instruction to keep the list current. None of our first agents
 
 You may not need it if every resumed session receives the original request or the plan in its prompt. In our test that worked as well as any list. If a branch and its pull request already carry the plan, they may do the same job; we did not test that.
 
-For what a log records, see [In 16 changes, LLM log writers with the commit message kept the reason in 41 of 48 lines and those with the diff alone in 27; the gap came from 5 changes and missed our preset bar](../index-and-log/write-the-log-in-the-same-change.md). For handing leftovers to the next agent, see [Tell humans at the end of a session and agents at the start of the next](notify-at-the-right-moment.md).
+For what a log records, see [Write the log in the same change](../index-and-log/write-the-log-in-the-same-change.md). For handing leftovers to the next agent, see [Notify at the right moment](notify-at-the-right-moment.md).
 
 ## How we know
 

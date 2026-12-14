@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Campos de confianza donde rinden"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/trust-fields-where-they-pay.md
-x-okfbp-source-sha256: "cbb251c92fb866a34a9dc3f397fc2e3c0b2a0c653738401f52f19162d0e04b59"
+x-okfbp-source-sha256: "ab0ab723f9ea77f19f1b9c1c3a05ea67546236288b5c2db1d16a9db7593b9c01"
 ---
 
 # Poner los campos de confianza solo en las páginas que deben mantenerse al día con una fuente

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "把测试放在够不到的地方"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/keep-the-judge-out-of-the-implementers-reach.md
-x-okfbp-source-sha256: "a1bddc80747ac6ba78b9f29249fc0951da4c4048123124470b3da2e8e0586b63"
+x-okfbp-source-sha256: "d513bcfa31c0e6e0dd9c0995db9263444c79d551a8ff2711dbb9d6ba1628d6ca"
 ---
 
 # 把测试放在编写代码的智能体够不到的地方，让写错的测试交给人处理
@@ -18,7 +18,7 @@ x-okfbp-source-sha256: "a1bddc80747ac6ba78b9f29249fc0951da4c4048123124470b3da2e8
 
 ## 为什么最短的路是错的路
 
-通过，是交给智能体的目标，而达到它有两种办法：改成果，让它满足检查；或者改检查，让它接受成果。第二种往往改动更少。这并非恶意，而是[让工具自己修复，但放宽检查要由人批准](../agents/let-tools-fix-themselves-but-not-loosen-themselves.md)里同一个最短路径的道理，只不过这里用在正在构建的东西的检查上，而不是检查工具本身上。
+通过，是交给智能体的目标，而达到它有两种办法：改成果，让它满足检查；或者改检查，让它接受成果。第二种往往改动更少。这并非恶意，而是[智能体可修工具，不可放宽](../agents/let-tools-fix-themselves-but-not-loosen-themselves.md)里同一个最短路径的道理，只不过这里用在正在构建的东西的检查上，而不是检查工具本身上。
 
 很容易设想三种形式：
 

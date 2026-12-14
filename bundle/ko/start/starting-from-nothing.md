@@ -7,7 +7,7 @@ x-okfbp-nav-title: "맨바닥에서 시작"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/starting-from-nothing.md
-x-okfbp-source-sha256: "9c36520e5ad5bc5f838980e1cc55c8fb0a5bc0724b9fd95fd79db562bd971b98"
+x-okfbp-source-sha256: "75bb45e10965c56047a03c6b180f395135676fdb1f5762585ef36ed16108cbba"
 ---
 
 # 아무것도 없이 시작하는 번들은 초안으로 표시하고, 코드와 테스트가 생기면 모든 검사를 켭니다
@@ -38,7 +38,7 @@ x-okfbp-source-sha256: "9c36520e5ad5bc5f838980e1cc55c8fb0a5bc0724b9fd95fd79db562
 
 문서를 코드보다 먼저 쓰면 나중에 코드에 맞춰 다시 써야 합니다. 먼저 쓴 프로젝트는 번들 커밋이 코드 커밋의 거의 두 배였고, 출시된 코드에 문서를 맞추는 일을 다룬 질문 목록도 아직 남아 있었습니다.
 
-프로젝트에 이미 문서가 있다면 아무것도 없이 시작하지 마세요. [첫 번들](your-first-bundle.md)를 따라, 관리하고 있는 디렉터리 하나를 옮기세요.
+프로젝트에 이미 문서가 있다면 아무것도 없이 시작하지 마세요. [첫 번들](your-first-bundle.md)을 따라, 관리하고 있는 디렉터리 하나를 옮기세요.
 
 ## 근거
 

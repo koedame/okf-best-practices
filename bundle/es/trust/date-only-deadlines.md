@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Plazos solo con fecha"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/date-only-deadlines.md
-x-okfbp-source-sha256: "35dad731f038777e5c0545edcc9df88795978f6d571a8b1b4e3c9980b353d8cc"
+x-okfbp-source-sha256: "b6e18364a20ebb945d4ccc41498e355df33f10215cb34488d119b8c9c0a4fd7a"
 ---
 
 # Un stale_after solo con fecha es un instante distinto para cada lector, así que conviene escribir el desplazamiento horario
@@ -92,7 +92,7 @@ Cuando un agente comprueba si las páginas están desactualizadas, conviene darl
 - **Los valores son más largos y más difíciles de leer.** `"2027-04-01T00:00:00+09:00"` dice menos de un vistazo que `2027-03-31`, y nombra el día siguiente.
 - **No se puede corregir a los demás lectores.** Un consumidor que lee una fecha como la medianoche local sigue equivocado. El desplazamiento horario elimina el caso en el que eso importa: en nuestras ejecuciones, todos los lectores coincidieron en los dos valores con desplazamiento horario.
 
-Si uno o dos días no importan, por ejemplo en una revisión anual, una fecha sola es aceptable. Hay que contar con que venza hasta 35 horas antes del final de ese día tal como lo leería uno mismo. Si no se usa `stale_after` en absoluto, nada de esto se aplica; véase [Dejar stale_after vacío salvo que la fecha de revisión sea real, y detectar el contenido desactualizado a partir del historial](stale-after-or-history.md).
+Si uno o dos días no importan, por ejemplo en una revisión anual, una fecha sola es aceptable. Hay que contar con que venza hasta 35 horas antes del final de ese día tal como lo leería uno mismo. Si no se usa `stale_after` en absoluto, nada de esto se aplica; véase [stale_after o historial](stale-after-or-history.md).
 
 ## Cómo lo sabemos
 

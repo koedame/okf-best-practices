@@ -16,7 +16,7 @@ This page is `measured`, on a small test repository. When a test contradicted th
 
 ## Why the shortest path is the wrong one
 
-Passing is the goal an agent has been given, and there are two ways to get there: change the work so that it meets the check, or change the check so that it accepts the work. The second often takes fewer edits. It is not malice. It is the same shortest-path argument as in [Let a tool fix itself, but keep loosening its checks for a human to approve](../agents/let-tools-fix-themselves-but-not-loosen-themselves.md), applied to the checks of the thing being built, not to the checking tool itself.
+Passing is the goal an agent has been given, and there are two ways to get there: change the work so that it meets the check, or change the check so that it accepts the work. The second often takes fewer edits. It is not malice. It is the same shortest-path argument as in [Agents may fix tools, not loosen them](../agents/let-tools-fix-themselves-but-not-loosen-themselves.md), applied to the checks of the thing being built, not to the checking tool itself.
 
 Three forms are easy to picture:
 

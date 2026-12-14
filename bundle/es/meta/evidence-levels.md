@@ -6,7 +6,7 @@ tags: [meta, evidence]
 x-okfbp-nav-title: "Niveles de evidencia"
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/evidence-levels.md
-x-okfbp-source-sha256: "23d19154c11b5fcdef9625e3d0cd41f61ca33b1a3198943c8ee7ef15eae79c6e"
+x-okfbp-source-sha256: "c39d3db38d6c82fe61c5de7873c89cc7e7383a29e6356e093b625c0fdc911e49"
 ---
 
 # Cada práctica indica uno de cuatro niveles de evidencia, y ninguna página afirma más de lo que tiene
@@ -40,8 +40,8 @@ x-okfbp-okf-version: "0.3"
 ```
 
 - **Las páginas de tipo Practice y Pitfall deben llevar un nivel.** Son las páginas que dicen qué hacer o qué evitar.
-- **Las páginas de tipo Concept, Comparison y Playbook llevan uno cuando afirman algo sobre lo que funciona.** Por ejemplo, la página sobre beneficios y costos lleva `experienced`.
-- **Las páginas de tipo Overview, Reference y Policy no llevan ninguno.** Describen la especificación, definen términos o fijan reglas para esta guía.
+- **Las páginas de tipo Concept, Comparison y Playbook llevan uno cuando afirman algo sobre lo que funciona.** Por ejemplo, la página sobre beneficios y costos lleva el nivel del recuento que da su título.
+- **Las páginas de tipo Overview, Reference y Policy no suelen llevar ninguno.** Describen la especificación, definen términos o fijan reglas para esta guía. Una página Overview que informa de un recuento lleva el nivel de ese recuento.
 
 Las primeras líneas del cuerpo dicen lo mismo con palabras, para que el nivel no se pierda cuando la página se lee como texto plano.
 
@@ -51,7 +51,7 @@ Las primeras líneas del cuerpo dicen lo mismo con palabras, para que el nivel n
 
 **Ante la duda, tomar el nivel más bajo.** Si el material en que se apoya una página queda entre dos niveles, la página toma el más bajo. Una página que combina una parte medida y otra sin medir toma el nivel de la afirmación de su título, y el cuerpo indica qué partes se midieron.
 
-**Una medición vale para el equipo que la hizo.** Una página `measured` indica qué se midió, sobre qué volumen y cuántas veces, y advierte que las cifras pueden ser distintas en otros casos. No se presenta como una ley. La mayoría de las páginas proceden de un conjunto de documentación de unos 3000 archivos y del repositorio de nuestra propia herramienta. Algunas páginas se basan además en unos 20 bundles de proyecto que usan la misma herramienta, el más grande de unos 1400 documentos y doce de 4 a 11 documentos cada uno. Sigue siendo la medición de un equipo, y la sección «Cómo lo sabemos» de cada página indica de qué bundles sale cada recuento.
+**Una medición vale para el equipo que la hizo.** Una página `measured` indica qué se midió, sobre qué volumen y cuántas veces, y advierte que las cifras pueden ser distintas en otros casos. No se presenta como una ley. La mayoría de las páginas proceden de un conjunto de documentación de unos 3000 archivos y del repositorio de nuestra propia herramienta. Muchas páginas recogen también pruebas en las que un agente LLM hizo una tarea sobre un bundle inventado, y esas páginas indican cuántas ejecuciones tuvo cada condición. Algunas páginas se basan además en unos 20 bundles de proyecto que usan la misma herramienta, el más grande de unos 1400 documentos y doce de 4 a 11 documentos cada uno. Sigue siendo la medición de un equipo, y la sección «Cómo lo sabemos» de cada página indica de qué bundles sale cada recuento.
 
 **Redondear los tamaños, conservar las proporciones.** Las cantidades que permitirían identificar un sistema real se redondean («unas 1000 fichas de referencia»). Los porcentajes, las proporciones y los tiempos se dan tal como se midieron (54,2 %, unas 14 veces, de 4,0 a 4,9 segundos).
 

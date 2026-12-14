@@ -7,7 +7,7 @@ x-okfbp-nav-title: "信頼フィールドの置き場所"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/trust-fields-where-they-pay.md
-x-okfbp-source-sha256: "cbb251c92fb866a34a9dc3f397fc2e3c0b2a0c653738401f52f19162d0e04b59"
+x-okfbp-source-sha256: "ab0ab723f9ea77f19f1b9c1c3a05ea67546236288b5c2db1d16a9db7593b9c01"
 ---
 
 # 信頼フィールドは、出典に追従すべきページにだけ置く
@@ -24,7 +24,7 @@ OKF の出自と信頼のフィールドは任意です。ツールがその値�
 | `generated` | `{ by, at }`。`by` は必須。`generated.at` は内容の最後の意味のある変更で、空白・書式・リンクの修復では更新しない。（§5.2） |
 | `verified` | `{ by, at }` のイベントのリスト。両方のキーが必須で、どちらかがないイベントは無視される。1 つのイベントはマッピングとして書いてもよい。（§5.2） |
 | 信頼レベル | 現在の `verified` イベントから計算される。[`team:` は人ではない](team-is-not-human.md)を参照。（§5.3） |
-| `status`・`stale_after` | ライフサイクル。[status の値は 3 つ](three-status-values.md)と[stale_after か履歴か](stale-after-or-history.md)を参照。（§5.4, §5.5） |
+| `status`・`stale_after` | ライフサイクル。[status の値は 3 つ](three-status-values.md)と[stale_after と履歴](stale-after-or-history.md)を参照。（§5.4, §5.5） |
 
 時刻は RFC 3339 の日時か、完全な日付です。オフセットのない日時は無効で、`generated.at` と `verified[].at` は日時であるべきです（OKF v0.3 §5）。コンテンツのハッシュ用のキーは仕様にありません。ハッシュは `x-<producer>-<name>` という名前の拡張キーに入れます（OKF v0.3 §4.1）。
 
@@ -67,7 +67,7 @@ verified:
 
 ![信頼フィールドを置いたのは、不一致が作業を止めなければならない場所だけです。](trust-fields-where-they-pay.svg)
 
-ほかのバンドルはどれも `type`・`title`・`description` を持ち、信頼フィールドは持ちません。陳腐化はバージョン履歴から判断します。[stale_after か履歴か](stale-after-or-history.md)を参照してください。
+ほかのバンドルはどれも `type`・`title`・`description` を持ち、信頼フィールドは持ちません。陳腐化はバージョン履歴から判断します。[stale_after と履歴](stale-after-or-history.md)を参照してください。
 
 ## コストと、向かない場合
 

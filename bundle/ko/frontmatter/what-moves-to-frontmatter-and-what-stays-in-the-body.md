@@ -7,7 +7,7 @@ x-okfbp-nav-title: "frontmatter와 본문의 구분"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/what-moves-to-frontmatter-and-what-stays-in-the-body.md
-x-okfbp-source-sha256: "5e2bac6aebc65212f91a3556f3847d9ed7392560715a19de533728ba68d58074"
+x-okfbp-source-sha256: "d4a94c4e4e75be2c3515b1ce7b5b9007fbb947405dd9ef7e804c679e6c920b4c"
 ---
 
 # 도구가 비교하는 값은 frontmatter에, 독자가 따져 볼 내용은 본문에 두세요
@@ -92,7 +92,7 @@ The report reads whatever files exist when it starts, and says nothing about mis
 - **diff의 대부분이 장부 정리입니다.** 도구의 이력에 있는 문서 변경 약 7,200건 가운데 72%는 frontmatter만 바꿨고, 바뀐 줄 전체의 77%가 frontmatter 줄이었습니다. 프로젝트 번들에서는 71%와 47%였습니다. [원본 파일이 아니라 정규화한 내용의 핑거프린트를 만드세요](../extensions/fingerprint-normalized-content.md)를 참고하세요.
 - **본문이 파일 맨 위에서 멉니다.** 문서를 연 사람은 본문 첫 줄에 이르기까지 중앙값으로 17줄을 읽습니다.
 - **범용 렌더러는 frontmatter를 텍스트로 보여 줍니다.** 시험해 본 모든 페이지에서 그랬습니다([frontmatter는 페이지를 일반 텍스트로 읽는 도구를 깨뜨립니다](../adopt/frontmatter-breaks-exports.md)).
-- **병렬로 쓰는 작성자들이 도구가 쓰는 값에서 충돌합니다.** 우리의 대략적인 설계 문서에서는 변경의 59%가 핑거프린트만 다시 썼습니다([한 작업 사본에서 병렬로 일하는 에이전트는 같은 핑거프린트를 두고 다툽니다](../agents/parallel-agents-share-one-bundle.md)).
+- **병렬로 쓰는 작성자들이 도구가 쓰는 값에서 충돌합니다.** 우리의 대략적인 설계 문서에서는 변경의 59%가 핑거프린트만 다시 썼습니다([병렬 에이전트와 번들](../agents/parallel-agents-share-one-bundle.md)).
 - **필드가 있다고 채워지지는 않습니다.** 요구사항 약 670개 중 품질 시나리오가 있는 것은 9개, 의사 결정 기록 286개 중 확인하지 않은 우려의 절이 있는 것은 9개이고, 미해결 질문 99개 중 잠정 답변을 쓴 것은 하나도 없습니다.
 
 어떤 도구도 읽지 않는 값이라면 본문에 두세요. 손으로 쓴 번들에는 인덱스가 쓰는 키 세 개만 있으면 됩니다. [title과 description을 필수로 하세요: 파일 이름이 번호일 때, LLM 독자가 인덱스에서 맞는 페이지를 찾은 것은 100번 중 제목이 있으면 95번, 없으면 6번이었습니다](require-three-keys.md)를 참고하세요. 그런 번들의 frontmatter는 중앙값 5줄이고, 본문보다 긴 페이지는 1.6%입니다. frontmatter의 양은 도구가 비교하고 기록하는 것에 따라 정해집니다. 우리 이력에서는 세 줄이 늘었지만 비율은 줄었습니다.

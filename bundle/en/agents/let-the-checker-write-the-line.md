@@ -1,16 +1,18 @@
 ---
 type: Practice
-title: Let the checker print the exact line to add
-description: Agents writing OKF pages forgot index lines, used type names outside our vocabulary and wrote relative paths from the wrong base. Our checker prints the missing line itself, so the fix is a copy rather than a judgement.
+title: "An LLM agent fixed 60 reported problems from their names alone in 8 of 8 runs, so printing the exact line added nothing in this setup"
+description: During a migration, agents wrote 10 of 11 superseded_by paths from the wrong base, and none of 16 after our checker printed the line to write. In a test where an agent fixed 60 reported problems in one pass, names alone left none in 8 of 8 runs, the same as the printed lines. We still print the line, from experience.
 tags: [agents, checks, index]
 x-okfbp-nav-title: "Checker prints the line to add"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Let the checker print the exact line to add
+# An LLM agent fixed 60 reported problems from their names alone in 8 of 8 runs, so printing the exact line added nothing in this setup
 
-When an agent gets the shape of an OKF page wrong, the most reliable fix is a checker that prints the corrected line. A written rule is not always read when it matters. Checker output is in front of the agent at the moment of the mistake.
+When an agent gets the shape of an OKF page wrong, we have the checker print the corrected line. A written rule is not always read when it matters. Checker output is in front of the agent at the moment of the mistake.
+
+**What we measured is narrow, and it did not show the benefit:** one agent model fixing problems that a checker had reported, in synthetic bundles, 8 runs per setup. Given only the names of the problems, it fixed all of them, so the printed line had nothing left to improve. The case for printing the line rests on what happened during our migration, described below, and on reasoning.
 
 ## What happened
 
@@ -56,8 +58,19 @@ It helps only where the fix is mechanical. A checker can print the index line, b
 
 The same idea covers the index check as a whole; see [Every concept reachable from an index](../index-and-log/every-concept-reachable-from-an-index.md).
 
+## What a test showed
+
+We first tried to make agents write the mistakes. An agent added a decision that replaces an older one, and a how-to page, to a small bundle that held an old example written from the wrong base. Six setups ran five times each, with or without the rules file named in the task, and with no checker, a checker that names the problem, or one that prints the line. In all 30 runs, no index line was missing, no type was outside the vocabulary, and no path was written from the wrong base. The agents copied the shape of the pages next to theirs.
+
+So we tested the step after the mistake. An agent got a migrated bundle and the checker's report, and had to fix everything in one pass, without running the checker again. We made the task harder three times while the report gave only names, three runs at each step, until it held about 100 pages in folders four levels deep. It had 60 problems: 20 pages missing from an index, 20 types outside the vocabulary, and 20 `superseded_by` paths broken in four different ways. Even then, the names alone left no problem behind. The main test then ran eight times per report:
+
+| Checker report | Problems left (of 480) | Runs with any left | Tool calls per run, average |
+|---|---|---|---|
+| Names the problem | 0 | 0 of 8 | 3.6 |
+| Prints the line or value to write | 0 | 0 of 8 | 3.0 |
+
+In most runs the agent worked out the rule behind each kind of problem and wrote a short script that fixed them all, in about 20 seconds. In this setup a named problem was enough. Our own mistakes happened in a different place: while agents moved old records into the new shape, with old examples nearby and no checker run in between.
+
 ## How we know
 
-This is `experienced`. The mistakes happened while agents wrote pages, and we built the printed fixes in response. One mistake could be counted before and after: `superseded_by` written from the wrong base went from 10 of 11 values to none of 16. The 10 came from four pieces of work during one migration, and only one value was written by hand afterwards, so this shows the mistake stopped, not by how much the printed line reduced it. The index check printed its line from the first day, so there is no earlier period to compare. Since then, 4 pages have reached the main branch without an index line in a bundle that had an index, and 3 of them were fixed within a minute. Type names outside the vocabulary never reached the main branch, so we cannot count them. In the two days of test logs we keep, 29 of the 30 failures the checker reported were fingerprint drift, and each message included the command to run.
-
-We also tried to reproduce the mistakes in a small test, and could not. An agent added a decision that replaces an older one, and a how-to page, to a small bundle. The bundle held an old example written from the wrong base. Six setups ran five times each: rules file named in the task or not, and no checker, a checker that names the problem, or a checker that prints the line. In all 30 runs, no index line was missing, no type was outside the vocabulary, and no path was written from the wrong base. The agents copied the shape of the pages next to theirs. So the test could not compare a printed line with a named problem. Our mistakes happened while moving old records into the new shape, when the nearby examples were the old ones. Your numbers may differ.
+Measured, for the claim in the title: 16 runs, eight per report, scored by a script against a key written before the runs, after nine runs to set the difficulty that we did not count. The advice to print the line is still experience. The mistakes happened while agents wrote pages, and we built the printed fixes in response. One mistake could be counted before and after: `superseded_by` written from the wrong base went from 10 of 11 values to none of 16. The 10 came from four pieces of work during one migration, and only one value was written by hand afterwards, so this shows the mistake stopped, not by how much the printed line reduced it. The index check printed its line from the first day, so there is no earlier period to compare. Since then, 4 pages have reached the main branch without an index line in a bundle that had an index, and 3 of them were fixed within a minute. Type names outside the vocabulary never reached the main branch, so we cannot count them. In the two days of test logs we keep, 29 of the 30 failures the checker reported were fingerprint drift, and each message included the command to run. The tests used one agent model at a low reasoning setting, and a stronger or weaker agent may differ. Your numbers may differ.

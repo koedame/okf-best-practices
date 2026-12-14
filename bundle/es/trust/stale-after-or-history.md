@@ -1,18 +1,18 @@
 ---
 type: Practice
-title: Dejar stale_after vacío salvo que la fecha de revisión sea real, y detectar el contenido desactualizado a partir del historial
-description: stale_after de OKF es una fecha fija a partir de la cual hay que volver a comprobar una página. Ninguna de nuestras páginas lleva uno; detectamos el contenido desactualizado a partir del historial de versiones y de las huellas digitales, y usaríamos stale_after solo cuando la revisión de una decisión caiga de verdad en una fecha.
+title: "En unas 5000 versiones de páginas, una fecha stale_after de 7 días venció después de que la página se desactualizara en 1 de cada 5 visitas, y la mayoría de las versiones desactualizadas se corrigieron antes"
+description: "stale_after de OKF es una fecha fija a partir de la cual hay que volver a comprobar una página. Ninguna de nuestras páginas lleva uno. Al reproducirla sobre el historial de unas 700 páginas, una fecha de 7 días venció unas 600 veces, el 20 % de ellas después de que la página se hubiera desactualizado, y el 78 % de las versiones desactualizadas se corrigió antes. Los avisos sacados del historial acertaron casi igual de pocas veces: el 23 %."
 tags: [trust, staleness, lifecycle]
 x-okfbp-nav-title: "stale_after o historial"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/stale-after-or-history.md
-x-okfbp-source-sha256: "481e95809a347a81c4aa2f3411ff2d088dfa366cc2a6f71e47a3d57d17c51414"
+x-okfbp-source-sha256: "e3cea9ef8c4cce3487f0ca7683cd0ec78c539672a89d37549c546a7b1c47237c"
 ---
 
-# Dejar stale_after vacío salvo que la fecha de revisión sea real, y detectar el contenido desactualizado a partir del historial
+# En unas 5000 versiones de páginas, una fecha stale_after de 7 días venció después de que la página se desactualizara en 1 de cada 5 visitas, y la mayoría de las versiones desactualizadas se corrigieron antes
 
-`stale_after` responde con una fecha a la pregunta «¿cuándo debería alguien volver a mirar esto?». La mayoría de las páginas se desactualizan porque cambió algo de lo que describen, no porque pasara una fecha. Nosotros detectamos ese cambio y dejamos `stale_after` fuera.
+`stale_after` responde con una fecha a la pregunta «¿cuándo debería alguien volver a mirar esto?». La mayoría de las páginas se desactualizan porque cambió algo de lo que describen, no porque pasara una fecha. Al reproducir una fecha de 7 días sobre el historial de unas 700 páginas, venció después de que la página se hubiera desactualizado solo en 1 de cada 5 visitas. Nosotros detectamos el cambio y dejamos `stale_after` fuera, aunque un aviso sacado del historial no acertó más a menudo.
 
 ## Qué dice la especificación
 
@@ -40,6 +40,16 @@ Después contamos solo las versiones que de verdad se desactualizaron: la siguie
 
 Pero una fecha se reinicia con cada edición. En el total de unas 1700 versiones, una fecha de 7 días habría vencido 161 veces; en el resto, la página se editó antes. De esas 161, 33 llegaron después de que la página se hubiera desactualizado, 27 llegaron antes de que se desactualizara y 101 llegaron en versiones que, según nuestra prueba, nunca se desactualizaron. De las 350 versiones que se desactualizaron, 290 se corrigieron antes de que venciera una fecha de 7 días.
 
+Ese recuento no tenía ningún umbral fijado de antemano, así que lo repetimos en otros tres grupos de páginas y fijamos los umbrales primero. Los grupos eran las páginas de reglas y guías prácticas por debajo del nivel superior, los documentos de diseño y de requisitos de un bundle de trazabilidad, y los bundles de trazabilidad de otros proyectos. En conjunto tenían unas 700 páginas con dependencias y unas 5000 versiones.
+
+| | Páginas | Versiones | La fecha de 7 días venció | Después de que la página se desactualizara | Versiones desactualizadas corregidas antes de la fecha | Avisos del historial acertados |
+|---|---|---|---|---|---|---|
+| Páginas de reglas y guías prácticas | unas 150 | unas 1700 | unas 300 | 16 % | 76 % | 26 % |
+| Documentos de diseño | unas 300 | unas 2800 | unas 240 | 26 % | 82 % | 24 % |
+| Bundles de otros proyectos | unas 200 | unas 700 | unas 70 | 22 % | 55 % | 14 % |
+
+En todos los grupos, menos de la mitad de las visitas de la fecha llegaron después de que la página se hubiera desactualizado, y más de la mitad de las versiones desactualizadas se corrigieron antes de la fecha. Eran dos de nuestros umbrales, y los tres grupos los superaron. El tercer umbral preguntaba si un aviso sacado del historial acierta más a menudo que la fecha. Solo el primer grupo lo superó. En los otros dos, la fecha acertó con la misma frecuencia o más, así que no afirmamos que el historial sea más preciso.
+
 Al analizar una skill externa para escribir OKF llegamos a lo mismo por el camino contrario: sus reglas para quien escribe dicen que no se rellene un campo que no se conoce. Quien escribe, sea persona o agente, rara vez sabe cuándo se desactualizará una página.
 
 ## Qué hicimos
@@ -62,6 +72,10 @@ Si el contenido caduca según un calendario (precios, rotaciones, versiones con 
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`. Que ninguna página use `stale_after` sale de una búsqueda en todos nuestros bundles, que no lo encontró en el frontmatter de ninguna de unas 4000 páginas. Las razones son nuestro propio criterio y el texto de la especificación.
+Medido (`measured`), para la afirmación del título. Que ninguna página use `stale_after` sale de una búsqueda en todos nuestros bundles, que no lo encontró en el frontmatter de ninguna de unas 4000 páginas. El consejo de dejarlo vacío y detectar el contenido desactualizado a partir del historial es un razonamiento: el historial no necesita que se escriba nada en la página, pero no fue más preciso.
 
-Las cifras de tiempo de «Qué ocurrió» se midieron una vez, a partir del historial de versiones, y usan una medida indirecta. «Un archivo que la página nombra cambió» es lo que busca nuestro detector basado en el historial, y la mayoría de esos cambios no hacen que la página sea incorrecta: en una comprobación por muestreo, alrededor de una advertencia de cada diez señalaba una página que necesitaba una corrección (véase [Una advertencia de contenido desactualizado que acierta una de cada diez veces no debe bloquear](../staleness/low-precision-means-no-blocking.md)). Por tanto, esas cifras muestran lo imprevisibles que son los desencadenantes, no cuándo las páginas pasaron a ser incorrectas de verdad. El segundo conjunto cuenta solo las versiones cuya siguiente edición tocó una línea que nombraba el archivo cambiado. Esa prueba también cuenta una edición que solo añadió una mención del archivo. El umbral del 50 % se fijó antes de ese recuento. El recuento de cuántas veces vencería una fecha se añadió después, sin ningún umbral fijado de antemano. La página sigue en `reasoned`: la parte medida fue en contra de la premisa que escribimos al principio, y lo que queda del argumento a favor del historial descansa en ese recuento posterior. Las dependencias se tomaron del texto actual de cada página, y las páginas describen un repositorio que cambia muchas veces al día. Las páginas sobre sistemas más lentos mostrarán intervalos más largos.
+Todas las cifras de «Qué ocurrió» salen del historial de versiones, reproducido una vez por grupo; no se fijó ninguna fecha de verdad. «Se desactualizó» es una medida indirecta: la siguiente edición de la página cambió una línea que nombraba un archivo que había cambiado entretanto. Esa prueba también cuenta una edición que solo añadió una mención del archivo. Las primeras cifras, anteriores a esa prueba, cuentan cualquier cambio en un archivo nombrado, que es lo que busca nuestro detector basado en el historial. En una comprobación por muestreo, alrededor de una advertencia de cada diez señalaba una página que necesitaba una corrección (véase [Una advertencia de contenido desactualizado que acierta una de cada diez veces no debe bloquear](../staleness/low-precision-means-no-blocking.md)).
+
+Para el primer grupo, de unas 100 guías prácticas, el umbral del 50 % sobre lo cerca que cae una fecha se fijó antes del recuento y fue en contra de la premisa que escribimos al principio. El recuento de cuántas veces vence una fecha se añadió después. Para los tres grupos posteriores, los tres umbrales se fijaron antes de contar, y un grupo con menos de 30 versiones desactualizadas no se habría juzgado; el más pequeño tenía 44. Como «se desactualizó» exige una dependencia cambiada, un aviso del historial siempre llega antes del contenido desactualizado que predice, así que solo comparamos con qué frecuencia acertaba cada uno, no con cuánta antelación.
+
+Las dependencias se tomaron del texto actual de cada página, y las páginas describen repositorios que cambian muchas veces al día. Una fecha se reinicia con cada edición, así que en estas páginas una fecha de 30 días casi nunca llegó a vencer. Las páginas sobre sistemas más lentos mostrarán intervalos más largos. En otros casos las cifras pueden ser distintas.

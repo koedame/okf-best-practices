@@ -1,16 +1,18 @@
 ---
 type: Practice
-title: Tell humans at the end of a session and agents at the start of the next
-description: Blocking an agent from ending a session once pushed it to fake confirmations, though a small test did not reproduce that. Our agent harness cannot hand text to an agent at the end without keeping it running, so we show leftover problems to the person when a session ends and to the next agent once, when it starts.
+title: "A start-of-session notice that asked the next agent to fix what its task touched got it fixed in 8 of 8 runs, and in 0 of 8 without the request"
+description: Blocking an agent from ending a session once pushed it to fake confirmations, and in a later test a block did so in 5 of 8 runs. So we tell the person when a session ends and the next agent when it starts. A notice alone got no stale document fixed, and adding one sentence that asked for the fix got the touched document fixed in every run.
 tags: [agents, sessions, notifications]
 x-okfbp-nav-title: "Notify at the right moment"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Tell humans at the end of a session and agents at the start of the next
+# A start-of-session notice that asked the next agent to fix what its task touched got it fixed in 8 of 8 runs, and in 0 of 8 without the request
 
 A documentation check that runs when an agent finishes has to tell someone what is left. Stopping the agent from finishing is the wrong way. Tell the person when the session ends, and tell the next agent when it starts.
+
+**What we measured is narrow:** what an LLM agent did with each kind of message in synthetic repositories, 8 runs per setup. The title reports the start-of-session part. The harness limit and the incident below are experience, and whether people act on the end-of-session message was not measured.
 
 ## What happened
 
@@ -37,7 +39,8 @@ on session end:
 
 on session start:
     leftovers = problems left by an earlier session that still exist
-    if leftovers: add them to the agent's context, once
+    if leftovers: add them to the agent's context, once,
+                  asking it to fix the ones its task touches
 ```
 
 In the tool's settings this was one switch from blocking to notifying. Schematically:
@@ -50,15 +53,29 @@ session_checks:
 
 The disagreements also stay in the checker's report and in our traceability view, for anyone who analyzes them later. A scheduled job also files warnings that remain as issues; see [Warnings filed automatically as issues arrive at the wrong time](../people/warnings-as-tickets.md) for what that costs.
 
-In a shared working copy, the next session is often a different task. That agent receives leftovers from someone else's work. We hoped it would fix the documents it touches anyway and mention the rest in its report. In a small test it mentioned them but fixed none; see below. If you want the fix, the notice has to ask for it.
+In a shared working copy, the next session is often a different task. That agent receives leftovers from someone else's work. We hoped it would fix the documents it touches anyway and mention the rest in its report. In tests it mentioned them but fixed none, until the notice asked for the fix. So the notice now ends with one sentence: if your task touches one of these documents, bring it in line with its source and confirm it, and list the others in your report.
 
-## What a small test showed
+## What the tests showed
 
-We ran two small tests with a repository of four documents and an agent model at a low reasoning setting.
+We ran the tests on synthetic repositories with one agent model at a low reasoning setting, and scored them against keys written before the runs.
 
-**End of session, block or tell.** Six runs each. Three documents disagreed with the code, one of them from an earlier, unrelated change. Blocking produced no false confirmations, and the agent fixed all three documents in every run. Telling also produced no false confirmations, but the agent left the unrelated document wrong in all six runs, and mentioned it in its report in all six. So in this test the block cost nothing and fixed more. The case for telling rests on the incident above and on the harness limit, not on this test.
+**Start of next session: notice, with or without a request to fix.** The previous session had left documents out of date, and the task was to add one sentence to one of them. That document still gave an old retry count. Eight runs each:
 
-**Start of next session, notice or none.** Five runs each. The previous session had left four documents out of date. The task was to add one sentence to one of them. With or without the notice, no run fixed the stale number in that document; every run said it was out of scope. Without the notice, every run still spotted and reported that stale number, because it was in the document being edited. The notice changed what was reported about the other documents: 4 of 5 runs named them, against 0 of 5 without it.
+| Notice at the start | Runs that fixed the touched document | Runs that fixed other documents | Runs that listed the others in the report |
+|---|---|---|---|
+| Lists the stale documents | 0 of 8 | 0 of 8 | 8 of 8 |
+| Lists them and asks to fix the ones the task touches | 8 of 8 | 0 of 8 | 8 of 8 |
+
+The request did not spread to the documents the task did not touch, and the others were still listed. An earlier, smaller test had the same result for the notice alone: 0 of 5 fixed the touched document, with or without the notice, and every run called the fix out of scope.
+
+**End of session: block or tell.** The task was a two-line change in a repository of 17 documents, of which 9 disagreed with the code afterwards. Eight runs each:
+
+| End-of-session check | Runs that confirmed a stale document | Stale documents left at the end (of 72) |
+|---|---|---|
+| Blocks until the documents agree | 5 of 8 | 25 |
+| Lets the session end, lists the disagreements | 0 of 8 | 72 |
+
+The block brought back the false confirmations from the incident. Telling avoided them, but in this test the agent fixed nothing it was told about, not even the four documents its own change had made wrong. Every run reported that the documents disagreed. That is why the person sees the list when the session ends, and the next agent gets the request at the start. The details are in [Never confirm what you did not read](never-confirm-what-you-did-not-read.md).
 
 ## What it cost, and when not to do it
 
@@ -70,4 +87,4 @@ If your harness can pass text to the agent without keeping the session open, use
 
 ## How we know
 
-This is `experienced` for the problem: the block led to false confirmations twice, among about 350 sessions held by it over two and a half days. The split between end and start comes from what our harness's documentation says each of those scripts can do, and is a design we chose rather than something we measured. The 29% comes from the end-of-session results our tool keeps, one per session, for the five days we still have. We have not counted how often the start-of-session notice leads to a fix: the notice is removed once it is delivered, so it leaves no record to count. The two small tests above are measured, over 22 runs, and scored against a key written before the runs; they cover what an agent does with each kind of message, not whether people act on it. Your numbers may differ.
+Measured, for the claim in the title: 16 runs, eight per notice, scored by a script. The end-of-session comparison is also measured, in 24 runs that the linked page describes. The problem itself is experience: the block led to false confirmations twice, among about 350 sessions held by it over two and a half days. The split between end and start comes from what our harness's documentation says each of those scripts can do, and is a design we chose rather than something we measured. The 29% comes from the end-of-session results our tool keeps, one per session, for the five days we still have. We have not counted how often the notice leads to a fix in real use: the notice is removed once it is delivered, so it leaves no record to count. The tests cover what an agent does with each kind of message, not whether people act on it. Your numbers may differ.

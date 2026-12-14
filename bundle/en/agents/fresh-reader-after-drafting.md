@@ -1,22 +1,24 @@
 ---
 type: Practice
-title: After drafting, have a reader who did not write the documents read the whole set
-description: A checker with no errors does not say that an ID points at the page it should, or that two pages agree on a value. We hand the finished set to a different agent, with no request written by the author. In one bundle, the checker reported no errors while such readers recorded 226 findings, 32 of them on what IDs point at and on shared values.
+title: "An LLM agent reviewing its own drafts found all 60 errors its notes had put there, as many as a reader who had not written them"
+description: In one bundle, our checker reported no errors while readers who had not written it recorded 226 findings, 32 on what IDs point at and on shared values. So we hand a finished set to a separate reader. In a test of 15 pairs, the author reviewing in the same session found every planted error too, as many as the fresh reader.
 tags: [agents, review, drafting, defects]
 x-okfbp-nav-title: "Fresh reader after drafting"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# After drafting, have a reader who did not write the documents read the whole set
+# An LLM agent reviewing its own drafts found all 60 errors its notes had put there, as many as a reader who had not written them
 
-When you finish writing a set of documents, give it to a reader that did not write it and does not know why it says what it says. Your checker cannot do this reading, and you cannot do it yourself.
+When you finish writing a set of documents, give it to a reader that did not write it and does not know why it says what it says. Your checker cannot do this reading.
+
+**What we measured did not show the author falling short:** in a test of 15 pairs, an agent that reviewed its own drafts found as many errors as a separate reader. The title reports that test. The case for a separate reader rests on the bundle described below and on reasoning.
 
 ## What happened
 
 A checker looks at structure: that frontmatter parses, that links resolve, that each ID exists. It does not look at what an ID points at. A page can cite requirement 14 for a claim that requirement 14 never makes, and the link is valid. Two pages can give the same limit as 30 and 300, and each page is valid. A checker with no findings leaves both in place.
 
-The author does not find these either. The author reads a link and sees what they meant to write. Our tool's guidance for a first audit of existing code says the same about rereading two ends you wrote yourself: it finds nothing. It tells you to prefer tests that really exist and are linked, and to give the rest to a reader that has not seen the history.
+We expected the author not to find these either, because the author reads a link and sees what they meant to write. Our tool's guidance for a first audit of existing code says the same about rereading two ends you wrote yourself: it finds nothing. Our test did not bear this out; see below. That guidance tells you to prefer tests that really exist and are linked, and to give the rest to a reader that has not seen the history.
 
 ## What we did
 
@@ -26,7 +28,7 @@ Three rules keep the reading independent.
 
 - **The author does not write the request.** A request written by the author carries the author's assumptions. The reader gets the standard items and the documents, and nothing else. In a small test this rule made no difference (see below); we keep it because it costs nothing.
 - **The reader reads the documents, not the conversation.** If the answer is only in the author's head, it is a gap in the documents.
-- **Findings are handled by kind.** A finding the agent may fix, it fixes. A finding that touches what a person wants goes into an open question. See [Have agents hand needs, requirements and acceptance criteria back to a person](agents-hand-back-intent-documents.md).
+- **Findings are handled by kind.** A finding the agent may fix, it fixes. A finding that touches what a person wants goes into an open question. See [Agents hand back intent documents](agents-hand-back-intent-documents.md).
 
 Each defect found is recorded twice: in the review record, and as a defect page with its outcome, fixed or accepted, so that a later reader can see what became of it.
 
@@ -47,9 +49,22 @@ The report says how far the reader got. A reader that read half the documents sa
 - **Findings can be wrong.** Each one needs a decision: fix it, raise it or accept it.
 - **A small set does not need it.** For a few pages that you wrote today, reading them tomorrow may be enough.
 
+## What a test showed
+
+We had an agent write the pages and then review them. The author got the titles of 24 requirements and its own notes, and wrote 12 design pages without opening the requirements. The notes held six wrong beliefs: three values that disagree with a requirement, two citations of the wrong requirement, and one count that differed between two pages. The author then reviewed its pages in the same session, against the full requirement pages and the standard review items. A separate session got the same requirement pages, the same drafts and the same items, and nothing else. We ran 15 such pairs, after 12 pairs that set the difficulty and did not count.
+
+| Reviewer | Errors in the drafts found (of 60) | Pairs where it found more |
+|---|---|---|
+| The author, same session | 60 | 0 |
+| A reader who had not written them | 60 | 0 |
+
+The two wrong citations never reached the drafts. Seeing the requirement titles, the author cited the right requirement in all 30 cases and added a note about the mismatch. The four value errors reached the drafts in every pair, and both reviewers found every one. The author also raised 29 other points and the reader 18, mostly small gaps between a page and a requirement's wording; we did not score those.
+
+So in this setup the author's own review was as good as a fresh reader's. The setup was small, the review came right after the drafting, and the requirement pages were in front of both reviewers. The bundle above was about 140 documents written over many sessions, and no one compared the readers with the author's own review there.
+
 ## How we know
 
-Experienced, with two parts measured.
+Measured, for the claim in the title: 15 pairs, scored by a script against a key written before the runs, and checked by eye for three pairs. The advice to use a separate reader is still experience and reasoning, and two other parts were measured earlier.
 
 **What the checker said, and what the readers found.** We went back to the state of one bundle, then about 140 documents, just before readers who had not written it read the whole set. Our checker, run on that state, reported 0 errors. Its 69 warnings were about tests not yet automated and about drift from code or tests. None was about what an ID points at or whether values agree. Two reading agents then read 95 of the documents, about 870 document pairs in all, and recorded 226 findings on 64 documents. 32 were about an ID pointing at the wrong page, a value shared between pages, or a copied value. The same day, 131 of the design and test-design findings and 28 findings from a second reading were fixed. The records do not say how many findings were wrong.
 
@@ -57,4 +72,4 @@ Experienced, with two parts measured.
 
 A search can find some value disagreements before a reader does, if it reads page bodies and shows the line that matched. It still misses a value written in other words. See [Searching only frontmatter for a conflicting value misses values stated in page bodies](frontmatter-search-misses-conflicts-in-bodies.md).
 
-We have not compared a reader with the agent that actually wrote the documents. In the test, the request only claimed to come from the author. We have no count of defects that readers missed in real bundles. An earlier version of this page cited 25 recorded defects as found by readers; those were product defects from a review before a release, not findings from reading documents, so we no longer use them here. Your numbers may differ.
+In the earlier test, the request only claimed to come from the author; the test above compared a reader with the agent that wrote the pages. It used one agent model at a low reasoning setting and a small synthetic set. We have no count of defects that readers missed in real bundles. An earlier version of this page cited 25 recorded defects as found by readers; those were product defects from a review before a release, not findings from reading documents, so we no longer use them here. Your numbers may differ.

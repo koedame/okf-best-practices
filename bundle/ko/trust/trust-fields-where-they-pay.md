@@ -7,7 +7,7 @@ x-okfbp-nav-title: "신뢰 필드를 둘 곳"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/trust-fields-where-they-pay.md
-x-okfbp-source-sha256: "cbb251c92fb866a34a9dc3f397fc2e3c0b2a0c653738401f52f19162d0e04b59"
+x-okfbp-source-sha256: "ab0ab723f9ea77f19f1b9c1c3a05ea67546236288b5c2db1d16a9db7593b9c01"
 ---
 
 # 원본을 따라 갱신해야 하는 페이지에만 신뢰 필드를 두세요
@@ -24,7 +24,7 @@ OKF의 출처 필드와 신뢰 필드는 선택 사항입니다. 도구가 이 �
 | `generated` | `{ by, at }`이며 `by`가 필수입니다. `generated.at`은 콘텐츠가 마지막으로 의미 있게 바뀐 시각입니다. 공백, 서식, 링크만 고친 경우에는 갱신하지 않습니다. (§5.2) |
 | `verified` | `{ by, at }` 이벤트의 목록이며 두 키 모두 필수입니다. 둘 중 하나라도 없는 이벤트는 무시됩니다. 이벤트가 하나뿐이면 매핑 하나로 써도 됩니다. (§5.2) |
 | trust tier | 유효한 `verified` 이벤트로 계산합니다. [팀 행위자의 확인은 사람의 검토로 치지 않으니, 행위자 이름부터 정하세요](team-is-not-human.md)를 참고하세요. (§5.3) |
-| `status`, `stale_after` | 수명 주기입니다. [status 값은 세 가지](three-status-values.md)와 [검토 날짜가 실제로 정해져 있을 때만 stale_after를 쓰고, 오래된 페이지는 이력으로 찾아내세요](stale-after-or-history.md)를 참고하세요. (§5.4, §5.5) |
+| `status`, `stale_after` | 수명 주기입니다. [status 값은 세 가지](three-status-values.md)와 [stale_after와 이력](stale-after-or-history.md)을 참고하세요. (§5.4, §5.5) |
 
 시각은 RFC 3339 date-time이거나 전체 날짜입니다. 오프셋이 없는 date-time은 유효하지 않으며, `generated.at`과 `verified[].at`은 date-time으로 쓰는 것을 권장합니다(OKF v0.3 §5). 콘텐츠 해시를 위한 키는 없습니다. 해시는 `x-<producer>-<name>` 형식의 확장 키에 둡니다(OKF v0.3 §4.1).
 
@@ -67,7 +67,7 @@ verified:
 
 ![신뢰 필드는 불일치가 생기면 작업을 멈춰야 하는 곳에만 두었습니다.](trust-fields-where-they-pay.svg)
 
-나머지 번들에는 `type`, `title`, `description`만 있고 신뢰 필드는 없습니다. 이 번들에서는 오래된 페이지를 버전 이력으로 찾아냅니다. [검토 날짜가 실제로 정해져 있을 때만 stale_after를 쓰고, 오래된 페이지는 이력으로 찾아내세요](stale-after-or-history.md)를 참고하세요.
+나머지 번들에는 `type`, `title`, `description`만 있고 신뢰 필드는 없습니다. 이 번들에서는 오래된 페이지를 버전 이력으로 찾아냅니다. [stale_after와 이력](stale-after-or-history.md)을 참고하세요.
 
 ## 비용과 적용하지 말아야 할 경우
 

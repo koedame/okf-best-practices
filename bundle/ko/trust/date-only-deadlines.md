@@ -7,7 +7,7 @@ x-okfbp-nav-title: "날짜만 쓴 기한"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/date-only-deadlines.md
-x-okfbp-source-sha256: "35dad731f038777e5c0545edcc9df88795978f6d571a8b1b4e3c9980b353d8cc"
+x-okfbp-source-sha256: "b6e18364a20ebb945d4ccc41498e355df33f10215cb34488d119b8c9c0a4fd7a"
 ---
 
 # 날짜만 쓴 stale_after는 읽는 쪽마다 다른 시각이 되므로 오프셋을 쓰세요
@@ -92,7 +92,7 @@ def check_stale_after(page):
 - **값이 길어지고 읽기 어려워집니다.** `"2027-04-01T00:00:00+09:00"`은 `2027-03-31`보다 한눈에 전하는 내용이 적고, 다음 날을 가리킵니다.
 - **다른 읽는 쪽은 고칠 수 없습니다.** 날짜를 현지 자정으로 읽는 소비자는 계속 틀립니다. 오프셋은 그 차이가 문제가 되는 경우를 없앱니다. 우리가 돌린 실행에서는 두 오프셋 값 모두에서 모든 읽기 방식이 같은 시각을 냈습니다.
 
-하루이틀 차이가 중요하지 않다면, 예를 들어 1년에 한 번 하는 검토라면, 날짜만 써도 괜찮습니다. 다만 직접 읽는 기준으로 그날이 끝나기 최대 35시간 전에 만료된다고 예상해 두세요. `stale_after`를 아예 쓰지 않는다면 이 페이지의 내용은 해당하지 않습니다. [검토 날짜가 실제로 정해져 있을 때만 stale_after를 쓰고, 오래된 페이지는 이력으로 찾아내세요](stale-after-or-history.md)를 참고하세요.
+하루이틀 차이가 중요하지 않다면, 예를 들어 1년에 한 번 하는 검토라면, 날짜만 써도 괜찮습니다. 다만 직접 읽는 기준으로 그날이 끝나기 최대 35시간 전에 만료된다고 예상해 두세요. `stale_after`를 아예 쓰지 않는다면 이 페이지의 내용은 해당하지 않습니다. [stale_after와 이력](stale-after-or-history.md)을 참고하세요.
 
 ## 근거
 

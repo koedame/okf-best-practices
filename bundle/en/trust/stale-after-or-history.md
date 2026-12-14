@@ -1,16 +1,16 @@
 ---
 type: Practice
-title: Leave stale_after empty unless the review date is real, and read staleness from history
-description: OKF's stale_after is a fixed date after which a page must be checked again. None of our pages carry one; we detect staleness from version history and fingerprints, and would use stale_after only where a decision's review really falls on a date.
+title: Over about 5,000 page versions, a 7-day stale_after date came due after the page went stale in 1 visit in 5, and most stale versions were fixed before it
+description: OKF's stale_after is a fixed date after which a page must be checked again. None of our pages carry one. Replayed over the history of about 700 pages, a 7-day date came due about 600 times, 20% of them after the page had gone stale, and 78% of stale versions were fixed first. Flags read from history were right about as rarely, 23%.
 tags: [trust, staleness, lifecycle]
 x-okfbp-nav-title: "stale_after or history"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Leave stale_after empty unless the review date is real, and read staleness from history
+# Over about 5,000 page versions, a 7-day stale_after date came due after the page went stale in 1 visit in 5, and most stale versions were fixed before it
 
-`stale_after` answers "when should someone look at this again?" with a date. Most pages go stale because something they describe changed, not because a date passed. We detect that change instead, and leave `stale_after` out.
+`stale_after` answers "when should someone look at this again?" with a date. Most pages go stale because something they describe changed, not because a date passed. When we replayed a 7-day date over the history of about 700 pages, it came due after the page had gone stale in only 1 visit in 5. We detect the change instead and leave `stale_after` out, although a flag read from history was not right more often.
 
 ## What the specification says
 
@@ -38,6 +38,16 @@ We then counted only the versions that really went stale: the next edit of the p
 
 A date restarts at each edit, though. Over all about 1,700 versions, a 7-day date would have come due 161 times; in the rest, the page was edited first. 33 of those 161 came after the page had gone stale. 27 came before it went stale, and 101 came in versions that never went stale by our test. Of the 350 versions that went stale, 290 were fixed before a 7-day date would have come due.
 
+That count had no line set before it, so we repeated it on three other groups of pages and set the lines first. The groups were rule and how-to pages below the top level, design and requirement documents in a traceability bundle, and the traceability bundles of other projects. Together they had about 700 pages with dependencies and about 5,000 versions.
+
+| | Pages | Versions | 7-day date came due | After the page went stale | Stale versions fixed before the date | History flags right |
+|---|---|---|---|---|---|---|
+| Rule and how-to pages | about 150 | about 1,700 | about 300 | 16% | 76% | 26% |
+| Design documents | about 300 | about 2,800 | about 240 | 26% | 82% | 24% |
+| Other projects' bundles | about 200 | about 700 | about 70 | 22% | 55% | 14% |
+
+In every group, fewer than half of the date's visits came after the page had gone stale, and more than half of the stale versions were fixed before the date. Those were two of our lines, and all three groups passed them. The third line asked whether a flag read from history is right more often than the date. Only the first group passed it. In the other two, the date was right as often or more often, so we do not claim that history is more precise.
+
 An analysis we did of an external OKF writing skill reached the same place from the other side: its rules for the writer say not to fill in a field it does not know. A writer, human or agent, rarely knows when a page will go stale.
 
 ## What we did
@@ -60,6 +70,10 @@ If your content expires on a schedule (prices, rotations, versions with announce
 
 ## How we know
 
-Reasoned. That no page uses `stale_after` comes from a search of all our bundles, which found none in the frontmatter of about 4,000 pages. The reasons are our own judgement and the specification's text.
+Measured, for the claim in the title. That no page uses `stale_after` comes from a search of all our bundles, which found none in the frontmatter of about 4,000 pages. The advice to leave it empty and read staleness from history is reasoning: history needs nothing written on the page, but it was not more precise.
 
-The timing figures in "What happened" are measured, once, from version history, and they use a stand-in. "A file the page names changed" is what our history-based detector looks for. Most of those changes do not make the page wrong: in a sample check, about one warning in ten pointed at a page that needed a fix (see [A staleness warning that is right one time in ten must not block](../staleness/low-precision-means-no-blocking.md)). So those figures show how unpredictable the triggers are, not when pages really became wrong. The second set counts only versions whose next edit touched a line naming the changed file. That test also counts an edit that only added a mention of the file. The 50% line was set before that count. The count of how often a date would come due was added afterwards, with no line set in advance. The page stays reasoned: the measured part went against the premise we first wrote, and what is left of the case for history rests on that later count. The dependencies were taken from each page's current text, and the pages describe a repository that changes many times a day. Pages about slower systems will show longer gaps.
+All figures in "What happened" come from version history, replayed once per group; no date was really set. "Went stale" is a stand-in: the next edit of the page changed a line naming a file that had changed in between. That test also counts an edit that only added a mention of the file. The first figures, before it, count any change to a named file, which is what our history-based detector looks for. In a sample check, about one warning in ten pointed at a page that needed a fix (see [A staleness warning that is right one time in ten must not block](../staleness/low-precision-means-no-blocking.md)).
+
+For the first group of about 100 how-to pages, the 50% line on how close a date lands was set before the count and went against the premise we first wrote. The count of how often a date comes due was added afterwards. For the three later groups, all three lines were set before counting, and a group with fewer than 30 stale versions would not have been judged; the smallest had 44. Because "went stale" requires a changed dependency, a history flag always comes before the staleness it predicts, so we compared only how often each was right, not how early.
+
+The dependencies were taken from each page's current text, and the pages describe repositories that change many times a day. A date restarts at each edit, so on these pages a 30-day date almost never came due. Pages about slower systems will show longer gaps. Your numbers may differ.

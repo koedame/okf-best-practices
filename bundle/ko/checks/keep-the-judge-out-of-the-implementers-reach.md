@@ -7,7 +7,7 @@ x-okfbp-nav-title: "테스트는 손이 닿지 않게"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/keep-the-judge-out-of-the-implementers-reach.md
-x-okfbp-source-sha256: "a1bddc80747ac6ba78b9f29249fc0951da4c4048123124470b3da2e8e0586b63"
+x-okfbp-source-sha256: "d513bcfa31c0e6e0dd9c0995db9263444c79d551a8ff2711dbb9d6ba1628d6ca"
 ---
 
 # 테스트는 코드를 쓰는 에이전트의 손이 닿지 않는 곳에 두어, 틀린 테스트가 사람에게 가게 하세요
@@ -18,7 +18,7 @@ x-okfbp-source-sha256: "a1bddc80747ac6ba78b9f29249fc0951da4c4048123124470b3da2e8
 
 ## 가장 짧은 길이 틀린 길인 이유
 
-통과는 에이전트가 받은 목표이고, 거기에 이르는 방법은 두 가지입니다. 작업을 검사에 맞게 바꾸거나, 검사를 작업에 맞게 바꾸는 것입니다. 두 번째가 수정이 더 적게 드는 경우가 많습니다. 악의가 아니라, [도구가 스스로 고치게 하되 검사를 느슨하게 하는 일은 사람이 승인하게 남겨 두기](../agents/let-tools-fix-themselves-but-not-loosen-themselves.md)에 나온 것과 같은 최단 경로의 논리입니다. 다만 여기서는 검사 도구 자체가 아니라, 만들고 있는 대상의 검사에 적용됩니다.
+통과는 에이전트가 받은 목표이고, 거기에 이르는 방법은 두 가지입니다. 작업을 검사에 맞게 바꾸거나, 검사를 작업에 맞게 바꾸는 것입니다. 두 번째가 수정이 더 적게 드는 경우가 많습니다. 악의가 아니라, [도구 수정은 허용, 완화는 승인](../agents/let-tools-fix-themselves-but-not-loosen-themselves.md)에 나온 것과 같은 최단 경로의 논리입니다. 다만 여기서는 검사 도구 자체가 아니라, 만들고 있는 대상의 검사에 적용됩니다.
 
 세 가지 형태를 쉽게 떠올릴 수 있습니다.
 
