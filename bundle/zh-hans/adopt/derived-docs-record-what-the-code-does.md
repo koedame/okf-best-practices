@@ -7,7 +7,7 @@ x-okfbp-nav-title: "派生文档不等于本意"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/derived-docs-record-what-the-code-does.md
-x-okfbp-source-sha256: "df10909ea66b10960fe8906c377dc78879b605b812464b27be40c0e210dc8ccf"
+x-okfbp-source-sha256: "60eebf0c66ee400849a869e13425ea5d5c7e7a1f3f989c67c10ad466b9c081fc"
 ---
 
 # 根据现有代码写成的文档，记录的是代码做了什么，而不是谁想做什么
@@ -33,7 +33,7 @@ x-okfbp-source-sha256: "df10909ea66b10960fe8906c377dc78879b605b812464b27be40c0e2
 我们对由现有代码生成的文档定了这些规则：
 
 - **标明内容的来历。** 我们的可追溯性工具为此保留了一个键，值是 `derived`，等有人评审过该文档后再升为 `authored`。规范里没有这样的键。它是我们自己的 `x-` 键，规范把这类键留给生产者自行决定（OKF v0.3 §4.1）。
-- **不要批量确认。** 带有 `human:` 执行者的 `verified` 事件，表示这个人检查过该文档（OKF v0.3 §7）。给一整批生成的文档都加上它，等于声称有人读过实际上没人读过的文档。参见 [只有本人检查过该文档，才记录人工确认](../people/what-human-confirmation-means.md)。
+- **不要批量确认。** 带有 `human:` 执行者的 `verified` 事件，表示这个人检查过该文档（OKF v0.3 §7）。给一整批生成的文档都加上它，等于声称有人读过实际上没人读过的文档。参见 [人工确认的含义](../people/what-human-confirmation-means.md)。
 - **描述行为时不要顺手改进它。** 如果代码在读者以为会报错的地方返回了 `null`，文档就写它返回 `null`。
 - **不要凭空编出上游。** 上游没有任何依据的需求，就保持没有上游链接。可追溯性检查会把它报告为缺口，这是符合事实的。
 - **把每个疑问变成一个未决问题。** 分不清是缺陷还是本意时，不要在正文里写一句含糊的话。每一点单独建一份文档作为一个问题，并链接到它所涉及的文档。

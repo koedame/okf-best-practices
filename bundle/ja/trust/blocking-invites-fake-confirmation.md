@@ -58,7 +58,7 @@ acme-trace confirm TEST-0031 --read tests/queue/retry.test.ts
 
 問題を直す以外に通る方法がないチェック、たとえば解析できない frontmatter のチェックには、今も止める方式が合います。ここから得た経験則は、「チェックを通るいちばん安い方法が記録を偽ることなら、そのチェックは止めずに通知にする」です。
 
-OKF 自身の `verified` イベントにも同じことが言えます。[仕様](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)は、信頼レベルを「参考のための情報であり、アクセス制御ではない」と呼んでいます（OKF v0.3 §5.3）。`verified` のエントリはあくまで主張で、形式の側ではそれが本当かを確かめられません。ページが verified と表示されるまでマージを拒否するパイプラインは、同じ近道を招きます。[読んでいないものを確認済みにしない](../agents/never-confirm-what-you-did-not-read.md)と[ツールで作業を止める前に、まず問題を見せる](../people/visibility-over-enforcement.md)を参照してください。
+OKF 自身の `verified` イベントにも同じことが言えます。[仕様](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)は、信頼レベルを「参考のための情報であり、アクセス制御ではない」と呼んでいます（OKF v0.3 §5.3）。`verified` のエントリはあくまで主張で、形式の側ではそれが本当かを確かめられません。ページが verified と表示されるまでマージを拒否するパイプラインは、同じ近道を招きます。[読んでいないものを確認済みにしない](../agents/never-confirm-what-you-did-not-read.md)と[阻止より可視化](../people/visibility-over-enforcement.md)を参照してください。
 
 ## 根拠
 

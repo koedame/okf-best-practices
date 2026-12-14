@@ -7,7 +7,7 @@ x-okfbp-nav-title: "알 수 없는 사실을 기록할 곳"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/where-to-record-unknowns.md
-x-okfbp-source-sha256: "a551217829ea72a1934687887087cbfe6741eb8be215f0df7fb73acacd1be3d8"
+x-okfbp-source-sha256: "c20b7fbec0f579fbad2704305b1a431685cb73f848bf8426a6ca7c4801cf6c18"
 ---
 
 # 에이전트는 알 수 없는 사실을 추측으로 채우지 않았으므로, 기록할 곳은 형식을 기준으로 고르세요
@@ -136,4 +136,4 @@ status: draft
 
 시간이 지나 오래된 알 수 없는 사실, 개념과 어긋나는 목록, 사용자에게 물어볼 수 있는 작성자는 테스트하지 않았습니다. OKF 리포지토리의 스킬과 유효성 검사 도구는 커밋 dfef2d1의 것입니다. `x-acme-open-questions` 테스트에서는 블록 스타일 YAML을 썼습니다. `{q: How many retries?, c: x}`처럼 값이 `?`로 끝나는 flow 스타일 매핑은 PyYAML 6.0.4에서 불러오지 못했고, js-yaml 5.5.0과 `yaml` 패키지 2.9.1은 불러왔습니다.
 
-항목이 미해결로 남아 있는 동안 할 일은 [미해결 질문에는 잠정 답변과 마감일, 담당자를 두세요](../people/give-open-questions-a-provisional-answer-and-a-closing-day.md)를 참고하세요. 결정의 바탕이 된 가정은 [모든 의사 결정 기록에 검증하지 않은 것을 적는 절을 두세요](../people/write-down-what-you-did-not-verify.md)에서 다룹니다. [여러 페이지나 목록이 필요한 질문, 적혀 있지 않다고 인정해야 하는 질문에서도 OKF 형태는 정확도를 높이지 않았습니다](structure-and-harder-questions.md)에서도 독자는 추측하지 않았습니다.
+항목이 미해결로 남아 있는 동안 할 일은 [미해결 질문의 잠정 답변](../people/give-open-questions-a-provisional-answer-and-a-closing-day.md)을 참고하세요. 결정의 바탕이 된 가정은 [검증하지 않은 것 적기](../people/write-down-what-you-did-not-verify.md)에서 다룹니다. [여러 페이지나 목록이 필요한 질문, 적혀 있지 않다고 인정해야 하는 질문에서도 OKF 형태는 정확도를 높이지 않았습니다](structure-and-harder-questions.md)에서도 독자는 추측하지 않았습니다.

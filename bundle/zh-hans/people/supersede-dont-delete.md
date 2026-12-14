@@ -6,7 +6,7 @@ tags: [decisions, status, lifecycle, people]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/supersede-dont-delete.md
-x-okfbp-source-sha256: "d16e56a5ed98aa5e766baa715841602ca4aff5ec236cfc3e1b0da43317a50621"
+x-okfbp-source-sha256: "0c20024f5ca608005e7e608148f0628d00b8f7946b78171114f677b0f9df8bfc"
 ---
 
 # 决策被取代时，保留旧记录并标记
@@ -21,7 +21,7 @@ x-okfbp-source-sha256: "d16e56a5ed98aa5e766baa715841602ca4aff5ec236cfc3e1b0da433
 
 **部分取代**。一份旧记录里有六项决策，第一项是“不把我们的文档迁移到 OKF”。不到一周，新记录推翻了这一项；其余五项讲的是如何检测过时，仍然有效。如果删掉旧记录，或者把它整体标为已弃用，这五项仍然有效的决策就看不到了。
 
-**整体取代**。一份记录规定，某项检查要阻止工作会话结束；几天后，另一份记录取代了它，改为由同一项检查发出通知 (参见[先用工具展示问题，再考虑用它拦下工作](visibility-over-enforcement.md))。旧记录里已经没有任何内容适用。
+**整体取代**。一份记录规定，某项检查要阻止工作会话结束；几天后，另一份记录取代了它，改为由同一项检查发出通知 (参见[可见优先于强制](visibility-over-enforcement.md))。旧记录里已经没有任何内容适用。
 
 ## 我们的做法
 
@@ -62,7 +62,7 @@ Accepted. Decision 1 (do not move documents to OKF) is replaced by
 
 ## 为什么不删除
 
-- **决策思路仍然可读**。旧记录写明了做决定时已知什么、假定了什么。如果它还列出了没有验证的内容，读者就能看出后来是哪项假设落空了 (参见[给每份决策记录加一节“没有验证的内容”](write-down-what-you-did-not-verify.md))。
+- **决策思路仍然可读**。旧记录写明了做决定时已知什么、假定了什么。如果它还列出了没有验证的内容，读者就能看出后来是哪项假设落空了 (参见[写下没有验证的内容](write-down-what-you-did-not-verify.md))。
 - **链接不会失效**。其他页面、提交信息和议题都按编号引用旧记录。约 100 个其他文件和 27 条提交信息都按编号引用了我们那 14 份已弃用的记录。如果删掉它们，这些引用就全都指向不存在的东西了。
 - **读者可以过滤**。消费者不认识的 status 值不会被当作 stable，而 `deprecated` 会把概念排除在当前知识之外 (OKF v0.3 §5.4)。遵循 `status` 的智能体会跳过旧记录，除非有人问起历史。
 

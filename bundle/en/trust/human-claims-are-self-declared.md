@@ -51,4 +51,4 @@ We then turned on `verify-author: error` with an email list for one person. The 
 
 When we first counted, about 20 bundle configurations had no `identities` or `verify-author`, and the 25 `human:` verifications we found, all in one bundle, were self-declared. A later count of 24 configurations still found no bundle that turns the check on, although `human:` reviews now sit in several bundles. We did not run the check against those reviews, so we cannot say how many would match. We found no case of a wrong or false sign-off in real use, and we did not look for one. Your numbers may differ.
 
-See [Record a human confirmation only when that person checked that document](../people/what-human-confirmation-means.md) for the rule we follow instead, and [A team actor is never a human review](team-is-not-human.md) for the names that stay machine-confirmed.
+See [What human confirmation means](../people/what-human-confirmation-means.md) for the rule we follow instead, and [A team actor is never a human review](team-is-not-human.md) for the names that stay machine-confirmed.

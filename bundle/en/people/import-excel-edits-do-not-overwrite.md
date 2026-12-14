@@ -28,7 +28,7 @@ Our traceability tool exports and imports spreadsheets with these rules. The too
 - **Fingerprint every column the sheet can change.** The fingerprint decides what counts as "changed in the document". Ours covered the title, the description and the body, but not the links or the status. A document whose links or status changed after the export was not marked as a conflict.
 - **Report deleted rows, do not act on them.** A row missing from the spreadsheet goes into a `removed` list. A person confirms it before the document is deprecated; see [When a decision is replaced, keep the old record and mark it](supersede-dont-delete.md).
 - **Keep unknown columns.** A column the exporter did not write is returned as extra data, not dropped. A reviewer who adds a "comment" column has told you something.
-- **Report edits to fields that are not theirs to edit.** If a reviewer changes a trust value in the sheet, the import lists it separately. A reviewer typing "reviewed" in a cell is not a human confirmation of a document; see [Record a human confirmation only when that person checked that document](what-human-confirmation-means.md).
+- **Report edits to fields that are not theirs to edit.** If a reviewer changes a trust value in the sheet, the import lists it separately. A reviewer typing "reviewed" in a cell is not a human confirmation of a document; see [What human confirmation means](what-human-confirmation-means.md).
 - **Do not raise trust on import.** A document updated from the spreadsheet stays unconfirmed until a person looks at the difference.
 
 A report from the import looks like this:

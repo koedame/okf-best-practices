@@ -7,7 +7,7 @@ x-okfbp-nav-title: 確認済みの 3 つの意味
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/three-things-called-confirmed.md
-x-okfbp-source-sha256: "9bbe4409408a416f7c0cf7c8a2a5a3a86b72ab576d2f46a1ebb7bc05671499c4"
+x-okfbp-source-sha256: "ecddb156ddb642abf1e57cb577afce05a398d6749d0ca05dee7d425cdcf1377d"
 ---
 
 # 「確認済み」と呼ばれるものには 3 つの別の意味があるので、記録を 3 つ持つ
@@ -75,4 +75,4 @@ x-acme-validated:
 
 私たちのバンドルでは、持ち主へリンクしているニーズのページが 13 あり、1 つのバンドルに 5、別のバンドルに 8 あります。どれにも妥当性確認はありません。そのため、実際の運用で状態を分けていたことで間違いを防げた例は 1 つもなく、手戻りが減るとも言えません。リンクと妥当性確認の記録は、それらのバンドルの frontmatter を 1 回検索して数えました。読み手の環境では、数値が違う可能性があります。
 
-誰がレビューに署名してよいかは[team アクターは人によるレビューにならないので、アクター名は先に決める](team-is-not-human.md)を、人の名前を記録に入れるときは[人による確認を記録するのは、その人がそのドキュメントを確認したときだけにする](../people/what-human-confirmation-means.md)を参照してください。
+誰がレビューに署名してよいかは[team アクターは人によるレビューにならないので、アクター名は先に決める](team-is-not-human.md)を、人の名前を記録に入れるときは[人による確認の意味](../people/what-human-confirmation-means.md)を参照してください。

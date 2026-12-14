@@ -7,7 +7,7 @@ x-okfbp-nav-title: "不明な事実の記録場所"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/where-to-record-unknowns.md
-x-okfbp-source-sha256: "a551217829ea72a1934687887087cbfe6741eb8be215f0df7fb73acacd1be3d8"
+x-okfbp-source-sha256: "c20b7fbec0f579fbad2704305b1a431685cb73f848bf8426a6ca7c4801cf6c18"
 ---
 
 # エージェントは不明な事実を推測で埋めなかったので、記録の置き場所は形式の都合で選ぶ
@@ -136,4 +136,4 @@ status: draft
 
 陳腐化する不明な事実、コンセプトと食い違う一覧、利用者に質問できる書き手は、テストしていません。OKF のリポジトリのスキルとバリデーターは、コミット dfef2d1 のものです。`x-acme-open-questions` のテストでは、ブロックスタイルの YAML を使いました。値が `?` で終わるフロースタイルのマッピング、たとえば `{q: How many retries?, c: x}` は PyYAML 6.0.4 では読み込めず、js-yaml 5.5.0 と `yaml` パッケージ 2.9.1 では読み込めました。
 
-未決事項が開いたままのあいだにすることは、[未決事項には、暫定の答えと、期日と、閉じる担当者を持たせる](../people/give-open-questions-a-provisional-answer-and-a-closing-day.md)を参照してください。決定の前提になった仮定は、[決定レコードには必ず、確認していないことを書く節を設ける](../people/write-down-what-you-did-not-verify.md)で扱っています。[複数のページ、一覧、「書かれていない」という答えが要る質問でも、OKF の形で精度は上がらなかった](structure-and-harder-questions.md)でも、読み手は推測を控えました。
+未決事項が開いたままのあいだにすることは、[未決事項の暫定の答え](../people/give-open-questions-a-provisional-answer-and-a-closing-day.md)を参照してください。決定の前提になった仮定は、[未確認事項の節](../people/write-down-what-you-did-not-verify.md)で扱っています。[複数のページ、一覧、「書かれていない」という答えが要る質問でも、OKF の形で精度は上がらなかった](structure-and-harder-questions.md)でも、読み手は推測を控えました。

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Lo derivado no es intención"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/derived-docs-record-what-the-code-does.md
-x-okfbp-source-sha256: "df10909ea66b10960fe8906c377dc78879b605b812464b27be40c0e210dc8ccf"
+x-okfbp-source-sha256: "60eebf0c66ee400849a869e13425ea5d5c7e7a1f3f989c67c10ad466b9c081fc"
 ---
 
 # Los documentos escritos a partir del código existente recogen lo que hace el código, no lo que alguien pretendía
@@ -33,7 +33,7 @@ Esperábamos un problema y fijamos las reglas antes de generar nada. El razonami
 Nuestras reglas para los documentos generados a partir de código existente:
 
 - **Marcar el origen del contenido.** Nuestra herramienta de trazabilidad tiene una clave para esto, con el valor `derived` hasta que una persona revisa el documento y se pasa a `authored`. La especificación no tiene esa clave. Es una clave `x-` propia, que la especificación deja a cargo de los productores (OKF v0.3 §4.1).
-- **No confirmar en bloque.** Un evento `verified` con un actor `human:` dice que esa persona comprobó el documento (OKF v0.3 §7). Añadirlo a toda una tanda generada equivale a decir que personas leyeron documentos que nadie ha leído. Véase [Registrar una confirmación humana solo cuando esa persona haya comprobado ese documento](../people/what-human-confirmation-means.md).
+- **No confirmar en bloque.** Un evento `verified` con un actor `human:` dice que esa persona comprobó el documento (OKF v0.3 §7). Añadirlo a toda una tanda generada equivale a decir que personas leyeron documentos que nadie ha leído. Véase [Qué significa la confirmación humana](../people/what-human-confirmation-means.md).
 - **No mejorar el comportamiento al describirlo.** Si el código devuelve `null` donde se esperaría un error, el documento dice que devuelve `null`.
 - **No inventar un origen.** Un requisito que nada anterior explica queda sin enlace ascendente. Una comprobación de trazabilidad lo señala entonces como una laguna, y es cierto.
 - **Convertir cada duda en una pregunta abierta.** Si no se distingue un defecto de una intención, no se escribe una frase con reservas en el texto. Se crea una pregunta por punto, como documento propio, y se enlaza con el documento al que se refiere.

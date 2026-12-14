@@ -7,7 +7,7 @@ x-okfbp-nav-title: "확인됨이라 불리는 세 가지"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/three-things-called-confirmed.md
-x-okfbp-source-sha256: "9bbe4409408a416f7c0cf7c8a2a5a3a86b72ab576d2f46a1ebb7bc05671499c4"
+x-okfbp-source-sha256: "ecddb156ddb642abf1e57cb577afce05a398d6749d0ca05dee7d425cdcf1377d"
 ---
 
 # "확인됨"이라 불리는 것은 서로 다른 세 가지이므로 기록도 세 개로 나누세요
@@ -75,4 +75,4 @@ x-acme-validated:
 
 우리 번들에서 요구 페이지 13개가 소유자에게 링크하며, 한 번들에 5개, 다른 번들에 8개입니다. 타당성 확인이 있는 페이지는 하나도 없습니다. 따라서 실제로 쓰는 중에 상태를 나눠 둔 덕에 실수를 잡은 사례가 없고, 재작업이 줄어든다고 말할 수도 없습니다. 링크와 타당성 확인 기록은 그 번들들의 frontmatter를 한 번 검색해서 셌습니다. 독자의 환경에서는 수치가 다를 수 있습니다.
 
-검토에 누가 서명할 수 있는지는 [팀 행위자의 확인은 사람의 검토로 치지 않으니, 행위자 이름부터 정하세요](team-is-not-human.md)를, 사람의 이름을 언제 적는지는 [사람이 그 문서를 확인했을 때만 사람의 확인을 기록하세요](../people/what-human-confirmation-means.md)를 참고하세요.
+검토에 누가 서명할 수 있는지는 [팀 행위자의 확인은 사람의 검토로 치지 않으니, 행위자 이름부터 정하세요](team-is-not-human.md)를, 사람의 이름을 언제 적는지는 [사람의 확인이 뜻하는 것](../people/what-human-confirmation-means.md)을 참고하세요.

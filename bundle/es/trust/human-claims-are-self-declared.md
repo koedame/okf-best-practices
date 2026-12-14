@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Visto bueno humano autodeclarado"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/human-claims-are-self-declared.md
-x-okfbp-source-sha256: "8b73f1939e70b545094c6ce3bc062aa1d41736718a2a84ef98cece08549dd246"
+x-okfbp-source-sha256: "fef9684df38af615771287d9d72e83e56dd4598616c280ef0f9f3f534fa8562b"
 ---
 
 # El visto bueno humano es autodeclarado, y quien escriba el comando lo deja registrado
@@ -53,4 +53,4 @@ Después activamos `verify-author: error` con una lista de correos para una pers
 
 Cuando contamos por primera vez, unas 20 configuraciones de bundles no tenían `identities` ni `verify-author`, y las 25 verificaciones `human:` que encontramos, todas en un bundle, eran autodeclaradas. Un recuento posterior de 24 configuraciones siguió sin encontrar ningún bundle que active la comprobación, aunque ahora hay revisiones `human:` en varios bundles. No ejecutamos la comprobación sobre esas revisiones, así que no podemos decir cuántas coincidirían. No encontramos ningún caso de visto bueno equivocado o falso en el uso real, y no lo buscamos. Las cifras de otros equipos pueden ser distintas.
 
-Véase [Registrar una confirmación humana solo cuando esa persona haya comprobado ese documento](../people/what-human-confirmation-means.md) para la regla que seguimos en su lugar, y [Un actor team nunca es una revisión humana](team-is-not-human.md) para los nombres que se quedan en «confirmado por una máquina».
+Véase [Qué significa la confirmación humana](../people/what-human-confirmation-means.md) para la regla que seguimos en su lugar, y [Un actor team nunca es una revisión humana](team-is-not-human.md) para los nombres que se quedan en «confirmado por una máquina».

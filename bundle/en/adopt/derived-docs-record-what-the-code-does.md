@@ -31,7 +31,7 @@ We expected a problem and set the rules before we generated anything. The reason
 Our rules for documents generated from existing code:
 
 - **Mark where the content came from.** Our traceability tool keeps a key for this, with the value `derived` until a person has reviewed the document and it is raised to `authored`. The specification has no such key. It is our own `x-` key, which the specification leaves to producers (OKF v0.3 §4.1).
-- **Do not confirm in bulk.** A `verified` event with a `human:` actor says that person checked the document (OKF v0.3 §7). Adding one to a whole generated batch says people read documents that nobody has read. See [Record a human confirmation only when that person checked that document](../people/what-human-confirmation-means.md).
+- **Do not confirm in bulk.** A `verified` event with a `human:` actor says that person checked the document (OKF v0.3 §7). Adding one to a whole generated batch says people read documents that nobody has read. See [What human confirmation means](../people/what-human-confirmation-means.md).
 - **Do not improve the behavior while describing it.** If the code returns `null` where a reader would expect an error, the document says it returns `null`.
 - **Do not invent a parent.** A requirement that nothing upstream explains stays without an upstream link. A traceability check then reports it as a gap, which is true.
 - **Turn each doubt into one open question.** When you cannot tell a defect from an intent, do not write a hedged sentence into the text. Create one question per point, as its own document, and link it to the document it concerns.

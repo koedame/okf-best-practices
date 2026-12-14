@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Dónde registrar las incógnitas"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/where-to-record-unknowns.md
-x-okfbp-source-sha256: "a551217829ea72a1934687887087cbfe6741eb8be215f0df7fb73acacd1be3d8"
+x-okfbp-source-sha256: "c20b7fbec0f579fbad2704305b1a431685cb73f848bf8426a6ca7c4801cf6c18"
 ---
 
 # Los agentes no rellenaron las incógnitas con suposiciones, así que conviene elegir dónde registrarlas pensando en el formato
@@ -136,4 +136,4 @@ Fijamos las preguntas, las respuestas esperadas y los criterios de aprobado ante
 
 No probamos incógnitas que se quedan desactualizadas, una lista que contradice a sus conceptos ni un escritor que puede preguntar a su usuario. Las skills y el validador del repositorio de OKF son del commit dfef2d1. La prueba de `x-acme-open-questions` usó YAML en estilo de bloque. Un mapeo en estilo de flujo cuyo valor termina en `?`, como `{q: How many retries?, c: x}`, no se cargó en PyYAML 6.0.4, mientras que js-yaml 5.5.0 y la biblioteca `yaml` 2.9.1 sí lo cargaron.
 
-Véase también [Dar a una pregunta abierta una respuesta provisional, un día de cierre y un responsable](../people/give-open-questions-a-provisional-answer-and-a-closing-day.md) para saber qué hacer mientras un elemento sigue abierto. [Dar a cada registro de decisión una sección con lo que no se verificó](../people/write-down-what-you-did-not-verify.md) trata de las suposiciones en que se apoya una decisión. En [Las preguntas que necesitan varias páginas, una lista o admitir que falta la respuesta](structure-and-harder-questions.md), los lectores también se abstuvieron de adivinar.
+Véase también [Respuesta provisional y día de cierre](../people/give-open-questions-a-provisional-answer-and-a-closing-day.md) para saber qué hacer mientras un elemento sigue abierto. [Anotar lo que no se verificó](../people/write-down-what-you-did-not-verify.md) trata de las suposiciones en que se apoya una decisión. En [Las preguntas que necesitan varias páginas, una lista o admitir que falta la respuesta](structure-and-harder-questions.md), los lectores también se abstuvieron de adivinar.

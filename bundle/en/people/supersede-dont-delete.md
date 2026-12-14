@@ -20,7 +20,7 @@ Of our roughly 220 decision records, 14 are now marked deprecated, and 6 more sa
 
 **A partial replacement.** An earlier record had six decisions. The first was "do not move our documents to OKF". Within a week, a new record reversed that one decision, and the other five, about how staleness is detected, stayed in force. Deleting the earlier record, or marking it deprecated as a whole, would have hidden five live decisions.
 
-**A full replacement.** A record that made a check block the end of a working session was replaced, a few days later, by a record that made the same check notify instead (see [use the tooling to show problems before you use it to block work](visibility-over-enforcement.md)). Nothing in the old record still applied.
+**A full replacement.** A record that made a check block the end of a working session was replaced, a few days later, by a record that made the same check notify instead (see [Visibility over enforcement](visibility-over-enforcement.md)). Nothing in the old record still applied.
 
 ## What we did
 
@@ -61,7 +61,7 @@ Test records follow the same idea. In one project with a physical device, a fix 
 
 ## Why not delete
 
-- **The reasoning stays readable.** The old record says what was known and assumed when it was decided. If it also lists what was not verified, a reader can see which assumption later failed (see [give every decision record a section for what you did not verify](write-down-what-you-did-not-verify.md)).
+- **The reasoning stays readable.** The old record says what was known and assumed when it was decided. If it also lists what was not verified, a reader can see which assumption later failed (see [Write down what you did not verify](write-down-what-you-did-not-verify.md)).
 - **Links keep working.** Other pages, commit messages and issues cite the old record by number. Our 14 deprecated records are cited by number in about 100 other files and 27 commit messages. Deleting them would have turned all of those into dangling references.
 - **Readers can filter.** A status value a consumer does not know is not treated as stable, and `deprecated` drops a concept out of current knowledge (OKF v0.3 §5.4). Agents that respect `status` skip the old record unless asked about history.
 

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Señalar lo difícil de cambiar"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/flag-hard-to-change-things-built-before-they-are-decided.md
-x-okfbp-source-sha256: "117fc38d058207e1e825ab11acc20ec1c14e8fc88cd0b3a335b7f315cab13599"
+x-okfbp-source-sha256: "8afff68930f00cfde941f3e2c306cbe659d21f4dfc1bb9729a2e0add535d5a12"
 ---
 
 # Señalar los esquemas, las API públicas, los formatos almacenados y los ID emitidos cuando se construyen antes de decidirse
@@ -47,7 +47,7 @@ x-acme-hard-to-change: identifier
 
 - Ninguna página lo tiene a su cargo.
 - La página responsable, o una de la que depende, está marcada como propuesta.
-- Una pregunta abierta que apunta a la página responsable sigue siendo un borrador. Una pregunta con respuesta provisional cuyo día de cierre no ha pasado no cuenta. Véase [Dar a una pregunta abierta una respuesta provisional, un día de cierre y un responsable](give-open-questions-a-provisional-answer-and-a-closing-day.md).
+- Una pregunta abierta que apunta a la página responsable sigue siendo un borrador. Una pregunta con respuesta provisional cuyo día de cierre no ha pasado no cuenta. Véase [Respuesta provisional y día de cierre](give-open-questions-a-provisional-answer-and-a-closing-day.md).
 
 La comprobación mira solo dentro del código que el proyecto declara, y deja en paz las pantallas y los estilos. Advierte, pero no bloquea.
 
@@ -81,4 +81,4 @@ Ningún archivo estaba en estado de propuesta ni de pregunta abierta. De las 89 
 
 **Lo que no medimos.** La comprobación advierte; no obliga a nadie a decidir. En la semana siguiente a que se añadiera llegaron tres de las siete migraciones, y ninguna de las siete recibió una página que la decidiera. No tenemos un recuento del retrabajo evitado, y no afirmamos que decidir primero cueste menos. Los siete casos reales salen de un solo bundle.
 
-Esta comprobación es distinta de [Dar a cada registro de decisión una sección con lo que no se verificó](write-down-what-you-did-not-verify.md). Aquella página pregunta qué no se comprobó. Esta pregunta si algo se construyó antes de que nadie lo decidiera.
+Esta comprobación es distinta de [Anotar lo que no se verificó](write-down-what-you-did-not-verify.md). Aquella página pregunta qué no se comprobó. Esta pregunta si algo se construyó antes de que nadie lo decidiera.

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Advertencias como incidencias"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/warnings-as-tickets.md
-x-okfbp-source-sha256: "8e12c772953fcbdd5b419ea552c92e7d122bba903694f3cad6189b6fe61db106"
+x-okfbp-source-sha256: "347ca13116d98ca1f9b13b7df8e67121f5e51c2d6a104ae403f13e727e7c3dd1"
 ---
 
 # Las advertencias que se registran automáticamente como incidencias llegan en el momento equivocado
@@ -76,7 +76,7 @@ Si un proceso convierte los hallazgos del checker en incidencias, conviene decid
 - **El indicador puede olvidarse.** Un proyecto que se quede con el indicador activo no registra nada. Quien lo active debería encargarse de quitarlo.
 - **Las reglas de actividad son aproximadas.** Los treinta minutos y los siete días fueron elecciones nuestras. El recuento anterior respalda una suspensión tras commits recientes, pero no probamos otros márgenes y todavía no hemos medido las reglas en funcionamiento: desde que se añadieron solo se ha registrado una incidencia de advertencias.
 
-Conviene plantearse no registrar incidencias por las advertencias. Si las advertencias se muestran donde la gente ya mira, en la salida de lint, en una página de trazabilidad o al final de una sesión, una incidencia añade una segunda copia que hay que cerrar a mano. Registrar incidencias solo cuando una advertencia necesita un responsable y una fecha límite. Véase [usar las herramientas para mostrar los problemas antes de usarlas para bloquear el trabajo](visibility-over-enforcement.md).
+Conviene plantearse no registrar incidencias por las advertencias. Si las advertencias se muestran donde la gente ya mira, en la salida de lint, en una página de trazabilidad o al final de una sesión, una incidencia añade una segunda copia que hay que cerrar a mano. Registrar incidencias solo cuando una advertencia necesita un responsable y una fecha límite. Véase [Mostrar antes que bloquear](visibility-over-enforcement.md).
 
 ## Cómo lo sabemos
 

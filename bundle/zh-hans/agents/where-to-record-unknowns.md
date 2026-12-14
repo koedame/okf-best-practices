@@ -7,7 +7,7 @@ x-okfbp-nav-title: "未知事项记在哪里"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /agents/where-to-record-unknowns.md
-x-okfbp-source-sha256: "a551217829ea72a1934687887087cbfe6741eb8be215f0df7fb73acacd1be3d8"
+x-okfbp-source-sha256: "c20b7fbec0f579fbad2704305b1a431685cb73f848bf8426a6ca7c4801cf6c18"
 ---
 
 # 智能体没有用猜测填补未知事项，所以要从格式的角度选择记录位置
@@ -136,4 +136,4 @@ status: draft
 
 我们没有测试会过时的未知事项、与概念不一致的清单，也没有测试可以向用户提问的写作者。OKF 仓库的 Skill 和验证器来自提交 dfef2d1。`x-acme-open-questions` 测试用的是块样式的 YAML。值以 `?` 结尾的流式映射，例如 `{q: How many retries?, c: x}`，在 PyYAML 6.0.4 中无法加载，而 js-yaml 5.5.0 和 `yaml` 包 2.9.1 能加载它。
 
-关于事项一直未解决期间该怎么办，另见[给待解决问题一个临时答案、一个截止日期和一个负责人](../people/give-open-questions-a-provisional-answer-and-a-closing-day.md)。[给每份决策记录加一节“没有验证的内容”](../people/write-down-what-you-did-not-verify.md)讲的是决定背后的假设。在[需要综合多个页面、需要列表或需要承认没写的问题，OKF 形态同样没有提高准确率](structure-and-harder-questions.md)中，读者同样没有猜。
+关于事项一直未解决期间该怎么办，另见[待解决问题的临时答案](../people/give-open-questions-a-provisional-answer-and-a-closing-day.md)。[写下没有验证的内容](../people/write-down-what-you-did-not-verify.md)讲的是决定背后的假设。在[需要综合多个页面、需要列表或需要承认没写的问题，OKF 形态同样没有提高准确率](structure-and-harder-questions.md)中，读者同样没有猜。

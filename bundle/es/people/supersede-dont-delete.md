@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Sustituir sin borrar"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/supersede-dont-delete.md
-x-okfbp-source-sha256: "d16e56a5ed98aa5e766baa715841602ca4aff5ec236cfc3e1b0da43317a50621"
+x-okfbp-source-sha256: "0c20024f5ca608005e7e608148f0628d00b8f7946b78171114f677b0f9df8bfc"
 ---
 
 # Cuando se sustituye una decisión, conservar el registro antiguo y marcarlo
@@ -22,7 +22,7 @@ Tenemos unos 220 registros de decisión. De ellos, 14 están marcados ahora como
 
 **Una sustitución parcial.** Un registro anterior contenía seis decisiones. La primera era «no pasar nuestros documentos a OKF». En menos de una semana, un registro nuevo revirtió esa única decisión, y las otras cinco, sobre cómo se detecta el contenido desactualizado, siguieron vigentes. Eliminar el registro anterior, o marcarlo entero como obsoleto, habría ocultado cinco decisiones vigentes.
 
-**Una sustitución completa.** Un registro hacía que una comprobación bloqueara el final de una sesión de trabajo; unos días después lo sustituyó otro con el que la misma comprobación avisaba en lugar de bloquear (véase [usar las herramientas para mostrar los problemas antes de usarlas para bloquear el trabajo](visibility-over-enforcement.md)). Nada del registro antiguo seguía siendo aplicable.
+**Una sustitución completa.** Un registro hacía que una comprobación bloqueara el final de una sesión de trabajo; unos días después lo sustituyó otro con el que la misma comprobación avisaba en lugar de bloquear (véase [Mostrar antes que bloquear](visibility-over-enforcement.md)). Nada del registro antiguo seguía siendo aplicable.
 
 ## Qué hicimos
 
@@ -63,7 +63,7 @@ Los registros de pruebas siguen la misma idea. En un proyecto con un dispositivo
 
 ## Por qué no eliminar
 
-- **El razonamiento sigue siendo legible.** El registro antiguo dice qué se sabía y qué se suponía cuando se decidió. Si además enumera lo que no se verificó, quien lo lee puede ver qué supuesto falló después (véase [dar a cada registro de decisión una sección con lo que no se verificó](write-down-what-you-did-not-verify.md)).
+- **El razonamiento sigue siendo legible.** El registro antiguo dice qué se sabía y qué se suponía cuando se decidió. Si además enumera lo que no se verificó, quien lo lee puede ver qué supuesto falló después (véase [Anotar lo que no se verificó](write-down-what-you-did-not-verify.md)).
 - **Los enlaces siguen funcionando.** Otras páginas, mensajes de commit e incidencias citan el registro antiguo por su número. Nuestros 14 registros obsoletos se citan por su número en unos 100 archivos más y en 27 mensajes de commit. Eliminarlos habría dejado todas esas referencias apuntando a algo que ya no existe.
 - **Quien lee puede filtrar.** Un valor de estado que un consumidor no conoce no se trata como estable, y `deprecated` saca un concepto del conocimiento vigente (OKF v0.3 §5.4). Los agentes que respetan `status` omiten el registro antiguo salvo que se les pregunte por el historial.
 

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "分三个比率报告采用情况"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/report-three-rates-not-one.md
-x-okfbp-source-sha256: "55917931255643a013d77c5354f3b5840ebe02778dc76efcdbf4e01257668f6d"
+x-okfbp-source-sha256: "b72e3e27359ca473d2cdff5494240cf9b33dd8b8901056e42e211fd82acc0007"
 ---
 
 # 把已写文档、已评审和已验证分成三个比率报告，用基于历史的推测之前先测一下
@@ -19,7 +19,7 @@ x-okfbp-source-sha256: "55917931255643a013d77c5354f3b5840ebe02778dc76efcdbf4e012
 我们对最大的 bundle 运行了可追溯性工具的 status 命令，从中读出三个比率。这是某一天的输出，对象是一个有 365 份文档、覆盖范围内 1,281 个代码文件的 bundle：
 
 - **已写文档：74.9%。** 1,281 个文件中有 959 个对应到了某份文档。这说明其中每个文件都有负责的文档，但不说明文档是对的；而一份涵盖很多文件的粗粒度概述，和一份详细的文档算得一样。
-- **已评审：2.2%。** 365 份文档中，有 8 份经过人工评审，其余 357 份没有。参见 [只有本人检查过该文档，才记录人工确认](../people/what-human-confirmation-means.md)。
+- **已评审：2.2%。** 365 份文档中，有 8 份经过人工评审，其余 357 份没有。参见 [人工确认的含义](../people/what-human-confirmation-means.md)。
 - **已验证：读不出来。** status 输出列出了不足的部分，141 个没有证据、12 个没有测试，但没有给出通过的数量。不去查底层的结果，我们就报不出一个比率。
 
 ![74.9% 的代码文件有文档，2.2% 的文档有人评审过，已验证的比率读不出来。](report-three-rates-not-one.svg)

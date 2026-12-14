@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Ediciones de hoja sin sobrescribir"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/import-excel-edits-do-not-overwrite.md
-x-okfbp-source-sha256: "17a797d23ba333d393f1b1c32c07bf6beccefaaa6279bc1915d1f20ff4a3b66c"
+x-okfbp-source-sha256: "ea8f62b300950d2929c8428f15dfc4cc08040e1651387431cfab9de40027bbb4"
 ---
 
 # Incorporar las ediciones de una hoja de cálculo mediante una importación que nunca sobrescribe
@@ -30,7 +30,7 @@ Nuestra herramienta de trazabilidad exporta e importa hojas de cálculo con esta
 - **Tomar la huella digital de cada columna que la hoja puede cambiar.** La huella digital decide qué cuenta como «cambiado en el documento». La nuestra cubría el título, la descripción y el cuerpo, pero no los enlaces ni el estado. Un documento cuyos enlaces o cuyo estado cambiaron después de la exportación no se marcó como conflicto.
 - **Informar de las filas eliminadas, sin actuar sobre ellas.** Una fila que falta en la hoja pasa a una lista `removed`. Una persona la confirma antes de marcar el documento como obsoleto; véase [Cuando se sustituye una decisión, conservar el registro antiguo y marcarlo](supersede-dont-delete.md).
 - **Conservar las columnas desconocidas.** Una columna que el exportador no escribió se devuelve como datos adicionales, no se descarta. Un revisor que añade una columna de «comentario» ha dicho algo.
-- **Informar de las ediciones en campos que no les corresponden.** Si un revisor cambia un valor de confianza en la hoja, la importación lo enumera aparte. Que un revisor escriba «revisado» en una celda no es una confirmación humana de un documento; véase [Registrar una confirmación humana solo cuando esa persona haya comprobado ese documento](what-human-confirmation-means.md).
+- **Informar de las ediciones en campos que no les corresponden.** Si un revisor cambia un valor de confianza en la hoja, la importación lo enumera aparte. Que un revisor escriba «revisado» en una celda no es una confirmación humana de un documento; véase [Qué significa la confirmación humana](what-human-confirmation-means.md).
 - **No subir la confianza al importar.** Un documento actualizado desde la hoja sigue sin confirmar hasta que una persona mira la diferencia.
 
 Un informe de la importación tiene este aspecto:

@@ -7,7 +7,7 @@ x-okfbp-nav-title: 人のサインオフは自己申告
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/human-claims-are-self-declared.md
-x-okfbp-source-sha256: "8b73f1939e70b545094c6ce3bc062aa1d41736718a2a84ef98cece08549dd246"
+x-okfbp-source-sha256: "fef9684df38af615771287d9d72e83e56dd4598616c280ef0f9f3f534fa8562b"
 ---
 
 # 人によるサインオフは自己申告で、コマンドを打てば誰でも記録できる
@@ -53,4 +53,4 @@ checks:
 
 最初に数えたとき、約 20 のバンドルの設定には `identities` も `verify-author` もなく、見つかった 25 件の `human:` の検証は、すべて 1 つのバンドルにあり、どれも自己申告でした。のちに 24 の設定を数え直しても、このチェックをオンにしているバンドルはありませんでした。ただし、`human:` のレビューはいまでは複数のバンドルにあります。それらのレビューにチェックを実行していないので、どれだけが合うかはわかりません。実際の運用で間違ったサインオフや偽のサインオフの例は見つかっておらず、探してもいません。読み手の環境では、数値が違う可能性があります。
 
-代わりに私たちが守っている規則は[人による確認を記録するのは、その人がそのドキュメントを確認したときだけにする](../people/what-human-confirmation-means.md)に、機械による確認のままにする名前は[team アクターは人によるレビューにならないので、アクター名は先に決める](team-is-not-human.md)に書いています。
+代わりに私たちが守っている規則は[人による確認の意味](../people/what-human-confirmation-means.md)に、機械による確認のままにする名前は[team アクターは人によるレビューにならないので、アクター名は先に決める](team-is-not-human.md)に書いています。
