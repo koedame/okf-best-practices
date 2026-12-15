@@ -225,7 +225,8 @@ The size limit and the rate limit are set in `site/wrangler.jsonc`.
 The production address is set in one place, `site/site.config.mjs`, together with the list of languages.
 URLs: English pages have no prefix (`/start/what-is-okf/`), the other languages live under `/<language>/`.
 A language that lacks a page shows the English one with a notice; a translation whose English original changed
-shows a notice linking to the English page.
+shows a notice linking to the English page. Every translated page also says that an AI model made the translation and
+that no native speaker has read it yet.
 
 ### Frontmatter
 

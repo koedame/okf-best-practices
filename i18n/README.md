@@ -54,7 +54,10 @@ Whoever translates, a person or a tool, follows the same steps.
    the same two checks for their language, and a finding names the language and the key, such as
    `Language ja, "ui.homeTagline"`. A word added to the glossary applies to them as well.
 
-6. Ask for a reading by a native speaker (see the last section) before the page is published.
+6. Ask for a reading by a native speaker (see the last section). Until one has read the translations, the site shows
+   a notice on every translated page saying that an AI model made the translation and no native speaker has read it
+   (`translationNoteTitle` and `translationNoteBody` in `site/src/i18n.js`). When a native speaker has read a
+   language, record who and when in that language's `log.md`, and change the notice for that language.
 
 ## How `terms.yaml` is laid out
 
