@@ -320,6 +320,30 @@ test.describe('the whole site', () => {
     await context.close();
   });
 
+  test('when a home page is opened at phone width, the header links to the page about agents and to the source', async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const page = await context.newPage();
+    for (const [url, agents, github] of [['/', 'For AI agents', 'GitHub'], ['/ja/', 'AI エージェント向け', 'GitHub']]) {
+      await page.goto(url);
+      const header = page.locator('header');
+      const agentsLink = header.getByRole('link', { name: agents });
+      const githubLink = header.getByRole('link', { name: github });
+      await expect(agentsLink, url).toBeVisible();
+      await expect(githubLink, url).toBeVisible();
+      for (const link of [agentsLink, githubLink]) {
+        const box = await link.boundingBox();
+        expect(box.width, url).toBeGreaterThanOrEqual(24);
+        expect(box.height, url).toBeGreaterThanOrEqual(24);
+      }
+      await expect(githubLink, url).toHaveAttribute('href', /^https:\/\/github\.com\//);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), url).toBe(0);
+    }
+    await page.goto('/');
+    await page.locator('header').getByRole('link', { name: 'For AI agents' }).click();
+    await expect(page).toHaveURL(/\/meta\/use-with-agents\/$/);
+    await context.close();
+  });
+
   test('when a home page is opened, it names the Open Knowledge Format (OKF) once in its introduction', async ({ page }) => {
     for (const home of ['/', '/ja/', '/zh-hans/', '/es/', '/ko/']) {
       await page.goto(home);
