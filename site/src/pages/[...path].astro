@@ -174,6 +174,11 @@ const showBreadcrumb = !isHome && context.section && context.section.url !== pag
             <p><strong>{t.staleTitle}</strong> {t.staleBody} <a href={englishUrl} hreflang="en">{t.readEnglish}</a></p>
           </div>
         )}
+        {!page.untranslated && page.lang !== DEFAULT_LANGUAGE && (
+          <div class="notice" role="note">
+            <p><strong>{t.translationNoteTitle}</strong> {t.translationNoteBody} <a href={englishUrl} hreflang="en">{t.readEnglish}</a></p>
+          </div>
+        )}
         {page.untranslated && (
           <div class="notice" role="note">
             <p><strong>{t.untranslatedTitle}</strong> {t.untranslatedBody}</p>
