@@ -7,7 +7,7 @@ x-okfbp-nav-title: "파일 이름과 위치 유지"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/keep-paths-stable.md
-x-okfbp-source-sha256: "6e5bf4bacc26ea52c92e3cde4fbd8c5dae0067d45e8a19eae3722f9cbeea3a0b"
+x-okfbp-source-sha256: "8a9d267aa770c74396b78b1f092aab72952954840ddbc0ce3c4759d27d46edd6"
 ---
 
 # 마이그레이션할 때 파일 이름과 위치를 유지합니다
@@ -45,7 +45,7 @@ x-okfbp-source-sha256: "6e5bf4bacc26ea52c92e3cde4fbd8c5dae0067d45e8a19eae3722f9c
 
 ## 비용과 적용하지 말아야 할 경우
 
-- **옛 이름이 남습니다**. OKF 도입 전에 붙인 이름의 접두사와 불일치가 그대로 남습니다. 디렉터리 계층도 지금 새로 설계한다면 택했을 구조가 아니라, 원래 구조 그대로입니다.
+- **옛 이름이 남습니다**. OKF 도입 전에 붙인 이름의 접두사와 불일치가 그대로 남습니다. 디렉터리 계층도 지금 새로 설계한다면 택했을 구조가 아니라, 원래 구조 그대로입니다. 이때 [`.okf.md` 접미사](okf-md-suffix.md) 같은 명명 규칙을 함께 도입하면 모든 개념의 이름이 바뀌므로, 파일을 옮기는 것만큼 비용이 듭니다.
 - **나중에 옮기면 페이지당 비용이 더 큽니다**. 나중에 개념을 옮기면, 명세에 따라 옛 경로에 `status: deprecated`와 새 경로를 가리키는 `superseded_by`를 단 짧은 개념을 남겨야 합니다(OKF v0.3 §5.4). 옮긴 페이지마다 스텁이 하나씩 생기고, 이 스텁은 무기한 유지해야 합니다.
 
 마이그레이션 중에 구조를 바꿔도 되는 것은, 페이지를 가리키는 참조가 적어서 모두 찾아낼 수 있을 때나 다른 이유로 어차피 구조를 바꿀 때뿐입니다. 그때도 구조 변경과 frontmatter 추가는 서로 다른 변경으로 나누어, 검토자가 파일을 옮긴 커밋과 메타데이터를 추가한 커밋을 구분할 수 있게 하세요. 옛 경로에는 deprecated 스텁을 남기세요. 도구가 따라갈 수 있게 `superseded_by`를 쓰는 방법은 [superseded_by에는 번들 경로가 필요합니다](../links/superseded-by-needs-bundle-paths.md)에서 설명합니다.

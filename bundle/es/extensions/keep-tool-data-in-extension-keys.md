@@ -1,18 +1,18 @@
 ---
 type: Practice
-title: Poner bajo claves x- todo lo que es propio de una herramienta
-description: Guardar los datos de una herramienta en claves x-<producer>- y usar las claves estándar solo para lo que significan en la especificación. Así cualquier consumidor de OKF puede leer las páginas, y ninguna versión futura de la especificación puede chocar con las claves propias.
+title: "Los valores de herramienta bajo claves simples que definió una versión posterior de la especificación provocaron una advertencia del validador 4 veces de 4, y bajo claves x-, 0 de 4; unos 620 bloques de frontmatter ajenos a OKF no tenían ninguna de esas claves"
+description: Guardar los datos de una herramienta en claves x-<producer>- y usar las claves estándar solo para lo que significan en la especificación. Así cualquier consumidor de OKF puede leer las páginas, y ninguna versión futura de la especificación puede chocar con las claves propias. En copias, el significado de una versión posterior se impuso a las claves simples; en archivos reales de otras herramientas, todavía no hemos encontrado ninguna colisión así.
 tags: [extensions, frontmatter, tools]
 x-okfbp-nav-title: "Datos de herramienta bajo claves x-"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /extensions/keep-tool-data-in-extension-keys.md
-x-okfbp-source-sha256: "74da101f0e4365f183ec7b400ac070622cbdb038427f1e6a6d181d6f1faab897"
+x-okfbp-source-sha256: "17ca46df6b4874690ff642278636326f7577d0c2cbfcadcfc89a836051f82d69"
 ---
 
-# Poner bajo claves x- todo lo que es propio de una herramienta
+# Los valores de herramienta bajo claves simples que definió una versión posterior de la especificación provocaron una advertencia del validador 4 veces de 4, y bajo claves x-, 0 de 4; unos 620 bloques de frontmatter ajenos a OKF no tenían ninguna de esas claves
 
-Si una herramienta escribe sus propios datos en el frontmatter, conviene ponerlos todos bajo claves `x-<producer>-`. Las claves estándar se usan solo con el significado que les da la especificación. Un consumidor que nunca haya oído hablar de la herramienta puede entonces leer todas las páginas, y las claves propias no pueden chocar con una versión futura de la especificación.
+Si una herramienta escribe sus propios datos en el frontmatter, conviene ponerlos todos bajo claves `x-<producer>-`. Las claves estándar se usan solo con el significado que les da la especificación. Un consumidor que nunca haya oído hablar de la herramienta puede entonces leer todas las páginas, y las claves propias no pueden chocar con una versión futura de la especificación. Ese consejo se razona a partir de la especificación. Lo que medimos es qué hace un validador con una clave simple que definió una versión posterior, y con qué frecuencia aparecían claves así en archivos reales.
 
 ## Qué garantiza la especificación
 
@@ -71,6 +71,10 @@ Si ya hay frontmatter con claves simples que leen otros scripts, no hace falta r
 
 ## Cómo lo sabemos
 
-Es un argumento a partir de la especificación, no una medición. Diseñamos nuestra herramienta así desde el principio, así que no tenemos un «antes» con el que comparar. La especificación descarta el riesgo de colisión para las claves `x-`; no hemos visto ocurrir una colisión con una clave simple. El número de claves sale de la lista de nuestra interfaz.
+Nivel de evidencia: `measured` para la afirmación del título. Los recuentos de colisiones y las ejecuciones del validador que se describen a continuación son lo que da el título. El consejo en sí es un argumento a partir de la especificación: diseñamos nuestra herramienta así desde el principio, así que no tenemos un «antes» con el que comparar. El número de claves sale de la lista de nuestra interfaz.
 
 Las cifras de las fichas de referencia están medidas: ejecutamos una vez el validador oficial sobre todos los bundles que mantenemos. Los bundles que escribe nuestra herramienta, unas 3400 páginas, no produjeron ningún hallazgo por claves simples. Las fichas produjeron un hallazgo cada una, unos 1000, por unos 7300 usos de 8 nombres de clave simples. Ninguno de esos nombres es una clave de primer nivel que la especificación defina hoy, aunque uno, `id`, ya se usa dentro de las entradas de `sources` (OKF v0.3 §5.1). Eso muestra el estado de nuestros bundles, no la afirmación central, que trata de lo que puede hacer una versión futura.
+
+También reprodujimos el historial de la especificación sobre nuestros archivos. Dos subidas de versión añadieron 12 claves de primer nivel, como `status`, `generated`, `verified` y `sources`. Tomamos unos 400 bloques de frontmatter que no son páginas OKF: archivos de dependencias de terceros y archivos que escribimos sin una herramienta de OKF, como definiciones de agentes y páginas del sitio. Ninguno usaba una clave simple con alguno de esos 12 nombres. Tampoco ninguno de los unos 40 nombres de clave que usa nuestra herramienta, una vez quitado su prefijo. Así que, en nuestros archivos, la colisión de la que protege la regla todavía no se habría producido. Después ampliamos la reproducción a todos los archivos Markdown que los paquetes de software de otras personas habían dejado en una máquina: unos 2700 archivos, unos 220 de ellos con frontmatter. Ninguno usaba tampoco una clave simple con alguno de los 12 nombres. Esos bloques son sobre todo plantillas de incidencias, páginas de manual y definiciones de agentes, una mezcla poco variada.
+
+Lo que haría una colisión lo comprobamos en copias, con una ejecución cada vez. Pusimos cuatro valores de herramienta bajo claves simples que la especificación definió más tarde, como `status: checked` y `verified: true`. El validador oficial leyó cada uno con el significado que le da la especificación y advirtió que un consumidor lo ignoraría o trataría la página como no vigente: 4 de 4. Los mismos cuatro valores bajo claves `x-` no provocaron ninguna advertencia, ni tampoco una quinta clave cuyo nombre no define la especificación: 0 de 5. Eran valores inventados por nosotros, no colisiones que hubieran ocurrido. Así que el mecanismo es real, y en los archivos que pudimos contar no se ha activado. Esos archivos son una muestra estrecha. Para medir con qué frecuencia ocurre, contaríamos las claves simples con esos 12 nombres en el frontmatter de unos 1000 sitios de documentación públicos y registros de decisión, donde `status` y `sources` son habituales, y comprobaríamos que el validador las interpreta mal.

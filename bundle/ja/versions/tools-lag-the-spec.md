@@ -7,7 +7,7 @@ x-okfbp-nav-title: "ツールの仕様への遅れ"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /versions/tools-lag-the-spec.md
-x-okfbp-source-sha256: "c7cee1cbf6cb152ba9bf6348947222686ad4a68be43a536208a4196772ebab3e"
+x-okfbp-source-sha256: "20b07f7433c803d506bd65bd3995a6e18467c704ad7a0a88825fb90550f68a58"
 ---
 
 # OKF ツールの多くは、仕様の最新バージョンに追いついていない
@@ -23,7 +23,7 @@ x-okfbp-source-sha256: "c7cee1cbf6cb152ba9bf6348947222686ad4a68be43a536208a41967
 - 少なくとも 1 つのツールは、自分が作るバンドルに、まだ `okf_version: "0.2"` を書いていました。
 - サードパーティの OKF ツールのカタログには、公式の Agent Skills はないと書かれていましたが、実際には仕様のリポジトリに 2 つありました。カタログの情報も遅れます。
 
-特定のプロジェクトの落ち度ではありません。仕様は 1.0 より前に 2 回変わり、そのたびに破壊的変更がありました（[2 回のアップグレードで、破壊的変更が 4 つあった](four-breaking-changes-in-two-upgrades.md)を参照）。ツールはそれぞれのペースで仕様を追いかけています。
+特定のプロジェクトの落ち度ではありません。仕様は 1.0 より前に 2 回変わり、そのたびに破壊的変更がありました（[2 回のアップグレードの破壊的変更](four-breaking-changes-in-two-upgrades.md)を参照）。ツールはそれぞれのペースで仕様を追いかけています。
 
 ## バージョンの違いが問題になる理由
 

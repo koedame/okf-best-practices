@@ -7,7 +7,7 @@ x-okfbp-nav-title: "개략적 문서의 알림"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/coarse-documents-coarse-alerts.md
-x-okfbp-source-sha256: "d1a54d41de8a3b2a59f319c6e7fba7d7e187bdf45aa38790d040ff9c38f869e3"
+x-okfbp-source-sha256: "724acf8610702760a24b8604d3bc1085cc2c7d34ba31e9295fba12121b57a00f"
 ---
 
 # 개략적인 문서에는 경고가 아니라 정보성 드리프트 알림을 쓰기
@@ -57,7 +57,7 @@ detailed documents: none
 
 설정, 한도, 인터페이스처럼 정밀한 내용을 적은 문서, 그리고 독자가 코드를 열어 보지 않고 그대로 따를 만한 문서는 알림 수준을 낮추지 마세요. 그런 문서에는 엄격한 검사가 필요합니다. 코드가 천천히 바뀐다면 모든 문서에 경고를 내도 감당할 수 있으므로 이렇게 나누지 않아도 됩니다.
 
-여러 에이전트가 한 체크아웃에서 일하면, frontmatter에 넣은 핑거프린트는 공유 상태가 되기도 합니다. 개략적인 문서에서 재확인용 핑거프린트를 빼 두었더니 이 문제도 줄었습니다([한 작업 사본에서 병렬로 일하는 에이전트는 같은 핑거프린트를 두고 다툽니다](../agents/parallel-agents-share-one-bundle.md) 참고). 어디서부터 상세한 문서를 쓸지는 [변화가 일어나는 곳에서 시작하기](../adopt/start-where-change-happens.md)를 참고하세요.
+여러 에이전트가 한 체크아웃에서 일하면, frontmatter에 넣은 핑거프린트는 공유 상태가 되기도 합니다. 개략적인 문서에서 재확인용 핑거프린트를 빼 두었더니 이 문제도 줄었습니다([병렬 에이전트와 번들](../agents/parallel-agents-share-one-bundle.md) 참고). 어디서부터 상세한 문서를 쓸지는 [변화가 일어나는 곳에서 시작하기](../adopt/start-where-change-happens.md)를 참고하세요.
 
 ## 근거
 

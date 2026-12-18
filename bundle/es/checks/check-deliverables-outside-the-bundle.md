@@ -1,20 +1,20 @@
 ---
 type: Practice
-title: Leer también los entregables fuera del bundle y decir lo que no se pudo leer
-description: "Las presentaciones, informes y hojas de cálculo hechos a partir de un bundle llevan IDs y números que se desactualizan o se filtran. Conviene declarar cada uno como página, leer su texto, comprobar sus IDs y cifras contra el bundle e informar de un archivo ilegible como no comprobado. Lo construimos, pero no lo hemos usado en un bundle real."
+title: En un bundle inventado, la comprobación de entregables informó de los 30 errores introducidos en seis formatos legibles, y de ninguno sin una declaración
+description: "Introdujimos cinco errores en un informe guardado en ocho formatos. El checker encontró los 30 en los seis formatos legibles, ninguno cuando el informe no estaba declarado, e informó de que el PDF y la hoja de cálculo no se habían leído. Ninguno de los unos 25 bundles que tenemos lo usa todavía, así que su valor se basa en un razonamiento."
 tags: [checks, deliverables, figures, coverage]
 x-okfbp-nav-title: "Comprobar entregables fuera del bundle"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/check-deliverables-outside-the-bundle.md
-x-okfbp-source-sha256: "02695a75600bc957275af0252ca8baa8eebd6c7ef7fcd3e66e071d0a04b94e1a"
+x-okfbp-source-sha256: "63120938559da8352bdb5caad30a22f11bd00ee9f8db59b5e184762ca7863c0a"
 ---
 
-# Leer también los entregables fuera del bundle y decir lo que no se pudo leer
+# En un bundle inventado, la comprobación de entregables informó de los 30 errores introducidos en seis formatos legibles, y de ninguno sin una declaración
 
 Un bundle pasa sus comprobaciones, y la presentación hecha a partir de él sigue citando un ID retirado, muestra a un cliente un ID interno o da un número que el bundle ya no contiene. Un checker que se detiene en el borde del bundle no puede ver esto. Conviene declarar cada entregable como página, dejar que el checker lea su texto y hacer que diga qué archivos no pudo leer.
 
-Es un diseño que construimos, no un resultado. No tenemos ningún caso de uso, así que todo lo que sigue trata de cómo funciona, no de lo bien que funciona.
+Medimos, sobre un bundle inventado, que el checker encuentra lo que se construyó para encontrar. No tenemos ningún caso de uso real, así que el consejo que sigue, declarar y leer los entregables, se basa en un razonamiento.
 
 ## La laguna
 
@@ -61,6 +61,8 @@ La regla de fondo es la de [Cuando un checker no puede ejecutarse, la respuesta 
 
 ## Cómo lo sabemos
 
-Esto es `reasoned`. Lo añadimos en dos pasos y escribimos pruebas para cada uno: 28 para la comprobación del texto y 33 para la comprobación de cifras, incluidos los casos que impiden que 100 % y 0 pasen por redondeo.
+Nivel de evidencia: `measured` para la afirmación del título. Hicimos un bundle pequeño y pusimos los mismos cinco errores en un informe guardado en ocho formatos: un ID que el bundle no tiene, un ID retirado, un ID interno en un informe para clientes, una cifra equivocada y 99,96 escrito como 100 %. En los seis formatos legibles, el checker informó de los 30 errores. Con los mismos archivos presentes pero sin declaración, no informó de ninguno. El PDF se marcó como no leído. Lo mismo ocurrió con la hoja de cálculo, porque a la máquina le faltaba la biblioteca que abre hojas de cálculo. Ninguno de los dos pareció un resultado correcto. También escribimos pruebas para cada paso: 28 para la comprobación del texto y 33 para la comprobación de cifras, incluidos los casos que impiden que 100 % y 0 pasen por redondeo.
 
-No lo hemos visto usado. Ninguna de las páginas de nuestros bundles declara un público o una lista de cifras, así que ningún entregable se ha comprobado de este modo. No sabemos cuántos errores encontraría, si la regla de redondeo ayuda a los clientes a leer bien las cifras, ni cuánto esfuerzo llevan las declaraciones.
+Esto demuestra que el checker funciona tal como se construyó, con errores que elegimos nosotros. No demuestra con qué frecuencia fallan los entregables reales. Revisamos unos 25 bundles de proyecto, y ninguna de sus páginas declara un público o una lista de cifras. Por eso ningún entregable real se ha comprobado de este modo, y el consejo de declararlos se basa en un razonamiento.
+
+También buscamos entregables reales fuera de nuestros bundles, como presentaciones, informes y hojas de cálculo, y no encontramos ninguno que comprobar. Tampoco se pudieron comprobar los ID citados desde otros documentos, porque un ID solo es único dentro de su bundle. Sin una declaración, un ID desactualizado y un ID de otro bundle parecen iguales. Para medir el valor, un bundle que produzca el mismo informe una y otra vez necesitaría las declaraciones durante un mes o así. Después contaríamos los errores encontrados y los minutos que llevaron las declaraciones.

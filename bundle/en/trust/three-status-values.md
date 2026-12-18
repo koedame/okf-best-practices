@@ -4,7 +4,7 @@ title: Use only draft, stable and deprecated, and be strict only with stable
 description: OKF treats any status value other than its three as not current, so a custom value quietly removes a page from current knowledge. We keep the three values, mark undecided proposals with an extension key, let draft pages break rules with warnings, and turn those warnings into errors once a person reviews the page and it becomes stable.
 tags: [trust, lifecycle, status]
 x-okfbp-nav-title: "Three status values"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -20,7 +20,7 @@ So a team that invents `status: proposed` or `status: in-review` has not added a
 
 ## What we did
 
-**Three values only.** Our traceability documents are not supposed to carry a fourth value. When we counted, one page did, out of about 2,500 pages with a `status`: `status: superseded`, on a note whose job was done. The consumer script published alongside the specification left it out when narrowing to current knowledge. The specification's validator warned about it. Our own tool's checker reported nothing, so the page dropped out quietly. The page was an old draft of a text whose current wording lived elsewhere, so in this case dropping it lost nothing. The checker would have been equally silent about a page that was still needed.
+**Three values only.** Our traceability documents are not supposed to carry a fourth value. When we counted, one page did, out of about 2,500 pages with a `status`: `status: superseded`, on a note whose job was done. The consumer script published alongside the specification left it out when narrowing to current knowledge. The specification's validator warned about it. Our own tool's checker reported nothing at the time, so the page dropped out quietly. The checker has since gained a warning for status values outside the three. The page was an old draft of a text whose current wording lived elsewhere, so in this case dropping it lost nothing. Back then, the checker would have been equally silent about a page that was still needed.
 
 A proposal that has not been decided gets an extension key instead:
 
@@ -62,8 +62,10 @@ If you do not run rules against your pages, the draft-versus-stable strictness d
 
 ## How we know
 
-Reasoned. These are design rules built on the specification's definition of `status` (OKF v0.3 §5.4).
+Measured. The rules are built on the specification's definition of `status` (OKF v0.3 §5.4), and we measured what a custom value does.
 
-Two parts are measured. We counted `status` values across about 3,750 pages in our bundles and in the version history of their status lines (about 380 additions); two values outside the three ever appeared, and one is still there. We ran the specification's consumer script and validator, and our own checker, on the bundle that has it, once each. That is one example, not a measure of how often custom values cause harm. We also ran the draft-to-stable switch above once on copies of our bundles. The result depends on a project's rules: ours put most rules at warning level, so a project with more error-level rules will see the leniency matter more. The central claim, that a custom value hides a page from consumers, remains the specification's rule, confirmed by that one example.
+We took 30 real pages with `draft` or `stable`, picked at random from about 2,900, and gave each one 7 custom values in turn: `proposed`, `in-review`, `approved`, `superseded`, `wip`, `Draft` with a capital letter, and `stable` with a trailing space. In all 210 cases, the consumer script published alongside the specification left the page out when narrowing to current knowledge, and the specification's validator warned. The same 30 pages with `draft`, `stable` or no `status` stayed in, 90 out of 90. An empty `status` also stayed in, 30 out of 30, because the script reads it as missing, which means `stable`. We gave our own checker 4 of the custom values. It now warns about each, 4 out of 4, but as a warning that does not fail the build. Each case ran once.
+
+The other parts are measured too. We counted `status` values across about 3,750 pages in our bundles and in the version history of their status lines (about 380 additions); two values outside the three ever appeared, and one is still there. We ran the specification's consumer script and validator, and our own checker, on the bundle that has it, once each. That is one example, not a measure of how often custom values cause harm. We also ran the draft-to-stable switch above once on copies of our bundles. The result depends on a project's rules: ours put most rules at warning level, so a project with more error-level rules will see the leniency matter more. The run with 210 custom values above is what tests the central claim.
 
 When we later counted the bundles of about 20 projects one by one, the custom value turned up again on that same page, in a small bundle of notes. None of the other bundles whose status values we counted had one. The counts of draft and stable documents in the two larger bundles come from the same survey, taken once.

@@ -4,7 +4,7 @@ title: When you move a source of truth into a bundle, take the key and the netwo
 description: We moved persona pages and about 120 source notes from a hosted note service into a bundle in one commit. The callers now read files only, the container lost one of its four secrets, and the old copy stayed, marked as the stale side if the two differ.
 tags: [adoption, migration, source-of-truth]
 x-okfbp-nav-title: "Move a source of truth into the bundle"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -62,4 +62,8 @@ This is not the same as [moving documents out of a public repository](moving-doc
 
 ## How we know
 
-Experienced. One commit made the move, and we read its diff: the mount, the settings file and the decision record. We recounted the notes and persona pages against the bundle. The secret count, four to three, is in a comment that the same diff changed. We did not measure whether the callers became easier to test, whether the change in permissions made anything safer, or how often calls failed after the move. We also did not check when the hosted copy was last used, so we do not say that nobody read it.
+Measured. One commit made the move, and we read its diff: the mount, the settings file and the decision record. We recounted the notes and persona pages against the bundle. The secret count, four to three, is in a comment that the same diff changed.
+
+Later we checked the callers on both sides of that commit. In the 8 caller files the commit touched, the hosted service was named on 33 lines in 5 files before, and on 2 comment lines in 1 file after, both saying it is no longer used. Then we checked out each side into a temporary folder and ran the caller that returns a persona page 5 times: once for the list and once per person. Each run had no network and no environment variables, so no key was reachable. Before the move it failed 5 of 5 times with an API error; after the move it returned the page 5 of 5 times.
+
+We did not measure whether the callers became easier to test, whether the change in permissions made anything safer, or how often calls failed after the move. We also did not check when the hosted copy was last used, so we do not say that nobody read it.

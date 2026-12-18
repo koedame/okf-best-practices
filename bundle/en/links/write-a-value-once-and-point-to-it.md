@@ -1,16 +1,18 @@
 ---
 type: Practice
 title: Write a counted value once, and point to the page that owns it
-description: A number or a range written in two pages goes stale in one of them. Name one page as the owner of each value, point to it by ID from the others, and for a counted value write how to count, not the digits. A machine only suggests candidates; a reader judges them.
+description: A number or a range written in two pages goes stale in one of them. In 8 of 8 test edits that only changed the owning table, an LLM agent left the copied count behind; pages that pointed to the table stayed right in 16 of 16. Name one owner, point to it by ID, and write how to count.
 tags: [links, duplication, consistency, review]
 x-okfbp-nav-title: "Write a counted value once"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
 # Write a counted value once, and point to the page that owns it
 
 When two pages state the same number, range or name, one of them will be wrong after the next edit. Pick the page that decides the value. Every other page points to it by ID and does not repeat it. If a page needs a count, write how to count it (which page, which rows) and leave the digits out.
+
+This page is measured. We had an LLM agent edit a small test bundle 32 times and counted which pages were left wrong. The numbers are under "How we know".
 
 ## What happened
 
@@ -51,6 +53,17 @@ This is the same idea as [writing each relationship once](write-links-in-one-dir
 
 ## How we know
 
-This is `experienced`. We wrote the rule after finding the drift, ran the AI review on two bundles, and counted the recorded results.
+This is `measured` for the claim in the title, on a test bundle with an LLM agent as the editor. Before measuring, we wrote down what would count against it: the copied count left wrong in 3 or fewer of 16 edits, or any wrong count on a page that pointed to the table.
 
-The counts above are the AI's findings, not confirmed errors. We did not measure how many disagreements removing copies prevented. We did not count how many pages we rewrote to follow the rule.
+The bundle had six pages. One owned a state table with 6 states and 5 events, 30 cells. A test design page stated the expected result in one of two ways: as the digits "30 cells", or as "one result for every cell of the state table in SPEC-0005". A glossary page listed the state names in both versions. We asked the agent to add one state to the table, in two ways: the task alone, or the task plus "if any other page needs to change because of this, change it too". Each combination ran 8 times, from a fresh copy, with a fast model at low effort.
+
+| Test design page | Request | Count left at 30 | State missing from the glossary |
+|---|---|---|---|
+| Copies the digits | Task alone | 8 of 8 | 8 of 8 |
+| Copies the digits | Task, and fix other pages | 0 of 8 | 0 of 8 |
+| Points to the table | Task alone | none to go wrong | 6 of 8 |
+| Points to the table | Task, and fix other pages | none to go wrong | 0 of 8 |
+
+The agent finished the table edit in all 32 runs. When asked only for the edit, it left the copied count wrong every time, and the copied list of names wrong in 14 of 16 runs. When asked to fix other pages too, it fixed every copy. The page that pointed to the table was right in all 16 runs and gained no digits. So a copy stays right only if the editor goes looking for it, and a pointer does not depend on that. This is one model on one small bundle; we did not test people as editors.
+
+The review counts above are an AI's findings, not confirmed errors. We did not measure how many disagreements removing copies prevented in our own bundles. We did not count how many pages we rewrote to follow the rule.

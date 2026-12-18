@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Empezar desde cero"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/starting-from-nothing.md
-x-okfbp-source-sha256: "9c36520e5ad5bc5f838980e1cc55c8fb0a5bc0724b9fd95fd79db562bd971b98"
+x-okfbp-source-sha256: "75bb45e10965c56047a03c6b180f395135676fdb1f5762585ef36ed16108cbba"
 ---
 
 # Empezar un bundle desde cero como borrador marcado y activar todas las comprobaciones cuando lleguen el código y las pruebas
@@ -38,7 +38,7 @@ Una marca de borrador rebaja las comprobaciones, así que oculta desfases reales
 
 Escribir antes que el código obliga a reescribir para acercarse a él. El proyecto que escribió primero tuvo casi el doble de commits en el bundle que en el código, y aun así mantenía una cola de preguntas sobre ajustar documentos a código ya publicado.
 
-Si el proyecto ya tiene documentos, no conviene empezar desde cero. Lo indicado es seguir [Un primer bundle es un directorio, un índice en la raíz y cinco reglas desde el primer día](your-first-bundle.md) y mover un directorio que ya se mantiene.
+Si el proyecto ya tiene documentos, no conviene empezar desde cero. Lo indicado es seguir [Un primer bundle](your-first-bundle.md) y mover un directorio que ya se mantiene.
 
 ## Cómo lo sabemos
 

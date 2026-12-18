@@ -6,7 +6,7 @@ tags: [people, warnings, issue-tracker, automation]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/warnings-as-tickets.md
-x-okfbp-source-sha256: "f1fba68fb5ff8a7abaa0a3b4740106fee6ec87229285bee24179ecd4821b03cd"
+x-okfbp-source-sha256: "347ca13116d98ca1f9b13b7df8e67121f5e51c2d6a104ae403f13e727e7c3dd1"
 ---
 
 # 自动转成议题的警告，来得不是时候
@@ -71,11 +71,11 @@ skip_this_run(project) if any of:
 
 ## 代价与完全不必提交议题的场景
 
-- **警告要等更久**。真实的问题最多可能搁置一周，项目一直活跃的话还会更久。对预示着故障的警告来说，一周太慢，应当把它们改成会失败的检查 (参见[用检查来强制执行，而不是靠文字规定](../checks/enforce-with-checks-not-prose.md))。
+- **警告要等更久**。真实的问题最多可能搁置一周，项目一直活跃的话还会更久。对预示着故障的警告来说，一周太慢，应当把它们改成会失败的检查 (参见[用检查工具约束格式，不只靠书面规则](../checks/enforce-with-checks-not-prose.md))。
 - **标志可能忘了去掉**。标志一直留着的项目什么都不会提交。谁设置，谁负责去掉。
 - **活动判断规则比较粗略**。三十分钟和七天是我们选的值。上面的统计支持在最近有提交时暂缓，但我们没有试过其他时间窗，也还没有测量这些规则实际运行的效果：规则加上之后，只提交过一个警告议题。
 
-也可以考虑完全不为警告提交议题。如果警告已经展示在大家本来就会看的地方，例如 lint 输出、可追溯性页面、会话结束时，议题只是多出一份副本，还得手动关闭。只有当警告需要指定负责人和截止日期时，才提交议题。参见[先用工具展示问题，再考虑用它拦下工作](visibility-over-enforcement.md)。
+也可以考虑完全不为警告提交议题。如果警告已经展示在大家本来就会看的地方，例如 lint 输出、可追溯性页面、会话结束时，议题只是多出一份副本，还得手动关闭。只有当警告需要指定负责人和截止日期时，才提交议题。参见[可见优先于强制](visibility-over-enforcement.md)。
 
 ## 证据
 

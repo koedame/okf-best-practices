@@ -7,7 +7,7 @@ x-okfbp-nav-title: "막고 있는 순서로 읽기"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/read-in-order-of-waiting-and-what-it-holds-up.md
-x-okfbp-source-sha256: "ef50006adb30daaa44efa184e2e0ef4675fe9a76e6102edf2aa85a3f75da36f6"
+x-okfbp-source-sha256: "4c385c0319bddd0dd45b8d0bfba0079273cb9741c25398816f94a1a993730ca1"
 ---
 
 # 사람을 기다리는 항목은 무엇을 얼마나 막고 있는지 순서로 읽고, 검토하지 않은 페이지 위에 쌓인 것을 세세요
@@ -27,7 +27,7 @@ x-okfbp-source-sha256: "ef50006adb30daaa44efa184e2e0ef4675fe9a76e6102edf2aa85a3f
 
 이 번들에는 사람이 읽어야 하는 페이지를 제한하는 규칙이 없어서, 모든 페이지가 읽어야 할 대상으로 셈해졌습니다.
 
-## 우리가 한 일
+## 대응
 
 대기열을 다섯 가지 키로 아래 순서대로 정렬하고, 같으면 id 순으로 정렬합니다. 숫자는 매번 페이지와 이력에서 계산하며, 저장하는 것은 없습니다.
 
@@ -58,4 +58,4 @@ sort waiting items by:
 
 근거 수준은 `measured`(측정)이며, 한 번만 측정했습니다. 번들 하나에서 하루에 상태 보고서를 한 번 실행했습니다. 위의 수치는 그 실행이 출력한 값을 이 페이지를 쓰려고 다시 센 것입니다. 이 번들에서는 기다린 일수와 다운스트림 수가 서로 다른 항목을 가리킨다는 것을 보여 줍니다. 이 순서로 읽으면 대기열이 더 빨리 줄어드는지, 재작업이 줄어드는지는 측정하지 않았습니다. 독자의 환경에서는 수치가 다를 수 있습니다.
 
-[도구는 작업을 막기 전에 먼저 문제를 보여 주는 데 쓰세요](visibility-over-enforcement.md)와 [원본을 따라 갱신해야 하는 페이지에만 신뢰 필드를 두세요](../trust/trust-fields-where-they-pay.md)를 참고하세요.
+[차단보다 가시화](visibility-over-enforcement.md)와 [원본을 따라 갱신해야 하는 페이지에만 신뢰 필드를 두세요](../trust/trust-fields-where-they-pay.md)를 참고하세요.

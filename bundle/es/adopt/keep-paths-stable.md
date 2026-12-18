@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Conservar nombres y ubicaciones"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/keep-paths-stable.md
-x-okfbp-source-sha256: "6e5bf4bacc26ea52c92e3cde4fbd8c5dae0067d45e8a19eae3722f9cbeea3a0b"
+x-okfbp-source-sha256: "8a9d267aa770c74396b78b1f092aab72952954840ddbc0ce3c4759d27d46edd6"
 ---
 
 # Conservar los nombres y las ubicaciones de los archivos al migrar
@@ -45,7 +45,7 @@ El cuerpo no cambió. Todos los enlaces existentes, las rutas de los scripts y l
 
 ## Qué costó y cuándo no conviene hacerlo
 
-- **Los nombres antiguos se quedan.** Los nombres anteriores a OKF conservan sus prefijos y sus incoherencias. La jerarquía de directorios sigue siendo la que ya existía, no la que se diseñaría hoy.
+- **Los nombres antiguos se quedan.** Los nombres anteriores a OKF conservan sus prefijos y sus incoherencias. La jerarquía de directorios sigue siendo la que ya existía, no la que se diseñaría hoy. Añadir al mismo tiempo una convención de nombres, como un [sufijo `.okf.md`](okf-md-suffix.md), cambia el nombre de todos los conceptos y cuesta tanto como un movimiento.
 - **Mover después cuesta más por página.** Si más adelante se mueve un concepto, la especificación pide dejar un concepto obsoleto breve en la ruta antigua con `status: deprecated` y `superseded_by` apuntando al nuevo (OKF v0.3 §5.4). Eso supone un concepto obsoleto breve por cada página movida, y hay que mantenerlo indefinidamente.
 
 Solo conviene reestructurar durante la migración si hay pocas referencias entrantes y se pueden encontrar todas, o si de todos modos se va a reestructurar por otro motivo. En ese caso se hace en un cambio aparte del frontmatter, para que quien revise vea qué commits mueven archivos y cuáles añaden metadatos, y se dejan conceptos obsoletos breves en las rutas antiguas. En [superseded_by necesita rutas del bundle](../links/superseded-by-needs-bundle-paths.md) se explica cómo escribir `superseded_by` para que las herramientas puedan seguirlo.

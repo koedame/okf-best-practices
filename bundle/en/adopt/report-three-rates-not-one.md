@@ -17,7 +17,7 @@ When you bring an existing codebase under OKF, "how far along are we" has three 
 We ran our traceability tool's status command on our largest bundle and read three rates from it. One day's output, on a bundle of 365 documents covering 1,281 code files in scope:
 
 - **Documented: 74.9%.** 959 of 1,281 files are mapped to a document. That tells you every one of those files has an owner. It does not tell you the document is right, and a coarse overview that covers many files counts the same as a detailed one.
-- **Reviewed: 2.2%.** 8 of the 365 documents have a human review. The other 357 have none. See [Record a human confirmation only when that person checked that document](../people/what-human-confirmation-means.md).
+- **Reviewed: 2.2%.** 8 of the 365 documents have a human review. The other 357 have none. See [What human confirmation means](../people/what-human-confirmation-means.md).
 - **Verified: not readable.** The status output lists the shortfall, 141 with no evidence and 12 with no tests, but not the number that passed. We could not report a rate without going to the underlying results.
 
 ![74.9% of code files had a document, 2.2% of documents were reviewed by a person, and the verified rate could not be read.](report-three-rates-not-one.svg)

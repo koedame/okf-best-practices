@@ -4,10 +4,10 @@ title: Un actor team nunca es una revisión humana, así que conviene elegir ant
 description: En OKF, solo un actor human puede hacer que una página esté revisada por una persona; un actor team se queda en «confirmado por una máquina». Firmamos el trabajo rutinario con un único actor team, usamos un actor human solo cuando esa persona comprobó esa página, y fijamos los nombres antes de escribir la primera página.
 tags: [trust, actors, review]
 x-okfbp-nav-title: "El actor team no es revisión humana"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/team-is-not-human.md
-x-okfbp-source-sha256: "b38494c991c6bdd354f995f7c1327d1477d3782f838c470e1cd777740a539a2e"
+x-okfbp-source-sha256: "a2eac89e543a7c7c6461b7b80ceb87a170a5ab522d02fdd9130be3da7d727b1e"
 ---
 
 # Un actor team nunca es una revisión humana, así que conviene elegir antes los nombres de actor
@@ -60,6 +60,6 @@ La skill oficial de generación que se distribuye con la especificación sigue l
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`. Las reglas del nivel son las de la especificación (OKF v0.3 §5.3, §7). Nuestras elecciones de actor son decisiones, no mediciones.
+Nivel de evidencia: `measured`. Las reglas del nivel son las de la especificación (OKF v0.3 §5.3, §7), y comprobamos que las herramientas las siguen. Construimos un bundle pequeño con una página por actor, cada una con un evento `verified` vigente, y ejecutamos una vez el script de consumidor publicado junto a la especificación. Los 6 actores no humanos dieron «confirmado por una máquina»: `team:acme`, `team:docs-lead`, `process:ci`, un agente `<producer>/<version>`, un esquema no definido `org:acme` y `Human:alex` con mayúscula. Los dos actores `human:` dieron «revisado por una persona». Una página con un evento `human:` antiguo y un evento `team:` vigente también se quedó en «confirmado por una máquina». El validador de la especificación no dio ninguna advertencia sobre el actor de ninguna de las 9 páginas, tampoco sobre los actores mal escritos, porque solo comprueba la forma. Nuestra herramienta de trazabilidad dio «confirmado por una máquina» para los 4 actores no humanos que registramos con ella, y siguió listando la página como pendiente de la revisión de una persona. Nuestras elecciones de actor son decisiones, no mediciones.
 
-Las cifras de «Qué hicimos» se midieron una vez, sobre el estado actual de nuestros bundles: leímos todas las entradas `generated.by` y `verified`, y calculamos el nivel de cada página con el script de consumidor publicado junto a la especificación. Los propios documentos de la herramienta, que se guardan en un repositorio aparte con sus propias convenciones, no entran en esas cifras. Allí la herramienta nombra el producto del agente en `generated.by`, y de unas 650 páginas, 15 están revisadas por una persona y ninguna está confirmada por una máquina. Las cifras muestran hasta qué punto se cumplía la regla. No ponen a prueba la afirmación central, que es la definición de la especificación.
+Las cifras de «Qué hicimos» se midieron una vez, sobre el estado actual de nuestros bundles: leímos todas las entradas `generated.by` y `verified`, y calculamos el nivel de cada página con el script de consumidor publicado junto a la especificación. Los propios documentos de la herramienta, que se guardan en un repositorio aparte con sus propias convenciones, no entran en esas cifras. Allí la herramienta nombra el producto del agente en `generated.by`, y de unas 650 páginas, 15 están revisadas por una persona y ninguna está confirmada por una máquina. Esas cifras muestran hasta qué punto se cumplía la regla. Las ejecuciones de las herramientas descritas arriba ponen a prueba la afirmación central. Cada caso se ejecutó una vez, en un bundle sintético.

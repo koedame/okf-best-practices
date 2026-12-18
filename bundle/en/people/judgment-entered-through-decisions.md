@@ -18,7 +18,7 @@ When we counted the traceability bundles of about 20 projects, people had review
 
 **Decisions: many.** In one bundle of about 210 documents, the owner decided 18 of 38 open questions directly and left 14 to an agent, which recorded each under its own model's name. In a bundle of about 90 documents, a person made 10 decisions and no reviews. Those decisions changed requirements and designs, and agents carried the changes downstream.
 
-**Finding defects: agents.** In the bundle of about 210 documents, independent reviewing agents ran several rounds. One round read 867 pairs of documents and raised 226 findings. Of the 25 defects recorded in that bundle, 24 were found by agents and 1 by a person.
+**Finding defects: agents.** In the bundle of about 210 documents, independent reviewing agents ran several rounds. One round read 867 pairs of documents and raised 226 findings. Of the 25 defects recorded in that bundle when we counted, 24 were found by agents and 1 by a person.
 
 **The review queue stood still.** In the same bundle, one top-level need was waiting for a human review, with 171 items downstream of it: 24 documents, 95 tests and 52 code files. The release verdict stayed at "cannot release".
 

@@ -6,7 +6,7 @@ tags: [adoption, migration, paths]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/keep-paths-stable.md
-x-okfbp-source-sha256: "6e5bf4bacc26ea52c92e3cde4fbd8c5dae0067d45e8a19eae3722f9cbeea3a0b"
+x-okfbp-source-sha256: "8a9d267aa770c74396b78b1f092aab72952954840ddbc0ce3c4759d27d46edd6"
 ---
 
 # 移行してもファイル名と場所は変えない
@@ -44,7 +44,7 @@ x-okfbp-source-sha256: "6e5bf4bacc26ea52c92e3cde4fbd8c5dae0067d45e8a19eae3722f9c
 
 ## コストと、向かない場合
 
-- **古い名前が残る**。OKF 以前の名前が、プレフィックスも表記の揺れもそのまま残ります。ディレクトリの階層も、いま設計するならこうする、という形ではなく元のままです。
+- **古い名前が残る**。OKF 以前の名前が、プレフィックスも表記の揺れもそのまま残ります。ディレクトリの階層も、いま設計するならこうする、という形ではなく元のままです。同時に `.okf.md` サフィックスのような命名の規約を足すと、すべてのコンセプトの名前が変わり、移動と同じだけのコストがかかります（[.okf.md サフィックスが役立つのは、frontmatter と一致しているあいだだけ](okf-md-suffix.md)）。
 - **あとで移すと、1 ページあたりのコストが上がる**。仕様では、あとでコンセプトを移すとき、古いパスに `status: deprecated` を持つ短いコンセプトを残し、`superseded_by` で新しいコンセプトを指すことになっています（OKF v0.3 §5.4）。移したページの数だけスタブがずっと残ります。
 
 移行の最中に構造を作り直すのは、そのページへの参照が少なくて全部を見つけられる場合か、別の理由でどのみち作り直す場合に限ってください。その場合も frontmatter とは別の変更にして、ファイルを移動するコミットとメタデータを足すコミットをレビュアーが区別できるようにし、古いパスには deprecated のスタブを残します。ツールがたどれるように `superseded_by` を書く方法は、[superseded_by にはバンドルのパスが要る](../links/superseded-by-needs-bundle-paths.md)にあります。

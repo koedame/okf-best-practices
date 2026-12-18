@@ -7,7 +7,7 @@ x-okfbp-nav-title: "frontmatter 与正文的分工"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/what-moves-to-frontmatter-and-what-stays-in-the-body.md
-x-okfbp-source-sha256: "00e73f51d6d6aea0f9541845402720fd0810226dfb21e27a9399ac1bb9973b23"
+x-okfbp-source-sha256: "d4a94c4e4e75be2c3515b1ce7b5b9007fbb947405dd9ef7e804c679e6c920b4c"
 ---
 
 # 工具要比对的值放进 frontmatter，读者要权衡的内容留在正文
@@ -79,7 +79,7 @@ The report reads whatever files exist when it starts, and says nothing about mis
 - **待解决问题的临时答案写成正文里的一节**。它的期限、负责人以及到期后怎么办，则写成一个 frontmatter 键。
 - **决策记录中尚未核实的顾虑，留作正文里的列表项**，配上检查工具会读的三种行标记 ("Checked:"、"Not checking:"、"Revisit:")。复查日期用标准的 `stale_after` (OKF v0.3 §5.5)，而不是新加一个键。
 
-**工具写入的值绝不手动编辑**。工具的文档逐一列出了每个键由谁写入。哈希、时间和检查记录都归工具所有。参见[工具自己的数据一律放在 x- 键下](../extensions/keep-tool-data-in-extension-keys.md)。
+**工具写入的值绝不手动编辑**。工具的文档逐一列出了每个键由谁写入。哈希、时间和检查记录都归工具所有。参见[工具的值放在规范后来版本定义的普通键下，验证器 4 次中 4 次发出警告，放在 x- 键下则 4 次中 0 次；约 620 个非 OKF 的 frontmatter 块里没有这样的键](../extensions/keep-tool-data-in-extension-keys.md)。
 
 **一个事实只保留一份。需要第二份时，就生成它**。关系存放在 frontmatter 中，正文里的链接块根据它们重新生成，因为通用工具只读正文链接 (OKF v0.3 §6.4；[通用工具会忽略你的扩展键](../limits/generic-tools-ignore-your-extensions.md))。我们违反过一次这条规则。一批复查的理由，被原样复制到了它所涉及的每一个链接、代码和测试条目上。工具的变更说明里记录了一个 bundle，这些副本在那里有 356 行，约占其 frontmatter 的 30%。现在理由只在 bundle 中的一个文件里存一份，每个条目只保存一个 ID。有三个项目 bundle 只带 ID。工具自身的 bundle 中，较早的条目还没有迁移：164 份文档里仍留着约 1,100 份复制的理由，占其 frontmatter 字符数的 11%。
 
@@ -92,10 +92,10 @@ The report reads whatever files exist when it starts, and says nothing about mis
 - **diff 大多是记账**。在工具历史中约 7,200 次文档改动里，72% 只改了 frontmatter，所有改动的行中有 77% 是 frontmatter 的行。在项目 bundle 中，这两个数字分别是 71% 和 47%。参见[对规范化后的内容计算指纹](../extensions/fingerprint-normalized-content.md)。
 - **正文离文件开头很远**。打开一份文档的人，要读过中位数 17 行才能看到正文的第一行。
 - **通用渲染器会把 frontmatter 显示成文本**，我们试过的每个页面都是如此 ([frontmatter 会让按纯文本读取页面的工具出错](../adopt/frontmatter-breaks-exports.md))。
-- **并行写作者会在工具写入的值上冲突**。在我们的粗粒度设计文档上，59% 的改动只重写了指纹 ([多个智能体并行使用同一份工作副本时，会争抢同一批指纹](../agents/parallel-agents-share-one-bundle.md))。
+- **并行写作者会在工具写入的值上冲突**。在我们的粗粒度设计文档上，59% 的改动只重写了指纹 ([并行智能体共用 bundle](../agents/parallel-agents-share-one-bundle.md))。
 - **字段存在，不等于有人会去填**。约 670 条需求中有 9 条带质量场景，286 份决策记录中有 9 份有“尚未核实的顾虑”一节，99 个待解决问题中没有一个用了临时答案。
 
-如果没有工具读某个值，它就应该放在正文里。手写 bundle 只需要 index 用到的那三个键 ([要求三个键](require-three-keys.md))：它的 frontmatter 中位数是 5 行，只有 1.6% 的页面 frontmatter 比正文长。frontmatter 的多少，取决于工具要比对和记录什么：在我们的历史中，它增加了三行，所占比例却下降了。
+如果没有工具读某个值，它就应该放在正文里。手写 bundle 只需要 index 用到的那三个键，参见[要求 title 和 description：文件名是编号时，LLM 读者靠 index 找对页面的次数，有标题时是 100 次中 95 次，没有标题时是 6 次](require-three-keys.md)。它的 frontmatter 中位数是 5 行，只有 1.6% 的页面 frontmatter 比正文长。frontmatter 的多少，取决于工具要比对和记录什么：在我们的历史中，它增加了三行，所占比例却下降了。
 
 ## 证据
 

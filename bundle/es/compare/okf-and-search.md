@@ -7,7 +7,7 @@ x-okfbp-nav-title: "OKF y la búsqueda"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /compare/okf-and-search.md
-x-okfbp-source-sha256: "c8236208d0cb94d46bc883decd11a94c6adee3f40d6461e599eb9abec50d9967"
+x-okfbp-source-sha256: "3e8dbfddc98df592efbc80871010cd07551ed192f47d4bf7afa67847f084534f"
 ---
 
 # Para las preguntas que la búsqueda ya resuelve, la estructura de OKF no ayudó
@@ -19,6 +19,8 @@ Se trata de una sola ejecución de un equipo pequeño, sobre un solo conjunto de
 ## En qué es mejor la búsqueda
 
 La búsqueda sobre archivos sin más no necesita preparación ni mantenimiento, funciona con cualquier página y es exacta para nombres, mensajes de error e identificadores. Para consultas de un solo dato en una colección donde cada respuesta contiene una palabra distintiva, la búsqueda basta, y OKF añade trabajo sin añadir exactitud. La medición siguiente es un caso exactamente así.
+
+La búsqueda también llega a lo que el frontmatter no alcanza. La mayoría de los valores de nuestras páginas solo se indican en el cuerpo, así que una comprobación de valores en conflicto tiene que buscar en el texto del cuerpo, además de en títulos y descripciones. Véase [Buscar un valor en conflicto solo en el frontmatter pasa por alto los valores indicados en el cuerpo de las páginas](../agents/frontmatter-search-misses-conflicts-in-bodies.md).
 
 ## Qué medimos
 
@@ -67,7 +69,7 @@ Tras esta prueba descartamos OKF, pero en menos de una semana lo adoptamos por o
 - **Una sola ejecución.** No la repetimos, así que no podemos decir cuánto variarían los recuentos. Con una diferencia de cero respuestas correctas, es improbable que más ejecuciones alcancen el umbral de tres. No podemos saber si las diferencias en llamadas a herramientas y en tokens se mantendrían.
 - **Un solo tipo de pregunta.** Las 24 pedían un dato que se alcanza por palabra clave. No teníamos preguntas que necesitaran una lista, una comparación entre páginas o un juicio sobre si el contenido está al día. En una ejecución posterior probamos las listas y las preguntas que necesitan varias páginas, con el mismo resultado: véase [Estructura y preguntas más difíciles](../agents/structure-and-harder-questions.md). Lo de si el contenido está al día sigue sin probarse.
 - **Una sola colección.** Unas 220 páginas escritas por un equipo pequeño para su propio sistema.
-- **Solo búsqueda.** El agente buscó en archivos. No probamos la búsqueda por embeddings; véase [OKF y RAG](okf-and-rag.md).
+- **Solo búsqueda.** El agente buscó en archivos. En esta prueba no probamos la búsqueda por embeddings. [OKF y RAG](okf-and-rag.md) sí la probó, con otras preguntas.
 - **Una versión anterior de la especificación.** La versión 0.2, como se describe más arriba.
 
 ## Cómo lo sabemos

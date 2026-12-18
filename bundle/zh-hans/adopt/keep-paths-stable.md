@@ -6,7 +6,7 @@ tags: [adoption, migration, paths]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/keep-paths-stable.md
-x-okfbp-source-sha256: "6e5bf4bacc26ea52c92e3cde4fbd8c5dae0067d45e8a19eae3722f9cbeea3a0b"
+x-okfbp-source-sha256: "8a9d267aa770c74396b78b1f092aab72952954840ddbc0ce3c4759d27d46edd6"
 ---
 
 # 迁移时保留文件名和位置
@@ -44,7 +44,7 @@ x-okfbp-source-sha256: "6e5bf4bacc26ea52c92e3cde4fbd8c5dae0067d45e8a19eae3722f9c
 
 ## 代价与不适用的场景
 
-- **旧名称保留了下来**。OKF 之前的名称保留着原来的前缀和不一致之处。目录层级仍是原有的那一套，而不是你今天会设计的那一套。
+- **旧名称保留了下来**。OKF 之前的名称保留着原来的前缀和不一致之处。目录层级仍是原有的那一套，而不是你今天会设计的那一套。同时引入一项命名约定，例如给概念加 `.okf.md` 后缀 (见 [.okf.md 后缀只在与 frontmatter 一致时才有用](okf-md-suffix.md))，就会重命名每个概念，代价与移动一样大。
 - **以后再移动，每个页面的成本更高**。如果之后要移动某个概念，规范要求在旧路径留一个简短的概念，带 `status: deprecated`，并用 `superseded_by` 指向新路径 (OKF v0.3 §5.4)。每移动一个页面，旧路径上就要多一个这样的占位页，而且要一直保留。
 
 只有在引用你的地方很少、能全部找出来，或者本来就要因为别的原因重新组织时，才在迁移期间重新组织。即便如此，也要把它和添加 frontmatter 分成两次变更，让评审者分得清哪些提交移动了文件、哪些提交添加了元数据，并在旧路径上留下已弃用的占位页。`superseded_by` 怎样写工具才能跟随，见 [superseded_by 要写成相对于页面的路径](../links/superseded-by-needs-bundle-paths.md)。

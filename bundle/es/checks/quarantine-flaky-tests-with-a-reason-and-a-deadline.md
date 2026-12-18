@@ -1,20 +1,20 @@
 ---
 type: Practice
-title: Poner en cuarentena una prueba inestable con un motivo y una fecha límite, sin ocultar nunca sus fallos
-description: Una prueba que pasa y falla sobre el mismo código hace que un requisito parezca verificado en las ejecuciones en que pasa. Nuestra herramienta de trazabilidad encuentra esas pruebas de tres formas y permite que un diseño las ponga en cuarentena, con un motivo escrito y una fecha de fin, sin cambiar cómo cuentan los fallos.
+title: En unas 5000 de nuestras ejecuciones de CI, como mucho 4 fallos de prueba pasaron al repetirse en el mismo commit, y ninguna prueba se puso en cuarentena
+description: "La mayoría de las ejecuciones que fallaron y luego pasaron en el mismo commit, en 7 repositorios, fallaron fuera de las pruebas, por ejemplo trabajos que nunca obtuvieron una máquina. De unos 120 marcadores de omisión en nuestras pruebas, ninguno ponía en cuarentena una prueba inestable ni tenía fecha de fin. Las reglas de cuarentena que se describen a continuación se basan en un razonamiento."
 tags: [checks, flaky-tests, evidence]
 x-okfbp-nav-title: "Cuarentena de pruebas inestables"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/quarantine-flaky-tests-with-a-reason-and-a-deadline.md
-x-okfbp-source-sha256: "1e464fd9401d59254cf3cc5793681dcb8a10eeb8d35accc29491f196acf96840"
+x-okfbp-source-sha256: "a2f643ec94a9c441cd243e45d1deff413d34277e351ccf7f0591092cb8ef8d02"
 ---
 
-# Poner en cuarentena una prueba inestable con un motivo y una fecha límite, sin ocultar nunca sus fallos
+# En unas 5000 de nuestras ejecuciones de CI, como mucho 4 fallos de prueba pasaron al repetirse en el mismo commit, y ninguna prueba se puso en cuarentena
 
 Cuando una prueba da resultados distintos sobre el mismo código, las ejecuciones en que pasa hacen que el requisito parezca verificado. Eso no es evidencia. Conviene marcar la prueba como inestable, decir por qué no se puede corregir todavía y para cuándo, y seguir contando sus fallos. Una cuarentena sin fecha de fin es una forma de olvidar una prueba.
 
-Lo decidimos así y lo incorporamos a nuestra herramienta de trazabilidad. No hemos medido lo bien que funciona: ninguno de nuestros bundles usa todavía una cuarentena.
+Lo decidimos así y lo incorporamos a nuestra herramienta de trazabilidad. No hemos medido lo bien que funciona: ninguno de nuestros bundles usa todavía una cuarentena. Cuando lo contamos, las pruebas inestables eran raras en nuestras propias ejecuciones de CI, así que las reglas que siguen han tenido poco que detectar.
 
 ## Qué hicimos
 
@@ -68,4 +68,17 @@ for design in test_designs:
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`. El razonamiento es que un resultado superado en una ejecución, seguido de un fallo en la siguiente ejecución del mismo código, no dice nada sobre el código. Escribimos las reglas a partir de eso, y el requisito que hay detrás dice lo mismo con palabras: quien ve la ejecución fallida la ignora, y quien ve una ejecución superada se la cree. No encontramos ningún caso de que ocurriera en nuestros propios proyectos, y todavía no hay ninguna cuarentena en uso. No hemos contado cuántas pruebas inestables encontrarían las tres reglas en nuestro historial, cuántas se corrigieron porque venció un plazo, ni si los umbrales son adecuados.
+Nivel de evidencia: `measured` para la afirmación del título. Leímos en GitHub Actions el historial de ejecuciones de 7 de nuestros repositorios: todas las ejecuciones de seis de ellos en ese momento, y las 5000 últimas del que tiene más actividad. Eso dio unas 5000 ejecuciones terminadas que pasaron o fallaron, 136 de ellas fallidas. Buscamos de dos formas una prueba que fallara y después pasara sobre el mismo código.
+
+| Dónde buscamos | Casos | Fallaron en un paso de pruebas |
+|---|---|---|
+| Una ejecución reintentada, que falló la primera vez y pasó en el reintento | 42 | como mucho 2 |
+| Una ejecución fallida con una ejecución superada del mismo flujo de trabajo en el mismo commit | 25 ejecuciones fallidas | como mucho 2 (más 1 ejecución de fuzzing, aleatoria por diseño) |
+
+Los demás casos fallaron fuera de las pruebas. De los 42 reintentos, 26 eran trabajos que nunca obtuvieron una máquina en la que ejecutarse. El resto fueron sobre todo comprobaciones de publicación, un flujo de trabajo que falló antes de que empezara ningún trabajo, credenciales, un checkout o la instalación de un navegador. Dos de los casos contados como pasos de pruebas figuran ahí porque falló un trabajo de pruebas, aunque no quedó registrado qué paso falló.
+
+También contamos los marcadores de omisión en el código de pruebas de nuestros repositorios: unos 120, tras descartar los que son datos de prueba. La mayoría da un motivo, como una herramienta que falta, una versión anterior de una biblioteca o una prueba pensada para ejecutarse a mano. Ninguno menciona una prueba inestable, y ninguno tiene fecha de fin. Así que, en este recuento, las pruebas inestables eran raras y ninguna estaba en cuarentena, ni con plazo ni sin él.
+
+El resto se basa en un razonamiento. Un resultado superado en una ejecución, seguido de un fallo en la siguiente ejecución del mismo código, no dice nada sobre el código. Escribimos las reglas a partir de eso, y el requisito que hay detrás dice lo mismo con palabras. No hemos contado cuántas pruebas inestables encontrarían las tres reglas, cuántas se corrigieron porque venció un plazo, ni si los umbrales son adecuados. Para eso haría falta un proyecto con pruebas inestables, puestas en cuarentena con plazos, y seguirlo hasta que venzan los plazos.
+
+También ejecutamos las pruebas propias de la herramienta para esta función sobre una copia limpia: 56 pasaron y 4 se omitieron. Cada regla de esta página tiene una prueba que pasa: las tres formas de encontrar una prueba inestable, que los fallos se sigan contando y el plazo. Las 4 pruebas omitidas cubren la marca en la vista de trazabilidad, porque no había ningún navegador instalado, así que esa marca queda sin comprobar. Estas pruebas las escribieron las mismas personas que escribieron la herramienta. En los archivos de resultados que se conservaron de las comprobaciones de publicación de la propia herramienta, 10 ejecuciones sobre 7 commits, no falló ninguna prueba, así que ninguna quedó dividida entre superada y fallida.

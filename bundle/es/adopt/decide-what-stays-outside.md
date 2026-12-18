@@ -4,15 +4,15 @@ title: Dejar fuera del bundle los archivos que otra herramienta lee en su propio
 description: Los archivos de reglas de agentes, los archivos de instrucciones y otro Markdown que una herramienta lee en una forma fija deben conservar esa forma y quedar fuera de todo bundle. En una prueba, el frontmatter de OKF y un índice sobre los archivos de reglas de nuestro agente hicieron pasar su contexto siempre cargado de unos 65 KB a unos 90 KB.
 tags: [adoption, scope, agents]
 x-okfbp-nav-title: "Qué archivos quedan fuera del bundle"
-x-okfbp-evidence: anticipated
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/decide-what-stays-outside.md
-x-okfbp-source-sha256: "35a5d9ab061fe3b3e757666feac6683279eac5ce6215f2968ec43ccd82e7417f"
+x-okfbp-source-sha256: "52f2d9faceb44c1b5198472e9b826218861caac516788fa3b3d50f16797da163"
 ---
 
 # Dejar fuera del bundle los archivos que otra herramienta lee en su propio formato
 
-Antes de migrar, conviene listar los archivos Markdown que alguna herramienta ya lee en una forma fija y dejarlos fuera de todo bundle. Si una herramienta lee un archivo en su propio formato, el frontmatter de OKF y un `index.md` a su lado cambian lo que esa herramienta ve.
+Antes de migrar, conviene listar los archivos Markdown que alguna herramienta ya lee en una forma fija y dejarlos fuera de todo bundle. Si una herramienta lee un archivo en su propio formato, lo que se añade para OKF también le llega a esa herramienta. El frontmatter de OKF añade texto a cada llamada que carga el archivo. Un `index.md` junto a los archivos se carga como un archivo más, y lo que diga de los demás archivos llega a todas las llamadas, incluidas las reglas pensadas solo para algunas rutas.
 
 ## Qué ocurrió
 
@@ -65,8 +65,8 @@ Si ninguna herramienta lee el Markdown en una forma fija, no hay nada que dejar 
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `anticipated`. Lo decidimos antes de migrar, y en el uso diario nunca ejecutamos el agente con un índice en su directorio de reglas. Las cifras de bytes proceden de un experimento con mediciones: unos 65 KB antes, unos 73 KB con una lista de hashes añadida a cada página, unos 90 KB con el frontmatter completo de OKF, enlaces y dos archivos de índice. Las reglas de carga y los límites de otro agente serán distintos.
+Nivel de evidencia: `measured`, en cuanto a lo que los archivos de OKF hacen con lo que ve el agente; en el uso diario nunca ejecutamos el agente con un índice en su directorio de reglas. Lo decidimos antes de migrar. Las cifras de bytes proceden de un experimento con mediciones: unos 65 KB antes, unos 73 KB con una lista de hashes añadida a cada página, unos 90 KB con el frontmatter completo de OKF, enlaces y dos archivos de índice. Las reglas de carga y los límites de otro agente serán distintos.
 
-Esta parte la medimos de nuevo más tarde, sobre los archivos actuales: copiamos el conjunto que se carga siempre (28 archivos, unos 65 KB) y le aplicamos la misma regla con la que el agente decide qué carga en cada llamada. Añadir frontmatter de OKF a todos los archivos de reglas (unos 90) aumentó el texto siempre cargado un 11,0 % y no cambió qué archivos se cargaban, porque el agente decide según si una regla nombra las rutas del código a las que se aplica, y las claves de OKF no cambian eso. Un `index.md` con una línea por regla pasó a ser el archivo número 29 que se carga siempre y aumentó el texto un 35,3 %; los dos cambios juntos, un 46,3 %. Las descripciones de ese índice eran sustitutos breves de unos 70 caracteres, así que un índice escrito a mano probablemente sería más largo. La afirmación central sigue siendo `anticipated`: no ejecutamos el agente con estos archivos en el uso diario, y no probamos qué hacen sus propias claves de frontmatter cuando se añaden las de OKF.
+Esta parte la medimos de nuevo más tarde, sobre los archivos actuales: copiamos el conjunto que se carga siempre (28 archivos, unos 65 KB) y le aplicamos la misma regla con la que el agente decide qué carga en cada llamada. Añadir frontmatter de OKF a todos los archivos de reglas (unos 90) aumentó el texto siempre cargado un 11,0 % y no cambió qué archivos se cargaban, porque el agente decide según si una regla nombra las rutas del código a las que se aplica, y las claves de OKF no cambian eso. Un `index.md` con una línea por regla pasó a ser el archivo número 29 que se carga siempre y aumentó el texto un 35,3 %; los dos cambios juntos, un 46,3 %. Las descripciones de ese índice eran sustitutos breves de unos 70 caracteres, así que un índice escrito a mano probablemente sería más largo. Después ejecutamos el propio agente. En un proyecto temporal le dimos dos archivos de reglas: uno que se carga en cada llamada y otro limitado, mediante su propia clave de frontmatter, a rutas del código que no existían. Cada uno contenía una palabra clave, y pedimos al agente que listara todas las palabras clave que veía, 3 ejecuciones por disposición. Tal como estaba, solo vio la palabra clave de la regla de cada llamada, 3 de 3 veces. Con frontmatter de OKF añadido a los dos archivos ocurrió lo mismo, 3 de 3: las claves de OKF no rompieron la clave propia del agente. Con un `index.md` en el directorio de reglas cuya línea para la regla limitada la resumía, el agente vio la palabra clave de esa regla en 3 de 3 ejecuciones, con frontmatter o sin él. La prueba usó una sola versión del agente y dos reglas inventadas, y escribimos la palabra clave en la línea del índice a propósito, para representar una descripción de índice que resume su archivo.
 
 Los otros dos casos proceden de contar archivos y tamaños en esos bundles y en su historial. La carpeta privada la listamos solo por nombres de archivo y no abrimos su contenido. En los registros diarios contamos archivos, bytes y commits por documento; no medimos si el tamaño ralentizaba alguna herramienta.

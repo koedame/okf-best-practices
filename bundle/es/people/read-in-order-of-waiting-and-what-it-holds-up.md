@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Leer según lo que se bloquea"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /people/read-in-order-of-waiting-and-what-it-holds-up.md
-x-okfbp-source-sha256: "ef50006adb30daaa44efa184e2e0ef4675fe9a76e6102edf2aa85a3f75da36f6"
+x-okfbp-source-sha256: "4c385c0319bddd0dd45b8d0bfba0079273cb9741c25398816f94a1a993730ca1"
 ---
 
 # Leer lo que espera a una persona según lo que bloquea, y contar lo construido sobre páginas sin revisar
@@ -58,4 +58,4 @@ La línea de lo «construido sobre páginas sin revisar» es el mismo recuento v
 
 Es `measured`, una sola vez: un bundle, un día, una ejecución del informe de estado. Las cifras de arriba son lo que imprimió esa ejecución, recontadas para esta página. Muestran que, en ese bundle, los días de espera y el número de descendientes señalan elementos distintos. No medimos si leer en este orden vaciaba la cola más deprisa o reducía el retrabajo. Las cifras de cada proyecto serán distintas.
 
-Véanse [Usar las herramientas para mostrar los problemas antes de usarlas para bloquear el trabajo](visibility-over-enforcement.md) y [Poner los campos de confianza solo en las páginas que deben mantenerse al día con una fuente](../trust/trust-fields-where-they-pay.md).
+Véanse [Mostrar antes que bloquear](visibility-over-enforcement.md) y [Poner los campos de confianza solo en las páginas que deben mantenerse al día con una fuente](../trust/trust-fields-where-they-pay.md).

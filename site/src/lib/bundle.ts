@@ -7,6 +7,7 @@ import { DEFAULT_LANGUAGE, LANGUAGES } from '../../site.config.mjs';
 import { firstHeading, parseIndex } from './nav.js';
 import { absoluteUrl, bundleLinkToUrl, markdownUrl, pageUrl } from './urls.js';
 import { ui } from '../i18n.js';
+import { isPublishable } from './publishable.js';
 
 // `astro build` runs from site/, and the bundle sits next to it.
 const BUNDLE_DIR = resolve(process.cwd(), '../bundle');
@@ -74,7 +75,16 @@ let cache: Promise<{ pages: Page[]; entries: Map<string, any> }> | undefined;
 
 async function load() {
   const entries = new Map<string, any>();
-  for (const entry of await getCollection('bundle')) entries.set(entry.id, entry);
+  for (const entry of await getCollection('bundle')) {
+    // A file without frontmatter is not a concept (OKF v0.3 §3.2), so it gets no page, sitemap entry, Markdown copy or MCP data.
+    const lang = entry.id.split('/')[0];
+    const path = entry.id.slice(lang.length + 1);
+    if (!isPublishable(`${path}.md`, readFileSync(sourceFile(lang, path), 'utf8'))) {
+      console.log(`[bundle] not published, no frontmatter: ${lang}/${path}.md`);
+      continue;
+    }
+    entries.set(entry.id, entry);
+  }
 
   const pathsOf = (lang: string) =>
     [...entries.keys()].filter((id) => id.startsWith(`${lang}/`)).map((id) => id.slice(lang.length + 1));
