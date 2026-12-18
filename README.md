@@ -47,6 +47,8 @@ skills extension. Add it to your agent:
 | Claude Desktop and claude.ai | Customize, Connectors, Add custom connector; enter the URL and choose No sign-in |
 | ChatGPT | Plugins, Add custom MCP server; enter the URL and choose No authentication |
 
+The server is also listed in the official MCP Registry as `io.github.koedame/okf-best-practices`.
+
 The settings-file entries are on the [agent page](https://okf-best-practices.koeda.me/meta/use-with-agents/#connect-to-the-mcp-endpoint).
 
 **Skill.** Every route installs the same `skills/okf-best-practices/` directory.
@@ -104,9 +106,18 @@ More will be listed here as it lands.
 
 ## Contributing
 
-This repository does not take issues or pull requests; both are turned off. The guide records what the Koedame
-developer community measured and experienced, so every claim has to trace back to its own evidence.
-Security problems are the exception: report them privately as described in [SECURITY.md](./SECURITY.md).
+This repository does not take issues or pull requests; both are turned off. Questions, corrections to a page, and
+what you found while using OKF go to [Discussions](https://github.com/koedame/okf-best-practices/discussions): use
+**Q&A** for a question or a mistake in the guide, **Ideas** for a page or a change you would like, and **Show and tell**
+for what happened when you tried something from the guide.
+
+The guide records what the Koedame developer community measured and experienced, so every claim has to trace back to
+its own evidence. A finding from a discussion is added to the guide only after the maintainers have checked it
+themselves and given it its level of evidence, and the text of a post is not copied into the guide. Please do not
+put anything in a discussion that you cannot share publicly.
+
+Security problems are the exception: report them privately as described in [SECURITY.md](./SECURITY.md), not in
+Discussions.
 
 <details>
 <summary><b>Working on the bundle</b></summary>
@@ -214,7 +225,8 @@ The size limit and the rate limit are set in `site/wrangler.jsonc`.
 The production address is set in one place, `site/site.config.mjs`, together with the list of languages.
 URLs: English pages have no prefix (`/start/what-is-okf/`), the other languages live under `/<language>/`.
 A language that lacks a page shows the English one with a notice; a translation whose English original changed
-shows a notice linking to the English page.
+shows a notice linking to the English page. Every translated page also says that an AI model made the translation and
+that no native speaker has read it yet.
 
 ### Frontmatter
 

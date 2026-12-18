@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Agrupar revisiones por cambio ascendente"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/group-rechecks-by-the-upstream-change.md
-x-okfbp-source-sha256: "f7c2c9ea96fbacd0e89ca980da57c153421b72566314d74123a7d9cfb738869d"
+x-okfbp-source-sha256: "88858f9669a376c32f266967d3f5c8853cd1d9bfa66b595b9eddb7a81d59d58a"
 ---
 
 # Agrupar las solicitudes de nueva revisión por el cambio ascendente que las provocó
@@ -77,7 +77,7 @@ Una primera versión es un bucle: para cada solicitud abierta, ejecutar `git log
 
 **Los grupos esperan donde nadie lee.** Cuando lo contamos, cinco bundles de proyecto tenían 64 solicitudes abiertas en 13 grupos; las que tenían un commit como clave llevaban una mediana de 3 días abiertas, y la más antigua, 8. Agrupar hace que la cola sea más fácil de leer, pero no consigue que alguien la lea.
 
-No conviene agrupar si un cambio ascendente rara vez genera más de unas pocas solicitudes, o si los documentos no están bajo control de versiones. Tampoco conviene usar como clave el texto de la advertencia: cambia con el idioma y con la versión de la herramienta, así que no permite saber si dos advertencias proceden del mismo cambio. Relacionado: [Las advertencias que se registran automáticamente como incidencias llegan en el momento equivocado](../people/warnings-as-tickets.md) y [Adoptar una versión nueva de una herramienta solo si funciona con el propio bundle](../versions/gate-upgrades-on-your-own-bundle.md).
+No conviene agrupar si un cambio ascendente rara vez genera más de unas pocas solicitudes, o si los documentos no están bajo control de versiones. Tampoco conviene usar como clave el texto de la advertencia: cambia con el idioma y con la versión de la herramienta, así que no permite saber si dos advertencias proceden del mismo cambio. Relacionado: [Las advertencias que se registran automáticamente como incidencias llegan en el momento equivocado](../people/warnings-as-tickets.md) y [Actualizar según el propio bundle](../versions/gate-upgrades-on-your-own-bundle.md).
 
 ## Cómo lo sabemos
 

@@ -7,7 +7,7 @@ x-okfbp-nav-title: "frontmatter へのキー追加"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /frontmatter/add-keys-without-breaking-existing-ones.md
-x-okfbp-source-sha256: "a3413dfd7464b1bf789a9600798b859bb5b362f049e93e8a0cd4908f5df0fb55"
+x-okfbp-source-sha256: "341213645de55c144e3c4aa7542c797d7a4d873c547e90830b80b063d03bd810"
 ---
 
 # 既存の frontmatter の上に OKF のキーを足す
@@ -51,7 +51,7 @@ sources:
 ---
 ```
 
-行はテキストとして挿入してください。YAML を読み込んでから書き戻してはいけません。ブロックをシリアライズし直す YAML ライブラリは、キーの順序や引用符を変え、コメントを落とすことがあります。あとから、移行前の状態のカードで試しました。よく使われる Python の YAML ライブラリで各カードの frontmatter のブロックを読み込み、既定の設定で書き出し直すと、すべてのカードのバイト列が変わりました。主な原因は長い行の折り返し直しです。行の折り返しを止めても 36% のカードが変わり、コメントのあった数枚のカードではコメントが消えました。[仕様](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)は、既存のファイルを変更するプロデューサーについて、変更していない値を整形し直すべきではなく（SHOULD NOT）、知らないキーは残さなければならない（MUST）としています（OKF v0.3 §4, §4.1）。[変更していないバイトはすべてそのまま残す](../extensions/preserve-what-you-did-not-touch.md)を参照してください。
+行はテキストとして挿入してください。YAML を読み込んでから書き戻してはいけません。ブロックをシリアライズし直す YAML ライブラリは、キーの順序や引用符を変え、コメントを落とすことがあります。あとから、移行前の状態のカードで試しました。よく使われる Python の YAML ライブラリで各カードの frontmatter のブロックを読み込み、既定の設定で書き出し直すと、すべてのカードのバイト列が変わりました。主な原因は長い行の折り返し直しで、これは検索にも響きます。[文の途中で改行すると、行単位の検索で語句が見つからない](../agents/wrapped-lines-hide-phrases-from-search.md)からです。行の折り返しを止めても 36% のカードが変わり、コメントのあった数枚のカードではコメントが消えました。ライブラリによっては、書き方だけでなく値も変えます。5 つのライブラリを比べたのが[frontmatter を読み込んで書き戻すと、変更していないキーまで書き換わる](yaml-round-trips-rewrite-untouched-keys.md)です。[仕様](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)は、既存のファイルを変更するプロデューサーについて、変更していない値を整形し直すべきではなく（SHOULD NOT）、知らないキーは残さなければならない（MUST）としています（OKF v0.3 §4, §4.1）。[変更していないバイトはすべてそのまま残す](../extensions/preserve-what-you-did-not-touch.md)を参照してください。
 
 ## バリデーターの指摘と、それを受け入れた理由
 

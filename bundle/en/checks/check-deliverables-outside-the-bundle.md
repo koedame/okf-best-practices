@@ -1,18 +1,18 @@
 ---
 type: Practice
-title: Read the deliverables outside the bundle too, and say what you could not read
-description: Slides, reports and spreadsheets made from a bundle carry IDs and numbers that go stale or leak. Declare each one as a page, read its text, check its IDs and figures against the bundle, and report an unreadable file as unchecked. We built this but have not used it in a real bundle.
+title: On a made-up bundle, the deliverables check reported all 30 planted mistakes in six readable formats, and none without a declaration
+description: We planted five mistakes in one report saved in eight formats. The checker found all 30 in the six readable formats, none when the report was not declared, and reported the PDF and spreadsheet as not read. None of about 25 of our bundles uses it yet, so its value is reasoned.
 tags: [checks, deliverables, figures, coverage]
 x-okfbp-nav-title: "Check deliverables outside the bundle"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Read the deliverables outside the bundle too, and say what you could not read
+# On a made-up bundle, the deliverables check reported all 30 planted mistakes in six readable formats, and none without a declaration
 
 A bundle passes its checks, and the slide deck made from it still quotes a retired ID, shows an internal ID to a customer, or gives a number the bundle no longer holds. A checker that stops at the bundle's edge cannot see this. Declare each deliverable as a page, let the checker read its text, and have it say which files it could not read.
 
-This is a design we built, not a result. We have no case of use, so every claim below is about how it works, not how well.
+We measured that the checker finds what it was built to find, on a made-up bundle. We have no real case of use, so the advice below, to declare and read your deliverables, is reasoned.
 
 ## The gap
 
@@ -59,6 +59,8 @@ The rule underneath is the one in [When a checker cannot run, the answer is not 
 
 ## How we know
 
-This is `reasoned`. We added it in two steps and wrote tests for each: 28 for the text check and 33 for the figure check, including the cases that keep 100% and 0 from passing by rounding.
+Measured, for the claim in the title. We made a small bundle and put the same five mistakes into one report saved in eight formats: an ID the bundle lacks, a retired ID, an internal ID in a customer report, a wrong figure, and 99.96 written as 100%. In the six readable formats, the checker reported all 30 mistakes. With the same files present but no declaration, it reported none. The PDF was reported as not read. So was the spreadsheet, because the machine lacked the library that opens spreadsheets. Neither looked like a pass. We also wrote tests for each step: 28 for the text check and 33 for the figure check, including the cases that keep 100% and 0 from passing by rounding.
 
-We have not seen it used. None of the pages in our bundles declares an audience or a list of figures, so no deliverable has been checked this way. We do not know how many mistakes it would find, whether the rounding rule helps customers read figures correctly, or how much effort the declarations take.
+This shows the checker works as built, on mistakes we chose. It does not show how often real deliverables go wrong. We looked through about 25 project bundles, and none of their pages declares an audience or a list of figures. So no real deliverable has been checked this way, and the advice to declare them is reasoned.
+
+We also looked for real deliverables outside our bundles, such as slides, reports and spreadsheets, and found none to check. IDs cited from other documents could not be checked either, because an ID is only unique within its bundle. Without a declaration, a stale ID and an ID from another bundle look the same. To measure the value, a bundle that produces the same report again and again would need the declarations for a month or so. Then we would count the mistakes found and the minutes the declarations took.

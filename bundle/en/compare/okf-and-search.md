@@ -18,6 +18,8 @@ This is one run by one small team, on one set of documents. Your numbers may dif
 
 Search over plain files needs no setup and no upkeep, works on any page, and is exact for names, error messages and identifiers. For single-fact lookups in a collection where every answer contains a distinctive word, search is enough, and OKF adds work without adding accuracy. The measurement below is a case of exactly that.
 
+Search also reaches what frontmatter does not. Most values in our pages are stated only in page bodies, so a check for conflicting values has to search body text as well as titles and descriptions. See [Searching only frontmatter for a conflicting value misses values stated in page bodies](../agents/frontmatter-search-misses-conflicts-in-bodies.md).
+
 ## What we measured
 
 **The documents.** About 220 how-to and rule pages that describe a working system: its scripts, configuration, and procedures.
@@ -63,9 +65,9 @@ We decided against OKF after this test, then adopted it within a week for differ
 ## Limits of this measurement
 
 - **One run.** We did not repeat it, so we cannot say how much the counts would vary. With a difference of zero correct answers, more runs are unlikely to reach the bar of three. We cannot tell whether the tool-call and token differences would hold.
-- **One kind of question.** All 24 asked for one fact reachable by keyword. We had no questions that needed a list, a comparison across pages, or a judgment about freshness.
+- **One kind of question.** All 24 asked for one fact reachable by keyword. We had no questions that needed a list, a comparison across pages, or a judgment about freshness. We tested lists and several-page questions in a later run, with the same result: see [Structure and harder questions](../agents/structure-and-harder-questions.md). Freshness is still untested.
 - **One collection.** About 220 pages written by a small team for its own system.
-- **Search only.** The agent searched files. We did not test embedding search; see [OKF and RAG](okf-and-rag.md).
+- **Search only.** The agent searched files. We did not test embedding search in this test. [OKF and RAG](okf-and-rag.md) did, with other questions.
 - **Earlier version of the specification.** Version 0.2, as described above.
 
 ## How we know

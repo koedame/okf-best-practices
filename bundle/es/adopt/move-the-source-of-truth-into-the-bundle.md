@@ -4,10 +4,10 @@ title: "Al llevar una fuente de verdad a un bundle, quitar la clave y la red de 
 description: Llevamos páginas de persona y unas 120 notas de fuentes de un servicio de notas alojado a un bundle en un solo commit. Los llamadores ahora solo leen archivos, el contenedor perdió uno de sus cuatro secretos y la copia antigua se quedó, marcada como el lado desactualizado si las dos difieren.
 tags: [adoption, migration, source-of-truth]
 x-okfbp-nav-title: "Llevar una fuente de verdad al bundle"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/move-the-source-of-truth-into-the-bundle.md
-x-okfbp-source-sha256: "f215e3ffeb501e9f9514c4e6c792652fc949bbe0b4bc7f2f1022abe4de80d0e1"
+x-okfbp-source-sha256: "6802749948b67d16110421065168e100c9f9ad8e3ad8ccfc59f854707422d44c"
 ---
 
 # Al llevar una fuente de verdad a un bundle, quitar la clave y la red de los llamadores
@@ -64,4 +64,8 @@ Esto no es lo mismo que [sacar documentos de un repositorio público](moving-doc
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. Un commit hizo el traslado y leímos su diff: el montaje, el archivo de configuración y el registro de decisión. Recontamos las notas y las páginas de persona en el bundle. La cuenta de secretos, de cuatro a tres, está en un comentario que cambió ese mismo diff. No medimos si los llamadores pasaron a ser más fáciles de probar, si el cambio de permisos hizo algo más seguro ni con qué frecuencia fallaron las llamadas después del traslado. Tampoco comprobamos cuándo se usó por última vez la copia alojada, así que no afirmamos que nadie la leyera.
+Nivel de evidencia: `measured`. Un commit hizo el traslado y leímos su diff: el montaje, el archivo de configuración y el registro de decisión. Recontamos las notas y las páginas de persona en el bundle. La cuenta de secretos, de cuatro a tres, está en un comentario que cambió ese mismo diff.
+
+Más tarde comprobamos los llamadores a ambos lados de ese commit. En los 8 archivos de llamadores que tocó el commit, el servicio alojado aparecía nombrado en 33 líneas de 5 archivos antes, y en 2 líneas de comentario de 1 archivo después, las dos para decir que ya no se usa. Luego sacamos cada lado a una carpeta temporal y ejecutamos 5 veces el llamador que devuelve una página de persona: una para la lista y una por persona. Ninguna ejecución tenía red ni variables de entorno, así que no había ninguna clave a su alcance. Antes del traslado falló 5 de 5 veces con un error de la API; después del traslado devolvió la página 5 de 5 veces.
+
+No medimos si los llamadores pasaron a ser más fáciles de probar, si el cambio de permisos hizo algo más seguro ni con qué frecuencia fallaron las llamadas después del traslado. Tampoco comprobamos cuándo se usó por última vez la copia alojada, así que no afirmamos que nadie la leyera.

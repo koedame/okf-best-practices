@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Informar de tres tasas de adopción"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /adopt/report-three-rates-not-one.md
-x-okfbp-source-sha256: "55917931255643a013d77c5354f3b5840ebe02778dc76efcdbf4e01257668f6d"
+x-okfbp-source-sha256: "b72e3e27359ca473d2cdff5494240cf9b33dd8b8901056e42e211fd82acc0007"
 ---
 
 # Informar de lo documentado, lo revisado y lo verificado como tres tasas, y medir una conjetura basada en el historial antes de usarla
@@ -19,7 +19,7 @@ Al incorporar a OKF un código existente, la pregunta «cuánto llevamos» tiene
 Ejecutamos el comando de estado de nuestra herramienta de trazabilidad en nuestro bundle más grande y leímos tres tasas. La salida de un día, en un bundle de 365 documentos que cubren 1281 archivos de código dentro del alcance:
 
 - **Documentado: 74,9 %.** 959 de 1281 archivos están asignados a un documento. Eso indica que cada uno de esos archivos tiene un responsable, pero no que el documento sea correcto, y un resumen general que cubre muchos archivos cuenta igual que uno detallado.
-- **Revisado: 2,2 %.** 8 de los 365 documentos tienen una revisión humana. Los otros 357 no tienen ninguna. Véase [Registrar una confirmación humana solo cuando esa persona haya comprobado ese documento](../people/what-human-confirmation-means.md).
+- **Revisado: 2,2 %.** 8 de los 365 documentos tienen una revisión humana. Los otros 357 no tienen ninguna. Véase [Qué significa la confirmación humana](../people/what-human-confirmation-means.md).
 - **Verificado: no se puede leer.** La salida de estado enumera lo que falta, 141 sin evidencia y 12 sin pruebas, pero no el número de los que pasaron. No pudimos informar de una tasa sin recurrir a los resultados de base.
 
 ![El 74,9 % de los archivos de código tenía un documento, una persona revisó el 2,2 % de los documentos y la tasa de verificación no se pudo leer.](report-three-rates-not-one.svg)

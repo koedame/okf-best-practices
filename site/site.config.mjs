@@ -2,6 +2,7 @@
 
 export const SITE_URL = 'https://okf-best-practices.koeda.me';
 export const SOURCE_REPO_URL = 'https://github.com/koedame/okf-best-practices';
+export const DISCUSSIONS_URL = `${SOURCE_REPO_URL}/discussions`;
 export const SECURITY_REPORT_URL = `${SOURCE_REPO_URL}/security/advisories/new`;
 
 /**

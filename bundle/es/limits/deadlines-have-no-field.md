@@ -4,15 +4,17 @@ title: Los plazos y los hitos no tenían campo, así que un proyecto los guardó
 description: "Un proyecto reescribió su plan dos veces en un día hasta dejarlo en una primera versión aproximada y una lista del trabajo aplazado con plazos, y enumeró 7 cosas que ni OKF ni su herramienta podían expresar. Las fechas, los hitos y el «ahora no, pero para entonces» acabaron en una nota, una fase personalizada y el gestor de incidencias."
 tags: [limits, planning, frontmatter]
 x-okfbp-nav-title: "Plazos e hitos sin campo"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /limits/deadlines-have-no-field.md
-x-okfbp-source-sha256: "30b0f9a8803428a9f5793a1b2bab2740d1f8a9de8df8630a7ac0b4a4fd95639c"
+x-okfbp-source-sha256: "4d41d9ddf3111e4dd0e528e046dc0c9402de8b2aae27e3f7502c8edf8322017a"
 ---
 
 # Los plazos y los hitos no tenían campo, así que un proyecto los guardó en una nota
 
 Un bundle de OKF puede decir qué es un documento, de dónde procede y cuándo hay que volver a comprobarlo. No tiene dónde decir para cuándo vence algo. Uno de nuestros bundles de proyecto lo necesitaba, no encontró ningún campo ni en la especificación ni en su herramienta y anotó lo que faltaba.
+
+En cuanto a la afirmación de su título, esta página es `measured`. Pusimos fechas ya vencidas a páginas de prueba de cuatro maneras y les pasamos un validador oficial y nuestro checker, y buscamos fechas de vencimiento en unos 25 bundles. Las cifras están en «Cómo lo sabemos».
 
 ## Qué ocurrió
 
@@ -44,4 +46,19 @@ Si hacen falta plazos ya, el reparto de este proyecto es una forma de hacerlo: e
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`, en un bundle de proyecto. Los 7 elementos son la lista del propio proyecto, escrita en su nota. Leímos esa nota, los dos commits que reescribieron el plan y la salida del estado y del checker de la herramienta en un momento dado. En el material que reunimos de unos 20 bundles de proyecto, ningún otro bundle anotó la misma carencia; no comprobamos dónde guardaban sus fechas los demás. No hemos construido ningún campo para plazos ni hemos probado uno.
+Nivel de evidencia: `measured` para la afirmación del título: no hay ningún campo que actúe sobre una fecha de vencimiento, y las fechas de vencimiento acaban en notas. Antes de medir, anotamos qué contaría en contra: que un validador o un checker avisara de que ha pasado la fecha en una clave de vencimiento, o que algún bundle guardara fechas de vencimiento en el frontmatter.
+
+Escribimos un bundle de prueba con cuatro páginas, cada una con una fecha que ya había pasado, y ejecutamos el validador oficial y nuestro checker.
+
+| Cómo se escribió la fecha | Validador oficial | Nuestro checker |
+|---|---|---|
+| Una clave `due` | «clave de extensión sin el prefijo x-» | nada |
+| Una clave `x-` para la fecha de vencimiento | nada | nada |
+| `stale_after` | «el concepto está desactualizado» | «pasó stale_after; volver a comprobar» |
+| `status: deferred` | «status es draft, stable o deprecated» | lo mismo |
+
+Ninguna de las dos herramientas dijo que hubiera pasado una fecha de vencimiento. `stale_after` sí se señaló, pero como fecha para volver a comprobar el contenido, no como fecha para terminar el trabajo. Desde que el proyecto escribió su nota, nuestro checker ha ganado dos fechas sobre las que actúa: el día de cierre de una respuesta provisional a una pregunta abierta y la fecha de fin de una prueba en cuarentena. Ninguna de las dos guarda un plazo para el trabajo aplazado.
+
+Después buscamos en unos 25 bundles. Ninguna página tiene una clave de vencimiento en su frontmatter. En otros 3 bundles encontramos una fecha para la que algo debe ocurrir, escrita en la prosa de una nota: un vencimiento que hay que renovar, la fecha de fin de un token y una lista de excepciones con fechas de fin. Cada comprobación se ejecutó una vez y da el mismo resultado cada vez.
+
+Los 7 elementos de arriba son la lista del propio proyecto, que leímos. También leímos los dos commits que reescribieron el plan y la salida del estado y del checker de la herramienta en un momento dado. No hemos construido ningún campo para plazos ni hemos probado uno.

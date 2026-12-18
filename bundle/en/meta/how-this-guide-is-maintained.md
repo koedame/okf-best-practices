@@ -1,7 +1,7 @@
 ---
 type: Policy
 title: English is the source, translations show when they fall behind, and the specification wins any disagreement
-description: This unofficial guide is an OKF v0.3 bundle written in English and translated into Japanese, Simplified Chinese, Spanish and Korean. Each translation records the English version it came from and says so when the English is newer; text is CC BY 4.0, code is Apache-2.0, and issues and pull requests are not accepted.
+description: This unofficial guide is an OKF v0.3 bundle written in English and translated into Japanese, Simplified Chinese, Spanish and Korean. Each translation records the English version it came from and says so when the English is newer; text is CC BY 4.0, code is Apache-2.0, issues and pull requests are not accepted, and questions and corrections go to Discussions.
 tags: [meta, translation, license]
 x-okfbp-nav-title: "How this guide is maintained"
 x-okfbp-okf-version: "0.3"
@@ -53,7 +53,7 @@ The OKF specification has its own license, Apache-2.0, in its own repository.
 
 ## Contributions and reports
 
-We do not accept issues or pull requests. The one exception is a security vulnerability: report it through the repository's private vulnerability reporting, not in public.
+We do not accept issues or pull requests. Questions, corrections to a page and what you found while using OKF go to the repository's Discussions. We add a finding to the guide only after we have checked it ourselves and given it its evidence level, and we do not copy the text of a post into the guide. A security vulnerability is the exception to all of this: report it through the repository's private vulnerability reporting, not in Discussions or any other public place.
 
 ## How pages change
 

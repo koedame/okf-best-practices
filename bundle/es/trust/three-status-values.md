@@ -4,10 +4,10 @@ title: Usar solo draft, stable y deprecated, y ser estricto solo con stable
 description: OKF trata cualquier valor de status distinto de los tres que define como no vigente, así que un valor propio saca la página del conocimiento vigente sin avisar. Conservamos los tres valores, marcamos las propuestas sin decidir con una clave de extensión, dejamos que las páginas draft incumplan reglas con advertencias, y convertimos esas advertencias en errores cuando una persona revisa la página y pasa a ser stable.
 tags: [trust, lifecycle, status]
 x-okfbp-nav-title: "Tres valores de estado"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/three-status-values.md
-x-okfbp-source-sha256: "e7a3080685af67a7b2906ae48a0d4a428e21d68873bac00c6afd8bc5b0f1b72c"
+x-okfbp-source-sha256: "adc804db54e3cdc9241e7853d2656e6fba70cfd37b5bc5b8aa79bc692bee4c44"
 ---
 
 # Usar solo draft, stable y deprecated, y ser estricto solo con stable
@@ -22,7 +22,7 @@ Por tanto, un equipo que inventa `status: proposed` o `status: in-review` no ha 
 
 ## Qué hicimos
 
-**Solo tres valores.** Nuestros documentos de trazabilidad no deberían llevar un cuarto valor. Cuando lo contamos, una página lo llevaba, de unas 2500 páginas con `status`: `status: superseded`, en una nota que ya había cumplido su función. El script de consumidor publicado junto a la especificación la dejó fuera al limitarse al conocimiento vigente. El validador de la especificación avisó de ella. El checker de nuestra propia herramienta no informó de nada, así que la página desapareció sin que nadie lo notara. La página era un borrador antiguo de un texto cuya redacción vigente estaba en otro sitio, así que en este caso dejarla fuera no hizo perder nada. El checker habría guardado el mismo silencio ante una página que todavía hiciera falta.
+**Solo tres valores.** Nuestros documentos de trazabilidad no deberían llevar un cuarto valor. Cuando lo contamos, una página lo llevaba, de unas 2500 páginas con `status`: `status: superseded`, en una nota que ya había cumplido su función. El script de consumidor publicado junto a la especificación la dejó fuera al limitarse al conocimiento vigente. El validador de la especificación avisó de ella. El checker de nuestra propia herramienta no informó de nada en ese momento, así que la página desapareció sin que nadie lo notara. Desde entonces, el checker avisa de los valores de status fuera de los tres. La página era un borrador antiguo de un texto cuya redacción vigente estaba en otro sitio, así que en este caso dejarla fuera no hizo perder nada. En aquel momento, el checker habría guardado el mismo silencio ante una página que todavía hiciera falta.
 
 Una propuesta que no se ha decidido recibe en su lugar una clave de extensión:
 
@@ -64,8 +64,10 @@ Si no se ejecutan reglas sobre las páginas, la diferencia de rigor entre draft 
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `reasoned`. Son reglas de diseño construidas sobre la definición de `status` de la especificación (OKF v0.3 §5.4).
+Nivel de evidencia: `measured`. Las reglas se basan en la definición de `status` de la especificación (OKF v0.3 §5.4), y medimos qué hace un valor propio.
 
-Hay dos partes medidas. Contamos los valores de `status` en unas 3750 páginas de nuestros bundles y en el historial de versiones de sus líneas de estado (unas 380 adiciones); llegaron a aparecer dos valores fuera de los tres, y uno sigue ahí. Ejecutamos el script de consumidor y el validador de la especificación, y nuestro propio checker, sobre el bundle que lo contiene, una vez cada uno. Es un ejemplo, no una medición de la frecuencia con que los valores propios causan daño. También ejecutamos una vez el paso de borrador a stable descrito arriba, sobre copias de nuestros bundles. El resultado depende de las reglas de cada proyecto: las nuestras ponen la mayoría de las reglas en nivel de advertencia, así que en un proyecto con más reglas de nivel error la flexibilidad importará más. La afirmación central, que un valor propio oculta una página a los consumidores, sigue siendo la regla de la especificación, confirmada por ese único ejemplo.
+Tomamos 30 páginas reales con `draft` o `stable`, elegidas al azar entre unas 2900, y dimos a cada una 7 valores propios, uno tras otro: `proposed`, `in-review`, `approved`, `superseded`, `wip`, `Draft` con mayúscula y `stable` con un espacio al final. En los 210 casos, el script de consumidor publicado junto a la especificación dejó la página fuera al limitarse al conocimiento vigente, y el validador de la especificación avisó. Las mismas 30 páginas con `draft`, `stable` o sin `status` siguieron dentro, 90 de 90. Un `status` vacío también siguió dentro, 30 de 30, porque el script lo lee como ausente, lo que significa `stable`. Dimos a nuestro propio checker 4 de los valores propios. Ahora avisa de cada uno, 4 de 4, pero con una advertencia que no hace fallar la compilación. Cada caso se ejecutó una vez.
+
+Las demás partes también están medidas. Contamos los valores de `status` en unas 3750 páginas de nuestros bundles y en el historial de versiones de sus líneas de estado (unas 380 adiciones); llegaron a aparecer dos valores fuera de los tres, y uno sigue ahí. Ejecutamos el script de consumidor y el validador de la especificación, y nuestro propio checker, sobre el bundle que lo contiene, una vez cada uno. Es un ejemplo, no una medición de la frecuencia con que los valores propios causan daño. También ejecutamos una vez el paso de borrador a stable descrito arriba, sobre copias de nuestros bundles. El resultado depende de las reglas de cada proyecto: las nuestras ponen la mayoría de las reglas en nivel de advertencia, así que en un proyecto con más reglas de nivel error la flexibilidad importará más. La ejecución con 210 valores propios descrita arriba es la que pone a prueba la afirmación central.
 
 Cuando más tarde contamos uno por uno los bundles de unos 20 proyectos, el valor propio volvió a aparecer en esa misma página, en un bundle pequeño de notas. Ninguno de los demás bundles cuyos valores de status contamos tenía uno. Los recuentos de documentos draft y stable de los dos bundles más grandes salen del mismo recuento, hecho una vez.

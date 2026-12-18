@@ -6,7 +6,7 @@ tags: [staleness, drift, granularity]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/coarse-documents-coarse-alerts.md
-x-okfbp-source-sha256: "d1a54d41de8a3b2a59f319c6e7fba7d7e187bdf45aa38790d040ff9c38f869e3"
+x-okfbp-source-sha256: "724acf8610702760a24b8604d3bc1085cc2c7d34ba31e9295fba12121b57a00f"
 ---
 
 # 粗粒度文档只给提示性的漂移通知，不给警告
@@ -56,7 +56,7 @@ detailed documents: none
 
 对于做出精确论断的文档，不要降低提示力度：设置、限制、接口，以及读者不看代码就会照着做的任何内容，都需要严格检查。如果你的代码变化很慢，也许负担得起给每份文档都发警告，那就不必这样划分。
 
-几个智能体在同一个检出里工作时，frontmatter 里的指纹也会成为共享状态。粗粒度文档不带复查指纹，这个问题也减轻了一些 (参见[多个智能体并行使用同一份工作副本时，会争抢同一批指纹](../agents/parallel-agents-share-one-bundle.md))。详细文档该从哪里写起，参见[从变化发生的地方开始](../adopt/start-where-change-happens.md)。
+几个智能体在同一个检出里工作时，frontmatter 里的指纹也会成为共享状态。粗粒度文档不带复查指纹，这个问题也减轻了一些 (参见[并行智能体共用 bundle](../agents/parallel-agents-share-one-bundle.md))。详细文档该从哪里写起，参见[从变化发生的地方开始](../adopt/start-where-change-happens.md)。
 
 ## 证据
 

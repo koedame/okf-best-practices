@@ -5,7 +5,7 @@ description: 说明如何让 Claude Code、Codex、Gemini CLI、GitHub Copilot�
 tags: [meta, agents, mcp, skills]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/use-with-agents.md
-x-okfbp-source-sha256: "8f8ebb8b485c748dde00e36d50e300d87448274d9cc5e23dc5559a6c9a33535e"
+x-okfbp-source-sha256: "a5952ba98f268b92ac6e3d7fa22b5a3ccc423e7d186d2eeb5aa3faa6ee2f1a20"
 ---
 
 # 在智能体中使用本指南
@@ -39,6 +39,8 @@ x-okfbp-source-sha256: "8f8ebb8b485c748dde00e36d50e300d87448274d9cc5e23dc5559a6c
 | Windsurf | 把下面的 `serverUrl` 条目加入 `~/.codeium/windsurf/mcp_config.json` |
 | Claude Desktop 和 claude.ai | 依次打开 Customize、Connectors、Add custom connector，输入 URL，然后选择 No sign-in |
 | ChatGPT | 依次打开 Plugins、Add custom MCP server，输入 URL，然后选择 No authentication。能否添加取决于你的套餐和工作区设置 |
+
+该服务器也已作为 `io.github.koedame/okf-best-practices` 登记在官方 MCP Registry 中，供在那里查找服务器的客户端使用。
 
 这些命令会把下面的条目写入智能体自己的设置文件，你也可以自己粘贴条目。Gemini CLI 不加 `--scope user` 时会写入当前项目，而且在你没有信任的文件夹里会忽略项目中的条目。
 
@@ -170,7 +172,7 @@ cp -R okf-best-practices/skills/okf-best-practices ~/.agents/skills/
 
 MCP 端点和 skill 都不会检查你的 bundle，本指南也没有可安装的检查工具。端点只读，所以你的文件不会离开你的机器。skill 里放的是规则和可以试的命令，不是程序。bundle 必须满足什么（`type` 的取值、必填键）因项目而异，所以请由各个项目或团队自己写一个适合自己 bundle 的小型检查工具。
 
-这类检查工具的设计和规范写在 skill 的 `references/checks.md` 中，位于 “Writing a checker of your own” 一节：读什么、输出的一行长什么样、退出码和测试。需要可运行的示例时，请阅读或复制并修改[本指南仓库](https://github.com/koedame/okf-best-practices)的 `tools/` 目录。它用 Node.js 编写，绑定了本指南自己的规则，不是受支持的工具。另见[用检查工具约束格式，不靠书面规则](../checks/enforce-with-checks-not-prose.md)。
+这类检查工具的设计和规范写在 skill 的 `references/checks.md` 中，位于 “Writing a checker of your own” 一节：读什么、输出的一行长什么样、退出码和测试。需要可运行的示例时，请阅读或复制并修改[本指南仓库](https://github.com/koedame/okf-best-practices)的 `tools/` 目录。它用 Node.js 编写，绑定了本指南自己的规则，不是受支持的工具。另见[检查工具，不只靠书面规则](../checks/enforce-with-checks-not-prose.md)。
 
 ## 直接阅读 Markdown
 

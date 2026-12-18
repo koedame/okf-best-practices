@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 256" role="img" aria-labelledby="t d">
+<title id="t">Correct answers out of 24, by kind of question and condition</title>
+<desc id="d">A and B: 24 of 24 in every condition. C, with the key as fixed: 18 plain, 21 OKF shape, 22 OKF shape with the index first. D, holding back on questions the documents cannot answer: 24, 21 and 23.</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+</style>
+<rect width="800" height="256" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="36">Correct answers out of 24, by kind of question and condition</text>
+
+<text x="176" y="135" text-anchor="end">Plain Markdown</text>
+<text x="176" y="175" text-anchor="end">OKF shape</text>
+<text x="176" y="215" text-anchor="end">OKF shape, index first</text>
+<text class="v" x="196" y="86">A: one fact</text>
+<rect x="196" y="119" width="96" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="196" y="119" width="96.0" height="22" rx="3" fill="#94a3b8"/>
+<text class="v" x="302" y="135">24</text>
+<rect x="196" y="159" width="96" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="196" y="159" width="96.0" height="22" rx="3" fill="#2563eb"/>
+<text class="v" x="302" y="175">24</text>
+<rect x="196" y="199" width="96" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="196" y="199" width="96.0" height="22" rx="3" fill="#1e3a8a"/>
+<text class="v" x="302" y="215">24</text>
+<line x1="196" y1="110" x2="196" y2="230" stroke="#475569" stroke-width="1"/>
+<text class="v" x="346" y="86">B: several pages</text>
+<rect x="346" y="119" width="96" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="346" y="119" width="96.0" height="22" rx="3" fill="#94a3b8"/>
+<text class="v" x="452" y="135">24</text>
+<rect x="346" y="159" width="96" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="346" y="159" width="96.0" height="22" rx="3" fill="#2563eb"/>
+<text class="v" x="452" y="175">24</text>
+<rect x="346" y="199" width="96" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="346" y="199" width="96.0" height="22" rx="3" fill="#1e3a8a"/>
+<text class="v" x="452" y="215">24</text>
+<line x1="346" y1="110" x2="346" y2="230" stroke="#475569" stroke-width="1"/>
+<text class="v" x="496" y="86">C: a list</text>
+<rect x="496" y="119" width="96" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="496" y="119" width="72.0" height="22" rx="3" fill="#94a3b8"/>
+<text class="v" x="602" y="135">18</text>
+<rect x="496" y="159" width="96" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="496" y="159" width="84.0" height="22" rx="3" fill="#2563eb"/>
+<text class="v" x="602" y="175">21</text>
+<rect x="496" y="199" width="96" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="496" y="199" width="88.0" height="22" rx="3" fill="#1e3a8a"/>
+<text class="v" x="602" y="215">22</text>
+<line x1="496" y1="110" x2="496" y2="230" stroke="#475569" stroke-width="1"/>
+<text class="v" x="646" y="86">D: not documented</text>
+<rect x="646" y="119" width="96" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="646" y="119" width="96.0" height="22" rx="3" fill="#94a3b8"/>
+<text class="v" x="752" y="135">24</text>
+<rect x="646" y="159" width="96" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="646" y="159" width="84.0" height="22" rx="3" fill="#2563eb"/>
+<text class="v" x="752" y="175">21</text>
+<rect x="646" y="199" width="96" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="646" y="199" width="92.0" height="22" rx="3" fill="#1e3a8a"/>
+<text class="v" x="752" y="215">23</text>
+<line x1="646" y1="110" x2="646" y2="230" stroke="#475569" stroke-width="1"/>
+</svg>

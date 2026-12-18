@@ -299,8 +299,9 @@ describe('MCP endpoint, modern clients (per-request metadata)', () => {
   });
 });
 
+const callTool = async (name, args) => (await legacy('tools/call', { name, arguments: args })).body.result;
+
 describe('MCP endpoint, tool arguments', () => {
-  const callTool = async (name, args) => (await legacy('tools/call', { name, arguments: args })).body.result;
 
   test('when search gets no query, it returns a tool error the model can act on', async () => {
     const result = await callTool('search', {});
@@ -455,6 +456,56 @@ describe('MCP endpoint, tool arguments', () => {
     assert.equal(page.content.length, 1);
     const listed = await callTool('list_pages', {});
     assert.ok(listed.structuredContent.pages.every((p) => p.stale === undefined));
+  });
+});
+
+describe('MCP endpoint, what the tool descriptions promise', () => {
+  const paths = (result) => (result.structuredContent.pages ?? result.structuredContent.results).map((p) => p.path);
+
+  test('when list_pages gets no filter, it returns every page of the language sorted by path', async () => {
+    assert.deepEqual(paths(await callTool('list_pages', {})), ['index', 'links/links-are-not-dependencies', 'start/what-is-okf']);
+  });
+
+  test('when list_pages gets two filters, it returns only the pages that match both', async () => {
+    assert.deepEqual(paths(await callTool('list_pages', { type: 'Practice', section: 'links' })), ['links/links-are-not-dependencies']);
+    assert.deepEqual(paths(await callTool('list_pages', { type: 'Overview', section: 'links' })), []);
+  });
+
+  test('when get_page gets a path that starts with a language code, it returns that language unless lang says otherwise', async () => {
+    const fromPath = await callTool('get_page', { path: 'ja/start/what-is-okf' });
+    assert.match(fromPath.content.at(-1).text, /バンドル/);
+    const fromUrl = await callTool('get_page', { path: `${ORIGIN}/ja/start/what-is-okf/` });
+    assert.match(fromUrl.content.at(-1).text, /バンドル/);
+    const langWins = await callTool('get_page', { path: 'ja/start/what-is-okf', lang: 'en' });
+    assert.match(langWins.content.at(-1).text, /A bundle is a directory/);
+  });
+
+  test('when a query has two words, search returns the pages that have either one', async () => {
+    assert.deepEqual(paths(await callTool('search', { query: 'introduction dependency' })).sort(), ['links/links-are-not-dependencies', 'start/what-is-okf']);
+  });
+
+  test('when one page has every word of the query, it ranks above a page with more matches of one word', async () => {
+    assert.deepEqual(paths(await callTool('search', { query: 'what' })), ['start/what-is-okf', 'links/links-are-not-dependencies']);
+    assert.deepEqual(paths(await callTool('search', { query: 'what true' })), ['links/links-are-not-dependencies', 'start/what-is-okf']);
+  });
+
+  test('when a word is in the description and tags of one page and only in the text of another, the first ranks higher', async () => {
+    assert.deepEqual(paths(await callTool('search', { query: 'introduction says' })), ['start/what-is-okf', 'links/links-are-not-dependencies']);
+  });
+
+  test('when a search word is part of a longer word, it matches in any case; the longer word does not match the shorter', async () => {
+    assert.deepEqual(paths(await callTool('search', { query: 'BUNDL' })), ['start/what-is-okf']);
+    assert.deepEqual(paths(await callTool('search', { query: 'bundles' })), []);
+  });
+
+  test('when search finds nothing, it returns an empty list and not an error', async () => {
+    const result = await callTool('search', { query: 'zebra' });
+    assert.equal(result.isError, undefined);
+    assert.deepEqual(result.structuredContent.results, []);
+  });
+
+  test('when search gets a limit, it returns that many of the best matches', async () => {
+    assert.deepEqual(paths(await callTool('search', { query: 'what', limit: 1 })), ['start/what-is-okf']);
   });
 });
 

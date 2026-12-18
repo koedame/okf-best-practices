@@ -36,7 +36,7 @@ A draft mark lowers checks, so it hides real gaps for as long as it stays. The c
 
 Writing ahead of the code means rewriting toward it. The project that wrote first had nearly twice as many bundle commits as code commits, and still kept a queue of questions about aligning documents with code that had shipped.
 
-If your project already has documents, do not start from nothing. Follow [A first bundle is one directory, a root index, and five rules from day one](your-first-bundle.md) and move one directory you maintain.
+If your project already has documents, do not start from nothing. Follow [Your first bundle](your-first-bundle.md) and move one directory you maintain.
 
 ## How we know
 

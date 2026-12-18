@@ -138,8 +138,12 @@ export const TOOLS = [
     name: 'search',
     title: 'Search the guide',
     description:
-      'Full-text search over the OKF Best Practices guide (titles, descriptions, tags and page text). ' +
-      'Returns the best matching pages with their bundle path; read one with get_page.',
+      'Full-text search over the OKF Best Practices guide in one language: titles, descriptions, tags and page text. ' +
+      'Use it when you know the topic but not the page. To browse a section, a type or a tag, use list_pages; to read a result, pass its path to get_page. ' +
+      'Returns the best matches first, each with a snippet, and never more than limit. A page matches when it has any word of the query; ' +
+      'a page with every word ranks higher, and a match in the title, description or tags counts more than one in the text. ' +
+      'Matching ignores case and looks inside words, so "link" finds "links" but "links" does not find "link". ' +
+      'When nothing matches, the result is an empty list, not an error.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -163,8 +167,12 @@ export const TOOLS = [
     name: 'get_page',
     title: 'Read a page',
     description:
-      'Returns one page of the guide as Markdown, with its YAML frontmatter. ' +
-      'Use the path from search or list_pages, such as "start/what-is-okf".',
+      'Returns the full text of one page of the guide as Markdown, with its YAML frontmatter. ' +
+      'Use it to read a page that search or list_pages found (those return a summary of each page, not its text): pass that path, such as "start/what-is-okf". ' +
+      'A path or URL that starts with a language code, such as "ja/start/what-is-okf", selects that language unless lang is given. ' +
+      'A path with no page is a tool error. A page with no translation in the requested language is also a tool error, which says that the English page exists; ' +
+      'nothing falls back to English on its own. ' +
+      'When a translation is older than its English page, a notice with a link to the English page comes before the text.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -179,7 +187,12 @@ export const TOOLS = [
   {
     name: 'list_pages',
     title: 'List pages',
-    description: 'Lists the pages of the guide in one language, optionally only one type, tag or section (a top-level directory such as "start").',
+    description:
+      'Lists the pages of the guide in one language: the bundle path, title, description, type and tags of each, without the page text. ' +
+      'Use it to browse the guide or to see everything in a section, of a type or with a tag. To find pages on a topic, use search; to read a page, pass its path to get_page. ' +
+      'Filters combine: a page has to match every one that is given. The section filter takes a directory of the bundle, such as "start". ' +
+      'Returns every match in one response, sorted by path, with no paging; without a filter that is the whole guide, more than a hundred pages. ' +
+      'When nothing matches, the result is an empty list, not an error.',
     inputSchema: {
       type: 'object',
       properties: {

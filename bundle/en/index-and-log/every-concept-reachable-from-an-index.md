@@ -61,7 +61,7 @@ Since the check began, about 100 pages have been added to the checked bundles by
 
 Today the check reports no unreachable page in any checked bundle.
 
-The rule that writers follow when the check stops them is a table with the same messages and fixes, so the check and the text never disagree. See [let the checker write the line](../agents/let-the-checker-write-the-line.md) and [enforce with checks, not prose](../checks/enforce-with-checks-not-prose.md).
+The rule that writers follow when the check stops them is a table with the same messages and fixes, so the check and the text never disagree. See [let the checker write the line](../agents/let-the-checker-write-the-line.md) and [enforce with a check, not only prose](../checks/enforce-with-checks-not-prose.md).
 
 ## What it costs, and when not to do it
 

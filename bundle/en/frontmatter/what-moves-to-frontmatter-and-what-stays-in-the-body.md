@@ -77,7 +77,7 @@ Our design records show the same line drawn three times:
 - **A provisional answer to an open question is a body section.** Its deadline, owner and what happens at expiry are one frontmatter key.
 - **Unchecked concerns in a decision record stay as body bullets**, with three line markers the checker reads ("Checked:", "Not checking:", "Revisit:"). A revisit date uses the standard `stale_after` (OKF v0.3 §5.5) instead of a new key.
 
-**Values the tool writes are never edited by hand.** The tool's documentation lists, for each key, who writes it. Hashes, times and check records belong to the tool. See [Put everything your tool owns under x- keys](../extensions/keep-tool-data-in-extension-keys.md).
+**Values the tool writes are never edited by hand.** The tool's documentation lists, for each key, who writes it. Hashes, times and check records belong to the tool. See [Tool values under plain keys that a later spec version defined drew a validator warning 4 times in 4, and under x- keys 0 in 4; about 620 non-OKF frontmatter blocks had no such key](../extensions/keep-tool-data-in-extension-keys.md).
 
 **One fact, one copy. If a second copy is needed, generate it.** Relations live in frontmatter, and the body's link block is regenerated from them, because generic tools read only body links (OKF v0.3 §6.4; [Generic tools ignore your extension keys](../limits/generic-tools-ignore-your-extensions.md)). We broke this rule once. The reason given for a batch of re-checks was copied in full onto every link, code and test entry it covered. The tool's change note records one bundle where these copies were 356 lines, about 30% of its frontmatter. The reason now lives once in a file in the bundle, and each entry holds an ID. Three project bundles carry only IDs. In the tool's own bundle the older entries have not been migrated: about 1,100 copied reasons remain in 164 documents, 11% of its frontmatter characters.
 
@@ -90,10 +90,10 @@ The count behind the table is under 100 lines of code: split at the `---` lines,
 - **Diffs are mostly bookkeeping.** Of about 7,200 changes to documents in the tool's history, 72% changed only frontmatter, and 77% of all changed lines were frontmatter lines. In the project bundles it was 71% and 47%. See [Fingerprint the normalized content](../extensions/fingerprint-normalized-content.md).
 - **The body is far from the top of the file.** A person opening a document reads a median 17 lines before the first body line.
 - **Generic renderers show the frontmatter as text**, on every page we tried ([Frontmatter breaks tools that read your pages as plain text](../adopt/frontmatter-breaks-exports.md)).
-- **Parallel writers collide on tool-written values.** On our coarse design documents, 59% of changes rewrote only fingerprints ([Parallel agents in one working copy fight over the same fingerprints](../agents/parallel-agents-share-one-bundle.md)).
+- **Parallel writers collide on tool-written values.** On our coarse design documents, 59% of changes rewrote only fingerprints ([Parallel agents, one bundle](../agents/parallel-agents-share-one-bundle.md)).
 - **A field does not get filled because it exists.** 9 of about 670 requirements carry a quality scenario, 9 of 286 decision records have the unchecked-concerns section, and none of 99 open questions uses a provisional answer.
 
-If no tool reads a value, it belongs in the body. A hand-written bundle needs only the three keys an index uses ([Require title and description, not only type](require-three-keys.md)): its median frontmatter is 5 lines, and it is longer than the body in 1.6% of pages. The amount follows what a tool compares and records: in our history it rose by three lines while its share fell.
+If no tool reads a value, it belongs in the body. A hand-written bundle needs only the three keys an index uses; see [Require title and description: with numbered file names, an LLM reader found the right page from the index 95 times in 100 with titles and 6 without](require-three-keys.md). Its median frontmatter is 5 lines, and it is longer than the body in 1.6% of pages. The amount follows what a tool compares and records: in our history it rose by three lines while its share fell.
 
 ## How we know
 

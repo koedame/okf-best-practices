@@ -3,7 +3,7 @@ type: Concept
 title: What frontmatter alone could not do
 description: Five problems we tried to solve in YAML frontmatter and could not without help from the body or a tool - content hashes, typed relationships, values YAML reads as another type, parsing cost, and hand-written style. For each, what we tried, what was missing, and what we added.
 tags: [frontmatter, yaml, limits, tooling]
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -11,7 +11,7 @@ x-okfbp-okf-version: "0.3"
 
 Frontmatter is a good place to store facts about a page. It is a poor place to store anything that must be computed, checked, or read by a tool that does not know your keys. Five times, we tried to solve a problem in YAML alone and had to add a tool or put the information in the body as well.
 
-The evidence is mixed. Some items below are measured, some happened to us, and two are design decisions. Each section says which.
+This page is measured: for each of the five problems, we measured that frontmatter alone did not solve it. What we added is not always measured. Some fixes happened to us and two are design decisions; each section says which.
 
 ## Content hashes: the specification has no field for them
 
@@ -32,7 +32,7 @@ x-acme-sha256:
 
 **What was missing.** YAML can hold a hash. It cannot compare one. Nothing in the frontmatter notices that the file changed. Other OKF tools treat the `sources` entry as a reference to outside material and ignore the extension key, as the specification allows (OKF v0.3 §4.1).
 
-**What we added.** A checker we wrote reads the extension key, hashes the files, and fails the test run when they differ. Later we found a second tool doing the same job with its own fingerprints and merged the two (see [one fingerprint mechanism](../staleness/one-fingerprint-mechanism.md)). The key stayed an extension key. Evidence: a design decision, not a measured result.
+**What we added.** A checker we wrote reads the extension key, hashes the files, and fails the test run when they differ. Later we found a second tool doing the same job with its own fingerprints and merged the two (see [one fingerprint mechanism](../staleness/one-fingerprint-mechanism.md)). The key stayed an extension key. Evidence: the fix is a design decision. The gap was measured in a second round. We built a test bundle with one design page in this form, then changed one byte of its configuration file. The official validator gave the same output before and after, with no findings. Reading the frontmatter as YAML gave the same values, so the stored hash no longer matched the file and nothing said so. Our checker, given the same page in its own form, reported 0 findings before the change and 1 after.
 
 ## Typed relationships: frontmatter can hold them, but nobody reads them
 
@@ -94,4 +94,4 @@ continues here"         # quoted string continuing at the left edge
 
 ## What these have in common
 
-Frontmatter states facts. It does not compute, compare, or make another tool understand your keys. When a fact must be checked, add a checker. When a fact must be seen by tools that do not know your keys, put it where the specification puts structure: in body links and named path fields. The companion page is [what the Markdown body alone could not do](what-markdown-alone-cannot-do.md).
+Frontmatter states facts. It does not compute, compare, or make another tool understand your keys. When a fact must be checked, add a checker. When a fact must be seen by tools that do not know your keys, put it where the specification puts structure: in body links and named path fields. The companion page is [what Markdown alone cannot do](what-markdown-alone-cannot-do.md).

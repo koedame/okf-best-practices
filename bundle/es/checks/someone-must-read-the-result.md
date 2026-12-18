@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Alguien debe leer el resultado"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /checks/someone-must-read-the-result.md
-x-okfbp-source-sha256: "851550b51ecc1119b57e9525ceb7345732d817d965d1bc6e7222da2e2e3a9d23"
+x-okfbp-source-sha256: "d716f4b937ae09cfda443278b183b68d71792903781e486954c275c492fd97b6"
 ---
 
 # Un checker que informa de un error no protege nada hasta que alguien lee el resultado
@@ -29,7 +29,7 @@ Seguimos los tres caminos que leen los resultados del checker y vimos que cada u
 |---|---|---|
 | Un proceso que convierte los hallazgos en incidencias | Hallazgos con gravedad «advertencia» | Los errores nunca se registran ([Las advertencias que se registran automáticamente como incidencias llegan en el momento equivocado](../people/warnings-as-tickets.md)) |
 | El conjunto de pruebas | Los errores del checker en el bundle principal; en los demás bundles, solo si reconstruir el índice cambia algún archivo | Ninguna prueba pasa el checker por los bundles de proyecto |
-| La barrera de actualización de la herramienta | Los errores que la versión nueva informa en el bundle principal y que la instalada no informa | Solo el bundle principal, y solo los errores nuevos ([Adoptar una versión nueva de una herramienta solo si funciona con el propio bundle](../versions/gate-upgrades-on-your-own-bundle.md)) |
+| La barrera de actualización de la herramienta | Los errores que la versión nueva informa en el bundle principal y que la instalada no informa | Solo el bundle principal, y solo los errores nuevos ([Actualizar según el propio bundle](../versions/gate-upgrades-on-your-own-bundle.md)) |
 
 Cada decisión tenía sentido donde se tomó. El proceso de incidencias omite los errores porque las pruebas ya los detectan en el bundle principal. La barrera ignora los errores antiguos para que un error antiguo no bloquee todas las versiones. Juntas, dejan los bundles de proyecto sin nadie que lea sus errores.
 

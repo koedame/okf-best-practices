@@ -1,12 +1,12 @@
 ---
 type: Policy
 title: 以英文为原文，译文落后时会注明，与规范冲突时以规范为准
-description: 这份非官方指南是用英文编写的 OKF v0.3 bundle，另有日语、简体中文、西班牙语和韩语译文。每份译文都记录所依据的英文版本，英文更新后会在页面上注明。文字采用 CC BY 4.0 许可，代码采用 Apache-2.0 许可，不接受议题和拉取请求。
+description: 这份非官方指南是用英文编写的 OKF v0.3 bundle，另有日语、简体中文、西班牙语和韩语译文。每份译文都记录所依据的英文版本，英文更新后会在页面上注明。文字采用 CC BY 4.0 许可，代码采用 Apache-2.0 许可，不接受议题和拉取请求，提问和勘误请到 Discussions。
 tags: [meta, translation, license]
 x-okfbp-nav-title: "本指南的维护方式"
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/how-this-guide-is-maintained.md
-x-okfbp-source-sha256: "b20479a4c59c9dd3310dd73f0362fda2df85e24106a373d68a261497278143e9"
+x-okfbp-source-sha256: "c2e7b9183e8d68157193d3d6f02bd9ea5cdac958135472044099a3daa292876e"
 ---
 
 # 以英文为原文，译文落后时会注明，与规范冲突时以规范为准
@@ -55,7 +55,7 @@ OKF 规范另有许可证 (Apache-2.0)，见规范所在的仓库。
 
 ## 贡献与报告
 
-本指南不接受议题和拉取请求。唯一的例外是安全漏洞：请通过仓库的私密漏洞报告功能提交，不要公开报告。
+本指南不接受议题和拉取请求。提问、页面的勘误，以及使用 OKF 时的发现，请发到仓库的 Discussions。只有在我们自己核实并标注证据等级之后，才会把发现写进指南，也不会把帖子里的文字直接收入指南。安全漏洞是例外：请通过仓库的私密漏洞报告功能提交，不要发在 Discussions 或其他公开的地方。
 
 ## 页面如何变化
 

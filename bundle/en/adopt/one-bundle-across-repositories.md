@@ -4,7 +4,7 @@ title: Use one bundle for a product that spans repositories, write each shared a
 description: When a client and a server live in separate repositories, the requirements are still one set. Keep one bundle outside both repositories, describe each interface between them in one document, mark parallel implementations with a shared upstream, and keep test mappings and results separate for each repository.
 tags: [adoption, repositories, traceability]
 x-okfbp-nav-title: "One bundle across repositories"
-x-okfbp-evidence: reasoned
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
@@ -14,7 +14,7 @@ A product whose client and server are separate repositories has one set of needs
 
 ## What we decided
 
-We reasoned about two problems and chose a layout to avoid both. We have not seen either one happen, so this page is an argument, not a measurement.
+We reasoned about two problems and chose a layout to avoid both. We have not seen either one happen in a real product. Later we ran both layouts in our tool and counted what it reported; the results are in How we know.
 
 - **Duplicated agreements.** The message format between a client and a server matters to both. Written into each repository's documents, it would exist in two versions that nobody compares.
 - **One repository's history marking the other's results stale.** Our traceability tool decides that a test result is out of date by looking at later commits. If results from two repositories were judged against one history, a commit in the client would make the server's results look old.
@@ -48,9 +48,14 @@ repos: [client-repo, server-repo]
 
 - **A third place.** Someone has to own the bundle repository, and a change to an agreement needs a commit there and commits in the code repositories.
 - **Nothing in a code repository's change reminds its author to update the bundle.** The documents sit elsewhere, so the link has to come from the tool's checks, not from the pull request.
-- **Unused features.** We found no bundle that actually used the parallel mark, and we did not run the impact listing or per-repository result files in practice. Check on a small copy that your tool does what its documentation says before you rely on it.
-- **Not worth it for a single repository, or for repositories that share nothing.** The opposite situation, two bundles for one project, has its own problems; see [A second bundle for the same project drifts apart from the first unless you decide how they relate](two-bundles-for-one-project.md).
+- **Unused features.** We found no bundle that actually used the parallel mark; our multi-repository bundle has 8 interface documents and none carries it. Check on a small copy that your tool does what its documentation says before you rely on it, as we did below.
+- **Not worth it for a single repository, or for repositories that share nothing.** The opposite situation, two bundles for one project, has its own problems; see [Two bundles for one project](two-bundles-for-one-project.md).
 
 ## How we know
 
-Reasoned. We chose this layout from what the tool's guide says and from how its staleness check works, and one multi-repository product in our own work uses it: a client and a server share one bundle, which points at both repositories. We did not measure whether it prevented missed changes, and we did not count the cost of the extra repository. A different set of tools may need a different split.
+Measured, for what the tool reports under each layout. We first chose this layout from what the tool's guide says and from how its staleness check works. Then we checked both problems.
+
+- **One agreement or two copies.** In a temporary folder we built a client repository, a server repository and one bundle, with one design document per side. In one layout the message format was a single interface document with the parallel mark, and both design documents derived from it. In the other, each side had its own copy. We changed the client's message code and asked the tool what the change touches. With one document, it listed the server's design as the other side of the same agreement. With two copies, it listed only the client's documents. The tool behaves the same way every time, so we ran each layout once.
+- **Results per repository.** One multi-repository product in our own work uses this layout: a client and a server share one bundle of about 1,400 documents. Its status listed 3 result files, about 5,400 tests, and judged each against its own repository's latest commit. All 3 were current, although the server's results were about 8 hours older than the client's and the client repository had 2 commits in between.
+
+We did not see a real pair of copied agreements drift, because we have no product laid out that way, and we did not count the cost of the extra repository. A different set of tools may need a different split.

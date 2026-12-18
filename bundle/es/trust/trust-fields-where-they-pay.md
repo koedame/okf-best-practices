@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Campos de confianza donde rinden"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /trust/trust-fields-where-they-pay.md
-x-okfbp-source-sha256: "cae2534fe3d002596de55944c5061eaaaaa6ae2a174dd50b1f0d8e3a826203fd"
+x-okfbp-source-sha256: "ab0ab723f9ea77f19f1b9c1c3a05ea67546236288b5c2db1d16a9db7593b9c01"
 ---
 
 # Poner los campos de confianza solo en las páginas que deben mantenerse al día con una fuente
@@ -75,7 +75,7 @@ Todos los demás bundles llevan `type`, `title` y `description`, y ningún campo
 - Las páginas sin hashes no pueden comprobarse por sí solas. Si se entrega una sola página a otra organización o herramienta sin acceso al historial, nada en ella demuestra que esté al día. Si surge esa necesidad, conviene añadir `sources` con un hash a esas páginas.
 - Si las páginas no están en control de versiones, el historial no puede sustituir a los campos, y la comparación anterior no se aplica.
 
-Poner los campos en todas partes tiene además un costo que llega más tarde: cuesta quitarlos. Un bundle de proyecto da un hash de contenido a cada uno de sus unos 210 documentos, y `sources` a 156 de ellos. La mayoría de esas fuentes apuntaban a archivos de otro repositorio. Después, los archivos se sacaron de ese repositorio y se llevaron al bundle, y las fuentes se dejaron como estaban. Ahora 147 de 160 fuentes apuntan a archivos que ya no existen, y el checker del bundle no informa de ellas. Las propias reglas del bundle las conservan a propósito: quitarlas marcaría para una nueva comprobación unos 310 enlaces a esos documentos. Los campos se quedan porque quitarlos sale caro, no porque algo los use.
+Poner los campos en todas partes tiene además un costo que llega más tarde: cuesta quitarlos. Un bundle de proyecto da un hash de contenido a cada uno de sus unos 210 documentos, y `sources` a 156 de ellos. La mayoría de esas fuentes apuntaban a archivos de otro repositorio. Después, los archivos se sacaron de ese repositorio y se llevaron al bundle, y las fuentes se dejaron como estaban. Ahora 143 de 165 fuentes apuntan a archivos que ya no existen, y el checker del bundle no informa de ellas. Las propias reglas del bundle las conservan a propósito: quitarlas marcaría para una nueva comprobación unos 310 enlaces a esos documentos. Los campos se quedan porque quitarlos sale caro, no porque algo los use.
 
 ## Cómo lo sabemos
 

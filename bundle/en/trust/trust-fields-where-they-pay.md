@@ -22,7 +22,7 @@ Everything in this part of [the specification](https://github.com/open-knowledge
 | `generated` | `{ by, at }`, with `by` required. `generated.at` is the last meaningful change to the content; whitespace, formatting and link repairs do not update it. (§5.2) |
 | `verified` | A list of `{ by, at }` events, both keys required; an event missing either is ignored. A single event may be written as a mapping. (§5.2) |
 | trust tier | Computed from the `verified` events that are current. See [A team actor is never a human review](team-is-not-human.md). (§5.3) |
-| `status`, `stale_after` | Lifecycle. See [Use only draft, stable and deprecated](three-status-values.md) and [Leave stale_after empty unless the review date is real](stale-after-or-history.md). (§5.4, §5.5) |
+| `status`, `stale_after` | Lifecycle. See [Use only draft, stable and deprecated](three-status-values.md) and [stale_after or history](stale-after-or-history.md). (§5.4, §5.5) |
 
 Times are RFC 3339 date-times or full dates. A date-time without an offset is invalid, and `generated.at` and `verified[].at` should be date-times (OKF v0.3 §5). There is no key for a content hash. A hash goes in an extension key named `x-<producer>-<name>` (OKF v0.3 §4.1).
 
@@ -65,7 +65,7 @@ Two rules make it work:
 
 ![Trust fields went only where a mismatch must stop work.](trust-fields-where-they-pay.svg)
 
-Every other bundle carries `type`, `title` and `description`, and no trust fields. Its staleness comes from version history; see [Leave stale_after empty unless the review date is real](stale-after-or-history.md).
+Every other bundle carries `type`, `title` and `description`, and no trust fields. Its staleness comes from version history; see [stale_after or history](stale-after-or-history.md).
 
 ## What it costs, and when not to do it
 
@@ -73,7 +73,7 @@ Every other bundle carries `type`, `title` and `description`, and no trust field
 - Pages without hashes cannot be checked on their own. If you hand a single page to another organization or tool that has no access to your history, it carries no evidence of freshness. If that need appears, add `sources` with a hash to those pages.
 - If your pages are not kept in version control, history cannot replace the fields, and the comparison above does not apply.
 
-Putting the fields everywhere also has a cost that arrives later: they are hard to take off. One project bundle gives every one of its about 210 documents a content hash, and 156 of them `sources`. Most of those sources pointed at files in another repository. The files were then moved out of that repository and into the bundle, and the sources were left as they were. Now 147 of 160 sources point at files that no longer exist, and the bundle's checker does not report them. The bundle's own rules keep them on purpose: removing them would mark about 310 links to those documents for re-check. The fields stay because removing them is expensive, not because anything uses them.
+Putting the fields everywhere also has a cost that arrives later: they are hard to take off. One project bundle gives every one of its about 210 documents a content hash, and 156 of them `sources`. Most of those sources pointed at files in another repository. The files were then moved out of that repository and into the bundle, and the sources were left as they were. Now 143 of 165 sources point at files that no longer exist, and the bundle's checker does not report them. The bundle's own rules keep them on purpose: removing them would mark about 310 links to those documents for re-check. The fields stay because removing them is expensive, not because anything uses them.
 
 ## How we know
 

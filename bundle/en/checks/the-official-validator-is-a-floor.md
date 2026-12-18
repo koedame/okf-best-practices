@@ -70,7 +70,7 @@ Running the official validator needs a Python environment with a YAML library. T
 
 If your team adds no rules beyond the specification, the validator is the whole check, and that is a fine place to be.
 
-Your own rules are a floor only where they have something to check. In twelve small project bundles (4 to 11 documents each), the official validator found every bundle conformant, and every one of our 12 house rules had 0 documents it applied to, because the bundles held only notes and security records. In six of them both checks stayed green for 8 days and confirmed nothing ([Zero subjects is not a pass](zero-subjects-is-not-a-pass.md)). In another small bundle, one page carried a `status` outside the specification's three values (OKF v0.3 §5.4), and our own checker reported nothing about it.
+Your own rules are a floor only where they have something to check. In twelve small project bundles (4 to 11 documents each), the official validator found every bundle conformant, and every one of our 12 house rules had 0 documents it applied to, because the bundles held only notes and security records. In six of them both checks stayed green for 8 days and confirmed nothing ([Zero subjects is not a pass](zero-subjects-is-not-a-pass.md)). In another small bundle, one page carried a `status` outside the specification's three values (OKF v0.3 §5.4), and our own checker reported nothing about it at the time; it has since gained a warning for such values.
 
 ## How we know
 

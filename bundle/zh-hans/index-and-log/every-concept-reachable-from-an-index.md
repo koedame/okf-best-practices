@@ -7,7 +7,7 @@ x-okfbp-nav-title: "概念能从 index 到达"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /index-and-log/every-concept-reachable-from-an-index.md
-x-okfbp-source-sha256: "a0f68b25240e7262b176656461ec9ccec379f16a290f5439508f8bbe59def66a"
+x-okfbp-source-sha256: "9d35c15c4ab83f6a87e8006c722e4341e6e272ce452ea3798d4fc42662f2e08f"
 ---
 
 # 检查每个概念能否从 index 到达，并打印缺失的那一行
@@ -63,7 +63,7 @@ bundle 一大，加到“最近的 index”就很重要。卡片该进卡片的 
 
 目前，这项检查在所有受检查的 bundle 里都没有报告无法到达的页面。
 
-检查拦住写作者时，写作者照着一张表来改。表里的消息和修复方法与检查完全一致，所以检查和文字说明不会互相矛盾。参见[让检查工具打印出要添加的那一行](../agents/let-the-checker-write-the-line.md)和[用检查来强制执行，而不是靠文字规定](../checks/enforce-with-checks-not-prose.md)。
+检查拦住写作者时，写作者照着一张表来改。表里的消息和修复方法与检查完全一致，所以检查和文字说明不会互相矛盾。参见[让检查工具打印出要添加的那一行](../agents/let-the-checker-write-the-line.md)和[用检查工具约束格式，不只靠书面规则](../checks/enforce-with-checks-not-prose.md)。
 
 ## 代价与不适用的场景
 

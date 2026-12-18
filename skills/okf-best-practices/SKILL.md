@@ -71,7 +71,9 @@ Follow these steps in order. Templates for every file are in [references/templat
    frontmatter that some tool reads, add the new keys at the top and leave the existing keys and their formatting alone.
    Quote a `title` or `description` that contains `: ` (colon and space), or the YAML does not parse.
 5. **List every page in an index.** Each subdirectory that has pages gets an `index.md` without frontmatter (§8); the
-   root `index.md` is the one from step 2. One line per page: `* [Title](relative/path.md) - description`. Indexes grow
+   root `index.md` is the one from step 2. One line per page: `* [Title](relative/path.md) - description`, with the
+   page's `title` and `description` copied word for word (§8). When you change a description later, change its index
+   line in the same edit, or the index keeps the old summary. Indexes grow
    by one line for every page and pass 200 lines sooner than expected, so give a large group a subdirectory and an index
    of its own early.
 6. **Start `log.md`** at the root (optional in the specification, §9; skip it when readers use version history instead): date headings `## YYYY-MM-DD`, newest first, one prose line per structural change,
@@ -80,7 +82,7 @@ Follow these steps in order. Templates for every file are in [references/templat
 
 Convert in batches you actually read. A scripted pass over hundreds of files fills descriptions nobody checked.
 
-Read more: [your first bundle](https://okf-best-practices.koeda.me/start/your-first-bundle/), [keep paths stable](https://okf-best-practices.koeda.me/adopt/keep-paths-stable/), [the type vocabulary](https://okf-best-practices.koeda.me/frontmatter/fix-the-type-vocabulary/), [three required keys](https://okf-best-practices.koeda.me/frontmatter/require-three-keys/), [choose a prefix early](https://okf-best-practices.koeda.me/extensions/choose-your-prefix-early/), [existing frontmatter](https://okf-best-practices.koeda.me/frontmatter/add-keys-without-breaking-existing-ones/), [descriptions by reading](https://okf-best-practices.koeda.me/frontmatter/write-descriptions-by-reading/), [indexes grow](https://okf-best-practices.koeda.me/index-and-log/indexes-grow/), [the log in the same change](https://okf-best-practices.koeda.me/index-and-log/write-the-log-in-the-same-change/), [one directory at a time](https://okf-best-practices.koeda.me/adopt/migrate-one-directory-at-a-time/).
+Read more: [your first bundle](https://okf-best-practices.koeda.me/start/your-first-bundle/), [keep paths stable](https://okf-best-practices.koeda.me/adopt/keep-paths-stable/), [the type vocabulary](https://okf-best-practices.koeda.me/frontmatter/fix-the-type-vocabulary/), [three required keys](https://okf-best-practices.koeda.me/frontmatter/require-three-keys/), [choose a prefix early](https://okf-best-practices.koeda.me/extensions/choose-your-prefix-early/), [existing frontmatter](https://okf-best-practices.koeda.me/frontmatter/add-keys-without-breaking-existing-ones/), [descriptions by reading](https://okf-best-practices.koeda.me/frontmatter/write-descriptions-by-reading/), [descriptions make the index a lookup](https://okf-best-practices.koeda.me/index-and-log/descriptions-make-the-index-a-lookup/), [indexes grow](https://okf-best-practices.koeda.me/index-and-log/indexes-grow/), [the log in the same change](https://okf-best-practices.koeda.me/index-and-log/write-the-log-in-the-same-change/), [one directory at a time](https://okf-best-practices.koeda.me/adopt/migrate-one-directory-at-a-time/).
 
 ## 4. Edit or fix a bundle
 
@@ -123,9 +125,11 @@ makes a bundle useful is left to you, so check your own rules too. The checklist
    as a YAML mapping without duplicate keys (§4).
 2. Every concept has the required keys, and its `type` is in the agreed list.
 3. Every concept is reachable from the root index. When one is not, print the exact line to add and the index to add it to.
-4. `log.md` has no frontmatter, and its `## YYYY-MM-DD` date headings run newest first (§9).
-5. In-bundle links and path fields resolve. Report broken links as information: OKF allows them (§6.1).
-6. Run the official validator if Python is available:
+4. Each index line repeats the `description` of the page it links to (§8). Report a line that differs as a warning, and
+   print the line to write instead.
+5. `log.md` has no frontmatter, and its `## YYYY-MM-DD` date headings run newest first (§9).
+6. In-bundle links and path fields resolve. Report broken links as information: OKF allows them (§6.1).
+7. Run the official validator if Python is available:
    `python3 validate.py <bundle-root> --strict` from `skills/okf-generate/scripts/` in the
    [specification repository](https://github.com/open-knowledge-format/open-knowledge-format). Ask the user before
    downloading and running it. Without `--strict`, warnings do not change the exit status.

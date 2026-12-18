@@ -5,7 +5,7 @@ description: Claude Code, Codex, Gemini CLI, GitHub Copilot, Cursor, OpenCode, W
 tags: [meta, agents, mcp, skills]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/use-with-agents.md
-x-okfbp-source-sha256: "8f8ebb8b485c748dde00e36d50e300d87448274d9cc5e23dc5559a6c9a33535e"
+x-okfbp-source-sha256: "a5952ba98f268b92ac6e3d7fa22b5a3ccc423e7d186d2eeb5aa3faa6ee2f1a20"
 ---
 
 # 에이전트에서 이 가이드 사용하기
@@ -39,6 +39,8 @@ x-okfbp-source-sha256: "8f8ebb8b485c748dde00e36d50e300d87448274d9cc5e23dc5559a6c
 | Windsurf | 아래의 `serverUrl` 항목을 `~/.codeium/windsurf/mcp_config.json`에 추가합니다 |
 | Claude Desktop과 claude.ai | Customize, Connectors, Add custom connector 순서로 열고 URL을 입력한 다음 No sign-in을 선택합니다 |
 | ChatGPT | Plugins, Add custom MCP server 순서로 열고 URL을 입력한 다음 No authentication을 선택합니다. 추가할 수 있는지는 요금제와 워크스페이스 설정에 따라 다릅니다 |
+
+이 서버는 공식 MCP Registry에도 `io.github.koedame/okf-best-practices`로 등록되어 있습니다. MCP Registry에서 서버를 찾는 클라이언트가 이를 이용할 수 있습니다.
 
 명령은 아래 항목을 에이전트 자체의 설정 파일에 씁니다. 항목을 직접 붙여 넣어도 같습니다. Gemini CLI는 `--scope user`를 붙이지 않으면 프로젝트에 쓰고, 신뢰하지 않은 폴더에서는 프로젝트의 항목을 무시합니다.
 
@@ -170,7 +172,7 @@ MCP에서는 skills 확장을 지원하는 클라이언트가 `skills/list`로 �
 
 MCP 엔드포인트도 스킬도 여러분의 번들을 검사하지 않으며, 이 가이드에는 설치해서 쓸 검사 도구도 없습니다. 엔드포인트는 읽기만 하므로 파일이 여러분의 컴퓨터 밖으로 나가지 않습니다. 스킬에 들어 있는 것은 규칙과 시험해 볼 명령이지 프로그램이 아닙니다. 번들이 지켜야 할 것(`type` 값, 필수 키)은 프로젝트마다 다르므로, 프로젝트나 팀마다 그 번들에 맞는 작은 검사 도구를 직접 만드세요.
 
-검사 도구의 설계와 명세는 스킬의 `references/checks.md`에 있는 "Writing a checker of your own"에 적혀 있습니다. 무엇을 읽는지, 출력 한 줄의 형식, 종료 코드, 테스트를 다룹니다. 실제로 동작하는 예가 필요하면 [이 가이드의 리포지토리](https://github.com/koedame/okf-best-practices)의 `tools/`를 읽거나, 복제해서 고쳐 쓰세요. Node.js로 쓰였고 이 가이드 고유의 규칙에 묶여 있으며, 지원되는 도구가 아닙니다. [형식은 문서에 적은 규칙이 아니라 검사로 강제하기](../checks/enforce-with-checks-not-prose.md)도 함께 읽어 보세요.
+검사 도구의 설계와 명세는 스킬의 `references/checks.md`에 있는 "Writing a checker of your own"에 적혀 있습니다. 무엇을 읽는지, 출력 한 줄의 형식, 종료 코드, 테스트를 다룹니다. 실제로 동작하는 예가 필요하면 [이 가이드의 리포지토리](https://github.com/koedame/okf-best-practices)의 `tools/`를 읽거나, 복제해서 고쳐 쓰세요. Node.js로 쓰였고 이 가이드 고유의 규칙에 묶여 있으며, 지원되는 도구가 아닙니다. [문서만이 아닌 검사로도 강제](../checks/enforce-with-checks-not-prose.md)도 함께 읽어 보세요.
 
 ## Markdown 직접 읽기
 

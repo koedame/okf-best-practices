@@ -1,20 +1,20 @@
 ---
 type: Playbook
-title: Un primer bundle es un directorio, un índice en la raíz y cinco reglas desde el primer día
-description: Empezar con un directorio que ya se mantiene. Añadir un index.md raíz con okf_version, dar a cada página type, title y description después de leerla, listar todas las páginas en un índice y adoptar cinco reglas el primer día. La única regla que añadimos tarde nos costó reescribir 17 páginas y código.
+title: "Nuestro prefijo de extensión estaba en 22 archivos cuando lo renombramos al cabo de un día y medio; un prefijo que adoptamos al día siguiente estaba en unos 2100 una semana después"
+description: "Empezar con un directorio que ya se mantiene. Añadir un index.md raíz con okf_version, dar a cada página type, title y description después de leerla, listar todas las páginas en un índice y adoptar cinco reglas el primer día. La regla que añadimos tarde, el prefijo de extensión, costó un cambio de nombre en 22 archivos; un prefijo con una semana de uso estaba en unos 2100."
 tags: [getting-started, bundle, index]
 x-okfbp-nav-title: "Un primer bundle"
-x-okfbp-evidence: experienced
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /start/your-first-bundle.md
-x-okfbp-source-sha256: "db0aa59cc8b5d434d824d69aa15148d70b0f383e40a1fc18e51ec51a415e8d24"
+x-okfbp-source-sha256: "34431a3e66c049843e0acb4997d2c112ccfe0cf8e620e655fd59a8525ac5f67d"
 ---
 
-# Un primer bundle es un directorio, un índice en la raíz y cinco reglas desde el primer día
+# Nuestro prefijo de extensión estaba en 22 archivos cuando lo renombramos al cabo de un día y medio; un prefijo que adoptamos al día siguiente estaba en unos 2100 una semana después
 
-Se toma un directorio que ya se mantiene y se convierte en [bundle](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) con un `index.md` en la raíz, tres claves de frontmatter en cada página y una línea de índice por página, y a la vez se adoptan cinco reglas. Empezamos con casi todas, y la única que añadimos tarde nos obligó a reescribir páginas y código.
+Se toma un directorio que ya se mantiene y se convierte en [bundle](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) con un `index.md` en la raíz, tres claves de frontmatter en cada página y una línea de índice por página, y a la vez se adoptan cinco reglas. Empezamos con casi todas, y la que añadimos tarde, el prefijo de extensión, nos obligó a renombrarlo.
 
-Nivel de evidencia: `experienced`. Los pasos y las reglas salen de migrar unas 360 páginas y unas 1000 fichas de referencia a OKF v0.3. No cronometramos un primer bundle desde cero, así que esta página no da ninguna duración.
+Nivel de evidencia: `measured` para el título: en el historial del control de versiones contamos los archivos que llevaban cada prefijo en días concretos. Los pasos y las cinco reglas son `experienced` y salen de migrar unas 360 páginas y unas 1000 fichas de referencia a OKF v0.3. No cronometramos un primer bundle desde cero, así que esta página no da ninguna duración.
 
 ![Un primer bundle es un directorio con un índice raíz, tres claves por página y una línea de índice por página, comprobado por un validador y por un checker propio.](first-bundle-steps.svg)
 
@@ -88,8 +88,8 @@ Se ejecuta el validador que se publica en el repositorio de la especificación y
 1. **Exigir `type`, `title` y `description`.** La especificación exige solo `type` (OKF v0.3 §4.1). Sin las otras dos, el índice no tiene nada que mostrar. Véase [Exigir tres claves](../frontmatter/require-three-keys.md).
 2. **Fijar el vocabulario de tipos en una tabla pequeña.** Los tipos no se registran de forma central (OKF v0.3 §4.1), así que los decide cada productor. La tabla y el checker se cambian en el mismo cambio. Las páginas copiadas de una plantilla pueden quedarse con el tipo de la plantilla, así que también hay que comprobarlo. Véase [Fijar el vocabulario de tipos](../frontmatter/fix-the-type-vocabulary.md) y [El tipo de la plantilla que se queda atrás](../frontmatter/template-type-left-behind.md).
 3. **Todo concepto es accesible desde un índice, y la comprobación imprime la línea que falta.** Véase [Todo concepto accesible desde un índice](../index-and-log/every-concept-reachable-from-an-index.md).
-4. **Elegir ya el prefijo de extensión.** La especificación pide `x-<producer>-<name>` (OKF v0.3 §4.1). Cambiamos el nuestro dos días después de usarlo por primera vez, y el cambio afectó a 18 archivos de ese bundle (17 páginas y su registro de cambios), a dos registros de decisión de otro lugar y al checker y su prueba. Véase [Elegir el prefijo pronto](../extensions/choose-your-prefix-early.md).
-5. **Hacer cumplir las reglas con una comprobación, no con una regla escrita.** Se ejecuta en las pruebas y antes de que los cambios se fusionen. Una regla escrita no se lee cada vez. Véase [Hacer cumplir con comprobaciones, no con prosa](../checks/enforce-with-checks-not-prose.md).
+4. **Elegir ya el prefijo de extensión.** La especificación pide `x-<producer>-<name>` (OKF v0.3 §4.1). Cambiamos el nuestro alrededor de un día y medio después de usarlo por primera vez, y el cambio afectó a 22 archivos: 17 páginas y el registro de cambios de ese bundle, dos registros de decisión de otro lugar, y el checker y su prueba. El prefijo de una herramienta de trazabilidad que adoptamos al día siguiente, y que nunca renombramos, estaba en 32 archivos el primer día y en unos 2100 una semana después. Véase [Elegir el prefijo pronto](../extensions/choose-your-prefix-early.md).
+5. **Hacer cumplir las reglas con una comprobación, no solo con una regla escrita.** Se ejecuta en las pruebas y antes de que los cambios se fusionen. Una regla escrita sola no detecta las ediciones hechas mientras se trabaja en otra cosa. Véase [Hacer cumplir con una comprobación, no solo con prosa](../checks/enforce-with-checks-not-prose.md).
 
 Adoptamos estas reglas mientras migrábamos páginas que ya existían. Un bundle de proyecto que empezó sin código y sin pruebas lo hizo de otra manera: empezó en un modo que relajaba sus comprobaciones y activó todas las reglas unas 22 horas después, en cuanto estuvieron vinculados su código y los resultados de sus pruebas y las comprobaciones no informaban de ninguna advertencia. Al principio, un bundle nuevo tiene poco que comprobar para algunas reglas; véase [Empezar un bundle desde cero como borrador marcado y activar todas las comprobaciones cuando lleguen el código y las pruebas](starting-from-nothing.md).
 
@@ -116,8 +116,10 @@ Cada página que se añade cuesta una línea de índice, y el checker es código
 
 ## Cómo lo sabemos
 
-Nivel de evidencia: `experienced`. Las reglas 1, 3 y 5 formaron parte de nuestra decisión de adoptar OKF y se aplicaron durante toda la migración. La comprobación del índice imprime la línea que hay que añadir porque los agentes que escribían páginas olvidaban las entradas del índice y escribían mal las rutas. La regla 4 es la que nos costó cara: cambiamos el nombre de nuestro prefijo de extensión cuando ya estaba en uso. Contado a partir del commit, el cambio modificó unas 35 líneas en 22 archivos: 17 páginas del bundle, el registro de cambios del bundle, dos registros de decisión que lo nombraban y dos archivos de código.
+Medido (`measured`), para la afirmación del título. En el historial del control de versiones de nuestro repositorio contamos los archivos que contenían cada prefijo en el momento de su primer uso y 1, 2, 7, 14 y 21 días después. Nuestro propio prefijo estaba en 20 archivos el primer día. El cambio de nombre, unas 34 horas después del primer uso, modificó unas 35 líneas en 22 archivos: 17 páginas del bundle, el registro de cambios del bundle, dos registros de decisión que lo nombraban y dos archivos de código. El prefijo de la herramienta de trazabilidad estaba en 32 archivos el primer día, en unos 290 un día después, en unos 2100 al cabo de una semana y en unos 3300 al cabo de tres semanas. La mayor parte de ese crecimiento son documentos que la herramienta generó o incorporó en muchos bundles, no un único bundle escrito a mano que crece. No renombramos ese prefijo, así que el costo de renombrarlo al cabo de una semana es el número de archivos, no un esfuerzo medido.
 
-Esta parte también la medimos: construimos el bundle de ejemplo de los pasos 2 y 3 (un índice raíz, dos páginas y un registro de cambios) y ejecutamos el validador oficial y el script de listado de conceptos publicados con la especificación. El validador informó de 0 errores y 0 advertencias, y el script listó las dos páginas con sus tipos. Eso muestra que los ejemplos son conformes; no muestra que las cinco reglas sean las adecuadas, lo que sigue siendo `experienced`. No hemos medido cuánto tarda un primer bundle.
+Esta parte también la medimos: construimos el bundle de ejemplo de los pasos 2 y 3 (un índice raíz, dos páginas y un registro de cambios) y ejecutamos el validador oficial y el script de listado de conceptos publicados con la especificación. El validador informó de 0 errores y 0 advertencias, y el script listó las dos páginas con sus tipos. Eso muestra que los ejemplos son conformes; no muestra que las cinco reglas sean las adecuadas.
+
+Lo que no contamos, y sigue siendo experiencia: que estas cinco reglas sean las adecuadas para empezar. Las reglas 1, 3 y 5 formaron parte de nuestra decisión de adoptar OKF y se aplicaron durante toda la migración. La comprobación del índice imprime la línea que hay que añadir porque los agentes que escribían páginas olvidaban las entradas del índice y escribían mal las rutas. No hemos medido cuánto tarda un primer bundle.
 
 Más tarde contamos unos 20 bundles que mantenemos para proyectos aparte. Dos partes de esta página no se cumplieron en todos ellos. El paso 1 supone un directorio que mover; tres de esos proyectos eran nuevos, no lo tenían y escribieron sus bundles desde cero. El paso 5 se omitió en todos: ninguno de esos bundles tiene un `log.md`. Los pasos de arriba siguen siendo los que seguimos en nuestro bundle principal.

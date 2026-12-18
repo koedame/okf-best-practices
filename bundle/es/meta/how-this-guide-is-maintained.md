@@ -1,12 +1,12 @@
 ---
 type: Policy
 title: El inglés es la fuente, las traducciones indican cuándo se quedan atrás y la especificación prevalece en cualquier discrepancia
-description: Esta guía no oficial es un bundle de OKF v0.3 escrito en inglés y traducido al japonés, al chino simplificado, al español y al coreano. Cada traducción registra la versión en inglés de la que procede e indica cuándo el inglés es más reciente; el texto es CC BY 4.0, el código es Apache-2.0 y no se aceptan incidencias ni pull requests.
+description: Esta guía no oficial es un bundle de OKF v0.3 escrito en inglés y traducido al japonés, al chino simplificado, al español y al coreano. Cada traducción registra la versión en inglés de la que procede e indica cuándo el inglés es más reciente; el texto es CC BY 4.0, el código es Apache-2.0 no se aceptan incidencias ni pull requests, y las preguntas y correcciones van a Discussions.
 tags: [meta, translation, license]
 x-okfbp-nav-title: "Cómo se mantiene esta guía"
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/how-this-guide-is-maintained.md
-x-okfbp-source-sha256: "b20479a4c59c9dd3310dd73f0362fda2df85e24106a373d68a261497278143e9"
+x-okfbp-source-sha256: "c2e7b9183e8d68157193d3d6f02bd9ea5cdac958135472044099a3daa292876e"
 ---
 
 # El inglés es la fuente, las traducciones indican cuándo se quedan atrás y la especificación prevalece en cualquier discrepancia
@@ -55,7 +55,7 @@ La especificación de OKF tiene su propia licencia, Apache-2.0, en su propio rep
 
 ## Contribuciones y avisos
 
-No se aceptan incidencias ni pull requests. La única excepción es una vulnerabilidad de seguridad: se comunica mediante el sistema de comunicación privada de vulnerabilidades del repositorio, no en público.
+No se aceptan incidencias ni pull requests. Las preguntas, las correcciones de una página y lo que se descubra al usar OKF van a Discussions, en el repositorio. Solo añadimos un hallazgo a la guía después de comprobarlo nosotros y de asignarle su nivel de evidencia, y no copiamos el texto de una publicación en la guía. Una vulnerabilidad de seguridad es la excepción: se comunica mediante el sistema de comunicación privada de vulnerabilidades del repositorio, no en Discussions ni en ningún otro lugar público.
 
 ## Cómo cambian las páginas
 

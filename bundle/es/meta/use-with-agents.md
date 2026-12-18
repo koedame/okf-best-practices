@@ -5,7 +5,7 @@ description: Cómo conectar Claude Code, Codex, Gemini CLI, GitHub Copilot, Curs
 tags: [meta, agents, mcp, skills]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/use-with-agents.md
-x-okfbp-source-sha256: "8f8ebb8b485c748dde00e36d50e300d87448274d9cc5e23dc5559a6c9a33535e"
+x-okfbp-source-sha256: "a5952ba98f268b92ac6e3d7fa22b5a3ccc423e7d186d2eeb5aa3faa6ee2f1a20"
 ---
 
 # Usar esta guía desde un agente
@@ -39,6 +39,8 @@ Se añade al agente con el comando o el ajuste de la tabla. Ninguno necesita una
 | Windsurf | Añadir la entrada `serverUrl` de abajo a `~/.codeium/windsurf/mcp_config.json` |
 | Claude Desktop y claude.ai | Abrir Customize, después Connectors y después Add custom connector; introducir la URL y elegir No sign-in |
 | ChatGPT | Abrir Plugins y después Add custom MCP server; introducir la URL y elegir No authentication. El plan y los ajustes del espacio de trabajo deciden si se puede añadir |
+
+El servidor también está registrado en el MCP Registry oficial como `io.github.koedame/okf-best-practices`, para los clientes que buscan servidores allí.
 
 Los comandos escriben las entradas siguientes en el archivo de ajustes del propio agente, así que también se puede pegar la entrada a mano. Gemini CLI escribe en el proyecto si no se indica `--scope user`, e ignora la entrada de un proyecto en una carpeta que no se ha marcado como de confianza.
 
@@ -170,7 +172,7 @@ Por MCP, un cliente que admita la extensión skills enumera la skill con `skills
 
 Ni el endpoint MCP ni la skill comprueban tu bundle, y la guía no incluye ningún verificador para instalar. El endpoint solo lee, así que tus archivos no salen de tu máquina. La skill contiene las reglas y los comandos que se pueden probar, no un programa. Lo que un bundle debe cumplir (sus valores de `type`, sus claves obligatorias) cambia de un proyecto a otro, así que cada proyecto o equipo construye su propio verificador pequeño.
 
-El diseño y la especificación de ese verificador están en `references/checks.md` de la skill, en «Writing a checker of your own»: qué leer, la línea de salida, los códigos de salida y las pruebas. Como ejemplo que funciona, lee o copia y ajusta el directorio `tools/` del [repositorio de la guía](https://github.com/koedame/okf-best-practices). Está escrito en Node.js, atado a las reglas propias de esta guía, y no es una herramienta con soporte. Véase también [Hacer cumplir con comprobaciones, no con prosa](../checks/enforce-with-checks-not-prose.md).
+El diseño y la especificación de ese verificador están en `references/checks.md` de la skill, en «Writing a checker of your own»: qué leer, la línea de salida, los códigos de salida y las pruebas. Como ejemplo que funciona, lee o copia y ajusta el directorio `tools/` del [repositorio de la guía](https://github.com/koedame/okf-best-practices). Está escrito en Node.js, atado a las reglas propias de esta guía, y no es una herramienta con soporte. Véase también [Comprobación, no solo una regla escrita](../checks/enforce-with-checks-not-prose.md).
 
 ## Leer el Markdown directamente
 

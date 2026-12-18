@@ -15,7 +15,7 @@ la contradice en algo, vale lo que dice la especificación.
 
 La publica Koedame, una comunidad de desarrolladores. Adoptamos OKF para que las herramientas pudieran rastrear nuestros documentos y buscar en ellos, y publicamos lo aprendido con la esperanza de que lo que otros equipos aprendan usando OKF nos llegue también a nosotros.
 
-Con estas prácticas, las herramientas se encargan de las comprobaciones que tienen una sola respuesta correcta, los agentes LLM leen y redactan borradores, y las personas deciden y revisan, todos sobre los mismos archivos. Véase [Personas, agentes LLM y herramientas se reparten el trabajo según lo que cada uno hace con fiabilidad, y los tres leen el mismo archivo](/start/people-agents-and-tools-share-one-file.md).
+Con estas prácticas, las herramientas se encargan de las comprobaciones que tienen una sola respuesta correcta, los agentes LLM leen y redactan borradores, y las personas deciden y revisan, todos sobre los mismos archivos. Véase [En un bundle de prueba, un checker y un agente LLM juntos encontraron unos 19 de 20 defectos introducidos; el checker por sí solo, 10, y el agente por sí solo, unos 18](/start/people-agents-and-tools-share-one-file.md).
 
 ## Empezar aquí
 

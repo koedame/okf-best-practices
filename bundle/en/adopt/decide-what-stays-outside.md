@@ -4,13 +4,13 @@ title: Leave files that another tool reads in its own format outside the bundle
 description: Agent rule files, instruction files and other Markdown that a tool reads in a fixed shape should keep that shape and stay outside every bundle. In a trial, OKF frontmatter and an index on our agent's rule files grew its always-loaded context from about 65 KB to about 90 KB.
 tags: [adoption, scope, agents]
 x-okfbp-nav-title: "Files that stay outside"
-x-okfbp-evidence: anticipated
+x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
 # Leave files that another tool reads in its own format outside the bundle
 
-Before you migrate, list the Markdown files that some tool already reads in a fixed shape, and leave them out of every bundle. If a tool reads a file in its own format, OKF frontmatter and an `index.md` beside it change what that tool sees.
+Before you migrate, list the Markdown files that some tool already reads in a fixed shape, and leave them out of every bundle. If a tool reads a file in its own format, what you add for OKF reaches that tool too. OKF frontmatter adds text to every call that loads the file. An `index.md` beside the files is loaded as one more file, and whatever it says about the other files reaches every call, including rules meant only for some paths.
 
 ## What happened
 
@@ -63,8 +63,8 @@ If no tool reads your Markdown in a fixed shape, you have nothing to keep outsid
 
 ## How we know
 
-Anticipated. We decided before migrating and never ran the agent with an index in its rule directory in daily use. The byte counts come from one measured experiment: about 65 KB before, about 73 KB with a hash list added to each page, about 90 KB with full OKF frontmatter, links and two index files. Your agent's loading rules and limits will differ.
+Measured, for what OKF files do to what the agent sees; we never ran the agent with an index in its rule directory in daily use. We decided before migrating. The byte counts come from one measured experiment: about 65 KB before, about 73 KB with a hash list added to each page, about 90 KB with full OKF frontmatter, links and two index files. Your agent's loading rules and limits will differ.
 
-This part we measured again later, on today's files: we copied the always-loaded set (28 files, about 65 KB) and applied the same rule the agent uses to decide what it loads on every call. Adding OKF frontmatter to every rule file (about 90 files) raised the always-loaded text by 11.0% and left the set of loaded files unchanged, because the agent decides by whether a rule names the source paths it applies to, and OKF keys do not change that. An `index.md` with one line per rule became a 29th always-loaded file and raised the text by 35.3%; both together by 46.3%. The descriptions in that index were short stand-ins of about 70 characters, so a hand-written index would likely be longer. The central claim stays `anticipated`: we did not run the agent with these files in daily use, and we did not test what its own frontmatter keys do when OKF keys are added.
+This part we measured again later, on today's files: we copied the always-loaded set (28 files, about 65 KB) and applied the same rule the agent uses to decide what it loads on every call. Adding OKF frontmatter to every rule file (about 90 files) raised the always-loaded text by 11.0% and left the set of loaded files unchanged, because the agent decides by whether a rule names the source paths it applies to, and OKF keys do not change that. An `index.md` with one line per rule became a 29th always-loaded file and raised the text by 35.3%; both together by 46.3%. The descriptions in that index were short stand-ins of about 70 characters, so a hand-written index would likely be longer. Then we ran the agent itself. In a throwaway project we gave it two rule files: one loaded on every call, and one limited by its own frontmatter key to source paths that did not exist. Each held a codeword, and we asked the agent to list every codeword it could see, 3 runs per layout. As it was, it saw only the every-call codeword, 3 of 3 times. With OKF frontmatter added to both files, it was the same, 3 of 3: the OKF keys did not break the agent's own key. With an `index.md` in the rule directory whose line for the limited rule summed it up, the agent saw that rule's codeword in 3 of 3 runs, with or without the frontmatter. The test used one agent version and two made-up rules, and we wrote the codeword into the index line on purpose, to stand for an index description that summarizes its file.
 
 The two other cases come from counting files and sizes in those bundles and their history. We listed the private folder by file name only and did not open its contents. For the daily records we counted files, bytes and commits per document; we did not measure whether the size slowed any tool down.

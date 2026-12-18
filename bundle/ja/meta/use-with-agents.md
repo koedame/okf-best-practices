@@ -5,7 +5,7 @@ description: Claude Code、Codex、Gemini CLI、GitHub Copilot、Cursor、OpenCo
 tags: [meta, agents, mcp, skills]
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /meta/use-with-agents.md
-x-okfbp-source-sha256: "8f8ebb8b485c748dde00e36d50e300d87448274d9cc5e23dc5559a6c9a33535e"
+x-okfbp-source-sha256: "a5952ba98f268b92ac6e3d7fa22b5a3ccc423e7d186d2eeb5aa3faa6ee2f1a20"
 ---
 
 # エージェントからこのガイドを使う
@@ -39,6 +39,8 @@ x-okfbp-source-sha256: "8f8ebb8b485c748dde00e36d50e300d87448274d9cc5e23dc5559a6c
 | Windsurf | 下の `serverUrl` のエントリを `~/.codeium/windsurf/mcp_config.json` に追加します |
 | Claude Desktop と claude.ai | Customize、Connectors、Add custom connector の順に開き、URL を入力して No sign-in を選びます |
 | ChatGPT | Plugins、Add custom MCP server の順に開き、URL を入力して No authentication を選びます。追加できるかどうかは、プランとワークスペースの設定で決まります |
+
+このサーバーは、公式の MCP Registry にも `io.github.koedame/okf-best-practices` として登録されています。MCP Registry からサーバーを探すクライアントは、そこから見つけられます。
 
 コマンドは、次のエントリをエージェント自身の設定ファイルに書き込みます。エントリを自分で貼り付けても同じです。Gemini CLI は `--scope user` を付けないとプロジェクトに書き込み、信頼していないフォルダーではプロジェクトのエントリを無視します。
 
@@ -170,7 +172,7 @@ MCP では、skills 拡張に対応したクライアントが `skills/list` で
 
 MCP エンドポイントもスキルも、あなたのバンドルをチェックしません。このガイドには、インストールして使うチェッカーもありません。エンドポイントは読み取り専用なので、あなたのファイルがあなたのマシンの外へ出ることはありません。スキルが持っているのはルールと試すコマンドで、プログラムではありません。バンドルが満たすべきこと（`type` の値、必須キー）はプロジェクトごとに違うので、プロジェクトやチームごとに、そのバンドル向けの小さなチェッカーを作ってください。
 
-チェッカーの設計と仕様は、スキルの `references/checks.md` の「Writing a checker of your own」にあります。何を読むか、出力の 1 行、終了コード、テストを書いてあります。動く例が要るときは、[このガイドのリポジトリ](https://github.com/koedame/okf-best-practices)の `tools/` を読むか、複製して調整してください。Node.js で書かれていて、このガイド固有のルールに結びついており、サポートされたツールではありません。あわせて[文章でなくチェックで強制する](../checks/enforce-with-checks-not-prose.md)も読んでください。
+チェッカーの設計と仕様は、スキルの `references/checks.md` の「Writing a checker of your own」にあります。何を読むか、出力の 1 行、終了コード、テストを書いてあります。動く例が要るときは、[このガイドのリポジトリ](https://github.com/koedame/okf-best-practices)の `tools/` を読むか、複製して調整してください。Node.js で書かれていて、このガイド固有のルールに結びついており、サポートされたツールではありません。あわせて[文章だけでなくチェックでも](../checks/enforce-with-checks-not-prose.md)も読んでください。
 
 ## Markdown を直接読む
 
