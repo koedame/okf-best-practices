@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/client": "2.5.0",
     "@playwright/test": "^1.65.2",
     "wrangler": "^4.173.1"
   },
