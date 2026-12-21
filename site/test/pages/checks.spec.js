@@ -93,6 +93,45 @@ test.describe('every page', () => {
   }
 });
 
+const jsonLdOf = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => [JSON.parse(m[1])].flat());
+
+test.describe('structured data', () => {
+  const read = (url) => jsonLdOf(readFileSync(join(resolve(import.meta.dirname, '../../dist'), url, 'index.html'), 'utf8'));
+  const typesOf = (url) => read(url).map((item) => item['@type']);
+
+  test('when the home page of each language is read, it has a WebSite and no article', () => {
+    for (const url of ['/', '/ja/', '/zh-hans/', '/es/', '/ko/']) expect(typesOf(url), url).toEqual(['WebSite']);
+  });
+
+  for (const url of PAGES.filter((u) => !/^\/(ja\/|zh-hans\/|es\/|ko\/)?$/.test(u))) {
+    test(`when ${url} is read, its structured data is valid JSON with absolute URLs on this site and a breadcrumb that ends at the page`, () => {
+      const items = read(url);
+      const canonical = pageFacts(url).canonical;
+      const crumbs = items.find((item) => item['@type'] === 'BreadcrumbList');
+      expect(crumbs, 'BreadcrumbList').toBeTruthy();
+      const positions = crumbs.itemListElement.map((item) => item.position);
+      expect(positions).toEqual(positions.map((_, i) => i + 1));
+      expect(crumbs.itemListElement.at(-1).item).toBe(canonical);
+      for (const item of crumbs.itemListElement) expect(item.item).toMatch(/^https:\/\/okf-best-practices\.koeda\.me\//);
+      if (url.includes('/by-purpose/')) return;
+      const article = items.find((item) => item['@type'] === 'TechArticle');
+      expect(article, 'TechArticle').toBeTruthy();
+      expect(article.url).toBe(canonical);
+      expect(article.headline.length).toBeGreaterThan(0);
+      expect(article.author.name).toBe('Koedame');
+      expect(article.inLanguage).toMatch(/^(en|ja|zh-Hans|es|ko)$/);
+      for (const date of [article.datePublished, article.dateModified]) if (date) expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    });
+  }
+
+  test('when a page is opened in a browser under the site headers, the structured data is in the page and the policy blocks nothing', async ({ page }) => {
+    const { problems } = await open(page, '/start/what-is-okf/');
+    expect(problems).toEqual({ console: [], csp: [], external: [] });
+    const types = await page.evaluate(() => [...document.querySelectorAll('script[type="application/ld+json"]')].flatMap((s) => [JSON.parse(s.textContent)].flat()).map((item) => item['@type']));
+    expect(types).toEqual(['TechArticle', 'BreadcrumbList']);
+  });
+});
+
 // The accessibility check draws the whole page and takes seconds, so it runs on the pages that together show every
 // part any page is built from (see representativePages), in both themes.
 test.describe('pages that show every part', () => {

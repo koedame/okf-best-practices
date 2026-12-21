@@ -8,6 +8,7 @@ import { getNav, getPage, getPageContext, getPages } from '../lib/bundle';
 import { AGENTS_PAGE, DEFAULT_LANGUAGE, LANGUAGES } from '../../site.config.mjs';
 import { absoluteUrl, pageUrl } from '../lib/urls.js';
 import { PURPOSES, countPurposePages, purposePath } from '../lib/purposes';
+import { breadcrumbList, techArticle, webSite } from '../lib/json-ld.js';
 import { EVIDENCE_LEVELS, evidenceLabel, evidenceMeaning, format, formatDate, pageCount, typeLabel, ui } from '../i18n.js';
 
 export const getStaticPaths = (async () => {
@@ -65,6 +66,23 @@ const purposeCounts = isHome ? await countPurposePages(page.lang) : null;
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const showToc = !isHome && toc.filter((h) => h.depth === 2).length >= 2;
 const showBreadcrumb = !isHome && context.section && context.section.url !== page.url;
+
+const pageUrlAbsolute = page.canonicalUrl;
+const inLanguage = contentLang ?? 'en';
+const jsonLd = isHome
+  ? [webSite({ name: siteName, description: page.description, url: pageUrlAbsolute, inLanguage })]
+  : [
+      techArticle({
+        headline: page.shortTitle, description: page.description, url: pageUrlAbsolute, inLanguage,
+        datePublished: page.published ?? undefined, dateModified: page.updated ?? undefined,
+        image: absoluteUrl('/og.png'), siteName, keywords: page.entry.data.tags,
+      }),
+      breadcrumbList([
+        { name: siteName, url: absoluteUrl(pageUrl(page.lang, 'index')) },
+        ...(showBreadcrumb ? [{ name: context.section!.text, url: absoluteUrl(context.section!.url) }] : []),
+        { name: page.shortTitle, url: pageUrlAbsolute },
+      ]),
+    ];
 ---
 <Base
   lang={page.lang}
@@ -81,6 +99,7 @@ const showBreadcrumb = !isHome && context.section && context.section.url !== pag
   languageLinks={languageLinks}
   footerPages={footerPages}
   noindex={page.untranslated}
+  jsonLd={jsonLd}
 >
   {isHome ? (
     <>
