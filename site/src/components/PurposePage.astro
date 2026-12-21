@@ -5,6 +5,7 @@ import { getNav, getPage } from '../lib/bundle';
 import { DEFAULT_LANGUAGE, LANGUAGES } from '../../site.config.mjs';
 import { absoluteUrl, pageUrl } from '../lib/urls.js';
 import { PURPOSES, getPurposeGroups, purposePath, type Purpose } from '../lib/purposes';
+import { breadcrumbList } from '../lib/json-ld.js';
 import { pageCount, ui } from '../i18n.js';
 
 interface Props { lang: string; purpose: Purpose }
@@ -26,6 +27,10 @@ const alternates = [
   ...LANGUAGES.map((l) => ({ hreflang: l.htmlLang, href: absoluteUrl(pageUrl(l.dir, purposePath(purpose))) })),
   { hreflang: 'x-default', href: absoluteUrl(pageUrl(DEFAULT_LANGUAGE, purposePath(purpose))) },
 ];
+const jsonLd = [breadcrumbList([
+  { name: siteName, url: absoluteUrl(pageUrl(lang, 'index')) },
+  { name: info.name, url: absoluteUrl(url) },
+])];
 const others = PURPOSES.filter((p: Purpose) => p !== purpose);
 ---
 <Base
@@ -40,6 +45,7 @@ const others = PURPOSES.filter((p: Purpose) => p !== purpose);
   currentUrl={url}
   languageLinks={languageLinks}
   footerPages={footerPages}
+  jsonLd={jsonLd}
 >
   <div class="min-w-0 max-w-[44rem]">
     <nav aria-label={t.breadcrumb} class="breadcrumb mb-4">

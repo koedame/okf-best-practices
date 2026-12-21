@@ -9,6 +9,7 @@ import jakartaLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jaka
 import { AGENTS_PAGE, DISCUSSIONS_URL, LANGUAGES, SECURITY_REPORT_URL, SOURCE_REPO_URL } from '../../site.config.mjs';
 import { absoluteUrl, pageUrl } from '../lib/urls.js';
 import { ui } from '../i18n.js';
+import { jsonLdText } from '../lib/json-ld.js';
 import type { NavGroup, NavItem } from '../lib/bundle';
 
 interface Props {
@@ -31,11 +32,13 @@ interface Props {
   /** Pages linked from the footer (log, privacy, third-party notices), when the bundle has them. */
   footerPages?: Array<{ url: string; text: string }>;
   noindex?: boolean;
+  /** Structured data (schema.org objects) written into the head as JSON-LD. */
+  jsonLd?: object[];
 }
 
 const {
   lang, title, description, canonical, homeUrl, siteName, alternates = [], markdownHref, ogType = 'website',
-  nav = [], currentUrl, languageLinks = [], footerPages = [], noindex = false,
+  nav = [], currentUrl, languageLinks = [], footerPages = [], noindex = false, jsonLd = [],
 } = Astro.props;
 const t = ui(lang);
 const language = LANGUAGES.find((l) => l.dir === lang) ?? LANGUAGES[0];
@@ -81,6 +84,7 @@ const isOpen = (item: NavItem) => item.url === currentUrl || item.children.some(
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    {jsonLd.length > 0 && <script is:inline type="application/ld+json" set:html={jsonLdText(jsonLd)} />}
     <script is:inline src="/theme.js"></script>
     <script is:inline src="/site.js" defer></script>
     <script is:inline src="/search.js" defer></script>

@@ -37,6 +37,7 @@ export interface Page {
   okfVersion?: string;
   /** Day the shown file was last changed, from git (YYYY-MM-DD); null when the history is not available. */
   updated: string | null;
+  published: string | null;
   /** URL of the Markdown source of what is shown. */
   markdownUrl: string;
   /** URL of the page this one declares as canonical. */
@@ -66,6 +67,19 @@ function lastChanged(file: string): string | null {
     changed.set(file, day);
   }
   return changed.get(file)!;
+}
+
+const added = new Map<string, string | null>();
+function firstCommitted(file: string): string | null {
+  if (!gitHistory) return null;
+  if (!added.has(file)) {
+    let day: string | null = null;
+    try {
+      day = execFileSync('git', ['log', '--diff-filter=A', '--format=%cs', '--', file], { encoding: 'utf8' }).trim().split('\n').at(-1) || null;
+    } catch { /* not in the history: no date */ }
+    added.set(file, day);
+  }
+  return added.get(file)!;
 }
 
 const sha256 = (path: string) => createHash('sha256').update(readFileSync(path)).digest('hex');
@@ -120,6 +134,7 @@ async function load() {
         lang, path, url: pageUrl(lang, path), entry, contentLang, untranslated, stale, title, shortTitle: baseTitle, description,
         type: entry.data.type, evidence: entry.data['x-okfbp-evidence'], okfVersion: entry.data['x-okfbp-okf-version'],
         updated: lastChanged(sourceFile(contentLang, path)),
+        published: firstCommitted(sourceFile(contentLang, path)),
         markdownUrl: markdownUrl(contentLang, path),
         canonicalUrl: absoluteUrl(pageUrl(untranslated ? DEFAULT_LANGUAGE : lang, path)),
         translatedLangs: [],
