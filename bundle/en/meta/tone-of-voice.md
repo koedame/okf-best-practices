@@ -1,12 +1,13 @@
 ---
 type: Policy
-title: Tone of voice
-description: How this guide speaks. Who we write for, the five traits of the voice, how to state evidence, what we never write, and how the voice carries across languages.
+title: "OKF Best Practices tone of voice: how this guide speaks"
+description: "Tone of voice of the OKF Best Practices guide: who we write for, the five traits of the voice, how to state evidence, what we never write, and how the voice carries across languages."
+x-okfbp-nav-title: "Tone of voice"
 tags: [meta, writing]
 x-okfbp-okf-version: "0.3"
 ---
 
-# Tone of voice
+# OKF Best Practices tone of voice: how this guide speaks
 
 This page is the contract for every other page in the guide, in every language. If a page breaks it, the page is wrong, not the contract. Change the contract here first, then the pages.
 

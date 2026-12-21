@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: Slowness came from recomputation, not from reading files
-description: In a bundle of about 1,300 documents, reading every file took about 1% of a slow lint run; the rest was results recomputed on every call. Cache results and narrow the scan before you move the bundle into a database or rewrite the tool.
+title: "OKF lint performance: slowness came from recomputation, not from reading files"
+description: "Why an OKF lint run is slow: in a bundle of about 1,300 documents, reading every file took about 1% of a slow lint run; the rest was results recomputed on every call. Cache results and narrow the scan before you move the bundle into a database or rewrite the tool."
 tags: [scale, performance, tooling]
 x-okfbp-nav-title: "Recomputation, not reading"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Slowness came from recomputation, not from reading files
+# OKF lint performance: slowness came from recomputation, not from reading files
 
 When a tool over a large bundle gets slow, it is tempting to blame the files: thousands of small Markdown files must be slow to read, so pack them into a database. We measured, and reading was about 1% of the wait. The time went into computing the same results again on every call.
 

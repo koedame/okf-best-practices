@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Run a check only where page and file are tightly linked
-description: A staleness check across all pages was right about one warning in ten when we sampled it. We kept the same mechanism but pointed it at 11 configuration files and the 17 design pages that describe them. There, about one stamp in three came with an edit to the page, about five times the rate across all pages.
+title: "OKF staleness check: run a check only where page and file are tightly linked"
+description: "Where to run an OKF staleness check: across all pages it was right about one warning in ten when we sampled it. We kept the same mechanism but pointed it at 11 configuration files and the 17 design pages that describe them. There, about one stamp in three came with an edit to the page, about five times the rate across all pages."
 tags: [checks, staleness, scope]
 x-okfbp-nav-title: "Scope checks narrowly"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Run a check only where page and file are tightly linked
+# OKF staleness check: run a check only where page and file are tightly linked
 
 Before you make a check blocking, find out how often its warnings are right. If most are wrong across the whole bundle, do not tune the threshold; shrink the target. We had a staleness check that was right about one warning in ten across all pages. We kept the mechanism and ran it only on a small set of pages whose relationship to their source files is direct.
 

@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Decide what you expect from OKF, then measure it
-description: We measured OKF against the two things we expected, better staleness detection and better agent answers, found no gain, and declined. Five days later we adopted it for a different reason, a uniform shape and a readable index, with one remedy for each of the three costs the measurement had exposed.
+title: "OKF adoption: decide what you expect from OKF, then measure it"
+description: "How to decide whether to adopt OKF. We measured it against the two things we expected, better staleness detection and better agent answers, found no gain, and declined. Five days later we adopted it for a different reason, a uniform shape and a readable index, with one remedy for each of the three costs the measurement had exposed."
 tags: [adoption, measurement, costs]
 x-okfbp-nav-title: "Measure before you adopt"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Decide what you expect from OKF, then measure it
+# OKF adoption: decide what you expect from OKF, then measure it
 
 Write down what you expect OKF to improve before you adopt it, and test that expectation on your own documents. Our test said no to the reasons we started with. The costs it exposed are what made the later yes workable.
 

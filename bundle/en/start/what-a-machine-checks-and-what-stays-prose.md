@@ -1,14 +1,14 @@
 ---
 type: Concept
-title: In a test bundle, a checker found all 10 planted structural defects and no content defects; an LLM agent found most content defects but missed unlisted pages
-description: Plain Markdown gives a machine nothing to check, and structured data alone gives prose nowhere to live; OKF keeps the checkable part in frontmatter, links and indexes and the judgment in the body. In an invented bundle of about 140 files with 10 structural and 10 content defects, a checker found the 10 structural ones and no others. An LLM agent found about 9 of 10 content defects but missed pages no index listed in every run, and with the checker's output it found all 10 structural ones. When structured data alone, or plain Markdown, is the better choice.
+title: "OKF checker vs LLM agent: in a test bundle, a checker found all 10 planted structural defects and no content defects; an LLM agent found most content defects but missed unlisted pages"
+description: "What can a machine check in OKF, and what stays prose? OKF keeps the checkable part in frontmatter, links and indexes and the judgment in the body. In an invented bundle of about 140 files with 10 structural and 10 content defects, a checker found the 10 structural ones and no others. An LLM agent found about 9 of 10 content defects but missed pages no index listed in every run, and with the checker's output it found all 10 structural ones. When structured data alone, or plain Markdown, is the better choice."
 tags: [adoption, alternatives, checks, design]
 x-okfbp-nav-title: "What a machine checks, what stays prose"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# In a test bundle, a checker found all 10 planted structural defects and no content defects; an LLM agent found most content defects but missed unlisted pages
+# OKF checker vs LLM agent: in a test bundle, a checker found all 10 planted structural defects and no content defects; an LLM agent found most content defects but missed unlisted pages
 
 A document has two kinds of content. Some of it has one right answer that a program can find: does this link resolve, does this page have a type, does this file still match the hash the page recorded. The rest has no such answer: is this description accurate, does this reason hold, should we accept this risk. Plain Markdown has no place for the first kind. Structured data alone has no good place for the second. OKF keeps both in one file, and that is the reason to choose it over either.
 

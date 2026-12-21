@@ -1,14 +1,14 @@
 ---
 type: Concept
-title: Say how far a check reached, and do not call an input generator that never reached a state a pass
-description: The word checked says little until it names its range. Our traceability tool keeps four kinds of assurance apart, asks for bounds, run counts or unsolved goals with each, and marks a generated-input test as failing when a state it was meant to reach was never entered.
+title: "OKF assurance levels: say how far a check reached, and do not call an input generator that never reached a state a pass"
+description: "How to say how far a check reached in OKF, so \"checked\" has a range. Our traceability tool keeps four kinds of assurance apart, asks for bounds, run counts or unsolved goals with each, and marks a generated-input test as failing when a state it was meant to reach was never entered."
 tags: [trust, evidence, assurance]
 x-okfbp-nav-title: "Say how far a check reached"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Say how far a check reached, and do not call an input generator that never reached a state a pass
+# OKF assurance levels: say how far a check reached, and do not call an input generator that never reached a state a pass
 
 "Verified" is one word for very different things. A design checked over every state says nothing about the code. A test that ran a million random inputs may never have tried the limit. Write down what a check covered and by how much, and treat a check that did not reach the case it was meant to reach as failed.
 

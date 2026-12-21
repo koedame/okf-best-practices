@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: "Tool values under plain keys that a later spec version defined drew a validator warning 4 times in 4, and under x- keys 0 in 4; about 620 non-OKF frontmatter blocks had no such key"
-description: Keep a tool's data in x-<producer>- keys and use standard keys only for what they mean in the specification. Any OKF consumer can then read your pages, and no future version of the specification can collide with your keys. On copies, a later version's meaning overrode plain keys; in real files from other tools, we found no such collision yet.
+title: "OKF x- extension keys: tool values under plain keys that a later spec version defined drew a validator warning 4 times in 4, and under x- keys 0 in 4; about 620 non-OKF frontmatter blocks had no such key"
+description: "Where a tool should keep its data in OKF frontmatter: in x-<producer>- keys, with standard keys only for what they mean in the specification. Any OKF consumer can then read your pages, and no future specification version can collide with your keys. On copies, a later version's meaning overrode plain keys; in real files from other tools, we found no such collision yet."
 tags: [extensions, frontmatter, tools]
 x-okfbp-nav-title: "Tool data in x- keys"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Tool values under plain keys that a later spec version defined drew a validator warning 4 times in 4, and under x- keys 0 in 4; about 620 non-OKF frontmatter blocks had no such key
+# OKF x- extension keys: tool values under plain keys that a later spec version defined drew a validator warning 4 times in 4, and under x- keys 0 in 4; about 620 non-OKF frontmatter blocks had no such key
 
 If a tool writes its own data into frontmatter, put all of it under `x-<producer>-` keys. Use the standard keys only for what the specification defines them to mean. A consumer that has never heard of your tool can then read every page, and your keys cannot collide with a future version of the specification. That advice is reasoned from the specification. What we measured is what a validator does with a plain key that a later version defined, and how often such keys turned up in real files.
 

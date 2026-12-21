@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: In 30 test runs, dated real misses under checklist items did not make an LLM agent apply more of them
-description: An LLM agent made three configuration changes with our checklist bare or with a dated miss under each item. Bare, it met 133 of 135 targets on those items; with the misses, 127 of 135. When we recounted, 6 of 9 items had a real miss. Attaching misses is advice from experience.
+title: "OKF checklist: in 30 test runs, dated real misses under checklist items did not make an LLM agent apply more of them"
+description: "Does attaching real misses to OKF checklist items help an LLM agent? It made three configuration changes with our checklist bare or with a dated miss under each item. Bare, it met 133 of 135 targets on those items; with the misses, 127 of 135. When we recounted, 6 of 9 items had a real miss. Attaching misses is advice from experience."
 tags: [checks, checklists, operations]
 x-okfbp-nav-title: "A real miss for every checklist item"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# In 30 test runs, dated real misses under checklist items did not make an LLM agent apply more of them
+# OKF checklist: in 30 test runs, dated real misses under checklist items did not make an LLM agent apply more of them
 
 We expected a checklist item that says only what to look at to be easy to skip, and an item that also says what someone failed to look at, on which day, and what broke to be harder to skip. In our test, the bare items were not skipped and the misses did not help. We still attach a real miss to each item, for the reasons below. Then recount from time to time whether the items follow the rule you wrote about them, because a rule about examples drifts like any other.
 

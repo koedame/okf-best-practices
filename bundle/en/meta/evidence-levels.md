@@ -1,13 +1,13 @@
 ---
 type: Policy
-title: Every practice states one of four evidence levels, and no page claims a higher one than it has
-description: Each practice and pitfall in this guide is labeled measured, experienced, anticipated or reasoned, in its frontmatter and in its first lines. When the material sits between two levels, the page takes the weaker one.
+title: "OKF evidence levels: every practice states one of four evidence levels, and no page claims a higher one than it has"
+description: "How this OKF guide labels how well each claim is backed: each practice and pitfall is labeled measured, experienced, anticipated or reasoned, in its frontmatter and in its first lines. When the material sits between two levels, the page takes the weaker one."
 tags: [meta, evidence]
 x-okfbp-nav-title: "Evidence levels"
 x-okfbp-okf-version: "0.3"
 ---
 
-# Every practice states one of four evidence levels, and no page claims a higher one than it has
+# OKF evidence levels: every practice states one of four evidence levels, and no page claims a higher one than it has
 
 Each practice and pitfall in this guide tells you how strong its footing is: `measured`, `experienced`, `anticipated` or `reasoned`. The label is in the page's frontmatter and is repeated in words near the top, so a reader who opens only that page knows how far to trust it.
 

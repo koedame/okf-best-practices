@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: A human sign-off is self-declared, and anyone who types the command gets it recorded
-description: Our tool records a human review when the name has the right form. It does not check that the name is a person or who typed it. An optional check compares the commit author with a list of emails, and it is off by default. None of our bundles turns it on.
+title: "OKF human sign-off: a human sign-off is self-declared, and anyone who types the command gets it recorded"
+description: "How far can you trust an OKF human review field? Our tool records a human review when the name has the right form. It does not check that the name is a person or who typed it. An optional check compares the commit author with a list of emails, and it is off by default. None of our bundles turns it on."
 tags: [trust, verification, actors, review]
 x-okfbp-nav-title: "Human sign-offs are self-declared"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# A human sign-off is self-declared, and anyone who types the command gets it recorded
+# OKF human sign-off: a human sign-off is self-declared, and anyone who types the command gets it recorded
 
 A `human:alex` line in `verified` says that someone recorded a review under that name. It does not say that Alex did the reviewing. Anything that can run the command can write it, and a tool that reads it as proof will be wrong. Tell readers of your bundle up front that the tier is a claim.
 

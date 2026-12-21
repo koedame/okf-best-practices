@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Fingerprint the normalized content, not the raw file
-description: Build a page's fingerprint from type, title, description and a normalized body, so whitespace, line endings, link edits and generated sections do not count as change. A raw-file hash flags edits that changed no meaning and makes every downstream page look stale.
+title: "OKF fingerprint: fingerprint the normalized content, not the raw file"
+description: "How to compute a page fingerprint for OKF stale detection. Build it from type, title, description and a normalized body, so whitespace, line endings, link edits and generated sections do not count as change. A raw-file hash flags edits that changed no meaning and makes every downstream page look stale."
 tags: [extensions, fingerprints, staleness]
 x-okfbp-nav-title: "Fingerprint normalized content"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Fingerprint the normalized content, not the raw file
+# OKF fingerprint: fingerprint the normalized content, not the raw file
 
 If you record a fingerprint of a page so that you can tell later whether it changed, build it from the parts that carry meaning, after normalizing them. A hash of the raw file changes when someone strips trailing spaces, when a Windows checkout converts line endings, or when a tool rewrites a generated section. Each of those then asks every page that depends on it to be checked again, for nothing.
 

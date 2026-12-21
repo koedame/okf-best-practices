@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: An agent skill for a moving specification keeps each version's text apart
-description: Before 1.0, OKF may break between minor versions, so an agent can meet bundles written to different versions. An agent skill should keep each version's specification text apart and labeled with its version. In our test, a skill that blended two versions got 12 of 20 version-dependent questions right; skills that kept them apart got 20 of 20.
+title: "OKF agent skill: an agent skill for a moving specification keeps each version's text apart"
+description: "How to write an LLM agent skill for OKF while the specification is still before 1.0 and may break between minor versions. Keep each version's specification text apart and labeled with its version. In our test, a skill that blended two versions got 12 of 20 version-dependent questions right; skills that kept them apart got 20 of 20."
 tags: [agents, skills, versions]
 x-okfbp-nav-title: "A skill for a moving spec"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# An agent skill for a moving specification keeps each version's text apart
+# OKF agent skill: an agent skill for a moving specification keeps each version's text apart
 
 If you package OKF instructions for an agent as an agent skill (a packaged set of instructions an agent loads on demand), do not merge every version's rules into one text. Keep each version's specification apart and labeled with its version. One way is a file per version, with an entry file that decides which one applies to the bundle in front of the agent. In our test, labeled sections in one file worked as well.
 

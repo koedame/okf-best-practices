@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: Matched by test name instead of file, 330 of 719 test designs would get a pass from a file they do not name
-description: In 12 of our projects, about 44,000 test results matched to designs by name would have given 330 of 719 designs a pass from another file. 317 of those were in one project. Our busiest project's last full run was about 100 commits old. The commit-and-file rules below come from experience.
+title: "OKF test traceability: matched by test name instead of file, 330 of 719 test designs would get a pass from a file they do not name"
+description: "Why an OKF test result should record the commit and files it ran: in 12 of our projects, about 44,000 test results matched to designs by name would have given 330 of 719 designs a pass from another file. 317 of those were in one project. Our busiest project's last full run was about 100 commits old. The commit-and-file rules come from experience."
 tags: [checks, test-results, evidence]
 x-okfbp-nav-title: "A pass has a commit and files"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Matched by test name instead of file, 330 of 719 test designs would get a pass from a file they do not name
+# OKF test traceability: matched by test name instead of file, 330 of 719 test designs would get a pass from a file they do not name
 
 A test result says "this passed, then, there". If the traceability data keeps counting it after the code under it changed, or counts it for a design it was never tied to, a green line is no longer evidence. Record the commit and the files a result belongs to, and count the result only as long as both still hold.
 

@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Over about 5,000 page versions, a 7-day stale_after date came due after the page went stale in 1 visit in 5, and most stale versions were fixed before it
-description: OKF's stale_after is a fixed date after which a page must be checked again. None of our pages carry one. Replayed over the history of about 700 pages, a 7-day date came due about 600 times, 20% of them after the page had gone stale, and 78% of stale versions were fixed first. Flags read from history were right about as rarely, 23%.
+title: "OKF stale_after: over about 5,000 page versions, a 7-day stale_after date came due after the page went stale in 1 visit in 5, and most stale versions were fixed before it"
+description: "Should you use stale_after in OKF or read staleness from history? stale_after is a fixed date after which a page must be checked again, and none of our pages carry one. Replayed over the history of about 700 pages, a 7-day date came due about 600 times, 20% of them after the page had gone stale, and 78% of stale versions were fixed first. Flags read from history were right about as rarely, 23%."
 tags: [trust, staleness, lifecycle]
 x-okfbp-nav-title: "stale_after or history"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Over about 5,000 page versions, a 7-day stale_after date came due after the page went stale in 1 visit in 5, and most stale versions were fixed before it
+# OKF stale_after: over about 5,000 page versions, a 7-day stale_after date came due after the page went stale in 1 visit in 5, and most stale versions were fixed before it
 
 `stale_after` answers "when should someone look at this again?" with a date. Most pages go stale because something they describe changed, not because a date passed. When we replayed a 7-day date over the history of about 700 pages, it came due after the page had gone stale in only 1 visit in 5. We detect the change instead and leave `stale_after` out, although a flag read from history was not right more often.
 

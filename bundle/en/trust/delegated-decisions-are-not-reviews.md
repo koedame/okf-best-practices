@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: "In a test with a separate record of delegated decisions, an LLM agent released exactly the owner's own in 10 of 10 runs; without it, none in 10"
-description: When an agent decides for a person, record who left it, who decided and when, apart from the person's own decisions and reviews. In a test, an LLM agent asked to release only the owner's decisions released exactly those in 10 of 10 runs with that record, and nothing in 10 of 10 without it. In our bundles, 22 of 58 decisions were left to someone else.
+title: "OKF delegated decisions: in a test with a separate record of delegated decisions, an LLM agent released exactly the owner's own in 10 of 10 runs; without it, none in 10"
+description: "How to record decisions an LLM agent makes for a person in OKF. Record who left it, who decided and when, apart from the person's own decisions and reviews. In a test, an agent asked to release only the owner's decisions released exactly those in 10 of 10 runs with that record, and nothing in 10 of 10 without it. In our bundles, 22 of 58 decisions were left to someone else."
 tags: [trust, decisions, agents, review]
 x-okfbp-nav-title: "Delegated decisions are not reviews"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# In a test with a separate record of delegated decisions, an LLM agent released exactly the owner's own in 10 of 10 runs; without it, none in 10
+# OKF delegated decisions: in a test with a separate record of delegated decisions, an LLM agent released exactly the owner's own in 10 of 10 runs; without it, none in 10
 
 Sometimes the owner says "you decide" and an agent settles an open question. That decision is neither the owner's own nor a review by anyone. Give it a record of its own that says who left it, who decided and when. If no person left it, the decision is not recorded. In a test, that record let an LLM agent pick out the owner's own decisions every time; without it, the agent released nothing.
 

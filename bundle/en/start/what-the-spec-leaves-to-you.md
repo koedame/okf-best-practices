@@ -1,14 +1,14 @@
 ---
 type: Concept
-title: Conformance is two conditions, and the conventions are yours to add
-description: A bundle conforms to OKF v0.3 when its frontmatter parses and its index.md and log.md files are well formed. Type names, required keys, index coverage, staleness and relation types are left to you, and those choices decide whether a bundle is useful.
+title: "OKF v0.3 conformance: two conditions, and the conventions are yours to add"
+description: "What does OKF v0.3 require for conformance? A bundle conforms when its frontmatter parses and its index.md and log.md files are well formed. Type names, required keys, index coverage, staleness and relation types are left to you, and those choices decide whether a bundle is useful."
 tags: [specification, conformance, conventions]
 x-okfbp-nav-title: "What the spec leaves to you"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Conformance is two conditions, and the conventions are yours to add
+# OKF v0.3 conformance: two conditions, and the conventions are yours to add
 
 A [bundle](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) conforms to OKF v0.3 when two conditions hold. Everything that makes a bundle easy to read, such as which types exist, which keys every page carries, and whether every page appears in an index, is left to the producer.
 

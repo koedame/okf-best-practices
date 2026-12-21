@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: A .okf.md suffix helps only while it agrees with the frontmatter
-description: Naming concepts x.okf.md is valid OKF and halved an agent's tool calls when it did not know the concept rule, but agents trusted the name. With two wrong names, all 6 runs got the list wrong, and no tool we ran flagged the names. Keep plain .md unless you also check that names and type agree.
+title: "OKF .okf.md suffix: it helps only while it agrees with the frontmatter"
+description: "Whether to name OKF concepts x.okf.md. It is valid and halved an agent's tool calls when it did not know the concept rule, but agents trusted the name. With two wrong names, all 6 runs got the list wrong, and no tool we ran flagged them. Keep plain .md unless you also check that names and type agree."
 tags: [adoption, naming, paths, checks]
 x-okfbp-nav-title: "The .okf.md suffix"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# A .okf.md suffix helps only while it agrees with the frontmatter
+# OKF .okf.md suffix: it helps only while it agrees with the frontmatter
 
 Naming concept files `x.okf.md` instead of `x.md` is valid OKF, and it lets a tool or an agent list concepts without opening files. It does not replace reading the frontmatter, and an agent believes the name over the file. Use the suffix only together with a check that every name agrees with its `type`.
 

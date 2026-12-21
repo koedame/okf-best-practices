@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Only showing unlinked tests left about 130 of 200 new test files with no link or reason in 12 days; failing only new files left none of about 180
-description: "For one check, we counted test files by when they were added: while the check blocked, while it only showed the list for 12 days, and after it failed only newly added files. Showing left about 130 of 200 with no link and no reason; failing new files left 0 of about 180. Show what needs judgment, and block narrowly what a machine can decide."
+title: "OKF check rollout: only showing unlinked tests left about 130 of 200 new test files with no link or reason in 12 days; failing only new files left none of about 180"
+description: "Should an OKF check only show problems or block them? For one check, we counted test files by when they were added: while the check blocked, while it only showed the list for 12 days, and after it failed only newly added files. Showing left about 130 of 200 with no link and no reason; failing new files left 0 of about 180. Show what needs judgment, and block narrowly what a machine can decide."
 tags: [people, review, checks, agents]
 x-okfbp-nav-title: "Visibility over enforcement"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Only showing unlinked tests left about 130 of 200 new test files with no link or reason in 12 days; failing only new files left none of about 180
+# OKF check rollout: only showing unlinked tests left about 130 of 200 new test files with no link or reason in 12 days; failing only new files left none of about 180
 
 A check that blocks work invites people and agents to get past it, and some ways of getting past it damage the record the check was meant to protect. So we turned one blocking check into a list that is only shown. Twelve days later we counted what had piled up, and moved to blocking only what is new.
 

@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Write down the remaining steps before an agent's work can be cut off
-description: When an agent's session stopped midway through a 13-step change, a fresh agent told only to continue finished 28 of 38 open pages when a list of remaining steps was left, and 1 of 76 when it was not. Write each step with its exact text, read the list first, and keep it out of what you publish.
+title: "OKF tasks.md for agents: write down the remaining steps before an agent's work can be cut off"
+description: "How to let a fresh LLM agent resume interrupted OKF work. When a session stopped midway through a 13-step change, an agent told only to continue finished 28 of 38 open pages when a list of remaining steps was left, and 1 of 76 when it was not. Write each step with its exact text, read the list first, and keep it out of what you publish."
 tags: [agents, sessions, log, measurement]
 x-okfbp-nav-title: "Remaining steps for interrupted work"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Write down the remaining steps before an agent's work can be cut off
+# OKF tasks.md for agents: write down the remaining steps before an agent's work can be cut off
 
 An agent's session can end before its change does: the connection drops, the token budget runs out, or the context is compacted. The next session starts without the plan. A file that lists the steps still to do lets it pick up the plan, and `log.md` does not do that job.
 

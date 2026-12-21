@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Suspect a page that was last confirmed after the code it describes last changed
-description: A design written after the code cannot check the code, and a staleness detector will not see it because nothing is out of date. Compare the page's last confirmation with the last change to its code, report it at the lowest severity, and let an author silence it with a reason that expires when the page is next confirmed.
+title: "OKF late documents: suspect a page that was last confirmed after the code it describes last changed"
+description: "How to find OKF pages written after the code, which a staleness detector will not flag. A design written after the code cannot check the code, and nothing is out of date. Compare the page's last confirmation with the last change to its code, report it at the lowest severity, and let an author silence it with a reason that expires when the page is next confirmed."
 tags: [staleness, after-the-fact, code, stamps]
 x-okfbp-nav-title: "Docs written after the code"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Suspect a page that was last confirmed after the code it describes last changed
+# OKF late documents: suspect a page that was last confirmed after the code it describes last changed
 
 If a design page was last confirmed after the code it covers last changed, the page may have been written to match the code. That is the opposite of staleness, and it is easy to miss. We report it, quietly, and leave the decision to a person. We measured the finding across our bundles: every page it reported had been written or rewritten after its code.
 

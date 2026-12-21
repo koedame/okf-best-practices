@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: Searching only frontmatter for a conflicting value misses values stated in page bodies
-description: A search for conflicts that reads only titles, descriptions and tags misses values stated in page bodies, and about 92% of the numbers in our pages appear only there. In a copy of our pages it found 1 of 30 planted conflicts, and a whole-file search found all 30. An agent with whole-file search still named only 12 of 36; in a later, exploratory test it named 32 of 36 when each result showed the line that matched.
+title: "OKF frontmatter search: searching only frontmatter for a conflicting value misses values stated in page bodies"
+description: "Why searching only OKF frontmatter fails to find conflicting values. A search reading only titles, descriptions and tags misses values in page bodies, and about 92% of the numbers in our pages appear only there. In a copy of our pages it found 1 of 30 planted conflicts, and a whole-file search found all 30. An agent with whole-file search still named only 12 of 36; in a later, exploratory test it named 32 of 36 when each result showed the line that matched."
 tags: [agents, search, conflicts, frontmatter, measurement]
 x-okfbp-nav-title: "Search bodies for conflicting values"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Searching only frontmatter for a conflicting value misses values stated in page bodies
+# OKF frontmatter search: searching only frontmatter for a conflicting value misses values stated in page bodies
 
 Before you write a value into a bundle, or answer from one, you look for other pages that state a different value for the same thing. If that search reads only titles, descriptions and tags, it misses most conflicts, because most values are stated only in page bodies. We measured this on copies of this guide's pages.
 

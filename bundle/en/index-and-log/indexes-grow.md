@@ -1,13 +1,14 @@
 ---
 type: Pitfall
-title: Indexes grow past what you planned
-description: We expected our largest indexes to reach 150 to 190 lines. Within weeks they reached about 220 and 230, and a card library's index passed 1,000. Every page added or removed costs one index line, so split large groups into their own index from the start.
+title: "OKF index size: indexes grow past what you planned"
+description: "How big an OKF index.md gets: we expected our largest indexes to reach 150 to 190 lines. Within weeks they reached about 220 and 230, and a card library's index passed 1,000. Every page added or removed costs one index line, so split large groups into their own index from the start."
+x-okfbp-nav-title: "Indexes grow past what you planned"
 tags: [index, scale]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Indexes grow past what you planned
+# OKF index size: indexes grow past what you planned
 
 An index gains one line for every page. When we adopted OKF, we estimated our two largest indexes would reach 150 to 190 lines. A few weeks later both were past 200, and one section's index was over 1,000 lines.
 

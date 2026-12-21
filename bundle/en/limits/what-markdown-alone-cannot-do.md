@@ -1,14 +1,14 @@
 ---
 type: Concept
-title: "In a small test repository, an LLM agent missed none of 39 follow-up edits with a checklist alone, and none of 39 with a check added"
-description: "In a made-up configuration repository of about ten files, an LLM agent made the same 12 changes with a checklist alone and with a check added, and missed none of 39 follow-up edits either way. That a checklist alone cannot stop a change did not reproduce there. From our own work, six problems that prose and Markdown structure could not solve without frontmatter or a check: knowing what exists, a checklist that cannot stop a change, untyped links, tables that must be complete, dependencies guessed from paths, and state that lives outside any page."
+title: "OKF vs plain Markdown: in a small test repository, an LLM agent missed none of 39 follow-up edits with a checklist alone, and none of 39 with a check added"
+description: "What plain Markdown cannot do without OKF frontmatter or a check. In a made-up configuration repository of about ten files, an LLM agent made the same 12 changes with a checklist alone and with a check added, and missed none of 39 follow-up edits either way. That a checklist alone cannot stop a change did not reproduce there. From our own work, we found six problems that prose and Markdown structure could not solve without frontmatter or a check. They are: knowing what exists, a checklist that cannot stop a change, untyped links, tables that must be complete, dependencies guessed from paths, and state that lives outside any page."
 tags: [markdown, limits, checks]
 x-okfbp-nav-title: "What Markdown alone cannot do"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# In a small test repository, an LLM agent missed none of 39 follow-up edits with a checklist alone, and none of 39 with a check added
+# OKF vs plain Markdown: in a small test repository, an LLM agent missed none of 39 follow-up edits with a checklist alone, and none of 39 with a check added
 
 We measured one claim of this page with an LLM agent as the editor: that a checklist alone cannot stop a change. In this setting it did not reproduce. With a checklist alone, the agent made every follow-up edit that four kinds of configuration change needed, 39 of 39. With a check added, it also made 39 of 39. In this setting, nothing was missed without the check. The rest of the page is what happened to us, and it is not counted.
 

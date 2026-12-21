@@ -1,13 +1,13 @@
 ---
 type: Reference
-title: Glossary of OKF terms and of the words this guide uses
-description: Definitions of the OKF v0.3 terms this guide uses, each with the section of the specification that defines it, and of the words the guide uses in one fixed sense, such as bundle, concept, index, producer and consumer.
+title: "OKF glossary: OKF terms and the words this guide uses"
+description: "Glossary of OKF v0.3 terms, each with the section of the specification that defines it, and of the words the guide uses in one fixed sense, such as bundle, concept, index, producer and consumer."
 tags: [meta, glossary, specification]
 x-okfbp-nav-title: "Glossary"
 x-okfbp-okf-version: "0.3"
 ---
 
-# Glossary of OKF terms and of the words this guide uses
+# OKF glossary: OKF terms and the words this guide uses
 
 Each OKF term below gives the section of the [OKF v0.3 specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) that defines it. Where the specification's own words are short enough, they are quoted. The second table lists words this guide always uses in one sense.
 

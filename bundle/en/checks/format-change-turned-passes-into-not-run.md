@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: A change of test runner turned passing tests into "not run" for four days
-description: When the code repository switched test runners, our script that reads CI logs could no longer read the results, and test designs without a result went from 33 to 329 while the tests kept passing. Fail the import when it reads no lines or far fewer than last time.
+title: "OKF test results: a change of test runner turned passing tests into \"not run\" for four days"
+description: "What happens to OKF test results when the test runner changes: our script that reads CI logs could no longer read them, and test designs without a result went from 33 to 329 while the tests kept passing. Fail the import when it reads no lines or far fewer than last time."
 tags: [checks, ci, evidence, tests]
 x-okfbp-nav-title: "Passing tests became \"not run\""
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# A change of test runner turned passing tests into "not run" for four days
+# OKF test results: a change of test runner turned passing tests into "not run" for four days
 
 If your bundle takes its test evidence from another repository's CI output, a change in that output's format can wipe out your evidence without any test failing. Ours read the new format as nothing, counted every test it could not read as "not run", and said nothing about the drop for four days.
 

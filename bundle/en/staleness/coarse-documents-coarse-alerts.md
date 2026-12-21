@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Coarse documents get informational drift notices, not warnings
-description: When we covered about 720 undocumented files with coarse module overviews, about 540 of them had changed about 2,100 times in the previous 30 days. A replay of the next two weeks showed that drift warnings would have asked about 7 in 10 tasks for a recheck, and only about 2% of those rechecks came with an edit to the overview, so drift on coarse documents is informational and only detailed design pages block.
+title: "OKF staleness warnings: coarse documents get informational drift notices, not warnings"
+description: "What severity should OKF staleness give drift on coarse module overviews? We covered about 720 undocumented files with them, and about 540 of those had changed about 2,100 times in the previous 30 days. A replay of the next two weeks showed that drift warnings would have asked about 7 in 10 tasks for a recheck, and only about 2% of those rechecks came with an edit to the overview, so drift on coarse documents is informational and only detailed design pages block."
 tags: [staleness, drift, granularity]
 x-okfbp-nav-title: "Coarse documents, coarse alerts"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Coarse documents get informational drift notices, not warnings
+# OKF staleness warnings: coarse documents get informational drift notices, not warnings
 
 The alert a document raises when its code changes should match how detailed the document is. A one-page overview of a feature area does not become wrong every time a file in that area changes. If it warns on every change, every task pays for a recheck that almost never finds anything.
 

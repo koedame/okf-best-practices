@@ -1,10 +1,11 @@
 ---
 type: Policy
-title: Third-party notices
-description: The fonts and style sheets by others that this website ships, and the licences they are distributed under.
+title: "OKF Best Practices third-party notices: fonts and style sheets"
+description: "Third-party notices for this OKF guide: the fonts and style sheets by others that this website ships, and their licences."
+x-okfbp-nav-title: "Third-party notices"
 tags: [licence, policy]
 ---
-# Third-party notices
+# OKF Best Practices third-party notices: fonts and style sheets
 
 The guide text is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the website code under the Apache License 2.0. The website also ships the following works by others.
 

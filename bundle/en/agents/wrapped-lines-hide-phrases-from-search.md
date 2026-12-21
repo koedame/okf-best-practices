@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: Line breaks inside a sentence hide phrases from line-based search
-description: grep, ripgrep and the search tools that coding agents call match one line at a time, so a phrase split by a line break inside a sentence does not match, and nothing reports the miss. In copies of our pages wrapped at 80 columns, about 28% of 5-word phrases stopped matching. Write one paragraph or one sentence per line, and turn off line wrapping in YAML writers.
+title: "OKF line wrapping: line breaks inside a sentence hide phrases from line-based search"
+description: "Why Markdown line wrapping breaks grep for LLM agents reading OKF pages. grep, ripgrep and the search tools coding agents call match one line at a time, so a phrase split by a line break does not match, and nothing reports the miss. In copies wrapped at 80 columns, about 28% of 5-word phrases stopped matching. Write one paragraph or one sentence per line, and turn off line wrapping in YAML writers."
 tags: [agents, search, markdown, frontmatter, measurement]
 x-okfbp-nav-title: "Wrapped lines hide phrases from search"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Line breaks inside a sentence hide phrases from line-based search
+# OKF line wrapping: line breaks inside a sentence hide phrases from line-based search
 
 A search for an exact phrase fails when the source file has a line break between two of its words. The rendered page looks the same, the search returns nothing, and an empty result looks the same as a phrase that is not there.
 

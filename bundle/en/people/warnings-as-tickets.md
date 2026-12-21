@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: Warnings filed automatically as issues arrive at the wrong time
-description: Turning lint warnings into issues in an issue tracker filed them while a bundle was half-built, while a decision was still being discussed, and many at once for one project. Of 50 such issues, 21 had nothing left to fix when they were opened. Hold filing while work is in progress, and file at most one issue per project at a time.
+title: "OKF lint issues: warnings filed automatically as issues arrive at the wrong time"
+description: "Should OKF lint warnings be filed automatically as tickets in an issue tracker? Filing them turned up while a bundle was half-built, while a decision was still being discussed, and many at once for one project. Of 50 such issues, 21 had nothing left to fix when they were opened. Hold filing while work is in progress, and file at most one issue per project at a time."
 tags: [people, warnings, issue-tracker, automation]
 x-okfbp-nav-title: "Warnings as tickets"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Warnings filed automatically as issues arrive at the wrong time
+# OKF lint issues: warnings filed automatically as issues arrive at the wrong time
 
 A job that turns every lint warning into an issue in an issue tracker sounds like a way to make sure warnings get fixed. Ours filed issues about documents that were still being written, about decisions still being discussed, and about the same kind of warning several times. Each of those issues cost someone time to read and close.
 

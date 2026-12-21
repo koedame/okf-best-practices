@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: Parallel writers give two files the same sequence number
-description: When several writers each list the directory and take the next free number, two records end up with the same number under different file names, and no OKF validator notices. Make your own checker fail on duplicate numbers and name every file involved.
+title: "OKF sequence numbers: parallel writers give two files the same sequence number"
+description: "Why numbered OKF files collide when several writers add records at once: each lists the directory and takes the next free number, so two records end up with the same number under different file names, and no OKF validator notices. Make your own checker fail on duplicate numbers and name every file involved."
 tags: [links, naming, agents, checks]
 x-okfbp-nav-title: "Parallel writers collide on numbers"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Parallel writers give two files the same sequence number
+# OKF sequence numbers: parallel writers give two files the same sequence number
 
 Numbered file names such as `0031-cache-policy.md` are a convention of yours, not of OKF. When several writers pick numbers at the same time, two files get the same number, and nothing in the format notices.
 

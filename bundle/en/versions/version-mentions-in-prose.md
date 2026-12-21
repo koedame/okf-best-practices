@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: 2 of 15 version bumps left the old number in the prose
-description: In 15 version bumps where the Markdown named the current version, 13 changed every such sentence in the same commit and 2 left some on the old number. Search the prose for the old number in the same change that raises the version.
+title: "OKF version numbers: 2 of 15 version bumps left the old number in the prose"
+description: "How to keep OKF version numbers in prose current: in 15 version bumps where the Markdown named the current version, 13 changed every such sentence in the same commit and 2 left some on the old number. Search the prose for the old number in the same change that raises the version."
 tags: [versions, prose, upgrades]
 x-okfbp-nav-title: "Version mentions in prose"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# 2 of 15 version bumps left the old number in the prose
+# OKF version numbers: 2 of 15 version bumps left the old number in the prose
 
 Raising a version updates one key. Sentences elsewhere that name the version do not update with it. In 15 version bumps we counted, the bump commit changed every such sentence 13 times and missed some twice. Find them in the same change.
 

@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: About a quarter of our log said nothing changed
-description: About a quarter of the entries in our structural log recorded a fingerprint refresh with no change in content, and 20 lines sat above the first date heading, where no check looked. Version-control history had the same noise at a larger scale; in about 20 project bundles, 58% to 96% of commits were automatic tool updates.
+title: "OKF log.md noise: about a quarter of our log said nothing changed"
+description: "What an OKF log.md fills up with: about a quarter of the entries in our structural log recorded a fingerprint refresh with no change in content, and 20 lines sat above the first date heading, where no check looked. Version-control history had the same noise at a larger scale; in about 20 project bundles, 58% to 96% of commits were automatic tool updates."
 tags: [log, fingerprints, checks]
 x-okfbp-nav-title: "Log noise"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# About a quarter of our log said nothing changed
+# OKF log.md noise: about a quarter of our log said nothing changed
 
 A log is useful when each line says something changed. In ours, about one in five entries said a page was re-confirmed with no change in what it says when we first counted, and about a quarter when we counted again more carefully. The real changes were still there, but a reader had to skip the noise to find them.
 

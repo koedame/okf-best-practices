@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Mirror an outside source with its fingerprint, and let the checker say when the source moved
-description: Three of our 25 bundles hold 22 mirrors of sources they do not control. Each mirror records the source's fingerprint when it was read, the checker compares it on every run, and a changed source shows up as a warning on the mirror, which is regenerated and never edited by hand. When we changed each source on purpose, every change was flagged.
+title: "OKF mirrors: mirror an outside source with its fingerprint, and let the checker say when the source moved"
+description: "How to mirror an outside source in an OKF bundle and detect when it changes. Three of our 25 bundles hold 22 mirrors of sources they do not control. Each mirror records the source's fingerprint when it was read, the checker compares it on every run, and a changed source shows up as a warning on the mirror, which is regenerated and never edited by hand. When we changed each source on purpose, every change was flagged."
 tags: [staleness, fingerprints, external-sources, mirrors]
 x-okfbp-nav-title: "Mirror outside sources"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Mirror an outside source with its fingerprint, and let the checker say when the source moved
+# OKF mirrors: mirror an outside source with its fingerprint, and let the checker say when the source moved
 
 When a page depends on something you do not write, such as a README, a license, a terms page or a recorded API response, add a mirror of it to your bundle. A mirror is a page that names the source and records the source's fingerprint at the moment you read it. A checker compares the stored fingerprint with the source on every run. When they differ, the source is right and the mirror is stale: regenerate the mirror, never edit it, and send the pages that rely on it back for a recheck. We measured this by changing every source our mirrors watch: the checker flagged each change on the mirror, and nothing when the same page was not declared a mirror.
 

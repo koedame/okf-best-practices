@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Hide the frontmatter, let an AI read the body, and treat the disagreements as places to look
-description: We hid the frontmatter of 176 documents in four bundles, asked an AI to guess type, status and links from the body alone, and compared. Of 153 disagreements that held in two of three runs, 30 were real staleness (3 in the body, 27 in the frontmatter), 25 of them findable without an AI. Use it as an occasional finding for a reader, not as a gate.
+title: "OKF frontmatter check: hide the frontmatter, let an AI read the body, and treat the disagreements as places to look"
+description: "How to find stale OKF frontmatter by having an AI read the body blind. We hid the frontmatter of 176 documents in four bundles, asked an AI to guess type, status and links from the body alone, and compared. Of 153 disagreements that held in two of three runs, 30 were real staleness (3 in the body, 27 in the frontmatter), 25 of them findable without an AI. Use it as an occasional finding for a reader, not as a gate."
 tags: [checks, review, ai, frontmatter, consistency]
 x-okfbp-nav-title: "Read the body blind"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Hide the frontmatter, let an AI read the body, and treat the disagreements as places to look
+# OKF frontmatter check: hide the frontmatter, let an AI read the body, and treat the disagreements as places to look
 
 A bundle states many things twice: in the frontmatter and again in the body. That overlap can serve as a detector. Hide the frontmatter, give an AI only the body, ask it to guess the type, the status and the links, and compare the guess with what the frontmatter says. Where they disagree, a page may be stale. The AI's answer is not the truth. The frontmatter is the answer key, and the disagreement only tells a person where to read.
 

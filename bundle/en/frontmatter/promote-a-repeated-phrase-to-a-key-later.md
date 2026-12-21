@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Promote a repeated phrase to a key when a check will read it, and count kinds of keys, not a share
-description: Write a fact in the body first, and give it a frontmatter key only when the same phrase recurs and a check will read it. In three bundles with about two weeks of history, the share of items a check reads stayed flat or fell, while the kinds of keys it reads grew by 3 to 10. Count the kinds, keep the reason in the body, and expect a batch step if you add structure to existing pages.
+title: "OKF custom keys: promote a repeated phrase to a key when a check will read it, and count kinds of keys, not a share"
+description: "When to turn a phrase in the body into an OKF frontmatter key: write a fact in the body first, and add a key only when the same phrase recurs and a check will read it. In three bundles with about two weeks of history, the share of items a check reads stayed flat or fell, while the kinds of keys it reads grew by 3 to 10. Count the kinds, keep the reason in the body, and expect a batch step if you add structure to existing pages."
 tags: [frontmatter, checks, history, migration]
 x-okfbp-nav-title: "Promote a phrase later"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Promote a repeated phrase to a key when a check will read it, and count kinds of keys, not a share
+# OKF custom keys: promote a repeated phrase to a key when a check will read it, and count kinds of keys, not a share
 
 You do not have to decide every key on the first day. Write a fact in the body. When the same phrase recurs across pages and a check could read it, give it a frontmatter key and make the check read it. The range of what a program decides then grows one key at a time. We measured how far it grew in our own history: the share of items a check reads did not rise, and the kinds of keys it reads did.
 

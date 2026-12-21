@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Put trust fields only on the pages that must keep up with a source
-description: Adding sources and a content hash to all of about 215 pages found nothing that version history did not already find, and 36 of a random sample of 40 warnings needed no fix. We kept sources, generated and verified for one bundle of 17 design pages that track 11 configuration files, and a test fails when one of those files changes and its page does not.
+title: "OKF trust fields: put trust fields only on the pages that must keep up with a source"
+description: "Which OKF pages need trust fields such as sources, generated and verified? Adding sources and a content hash to all of about 215 pages found nothing that version history did not already find, and 36 of a random sample of 40 warnings needed no fix. We kept them for one bundle of 17 design pages that track 11 configuration files, and a test fails when one of those files changes and its page does not."
 tags: [trust, sources, staleness, measurement]
 x-okfbp-nav-title: "Trust fields where they pay"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Put trust fields only on the pages that must keep up with a source
+# OKF trust fields: put trust fields only on the pages that must keep up with a source
 
 The provenance and trust fields in OKF are optional. Write them where a tool will act on them, and leave them out elsewhere. On our pages, putting them everywhere bought nothing that version history did not already give us.
 

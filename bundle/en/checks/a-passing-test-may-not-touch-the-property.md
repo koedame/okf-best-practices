@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: A passing test can leave the property it is meant to protect untouched
-description: Over 600 automated tests passed while labels in a rendered image were unreadable and marks overlapped, because the tests checked that elements existed. When we later broke 8 visible properties one at a time, about 1,200 tests still passed for 6 of them. Measure the property itself, and break the fix once to see that a test fails.
+title: "OKF test coverage: a passing test can leave the property it is meant to protect untouched"
+description: "Why a passing test in an OKF project may not protect the property you care about: over 600 automated tests passed while labels in a rendered image were unreadable, because the tests checked that elements existed. When we broke 8 visible properties one at a time, about 1,200 tests still passed for 6 of them. Measure the property itself, and break the fix once to see that a test fails."
 tags: [checks, visual-properties, test-quality]
 x-okfbp-nav-title: "A passing test may miss the property"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# A passing test can leave the property it is meant to protect untouched
+# OKF test coverage: a passing test can leave the property it is meant to protect untouched
 
 When the expected result is something a person sees, such as "readable" or "does not overlap", a test that checks only that an element exists can pass forever and protect nothing. Measure the property itself. Then break the fix once and watch the test fail.
 

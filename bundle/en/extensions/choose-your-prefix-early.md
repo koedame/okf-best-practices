@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: Renaming an extension prefix means rewriting every page and every tool
-description: We named our first extension key after a repository and renamed it to the organization two days later, which touched 17 pages, the checker and its tests. Pick the producer name in x-<producer>-<name> once, before the first page carries it.
+title: "OKF extension prefix: renaming an extension prefix means rewriting every page and every tool"
+description: "How to choose the x-<producer>-<name> prefix for OKF extension keys. We named our first key after a repository and renamed it to the organization two days later, which touched 17 pages, the checker and its tests. Pick the producer name once, before the first page carries it."
 tags: [extensions, frontmatter, naming]
 x-okfbp-nav-title: "Choose your prefix early"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Renaming an extension prefix means rewriting every page and every tool
+# OKF extension prefix: renaming an extension prefix means rewriting every page and every tool
 
 An extension key's prefix is part of every page that carries it and every tool that reads it. Decide the producer part of `x-<producer>-<name>` before the first page uses it, and name it after whoever produces the bundle, not after the repository it happens to live in.
 

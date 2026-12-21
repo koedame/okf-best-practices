@@ -1,14 +1,14 @@
 ---
 type: Comparison
-title: "OKF and a wiki: an LLM agent answered 59 of 60 questions through a wiki API and 60 of 60 from the same pages as bundle files"
-description: In a test on one made-up specification of about 900 pages, an LLM agent answered 59 of 60 questions through a wiki API and 60 of 60 from an OKF bundle read as files, with about 1.2 times the tool calls on the wiki. That a wiki is easier to edit, and a bundle easier to review and check, is our experience, not counted. If you send bundle pages to a wiki, strip the frontmatter and rewrite links that only work inside another system.
+title: "OKF vs wiki: an LLM agent answered 59 of 60 questions through a wiki API and 60 of 60 from the same pages as bundle files"
+description: "How OKF compares with a wiki for LLM agents. On one made-up specification of about 900 pages, an agent answered 59 of 60 questions through a wiki API and 60 of 60 from an OKF bundle read as files, with about 1.2 times the tool calls on the wiki. That a wiki is easier to edit and a bundle easier to review and check is our experience, not counted. If you send bundle pages to a wiki, strip the frontmatter and rewrite links that only work elsewhere."
 tags: [wiki, review, agents, comparison]
 x-okfbp-nav-title: "OKF and a wiki"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# OKF and a wiki: an LLM agent answered 59 of 60 questions through a wiki API and 60 of 60 from the same pages as bundle files
+# OKF vs wiki: an LLM agent answered 59 of 60 questions through a wiki API and 60 of 60 from the same pages as bundle files
 
 A wiki puts knowledge behind a browser editor. An OKF bundle puts it in files, usually in a git repository. The wiki is easier for most people to change. The bundle is easier to review and to check by machine. We keep some pages in both, and moving pages between the two systems needed two fixes and caught one link mistake.
 

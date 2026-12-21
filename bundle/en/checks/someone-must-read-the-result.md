@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: A checker that reports an error protects nothing until someone reads the result
-description: Our checker ran in about 20 project bundles and printed errors, but the tests, the issue job and the upgrade gate each looked elsewhere, so one error stood for about seven and a half days. For every bundle, name the path that reads its checker errors.
+title: "OKF checker errors: a checker that reports an error protects nothing until someone reads the result"
+description: "Who reads your OKF checker's errors? Ours ran in about 20 project bundles and printed errors, but the tests, the issue job and the upgrade gate each looked elsewhere, so one error stood for about seven and a half days. For every bundle, name the path that reads its checker errors."
 tags: [checks, ci, coverage, process]
 x-okfbp-nav-title: "Someone must read the result"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# A checker that reports an error protects nothing until someone reads the result
+# OKF checker errors: a checker that reports an error protects nothing until someone reads the result
 
 A checker that runs and finds an error has done its part. Whether anything happens next depends on what reads its output. For each bundle, name the thing that reads checker errors: a test that fails, an issue that gets filed, or a gate that stops a change. If none of them looks at that bundle, its errors stay from the commit that adds them.
 

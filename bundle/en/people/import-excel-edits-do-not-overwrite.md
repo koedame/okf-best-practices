@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Take spreadsheet edits in through an import that never overwrites
-description: "Reviewers will edit documents in a spreadsheet whether or not you allow it. Export rows with a hidden fingerprint of every column the sheet can change, import only the differences, never write a row that also changed in the document, and hand deleted rows and unknown columns back to a person. In 72 replayed round trips, writing every row back would have overwritten 12% of the rows after one day and 62% after two weeks."
+title: "OKF Excel review: take spreadsheet edits in through an import that never overwrites"
+description: "How to take reviewers' spreadsheet edits back into OKF documents without overwriting them. Export rows with a hidden fingerprint of every column the sheet can change, import only the differences, never write a row that also changed in the document, and hand deleted rows and unknown columns back to a person. In 72 replayed round trips, writing every row back would have overwritten 12% of the rows after one day and 62% after two weeks."
 tags: [people, review, spreadsheets]
 x-okfbp-nav-title: "Spreadsheet edits never overwrite"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Take spreadsheet edits in through an import that never overwrites
+# OKF Excel review: take spreadsheet edits in through an import that never overwrites
 
 Many reviewers want to read and correct requirements and test lists in a spreadsheet such as Excel, not in Markdown. A ban on this tends not to hold. Give the spreadsheet a route in instead, keep the Markdown documents as the source of truth, and treat the spreadsheet as a temporary place to edit.
 

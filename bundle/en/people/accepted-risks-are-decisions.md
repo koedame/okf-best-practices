@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: All 20 accepted defects and harms we found had a reason, a date and a name; none named a person, and 5 of the 9 defects were corrected documents
-description: "A defect or harm you leave in place needs a record of why, when and who decided. We use one line: accepted, reason, date, who. In our bundles and main repository, all 20 accepted defects and harms carry all three, but no name is a person's, and 5 of the 9 accepted defects record a corrected document, not a defect left in place."
+title: "OKF accepted risks: all 20 accepted defects and harms we found had a reason, a date and a name; none named a person, and 5 of the 9 defects were corrected documents"
+description: "How to record an accepted defect or harm in OKF: one line with accepted, reason, date and who decided. In our bundles and main repository, all 20 accepted defects and harms carry all three, but no name is a person's, and 5 of the 9 accepted defects record a corrected document, not a defect left in place."
 tags: [people, defects, decisions, release]
 x-okfbp-nav-title: "Accepted risks are decisions"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# All 20 accepted defects and harms we found had a reason, a date and a name; none named a person, and 5 of the 9 defects were corrected documents
+# OKF accepted risks: all 20 accepted defects and harms we found had a reason, a date and a name; none named a person, and 5 of the 9 defects were corrected documents
 
 Not every defect gets fixed. When you leave one in place on purpose, record it as a decision: why you left it, on what day, and who decided. A defect that is only left open cannot be told from one nobody has seen.
 

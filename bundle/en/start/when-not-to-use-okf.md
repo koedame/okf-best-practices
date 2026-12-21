@@ -1,14 +1,14 @@
 ---
 type: Concept
-title: In a 24-question lookup, an index of titles and descriptions found all 24 at a dozen pages and a list of short names about 21, and the gap did not grow at 48 or 156 pages
-description: What OKF returns is a typed, indexed shape. If search already finds what your readers need, or no person or agent reads the index, you pay the costs without that return. We expected the same for a small set of pages, but in this setting an index found all 24 lookup answers at a dozen pages and a list of short page names about 21. At 48 and 156 pages the gap was about 6 and 4 questions, so it did not grow with size.
+title: "OKF index lookup: in a 24-question lookup, an index of titles and descriptions found all 24 at a dozen pages and a list of short names about 21, and the gap did not grow at 48 or 156 pages"
+description: "When is OKF not worth using? What OKF returns is a typed, indexed shape; if search already finds what your readers need, or no person or agent reads the index, you pay the costs without that return. In this setting an index found all 24 lookup answers at a dozen pages and a list of short page names about 21. At 48 and 156 pages the gap was about 6 and 4 questions, so it did not grow with size."
 tags: [adoption, alternatives, costs]
 x-okfbp-nav-title: "When not to use OKF"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# In a 24-question lookup, an index of titles and descriptions found all 24 at a dozen pages and a list of short names about 21, and the gap did not grow at 48 or 156 pages
+# OKF index lookup: in a 24-question lookup, an index of titles and descriptions found all 24 at a dozen pages and a list of short names about 21, and the gap did not grow at 48 or 156 pages
 
 OKF gives you a typed, indexed shape for your documentation, and it costs a line in an index for every page, a checker, and a migration. If nothing in your situation uses that shape, the costs remain and the return does not.
 

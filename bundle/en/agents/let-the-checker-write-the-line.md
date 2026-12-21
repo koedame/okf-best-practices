@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: "An LLM agent fixed 60 reported problems from their names alone in 8 of 8 runs, so printing the exact line added nothing in this setup"
-description: During a migration, agents wrote 10 of 11 superseded_by paths from the wrong base, and none of 16 after our checker printed the line to write. In a test where an agent fixed 60 reported problems in one pass, names alone left none in 8 of 8 runs, the same as the printed lines. We still print the line, from experience.
+title: "OKF checker output: an LLM agent fixed 60 reported problems from their names alone in 8 of 8 runs, so printing the exact line added nothing in this setup"
+description: "Whether an OKF checker should print the exact line an LLM agent must write. During a migration, agents wrote 10 of 11 superseded_by paths from the wrong base, and none of 16 after our checker printed the line. In a test where an agent fixed 60 reported problems in one pass, names alone left none in 8 of 8 runs, the same as the printed lines. We still print the line, from experience."
 tags: [agents, checks, index]
 x-okfbp-nav-title: "Checker prints the line to add"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# An LLM agent fixed 60 reported problems from their names alone in 8 of 8 runs, so printing the exact line added nothing in this setup
+# OKF checker output: an LLM agent fixed 60 reported problems from their names alone in 8 of 8 runs, so printing the exact line added nothing in this setup
 
 When an agent gets the shape of an OKF page wrong, we have the checker print the corrected line. A written rule is not always read when it matters. Checker output is in front of the agent at the moment of the mistake.
 

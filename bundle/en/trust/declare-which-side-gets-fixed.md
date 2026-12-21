@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Declare for each page which side gets fixed when it disagrees with what it describes
-description: A bundle does not have one source of truth. We mark each page as written by hand, mirrored from outside or generated from code, and that mark says which side to fix when the two disagree. Of about 2,800 pages that state an origin, about two in three are written by hand and one in three come from code.
+title: "OKF source of truth: declare for each page which side gets fixed when it disagrees with what it describes"
+description: "How do you say which side to fix when an OKF page disagrees with what it describes? A bundle does not have one source of truth. We mark each page as written by hand, mirrored from outside or generated from code, and that mark says which side to fix. Of about 2,800 pages that state an origin, about two in three are written by hand and one in three come from code."
 tags: [trust, source-of-truth, mirrors, extensions]
 x-okfbp-nav-title: "Declare which side gets fixed"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Declare for each page which side gets fixed when it disagrees with what it describes
+# OKF source of truth: declare for each page which side gets fixed when it disagrees with what it describes
 
 Do not try to make one place the source of truth for the whole bundle. Give each page one origin, and let the origin answer, before anyone argues, which side to fix when the page and the thing it describes disagree. The specification has no such key, so we added one as an extension key.
 

@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Migrate one directory at a time, and check what the script generated when you cannot
-description: Move pages in batches where someone reads each one and writes its description. When a deadline forces one scripted pass, check that every source line landed in some document, and expect the parts the script invented to break, as about 640 template descriptions and about 840 broken links did in one move of about 1,000 documents.
+title: "OKF migration batches: migrate one directory at a time, and check what the script generated when you cannot"
+description: "How to migrate a large set of Markdown to OKF: move pages in batches where someone reads each one and writes its description. When a deadline forces one scripted pass, check that every source line landed in some document; about 640 template descriptions and about 840 broken links appeared in one move of about 1,000 documents."
 tags: [adoption, migration, descriptions]
 x-okfbp-nav-title: "Migrate one directory at a time"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Migrate one directory at a time, and check what the script generated when you cannot
+# OKF migration batches: migrate one directory at a time, and check what the script generated when you cannot
 
 Make each top-level documentation directory its own bundle, and move pages into it in batches small enough that every page is read before its `description` is written. If the old location must be emptied by a deadline and a single scripted pass is the only way, you can still prove that no content was lost. What you cannot prove that way is the quality of what the script wrote itself: descriptions, titles and links.
 

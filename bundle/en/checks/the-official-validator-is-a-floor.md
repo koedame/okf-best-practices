@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Passing the official validator is the starting point
-description: The official validator found every one of our 14 bundles conformant and pointed us to 11 real link errors, which we fixed. The problems that actually cost us time came from rules the specification leaves to each team, so those need checks of your own.
+title: "OKF official validator: passing the official validator is the starting point"
+description: "Is passing the official OKF validator enough? It found every one of our 14 bundles conformant and pointed us to 11 real link errors, which we fixed. The problems that actually cost us time came from rules the specification leaves to each team, so those need checks of your own."
 tags: [checks, validation, conformance]
 x-okfbp-nav-title: "The official validator is a floor"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Passing the official validator is the starting point
+# OKF official validator: passing the official validator is the starting point
 
 Run the official validator, fix what it finds, and keep it green. Then expect your real problems to come from somewhere it does not look: the rules your team added on top of the specification. In our bundles, the validator did its job and found real errors. Every incident that cost us time was in our own rules.
 

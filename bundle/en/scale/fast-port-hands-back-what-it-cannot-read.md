@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: A fast reimplementation should hand back any input it is unsure about
-description: Our Rust port of two commands handles only inputs it can read the same way as the Python original and returns the rest without printing anything. On our own bundle of about 660 documents one command took 0.07 seconds instead of 0.16 to 0.45, and 2 of our 20 bundles had inputs that went back to Python.
+title: "OKF checker port: a fast reimplementation should hand back any input it is unsure about"
+description: "How a fast port of an OKF checker stays correct: our Rust port of two commands handles only inputs it can read the same way as the Python original and returns the rest without printing anything. On our own bundle of about 660 documents one command took 0.07 seconds instead of 0.16 to 0.45, and 2 of our 20 bundles had inputs that went back to Python."
 tags: [scale, performance, tools]
 x-okfbp-nav-title: "A fast port hands back unreadable input"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# A fast reimplementation should hand back any input it is unsure about
+# OKF checker port: a fast reimplementation should hand back any input it is unsure about
 
 When you rewrite a slow command in a faster language, the new version will meet inputs the old one handled by accident: odd YAML, duplicate keys, a value that two YAML versions read as different types. Make the new version process only inputs it can read the same way, and return everything else to the old version with no output.
 

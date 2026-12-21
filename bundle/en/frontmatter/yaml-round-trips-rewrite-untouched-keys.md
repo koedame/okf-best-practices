@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: Loading frontmatter and writing it back rewrites keys you did not touch
-description: Adding one key by loading a page's frontmatter with a YAML library and dumping it back changed the quoting, wrapping or order of other keys on all 158 pages we tried, and YAML 1.1 libraries also changed timestamps, yes and no, and numbers with leading zeros. To change one key, insert or replace that line; a YAML 1.2 round-trip API kept the values but not the bytes.
+title: "OKF YAML round trip: loading frontmatter and writing it back rewrites keys you did not touch"
+description: "Why adding one OKF frontmatter key with a YAML library rewrites other keys. Loading a page's frontmatter and dumping it back changed the quoting, wrapping or order of other keys on all 158 pages we tried, and YAML 1.1 libraries also changed timestamps, yes and no, and numbers with leading zeros. To change one key, insert or replace that line; a YAML 1.2 round-trip API kept the values but not the bytes."
 tags: [frontmatter, yaml, timestamps, tools, measurement]
 x-okfbp-nav-title: "Round trips rewrite untouched keys"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Loading frontmatter and writing it back rewrites keys you did not touch
+# OKF YAML round trip: loading frontmatter and writing it back rewrites keys you did not touch
 
 A script that loads a page's frontmatter into a dictionary, sets one key and dumps the dictionary back rewrites every other key on the way. Some libraries change only how the values are written; others change the values themselves, and a few write timestamps in a form the specification does not allow.
 

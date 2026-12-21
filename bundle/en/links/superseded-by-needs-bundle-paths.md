@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: Write superseded_by relative to the page, not to the repository
-description: We wrote superseded_by as paths from the repository root, so OKF tools resolved them from the page's own directory and could not find the successor. Write the path relative to the page, or from the bundle root with a leading slash.
+title: "OKF superseded_by: write superseded_by relative to the page, not to the repository"
+description: "How to write the OKF superseded_by path: we wrote it as paths from the repository root, so OKF tools resolved them from the page's own directory and could not find the successor. Write the path relative to the page, or from the bundle root with a leading slash."
 tags: [links, lifecycle, paths]
 x-okfbp-nav-title: "superseded_by paths"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Write superseded_by relative to the page, not to the repository
+# OKF superseded_by: write superseded_by relative to the page, not to the repository
 
 `superseded_by` is a path, and the specification resolves it like any other path in a bundle. A path written from the repository root looks right to a person browsing the repository and points nowhere for an OKF tool.
 

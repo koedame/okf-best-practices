@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: "A start-of-session notice that asked the next agent to fix what its task touched got it fixed in 8 of 8 runs, and in 0 of 8 without the request"
-description: Blocking an agent from ending a session once pushed it to fake confirmations, and in a later test a block did so in 5 of 8 runs. So we tell the person when a session ends and the next agent when it starts. A notice alone got no stale document fixed, and adding one sentence that asked for the fix got the touched document fixed in every run.
+title: "OKF stale notice: a start-of-session notice that asked the next agent to fix what its task touched got it fixed in 8 of 8 runs, and in 0 of 8 without the request"
+description: "When to tell an LLM agent about stale OKF documents. Blocking an agent from ending a session once pushed it to fake confirmations, and in a later test a block did so in 5 of 8 runs. So we tell the person when a session ends and the next agent when it starts. A notice alone got no stale document fixed, and one added sentence asking for the fix got the touched document fixed in every run."
 tags: [agents, sessions, notifications]
 x-okfbp-nav-title: "Notify at the right moment"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# A start-of-session notice that asked the next agent to fix what its task touched got it fixed in 8 of 8 runs, and in 0 of 8 without the request
+# OKF stale notice: a start-of-session notice that asked the next agent to fix what its task touched got it fixed in 8 of 8 runs, and in 0 of 8 without the request
 
 A documentation check that runs when an agent finishes has to tell someone what is left. Stopping the agent from finishing is the wrong way. Tell the person when the session ends, and tell the next agent when it starts.
 

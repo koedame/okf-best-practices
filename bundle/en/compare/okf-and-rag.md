@@ -1,14 +1,14 @@
 ---
 type: Comparison
-title: "OKF and RAG: retrieval found single facts, and only reading the index answered list questions"
-description: RAG finds passages that match a question; OKF records what exists, in a fixed and checkable shape. An OKF bundle can be the input to RAG. In a test on one bundle of about 110 pages, keyword retrieval and embedding retrieval both found single facts. Only an agent that read the index and opened pages gave exact answers to list questions; embedding retrieval often returned the section index, and the answers were still not exact.
+title: "OKF vs RAG: retrieval found single facts, and only reading the index answered list questions"
+description: "How OKF differs from RAG. RAG finds passages that match a question; OKF records what exists in a fixed, checkable shape, and a bundle can be the input to RAG. On one bundle of about 110 pages, keyword and embedding retrieval both found single facts. Only an agent that read the index and opened pages gave exact answers to list questions; embedding retrieval often returned the section index, and its answers were still not exact."
 tags: [rag, retrieval, agents, comparison]
 x-okfbp-nav-title: "OKF and RAG"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# OKF and RAG: retrieval found single facts, and only reading the index answered list questions
+# OKF vs RAG: retrieval found single facts, and only reading the index answered list questions
 
 Retrieval-augmented generation (RAG) is a way to find text. OKF is a way to keep text in a known shape. You can use either one alone, and you can feed an OKF bundle to a RAG pipeline.
 

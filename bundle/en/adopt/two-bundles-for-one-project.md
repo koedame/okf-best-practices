@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: "Two bundles for one project: when their names did not say which was current, an LLM agent gave only the current value in 8 of 80 answers, and in 80 of 80 after one sentence said so"
-description: In made-up bundles whose names did not tell old from current, an LLM agent reading both gave only the current value in 8 of 80 answers, and in 80 of 80 with one sentence in each root index.md naming the source of truth. Reading only the older one, it flagged 0 of 40 answers as possibly stale, and 40 of 40 with the sentence. In one real project, 6 of 7 later rules never reached the second bundle.
+title: "OKF two bundles: for one project, when their names did not say which was current, an LLM agent gave only the current value in 8 of 80 answers, and in 80 of 80 after one sentence said so"
+description: "What goes wrong when one project has two OKF bundles and how to fix it. In made-up bundles whose names did not tell old from current, an LLM agent gave only the current value in 8 of 80 answers, and in 80 of 80 with one sentence in each root index.md naming the source of truth. Reading only the older one, it flagged 0 of 40 answers as possibly stale, and 40 of 40 with the sentence. In one real project, 6 of 7 later rules never reached the second bundle."
 tags: [adoption, scope, identifiers]
 x-okfbp-nav-title: "Two bundles for one project"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Two bundles for one project: when their names did not say which was current, an LLM agent gave only the current value in 8 of 80 answers, and in 80 of 80 after one sentence said so
+# OKF two bundles: for one project, when their names did not say which was current, an LLM agent gave only the current value in 8 of 80 answers, and in 80 of 80 after one sentence said so
 
 Some projects end up with two bundles: one that is the project's own content, and one added later to track its development. If nobody decides how the two relate, they do not link to each other, a reader who finds one has no sign that the other exists, and IDs in one are mistaken for IDs in the other. Decide three things when you add the second one: what each holds, whether and how they point at each other, and how their IDs differ.
 

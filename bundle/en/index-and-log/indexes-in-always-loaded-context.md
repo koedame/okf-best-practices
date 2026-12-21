@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: Keep indexes out of always-loaded context
-description: Files an agent loads on every call are paid for on every call. In a trial, putting those files into OKF shape with indexes raised them from about 65 KB to about 90 KB, past our 65 KB limit, so we kept them outside the bundle and put no index there.
+title: "OKF index and agent context: keep indexes out of always-loaded context"
+description: "Whether to put OKF indexes in an agent's always-loaded context: files an agent loads on every call are paid for on every call. In a trial, putting those files into OKF shape with indexes raised them from about 65 KB to about 90 KB, past our 65 KB limit, so we kept them outside the bundle and put no index there."
 tags: [index, agents, context]
 x-okfbp-nav-title: "Indexes and always-loaded context"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Keep indexes out of always-loaded context
+# OKF index and agent context: keep indexes out of always-loaded context
 
 Coding agents load some files on every call: project instructions, rule files, anything the agent's configuration marks as always present. An index placed among those files is read on every call, whether the task needs it or not. We measured the cost in a trial and kept indexes out of that set.
 

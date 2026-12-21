@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Keep every byte you did not touch, and prove it on real bundles
-description: A tool that rewrites frontmatter should change only the lines it means to change and keep the rest byte for byte. Round-tripping every key in four real bundles of about 450 documents found three defects that our test fixtures had missed.
+title: "OKF frontmatter rewriting: keep every byte you did not touch, and prove it on real bundles"
+description: "How a tool should rewrite OKF frontmatter: change only the lines it means to change and keep the rest byte for byte. Round-tripping every key in four real bundles of about 450 documents found three defects that our test fixtures had missed."
 tags: [extensions, frontmatter, tools, testing]
 x-okfbp-nav-title: "Preserve what you did not touch"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Keep every byte you did not touch, and prove it on real bundles
+# OKF frontmatter rewriting: keep every byte you did not touch, and prove it on real bundles
 
 When a tool writes to a page, every line it did not mean to change should come out byte for byte the same: other keys, their order, their quoting, comments, line endings and the body. Test this on real bundles written by people, not only on fixtures you wrote. Ours passed its fixtures and still had three defects.
 

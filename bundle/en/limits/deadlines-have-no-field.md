@@ -1,14 +1,14 @@
 ---
 type: Concept
-title: Deadlines and milestones had no field, so one project kept them in a note
-description: One project rewrote its plan twice in a day, into a rough first release and a ledger of deferred work with deadlines, and listed 7 things that neither OKF nor its tool could express. Dates, milestones and "not now, but by then" lived in a note, a custom phase and the ticket system.
+title: "OKF deadlines: deadlines and milestones had no field, so one project kept them in a note"
+description: "Can OKF frontmatter hold deadlines and milestones? One project rewrote its plan twice in a day, into a rough first release and a ledger of deferred work with deadlines, and listed 7 things that neither OKF nor its tool could express. Dates, milestones and \"not now, but by then\" lived in a note, a custom phase and the ticket system."
 tags: [limits, planning, frontmatter]
 x-okfbp-nav-title: "Deadlines have no field"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Deadlines and milestones had no field, so one project kept them in a note
+# OKF deadlines: deadlines and milestones had no field, so one project kept them in a note
 
 An OKF bundle can say what a document is, where it came from and when it must be checked again. It has no place for when something is due. One of our project bundles needed that, found no field in the specification or in its tool, and wrote down what was missing.
 

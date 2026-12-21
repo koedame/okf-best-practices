@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Our upgrade-list test failed on 4 of the 5 commits that left a new name out of the list
-description: Our tool keeps a list of every change an upgrade may ask of a project, and a test fails when a new setting, check, rule or hook is missing from it. Replaying about 490 commits, the test failed on 4 of the 5 that left a name out; the fifth used a fixture of older names. It does not see a changed default.
+title: "OKF upgrade list: our upgrade-list test failed on 4 of the 5 commits that left a new name out of the list"
+description: "How to list what an OKF tool upgrade asks of existing projects: our tool keeps a list of every change an upgrade may ask of a project, and a test fails when a new setting, check, rule or hook is missing from it. Replaying about 490 commits, the test failed on 4 of the 5 that left a name out; the fifth used a fixture of older names. It does not see a changed default."
 tags: [versions, upgrades, tools]
 x-okfbp-nav-title: "List what a version asks of projects"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Our upgrade-list test failed on 4 of the 5 commits that left a new name out of the list
+# OKF upgrade list: our upgrade-list test failed on 4 of the 5 commits that left a new name out of the list
 
 If you build a tool that many projects use, a new version can add a setting, a check or a rule. Each addition either needs something from the projects or it does not. Keep that decision in a list, one entry per change, and let a test refuse a change that is not in the list. When we replayed our tool's history, that test failed on 4 of the 5 commits that left a new name out, and the next commit fixed each one within 15 minutes.
 

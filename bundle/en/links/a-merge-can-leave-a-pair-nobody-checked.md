@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: A merge can leave a pair of records that nobody checked together
-description: One branch re-reads an upstream page and records it, another edits the downstream body, and the merge keeps both records though nobody read the new body against the upstream. In 20 test merges where both records survived, a checker that reads each record alone was silent every time. With a hash of the pair, none of the 20 passed in silence.
+title: "OKF merge check: a merge can leave a pair of records that nobody checked together"
+description: "Why an OKF staleness check can miss a pair after a git merge: one branch re-reads an upstream page and records it, another edits the downstream body, and the merge keeps both records though nobody read the new body against the upstream. In 20 test merges where both records survived, a checker that reads each record alone was silent every time. With a hash of the pair, none of the 20 passed in silence."
 tags: [links, staleness, merging, fingerprints]
 x-okfbp-nav-title: "A merge can leave an unchecked pair"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# A merge can leave a pair of records that nobody checked together
+# OKF merge check: a merge can leave a pair of records that nobody checked together
 
 If a link records which version of the upstream page you last read, and the page records its own fingerprint, a merge of two branches can keep one record from each. Each record is correct on its own branch. Together they describe a state no one has reviewed. A checker that compares each record with its own side stays quiet.
 

@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: A page copied from a template keeps type Template
-description: If your template file is itself a concept with type Template, a page copied from it starts with the wrong type and nothing in the specification complains. Tie the expected type to the directory, and have the check name the line to change.
+title: "OKF template type: a page copied from a template keeps type Template"
+description: "Why a page copied from an OKF template can keep the wrong type: if your template file is itself a concept with type Template, the copy starts with type Template and nothing in the specification complains. Tie the expected type to the directory, and have the check name the line to change."
 tags: [frontmatter, type, templates]
 x-okfbp-nav-title: "Type Template left behind"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# A page copied from a template keeps type Template
+# OKF template type: a page copied from a template keeps type Template
 
 A template that lives inside a bundle needs a `type` like every other page, and `Template` is the obvious value. Every page copied from it then inherits `type: Template` until someone remembers to change it. We added a check for this when we saw the gap. In our history no record was ever committed with the template's type, so we cannot say how many the check stopped.
 

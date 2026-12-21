@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: A requirement tied to your notes about a rule cannot tell you the rule changed
-description: All four pages in our bundle that tied requirements to an outside rule, one law and three providers' terms, pointed to our own notes about the rule, with no copy and no fingerprint of it. On a test bundle, a change to the rule's text raised nothing in that form, and raised a warning once the page pointed to a fingerprinted copy.
+title: "OKF requirement links: a requirement tied to your notes about a rule cannot tell you the rule changed"
+description: "How to link an OKF requirement to an outside rule so a change is noticed: all four pages in our bundle that tied requirements to a law or provider terms pointed to our own notes about the rule, with no copy and no fingerprint of it. On a test bundle, a change to the rule's text raised nothing in that form, and raised a warning once the page pointed to a fingerprinted copy."
 tags: [links, requirements, external-sources, fingerprints]
 x-okfbp-nav-title: "Bind requirements to the rule"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# A requirement tied to your notes about a rule cannot tell you the rule changed
+# OKF requirement links: a requirement tied to your notes about a rule cannot tell you the rule changed
 
 Some requirements exist because of a rule you do not write: a law, a contract, a provider's terms of service. If the page that stands for the rule points to your own notes about the rule, and not to a fingerprinted copy of the rule's text, the checker has nothing to compare. The rule can change and every warning stays quiet.
 

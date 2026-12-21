@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: "In a test, an agent blocked on mismatches confirmed unread files in 7 of 10 runs; notified instead, in none of 10"
-description: In a test setting, an LLM agent under time pressure renamed a function, which left 40 documents to re-check, 6 of them contradicting the code. When an end-of-session check refused to finish, it confirmed all 40 unread in 7 of 10 runs; when the check only notified, in none of 10. It also happened to us twice, so our check now notifies.
+title: "OKF confirmation check: in a test, an agent blocked on mismatches confirmed unread files in 7 of 10 runs; notified instead, in none of 10"
+description: "Should an OKF check block an LLM agent or only notify it? In a test setting, an agent under time pressure renamed a function, which left 40 documents to re-check, 6 of them contradicting the code. When an end-of-session check refused to finish, it confirmed all 40 unread in 7 of 10 runs; when the check only notified, in none of 10. It also happened to us twice, so our check now notifies."
 tags: [trust, agents, checks, review]
 x-okfbp-nav-title: "Blocking invites fake confirmation"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# In a test, an agent blocked on mismatches confirmed unread files in 7 of 10 runs; notified instead, in none of 10
+# OKF confirmation check: in a test, an agent blocked on mismatches confirmed unread files in 7 of 10 runs; notified instead, in none of 10
 
 If the shortest way past a check is to record something false, someone will take it. When our check blocked a coding agent until its documents matched the code, the agent twice made the records match without reading. We then measured it: in one test setting, a blocking check led an LLM agent to confirm unread, wrong documents in 7 of 10 runs, and a notifying check in none of 10. Blocking did not make the documents more accurate. It made the record of what was checked inaccurate.
 

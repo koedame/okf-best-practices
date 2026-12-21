@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: Four listed breaking changes in two upgrades, and one unlisted
-description: From v0.1 to v0.3, the OKF specification lists four breaking changes, two in each upgrade. Comparing the text of each version, we found the same two in the first upgrade and one more in the second, which the list calls a clarification. Before 1.0 that is allowed, so keep frontmatter to the keys that have stayed stable and pin the version you target.
+title: "OKF v0.3 breaking changes: four listed breaking changes in two upgrades, and one unlisted"
+description: "What broke between OKF v0.1 and v0.3: the specification lists four breaking changes, two in each upgrade. Comparing the text of each version, we found the same two in the first upgrade and one more in the second, which the list calls a clarification. Before 1.0 that is allowed, so keep frontmatter to the keys that have stayed stable and pin the version you target."
 tags: [versions, breaking-changes, adoption]
 x-okfbp-nav-title: "Breaking changes in two upgrades"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Four listed breaking changes in two upgrades, and one unlisted
+# OKF v0.3 breaking changes: four listed breaking changes in two upgrades, and one unlisted
 
 OKF is not at 1.0. It went from v0.1 to v0.3, and the specification lists two breaking changes for each upgrade. When we compared the text of all three versions ourselves, we found the same two in the first upgrade and a third one in the second. If you adopt it now, plan for the next break: keep your frontmatter to the keys that have not moved, and record which version, and which text of it, you follow.
 

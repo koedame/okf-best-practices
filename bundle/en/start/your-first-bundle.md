@@ -1,14 +1,14 @@
 ---
 type: Playbook
-title: "Our extension prefix was in 22 files when we renamed it after a day and a half; a prefix we adopted the next day was in about 2,100 a week later"
-description: Start with one directory you already maintain. Add a root index.md with okf_version, give each page type, title and description after reading it, list every page in an index, and adopt five rules on the first day. The rule we added late, the extension prefix, cost a rename in 22 files; a prefix a week in use was in about 2,100.
+title: "OKF first bundle: our extension prefix was in 22 files when we renamed it after a day and a half; a prefix we adopted the next day was in about 2,100 a week later"
+description: "How do you start your first OKF bundle? Start with one directory you already maintain. Add a root index.md with okf_version, give each page type, title and description after reading it, list every page in an index, and adopt five rules on the first day. The rule we added late, the extension prefix, cost a rename in 22 files; a prefix a week in use was in about 2,100."
 tags: [getting-started, bundle, index]
 x-okfbp-nav-title: "Your first bundle"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Our extension prefix was in 22 files when we renamed it after a day and a half; a prefix we adopted the next day was in about 2,100 a week later
+# OKF first bundle: our extension prefix was in 22 files when we renamed it after a day and a half; a prefix we adopted the next day was in about 2,100 a week later
 
 Turn one directory you already maintain into a [bundle](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md): a root `index.md`, three frontmatter keys on every page, and an index line for each page. Adopt five rules at the same time. We started with most of them, and the one we added late, the extension prefix, cost us a rename.
 

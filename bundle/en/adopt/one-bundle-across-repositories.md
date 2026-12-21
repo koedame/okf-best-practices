@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Use one bundle for a product that spans repositories, write each shared agreement once, and keep results per repository
-description: When a client and a server live in separate repositories, the requirements are still one set. Keep one bundle outside both repositories, describe each interface between them in one document, mark parallel implementations with a shared upstream, and keep test mappings and results separate for each repository.
+title: "OKF multi-repository bundle: use one bundle for a product that spans repositories, write each shared agreement once, and keep results per repository"
+description: "How to organize an OKF bundle when a client and a server live in separate repositories. The requirements are still one set: keep one bundle outside both repositories, describe each interface in one document, mark parallel implementations with a shared upstream, and keep test mappings and results separate for each repository."
 tags: [adoption, repositories, traceability]
 x-okfbp-nav-title: "One bundle across repositories"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Use one bundle for a product that spans repositories, write each shared agreement once, and keep results per repository
+# OKF multi-repository bundle: use one bundle for a product that spans repositories, write each shared agreement once, and keep results per repository
 
 A product whose client and server are separate repositories has one set of needs and requirements, not two. If each repository gets its own bundle, the agreement between them is written twice and the two copies drift. Keep a single bundle, put the agreement in one place, and keep what depends on a repository's own history (test mappings, results, staleness) apart for each repository.
 

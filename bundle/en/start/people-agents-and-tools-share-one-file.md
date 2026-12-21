@@ -1,14 +1,14 @@
 ---
 type: Overview
-title: In one test bundle, a checker and an LLM agent together found about 19 of 20 planted defects, the checker alone 10 and the agent alone about 18
-description: The practices in this guide give tools the checks that have one right answer, give LLM agents the reading and drafting, and leave decisions and reviews to people, and all three read the same Markdown file with YAML frontmatter. In an invented bundle of about 140 files with 10 structural and 10 content defects, a checker found the 10 structural ones and nothing else. An LLM agent alone found about 18, missing pages no index listed, and about 19 with the checker's output. People's share was not measured.
+title: "OKF checker and LLM agent: in one test bundle, together they found about 19 of 20 planted defects, the checker alone 10 and the agent alone about 18"
+description: "How do people, LLM agents and tools share one OKF file? Tools get the checks with one right answer, agents the reading and drafting, and people the decisions and reviews, all on the same Markdown file with YAML frontmatter. In an invented bundle of about 140 files with 10 structural and 10 content defects, a checker found the 10 structural ones and nothing else. An agent alone found about 18, missing pages no index listed, and about 19 with the checker's output. People's share was not measured."
 tags: [people, agents, checks, design]
 x-okfbp-nav-title: "People, agents, tools, one file"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# In one test bundle, a checker and an LLM agent together found about 19 of 20 planted defects, the checker alone 10 and the agent alone about 18
+# OKF checker and LLM agent: in one test bundle, together they found about 19 of 20 planted defects, the checker alone 10 and the agent alone about 18
 
 Three kinds of reader work on a bundle: people, LLM agents, and tools, by which we mean programs that give the same result for the same input, such as a checker, a content hash, link resolution and CI. The practices in this guide were designed so that each gets the work it does reliably and none is handed the work it does badly.
 

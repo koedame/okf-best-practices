@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Check the dependency directions in the design against the imports in the code, and say which languages were not read
-description: An agent that has not seen the design copies the imports already in a file, so one import that breaks the intended direction spreads. Compare the dependencies a design declares with the imports the code makes, allow an exception only with a reason, and report the languages and cases the check cannot read.
+title: "OKF dependency check: check the dependency directions in the design against the imports in the code, and say which languages were not read"
+description: "How to check the dependencies an OKF design declares against the imports the code makes. An agent that has not seen the design copies the imports already in a file, so one import that breaks the intended direction spreads. Allow an exception only with a reason, and report the languages and cases the check cannot read."
 tags: [checks, dependencies, imports, architecture]
 x-okfbp-nav-title: "Declared dependencies vs imports"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Check the dependency directions in the design against the imports in the code, and say which languages were not read
+# OKF dependency check: check the dependency directions in the design against the imports in the code, and say which languages were not read
 
 A design says which component may depend on which. The code can say otherwise with one import line. Compare the two, accept an exception only when it comes with a reason, and report what the comparison could not read.
 

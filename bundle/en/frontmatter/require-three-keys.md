@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: "Require title and description: with numbered file names, an LLM reader found the right page from the index 95 times in 100 with titles and 6 without"
-description: The specification requires only type, but an index line is built from a title and a description. Make all three keys mandatory in your own bundle and reject pages that lack them, with a different message for each way a page can fail. In a lookup test on this guide renamed to numbered files, titles made the difference; descriptions added nothing on top when titles were full sentences.
+title: "OKF required keys: require title and description, with numbered file names, an LLM reader found the right page from the index 95 times in 100 with titles and 6 without"
+description: "Which OKF frontmatter keys to require: the specification requires only type, but an index line is built from a title and a description. Make all three keys mandatory in your own bundle and reject pages that lack them, with a different message for each way a page can fail. In a lookup test on this guide renamed to numbered files, titles made the difference; descriptions added nothing on top when titles were full sentences."
 tags: [frontmatter, index, checks]
 x-okfbp-nav-title: "Require title, description, type"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Require title and description: with numbered file names, an LLM reader found the right page from the index 95 times in 100 with titles and 6 without
+# OKF required keys: require title and description, with numbered file names, an LLM reader found the right page from the index 95 times in 100 with titles and 6 without
 
 The [specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) requires one frontmatter key, `type`. We require three, `type`, `title` and `description`, because the index we wanted to read is made of titles and descriptions. This is a rule we chose and enforced. In a lookup test, it mattered little where file names already say what a page is. Where file names were only numbers, an index without titles left an LLM reader guessing.
 

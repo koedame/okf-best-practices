@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Put what a tool compares in frontmatter and what a reader weighs in the body
-description: In our traceability bundles a document's frontmatter is a median of 17 lines and varies little by type, so it outweighs the body only where the body is short. Keep values a tool compares, follows or counts in frontmatter, keep reasons and examples in the body, and keep one copy of each fact.
+title: "OKF frontmatter vs body: put what a tool compares in frontmatter and what a reader weighs in the body"
+description: "What belongs in OKF frontmatter and what stays in the body. In our traceability bundles a document's frontmatter is a median of 17 lines and varies little by type, so it outweighs the body only where the body is short. Keep values a tool compares, follows or counts in frontmatter, keep reasons and examples in the body, and keep one copy of each fact."
 tags: [frontmatter, extensions, tools]
 x-okfbp-nav-title: "Frontmatter or body"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Put what a tool compares in frontmatter and what a reader weighs in the body
+# OKF frontmatter vs body: put what a tool compares in frontmatter and what a reader weighs in the body
 
 A bundle that a tool maintains collects a lot of frontmatter: we measured about 40% of a typical document's lines, steady rather than growing. Values a tool compares, follows or counts go in frontmatter; reasons, history and examples that a person weighs stay in the body. The counts are measured; the split comes from our design records and was not tested against another.
 

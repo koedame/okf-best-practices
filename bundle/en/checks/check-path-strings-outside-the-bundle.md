@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Check the path strings outside the bundle, not only the links in the pages
-description: Scripts, rules and settings point at pages by writing their path as plain text. When we renamed 40 pages on a copy, 59 of 112 broken references were such strings, which a check of links alone does not see. Our checker tests them against the files git tracks.
+title: "OKF path strings: check the path strings outside the bundle, not only the links in the pages"
+description: "How to catch broken OKF page references that are plain-text paths in scripts, rules and settings, not links. When we renamed 40 pages on a copy, 59 of 112 broken references were such strings, which a check of links alone does not see. Our checker tests them against the files git tracks."
 tags: [checks, links, paths]
 x-okfbp-nav-title: "Check path strings outside the bundle"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Check the path strings outside the bundle, not only the links in the pages
+# OKF path strings: check the path strings outside the bundle, not only the links in the pages
 
 A page is pointed at by more than the Markdown links in other pages. Scripts, agent rules, settings files and instruction files name pages by their path in plain text. A check that reads only relative links in the bundle will not see any of these. Add a second check that finds the path strings outside the bundle and tests where they point.
 

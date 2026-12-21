@@ -1,13 +1,13 @@
 ---
 type: Overview
-title: OKF is a directory of Markdown files with YAML frontmatter
-description: An OKF bundle is a directory tree of Markdown files, and a file becomes a concept when its frontmatter declares a non-empty type. The specification asks for little beyond that, and its normative text is SPEC.md in the specification repository.
+title: "OKF 0.3 bundle: a directory of Markdown files with YAML frontmatter"
+description: "What is OKF 0.3? An OKF bundle is a directory tree of Markdown files, and a file becomes a concept when its frontmatter declares a non-empty type. The specification asks for little beyond that, and its normative text is SPEC.md in the specification repository."
 tags: [okf, specification, bundle]
 x-okfbp-nav-title: "What is OKF"
 x-okfbp-okf-version: "0.3"
 ---
 
-# OKF is a directory of Markdown files with YAML frontmatter
+# OKF 0.3 bundle: a directory of Markdown files with YAML frontmatter
 
 The Open Knowledge Format (OKF) stores knowledge as a directory of Markdown files, each opening with a block of YAML frontmatter. A file whose frontmatter declares a non-empty `type` is a concept, and nearly everything else in the format is optional.
 

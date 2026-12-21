@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Keep file names and locations when you migrate
-description: A concept's ID is its path, and other files already point at your pages by path. Migrate by adding frontmatter and an index line, not by moving or renaming files.
+title: "OKF migration paths: keep file names and locations when you migrate"
+description: "How to keep file paths stable when you migrate to OKF: add frontmatter and an index line instead of moving files, because a concept's ID is its path and other files point at pages by path."
 tags: [adoption, migration, paths]
 x-okfbp-nav-title: "Stable file names and paths"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Keep file names and locations when you migrate
+# OKF migration paths: keep file names and locations when you migrate
 
 Migrate a page by adding frontmatter and one line in an index. Do not move it or rename it in the same step. Paths are what other files already use to find your pages, and in OKF a concept's ID is its path within the bundle ([OKF v0.3 §2](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)).
 

@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: Links that only work inside another system point outside the bundle
-description: A link written for a wiki or issue tracker, such as /issues/42, resolves from the bundle root in OKF and points at a file that does not exist. Write such references as plain text, or as a full URL with a scheme.
+title: "OKF broken links: links that only work inside another system point outside the bundle"
+description: "Why wiki or issue-tracker links break in an OKF bundle: a link such as /issues/42 resolves from the bundle root in OKF and points at a file that does not exist. Write such references as plain text, or as a full URL with a scheme."
 tags: [links, paths, migration]
 x-okfbp-nav-title: "Links that work only elsewhere"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Links that only work inside another system point outside the bundle
+# OKF broken links: links that only work inside another system point outside the bundle
 
 A link that works because a web application resolves it, such as `/issues/42` inside an issue tracker, means something else in a bundle. In OKF a leading `/` means the bundle root. The link points at a file that is not there.
 

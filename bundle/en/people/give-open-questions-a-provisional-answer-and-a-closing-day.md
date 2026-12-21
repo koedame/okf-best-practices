@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Of 69 settled open questions, 45 closed within a day; the 13 still open held 13 requirements, and a provisional answer released all of them until its day passed
-description: "In about 20 project bundles, 45 of 69 settled questions were decided within a day of being opened, and 9 of the 13 still open had waited over a week. On copies, a provisional answer released all 13 requirements those questions held, and a past closing day held them again. Give an open question a provisional answer, a closing day and an owner."
+title: "OKF open questions: of 69 settled open questions, 45 closed within a day; the 13 still open held 13 requirements, and a provisional answer released all of them until its day passed"
+description: "How to handle open questions in OKF bundles so they do not block requirements: give each a provisional answer, a closing day and an owner. In about 20 project bundles, 45 of 69 settled questions were decided within a day, and 9 of the 13 still open had waited over a week. On copies, a provisional answer released all 13 requirements, and a past closing day held them again."
 tags: [people, open-questions, decisions]
 x-okfbp-nav-title: "Provisional answers for open questions"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Of 69 settled open questions, 45 closed within a day; the 13 still open held 13 requirements, and a provisional answer released all of them until its day passed
+# OKF open questions: of 69 settled open questions, 45 closed within a day; the 13 still open held 13 requirements, and a provisional answer released all of them until its day passed
 
 When a person cannot answer a question yet, write down a provisional answer, the day it stops being acceptable and who closes it. Work that depends on the question can go on in the meantime. After the day passes, the tool says so.
 

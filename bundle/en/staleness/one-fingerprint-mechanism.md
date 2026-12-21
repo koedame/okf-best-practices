@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: A second fingerprint kept for 1 of 17 pages needed 2 maintenance commits in 15 days
-description: Our design pages carried a hash of the configuration files they described, and the traceability tool we adopted kept its own fingerprint for the same purpose. We moved 16 of 17 pages to the tool within the hour. The old hash stayed 15 days for the last page, needed 2 of about 3,300 commits to keep working, and took about 220 lines to remove.
+title: "OKF fingerprints: a second fingerprint kept for 1 of 17 pages needed 2 maintenance commits in 15 days"
+description: "Why OKF pages should use one fingerprint mechanism, not two. Our design pages carried a hash of the configuration files they described, and the traceability tool we adopted kept its own fingerprint for the same purpose. We moved 16 of 17 pages to the tool within the hour. The old hash stayed 15 days for the last page, needed 2 of about 3,300 commits to keep working, and took about 220 lines to remove."
 tags: [staleness, fingerprints, extensions]
 x-okfbp-nav-title: "One fingerprint mechanism"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# A second fingerprint kept for 1 of 17 pages needed 2 maintenance commits in 15 days
+# OKF fingerprints: a second fingerprint kept for 1 of 17 pages needed 2 maintenance commits in 15 days
 
 Two mechanisms in our repository both answered "is this document behind what it describes?". We moved all but one page to one of them within the hour. The old one stayed 15 days for that last page, and in that time 2 commits changed it only to keep it working. Pick one mechanism, and move the last page too.
 

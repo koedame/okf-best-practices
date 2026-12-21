@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: Footnotes and wikilinks mean something else in OKF
-description: OKF reads a footnote label as a pointer into sources, so ordinary footnotes draw validator warnings, and it does not treat [[wikilinks]] as links at all, so no check reports them. We left our footnotes as they were, found about 650 wikilinks left in pages that came from a wiki, and report broken body links as information, not errors.
+title: "OKF footnotes and wikilinks: footnotes and wikilinks mean something else in OKF"
+description: "How OKF treats footnotes and [[wikilinks]]: it reads a footnote label as a pointer into sources, so ordinary footnotes draw validator warnings, and it does not treat wikilinks as links at all, so no check reports them. We left our footnotes as they were, found about 650 wikilinks left in pages that came from a wiki, and report broken body links as information, not errors."
 tags: [links, markdown, validation]
 x-okfbp-nav-title: "Footnotes and wikilinks"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Footnotes and wikilinks mean something else in OKF
+# OKF footnotes and wikilinks: footnotes and wikilinks mean something else in OKF
 
 Two Markdown habits carry over badly. A footnote is allowed, but OKF expects its label to name an entry in `sources`. A `[[wikilink]]` is not a link in OKF at all. Decide what to do with each before you move pages in.
 

@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: About 330 tool releases replayed on our main bundle added 0 new errors
-description: An automated job installs each release of a documentation tool only if its tests pass and its checker adds no error on our main bundle. Replaying about 330 releases on that bundle, each against the release before it, found 0 new errors and 0 new drift. The 9 stops in a week of run records all came from the gate's own copy of our setup.
+title: "OKF tool upgrade gate: about 330 tool releases replayed on our main bundle added 0 new errors"
+description: "How to gate OKF tool upgrades on your own bundle: an automated job installs each release of a documentation tool only if its tests pass and its checker adds no error on our main bundle. Replaying about 330 releases on that bundle, each against the release before it, found 0 new errors and 0 new drift. The 9 stops in a week of run records all came from the gate's own copy of our setup."
 tags: [versions, tools, automation]
 x-okfbp-nav-title: "Gate upgrades on your own bundle"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# About 330 tool releases replayed on our main bundle added 0 new errors
+# OKF tool upgrade gate: about 330 tool releases replayed on our main bundle added 0 new errors
 
 We gate each release of a documentation tool on its own tests and on our main bundle. When we replayed about 330 of its releases on that bundle, each against the release before it, none added an error or a fingerprint drift. Every stop the bundle check made came from the gate itself. We still run the check, and this page says what it costs and what it does not catch.
 

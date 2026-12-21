@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: In an existing codebase, document where change happens first, then cover the rest coarsely
-description: Add detailed documents where code is changing, cover the rest with coarse overviews whose drift is listed rather than flagged, and leave records that do not follow code out of the code-tracking bundle. Twelve small bundles that started from what there was to copy instead gained 0 detailed documents while their code moved.
+title: "OKF existing codebase: document where change happens first, then cover the rest coarsely"
+description: "Where to start when you add OKF documents to an existing codebase. Add detailed documents where code is changing, cover the rest with coarse overviews whose drift is listed rather than flagged, and leave records that do not follow code out of the code-tracking bundle. Twelve small bundles that started from what there was to copy gained 0 detailed documents while their code moved."
 tags: [adoption, scope, traceability]
 x-okfbp-nav-title: "Start where change happens"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# In an existing codebase, document where change happens first, then cover the rest coarsely
+# OKF existing codebase: document where change happens first, then cover the rest coarsely
 
 When you start tying documents to an existing codebase, write detailed documents only where the code is changing. Cover everything else with coarse overview documents that do not ask for a review every time their code moves. Leave out documents that were never meant to follow code. A new project with no code yet is a different case: there, writing the documents first and tying every file as it appears has worked.
 

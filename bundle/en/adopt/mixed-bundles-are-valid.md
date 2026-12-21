@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Migrated and unmigrated pages can share a bundle
-description: A Markdown file without a type is not a concept and consumers skip it, so a half-migrated bundle stays conformant. Use that to migrate gradually, but keep the list of exceptions in your checker and delete it when the migration ends.
+title: "OKF mixed bundles: migrated and unmigrated pages can share a bundle"
+description: "Whether a half-migrated OKF bundle is valid. A Markdown file without a type is not a concept and consumers skip it, so the bundle stays conformant. Use that to migrate gradually, but keep the list of exceptions in your checker and delete it when the migration ends."
 tags: [adoption, migration, conformance]
 x-okfbp-nav-title: "Mixed bundles are valid"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Migrated and unmigrated pages can share a bundle
+# OKF mixed bundles: migrated and unmigrated pages can share a bundle
 
 You do not need to finish a migration before a directory becomes a bundle. A `.md` file without a non-empty `type` is not a concept: consumers skip it, and it does not affect conformance ([OKF v0.3 §3.2](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)). Old and new pages can sit side by side for as long as the migration takes.
 

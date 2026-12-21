@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: When you move a source of truth into a bundle, take the key and the network out of the callers
-description: We moved persona pages and about 120 source notes from a hosted note service into a bundle in one commit. The callers now read files only, the container lost one of its four secrets, and the old copy stayed, marked as the stale side if the two differ.
+title: "OKF source of truth: when you move it into a bundle, take the key and the network out of the callers"
+description: "What changes when you move a source of truth from a hosted note service into an OKF bundle. We moved persona pages and about 120 source notes in one commit; the callers now read files only, the container lost one of its four secrets, and the old copy stayed, marked as the stale side if the two differ."
 tags: [adoption, migration, source-of-truth]
 x-okfbp-nav-title: "Move a source of truth into the bundle"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# When you move a source of truth into a bundle, take the key and the network out of the callers
+# OKF source of truth: when you move it into a bundle, take the key and the network out of the callers
 
 Copying pages out of a hosted service is half of the move. The other half is changing what reads them. Point every caller at the files, remove the credential and the service identifiers the callers needed, and say in writing that the old copy is now the stale side. Leave the deletion of the old copy to its owner.
 

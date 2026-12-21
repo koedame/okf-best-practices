@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Keep Markdown that cannot take frontmatter in an exclusion table with reasons
-description: Some Markdown files break if you add OKF frontmatter. List each one, or a pattern, with a one-line reason, and have your checker report entries whose files no longer exist so the table does not rot.
+title: "OKF exclusion table: keep Markdown that cannot take frontmatter in an exclusion table with reasons"
+description: "How to record Markdown files that break if you add OKF frontmatter. List each one, or a pattern, in an exclusion table with a one-line reason, and have your checker report entries whose files no longer exist so the table does not rot."
 tags: [adoption, checks, exclusions]
 x-okfbp-nav-title: "Exclusion table with reasons"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Keep Markdown that cannot take frontmatter in an exclusion table with reasons
+# OKF exclusion table: keep Markdown that cannot take frontmatter in an exclusion table with reasons
 
 Some `.md` files inside a bundle must not get OKF frontmatter. Put each of them, or a pattern for them, in a table with a one-line reason, and make your checker flag any entry whose file is gone. Without the table, a deliberately bare file and a forgotten one look the same.
 

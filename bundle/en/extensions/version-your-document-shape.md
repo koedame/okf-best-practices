@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Give each document the version of its shape
-description: If your tool's frontmatter shape can change, record on each document which shape it follows, in an x- key. Upgrades can then migrate only the documents that need it, and an old document merged from another branch after the upgrade is still found.
+title: "OKF shape version: give each document the version of its shape"
+description: "How to version your tool's OKF frontmatter shape. Record on each document, in an x- key, which shape it follows. Upgrades can then migrate only the documents that need it, and an old document merged from another branch after the upgrade is still found."
 tags: [extensions, versions, tools, migration]
 x-okfbp-nav-title: "Version your document shape"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Give each document the version of its shape
+# OKF shape version: give each document the version of its shape
 
 When a tool defines its own keys, their shape will change: a key gets renamed, a list becomes a mapping, a value moves. Record on each document which version of the shape it follows. A project-wide setting is not enough, because documents written before and after an upgrade will end up side by side.
 
