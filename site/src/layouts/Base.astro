@@ -6,7 +6,7 @@ import '../styles/global.css';
 // The Latin faces the first screen is set in. Preloading them lets the text be drawn once, in its final font, instead of in the fallback and then again (a layout shift on slow connections).
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import jakartaLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
-import { AGENTS_PAGE, DISCUSSIONS_URL, LANGUAGES, SECURITY_REPORT_URL, SOURCE_REPO_URL } from '../../site.config.mjs';
+import { AGENTS_PAGE, BING_SITE_VERIFICATION, DISCUSSIONS_URL, LANGUAGES, SECURITY_REPORT_URL, SOURCE_REPO_URL } from '../../site.config.mjs';
 import { absoluteUrl, pageUrl } from '../lib/urls.js';
 import { ui } from '../i18n.js';
 import { jsonLdText } from '../lib/json-ld.js';
@@ -44,6 +44,7 @@ const t = ui(lang);
 const language = LANGUAGES.find((l) => l.dir === lang) ?? LANGUAGES[0];
 const htmlLang = language.htmlLang;
 const ogImage = absoluteUrl('/og.png');
+const isTopPage = canonical === absoluteUrl('/');
 const hasNav = nav.length > 0;
 const headerLinkDisplay = hasNav ? 'hidden sm:inline-flex' : 'inline-flex';
 const labelClass = hasNav ? undefined : 'sr-only sm:not-sr-only';
@@ -62,6 +63,7 @@ const isOpen = (item: NavItem) => item.url === currentUrl || item.children.some(
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
+    {isTopPage && <meta name="msvalidate.01" content={BING_SITE_VERIFICATION} />}
     <link rel="canonical" href={canonical} />
     {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     {markdownHref && <link rel="alternate" type="text/markdown" href={absoluteUrl(markdownHref)} />}
