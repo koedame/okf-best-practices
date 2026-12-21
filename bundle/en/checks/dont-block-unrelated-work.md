@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: One unlinked test should not stop everyone's work
-description: A check that failed the main branch whenever any test file was not linked to a design stopped unrelated work because of one test someone else added. Fail on broken documents; list incomplete links instead of blocking on them.
+title: "OKF blocking checks: one unlinked test should not stop everyone's work"
+description: "How to keep an OKF check from blocking unrelated work: a check that failed the main branch whenever any test file was not linked to a design stopped work because of one test someone else added. Fail on broken documents; list incomplete links instead of blocking on them."
 tags: [checks, ci, traceability]
 x-okfbp-nav-title: "Don't block unrelated work"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# One unlinked test should not stop everyone's work
+# OKF blocking checks: one unlinked test should not stop everyone's work
 
 A check that fails the shared branch on a condition anyone can create, and that has nothing to do with the change in front of you, stops everyone for one person's gap. Ours did exactly that with unlinked tests. Keep blocking checks for documents that are broken. Show incomplete coverage in a list instead.
 

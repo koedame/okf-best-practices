@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: Frontmatter breaks tools that read your pages as plain text
-description: After we added OKF frontmatter, a wiki export showed the frontmatter as visible text, a read-back check compared the wrong content, and a line-count limit failed. Before migrating, list every tool that sends, counts or hashes your Markdown, and strip or skip the frontmatter there.
+title: "OKF frontmatter: it breaks tools that read your pages as plain text"
+description: "Which tools break when you add OKF frontmatter. After we added it, a wiki export showed the frontmatter as visible text, a read-back check compared the wrong content, and a line-count limit failed. Before migrating, list every tool that sends, counts or hashes your Markdown, and strip or skip the frontmatter there."
 tags: [adoption, frontmatter, exports]
 x-okfbp-nav-title: "Frontmatter breaks plain-text tools"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Frontmatter breaks tools that read your pages as plain text
+# OKF frontmatter: it breaks tools that read your pages as plain text
 
 Adding OKF frontmatter changes the first lines of every file. Any tool that sends, counts or hashes the file as plain text now sees those lines too. Find those tools before you migrate, and make each one strip or skip the frontmatter.
 

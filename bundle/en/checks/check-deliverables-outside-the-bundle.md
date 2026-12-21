@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: On a made-up bundle, the deliverables check reported all 30 planted mistakes in six readable formats, and none without a declaration
-description: We planted five mistakes in one report saved in eight formats. The checker found all 30 in the six readable formats, none when the report was not declared, and reported the PDF and spreadsheet as not read. None of about 25 of our bundles uses it yet, so its value is reasoned.
+title: "OKF deliverables check: on a made-up bundle, it reported all 30 planted mistakes in six readable formats, and none without a declaration"
+description: "Can an OKF checker verify deliverables stored outside the bundle? We planted five mistakes in one report saved in eight formats. The checker found all 30 in the six readable formats, none when the report was not declared, and reported the PDF and spreadsheet as not read. None of about 25 of our bundles uses it yet, so its value is reasoned."
 tags: [checks, deliverables, figures, coverage]
 x-okfbp-nav-title: "Check deliverables outside the bundle"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# On a made-up bundle, the deliverables check reported all 30 planted mistakes in six readable formats, and none without a declaration
+# OKF deliverables check: on a made-up bundle, it reported all 30 planted mistakes in six readable formats, and none without a declaration
 
 A bundle passes its checks, and the slide deck made from it still quotes a retired ID, shows an internal ID to a customer, or gives a number the bundle no longer holds. A checker that stops at the bundle's edge cannot see this. Declare each deliverable as a page, let the checker read its text, and have it say which files it could not read.
 

@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Group recheck requests by the upstream change that caused them
-description: Keyed on the last commit that touched the upstream file, about 1,500 recheck requests fell into 84 groups, a median of 6 per group. Read each upstream change once, rank groups by facts the tool already has, and confirm a group together.
+title: "OKF recheck requests: group recheck requests by the upstream change that caused them"
+description: "How to cut the number of OKF recheck requests a reviewer reads. Keyed on the last commit that touched the upstream file, about 1,500 recheck requests fell into 84 groups, a median of 6 per group. Read each upstream change once, rank groups by facts the tool already has, and confirm a group together."
 tags: [staleness, recheck, review]
 x-okfbp-nav-title: "Group rechecks by upstream change"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Group recheck requests by the upstream change that caused them
+# OKF recheck requests: group recheck requests by the upstream change that caused them
 
 When one upstream document changes, every document below it asks to be checked again. Listed one by one, those requests make you read the same change many times, or tempt you to clear them unread. Group them by the commit that last touched the upstream file, read that commit once, and confirm the group.
 

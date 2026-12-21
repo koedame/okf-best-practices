@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: "Without a hand-back list, agents under deadline rewrote requirements in 32 of 35 conflicts, and with it in none"
-description: When two documents disagree, deciding which is right can change what the product means. We list the kinds an agent must not rewrite, needs, requirements and acceptance criteria, plus any page a person has reviewed, and the agent raises an open question instead. In a test with made-up bundles, no one watching and a release due the next day, agents without the list rewrote the requirement side in 32 of 35 conflicts, and with it in none. The list also sent most obvious typos to a person.
+title: "OKF agent hand-back list: without it, agents under deadline rewrote requirements in 32 of 35 conflicts, and with it in none"
+description: "How to stop an LLM agent from rewriting requirements in OKF bundles when two documents disagree. List the kinds an agent must not rewrite (needs, requirements, acceptance criteria, and any page a person has reviewed) so it raises an open question. In a test with made-up bundles, no one watching and a release due the next day, agents without the list rewrote the requirement side in 32 of 35 conflicts, and with it in none. The list also sent most obvious typos to a person."
 tags: [agents, review, decisions, requirements]
 x-okfbp-nav-title: "Agents hand back intent documents"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Without a hand-back list, agents under deadline rewrote requirements in 32 of 35 conflicts, and with it in none
+# OKF agent hand-back list: without it, agents under deadline rewrote requirements in 32 of 35 conflicts, and with it in none
 
 An agent that reads documents against each other will find places where they disagree. For most of them, fixing the page is safe. For a page that states what someone wants, choosing the right side is a decision about the product, and it should stay with a person. Write down, per kind of page, which ones an agent fixes and which ones it hands back.
 

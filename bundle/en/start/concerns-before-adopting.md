@@ -1,14 +1,14 @@
 ---
 type: Concept
-title: "OKF's breaking changes before 1.0 reached none of about 740 three-key pages, mixed bundles validated, and a simulated exit kept 99.8% of links"
-description: The worries teams raise before adopting OKF, answered with counts. The listed breaking changes reached none of about 740 pages carrying only type, title and description, bundles with any share of pages converted validated, and stripping OKF from about 5,000 pages kept 99.8% of links working. We have not actually left OKF.
+title: "OKF adoption risks: OKF's breaking changes before 1.0 reached none of about 740 three-key pages, mixed bundles validated, and a simulated exit kept 99.8% of links"
+description: "Is adopting OKF risky before 1.0? The worries teams raise, answered with counts. The listed breaking changes reached none of about 740 pages carrying only type, title and description, bundles with any share of pages converted validated, and stripping OKF from about 5,000 pages kept 99.8% of links working. We have not actually left OKF."
 tags: [adoption, costs, versions, evidence]
 x-okfbp-nav-title: "Concerns before adopting"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# OKF's breaking changes before 1.0 reached none of about 740 three-key pages, mixed bundles validated, and a simulated exit kept 99.8% of links
+# OKF adoption risks: OKF's breaking changes before 1.0 reached none of about 740 three-key pages, mixed bundles validated, and a simulated exit kept 99.8% of links
 
 Before adopting OKF, teams tend to ask the same five questions. This page answers each with what we have already counted, so you can spend your own time on what we could not check for you.
 

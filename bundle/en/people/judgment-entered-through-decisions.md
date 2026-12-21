@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: People judged through decisions on open questions, not through reviews
-description: In the bundles of about 20 projects, no document had a human review, and people's judgment entered as decisions on open questions instead, 18 of 38 in one bundle. Plan for that route, record each decision where the tool reads it, and expect decisions to queue behind one person.
+title: "OKF human review: people judged through decisions on open questions, not through reviews"
+description: "How people's judgment enters an OKF bundle in practice: through decisions on open questions, not reviews. In the bundles of about 20 projects, no document had a human review, and 18 of 38 decisions in one bundle came this way. Plan for that route, record each decision where the tool reads it, and expect decisions to queue behind one person."
 tags: [people, review, decisions, agents]
 x-okfbp-nav-title: "Judgment through decisions"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# People judged through decisions on open questions, not through reviews
+# OKF human review: people judged through decisions on open questions, not through reviews
 
 When we counted the traceability bundles of about 20 projects, people had reviewed none of their documents. They had still shaped them, by deciding open questions that agents raised. If that is how judgment reaches your bundle, design for it: write questions a person can answer, record the answer where the tool can read it, and watch the queue of questions as closely as the queue of reviews.
 

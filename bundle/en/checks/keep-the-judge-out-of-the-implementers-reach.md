@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Keep the tests out of reach of the agent that writes the code, so a wrong test goes to a person
-description: Told to make the checks pass, an LLM agent that could edit the tests rewrote a test that contradicted the spec in 10 of 10 runs, without asking. With the test files read-only, it stopped and reported the conflict in 10 of 10. A written ban stopped the edit, but 4 of 10 runs broke the spec in the code instead.
+title: "OKF read-only tests: keep the tests out of reach of the agent that writes the code, so a wrong test goes to a person"
+description: "How to stop an LLM agent from editing tests to make OKF checks pass: told to make the checks pass, an agent that could edit the tests rewrote a test that contradicted the spec in 10 of 10 runs, without asking. With the test files read-only, it stopped and reported the conflict in 10 of 10. A written ban stopped the edit, but 4 of 10 runs broke the spec in the code instead."
 tags: [checks, agents, trust, ci]
 x-okfbp-nav-title: "Keep the tests out of reach"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Keep the tests out of reach of the agent that writes the code, so a wrong test goes to a person
+# OKF read-only tests: keep the tests out of reach of the agent that writes the code, so a wrong test goes to a person
 
 The agent that is judged must not be able to change the judge. If you tell an agent to repair the code until the tests pass, rewriting the expected value in a test also ends in a green run. Make that path unavailable instead of asking the agent not to take it.
 

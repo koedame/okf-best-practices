@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: "Before you import other people's work, decide what may stay in the history: removing 25 notes afterwards changed about 4,500 commit IDs in a copy, and the original still held all 25"
-description: On a copy of one repository, we removed 25 imported article and interview notes from the whole history. Every commit from the import on, about 4,500 of about 17,500, got a new ID, and the copy we had not rewritten still held all 25. We drew the line before the import for video transcripts only. This page gives no legal advice.
+title: "OKF import and git history: before you import other people's work, decide what may stay in the history; removing 25 notes afterwards changed about 4,500 commit IDs in a copy, and the original still held all 25"
+description: "What to decide before importing other people's work into an OKF bundle's git history. On a copy of one repository, removing 25 imported notes from the whole history gave about 4,500 of about 17,500 commits a new ID, and the unrewritten copy still held all 25. We drew the line before the import for video transcripts only. No legal advice."
 tags: [adoption, third-party, history]
 x-okfbp-nav-title: "Decide what may stay in history"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Before you import other people's work, decide what may stay in the history: removing 25 notes afterwards changed about 4,500 commit IDs in a copy, and the original still held all 25
+# OKF import and git history: before you import other people's work, decide what may stay in the history; removing 25 notes afterwards changed about 4,500 commit IDs in a copy, and the original still held all 25
 
 A bundle is usually a git repository, and what you commit stays in its history even after you delete the file. When you import text that other people wrote, decide first what the bundle may keep, kind by kind. Write the line down in the decision and in the procedure. Draw it for every kind you import, not only for the first one you thought about.
 

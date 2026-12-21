@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Write a counted value once, and point to the page that owns it
-description: A number or a range written in two pages goes stale in one of them. In 8 of 8 test edits that only changed the owning table, an LLM agent left the copied count behind; pages that pointed to the table stayed right in 16 of 16. Name one owner, point to it by ID, and write how to count.
+title: "OKF single source: write a counted value once, and point to the page that owns it"
+description: "How to avoid stale copies of numbers in an OKF bundle: a number or a range written in two pages goes stale in one of them. In 8 of 8 test edits that only changed the owning table, an LLM agent left the copied count behind; pages that pointed to the table stayed right in 16 of 16. Name one owner, point to it by ID, and write how to count."
 tags: [links, duplication, consistency, review]
 x-okfbp-nav-title: "Write a counted value once"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Write a counted value once, and point to the page that owns it
+# OKF single source: write a counted value once, and point to the page that owns it
 
 When two pages state the same number, range or name, one of them will be wrong after the next edit. Pick the page that decides the value. Every other page points to it by ID and does not repeat it. If a page needs a count, write how to count it (which page, which rows) and leave the digits out.
 

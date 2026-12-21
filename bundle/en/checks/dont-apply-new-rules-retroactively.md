@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: A new required section would have failed all of about 210 older records; scoped to new ones, 3 of the first 8 went unchecked
-description: When we required a "what we did not verify" section in decision records, none of about 210 existing records had it. We checked only records that have the section; in the first week, 3 of 8 new records skipped it. That a retroactive rule gets switched off is reasoned.
+title: "OKF new rules: a new required section would have failed all of about 210 older records; scoped to new ones, 3 of the first 8 went unchecked"
+description: "Should a new OKF checker rule apply to existing pages? When we required a \"what we did not verify\" section in decision records, none of about 210 existing records had it. We checked only records that have the section; in the first week, 3 of 8 new records skipped it. That a retroactive rule gets switched off is reasoned."
 tags: [checks, rules, migration]
 x-okfbp-nav-title: "New rules apply to new pages"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# A new required section would have failed all of about 210 older records; scoped to new ones, 3 of the first 8 went unchecked
+# OKF new rules: a new required section would have failed all of about 210 older records; scoped to new ones, 3 of the first 8 went unchecked
 
 When you add a rule to your checker, scope it so it applies from now on. Pages written before the rule existed should not start failing because of it. Otherwise the first run of the new rule turns the whole bundle red, and you have to either rewrite history in one go or switch the rule off.
 

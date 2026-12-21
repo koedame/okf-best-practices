@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Approving a decision, an LLM agent let an unchecked assumption through in 4 of 24 prose records and 0 of 24 with a section for what was not verified
-description: "We asked an LLM agent, as the manager approving a decision, which assumptions still needed a check. When the record was plain prose, it left out an unchecked assumption in 4 of 24 runs; when the record listed what was not verified, in 0 of 24. The difference could be chance. Give every decision record that section, and let a checker reject incomplete items."
+title: "OKF decision records: approving a decision, an LLM agent let an unchecked assumption through in 4 of 24 prose records and 0 of 24 with a section for what was not verified"
+description: "Why an OKF decision record needs a section for what was not verified. We asked an LLM agent, as the manager approving a decision, which assumptions still needed a check. When the record was plain prose, it left out an unchecked assumption in 4 of 24 runs; when the record listed what was not verified, in 0 of 24. The difference could be chance. Give every decision record that section, and let a checker reject incomplete items."
 tags: [decisions, review, people, checks]
 x-okfbp-nav-title: "Write down what you did not verify"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Approving a decision, an LLM agent let an unchecked assumption through in 4 of 24 prose records and 0 of 24 with a section for what was not verified
+# OKF decision records: approving a decision, an LLM agent let an unchecked assumption through in 4 of 24 prose records and 0 of 24 with a section for what was not verified
 
 Every decision record rests on assumptions: that a service's terms allow the use, that a cost stays under a limit, that a library does what its documentation says. A reader cannot tell which of those the author checked and which the author hoped. We added a section to our decision-record template that lists each assumption with one of two answers, and a checker that rejects an item with neither.
 

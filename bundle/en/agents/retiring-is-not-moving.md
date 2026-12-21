@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Retiring a concept is not moving it, so keep its definition and history
-description: Asked to replace one metric with another, an LLM agent deleted the old page in 6 of 6 runs. Asked to retire it, the agent kept the text but left 10 of 12 pages without status deprecated. An agent reading a short stub answered none of four questions about the old definition. Keep the whole file and set status deprecated.
+title: "OKF deprecated status: retiring a concept is not moving it, so keep its definition and history"
+description: "How an LLM agent should retire a concept in an OKF bundle. Asked to replace one metric with another, an agent deleted the old page in 6 of 6 runs. Asked to retire it, it kept the text but left 10 of 12 pages without status deprecated. An agent reading a short stub answered none of four questions about the old definition. Keep the whole file and set status deprecated."
 tags: [agents, lifecycle, status, deprecation]
 x-okfbp-nav-title: "Retiring is not moving"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Retiring a concept is not moving it, so keep its definition and history
+# OKF deprecated status: retiring a concept is not moving it, so keep its definition and history
 
 When a concept is retired, its file is the only place left that says what the old term meant and who confirmed it. Keep the whole file, mark it `status: deprecated`, and point `superseded_by` at the replacement. Leave the short stub to moves, where the content lives on at the new path.
 

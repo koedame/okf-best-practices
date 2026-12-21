@@ -1,10 +1,11 @@
 ---
 type: Policy
-title: Privacy
-description: What this website records about you, which is nothing of its own, and what the hosting provider handles when it serves a page.
+title: "OKF Best Practices privacy: what this website records"
+description: "Privacy of the OKF Best Practices site: what it records about you, which is nothing of its own, and what the hosting provider handles when it serves a page."
+x-okfbp-nav-title: "Privacy"
 tags: [privacy, policy]
 ---
-# Privacy
+# OKF Best Practices privacy: what this website records
 
 This website does not track you.
 

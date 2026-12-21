@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: A rule with nothing to check reports zero errors, and that is not a pass
-description: In twelve small bundles every one of our 12 house rules applied to 0 documents, and the checker stayed green for 8 days without confirming anything. Report how many documents each rule checked, and treat 0 of 0 as "not checked".
+title: "OKF zero subjects: a rule with nothing to check reports zero errors, and that is not a pass"
+description: "Why a green OKF checker may have checked nothing: in twelve small bundles every one of our 12 house rules applied to 0 documents, and the checker stayed green for 8 days without confirming anything. Report how many documents each rule checked, and treat 0 of 0 as \"not checked\"."
 tags: [checks, coverage, small-bundles]
 x-okfbp-nav-title: "Zero subjects is not a pass"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# A rule with nothing to check reports zero errors, and that is not a pass
+# OKF zero subjects: a rule with nothing to check reports zero errors, and that is not a pass
 
 A checker that finds no errors looks the same whether the documents are right or the rules had nothing to look at. Print how many documents or files each rule examined, and read "0 of 0" as "this was not checked", not as green.
 

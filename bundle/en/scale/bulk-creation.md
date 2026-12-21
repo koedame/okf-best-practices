@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Create documents in bulk without reloading the bundle each time
-description: Creating about 1,900 documents took about an hour because the tool reloaded and reparsed the whole bundle after each one. Adding each new file to what was already loaded, and not reparsing unchanged text, brought it to 20 seconds.
+title: "OKF bulk creation: create documents in bulk without reloading the bundle each time"
+description: "How to create many OKF documents quickly: creating about 1,900 documents took about an hour because the tool reloaded and reparsed the whole bundle after each one. Adding each new file to what was already loaded, and not reparsing unchanged text, brought it to 20 seconds."
 tags: [scale, performance, tooling, migration]
 x-okfbp-nav-title: "Bulk creation"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Create documents in bulk without reloading the bundle each time
+# OKF bulk creation: create documents in bulk without reloading the bundle each time
 
 If a tool reloads the whole bundle after writing each new document, creating documents in bulk gets slower with every document it adds. Our traceability tool took about an hour to create about 1,900 documents. After it stopped reloading, the same job took 20 seconds.
 

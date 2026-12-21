@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: A date-only stale_after is a different moment to each reader, so write the offset
-description: OKF v0.3 reads stale_after 2027-03-31 as midnight UTC. Seven of the 15 ways of parsing it that we ran read it as local midnight instead, and an LLM agent without the specification kept the whole named day fresh, wrong on 15 of 30 boundary checks. Write a quoted date-time with an offset, at the moment you mean.
+title: "OKF stale_after dates: a date-only stale_after is a different moment to each reader, so write the offset"
+description: "How should you write stale_after in OKF? OKF v0.3 reads stale_after 2027-03-31 as midnight UTC. Seven of the 15 ways of parsing it that we ran read it as local midnight instead, and an LLM agent without the specification kept the whole named day fresh, wrong on 15 of 30 boundary checks. Write a quoted date-time with an offset, at the moment you mean."
 tags: [trust, staleness, lifecycle, yaml]
 x-okfbp-nav-title: "Date-only deadlines"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# A date-only stale_after is a different moment to each reader, so write the offset
+# OKF stale_after dates: a date-only stale_after is a different moment to each reader, so write the offset
 
 A bare date such as `2027-03-31` names a day, and a day starts at a different moment in every time zone. OKF v0.3 fixes the meaning as midnight UTC, but common parsers and agents do not know that rule. A date-time with an offset meant the same moment to every reader we tried.
 

@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Check that every concept is reachable from an index, and print the missing line
-description: The specification does not require an index, but a page no index links to is a page readers do not find. Make reachability from the root index a check, and have the check print the exact line to add and the index file to add it to.
+title: "OKF index reachability: check that every concept is reachable from an index, and print the missing line"
+description: "How to check that every OKF page is listed in an index.md: the specification does not require an index, but a page no index links to is a page readers do not find. Make reachability from the root index a check, and have the check print the exact line to add and the index file to add it to."
 tags: [index, checks, agents]
 x-okfbp-nav-title: "Every concept reachable from an index"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Check that every concept is reachable from an index, and print the missing line
+# OKF index reachability: check that every concept is reachable from an index, and print the missing line
 
 A reader who starts at a bundle's root `index.md` sees only the pages the indexes link to. We made "every concept is reachable from the root index" a check. When a page is not reachable, the check prints the line that fixes it, so the writer copies it instead of composing it.
 

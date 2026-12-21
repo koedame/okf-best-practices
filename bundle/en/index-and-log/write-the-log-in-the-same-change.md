@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: "In 16 changes, LLM log writers with the commit message kept the reason in 41 of 48 lines and those with the diff alone in 27; the gap came from 5 changes and missed our preset bar"
-description: Keep log.md as one prose line per structural change, written in the change itself. In a test, writers without the commit message lost the reason only on changes whose diff did not show it. Even written in the change, only 29% of our entries landed under the heading for their day, and none of about 20 other bundles kept a log.
+title: "OKF log.md writing: in 16 changes, LLM log writers with the commit message kept the reason in 41 of 48 lines and those with the diff alone in 27; the gap came from 5 changes and missed our preset bar"
+description: "How to keep an OKF log.md: one prose line per structural change, written in the change itself. In a test, writers without the commit message lost the reason only on changes whose diff did not show it. Even written in the change, only 29% of our entries landed under the heading for their day, and none of about 20 other bundles kept a log."
 tags: [log, checks]
 x-okfbp-nav-title: "Write the log in the same change"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# In 16 changes, LLM log writers with the commit message kept the reason in 41 of 48 lines and those with the diff alone in 27; the gap came from 5 changes and missed our preset bar
+# OKF log.md writing: in 16 changes, LLM log writers with the commit message kept the reason in 41 of 48 lines and those with the diff alone in 27; the gap came from 5 changes and missed our preset bar
 
 A `log.md` tells a reader what changed in a bundle and when, without reading version-control history. We write one line per structural change, in the same change that makes it. We measured how well we followed the rule. We did, but it did not keep the dates right on its own. The advice itself is reasoned: we tested whether the commit message helps a writer keep the reason, and the result fell short of the bar we set before the runs.
 

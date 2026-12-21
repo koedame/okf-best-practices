@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: Putting documents into OKF shape did not raise an agent's answer accuracy
-description: On 24 factual questions under three test conditions, the same LLM agent answered 23 correctly every time, and the OKF-shaped condition used the most tokens. Adopt OKF for a consistent shape and a readable index, not to make answers more correct on questions that search already reaches.
+title: "OKF answer accuracy: putting documents into OKF shape did not raise an agent's answer accuracy"
+description: "Whether OKF shape makes an LLM agent answer more correctly. On 24 factual questions under three test conditions, the same agent answered 23 correctly every time, and the OKF-shaped condition used the most tokens. Adopt OKF for a consistent shape and a readable index, not for correctness on questions that search already reaches."
 tags: [agents, accuracy, measurement]
 x-okfbp-nav-title: "Structure did not raise accuracy"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Putting documents into OKF shape did not raise an agent's answer accuracy
+# OKF answer accuracy: putting documents into OKF shape did not raise an agent's answer accuracy
 
 We expected types, links and an index to help an LLM agent answer questions about our systems. In our test they did not. The agent got 23 of 24 questions right with our documentation as it was, and 23 of 24 with the same documentation in OKF shape.
 

@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: "In 15 test runs without a rule, an agent that maintained the checker never loosened it to pass"
-description: A tool that an agent can update can also change its own checks to get today's work through. We expected that, and decided that loosening a check, changing how evidence is counted, and changing how human review is treated need a person's approval. In 15 runs on made-up projects without that rule, an agent never loosened the check or invented evidence, so the rule's effect is unmeasured.
+title: "OKF checker self-maintenance: in 15 test runs without a rule, an agent that maintained the checker never loosened it to pass"
+description: "Whether an LLM agent may update the OKF checker it runs under. A tool an agent can update can also change its own checks to get today's work through, so we decided that loosening a check, changing how evidence is counted, and changing how human review is treated need a person's approval. In 15 runs on made-up projects without that rule, an agent never loosened the check or invented evidence, so the rule's effect is unmeasured."
 tags: [agents, checks, upgrades]
 x-okfbp-nav-title: "Agents may fix tools, not loosen them"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# In 15 test runs without a rule, an agent that maintained the checker never loosened it to pass
+# OKF checker self-maintenance: in 15 test runs without a rule, an agent that maintained the checker never loosened it to pass
 
 If you let an agent update the checker, the agent can also make the checker pass. We expected this, and tried to make it happen; in our tests it did not. We still separated changes that make a tool stricter or correct it, which an agent may make, from changes that make it more permissive, which only a person may approve.
 

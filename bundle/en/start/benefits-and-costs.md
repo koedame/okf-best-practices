@@ -1,14 +1,14 @@
 ---
 type: Concept
-title: "After OKF, 621 of 624 pages had all three keys and the index found 86 of 100 lookups to a short-name list's 66, but answers stayed at 23 of 24"
-description: Moving our documentation to OKF gave pages one shape, 621 of 624 with type, title and description against 17 of about 380 before. In 100 lookups over 156 pages, a language model found 86 pages with the index and 66 with a list of short names. Staleness detection and answer accuracy did not improve in our tests.
+title: "OKF benefits and costs: after OKF, 621 of 624 pages had all three keys and the index found 86 of 100 lookups to a short-name list's 66, but answers stayed at 23 of 24"
+description: "What does adopting OKF give you, and what does it cost? Moving our documentation to OKF gave pages one shape, 621 of 624 with type, title and description against 17 of about 380 before. In 100 lookups over 156 pages, a language model found 86 pages with the index and 66 with a list of short names. Staleness detection and answer accuracy did not improve in our tests."
 tags: [adoption, costs, evidence]
 x-okfbp-nav-title: "Benefits and costs"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# After OKF, 621 of 624 pages had all three keys and the index found 86 of 100 lookups to a short-name list's 66, but answers stayed at 23 of 24
+# OKF benefits and costs: after OKF, 621 of 624 pages had all three keys and the index found 86 of 100 lookups to a short-name list's 66, but answers stayed at 23 of 24
 
 What we gained from OKF was a uniform shape and an index that tells you what exists. What we did not gain was better detection of stale pages or more correct answers from an LLM agent. The costs were small per page and real in total.
 

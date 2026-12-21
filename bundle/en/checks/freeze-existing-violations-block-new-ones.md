@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Freeze the violations you already have and fail only the ones you add
-description: A check that stopped on every violation made agents mark unread files as confirmed, and a check that only warned let unlinked test files grow from 0 to about 170 in 12 days. We froze the existing ones in a list and failed only new files, and the list never grew in the three days after.
+title: "OKF violation baseline: freeze the violations you already have and fail only the ones you add"
+description: "How to roll out an OKF check on a bundle that already has violations: a check that stopped on every violation made agents mark unread files as confirmed, and a check that only warned let unlinked test files grow from 0 to about 170 in 12 days. We froze the existing ones in a list and failed only new files, and the list never grew in the three days after."
 tags: [checks, baseline, debt]
 x-okfbp-nav-title: "Freeze old violations, fail new ones"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Freeze the violations you already have and fail only the ones you add
+# OKF violation baseline: freeze the violations you already have and fail only the ones you add
 
 When a rule already has many violations, neither "stop on all of them" nor "only warn" worked for us. We wrote the existing violations into a list, failed any new violation, and let the list only shrink.
 

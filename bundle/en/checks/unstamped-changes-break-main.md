@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: Changes without a fresh stamp turned the main branch red for 2 hours 39 minutes
-description: Two commits changed a configuration file without re-recording the hash on the pages that describe it, and every full test run failed for 2 hours 39 minutes. In bundles that no test checked, the same miss turned nothing red, and errors stayed 3 and 7 days until an unrelated change cleared them. Run the staleness check after rebasing, at the step that pushes to main, and stop only on lines about files this change touched.
+title: "OKF staleness stamps: changes without a fresh stamp turned the main branch red for 2 hours 39 minutes"
+description: "What happens when an OKF change skips the staleness stamp: two commits changed a configuration file without re-recording the hash on the pages that describe it, and every full test run failed for 2 hours 39 minutes. In bundles that no test checked, the same miss turned nothing red, and errors stayed 3 and 7 days until an unrelated change cleared them. Run the staleness check after rebasing, at the step that pushes to main, and stop only on lines about files this change touched."
 tags: [checks, ci, staleness, incident]
 x-okfbp-nav-title: "Unstamped changes broke main"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Changes without a fresh stamp turned the main branch red for 2 hours 39 minutes
+# OKF staleness stamps: changes without a fresh stamp turned the main branch red for 2 hours 39 minutes
 
 If a check compares a page against the hash of a file it describes, the hash has to be recorded again whenever the file changes, and it has to be right on the commit that actually lands, after any rebase. Ours was checked in the test suite but not at the step that pushes to the main branch. Two commits slipped through and every full test run failed for 2 hours 39 minutes.
 

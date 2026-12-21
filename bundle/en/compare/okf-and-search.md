@@ -1,14 +1,14 @@
 ---
 type: Comparison
-title: For questions that search already reaches, OKF structure did not help
-description: In 24 questions answered by the same LLM over the same documents in three shapes, every shape scored 23 of 24, and the OKF shape used the most tokens. If keyword search finds your answers, adopt OKF for other reasons or not at all.
+title: "OKF vs search: for questions that search already reaches, OKF structure did not help"
+description: "Does OKF structure help when keyword search finds your answers? In 24 questions answered by the same LLM over the same documents in three shapes, every shape scored 23 of 24, and the OKF shape used the most tokens. If keyword search finds your answers, adopt OKF for other reasons or not at all."
 tags: [search, agents, measurement, comparison]
 x-okfbp-nav-title: "OKF and search"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# For questions that search already reaches, OKF structure did not help
+# OKF vs search: for questions that search already reaches, OKF structure did not help
 
 We gave an LLM agent the same 24 questions over the same documents in three shapes. All three got 23 of 24 right. The OKF-shaped documents did not reduce tool calls or tokens either. When an agent can find an answer by searching for a distinctive word, structure has little left to do.
 

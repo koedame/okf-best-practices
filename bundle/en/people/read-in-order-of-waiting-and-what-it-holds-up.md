@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Read what waits for a person in order of how much it holds up, and count what was built on unreviewed pages
-description: In one bundle, 237 items waited for a person, the longest for 17 days. The item holding up the most, about 500 downstream pages, tests and files, had waited 0 days. Order the reading by scope, criteria, weight and downstream count before waiting days, and sample what meets the criteria.
+title: "OKF review queue: read what waits for a person in order of how much it holds up, and count what was built on unreviewed pages"
+description: "How to order an OKF review queue: by what each waiting item holds up, not by days waited. In one bundle, 237 items waited for a person, the longest for 17 days. The item holding up the most, about 500 downstream pages, tests and files, had waited 0 days. Order the reading by scope, criteria, weight and downstream count before waiting days."
 tags: [people, review, ordering, waiting]
 x-okfbp-nav-title: "Read in order of what it holds up"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Read what waits for a person in order of how much it holds up, and count what was built on unreviewed pages
+# OKF review queue: read what waits for a person in order of how much it holds up, and count what was built on unreviewed pages
 
 A list of items waiting for a person is not yet a reading order. Sorted by waiting days alone, it puts the oldest first, and the oldest is often not the one with the most work built on it. We count what each item holds up and sort by that as well.
 

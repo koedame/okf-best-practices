@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Write each description after reading the page
-description: Do not fill descriptions in bulk from text nobody read. A description is what an index reader uses to decide whether to open a page, so a wrong one sends them to the wrong place; we wrote about 360 of them one page at a time. Taking each page's first sentence instead would have described 179 of our 182 decision records with their status line.
+title: "OKF description key: write each description after reading the page"
+description: "How to write the OKF description key: do not fill descriptions in bulk from text nobody read. A description is what an index reader uses to decide whether to open a page, so a wrong one sends them to the wrong place; we wrote about 360 of them one page at a time. Taking each page's first sentence instead would have described 179 of our 182 decision records with their status line."
 tags: [frontmatter, description, migration]
 x-okfbp-nav-title: "Write descriptions by reading"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Write each description after reading the page
+# OKF description key: write each description after reading the page
 
 A `description` is a promise about what a page contains. We decided not to generate descriptions in bulk, and wrote each one after reading the page it describes. This is a rule we set before migrating. We later measured what it prevents. In an index of 17 project bundles whose titles are code names, an LLM reader chose the right bundle for 89% of questions when the descriptions had been written by reading. When 12 of them carried the same template sentence, it chose right for 71%, about as often as with no descriptions at all (65%).
 

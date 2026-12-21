@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: "An LLM agent reviewing its own drafts found all 60 errors its notes had put there, as many as a reader who had not written them"
-description: In one bundle, our checker reported no errors while readers who had not written it recorded 226 findings, 32 on what IDs point at and on shared values. So we hand a finished set to a separate reader. In a test of 15 pairs, the author reviewing in the same session found every planted error too, as many as the fresh reader.
+title: "OKF review by an LLM agent: an agent reviewing its own drafts found all 60 errors its notes had put there, as many as a reader who had not written them"
+description: "Whether an LLM agent should review its own OKF drafts or hand them to a fresh reader. In one bundle, our checker reported no errors while readers who had not written it recorded 226 findings, 32 on what IDs point at and on shared values. So we hand a finished set to a separate reader. In a test of 15 pairs, the author reviewing in the same session found every planted error too, as many as the fresh reader."
 tags: [agents, review, drafting, defects]
 x-okfbp-nav-title: "Fresh reader after drafting"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# An LLM agent reviewing its own drafts found all 60 errors its notes had put there, as many as a reader who had not written them
+# OKF review by an LLM agent: an agent reviewing its own drafts found all 60 errors its notes had put there, as many as a reader who had not written them
 
 When you finish writing a set of documents, give it to a reader that did not write it and does not know why it says what it says. Your checker cannot do this reading.
 

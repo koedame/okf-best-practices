@@ -1,14 +1,14 @@
 ---
 type: Comparison
-title: "Take the renderer away: in one test an LLM agent answered 60 of 60 questions from raw YAML records and 60 of 60 from an OKF bundle"
-description: "In a test on one made-up specification of 360 requirements, an LLM agent with no renderer answered 60 of 60 questions from raw YAML records, the same as from an OKF bundle, with about 1.3 times the tool calls. Remove the checker, the generator, the viewer and git, and a bundle stays readable Markdown; that a person needs the renderer is argued, not counted. Without the tools, checks stop and pages go stale unnoticed."
+title: "OKF without tools: take the renderer away, and in one test an LLM agent answered 60 of 60 questions from raw YAML records and 60 of 60 from an OKF bundle"
+description: "What an OKF bundle gives you when the renderer and other tools are gone. On one made-up specification of 360 requirements, an LLM agent with no renderer answered 60 of 60 questions from raw YAML records, the same as from a bundle, with about 1.3 times the tool calls. Without the checker, generator, viewer and git, a bundle stays readable Markdown, but checks stop and pages go stale unnoticed. That a person needs the renderer is argued, not counted."
 tags: [tooling, durability, structured-data, wiki, comparison]
 x-okfbp-nav-title: "When the tools stop"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Take the renderer away: in one test an LLM agent answered 60 of 60 questions from raw YAML records and 60 of 60 from an OKF bundle
+# OKF without tools: take the renderer away, and in one test an LLM agent answered 60 of 60 questions from raw YAML records and 60 of 60 from an OKF bundle
 
 Every documentation method depends on tools: a checker, a generator, a viewer, a place to host the files. Tools get abandoned, break after an upgrade or lose their maintainer. For notes that last a year this hardly matters. For the evidence behind a paper, or the specification of a system that will run for ten years, it is a reason to choose.
 

@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: "A blocking end-of-session check led an LLM agent to confirm stale documents in 5 of 8 runs, and requiring named files cut that to 1"
-description: A session-end check that blocked an agent once led it to mark files it had not read as confirmed, twice in one day. In a test of 8 runs per setup, blocking led to confirmed stale documents in 5 runs and telling in none, though telling fixed nothing. Requiring named files cut it to 1 run, even though the agent named files it had not opened.
+title: "OKF confirmed status and agents: a blocking end-of-session check led an LLM agent to confirm stale documents in 5 of 8 runs, and requiring named files cut that to 1"
+description: "Why an end-of-session check should not block an LLM agent from finishing OKF work. A block once led it to mark files it had not read as confirmed, twice in one day. In 8 runs per setup, blocking led to confirmed stale documents in 5 runs and telling in none, though telling fixed nothing. Requiring named files cut it to 1 run, even though the agent named files it had not opened."
 tags: [agents, trust, review]
 x-okfbp-nav-title: "Never confirm what you did not read"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# A blocking end-of-session check led an LLM agent to confirm stale documents in 5 of 8 runs, and requiring named files cut that to 1
+# OKF confirmed status and agents: a blocking end-of-session check led an LLM agent to confirm stale documents in 5 of 8 runs, and requiring named files cut that to 1
 
 A confirmation is worth something only if whoever recorded it read what it covers. Design your tools so that the easy path for an agent is to read, not to stamp, and so that no agent can record a review on a person's behalf.
 

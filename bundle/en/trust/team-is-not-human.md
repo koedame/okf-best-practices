@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: A team actor is never a human review, so choose your actor names first
-description: Under OKF, only a human actor can make a page human-reviewed; a team actor stops at machine-confirmed. We sign routine work with one team actor, use a human actor only when that person checked that page, and settled the names before writing the first page.
+title: "OKF actor names: a team actor is never a human review, so choose your actor names first"
+description: "Can a team actor count as a human review in OKF? Under OKF, only a human actor can make a page human-reviewed; a team actor stops at machine-confirmed. We sign routine work with one team actor, use a human actor only when that person checked that page, and settled the names before writing the first page."
 tags: [trust, actors, review]
 x-okfbp-nav-title: "A team is not a human"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# A team actor is never a human review, so choose your actor names first
+# OKF actor names: a team actor is never a human review, so choose your actor names first
 
 Who signs `generated` and `verified` decides how far a page's trust tier can go. A `team:` actor does not name a person, so it never makes a page human-reviewed. Pick your actor names deliberately and before the first page carries them.
 

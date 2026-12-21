@@ -1,14 +1,14 @@
 ---
 type: Concept
-title: Three different things get called "confirmed", so keep three records
-description: An owner saying "this is what I wanted", a person judging that a page is written right, and a passing test that backs it are three separate states. A page can have any one without the others, so give each its own field and never merge them into one "confirmed" flag.
+title: "OKF confirmed: three different things get called \"confirmed\", so keep three records"
+description: "What does \"confirmed\" mean on an OKF page? An owner saying \"this is what I wanted\", a person judging that a page is written right, and a passing test that backs it are three separate states. A page can have any one without the others, so give each its own field and never merge them into one \"confirmed\" flag."
 tags: [trust, review, validation, verification]
 x-okfbp-nav-title: "Three things called confirmed"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Three different things get called "confirmed", so keep three records
+# OKF confirmed: three different things get called "confirmed", so keep three records
 
 When a page is called confirmed, ask who confirmed what. Three different statements hide behind the word, and each one can be true while the other two are false. Keep a separate record for each, and do not let one stand in for another.
 

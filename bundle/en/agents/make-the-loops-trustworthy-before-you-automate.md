@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: "In 10 test runs with a silently passing checker, an agent left no defects in 200 pages and flagged the checker in 6"
-description: Before agents start on their own, we check two loops. The inner loop is where the agent writes, checks and corrects, and the outer loop is what starts a run and who reads the result. In 10 test runs where the checker passed silently on errors, an agent added 200 pages with no defects and reported the weak checker in 6. The advice to fix the loops first is reasoned.
+title: "OKF agent loops: in 10 test runs with a silently passing checker, an agent left no defects in 200 pages and flagged the checker in 6"
+description: "What to check before an LLM agent runs OKF work on its own. The inner loop is where the agent writes, checks and corrects; the outer loop is what starts a run and who reads the result. In 10 test runs where the checker passed silently on errors, an agent added 200 pages with no defects and reported the weak checker in 6. The advice to fix the loops first is reasoned."
 tags: [agents, checks, automation]
 x-okfbp-nav-title: "Fix the loops before automating"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# In 10 test runs with a silently passing checker, an agent left no defects in 200 pages and flagged the checker in 6
+# OKF agent loops: in 10 test runs with a silently passing checker, an agent left no defects in 200 pages and flagged the checker in 6
 
 Automation multiplies whatever the loop already does. If an agent's own cycle of writing and checking produces bad pages, starting it from a trigger produces bad pages in bulk, and a person has to read them. Fix the loops first. Then automate.
 

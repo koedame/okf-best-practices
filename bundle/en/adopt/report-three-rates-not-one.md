@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Report documented, reviewed and verified as three rates, and measure a history-based guess before you use it
-description: A single adoption percentage hides the gaps. In one bundle 74.9% of code files had a document, 2.2% of the documents had a person's review, and the verified share could not be read at all. A tool that guesses intent from history found the owner's requirement for 46.1% of files here, so measure its hit rate on your own history first.
+title: "OKF adoption rates: report documented, reviewed and verified as three rates, and measure a history-based guess before you use it"
+description: "How to report OKF adoption without one misleading percentage. In one bundle 74.9% of code files had a document, 2.2% of the documents had a person's review, and the verified share could not be read at all. A tool that guesses intent from history found the owner's requirement for 46.1% of files here, so measure its hit rate on your own history first."
 tags: [adoption, measurement, brownfield]
 x-okfbp-nav-title: "Report three adoption rates"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Report documented, reviewed and verified as three rates, and measure a history-based guess before you use it
+# OKF adoption rates: report documented, reviewed and verified as three rates, and measure a history-based guess before you use it
 
 When you bring an existing codebase under OKF, "how far along are we" has three different answers. How much code has a document, how many documents a person has reviewed, and how many requirements have passing tests are separate numbers, and they move at different speeds. Report them side by side. If you use a tool that proposes the intent behind a file from its history, measure how often it is right on your own history before you trust it.
 

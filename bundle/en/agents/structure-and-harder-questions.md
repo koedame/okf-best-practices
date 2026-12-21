@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: Questions that need several pages, a list, or an admission did not make the OKF shape raise accuracy either
-description: We added the questions our first test lacked, ones that need several pages, ones that ask for a list and ones the documents cannot answer. Over three runs per condition, the same LLM agent scored the same on plain Markdown and on the OKF shape, and said "not documented" on nearly every unanswerable question.
+title: "OKF vs plain Markdown on harder questions: questions that need several pages, a list, or an admission did not make the OKF shape raise accuracy either"
+description: "Whether OKF structure helps an LLM agent with harder questions. We added ones that need several pages, ones that ask for a list and ones the documents cannot answer. Over three runs per condition, the same agent scored the same on plain Markdown and on the OKF shape, and said \"not documented\" on nearly every unanswerable question."
 tags: [agents, accuracy, measurement]
 x-okfbp-nav-title: "Structure and harder questions"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Questions that need several pages, a list, or an admission did not make the OKF shape raise accuracy either
+# OKF vs plain Markdown on harder questions: questions that need several pages, a list, or an admission did not make the OKF shape raise accuracy either
 
 Our first test used single-fact questions and found no gain from the OKF shape. We named two gaps in it: no questions that need several pages or a list, and no questions the documents cannot answer. We closed both and measured again. The shape still made no difference we could count.
 

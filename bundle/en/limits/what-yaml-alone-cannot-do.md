@@ -1,13 +1,14 @@
 ---
 type: Concept
-title: What frontmatter alone could not do
-description: Five problems we tried to solve in YAML frontmatter and could not without help from the body or a tool - content hashes, typed relationships, values YAML reads as another type, parsing cost, and hand-written style. For each, what we tried, what was missing, and what we added.
+title: "OKF frontmatter limits: what frontmatter alone could not do"
+description: "What OKF YAML frontmatter cannot do alone: five problems we tried to solve there and could not without help from the body or a tool - content hashes, typed relationships, values YAML reads as another type, parsing cost, and hand-written style. For each, what we tried, what was missing, and what we added."
+x-okfbp-nav-title: "What frontmatter alone could not do"
 tags: [frontmatter, yaml, limits, tooling]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# What frontmatter alone could not do
+# OKF frontmatter limits: what frontmatter alone could not do
 
 Frontmatter is a good place to store facts about a page. It is a poor place to store anything that must be computed, checked, or read by a tool that does not know your keys. Five times, we tried to solve a problem in YAML alone and had to add a tool or put the information in the body as well.
 

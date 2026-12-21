@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Write descriptions so the index works as a lookup table
-description: Put the words a reader would look for into each description, so that a reader who does not know a page's name can pick it from the index without opening pages. In our library of about 1,000 reference cards, each description names what the card is used for.
+title: "OKF index.md lookup: write descriptions so the index works as a lookup table"
+description: "How to write OKF descriptions so index.md works as a lookup: put the words a reader would look for into each description, so that a reader who does not know a page's name can pick it from the index without opening pages. In our library of about 1,000 reference cards, each description names what the card is used for."
 tags: [index, description]
 x-okfbp-nav-title: "Descriptions make the index a lookup"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Write descriptions so the index works as a lookup table
+# OKF index.md lookup: write descriptions so the index works as a lookup table
 
 An index is only a lookup table if its lines contain the words people look up. We write each `description` so that a reader scanning the index can tell, from that line alone, whether the page answers their question. This is a rule we set, and we measured it with an LLM reader. When the titles were names the reader did not know, descriptions raised its right picks from 65% to 89%. When the reader already knew the names, they made no difference.
 

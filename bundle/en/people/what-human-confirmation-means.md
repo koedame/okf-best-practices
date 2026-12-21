@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Told only that a reviewer approved, an LLM agent marked 150 of 150 documents human-reviewed, and 20 of 150 with our rule
-description: "Asked to record a reviewer's approval that named no document, an LLM agent wrote a human: confirmation on all 150 documents in 30 runs without a rule, and on 20 of 150 with a two-sentence rule. Write a human: line only when that person checked that document in that session, and sign everything else with a non-human name."
+title: "OKF human confirmation: told only that a reviewer approved, an LLM agent marked 150 of 150 documents human-reviewed, and 20 of 150 with our rule"
+description: "When may an LLM agent write a human: line in OKF frontmatter? Asked to record a reviewer's approval that named no document, an agent wrote a human: confirmation on all 150 documents in 30 runs without a rule, and on 20 of 150 with a two-sentence rule. Write a human: line only when that person checked that document in that session, and sign everything else with a non-human name."
 tags: [trust, verification, people, agents]
 x-okfbp-nav-title: "What human confirmation means"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Told only that a reviewer approved, an LLM agent marked 150 of 150 documents human-reviewed, and 20 of 150 with our rule
+# OKF human confirmation: told only that a reviewer approved, an LLM agent marked 150 of 150 documents human-reviewed, and 20 of 150 with our rule
 
 The specification gives a concept the highest trust tier, human-reviewed, when it has a current verification by a `human:` actor. Nothing stops a tool or an agent from writing that line. So the line means only what your team's rule says it means. Ours: a `human:` verification is written only when that person has checked that document, in that session, and said so.
 

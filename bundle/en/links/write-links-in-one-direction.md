@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Links an LLM agent wrote on both pages were stale after 10 of 20 changes; links written once with a computed reverse, after 0
-description: A relationship written on both pages drifts apart. Our traceability documents record each typed link only on the downstream page, pointing upstream by a stable ID, and a tool computes the reverse. When an LLM agent made 20 link changes one at a time, links written on both pages were left stale 10 times; computed ones, 0 times.
+title: "OKF link direction: links an LLM agent wrote on both pages were stale after 10 of 20 changes; links written once with a computed reverse, after 0"
+description: "Whether to write OKF links on both pages: a relationship written on both pages drifts apart. Our traceability documents record each typed link only on the downstream page, pointing upstream by a stable ID, and a tool computes the reverse. When an LLM agent made 20 link changes one at a time, links written on both pages were left stale 10 times; computed ones, 0 times."
 tags: [links, traceability, extensions]
 x-okfbp-nav-title: "Write links in one direction"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Links an LLM agent wrote on both pages were stale after 10 of 20 changes; links written once with a computed reverse, after 0
+# OKF link direction: links an LLM agent wrote on both pages were stale after 10 of 20 changes; links written once with a computed reverse, after 0
 
 If a relationship is written on both ends, the two ends will eventually disagree. Write it once, on the downstream page, pointing upstream. Let a tool derive the other direction.
 

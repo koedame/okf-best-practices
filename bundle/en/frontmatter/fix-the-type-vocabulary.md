@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Fix your type vocabulary in one small table
-description: The specification does not register type values, so nothing outside your bundle stops near-synonyms. Fix the list yourself. In a test where LLM writers typed 20 pages without seeing other pages' types, 35% of their types were outside our table without it, and none with it. Keep the allowed types in one table, reject anything else with the table in the message, and change the table, the writing rules and the check in the same change.
+title: "OKF type vocabulary: fix your type vocabulary in one small table"
+description: "How to keep the OKF type key consistent: the specification does not register type values, so nothing outside your bundle stops near-synonyms. Fix the list yourself. In a test where LLM writers typed 20 pages without seeing other pages' types, 35% of their types were outside our table without it, and none with it. Keep the allowed types in one table, reject anything else with the table in the message, and change the table, the writing rules and the check in the same change."
 tags: [frontmatter, type, checks]
 x-okfbp-nav-title: "Fix the type vocabulary"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Fix your type vocabulary in one small table
+# OKF type vocabulary: fix your type vocabulary in one small table
 
 Any string is a valid `type`, so nothing outside your bundle will stop `Playbook`, `Runbook` and `How-to` from meaning the same thing in three directories. We keep the allowed types in one table of about a dozen entries, and a check rejects anything else. This is a rule we set and enforce. In a test with LLM writers who could not see other pages' types, the writers without the table used 18 different type names for 8 kinds of page. The writers with the table stayed inside it.
 

@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: A checker runs far more often than you think, so make it fast
-description: Our bundle checker ran about 660 times in about 1,100 agent work sessions and at the end of every agent turn that changed a file. Profiling showed YAML parsing and repeated work dominated, and three rounds took one check from 4.0–4.9 seconds to 0.11 seconds.
+title: "OKF checker speed: a checker runs far more often than you think, so make it fast"
+description: "How to make an OKF bundle checker fast: ours ran about 660 times in about 1,100 agent work sessions and at the end of every agent turn that changed a file. Profiling showed YAML parsing and repeated work dominated, and three rounds took one check from 4.0–4.9 seconds to 0.11 seconds."
 tags: [checks, performance, tools]
 x-okfbp-nav-title: "Make the checker fast"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# A checker runs far more often than you think, so make it fast
+# OKF checker speed: a checker runs far more often than you think, so make it fast
 
 Count how often your checker actually runs before deciding it is fast enough. Ours runs in the test suite, before every merge, and at the end of every agent turn that changes a file. A few seconds per run added up. Profiling, not guessing, showed where the time went: parsing YAML, and doing the same work twice.
 

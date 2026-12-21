@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: "A refutation section per claim caught 8 gaps in a paper's bundle, and with it a model called 72 of 72 refuting results refuting, without it 35 of 72"
-description: OKF is not only for software. In a bundle behind a research paper, give each claim a section that says what would refute it, and link every claim to a measurement. The refutation check flagged 8 claims; the measurement rule never fired. In 288 judgments over 24 claims, a model with the section matched the key every time, and without it missed 37 of 72 refuting results.
+title: "OKF for research papers: a refutation section per claim caught 8 gaps in a paper's bundle, and with it a model called 72 of 72 refuting results refuting, without it 35 of 72"
+description: "Can OKF document a research paper or survey? In a bundle behind a paper, give each claim a section that says what would refute it, and link every claim to a measurement. The refutation check flagged 8 claims; the measurement rule never fired. In 288 judgments over 24 claims, a model with the section matched the key every time, and without it missed 37 of 72 refuting results."
 tags: [start, research, claims]
 x-okfbp-nav-title: "A bundle for a paper"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# A refutation section per claim caught 8 gaps in a paper's bundle, and with it a model called 72 of 72 refuting results refuting, without it 35 of 72
+# OKF for research papers: a refutation section per claim caught 8 gaps in a paper's bundle, and with it a model called 72 of 72 refuting results refuting, without it 35 of 72
 
 A paper or a literature survey is a set of claims and the evidence for each. It has no code to trace, so most of what a software bundle checks does not apply. Keep four kinds of document, give every claim a section that says what would show it false, and link a measurement to every claim.
 

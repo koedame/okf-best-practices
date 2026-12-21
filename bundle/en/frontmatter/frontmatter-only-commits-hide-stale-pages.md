@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: Frontmatter-only commits hide stale pages
-description: A staleness detector that dates a page by its last commit treats the commit that added frontmatter as an edit, so pages with outdated body text drop out of its candidates. Replaying our history, the old dating would have dropped 36% of the candidates on the day we migrated. Date each page by the last commit that changed its body.
+title: "OKF stale pages: frontmatter-only commits hide stale pages"
+description: "Why an OKF migration can hide stale pages from a staleness detector: one that dates a page by its last commit treats the commit that added frontmatter as an edit, so pages with outdated body text drop out of its candidates. Replaying our history, the old dating would have dropped 36% of the candidates on the day we migrated. Date each page by the last commit that changed its body."
 tags: [frontmatter, staleness, migration]
 x-okfbp-nav-title: "Frontmatter-only commits hide staleness"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Frontmatter-only commits hide stale pages
+# OKF stale pages: frontmatter-only commits hide stale pages
 
 Moving pages into OKF means a commit that adds frontmatter to every page. If you detect stale pages from git history, that commit looks like a fresh edit and hides the pages you most need to see. We expected this before our migration and changed the detector first. Afterwards we replayed the migration with the old dating to see what it would have done.
 

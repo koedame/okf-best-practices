@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Number the acceptance criteria and let each test case name the ones it checks
-description: A count such as "5 criteria and 3 test designs" cannot say which criterion nobody checks. With numbered criteria and cases that cite the numbers, a checker finds unchecked criteria, unknown numbers, and any case that names more than 3. We broke a test bundle 10 ways, and 9 gave exactly the finding we expected. The tenth added a finding that our own slip caused.
+title: "OKF acceptance criteria: number the acceptance criteria and let each test case name the ones it checks"
+description: "How to find unchecked acceptance criteria in an OKF test bundle: a count such as \"5 criteria and 3 test designs\" cannot say which criterion nobody checks. With numbered criteria and cases that cite the numbers, a checker finds unchecked criteria, unknown numbers, and any case that names more than 3. We broke a test bundle 10 ways, and 9 gave exactly the finding we expected. The tenth added a finding that our own slip caused."
 tags: [checks, requirements, test-design]
 x-okfbp-nav-title: "Number acceptance criteria"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Number the acceptance criteria and let each test case name the ones it checks
+# OKF acceptance criteria: number the acceptance criteria and let each test case name the ones it checks
 
 "A requirement with 5 criteria and 3 test designs" sounds covered, and says nothing about which criterion no test checks. Give each criterion a number, and let each test case say which numbers it checks. Then a few lines of code can list the criteria that nobody checks.
 

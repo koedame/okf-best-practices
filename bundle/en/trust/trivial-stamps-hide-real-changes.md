@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: A trivial stamp on a real change hides it from the trust tier and the standing check
-description: OKF lets a meaningless edit leave generated.at alone, and our tool goes further, keeping downstream links confirmed after a trivial stamp. Used on an edit that changes meaning, that stamp keeps the old human review and raises no re-check downstream; only the diff report for that change still shows it. Use it only when nothing a reader relies on has changed, and audit what was stamped this way.
+title: "OKF trivial stamp: a trivial stamp on a real change hides it from the trust tier and the standing check"
+description: "What goes wrong when a trivial stamp is used on a real change in OKF? OKF lets a meaningless edit leave generated.at alone, and our tool goes further, keeping downstream links confirmed. On an edit that changes meaning, that stamp keeps the old human review and raises no re-check downstream; only the diff report for that change still shows it. Use it only when nothing a reader relies on has changed, and audit what was stamped this way."
 tags: [trust, review, traceability]
 x-okfbp-nav-title: "Trivial stamps hide real changes"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# A trivial stamp on a real change hides it from the trust tier and the standing check
+# OKF trivial stamp: a trivial stamp on a real change hides it from the trust tier and the standing check
 
 A "trivial" edit is one that does not change meaning: a typo, formatting, a repaired link. Recording an edit as trivial keeps the page's review and its downstream links as they were. That is exactly right for a typo, and exactly wrong for a change of meaning. If in doubt, do not mark it trivial.
 

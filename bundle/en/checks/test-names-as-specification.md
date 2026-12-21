@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Name each checker test "when X, Y" and the names become the specification
-description: We name every test of our bundle checker as a condition and an expected behavior. Given only those names, about 75 of them, an LLM answered 24 of 24 questions about edge cases in 10 of 10 runs; without them it averaged 21. Review benefits are not measured.
+title: "OKF checker tests: name each checker test \"when X, Y\" and the names become the specification"
+description: "How to name OKF checker tests so they work as a specification: we name every test of our bundle checker as a condition and an expected behavior. Given only those names, about 75 of them, an LLM answered 24 of 24 questions about edge cases in 10 of 10 runs; without them it averaged 21. Review benefits are not measured."
 tags: [checks, testing, documentation]
 x-okfbp-nav-title: "Test names as specification"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Name each checker test "when X, Y" and the names become the specification
+# OKF checker tests: name each checker test "when X, Y" and the names become the specification
 
 Name every test of your checker in the form "when *condition*, *expected behavior*". Then the list of test names is the checker's specification: what it reports, what it ignores, and what it does when something goes wrong. Nobody has to keep a separate rules document in step with the code.
 

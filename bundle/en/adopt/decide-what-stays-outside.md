@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Leave files that another tool reads in its own format outside the bundle
-description: Agent rule files, instruction files and other Markdown that a tool reads in a fixed shape should keep that shape and stay outside every bundle. In a trial, OKF frontmatter and an index on our agent's rule files grew its always-loaded context from about 65 KB to about 90 KB.
+title: "OKF exclusions: leave files that another tool reads in its own format outside the bundle"
+description: "Which Markdown files to keep out of an OKF bundle when you migrate: agent rule files, instruction files and other files a tool reads in a fixed shape. In a trial, OKF frontmatter and an index on our agent's rule files grew its always-loaded context from about 65 KB to about 90 KB."
 tags: [adoption, scope, agents]
 x-okfbp-nav-title: "Files that stay outside"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Leave files that another tool reads in its own format outside the bundle
+# OKF exclusions: leave files that another tool reads in its own format outside the bundle
 
 Before you migrate, list the Markdown files that some tool already reads in a fixed shape, and leave them out of every bundle. If a tool reads a file in its own format, what you add for OKF reaches that tool too. OKF frontmatter adds text to every call that loads the file. An `index.md` beside the files is loaded as one more file, and whatever it says about the other files reaches every call, including rules meant only for some paths.
 

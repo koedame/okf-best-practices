@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Staleness can come from history instead of hashes in frontmatter
-description: Replaying about five months of commits, a detector that used only version-control history and the file paths written in each page flagged 54.2% of real fixes, and 89.1% once pages edited in the same commit as their dependency were set aside. Store hashes in frontmatter only when a page must be checked away from its history.
+title: "OKF staleness detection: staleness can come from history instead of hashes in frontmatter"
+description: "Can OKF staleness be detected from version-control history instead of hashes in frontmatter? Replaying about five months of commits, a detector that used only history and the file paths written in each page flagged 54.2% of real fixes, and 89.1% once pages edited in the same commit as their dependency were set aside. Store hashes in frontmatter only when a page must be checked away from its history."
 tags: [staleness, history, sources]
 x-okfbp-nav-title: "Staleness from history"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Staleness can come from history instead of hashes in frontmatter
+# OKF staleness detection: staleness can come from history instead of hashes in frontmatter
 
 A page goes stale when something it describes changes. You can detect that from version-control history and the paths written in the page body, without adding a hash of each source to the frontmatter. In our replay, history found the same candidates a hash would have found.
 

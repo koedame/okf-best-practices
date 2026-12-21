@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: When a checker cannot run, the answer is not "pass"
-description: If a checker depends on another tool, a config switch or a file it cannot read, every one of those failures should stop the merge, not count as "nothing to report". A checker that passes when it is broken looks exactly like a checker that found nothing.
+title: "OKF checker fail-closed: when a checker cannot run, the answer is not \"pass\""
+description: "Why an OKF checker should fail closed: if it depends on another tool, a config switch or a file it cannot read, every one of those failures should stop the merge, not count as \"nothing to report\". A checker that passes when it is broken looks exactly like a checker that found nothing."
 tags: [checks, ci, reliability]
 x-okfbp-nav-title: "Checkers must fail closed"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# When a checker cannot run, the answer is not "pass"
+# OKF checker fail-closed: when a checker cannot run, the answer is not "pass"
 
 A check that cannot do its job should fail, not pass. If it calls another tool and that tool is missing, if the output is in a shape it does not recognize, if a setting switched the relevant rule off, or if a file it needs will not parse, report that as a problem and stop. Otherwise a broken checker and a clean bundle produce the same green result, and nobody can tell them apart.
 

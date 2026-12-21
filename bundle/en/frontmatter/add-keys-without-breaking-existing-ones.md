@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Add the OKF keys on top of the frontmatter you already have
-description: When a tool already reads your pages' frontmatter, add type, title and description at the top and leave every existing key as it is. Accept the validator notices this produces, and rename a key only when it collides with a key the specification defines.
+title: "OKF frontmatter keys: add the OKF keys on top of the frontmatter you already have"
+description: "How to add OKF frontmatter keys to pages that already have frontmatter: put type, title and description at the top and leave every existing key as it is. Accept the validator notices this produces, and rename a key only when it collides with a key the specification defines."
 tags: [frontmatter, migration, extensions]
 x-okfbp-nav-title: "Add keys to existing frontmatter"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Add the OKF keys on top of the frontmatter you already have
+# OKF frontmatter keys: add the OKF keys on top of the frontmatter you already have
 
 Pages that already have frontmatter can join a bundle without losing it. We added three keys to the top of about 1,000 existing pages and changed nothing else, so the script that reads those pages kept working without a change. We measured both halves: every card gained exactly three lines and lost none, and the script returned identical output before and after.
 

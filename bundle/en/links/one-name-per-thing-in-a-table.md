@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Fix the words in one table, and let a test read the "do not use" column
-description: Our tool's manual keeps a table of 77 terms, 42 of them with words not to use, and a test reads that column. In a test, each of 5 words added to the column was caught in the tool's output with no change to the test; written only in the style guide, none was. Where one word means two things, give each meaning its own entry.
+title: "OKF terminology table: fix the words in one table, and let a test read the \"do not use\" column"
+description: "How to keep one name per thing in an OKF bundle: our tool's manual keeps a table of 77 terms, 42 of them with words not to use, and a test reads that column. In a test, each of 5 words added to the column was caught in the tool's output with no change to the test; written only in the style guide, none was. Where one word means two things, give each meaning its own entry."
 tags: [links, terminology, glossary, checks]
 x-okfbp-nav-title: "One name per thing, in a table"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Fix the words in one table, and let a test read the "do not use" column
+# OKF terminology table: fix the words in one table, and let a test read the "do not use" column
 
 Give every thing you name one word, and write the choice down in a table that records the word to use and the words not to use. Then let a test read the second column. A rule that lives only in a style guide depends on every writer remembering it. A rule that a test reads is enforced on every page and every message the moment you add it.
 

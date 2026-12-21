@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Point to another bundle by ID and fingerprint, and say when you cannot read it
-description: When one product keeps its documents in several bundles, do not copy a page from the other bundle. Link to it as bundle:ID and record its fingerprint. If the other bundle cannot be read, report "cannot check" and keep going. Replayed over the history of about 60 real interface pages, this asked for 455 rechecks where a copy would have asked for 775.
+title: "OKF cross-bundle links: point to another bundle by ID and fingerprint, and say when you cannot read it"
+description: "How to link from one OKF bundle to another: do not copy a page from the other bundle. Link to it as bundle:ID and record its fingerprint. If the other bundle cannot be read, report \"cannot check\" and keep going. Replayed over the history of about 60 real interface pages, this asked for 455 rechecks where a copy would have asked for 775."
 tags: [links, multiple-bundles, fingerprints, external-sources]
 x-okfbp-nav-title: "Link other bundles by ID"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Point to another bundle by ID and fingerprint, and say when you cannot read it
+# OKF cross-bundle links: point to another bundle by ID and fingerprint, and say when you cannot read it
 
 Say a client's requirement derives from an interface that a server bundle owns. Do not copy the interface page into the client's bundle. Name it as `server:IF-0001`, record its fingerprint, and let a checker compare. If the other bundle is not available, the checker says that it could not check.
 

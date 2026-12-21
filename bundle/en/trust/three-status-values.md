@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Use only draft, stable and deprecated, and be strict only with stable
-description: OKF treats any status value other than its three as not current, so a custom value quietly removes a page from current knowledge. We keep the three values, mark undecided proposals with an extension key, let draft pages break rules with warnings, and turn those warnings into errors once a person reviews the page and it becomes stable.
+title: "OKF status values: use only draft, stable and deprecated, and be strict only with stable"
+description: "Which status values should an OKF page use? OKF treats any status value other than its three as not current, so a custom value quietly removes a page from current knowledge. We keep the three values, mark undecided proposals with an extension key, let draft pages break rules with warnings, and turn those warnings into errors once a person reviews the page and it becomes stable."
 tags: [trust, lifecycle, status]
 x-okfbp-nav-title: "Three status values"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Use only draft, stable and deprecated, and be strict only with stable
+# OKF status values: use only draft, stable and deprecated, and be strict only with stable
 
 `status` has three values in OKF, and anything else makes a page disappear from what consumers treat as current. Keep to the three. Put other states in extension keys, and use `draft` to allow work in progress while holding `stable` pages to every rule.
 

@@ -1,14 +1,14 @@
 ---
 type: Comparison
-title: An LLM Wiki starts from one prompt, and OKF fixes its shape so other tools can rely on it
-description: The LLM Wiki is a pattern in which an LLM writes and maintains a Markdown wiki from sources you collect, and it needs no rules to start. OKF formalizes that pattern into a format with a required type, fixed index and log shapes and optional provenance fields, which pays when tools, other people or other bundles must read the same files.
+title: "OKF vs LLM Wiki pattern: an LLM Wiki starts from one prompt, and OKF fixes its shape so other tools can rely on it"
+description: "How OKF relates to the LLM Wiki pattern, in which an LLM writes and maintains a Markdown wiki from sources you collect and which needs no rules to start. OKF formalizes it into a format with a required type, fixed index and log shapes and optional provenance fields, which pays when tools, other people or other bundles must read the same files."
 tags: [llm-wiki, agents, index, log, comparison]
 x-okfbp-nav-title: "OKF and the LLM Wiki pattern"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# An LLM Wiki starts from one prompt, and OKF fixes its shape so other tools can rely on it
+# OKF vs LLM Wiki pattern: an LLM Wiki starts from one prompt, and OKF fixes its shape so other tools can rely on it
 
 The LLM Wiki is a way of working: you collect sources, and an LLM writes and keeps up a wiki of Markdown pages about them. OKF is a file format for the same kind of collection. The [post that announced OKF](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing) describes it as "an open specification that formalizes the LLM-wiki pattern into a portable, interoperable format."
 

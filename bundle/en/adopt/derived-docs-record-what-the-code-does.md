@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Documents written from existing code record what the code does, not what anyone meant
-description: A document generated from code describes the code's present behavior, including its bugs. Mark it as derived, let only a person who read it confirm it, and turn each point you cannot tell apart as defect or intent into one open question instead of writing it into the text.
+title: "OKF documents from code: documents written from existing code record what the code does, not what anyone meant"
+description: "How to handle OKF documents generated from existing code. They describe the code's present behavior, including its bugs, so mark them as derived, let only a person who read them confirm them, and turn each point you cannot tell apart as defect or intent into one open question."
 tags: [adoption, brownfield, trust]
 x-okfbp-nav-title: "Derived documents are not intent"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Documents written from existing code record what the code does, not what anyone meant
+# OKF documents from code: documents written from existing code record what the code does, not what anyone meant
 
 When you add OKF to a codebase that has no documents, the first documents are written from the code, often by an LLM agent. Such a document says what the code does today. It cannot say what the code was supposed to do. Keep the two apart: mark the document as derived, call it confirmed only after a person has read it, and put every point you cannot classify into an open question of its own.
 

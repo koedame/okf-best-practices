@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: Look inside the package before you ship it, or an empty entry file goes out
-description: One edit emptied the two main instruction files of an agent skill, every test passed, and 2 of about 350 releases went out empty. Replaying that release and planting 7 more defects, a check on the package contents caught 8 of 8; the other tests caught 1.
+title: "OKF package check: look inside the package before you ship it, or an empty entry file goes out"
+description: "Why check the contents of an OKF agent skill package before release: one edit emptied its two main instruction files, every test passed, and 2 of about 350 releases went out empty. Replaying that release and planting 7 more defects, a check on the package contents caught 8 of 8; the other tests caught 1."
 tags: [checks, packaging, skills]
 x-okfbp-nav-title: "Look inside the package first"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Look inside the package before you ship it, or an empty entry file goes out
+# OKF package check: look inside the package before you ship it, or an empty entry file goes out
 
 Tests that pass say your code works. They do not say the thing you hand to other people has anything in it. If you ship a package of files, add a check that opens the package contents right before you build it.
 

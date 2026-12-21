@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: In about 5,000 of our CI runs, at most 4 test failures passed again at the same commit, and no test was quarantined
-description: Most runs that failed and then passed at the same commit in 7 repositories failed outside the tests, such as jobs that never got a machine. Of about 120 skip markers in our tests, none quarantined a flaky test or had an end date. The quarantine rules below are reasoned.
+title: "OKF flaky tests: in about 5,000 of our CI runs, at most 4 test failures passed again at the same commit, and no test was quarantined"
+description: "How to quarantine flaky tests with a reason and a deadline in an OKF project. Most runs that failed and then passed at the same commit in 7 repositories failed outside the tests, such as jobs that never got a machine. Of about 120 skip markers in our tests, none quarantined a flaky test or had an end date. The quarantine rules below are reasoned."
 tags: [checks, flaky-tests, evidence]
 x-okfbp-nav-title: "Quarantine flaky tests"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# In about 5,000 of our CI runs, at most 4 test failures passed again at the same commit, and no test was quarantined
+# OKF flaky tests: in about 5,000 of our CI runs, at most 4 test failures passed again at the same commit, and no test was quarantined
 
 When a test gives different results on the same code, the runs that pass make the requirement look verified. That is not evidence. Mark the test as flaky, say why it cannot be fixed yet and by when, and keep counting its failures. A quarantine that has no end date is a way of forgetting a test.
 

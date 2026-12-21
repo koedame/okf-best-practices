@@ -1,12 +1,13 @@
 ---
 type: Playbook
-title: Use this guide from an agent
-description: Connect Claude Code, Codex, Gemini CLI, GitHub Copilot, Cursor, OpenCode, Windsurf, Claude Desktop or ChatGPT to this guide through its read-only MCP endpoint, install its okf-best-practices skill, or read the guide as llms.txt, per-page Markdown or one archive per language, with commands you can copy.
+title: "OKF with agents: use this guide from an agent"
+description: "How to use the OKF guide from an AI agent. Connect Claude Code, Codex, Gemini CLI, GitHub Copilot, Cursor, OpenCode, Windsurf, Claude Desktop or ChatGPT through its read-only MCP endpoint, install its okf-best-practices skill, or read it as llms.txt, per-page Markdown or one archive per language, with commands you can copy."
+x-okfbp-nav-title: "Use this guide from an agent"
 tags: [meta, agents, mcp, skills]
 x-okfbp-okf-version: "0.3"
 ---
 
-# Use this guide from an agent
+# OKF with agents: use this guide from an agent
 
 An agent can read this guide in four ways: as an MCP server, as an installed skill, as plain Markdown files, or as one
 archive per language. All of them serve the same text as the web pages. Pick the first one your agent supports.

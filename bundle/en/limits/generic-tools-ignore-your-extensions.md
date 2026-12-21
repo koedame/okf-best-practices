@@ -1,13 +1,14 @@
 ---
 type: Pitfall
-title: Generic tools ignore your extension keys
-description: A generic OKF tool keeps your x- keys but does not read them as relationships, so links stored only in frontmatter are invisible to viewers and graph tools. Generate the same relationships into the body as ordinary Markdown links.
+title: "OKF x- keys: generic tools ignore your extension keys"
+description: "Why OKF viewers and graph tools do not show relationships stored in x- keys: a generic OKF tool keeps your x- keys but does not read them as relationships, so links stored only in frontmatter are invisible. Generate the same relationships into the body as ordinary Markdown links."
+x-okfbp-nav-title: "Generic tools ignore your extension keys"
 tags: [extensions, links, interoperability]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Generic tools ignore your extension keys
+# OKF x- keys: generic tools ignore your extension keys
 
 If your tool stores relationships in an extension key, every other OKF tool will see your pages as unconnected. The specification makes other tools keep your keys, not understand them. Put the relationships in the body as well, as ordinary Markdown links that your tool writes.
 

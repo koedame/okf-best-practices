@@ -1,14 +1,14 @@
 ---
 type: Comparison
-title: In a JSON string, a Markdown body is one line to grep and diff; a YAML block scalar keeps its lines
-description: We stored about 170 pages as JSON and in three YAML shapes, with the Markdown body in one field. In JSON every body became one escaped line. Searches anchored at a line start, or containing a double quote or a backslash, found none of the pages, and a one-word edit put about 12,000 bytes in the diff. A YAML block scalar kept every line. An LLM agent with search tools answered almost as well in every shape.
+title: "OKF in JSON or YAML: in a JSON string a Markdown body is one line to grep and diff, while a YAML block scalar keeps its lines"
+description: "How storing the Markdown body in JSON or YAML affects grep and diff. We stored about 170 pages as JSON and in three YAML shapes. In JSON every body became one escaped line: searches anchored at a line start, or containing a double quote or a backslash, found none of the pages, and a one-word edit put about 12,000 bytes in the diff. A YAML block scalar kept every line. An LLM agent with search tools answered almost as well in every shape."
 tags: [json, yaml, search, diffs, agents, comparison]
 x-okfbp-nav-title: "Markdown body in JSON or YAML"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# In a JSON string, a Markdown body is one line to grep and diff; a YAML block scalar keeps its lines
+# OKF in JSON or YAML: in a JSON string a Markdown body is one line to grep and diff, while a YAML block scalar keeps its lines
 
 An OKF page is a Markdown file with YAML frontmatter on top (OKF v0.3 §4). The same content fits in a JSON or YAML document: the frontmatter keys become fields, and the body becomes one more field, say `markdown`. Nothing is lost, and one parser reads the whole page.
 

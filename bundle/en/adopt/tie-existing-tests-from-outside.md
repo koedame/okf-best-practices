@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: "Tie existing tests from the outside: 858 ties from 133 documents reached 565 of 877 test files without renaming a test, and 1 had gone stale"
-description: In one codebase that already had tests, 133 test design documents tied 858 test locations, covering 565 of 877 test files, without renaming a test, and 1 location had gone stale. We expected renamed tests to break what other tools read, but only 1 of 167 tied test names is cited anywhere else. Keep existing house rules and numbers, and write down why.
+title: "OKF test ties: tie existing tests from the outside; 858 ties from 133 documents reached 565 of 877 test files without renaming a test, and 1 had gone stale"
+description: "How to link existing tests to OKF test design documents without renaming tests. In one codebase, 133 documents tied 858 test locations covering 565 of 877 test files, and 1 location had gone stale. Only 1 of 167 tied test names is cited anywhere else. Keep existing house rules and numbers, and write down why."
 tags: [adoption, brownfield, tests, identifiers]
 x-okfbp-nav-title: "Tie existing tests from the outside"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Tie existing tests from the outside: 858 ties from 133 documents reached 565 of 877 test files without renaming a test, and 1 had gone stale
+# OKF test ties: tie existing tests from the outside; 858 ties from 133 documents reached 565 of 877 test files without renaming a test, and 1 had gone stale
 
 A codebase that is new to OKF already has tests, contribution rules and numbered records. The documents arrive later and must fit around them. Change the bundle and the tooling, not what was there: tie tests to documents from the documents' side, keep your IDs and folders away from the ones in use, and when a rule of the repository and a rule of the bundle disagree, follow the repository and record the reason.
 

@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: Flag schemas, public APIs, stored formats and issued IDs when they are built before they are decided
-description: Things that are hard to take back once others use them, such as a database schema, a public API, a storage format or an identifier handed out, should be decided before the code exists. Find them by path, by a configured list and by a declaration on the page, and warn when no decided page owns them.
+title: "OKF decision check: flag schemas, public APIs, stored formats and issued IDs when they are built before they are decided"
+description: "How to make an OKF checker warn when a schema, public API, storage format or issued identifier is built before any page decides it. Find them by path, by a configured list and by a declaration on the page, and warn when no decided page owns them."
 tags: [people, decisions, schema, api, identifiers]
 x-okfbp-nav-title: "Flag hard-to-change things built early"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Flag schemas, public APIs, stored formats and issued IDs when they are built before they are decided
+# OKF decision check: flag schemas, public APIs, stored formats and issued IDs when they are built before they are decided
 
 Some choices can be undone by editing code. Others cannot, because something outside the code already depends on them. Decide the second kind first, and have the checker tell you when code for one exists and no decision does.
 

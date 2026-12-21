@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: "When two tasks changed one coarse document within an hour, 3 in 4 rewrote the same fingerprint"
-description: When several agents work in parallel, a fingerprint stored in frontmatter becomes shared state. On our coarse design documents, when a different task changed the same document within an hour, both changes rewrote the same fingerprint entry in 3 of 4 cases, and replaying them from one base gave a conflict in 84%. Keep recheck fingerprints off coarse documents, and make the checker catch duplicate file numbers.
+title: "OKF parallel agents: when two tasks changed one coarse document within an hour, 3 in 4 rewrote the same fingerprint"
+description: "What goes wrong when several agents work in parallel on one OKF bundle: a fingerprint stored in frontmatter becomes shared state. On our coarse design documents, when a different task changed the same document within an hour, both changes rewrote the same fingerprint entry in 3 of 4 cases, and replaying them from one base gave a conflict in 84%. Keep recheck fingerprints off coarse documents, and make the checker catch duplicate file numbers."
 tags: [agents, concurrency, fingerprints]
 x-okfbp-nav-title: "Parallel agents, one bundle"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# When two tasks changed one coarse document within an hour, 3 in 4 rewrote the same fingerprint
+# OKF parallel agents: when two tasks changed one coarse document within an hour, 3 in 4 rewrote the same fingerprint
 
 Anything a tool writes into frontmatter on every change becomes contested when several writers change the same documents in parallel. Decide which documents carry such state before you run agents in parallel.
 

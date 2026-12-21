@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: Agents did not fill unknowns with guesses, so choose where to record them for the format's sake
-description: We expected LLM agents to guess or drop facts that their sources left open. In 15 writing runs they marked all 90 as unknown, and in 30 reading runs no unknown was answered with a value. Where the record sits mattered to OKF instead. A list outside the bundle is invisible to validators and off limits to conforming readers, and log.md fails validation.
+title: "OKF unknowns: agents did not fill unknowns with guesses, so choose where to record them for the format's sake"
+description: "Where to record unknown facts in an OKF bundle. We expected LLM agents to guess or drop facts their sources left open; in 15 writing runs they marked all 90 as unknown, and in 30 reading runs no unknown was answered with a value. Where the record sits mattered to OKF instead: a list outside the bundle is invisible to validators and off limits to conforming readers, and log.md fails validation."
 tags: [agents, open-questions, links, measurement]
 x-okfbp-nav-title: "Where to record unknowns"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Agents did not fill unknowns with guesses, so choose where to record them for the format's sake
+# OKF unknowns: agents did not fill unknowns with guesses, so choose where to record them for the format's sake
 
 We measured what LLM agents do with facts that their sources leave open, and where a bundle can keep them. The agents did not need a place to be honest. The format does. Write each unknown as a one-line `Limit:` sentence in the concept it affects, and keep any list of open items inside the bundle.
 

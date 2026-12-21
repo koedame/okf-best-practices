@@ -1,13 +1,14 @@
 ---
 type: Concept
-title: What changed at about 3,000 files
-description: At about 3,000 Markdown files across many bundles, the format still held, but three things grew with size - checker run time, index length, and breakage in the tools around the bundle. One bundle per directory and a single walk over all of them kept it manageable.
+title: "OKF at scale: what changed at about 3,000 files"
+description: "What happens to an OKF bundle at about 3,000 Markdown files across many bundles: the format still held, but three things grew with size - checker run time, index length, and breakage in the tools around the bundle. One bundle per directory and a single walk over all of them kept it manageable."
+x-okfbp-nav-title: "What changed at about 3,000 files"
 tags: [scale, performance, index]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# What changed at about 3,000 files
+# OKF at scale: what changed at about 3,000 files
 
 Our bundles together hold about 3,000 Markdown files. The format itself did not strain at that size. What grew with the file count was the time our checker took, the length of our indexes, and the number of tools around the bundle that frontmatter broke.
 

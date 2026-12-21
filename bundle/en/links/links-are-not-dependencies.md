@@ -1,13 +1,14 @@
 ---
 type: Pitfall
-title: Links are not dependencies
-description: When we treated every link between pages as a staleness dependency, the links added about 14 times as many warnings as the baseline and raised recall by 2.6 points. Keep links for reading and declare dependencies separately.
+title: "OKF link dependencies: links are not dependencies"
+description: "Whether OKF links between pages should count as staleness dependencies: when we treated every link as one, the links added about 14 times as many warnings as the baseline and raised recall by 2.6 points. Keep links for reading and declare dependencies separately."
+x-okfbp-nav-title: "Links are not dependencies"
 tags: [links, staleness, measurement]
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Links are not dependencies
+# OKF link dependencies: links are not dependencies
 
 A link tells a reader where to go next. It does not tell a tool that the linking page goes stale when the target changes. When we let links carry staleness, the links added about 14 times as many warnings as we had without them, and caught almost nothing new.
 

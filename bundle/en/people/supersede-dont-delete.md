@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: When a decision is replaced, keep the old record and mark it
-description: Deleting or rewriting an old decision record loses the reasoning that was in force. Keep it, set status to deprecated with superseded_by when the whole record is replaced, and say in one line which parts still stand when only some are.
+title: "OKF decision records: when a decision is replaced, keep the old record and mark it"
+description: "How to replace a decision record in OKF without losing its reasoning. Deleting or rewriting an old record loses the reasoning that was in force. Keep it, set status to deprecated with superseded_by when the whole record is replaced, and say in one line which parts still stand when only some are."
 tags: [decisions, status, lifecycle, people]
 x-okfbp-nav-title: "Supersede, don't delete"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# When a decision is replaced, keep the old record and mark it
+# OKF decision records: when a decision is replaced, keep the old record and mark it
 
 A new decision does not erase the old one. People and agents will still find the old record through links, search and history, and they need to know at once that it no longer holds and where to look instead. We keep every replaced decision record, mark it with the specification's `status` and `superseded_by`, and write one line saying what is still alive.
 

@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: An LLM agent kept written docs rules in 18 of 20 code changes, and in 20 of 20 with a checker in front, a gap below our preset bar
-description: In our test, an LLM agent changing code followed five written docs rules in 18 of 20 runs, and in 20 of 20 when a checker gated the change. Adding a page, it followed the written rule in 49 of 50. The gaps are too small to call. Our advice to add a checker comes from incidents.
+title: "OKF checks vs prose rules: an LLM agent kept written docs rules in 18 of 20 code changes, and in 20 of 20 with a checker in front, a gap below our preset bar"
+description: "Do written docs rules work without an OKF checker? In our test, an LLM agent changing code followed five written docs rules in 18 of 20 runs, and in 20 of 20 when a checker gated the change. Adding a page, it followed the written rule in 49 of 50. The gaps are too small to call. Our advice to add a checker comes from incidents."
 tags: [checks, ci, adoption]
 x-okfbp-nav-title: "A check, not only a prose rule"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# An LLM agent kept written docs rules in 18 of 20 code changes, and in 20 of 20 with a checker in front, a gap below our preset bar
+# OKF checks vs prose rules: an LLM agent kept written docs rules in 18 of 20 code changes, and in 20 of 20 with a checker in front, a gap below our preset bar
 
 Write the rule down. "New pages must have frontmatter" in a contributing guide is read when adding a page is the task. Then also make a checker fail, in the test suite and again at the step that puts changes into the main branch. It catches the edits made while someone was doing something else. Have it print the exact line that fixes the problem.
 

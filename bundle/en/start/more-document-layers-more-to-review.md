@@ -1,14 +1,14 @@
 ---
 type: Concept
-title: Each added document layer adds review work, so pick the number of layers you can review
-description: In one project, going from three to five document layers raised the documents' size relative to the code from 40% to 72% in two recounts, about 1.8 times. A health check flags documents longer than the code. Choose layers by what you can review, and drop layers that only copy the implementation.
+title: "OKF document layers: each added document layer adds review work, so pick the number of layers you can review"
+description: "How many document layers should an OKF bundle have? In one project, going from three to five layers raised the documents' size relative to the code from 40% to 72% in two recounts, about 1.8 times. A health check flags documents longer than the code. Choose layers by what you can review, and drop layers that only copy the implementation."
 tags: [start, layers, review]
 x-okfbp-nav-title: "More document layers, more to review"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Each added document layer adds review work, so pick the number of layers you can review
+# OKF document layers: each added document layer adds review work, so pick the number of layers you can review
 
 Every layer of documents you add (needs, requirements, architecture and so on) is more text that somebody has to read and keep true. The amount of text grows faster than the code does. Decide the number of layers by what your reviewers can carry.
 

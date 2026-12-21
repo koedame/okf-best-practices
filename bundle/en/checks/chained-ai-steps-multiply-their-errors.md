@@ -1,14 +1,14 @@
 ---
 type: Pitfall
-title: Chaining AI steps multiplies their errors, so close the exit with a check that gives the same verdict every run
-description: When an LLM agent ran five steps in a row, all five were right for 59% of 80 items, close to the 52% that the steps' own rates predict. Two AI reviews cut a draft's errors from 26 to 3, but also broke 2 right answers. Put one check at the exit that gives the same verdict on every run, and make it heavier as the possible harm grows.
+title: "OKF LLM agent checks: chaining AI steps multiplies their errors, so close the exit with a check that gives the same verdict every run"
+description: "How to check the output of a chained LLM agent in an OKF workflow: when an agent ran five steps in a row, all five were right for 59% of 80 items, close to the 52% that the steps' own rates predict. Two AI reviews cut a draft's errors from 26 to 3, but also broke 2 right answers. Put one check at the exit that gives the same verdict on every run, and make it heavier as the possible harm grows."
 tags: [checks, agents, ci, reliability]
 x-okfbp-nav-title: "Chained AI steps multiply errors"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# Chaining AI steps multiplies their errors, so close the exit with a check that gives the same verdict every run
+# OKF LLM agent checks: chaining AI steps multiplies their errors, so close the exit with a check that gives the same verdict every run
 
 When one AI step produces work and the next AI step reviews it, the pair is not safer than a single step by default. Each step can be wrong in its own way, and a chain is only right when every link is right. A safer design keeps the AI steps few and puts one check at the exit that answers the same way on every run.
 

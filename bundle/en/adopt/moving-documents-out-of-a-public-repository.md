@@ -1,14 +1,14 @@
 ---
 type: Practice
-title: After moving documents out of a public repository in two stages, 143 of 165 and 641 of 806 source fields still pointed at deleted files, and no check reported them
-description: In two projects that moved documents from a public repository into a private bundle, 143 of 165 and 641 of 806 source fields still named files the public repository had deleted, and the traceability tool's checker reported none of them. The move itself went in two stages, copy as mirrors and switch after the deletion; we did not compare it with a one-stage move.
+title: "OKF source fields: after moving documents out of a public repository in two stages, 143 of 165 and 641 of 806 source fields still pointed at deleted files, and no check reported them"
+description: "What happens to source fields when you move documents from a public repository into a private OKF bundle. In two projects, 143 of 165 and 641 of 806 source fields still named deleted files, and the traceability tool's checker reported none. The move went in two stages, copy as mirrors and switch after the deletion; we did not compare it with a one-stage move."
 tags: [adoption, migration, public-repositories]
 x-okfbp-nav-title: "Moving documents out of a public repo"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# After moving documents out of a public repository in two stages, 143 of 165 and 641 of 806 source fields still pointed at deleted files, and no check reported them
+# OKF source fields: after moving documents out of a public repository in two stages, 143 of 165 and 641 of 806 source fields still pointed at deleted files, and no check reported them
 
 When internal documents must leave a public code repository for a private bundle, do it in two stages. First copy them in as mirrors of the public files. Then switch each copy to being the source of truth, but only after the public file is gone and you have confirmed it did not change in between. The move itself can be done within hours. What remains afterwards is a set of references that still point at the old place, and most checks do not report them.
 

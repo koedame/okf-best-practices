@@ -1,14 +1,14 @@
 ---
 type: Comparison
-title: OKF over plain Markdown buys types, indexes, and checks
-description: An OKF page is a plain Markdown page with a few lines of frontmatter. The difference is that every page has a type, every directory can list its pages, and a checker can enforce both. Of 60 writer mistakes we planted, our checker caught all 60 and a link check on plain Markdown caught 20. If nobody will read the index or run the checker, plain Markdown is enough.
+title: "OKF vs plain Markdown: OKF buys types, indexes and checks"
+description: "What OKF adds over plain Markdown. An OKF page is a plain Markdown page with a few lines of frontmatter; every page has a type, every directory can list its pages, and a checker can enforce both. Of 60 writer mistakes we planted, our checker caught all 60 and a link check on plain Markdown caught 20. If nobody will read the index or run the checker, plain Markdown is enough."
 tags: [markdown, index, checks, comparison]
 x-okfbp-nav-title: "OKF and plain Markdown"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 ---
 
-# OKF over plain Markdown buys types, indexes, and checks
+# OKF vs plain Markdown: OKF buys types, indexes and checks
 
 OKF does not replace Markdown. A concept is a Markdown file with YAML frontmatter that declares a `type` (OKF v0.3 §3.2, §4.1). What you gain over plain Markdown is a type on every page, an index of every directory, and the ability to check both by machine. What you pay is a line in an index for every page and a checker to run.
 
