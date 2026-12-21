@@ -19,6 +19,9 @@ export const LANGUAGES = [
 
 export const DEFAULT_LANGUAGE = 'en';
 
+/** Bing Webmaster Tools site-ownership token (a public verification value). Shown as a meta tag on the top page only. */
+export const BING_SITE_VERIFICATION = '7F459EAEAC1F5EC84C03C35A9760D95A';
+
 /** Where agents connect, and the commands the home page and the README show for it. The agent page and the README must show the same values. */
 export const MCP_URL = `${SITE_URL}/mcp`;
 export const MCP_ADD_COMMAND = `claude mcp add --transport http okf-best-practices ${MCP_URL}`;
