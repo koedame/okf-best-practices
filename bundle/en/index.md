@@ -15,6 +15,10 @@ Koedame, a developer community, publishes it. We adopted OKF so that tools could
 
 The practices give tools the checks that have one right answer, give LLM agents the reading and drafting, and leave decisions and reviews to people, all on the same files. See [In one test bundle, a checker and an LLM agent together found about 19 of 20 planted defects, the checker alone 10 and the agent alone about 18](/start/people-agents-and-tools-share-one-file.md).
 
+## Checklist
+
+- [OKF best practices checklist: 16 practices from one team's measurements](okf-best-practices-checklist.md): A checklist of 16 OKF best practices, from adopting the Open Knowledge Format to keeping a bundle true, each with the number we measured and a link to its page.
+
 ## Start here
 
 - [Start here](/start/index.md): What OKF is, what the specification leaves to you, what a tool can build on it, what it gained and cost one team, answers to the worries that come before adopting, when to skip it, and how to build a first bundle. Read these before the practice pages.
