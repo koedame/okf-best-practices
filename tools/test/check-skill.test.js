@@ -159,6 +159,14 @@ describe('frontmatter of SKILL.md', () => {
     assert.deepEqual(codes(replaceInSkill('license: Apache-2.0', 'license: Apache-2.0\nversion: "1"')), ['skill-unknown-key']);
   });
 
+  test('when disable-model-invocation is true, it reports nothing', () => {
+    assert.deepEqual(codes(replaceInSkill('license: Apache-2.0', 'license: Apache-2.0\ndisable-model-invocation: true')), []);
+  });
+
+  test('when disable-model-invocation is a string, it reports skill-disable-model-invocation', () => {
+    assert.deepEqual(codes(replaceInSkill('license: Apache-2.0', 'license: Apache-2.0\ndisable-model-invocation: "true"')), ['skill-disable-model-invocation']);
+  });
+
   test('when the body is 500 lines or longer, it reports skill-too-long', () => {
     assert.deepEqual(codes(withSkill(SKILL + 'line\n'.repeat(500))), ['skill-too-long']);
   });
