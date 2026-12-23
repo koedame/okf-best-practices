@@ -24,12 +24,12 @@ function listFiles(dir) {
   return out;
 }
 
-/** Every skill with its frontmatter (YAML read as JSON) and its files, SKILL.md first. */
-export function getSkills() {
-  return readdirSync(SKILLS_DIR, { withFileTypes: true })
+/** Every skill an agent can start by itself, with its frontmatter (YAML read as JSON) and its files, SKILL.md first. */
+export function getSkills(skillsDir = SKILLS_DIR) {
+  return readdirSync(skillsDir, { withFileTypes: true })
     .filter((e) => e.isDirectory() && !e.name.startsWith('.'))
     .map(({ name }) => {
-      const dir = join(SKILLS_DIR, name);
+      const dir = join(skillsDir, name);
       const files = listFiles(dir)
         .map((full) => {
           const bytes = readFileSync(full);
@@ -45,5 +45,6 @@ export function getSkills() {
         throw new Error(`skills/${name}/SKILL.md needs frontmatter with name "${name}" and a description`);
       }
       return { name, frontmatter, files };
-    });
+    })
+    .filter(({ frontmatter }) => frontmatter['disable-model-invocation'] !== true);
 }

@@ -12,7 +12,7 @@ const TRANSLATIONS = ['ja', 'zh-hans', 'es', 'ko'];
 // Addresses on the site that are not bundle pages.
 const SITE_FILES = new Set(['llms.txt']);
 const NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const KEYS = new Set(['name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools']);
+const KEYS = new Set(['name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools', 'disable-model-invocation']);
 const MAX_BODY_LINES = 500;
 const MCP_URL = `${SITE}mcp`;
 const AGENT_PLUGINS_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json';
@@ -93,6 +93,9 @@ function checkFrontmatter(report, path, dirName, text) {
     const ok = typeof data.metadata === 'object' && data.metadata !== null && !Array.isArray(data.metadata)
       && Object.values(data.metadata).every((value) => typeof value === 'string');
     if (!ok) report('skill-metadata', path, 'metadata must map keys to strings; quote values such as "0.3"');
+  }
+  if (data['disable-model-invocation'] !== undefined && typeof data['disable-model-invocation'] !== 'boolean') {
+    report('skill-disable-model-invocation', path, 'disable-model-invocation must be true or false, without quotes');
   }
   for (const key of Object.keys(data)) {
     if (!KEYS.has(key)) report('skill-unknown-key', path, `"${key}" is not a SKILL.md frontmatter key; put it under metadata`);

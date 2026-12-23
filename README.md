@@ -53,6 +53,9 @@ The settings-file entries are on the [agent page](https://okf-best-practices.koe
 
 **Skill.** Every route installs the same `skills/okf-best-practices/` directory.
 
+In Claude Code, type `/okf-bp` followed by your request as a short form of `/okf-best-practices`. The plugin installs both
+names.
+
 | Agent | Install |
 |---|---|
 | Claude Code | `/plugin marketplace add koedame/okf-best-practices`, then `/plugin install koedame@okf-best-practices` |
@@ -95,7 +98,7 @@ address with `.md` instead of the trailing slash, and as one `.tar.gz` archive p
 |---|---|
 | `bundle/` | The guide itself, kept as an OKF bundle (Markdown with YAML frontmatter). `bundle/en/` is the source; `ja`, `zh-hans`, `es` and `ko` are translations that mirror its paths. |
 | `site/` | The website: static pages plus a small Worker (`site/worker/`) that answers `/mcp`. The static part is built with [Astro](https://astro.build) and [Basecoat UI](https://basecoatui.com). It reads `bundle/` in place and builds one page per Markdown file in each language, plus the Markdown sources, `llms.txt`, `sitemap.xml`, `robots.txt`, `/.well-known/security.txt` and archives of each language. |
-| `skills/` | The `okf-best-practices` agent skill ([Agent Skills](https://agentskills.io/) format): steps for creating, converting, fixing and checking an OKF bundle, with the v0.3 rules, templates and checks under `references/`. |
+| `skills/` | The `okf-best-practices` agent skill ([Agent Skills](https://agentskills.io/) format): steps for creating, converting, fixing and checking an OKF bundle, with the v0.3 rules, templates and checks under `references/`. `okf-bp` is a short name that loads it. |
 | `.claude-plugin/` | The plugin and marketplace manifests that let Claude Code (and GitHub Copilot CLI) install the skill from this repository. |
 | `plugin.json`, `.agents/plugins/`, `gemini-extension.json` | The manifests that let Codex (and other agents that read the Agent Plugins format) and Gemini CLI install the skill from this repository. They point at the same `skills/` directory. |
 | `i18n/` | The glossary of the words each translation uses (`terms.yaml`) and the [guide for translators](./i18n/README.md). |
