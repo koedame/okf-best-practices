@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { createLowlight, common } from 'lowlight';
 import { DEFAULT_LANGUAGE, LANGUAGES } from '../site.config.mjs';
 import { evidenceLabel, typeLabel, ui } from '../src/i18n.js';
+import { descriptionOf } from '../src/lib/nav.js';
 
 const BUNDLE_DIR = fileURLToPath(new URL('../../bundle/', import.meta.url));
 const lowlight = createLowlight(common);
@@ -166,7 +167,7 @@ export const contentShape = ({ fileURL }) => {
                 const description = [...after];
                 if (description[0]?.type === 'text') {
                   // Past the colon, the description stands on its own line, so it starts like a sentence.
-                  const trimmed = description[0].value.replace(/^\s*[:–—-]\s*/, '').replace(/^\p{Ll}/u, (c) => c.toLocaleUpperCase(lang));
+                  const trimmed = descriptionOf(description[0].value).replace(/^\p{Ll}/u, (c) => c.toLocaleUpperCase(lang));
                   description[0] = text(trimmed);
                 }
                 const meta = [];

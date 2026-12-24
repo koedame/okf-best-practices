@@ -177,15 +177,15 @@ const isOpen = (item: NavItem) => item.url === currentUrl || item.children.some(
           </div>
           {nav.map((group) => (
             <section>
-              {group.heading && <h2>{group.heading}</h2>}
+              {group.heading && <h2 lang={group.headingEnglish ? 'en' : undefined}>{group.heading}</h2>}
               <ul class="space-y-px">
                 {group.items.map((item) => (
                   <li>
-                    <a href={item.url} class="section-link" data-open={item.children.length > 0 && isOpen(item) ? '' : undefined} aria-current={item.url === currentUrl ? 'page' : undefined}>{item.text}</a>
+                    <a href={item.url} class="section-link" data-open={item.children.length > 0 && isOpen(item) ? '' : undefined} aria-current={item.url === currentUrl ? 'page' : undefined}>{item.englishOnly ? <span lang="en">{item.text}</span> : item.text}{item.englishOnly && <span class="hint">{t.englishOnly}</span>}</a>
                     {item.children.length > 0 && isOpen(item) && (
                       <ul>
                         {item.children.map((child) => (
-                          <li><a href={child.url} aria-current={child.url === currentUrl ? 'page' : undefined}>{child.text}</a></li>
+                          <li><a href={child.url} aria-current={child.url === currentUrl ? 'page' : undefined}>{child.englishOnly ? <span lang="en">{child.text}</span> : child.text}{child.englishOnly && <span class="hint">{t.englishOnly}</span>}</a></li>
                         ))}
                       </ul>
                     )}

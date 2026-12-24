@@ -214,6 +214,26 @@ describe('index lines', () => {
   });
 });
 
+describe('an index the site cannot read', () => {
+  test('when an index lists links that no table-of-contents entry can be read from, it reports unreadable-index', () => {
+    const files = translatedBundle();
+    files['ja/index.md'] = ROOT_INDEX.replace('- [Keep keys small](/practices/keep-required-keys-small.md)', '- [Keep keys small](/practices/keep-required-keys-small.md); a description');
+    assert.ok(codes(check(files)).includes('error unreadable-index ja/index.md'));
+  });
+
+  test('when an index separates the link and its description with a full-width colon, it reports nothing', () => {
+    const files = translatedBundle();
+    files['ja/index.md'] = ROOT_INDEX.replace('- [Keep keys small](/practices/keep-required-keys-small.md)', '- [Keep keys small](/practices/keep-required-keys-small.md)：a description');
+    assert.ok(!codes(check(files)).some((c) => c.includes('unreadable-index')));
+  });
+
+  test('when an index has no links at all, it reports nothing', () => {
+    const files = validBundle();
+    files['en/practices/index.md'] = '# Practices\n\nNothing is listed yet.\n';
+    assert.ok(!codes(check(files)).some((c) => c.includes('unreadable-index')));
+  });
+});
+
 describe('links', () => {
   test('when a concept is not linked from any index, it reports orphan', () => {
     const files = validBundle();

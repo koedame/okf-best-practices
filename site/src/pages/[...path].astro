@@ -149,13 +149,14 @@ const jsonLd = isHome
         <h2 id="sections-heading" class="font-display text-2xl font-bold tracking-tight">{t.sections}</h2>
         {nav.map((group) => (
           <div class="section-group">
-            {group.heading && <h3>{group.heading}</h3>}
+            {group.heading && <h3 lang={group.headingEnglish ? 'en' : undefined}>{group.heading}</h3>}
             <ul class="section-list">
               {group.items.map((item) => (
                 <li>
                   <a href={item.url}>
-                    <span class="name">{inline(item.text).map((p) => (p.code ? <code>{p.text}</code> : p.text))}</span>
-                    {item.description && <span class="description">{inline(sentence(item.description)).map((p) => (p.code ? <code>{p.text}</code> : p.text))}</span>}
+                    <span class="name" lang={item.englishOnly ? 'en' : undefined}>{inline(item.text).map((p) => (p.code ? <code>{p.text}</code> : p.text))}</span>
+                    {item.englishOnly && <span class="hint">{t.englishOnly}</span>}
+                    {item.description && <span class="description" lang={item.englishOnly ? 'en' : undefined}>{inline(sentence(item.description)).map((p) => (p.code ? <code>{p.text}</code> : p.text))}</span>}
                     {item.children.length > 0 && <span class="count">{pageCount(page.lang, item.children.length)}</span>}
                   </a>
                 </li>
@@ -222,13 +223,13 @@ const jsonLd = isHome
             {context.previous && (
               <a href={context.previous.url} rel="prev">
                 <span class="label">{t.previous}</span>
-                <span class="title">{context.previous.text}</span>
+                <span class="title">{context.previous.englishOnly ? <span lang="en">{context.previous.text}</span> : context.previous.text}{context.previous.englishOnly && <span class="hint">{t.englishOnly}</span>}</span>
               </a>
             )}
             {context.next && (
               <a href={context.next.url} rel="next">
                 <span class="label">{t.next}</span>
-                <span class="title">{context.next.text}</span>
+                <span class="title">{context.next.englishOnly ? <span lang="en">{context.next.text}</span> : context.next.text}{context.next.englishOnly && <span class="hint">{t.englishOnly}</span>}</span>
               </a>
             )}
           </nav>

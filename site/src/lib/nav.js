@@ -1,3 +1,9 @@
+const SEPARATOR = '[:\\uFF1A\\u2013\\u2014-]';
+export const LINK_ITEM = /^\s*[-*+]\s+\[([^\]]+)\]\(([^)\s]+)\)/;
+const ENTRY = new RegExp(`${LINK_ITEM.source}(?:\\s*${SEPARATOR}\\s*(.+?))?\\s*$`);
+
+export const descriptionOf = (text) => text.replace(new RegExp(`^\\s*${SEPARATOR}\\s*`), '');
+
 /**
  * Reads the table of contents out of an index.md body: `##` headings become groups, list items that
  * contain a link become entries. Text after the link, past a separating colon or dash, is the entry's description.
@@ -17,7 +23,7 @@ export function parseIndex(markdown) {
       groups.push(current);
       continue;
     }
-    const item = /^\s*[-*+]\s+\[([^\]]+)\]\(([^)\s]+)\)(?:\s*[:\u2013\u2014-]\s*(.+?))?\s*$/.exec(line);
+    const item = ENTRY.exec(line);
     if (item) {
       if (!current) {
         current = { heading: null, items: [] };
