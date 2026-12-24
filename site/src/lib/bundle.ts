@@ -5,7 +5,8 @@ import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { DEFAULT_LANGUAGE, LANGUAGES } from '../../site.config.mjs';
 import { firstHeading, parseIndex } from './nav.js';
-import { absoluteUrl, bundleLinkToUrl, markdownUrl, pageUrl } from './urls.js';
+import { mergeNav } from './merge-nav.js';
+import { absoluteUrl, bundleLinkToPath, bundleLinkToUrl, markdownUrl, pageUrl } from './urls.js';
 import { ui } from '../i18n.js';
 import { isPublishable } from './publishable.js';
 
@@ -13,8 +14,8 @@ import { isPublishable } from './publishable.js';
 const BUNDLE_DIR = resolve(process.cwd(), '../bundle');
 
 /** `text` is the short name for lists of pages (`x-okfbp-nav-title`, else the link text); `title` is the link text as written in the index. */
-export interface NavItem { text: string; title: string; url: string; description?: string; children: NavItem[] }
-export interface NavGroup { heading: string | null; items: NavItem[] }
+export interface NavItem { text: string; title: string; url: string; path: string | null; description?: string; children: NavItem[]; englishOnly?: boolean }
+export interface NavGroup { heading: string | null; items: NavItem[]; headingEnglish?: boolean }
 
 export interface Page {
   lang: string;
@@ -166,26 +167,29 @@ export async function getSourcePages(): Promise<Array<{ lang: string; path: stri
 /** Table of contents of a language, read from its root index.md (and the index.md files that one links to). */
 export async function getNav(lang: string): Promise<NavGroup[]> {
   const { entries } = await model();
-  const find = (path: string) => entries.get(`${lang}/${path}`) ?? entries.get(`${DEFAULT_LANGUAGE}/${path}`);
-  const toItems = (indexPath: string, items: Array<{ text: string; target: string }>, depth: number): NavItem[] =>
-    items.map(({ text, target, description }) => {
-      const url = bundleLinkToUrl(target, lang, `${indexPath}`) ?? target;
-      let children: NavItem[] = [];
-      const childPath = target.endsWith('/index.md') ? target.replace(/^\//, '').replace(/\.md$/, '') : null;
-      const child = childPath && depth < 2 ? find(childPath) : null;
-      if (child) children = parseIndex(child.body ?? '').flatMap((g) => toItems(childPath!, g.items, depth + 1));
-      return { text: navTitleOf(target, indexPath) ?? text, title: text, url, description, children };
-    });
-  // The short name a page gives itself; the entry is the translation if there is one, otherwise the English original.
-  const navTitleOf = (target: string, indexPath: string): string | undefined => {
-    if (!/^[^:#?]*\.md$/.test(target)) return undefined;
-    const base = target.startsWith('/') ? '/' : `/${indexPath.replace(/[^/]*$/, '')}`;
-    const entry = find(new URL(target, `http://bundle.invalid${base}`).pathname.slice(1).replace(/\.md$/, ''));
-    const name = entry?.data['x-okfbp-nav-title'];
-    return typeof name === 'string' && name.trim() !== '' ? name.trim() : undefined;
+  const own = (path: string) => entries.get(`${lang}/${path}`) ?? entries.get(`${DEFAULT_LANGUAGE}/${path}`);
+  const english = (path: string) => entries.get(`${DEFAULT_LANGUAGE}/${path}`);
+  const from = (indexOf: (path: string) => any): NavGroup[] => {
+    const toItems = (indexPath: string, items: Array<{ text: string; target: string; description?: string }>, depth: number): NavItem[] =>
+      items.map(({ text, target, description }) => {
+        const url = bundleLinkToUrl(target, lang, `${indexPath}`) ?? target;
+        let children: NavItem[] = [];
+        const childPath = target.endsWith('/index.md') ? target.replace(/^\//, '').replace(/\.md$/, '') : null;
+        const child = childPath && depth < 2 ? indexOf(childPath) : null;
+        if (child) children = parseIndex(child.body ?? '').flatMap((g) => toItems(childPath!, g.items, depth + 1));
+        return { text: navTitleOf(target, indexPath) ?? text, title: text, url, path: bundleLinkToPath(target, indexPath), description, children };
+      });
+    const navTitleOf = (target: string, indexPath: string): string | undefined => {
+      const path = bundleLinkToPath(target, indexPath);
+      const name = path === null ? undefined : own(path)?.data['x-okfbp-nav-title'];
+      return typeof name === 'string' && name.trim() !== '' ? name.trim() : undefined;
+    };
+    return parseIndex(indexOf('index')?.body ?? '').map((g) => ({ heading: g.heading, items: toItems('index.md', g.items, 0) }));
   };
-  const root = find('index');
-  return parseIndex(root?.body ?? '').map((g) => ({ heading: g.heading, items: toItems('index.md', g.items, 0) }));
+
+  const groups = from(own);
+  if (lang === DEFAULT_LANGUAGE) return groups;
+  return mergeNav(groups, from(english), (path) => path === null || entries.has(`${lang}/${path}`));
 }
 
 export interface PageContext {

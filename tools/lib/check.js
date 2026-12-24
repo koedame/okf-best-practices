@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { parseFrontmatter } from './frontmatter.js';
+import { unreadableIndex } from '../../site/src/lib/unreadable-index.js';
 import { extractLinks, resolveLink } from './links.js';
 import { TYPES } from './diataxis.js';
 import { longSentences, MAX_SENTENCE_WORDS } from './sentences.js';
@@ -163,6 +164,7 @@ function checkBundleFiles(lang, bundle, add, source) {
 
   checkLinks(lang, bundle, conceptPaths, add, source);
   checkIndexLines(lang, bundle, conceptPaths, add);
+  checkIndexesAreReadable(lang, bundle, add);
 }
 
 const INDEX_LINE = /^\s*[*-]\s+\[(.+?)\]\(([^)\s]+)\)\s+-\s+(.*?)\s*$/;
@@ -190,6 +192,14 @@ function checkIndexLines(lang, bundle, conceptPaths, add) {
       add('warning', 'index-line-drift', `${lang}/${rel}`,
         `Line ${i + 1}: the text after the link differs from the description of ${resolved}. Write the line as: * [${label}](${target}) - ${squash(description)}`);
     });
+  }
+}
+
+function checkIndexesAreReadable(lang, bundle, add) {
+  for (const [rel, { buffer }] of bundle.files) {
+    if (posix.basename(rel) !== 'index.md' || !unreadableIndex(buffer.toString('utf8'))) continue;
+    add('error', 'unreadable-index', `${lang}/${rel}`,
+      'The site reads no entry from this index.md, so it shows no table of contents. Write each item as "- [Title](/path.md): description" (a half-width or full-width colon, or a dash, between the link and the description).');
   }
 }
 

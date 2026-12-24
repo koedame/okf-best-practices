@@ -36,9 +36,10 @@ const languageOf = (url) => LANGUAGE_PREFIX.exec(url)?.[1] ?? 'en';
 const unescape = (value) => value.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
 /** The page names a page shows in its sidebar, its breadcrumb and its previous and next links. */
-function pageNames(html) {
+function pageNames(source) {
+  const html = source.replace(/<span lang="en">[^<]*<\/span>|<span class="hint">[^<]*<\/span>/g, '');
   const inside = (open, close) => html.slice(html.indexOf(open) + open.length).split(close)[0];
-  const texts = (part, pattern) => [...part.matchAll(pattern)].map((m) => unescape(m[1].trim()));
+  const texts = (part, pattern) => [...part.matchAll(pattern)].map((m) => unescape(m[1].trim())).filter((text) => text !== '');
   const hasPart = (open) => html.includes(open);
   const sidebar = hasPart('id="site-nav"') ? inside('id="site-nav"', '</nav>') : '';
   const breadcrumb = hasPart('class="breadcrumb') ? inside('class="breadcrumb', '</nav>') : '';
@@ -115,4 +116,28 @@ export function representativePages() {
     }
   }
   return chosen.sort();
+}
+
+const LANGUAGE_PREFIXES = ['', '/ja', '/zh-hans', '/es', '/ko'];
+export const LANGUAGE_ROOTS = LANGUAGE_PREFIXES.map((prefix) => `${prefix}/`);
+
+const insidePart = (html, open, close) => (html.includes(open) ? html.slice(html.indexOf(open) + open.length).split(close)[0] : '');
+
+/** The way a page gets the reader from one page to the next, read from its built HTML: the sidebar, the buttons and lists on the home page, the previous and next links. */
+export function navigationOf(url) {
+  const html = htmlOf(url);
+  const sidebar = insidePart(html, 'id="site-nav"', '</nav>');
+  const pager = insidePart(html, 'class="pager"', '</nav>');
+  const sections = insidePart(html, 'id="sections-heading"', '</section>');
+  const hrefs = (part) => [...part.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map((m) => unescape(m[1]));
+  return {
+    startButton: /<a class="btn" data-size="lg" href="[^"]+"/.test(html),
+    sectionGroups: (sections.match(/class="section-group"/g) ?? []).length,
+    sectionLinks: hrefs(sections),
+    sidebarLinks: hrefs(sidebar).filter((href) => href.startsWith('/')),
+    sidebarEnglishOnly: [...sidebar.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].filter((m) => m[2].includes('class="hint"')).map((m) => unescape(/href="([^"]+)"/.exec(m[1])[1])),
+    hasBreadcrumb: html.includes('class="breadcrumb'),
+    pagerLinks: hrefs(pager),
+    hasContentsButton: html.includes('popovertarget="site-nav"'),
+  };
 }

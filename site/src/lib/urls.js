@@ -18,13 +18,17 @@ export function markdownUrl(lang, path) {
 
 export const absoluteUrl = (url) => new URL(url, SITE_URL).href;
 
-/** Turns a link written in a bundle file into a site URL; returns null when the link is not a link into the bundle. */
-export function bundleLinkToUrl(target, fromLang, fromPath) {
+export function bundleLinkToPath(target, fromPath) {
   if (/^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith('//') || target.startsWith('#')) return null;
-  const match = /^([^?#]*)([?#].*)?$/.exec(target);
-  const [, rawPath, suffix = ''] = match;
+  const [, rawPath] = /^([^?#]*)/.exec(target);
   if (!rawPath.endsWith('.md')) return null;
   const base = rawPath.startsWith('/') ? '/' : `/${fromPath.replace(/[^/]*$/, '')}`;
-  const resolved = new URL(rawPath, `http://bundle.invalid${base}`).pathname.slice(1);
-  return pageUrl(fromLang, resolved.replace(/\.md$/, '')) + suffix;
+  return new URL(rawPath, `http://bundle.invalid${base}`).pathname.slice(1).replace(/\.md$/, '');
+}
+
+/** Turns a link written in a bundle file into a site URL; returns null when the link is not a link into the bundle. */
+export function bundleLinkToUrl(target, fromLang, fromPath) {
+  const path = bundleLinkToPath(target, fromPath);
+  if (path === null) return null;
+  return pageUrl(fromLang, path) + (/^[^?#]*([?#].*)$/.exec(target)?.[1] ?? '');
 }

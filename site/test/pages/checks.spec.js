@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
-import { builtPages, pageFacts, representativePages } from './pages.js';
+import { LANGUAGE_ROOTS, builtPages, navigationOf, pageFacts, representativePages } from './pages.js';
 import { PURPOSES, PURPOSE_OF_TYPE } from '../../../tools/lib/diataxis.js';
 
 const PAGES = builtPages();
@@ -193,6 +193,50 @@ test.describe('the by-purpose lists', () => {
       for (const purpose of PURPOSES) expect(home.links).toContain(`${lang === 'en' ? '' : `/${lang}`}/by-purpose/${purpose}/`);
     }
   });
+});
+
+test.describe('getting from page to page in every language', () => {
+  const inLanguage = (root, url) => `${root.replace(/\/$/, '')}${url}`;
+  const ARTICLE = '/start/what-is-okf/';
+  const UNTRANSLATED = '/okf-best-practices-checklist/';
+
+  for (const root of LANGUAGE_ROOTS) {
+    test(`when the home page ${root} is opened, it has the button to start reading and the list of sections`, () => {
+      const home = navigationOf(root);
+      expect(home.startButton).toBe(true);
+      expect(home.sectionGroups).toBe(navigationOf('/').sectionGroups);
+      expect(home.sectionLinks.length).toBe(navigationOf('/').sectionLinks.length);
+    });
+
+    test(`when an article ${root} is opened, it has the contents, the breadcrumb and the previous and next links`, () => {
+      const article = navigationOf(inLanguage(root, ARTICLE));
+      expect(article.hasContentsButton).toBe(true);
+      expect(article.sidebarLinks.length).toBeGreaterThan(10);
+      expect(article.hasBreadcrumb).toBe(true);
+      expect(article.pagerLinks.length).toBeGreaterThan(0);
+    });
+
+    test(`when the contents ${root} are read on any page, every page the English contents list on it is in them`, () => {
+      const englishPages = PAGES.filter((url) => !/^\/(ja|zh-hans|es|ko)\//.test(url) && navigationOf(url).sidebarLinks.length > 0);
+      expect(englishPages.length).toBeGreaterThan(100);
+      const missing = [];
+      for (const url of englishPages) {
+        const own = navigationOf(inLanguage(root, url)).sidebarLinks;
+        for (const href of navigationOf(url).sidebarLinks) {
+          if (!own.includes(inLanguage(root, href))) missing.push(`${inLanguage(root, url)} lacks ${inLanguage(root, href)}`);
+        }
+      }
+      expect(missing).toEqual([]);
+    });
+
+    test(`when a page that ${root} does not translate is opened, the contents list it as English only and it has a next link`, () => {
+      const page = navigationOf(inLanguage(root, UNTRANSLATED));
+      expect(page.sidebarLinks).toContain(inLanguage(root, UNTRANSLATED));
+      expect(page.pagerLinks.length).toBeGreaterThan(0);
+      const translated = !pageFacts(inLanguage(root, UNTRANSLATED)).untranslated;
+      expect(page.sidebarEnglishOnly.includes(inLanguage(root, UNTRANSLATED))).toBe(!translated);
+    });
+  }
 });
 
 test.describe('the whole site', () => {

@@ -135,6 +135,9 @@
   .lang-menu .lang-list a { @apply flex items-baseline justify-between gap-4 rounded-md px-3 py-2 hover:bg-accent; }
   .lang-menu .lang-list a[aria-current] { @apply bg-accent font-semibold; }
   .lang-menu .lang-list .hint { @apply text-xs font-normal text-muted-foreground; }
+  .site-nav .hint { @apply block text-xs font-normal text-muted-foreground; }
+  .pager .hint { @apply ml-1.5 whitespace-nowrap text-xs font-normal text-muted-foreground; }
+  .section-list .hint { @apply text-xs font-medium text-muted-foreground; }
 
   [data-search-open][hidden] { display: none; }
   .search-dialog {
