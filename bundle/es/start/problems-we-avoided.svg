@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 488" role="img" aria-labelledby="t d">
+<title id="t">Resultado de la opción evitada (medido en copias y pruebas)</title>
+<desc id="d">En repeticiones, copias y ensayos, cada opción evitada salió peor que la elegida.</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+.g{font-weight:600}
+</style>
+<rect width="720" height="488" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="34">Resultado de la opción evitada (medido en copias y pruebas)</text>
+<line x1="24" y1="56" x2="696" y2="56" stroke="#cbd5e1" stroke-width="1"/>
+<text class="g" x="24" y="80">Candidatas que siguen en la lista el día de la migración</text>
+<line x1="250" y1="90" x2="250" y2="146" stroke="#475569" stroke-width="1"/>
+<text x="24" y="109">Fechar por último commit</text>
+<rect x="250" y="94" width="248" height="20" rx="3" fill="#dc2626"/>
+<text class="v" x="508" y="109">≈110</text>
+<text x="24" y="137">Fechar por el cuerpo</text>
+<rect x="250" y="122" width="360" height="20" rx="3" fill="#2563eb"/>
+<text class="v" x="620" y="137">≈160</text>
+<line x1="24" y1="156" x2="696" y2="156" stroke="#cbd5e1" stroke-width="1"/>
+<text class="g" x="24" y="180">Referencias rotas al reordenar unos 220 registros</text>
+<line x1="250" y1="190" x2="250" y2="246" stroke="#475569" stroke-width="1"/>
+<text x="24" y="209">Quitar el prefijo</text>
+<rect x="250" y="194" width="360" height="20" rx="3" fill="#dc2626"/>
+<text class="v" x="620" y="209">≈390</text>
+<text x="24" y="237">Mantener los nombres</text>
+<text class="v" x="260" y="237">0</text>
+<line x1="24" y1="256" x2="696" y2="256" stroke="#cbd5e1" stroke-width="1"/>
+<text class="g" x="24" y="280">Texto que el agente carga en cada llamada (rama de ensayo)</text>
+<line x1="250" y1="290" x2="250" y2="346" stroke="#475569" stroke-width="1"/>
+<text x="24" y="309">Reglas con forma OKF</text>
+<rect x="250" y="294" width="360" height="20" rx="3" fill="#dc2626"/>
+<text class="v" x="620" y="309">≈90 KB</text>
+<text x="24" y="337">Reglas fuera</text>
+<rect x="250" y="322" width="260" height="20" rx="3" fill="#2563eb"/>
+<text class="v" x="520" y="337">≈65 KB</text>
+<line x1="24" y1="356" x2="696" y2="356" stroke="#cbd5e1" stroke-width="1"/>
+<text class="g" x="24" y="380">Fusiones de prueba que pasaron en silencio (de 20)</text>
+<line x1="250" y1="390" x2="250" y2="446" stroke="#475569" stroke-width="1"/>
+<text x="24" y="409">Sin el seal</text>
+<rect x="250" y="394" width="360" height="20" rx="3" fill="#dc2626"/>
+<text class="v" x="620" y="409">20</text>
+<text x="24" y="437">Con el seal</text>
+<text class="v" x="260" y="437">0</text>
+<text class="s" x="24" y="472">Rojo: la opción evitada. Azul: la elegida. Cada panel tiene su propia escala.</text>
+</svg>
