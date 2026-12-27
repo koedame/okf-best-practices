@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 488" role="img" aria-labelledby="t d">
+<title id="t">피한 방식의 결과(사본과 테스트에서 측정)</title>
+<desc id="d">재생, 사본, 시험에서 우리가 피한 방식은 모두 택한 방식보다 결과가 나빴습니다.</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+.g{font-weight:600}
+</style>
+<rect width="720" height="488" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="34">피한 방식의 결과(사본과 테스트에서 측정)</text>
+<line x1="24" y1="56" x2="696" y2="56" stroke="#cbd5e1" stroke-width="1"/>
+<text class="g" x="24" y="80">마이그레이션 당일 검토 후보에 남은 페이지 수</text>
+<line x1="250" y1="90" x2="250" y2="146" stroke="#475569" stroke-width="1"/>
+<text x="24" y="109">마지막 커밋 기준 날짜</text>
+<rect x="250" y="94" width="248" height="20" rx="3" fill="#dc2626"/>
+<text class="v" x="508" y="109">≈110</text>
+<text x="24" y="137">본문 변경 기준 날짜</text>
+<rect x="250" y="122" width="360" height="20" rx="3" fill="#2563eb"/>
+<text class="v" x="620" y="137">≈160</text>
+<line x1="24" y1="156" x2="696" y2="156" stroke="#cbd5e1" stroke-width="1"/>
+<text class="g" x="24" y="180">결정 기록 약 220개를 정리하면 끊어지는 참조</text>
+<line x1="250" y1="190" x2="250" y2="246" stroke="#475569" stroke-width="1"/>
+<text x="24" y="209">번호 접두사 제거</text>
+<rect x="250" y="194" width="360" height="20" rx="3" fill="#dc2626"/>
+<text class="v" x="620" y="209">≈390</text>
+<text x="24" y="237">이름 유지</text>
+<text class="v" x="260" y="237">0</text>
+<line x1="24" y1="256" x2="696" y2="256" stroke="#cbd5e1" stroke-width="1"/>
+<text class="g" x="24" y="280">에이전트가 호출마다 로드하는 텍스트(시험 브랜치)</text>
+<line x1="250" y1="290" x2="250" y2="346" stroke="#475569" stroke-width="1"/>
+<text x="24" y="309">규칙 파일도 OKF 형태</text>
+<rect x="250" y="294" width="360" height="20" rx="3" fill="#dc2626"/>
+<text class="v" x="620" y="309">≈90 KB</text>
+<text x="24" y="337">규칙 파일은 제외</text>
+<rect x="250" y="322" width="260" height="20" rx="3" fill="#2563eb"/>
+<text class="v" x="520" y="337">≈65 KB</text>
+<line x1="24" y1="356" x2="696" y2="356" stroke="#cbd5e1" stroke-width="1"/>
+<text class="g" x="24" y="380">아무 말 없이 통과한 테스트 병합(20번 중)</text>
+<line x1="250" y1="390" x2="250" y2="446" stroke="#475569" stroke-width="1"/>
+<text x="24" y="409">seal 없음</text>
+<rect x="250" y="394" width="360" height="20" rx="3" fill="#dc2626"/>
+<text class="v" x="620" y="409">20</text>
+<text x="24" y="437">seal 있음</text>
+<text class="v" x="260" y="437">0</text>
+<text class="s" x="24" y="472">빨강: 피한 방식. 파랑: 택한 방식. 패널마다 축척이 다릅니다.</text>
+</svg>

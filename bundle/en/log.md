@@ -1,5 +1,6 @@
 # Log
 
+- 2026-12-28: Added a page on four problems we saw coming and avoided, with a chart of what each avoided way did in a replay, a copy, a trial or test merges.
 - 2026-12-21: Added a checklist page, "OKF best practices checklist", that lists 16 practices in one place with the number measured for each and a link to its page. The home page and `llms.txt` list it first.
 - 2026-12-21: Rewrote the title and description of all 163 English pages so that each title starts with an OKF topic name (for example `OKF migration paths: keep file names and locations when you migrate`) and each description starts with what the page lets you find out. The claims, numbers, file names and URLs did not change. The translations were not touched, so they show the notice that the English version is newer.
 - 2026-12-14: Re-measured six Checks pages, which now state measured counts in their titles. Two are null results: a checker barely beat a written rule (20 of 20 against 18 of 20), and dated misses did not help a checklist in 30 runs. The others report name-matched test results, flaky tests in about 5,000 CI runs, a new rule scoped to new records, and a made-up-bundle test of the deliverables check.

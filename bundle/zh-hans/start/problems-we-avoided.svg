@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 488" role="img" aria-labelledby="t d">
+<title id="t">所避开做法的结果（在副本和测试上实测）</title>
+<desc id="d">在回放、副本和试验中，我们避开的做法都比实际采用的做法更差。</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;font-size:14px;fill:#0f172a}
+.h{font-size:16px;font-weight:600}
+.s{fill:#475569}
+.v{font-weight:600}
+.g{font-weight:600}
+</style>
+<rect width="720" height="488" rx="12" fill="#f8fafc"/>
+<text class="h" x="24" y="34">所避开做法的结果（在副本和测试上实测）</text>
+<line x1="24" y1="56" x2="696" y2="56" stroke="#cbd5e1" stroke-width="1"/>
+<text class="g" x="24" y="80">迁移当天仍在评审候选中的页面数</text>
+<line x1="250" y1="90" x2="250" y2="146" stroke="#475569" stroke-width="1"/>
+<text x="24" y="109">按最后一次提交计日期</text>
+<rect x="250" y="94" width="248" height="20" rx="3" fill="#dc2626"/>
+<text class="v" x="508" y="109">≈110</text>
+<text x="24" y="137">按正文变更计日期</text>
+<rect x="250" y="122" width="360" height="20" rx="3" fill="#2563eb"/>
+<text class="v" x="620" y="137">≈160</text>
+<line x1="24" y1="156" x2="696" y2="156" stroke="#cbd5e1" stroke-width="1"/>
+<text class="g" x="24" y="180">整理约 220 份决策记录会弄断的引用</text>
+<line x1="250" y1="190" x2="250" y2="246" stroke="#475569" stroke-width="1"/>
+<text x="24" y="209">去掉编号前缀</text>
+<rect x="250" y="194" width="360" height="20" rx="3" fill="#dc2626"/>
+<text class="v" x="620" y="209">≈390</text>
+<text x="24" y="237">保留文件名</text>
+<text class="v" x="260" y="237">0</text>
+<line x1="24" y1="256" x2="696" y2="256" stroke="#cbd5e1" stroke-width="1"/>
+<text class="g" x="24" y="280">智能体每次调用都加载的文本（试验分支）</text>
+<line x1="250" y1="290" x2="250" y2="346" stroke="#475569" stroke-width="1"/>
+<text x="24" y="309">规则文件改为 OKF 形态</text>
+<rect x="250" y="294" width="360" height="20" rx="3" fill="#dc2626"/>
+<text class="v" x="620" y="309">≈90 KB</text>
+<text x="24" y="337">规则文件不纳入</text>
+<rect x="250" y="322" width="260" height="20" rx="3" fill="#2563eb"/>
+<text class="v" x="520" y="337">≈65 KB</text>
+<line x1="24" y1="356" x2="696" y2="356" stroke="#cbd5e1" stroke-width="1"/>
+<text class="g" x="24" y="380">悄无声息通过的测试合并（20 次中）</text>
+<line x1="250" y1="390" x2="250" y2="446" stroke="#475569" stroke-width="1"/>
+<text x="24" y="409">没有 seal</text>
+<rect x="250" y="394" width="360" height="20" rx="3" fill="#dc2626"/>
+<text class="v" x="620" y="409">20</text>
+<text x="24" y="437">有 seal</text>
+<text class="v" x="260" y="437">0</text>
+<text class="s" x="24" y="472">红色：避开的做法。蓝色：采用的做法。各面板的比例尺不同。</text>
+</svg>
