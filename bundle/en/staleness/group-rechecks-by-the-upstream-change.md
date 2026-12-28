@@ -35,7 +35,7 @@ A reader reported this in our [Discussions](https://github.com/koedame/okf-best-
 The group key is `a44f40e`, and `git show a44f40e -- wiki/index.md` changes only external links:
 
 | Note last checked at | Count in the note | Count at `a44f40e` |
-| --- | ---: | ---: |
+| --- | --- | --- |
 | `f57a092` | 36 | 50 |
 | `0944160` | 43 | 50 |
 | `25387bf` | 50 | 50 |
@@ -60,8 +60,10 @@ $ trace recheck list
          read:    git show 3f9c2a1
          confirm: trace recheck confirm 3f9c2a1
 b7e0d44  score 2  change +88 -61 lines, 20 edited in the same change not counted
-         read:    git diff 81d2f5c b7e0d44 -- requirements/export-format.md  # design/order-export
-                  git diff c40a9e7 b7e0d44 -- requirements/export-format.md  # tests/order-export-nightly
+         read:    git diff 81d2f5c b7e0d44 -- requirements/export-format.md
+                    for design/order-export
+                  git diff c40a9e7 b7e0d44 -- requirements/export-format.md
+                    for tests/order-export-nightly
          confirm: trace recheck confirm b7e0d44 --only design/order-export tests/order-export-nightly
 ```
 

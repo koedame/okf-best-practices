@@ -7,7 +7,7 @@ x-okfbp-nav-title: "업스트림 변경별 재확인"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/group-rechecks-by-the-upstream-change.md
-x-okfbp-source-sha256: "65712778e8d1cd7678f388286d268a2cac92d2c51d3273868195ec66fcb2d22a"
+x-okfbp-source-sha256: "c41b426135ccc8ee4bb905c4d0e6301fabad6da77e67936bd9fc2fe21936e24c"
 ---
 
 # OKF 재확인 요청: 그 요청을 일으킨 업스트림 변경별로 묶으세요
@@ -37,7 +37,7 @@ x-okfbp-source-sha256: "65712778e8d1cd7678f388286d268a2cac92d2c51d3273868195ec66
 그룹의 키는 `a44f40e`이고, `git show a44f40e -- wiki/index.md`에는 외부 링크의 변경만 나옵니다.
 
 | 노트를 마지막으로 확인한 시점 | 노트에 적힌 수 | `a44f40e` 시점의 수 |
-| --- | ---: | ---: |
+| --- | --- | --- |
 | `f57a092` | 36 | 50 |
 | `0944160` | 43 | 50 |
 | `25387bf` | 50 | 50 |
@@ -62,8 +62,10 @@ $ trace recheck list
          read:    git show 3f9c2a1
          confirm: trace recheck confirm 3f9c2a1
 b7e0d44  score 2  change +88 -61 lines, 20 edited in the same change not counted
-         read:    git diff 81d2f5c b7e0d44 -- requirements/export-format.md  # design/order-export
-                  git diff c40a9e7 b7e0d44 -- requirements/export-format.md  # tests/order-export-nightly
+         read:    git diff 81d2f5c b7e0d44 -- requirements/export-format.md
+                    for design/order-export
+                  git diff c40a9e7 b7e0d44 -- requirements/export-format.md
+                    for tests/order-export-nightly
          confirm: trace recheck confirm b7e0d44 --only design/order-export tests/order-export-nightly
 ```
 

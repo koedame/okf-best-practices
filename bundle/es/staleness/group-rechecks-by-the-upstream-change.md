@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Agrupar revisiones por cambio ascendente"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/group-rechecks-by-the-upstream-change.md
-x-okfbp-source-sha256: "65712778e8d1cd7678f388286d268a2cac92d2c51d3273868195ec66fcb2d22a"
+x-okfbp-source-sha256: "c41b426135ccc8ee4bb905c4d0e6301fabad6da77e67936bd9fc2fe21936e24c"
 ---
 
 # Solicitudes de nueva revisión en OKF: agruparlas por el cambio ascendente que las provocó
@@ -37,7 +37,7 @@ Alguien que lee la guía lo señaló en nuestras [Discussions](https://github.co
 La clave del grupo es `a44f40e`, y `git show a44f40e -- wiki/index.md` solo muestra cambios en enlaces externos:
 
 | Última revisión de la nota en | Cifra en la nota | Cifra en `a44f40e` |
-| --- | ---: | ---: |
+| --- | --- | --- |
 | `f57a092` | 36 | 50 |
 | `0944160` | 43 | 50 |
 | `25387bf` | 50 | 50 |
@@ -62,8 +62,10 @@ $ trace recheck list
          read:    git show 3f9c2a1
          confirm: trace recheck confirm 3f9c2a1
 b7e0d44  score 2  change +88 -61 lines, 20 edited in the same change not counted
-         read:    git diff 81d2f5c b7e0d44 -- requirements/export-format.md  # design/order-export
-                  git diff c40a9e7 b7e0d44 -- requirements/export-format.md  # tests/order-export-nightly
+         read:    git diff 81d2f5c b7e0d44 -- requirements/export-format.md
+                    for design/order-export
+                  git diff c40a9e7 b7e0d44 -- requirements/export-format.md
+                    for tests/order-export-nightly
          confirm: trace recheck confirm b7e0d44 --only design/order-export tests/order-export-nightly
 ```
 
