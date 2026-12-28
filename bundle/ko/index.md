@@ -4,7 +4,7 @@ title: OKF Best Practices
 description: "실제로 도입해 보고 정리한 Open Knowledge Format(OKF) 모범 사례입니다. 무엇이 효과가 있었고 무엇이 실패했는지, 비용은 얼마나 들었는지, 그 근거는 무엇인지를 다룹니다."
 license: CC-BY-4.0
 x-okfbp-translation-of: /index.md
-x-okfbp-source-sha256: "9dc9b72ee22fac69e10e35c5be7431ce9d6d841a48241006212137b05bbcdd54"
+x-okfbp-source-sha256: "30abb28ecb5c8ffac3c63f13426ad65ac59eb3e2b1ab4b54299ffad21db6414f"
 ---
 # OKF 모범 사례
 
@@ -15,6 +15,10 @@ x-okfbp-source-sha256: "9dc9b72ee22fac69e10e35c5be7431ce9d6d841a48241006212137b0
 발행 주체는 개발 커뮤니티 Koedame입니다. 우리는 도구로 문서를 추적하고 검색할 수 있도록 OKF를 도입했고, 다른 팀이 OKF를 쓰면서 얻은 지식이 우리에게도 돌아오기를 기대하며 배운 것을 공개합니다.
 
 이 가이드의 실천 방법에서는 정답이 하나뿐인 검사는 도구가, 읽기와 초안 작성은 LLM 에이전트가, 결정과 검토는 사람이 맡고, 셋 모두 같은 파일을 다룹니다. [시험용 번들 하나에서 검사 도구와 LLM 에이전트는 함께 심어 둔 결함 20개 중 약 19개를 찾았고, 검사 도구만으로는 10개, 에이전트만으로는 약 18개를 찾았습니다](/start/people-agents-and-tools-share-one-file.md)를 참고하세요.
+
+## 체크리스트
+
+- [OKF 모범 사례 체크리스트: 한 팀의 측정에 근거한 16가지 실천 방법](okf-best-practices-checklist.md): Open Knowledge Format 도입부터 번들을 사실대로 유지하는 것까지 OKF 모범 사례 16가지를 정리한 체크리스트입니다. 항목마다 우리가 측정한 수치와 해당 페이지 링크를 붙였습니다.
 
 ## 여기서 시작하기
 

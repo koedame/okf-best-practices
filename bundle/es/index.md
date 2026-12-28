@@ -4,7 +4,7 @@ title: OKF Best Practices
 description: "Prácticas del Open Knowledge Format (OKF) probadas en el trabajo real: qué funcionó, qué falló, cuánto costó y cómo se sabe."
 license: CC-BY-4.0
 x-okfbp-translation-of: /index.md
-x-okfbp-source-sha256: "9dc9b72ee22fac69e10e35c5be7431ce9d6d841a48241006212137b05bbcdd54"
+x-okfbp-source-sha256: "30abb28ecb5c8ffac3c63f13426ad65ac59eb3e2b1ab4b54299ffad21db6414f"
 ---
 # OKF Best Practices
 
@@ -16,6 +16,10 @@ la contradice en algo, vale lo que dice la especificación.
 La publica Koedame, una comunidad de desarrolladores. Adoptamos OKF para que las herramientas pudieran rastrear nuestros documentos y buscar en ellos, y publicamos lo aprendido con la esperanza de que lo que otros equipos aprendan usando OKF nos llegue también a nosotros.
 
 Con estas prácticas, las herramientas se encargan de las comprobaciones que tienen una sola respuesta correcta, los agentes LLM leen y redactan borradores, y las personas deciden y revisan, todos sobre los mismos archivos. Véase [En un bundle de prueba, un checker y un agente LLM juntos encontraron unos 19 de 20 defectos introducidos; el checker por sí solo, 10, y el agente por sí solo, unos 18](/start/people-agents-and-tools-share-one-file.md).
+
+## Lista de comprobación
+
+- [Lista de comprobación de mejores prácticas de OKF: 16 prácticas a partir de las mediciones de un equipo](okf-best-practices-checklist.md): Una lista de comprobación de 16 mejores prácticas de OKF, desde adoptar Open Knowledge Format hasta mantener un bundle fiel a la realidad, cada una con la cifra que medimos y un enlace a su página.
 
 ## Empezar aquí
 
