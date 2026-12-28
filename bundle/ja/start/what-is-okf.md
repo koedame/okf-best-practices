@@ -82,7 +82,7 @@ tags: [onboarding, support]
 
 ## 仕様の読み方
 
-規定となる本文は、[仕様のリポジトリ](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)の `SPEC.md` で、ライセンスは Apache-2.0 です。仕様の変更は、まずこのリポジトリに Issue を立てて提案します。
+規定となる本文は、[仕様のリポジトリ](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)の `SPEC.md` で、ライセンスは Apache-2.0 です。仕様の変更は、まずこのリポジトリに課題を立てて提案します。
 
 OKF はまだ 1.0 に達していません。1.0 より前は、マイナーバージョンに破壊的変更が含まれることがあり、その場合は変更を 1 つずつ仕様の Changes の節に載せなければなりません（OKF v0.3 §12）。1.0 がいつ出るかは、仕様に書かれていません。
 
