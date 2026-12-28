@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Agrupar revisiones por cambio ascendente"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/group-rechecks-by-the-upstream-change.md
-x-okfbp-source-sha256: "c41b426135ccc8ee4bb905c4d0e6301fabad6da77e67936bd9fc2fe21936e24c"
+x-okfbp-source-sha256: "f32b881735a7eb52e1c52701d491bfb68e8a9efe337ade660353f0ad04a4d921"
 ---
 
 # Solicitudes de nueva revisión en OKF: agruparlas por el cambio ascendente que las provocó
@@ -89,7 +89,7 @@ x-acme-relations:
     via: "3f9c2a1"
 ```
 
-Recomendamos añadir `rev`, que nuestros registros todavía no tienen. Es el último commit que había tocado el elemento ascendente en la versión leída. `seen` es un hash del contenido: indica que el elemento ascendente cambió, no desde dónde debe empezar un `git diff`. Aquí `rev` y `via` son iguales, pero una clave alternativa o una confirmación fuera de un grupo no dejan ningún commit en `via`. Conviene poner `rev` entre comillas, porque YAML puede leer como número un ID corto como `1234567`.
+Recomendamos añadir `rev`, que nuestros registros todavía no tienen. Es el último commit que había tocado el elemento ascendente en la versión leída. `seen` es un hash del contenido: indica que el elemento ascendente cambió, no desde dónde debe empezar un `git diff`. Aquí `rev` y `via` son iguales, pero una clave alternativa o una confirmación fuera de un grupo no dejan ningún commit en `via`. Conviene poner `rev` entre comillas, porque YAML puede leer como número un ID corto como `1234567`. Si un script rellena la orden, debe aceptar `rev` solo cuando esté formado por dígitos hexadecimales y pasarlo como un único argumento, sin pasar por un shell, porque cualquiera que pueda editar el documento puede cambiar el valor.
 
 Si la versión leída no está en ningún commit, no se escribe `rev`. Para un registro así, o cuando un squash merge o un rebase han eliminado el commit, hay que buscar una versión con commit cuyo hash coincida con `seen`. Si ninguna coincide, se lee el elemento ascendente entero.
 

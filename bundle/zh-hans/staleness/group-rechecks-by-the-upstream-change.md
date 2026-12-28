@@ -7,7 +7,7 @@ x-okfbp-nav-title: "按上游变更分组复查请求"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/group-rechecks-by-the-upstream-change.md
-x-okfbp-source-sha256: "c41b426135ccc8ee4bb905c4d0e6301fabad6da77e67936bd9fc2fe21936e24c"
+x-okfbp-source-sha256: "f32b881735a7eb52e1c52701d491bfb68e8a9efe337ade660353f0ad04a4d921"
 ---
 
 # OKF 复查请求：按引起请求的上游变更分组
@@ -89,7 +89,7 @@ x-acme-relations:
     via: "3f9c2a1"
 ```
 
-我们建议增加 `rev`，我们的记录里还没有它。它是在你读到的那个版本中，最后一次改动过上游的提交。`seen` 是内容的哈希：它能说明上游变了，却说明不了 `git diff` 应该从哪里开始。本例中 `rev` 和 `via` 相同，但退回的键或分组之外的确认，在 `via` 里留不下提交。`rev` 要加引号，因为 YAML 可能把 `1234567` 这样的短 ID 读成数字。
+我们建议增加 `rev`，我们的记录里还没有它。它是在你读到的那个版本中，最后一次改动过上游的提交。`seen` 是内容的哈希：它能说明上游变了，却说明不了 `git diff` 应该从哪里开始。本例中 `rev` 和 `via` 相同，但退回的键或分组之外的确认，在 `via` 里留不下提交。`rev` 要加引号，因为 YAML 可能把 `1234567` 这样的短 ID 读成数字。能编辑该文档的人都能改这个值，所以如果由脚本把它填进命令，只接受由十六进制字符组成的 `rev`，并作为单个参数传递，不要经过 shell。
 
 读到的版本还没有提交时，不写 `rev`。对这样的记录，或者提交已被压缩合并或变基移除时，去找哈希与 `seen` 一致的已提交版本。如果没有一个一致，就读整个上游。
 

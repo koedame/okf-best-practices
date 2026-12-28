@@ -87,7 +87,7 @@ x-acme-relations:
     via: "3f9c2a1"
 ```
 
-We recommend adding `rev`, which our records do not have yet. It is the last commit that had touched the upstream in the version you read. `seen` is a hash of the content: it tells that the upstream changed, not where a `git diff` should start. `rev` and `via` are equal here, but a fallback key or a confirmation outside a group leaves no commit in `via`. Quote `rev`, because YAML can read a short ID such as `1234567` as a number.
+We recommend adding `rev`, which our records do not have yet. It is the last commit that had touched the upstream in the version you read. `seen` is a hash of the content: it tells that the upstream changed, not where a `git diff` should start. `rev` and `via` are equal here, but a fallback key or a confirmation outside a group leaves no commit in `via`. Quote `rev`, because YAML can read a short ID such as `1234567` as a number. If a script fills the command in, let it accept `rev` only when it is hexadecimal digits and pass it as one argument, not through a shell, because anyone who can edit the document can change the value.
 
 Leave `rev` out when the version you read is not committed. For such a record, or when a squash merge or rebase has removed the commit, look for a committed version whose hash equals `seen`. If none does, read the whole upstream.
 
