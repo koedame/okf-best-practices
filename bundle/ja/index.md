@@ -4,7 +4,7 @@ title: OKF Best Practices
 description: "Open Knowledge Format (OKF) を実際に使って確かめたやり方です。うまくいったこと、失敗したこと、かかったコスト、そしてその根拠を書いています。"
 license: CC-BY-4.0
 x-okfbp-translation-of: /index.md
-x-okfbp-source-sha256: "9dc9b72ee22fac69e10e35c5be7431ce9d6d841a48241006212137b05bbcdd54"
+x-okfbp-source-sha256: "30abb28ecb5c8ffac3c63f13426ad65ac59eb3e2b1ab4b54299ffad21db6414f"
 ---
 # OKF ベストプラクティス
 
@@ -15,6 +15,10 @@ Open Knowledge Format (OKF) を実際に使って確かめたやり方です。�
 発行しているのは開発コミュニティ Koedame です。私たちは、文書をツールでたどり、検索できるようにするために OKF を採用しました。学んだことを公開しているのは、ほかのチームが OKF を使って得た知見が私たちにも返ってくることを期待しているからです。
 
 このガイドのプラクティスでは、答えが 1 つに決まるチェックはツールに、読むことと下書きは LLM エージェントに任せ、判断とレビューは人が行います。3 者とも同じファイルを扱います。[1 つのテスト用バンドルで、チェッカーと LLM エージェントを合わせると仕込んだ欠陥 20 個のうち約 19 個を見つけ、チェッカーだけでは 10 個、エージェントだけでは約 18 個だった](/start/people-agents-and-tools-share-one-file.md)を参照してください。
+
+## チェックリスト
+
+- [OKF ベストプラクティスのチェックリスト：1 つのチームの計測に基づく 16 のプラクティス](okf-best-practices-checklist.md): Open Knowledge Format の導入からバンドルを正しく保つことまで、16 の OKF ベストプラクティスをまとめたチェックリストです。各項目に、私たちが測った数字とページへのリンクを付けています。
 
 ## はじめに
 
