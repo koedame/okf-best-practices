@@ -7,7 +7,7 @@ x-okfbp-nav-title: "按上游变更分组复查请求"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/group-rechecks-by-the-upstream-change.md
-x-okfbp-source-sha256: "0b27b4942342253d6b2bb1ee92d98bfa5ca9cdf8a37f130bd10cc0e15986da96"
+x-okfbp-source-sha256: "65712778e8d1cd7678f388286d268a2cac92d2c51d3273868195ec66fcb2d22a"
 ---
 
 # OKF 复查请求：按引起请求的上游变更分组
@@ -34,7 +34,7 @@ x-okfbp-source-sha256: "0b27b4942342253d6b2bb1ee92d98bfa5ca9cdf8a37f130bd10cc0e1
 
 一位读者在我们的 [Discussions](https://github.com/koedame/okf-best-practices/discussions/92) 里报告了这一点，我们在公开仓库 [meatmap-history](https://github.com/insearcher/meatmap-history/blob/a44f40ec3b2ddca4b8b28991d1a2a79b7b686fbd/wiki/index.md) 上回放了它。三条虚构的笔记各自写明 `wiki/index.md` 链接了多少篇本地文章，各自上次检查时对应这个文件的不同提交。
 
-分组的键是 `a44f40e`，而 `git show a44f40e -- wiki/index.md` 只改了外部链接：
+分组的键是 `a44f40e`，而 `git show a44f40e -- wiki/index.md` 显示的只有外部链接的改动：
 
 | 笔记上次检查时的提交 | 笔记里的篇数 | `a44f40e` 时的篇数 |
 | --- | ---: | ---: |
@@ -67,15 +67,15 @@ b7e0d44  score 2  change +88 -61 lines, 20 edited in the same change not counted
          confirm: trace recheck confirm b7e0d44 --only design/order-export tests/order-export-nightly
 ```
 
-`--only` 只记录实际读过的文档，其余的继续保持未处理。
+`--only` 只记录实际读过的文档，其余的继续保持未处理。上面的 `read:` 行是我们建议的形式。截至 2026-12-28，我们工具的列表对每一组仍然打印 `git show`。
 
 ### 改变含义的东西一样也不隐藏
 
 只有两条请求两次指向同一个对象时，工具才会把它们合并。改动属于机械性质的组，例如只改了空白，或者做了一次前后一致的重命名，会排在最后，并标明无需阅读，但仍然列出来。这一点要根据你本来要读的每一份差异来判断，而不是只看作为键的提交：在重写之上叠一个只改空白的提交，并不是机械性质的改动。
 
-我们工具的列表只根据作为键的提交作这个判断，给出的阅读内容是 `git show`。它的确认步骤则会显示从每条记录看到的版本起的差异，这个版本是按保存的哈希在历史中搜索出来的。我们的分组里有多少次混有在不同版本上检查过的文档，我们没有统计。
+截至 2026-12-28，我们工具的列表只根据作为键的提交作这个判断。它的确认步骤则会显示从每条记录看到的版本起的差异，这个版本是按保存的哈希在历史中搜索出来的。我们的分组里有多少次混有在不同版本上检查过的文档，我们没有统计。
 
-### 每次确认都记录版本、时间和所属的组
+### 每次确认都记录时间和所属的组
 
 ```yaml
 x-acme-relations:
@@ -87,7 +87,7 @@ x-acme-relations:
     via: "3f9c2a1"
 ```
 
-`rev` 是在你读到的那个版本中，最后一次改动过上游的提交。`seen` 是内容的哈希：它能说明上游变了，却说明不了 `git diff` 应该从哪里开始。本例中 `rev` 和 `via` 相同，但退回的键或分组之外的确认，在 `via` 里留不下提交。`rev` 要加引号，因为 YAML 可能把 `1234567` 这样的短 ID 读成数字。
+我们建议增加 `rev`，我们的记录里还没有它。它是在你读到的那个版本中，最后一次改动过上游的提交。`seen` 是内容的哈希：它能说明上游变了，却说明不了 `git diff` 应该从哪里开始。本例中 `rev` 和 `via` 相同，但退回的键或分组之外的确认，在 `via` 里留不下提交。`rev` 要加引号，因为 YAML 可能把 `1234567` 这样的短 ID 读成数字。
 
 读到的版本还没有提交时，不写 `rev`。对这样的记录，或者提交已被压缩合并或变基移除时，去找哈希与 `seen` 一致的已提交版本。如果没有一个一致，就读整个上游。
 

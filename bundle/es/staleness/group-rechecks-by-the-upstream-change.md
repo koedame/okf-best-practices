@@ -7,7 +7,7 @@ x-okfbp-nav-title: "Agrupar revisiones por cambio ascendente"
 x-okfbp-evidence: measured
 x-okfbp-okf-version: "0.3"
 x-okfbp-translation-of: /staleness/group-rechecks-by-the-upstream-change.md
-x-okfbp-source-sha256: "0b27b4942342253d6b2bb1ee92d98bfa5ca9cdf8a37f130bd10cc0e15986da96"
+x-okfbp-source-sha256: "65712778e8d1cd7678f388286d268a2cac92d2c51d3273868195ec66fcb2d22a"
 ---
 
 # Solicitudes de nueva revisión en OKF: agruparlas por el cambio ascendente que las provocó
@@ -34,7 +34,7 @@ El commit que sirve de clave dice qué solicitudes van juntas. No dice hasta dó
 
 Alguien que lee la guía lo señaló en nuestras [Discussions](https://github.com/koedame/okf-best-practices/discussions/92), y lo reprodujimos en el repositorio público [meatmap-history](https://github.com/insearcher/meatmap-history/blob/a44f40ec3b2ddca4b8b28991d1a2a79b7b686fbd/wiki/index.md). Tres notas inventadas dicen cuántos artículos locales enlaza `wiki/index.md`. Cada una se revisó por última vez en un commit distinto de ese archivo.
 
-La clave del grupo es `a44f40e`, y `git show a44f40e -- wiki/index.md` solo cambia enlaces externos:
+La clave del grupo es `a44f40e`, y `git show a44f40e -- wiki/index.md` solo muestra cambios en enlaces externos:
 
 | Última revisión de la nota en | Cifra en la nota | Cifra en `a44f40e` |
 | --- | ---: | ---: |
@@ -67,15 +67,15 @@ b7e0d44  score 2  change +88 -61 lines, 20 edited in the same change not counted
          confirm: trace recheck confirm b7e0d44 --only design/order-export tests/order-export-nightly
 ```
 
-`--only` registra los documentos que de verdad se leyeron y deja abiertos los demás.
+`--only` registra los documentos que de verdad se leyeron y deja abiertos los demás. Las líneas `read:` de arriba son la forma que recomendamos. A 2026-12-28, la lista de nuestra herramienta todavía imprime `git show` para cada grupo.
 
 ### No se oculta nada que cambie el significado
 
 La herramienta solo fusiona dos solicitudes cuando apuntan dos veces a lo mismo. Los grupos cuyo cambio es mecánico, como espacios en blanco o un único renombrado coherente, van al final con la marca de que no hace falta leerlos, pero siguen en la lista. Esto hay que juzgarlo sobre todas las diferencias que se leerían, no solo sobre el commit de la clave: un commit de espacios en blanco encima de una reescritura no es mecánico.
 
-La lista de nuestra herramienta juzgaba esto solo por el commit de la clave e indicaba `git show` como lectura. Su paso de confirmación sí muestra la diferencia desde la versión que vio cada registro, que encuentra buscando en el historial el hash guardado. No hemos contado cuántas veces nuestros grupos reunieron documentos revisados en versiones distintas.
+A 2026-12-28, la lista de nuestra herramienta juzga esto solo por el commit de la clave. Su paso de confirmación sí muestra la diferencia desde la versión que vio cada registro, que encuentra buscando en el historial el hash guardado. No hemos contado cuántas veces nuestros grupos reunieron documentos revisados en versiones distintas.
 
-### Cada confirmación registra el commit, la hora y el grupo
+### Cada confirmación registra su hora y su grupo
 
 ```yaml
 x-acme-relations:
@@ -87,7 +87,7 @@ x-acme-relations:
     via: "3f9c2a1"
 ```
 
-`rev` es el último commit que había tocado el elemento ascendente en la versión leída. `seen` es un hash del contenido: indica que el elemento ascendente cambió, no desde dónde debe empezar un `git diff`. Aquí `rev` y `via` son iguales, pero una clave alternativa o una confirmación fuera de un grupo no dejan ningún commit en `via`. Conviene poner `rev` entre comillas, porque YAML puede leer como número un ID corto como `1234567`.
+Recomendamos añadir `rev`, que nuestros registros todavía no tienen. Es el último commit que había tocado el elemento ascendente en la versión leída. `seen` es un hash del contenido: indica que el elemento ascendente cambió, no desde dónde debe empezar un `git diff`. Aquí `rev` y `via` son iguales, pero una clave alternativa o una confirmación fuera de un grupo no dejan ningún commit en `via`. Conviene poner `rev` entre comillas, porque YAML puede leer como número un ID corto como `1234567`.
 
 Si la versión leída no está en ningún commit, no se escribe `rev`. Para un registro así, o cuando un squash merge o un rebase han eliminado el commit, hay que buscar una versión con commit cuyo hash coincida con `seen`. Si ninguna coincide, se lee el elemento ascendente entero.
 

@@ -65,15 +65,15 @@ b7e0d44  score 2  change +88 -61 lines, 20 edited in the same change not counted
          confirm: trace recheck confirm b7e0d44 --only design/order-export tests/order-export-nightly
 ```
 
-`--only` records the documents actually read and leaves the rest open.
+`--only` records the documents actually read and leaves the rest open. The `read:` lines above are the form we recommend. As of 2026-12-28, our tool's list still prints `git show` for every group.
 
 ### Nothing that changes meaning is hidden
 
 The tool merges two requests only when they point at the same thing twice. Groups whose change is mechanical, such as whitespace or one consistent rename, go last and are marked as needing no reading, but they stay listed. Judge this on every difference you would read, not on the key commit alone: a whitespace commit on top of a rewrite is not mechanical.
 
-Our tool's list judged this from the key commit alone, and printed `git show` as the reading. Its confirm step does show the difference from the version each record saw, which it finds by searching history for the stored hash. We have not counted how often our groups held documents checked at different versions.
+As of 2026-12-28, our tool's list judges this from the key commit alone. Its confirm step does show the difference from the version each record saw, which it finds by searching history for the stored hash. We have not counted how often our groups held documents checked at different versions.
 
-### Each confirmation records the revision, the time and the group
+### Each confirmation records its time and its group
 
 ```yaml
 x-acme-relations:
@@ -85,7 +85,7 @@ x-acme-relations:
     via: "3f9c2a1"
 ```
 
-`rev` is the last commit that had touched the upstream in the version you read. `seen` is a hash of the content: it tells that the upstream changed, not where a `git diff` should start. `rev` and `via` are equal here, but a fallback key or a confirmation outside a group leaves no commit in `via`. Quote `rev`, because YAML can read a short ID such as `1234567` as a number.
+We recommend adding `rev`, which our records do not have yet. It is the last commit that had touched the upstream in the version you read. `seen` is a hash of the content: it tells that the upstream changed, not where a `git diff` should start. `rev` and `via` are equal here, but a fallback key or a confirmation outside a group leaves no commit in `via`. Quote `rev`, because YAML can read a short ID such as `1234567` as a number.
 
 Leave `rev` out when the version you read is not committed. For such a record, or when a squash merge or rebase has removed the commit, look for a committed version whose hash equals `seen`. If none does, read the whole upstream.
 
