@@ -1,5 +1,6 @@
 # Log
 
+- 2027-01-01: The page on using this guide from an agent now says that Gemini CLI connects to no MCP server in a folder you have not trusted, including one added with `--scope user`. A run of Gemini CLI 0.74.1 showed this.
 - 2026-12-28: The page on grouping recheck requests now says to read each group from the revision each document last checked, and to record that revision. A replay of a reader's report found that reading only the last commit would have confirmed 2 wrong notes of 3.
 - 2026-12-28: Added a page on four problems we saw coming and avoided, with a chart of what each avoided way did in a replay, a copy, a trial or test merges.
 - 2026-12-21: Added a checklist page, "OKF best practices checklist", that lists 16 practices in one place with the number measured for each and a link to its page. The home page and `llms.txt` list it first.

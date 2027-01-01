@@ -103,7 +103,7 @@ address with `.md` instead of the trailing slash, and as one `.tar.gz` archive p
 | `plugin.json`, `.agents/plugins/`, `gemini-extension.json` | The manifests that let Codex (and other agents that read the Agent Plugins format) and Gemini CLI install the skill from this repository. They point at the same `skills/` directory. |
 | `i18n/` | The glossary of the words each translation uses (`terms.yaml`) and the [guide for translators](./i18n/README.md). |
 | `tools/` | The checks this repository runs on itself. They are also a worked example for people who write a checker for their own bundle (not a supported tool; see the skill's `references/checks.md`). `check-bundle` validates the bundle and checks translations against the glossary; `stamp-translation` records which English version a translation was written against; `check-skill` checks the skill and the plugin manifests, and that the skill still agrees with the pages and specification it was written from; `stamp-skill` records that it was checked. |
-| `.github/` | Workflows (bundle checks, dependency audit, CodeQL) and Dependabot settings. |
+| `.github/` | Workflows (bundle and skill checks; site build, tests and deploy; MCP Registry publishing; dependency audit; CodeQL) and Dependabot settings. |
 
 More will be listed here as it lands.
 
