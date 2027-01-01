@@ -45,8 +45,8 @@ Add it to your agent with the command or setting in the table. None of them need
 The server is also listed in the official MCP Registry as `io.github.koedame/okf-best-practices`, for clients that look servers up there.
 
 The commands write the entries below into the agent's own settings file, so you can also paste an entry yourself.
-Gemini CLI writes to the project unless you pass `--scope user`, and it ignores a project entry in a folder you have not
-trusted.
+Gemini CLI writes to the project unless you pass `--scope user`. In a folder you have not trusted, it connects to no MCP
+server, not even one added for your user.
 
 Codex, `~/.codex/config.toml`:
 

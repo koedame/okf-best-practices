@@ -27,7 +27,7 @@ Files with frontmatter whose first line is not exactly `---` (catches a BOM, lea
 
 ```sh
 find . -name '*.md' -not -path '*/.*' -print0 |
-  xargs -0 awk 'FNR==1 && $0!="---" && $0 ~ /^[^A-Za-z0-9#*`]*---[ \t\r]*$/ {print FILENAME": first line is not exactly ---"}'
+  xargs -0 awk 'FNR==1 {seen=0} !seen && /[^ \t\r]/ {seen=1; if (!(FNR==1 && $0=="---") && $0 ~ /^[^A-Za-z0-9#*`]*---[ \t\r]*$/) print FILENAME": first line is not exactly ---"}'
 ```
 
 `log.md` or subdirectory `index.md` files that start with frontmatter:
@@ -73,7 +73,8 @@ for path in sorted(pathlib.Path(".").rglob("*.md")):
         continue
     lines = path.read_text(encoding="utf-8").split("\n")
     if lines[0] != "---":
-        if lines[0].strip("\ufeff \t\r") == "---":
+        first = next((line for line in lines if line.strip(" \t\r")), "")
+        if first.strip("\ufeff \t\r") == "---":
             print(f"{path}: first line is not exactly ---")
             failed = True
         continue
